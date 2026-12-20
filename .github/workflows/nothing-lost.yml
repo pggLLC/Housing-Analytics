@@ -1,0 +1,117 @@
+name: Nothing lost (redesign gate)
+
+# Fails a pull request that removes, hides or repoints anything a visitor can use.
+# For each route the PR can reach, it inventories the PR's base and the PR's head at 390 and 1280 px,
+# with every fold and "Show all" opened and the extra states (full calculator, for-sale, after a
+# recalculation, pick on the map, unknown address, no-match searches, phone menu), then compares them:
+# every link (with destination), download, button, field, drop-down choice, heading, fold, group label,
+# caption, table (with columns and rows), column heading, chart and map (with marks), pop-up and message
+# in the base must still be in the head, the same number of times, shown, at both widths.
+# Views that lost something are crawled twice more before the job fails, so a slow page cannot fail it.
+# A loss the owner approves goes in scripts/audit/nothing-lost/allow.tsv (view, kind, name).
+#
+# Shared parts (hub/, css/, js/, the place-profile template) check every route in routes.txt; a change to
+# one page checks that page's routes. Method and limits: scripts/audit/nothing-lost/README.md.
+
+on:
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'hub/**'
+      - 'css/**'
+      - 'js/**'
+      - '*.html'
+      - 'scripts/hna/build_place_pages.py'
+      - 'scripts/audit/nothing-lost/**'
+      - '.github/workflows/nothing-lost.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nothing-lost-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - name: Checkout head
+        uses: actions/checkout@v7
+        with:
+          path: head
+          fetch-depth: 0
+
+      - name: Checkout base
+        uses: actions/checkout@v7
+        with:
+          path: base
+          ref: ${{ github.event.pull_request.base.sha || 'main' }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: head/package-lock.json
+
+      - name: Install Playwright
+        working-directory: head
+        run: npm ci && npx playwright install chromium --with-deps
+
+      - name: Pick this shard's routes
+        working-directory: head
+        run: |
+          if [ -n "${{ github.event.pull_request.base.sha }}" ]; then
+            git diff --name-only "${{ github.event.pull_request.base.sha }}" HEAD > ../changed.txt
+          else
+            echo "hub/" > ../changed.txt   # a manual run checks every route
+          fi
+          python3 scripts/audit/nothing-lost/select.py ../changed.txt scripts/audit/nothing-lost/routes.txt --shard ${{ matrix.shard }}/8 > ../routes.txt
+          echo "routes in this shard: $(grep -c . ../routes.txt || true)"
+
+      - name: Serve base and head
+        run: |
+          (cd base && python3 -m http.server 8081 --bind 127.0.0.1 > /dev/null 2>&1 &)
+          (cd head && python3 -m http.server 8082 --bind 127.0.0.1 > /dev/null 2>&1 &)
+          for i in $(seq 1 40); do curl -sf http://127.0.0.1:8081/ > /dev/null && curl -sf http://127.0.0.1:8082/ > /dev/null && break; sleep 0.5; done
+
+      - name: Inventory base and head
+        if: hashFiles('routes.txt') != ''
+        working-directory: head
+        run: |
+          n=$(grep -c . ../routes.txt || true)
+          if [ "$n" = "0" ]; then echo "No routes for this shard."; exit 0; fi
+          node scripts/audit/nothing-lost/inventory.cjs http://127.0.0.1:8081 ../base.json --routes ../routes.txt --max "$n" --par 4 &
+          node scripts/audit/nothing-lost/inventory.cjs http://127.0.0.1:8082 ../head.json --routes ../routes.txt --max "$n" --par 4
+          wait
+
+      - name: Self-test the score on this shard's base
+        if: hashFiles('base.json') != ''
+        working-directory: head
+        run: python3 scripts/audit/nothing-lost/drop-tests.py ../base.json
+
+      - name: Compare (losses confirmed by re-crawl)
+        if: hashFiles('base.json') != ''
+        working-directory: head
+        run: |
+          allow=""
+          [ -f scripts/audit/nothing-lost/allow.tsv ] && allow="--allow scripts/audit/nothing-lost/allow.tsv"
+          python3 scripts/audit/nothing-lost/confirm.py ../base.json ../head.json http://127.0.0.1:8082 $allow --report ../losses.md
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: nothing-lost-shard-${{ matrix.shard }}
+          path: |
+            losses.md
+            routes.txt
+          retention-days: 14
+          if-no-files-found: ignore
