@@ -2,7 +2,7 @@
  "schema": "research-journal/1",
  "meta": {
   "title": "Research journal",
-  "updated": "2026-12-14",
+  "updated": "2026-12-20",
   "method": "One record per research brief (its id in data/policy_briefs_curated.json) or research article (its id in data/insights/catalog.json). Each journal entry is dated and says what changed; a new or changed fact carries the source's own words (quote), a link and the date it was read. A recheck that found nothing new is logged too, so last_verified is the date of the newest recheck. Players are organizations only: named people stay on member pages. Figures follow the site's figure-change rule: a journal entry records what a source says; it does not change a figure elsewhere on the site.",
   "cadence": {
    "every 2 weeks": "rules being written, programs being set up, bills in session",
@@ -1224,11 +1224,19 @@
    "type": "brief",
    "page": "research-brief.html?id=forest-service-admin-site-leases-2026",
    "title": "Forest Service land leases for housing",
-   "last_verified": "2026-12-05",
-   "review_by": "2026-12-19",
+   "last_verified": "2026-12-20",
+   "review_by": "2027-01-03",
    "cadence": "every 2 weeks",
    "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-11-02/html/2026-22296.htm",
    "journal": [
+    {
+     "date": "2026-12-20",
+     "kind": "recheck",
+     "text": "No correction or delay of the rule found; the rule's effective date is still December 2, 2026. Summit County's Dillon Work Center page still lists a lease modification, site layout, financing and other pre-work, with construction possibly beginning in 2026.",
+     "source": "Federal Register; Summit County",
+     "link": "https://www.summitcountyco.gov/services/housing/housing_projects/usfs_dillon_work_center.php",
+     "read": "2026-12-20"
+    },
     {
      "date": "2026-12-05",
      "kind": "recheck",
@@ -1351,11 +1359,37 @@
    "type": "brief",
    "page": "research-brief.html?id=federal-midterms-2026-housing",
    "title": "2026 midterms and affordable housing in Colorado",
-   "last_verified": "2026-12-05",
-   "review_by": "2026-12-19",
+   "last_verified": "2026-12-20",
+   "review_by": "2027-01-03",
    "cadence": "every 2 weeks",
-   "source_url": "https://www.kunc.org/news/2026-11-30/colorado-certifies-november-election-results-nearly-2-74-million-ballots-cast",
+   "source_url": "https://www.coloradopolitics.com/2026/11/27/its-official-boebert-is-out-laubacher-is-in-after-results-certified/",
    "journal": [
+    {
+     "date": "2026-12-20",
+     "kind": "recheck",
+     "text": "Compared the brief's Colorado figures with the certified count and the federal funding deadline with the December stopgap; both are now updated (entries below).",
+     "source": "Colorado Politics; NAHRO",
+     "link": "https://www.coloradopolitics.com/2026/11/27/its-official-boebert-is-out-laubacher-is-in-after-results-certified/",
+     "read": "2026-12-20"
+    },
+    {
+     "date": "2026-12-20",
+     "kind": "change",
+     "text": "The brief now uses Colorado's certified count: Hickenlooper 60.5% (was 60.2% on election night), 8th District Rutinel 55.51% to Evans 40.6% (was 55.5% to 40.8%), 3rd District Hurd 49.25% to Romero 47.47% (was 48.6% to 48.2%), 4th District Laubacher 48.79% to Boebert 47.87% (was 49.2% to 47.7%), 5th District Killin 50.66% to Crank 45.58% (was 51.6% to 45.3%).",
+     "source": "Colorado Politics, November 27, 2026",
+     "link": "https://www.coloradopolitics.com/2026/11/27/its-official-boebert-is-out-laubacher-is-in-after-results-certified/",
+     "read": "2026-12-20",
+     "quote": "U.S. Sen. John Hickenlooper, a Democrat, was reelected with 60.5% of the vote."
+    },
+    {
+     "date": "2026-12-12",
+     "kind": "change",
+     "text": "A stopgap, H.R. 1520, was signed December 12. It extends HUD and most federal funding through March 19, 2027, generally at FY 2026 levels, and does not set final FY 2027 HUD funding. The brief's December 11 deadline is replaced with March 19, 2027.",
+     "quote": "extending funding for HUD and most federal agencies through March 19, 2027",
+     "source": "NAHRO, December 14, 2026",
+     "link": "https://www.nahro.org/news/cr-extends-hud-funding-through-march-as-court-pauses-eligibility-rule/",
+     "read": "2026-12-20"
+    },
     {
      "date": "2026-12-05",
      "kind": "recheck",
@@ -1392,8 +1426,10 @@
    ],
    "watch": [
     {
-     "what": "Brief figures against the certified count",
-     "status": "Not yet compared by COHO."
+     "what": "FY 2027 HUD funding",
+     "status": "Stopgap through March 19, 2027; final FY 2027 levels not set.",
+     "link": "https://www.nahro.org/news/cr-extends-hud-funding-through-march-as-court-pauses-eligibility-rule/",
+     "link_text": "NAHRO"
     },
     {
      "what": "First housing bills of the 120th Congress",
