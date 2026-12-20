@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-20T01:56:48.092Z",
+    "generated_at": "2026-12-20T02:31:36.181Z",
     "root": "data/",
     "file_count": 2034,
-    "total_size_bytes": 253002861,
+    "total_size_bytes": 253003122,
     "kinds": {
       "json": 1985,
       "geojson": 35,
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-20T01:56:44.748Z",
+      "mtime": "2026-12-20T02:31:32.252Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -22626,8 +22626,8 @@
     {
       "path": "hna/local-studies-additions.json",
       "kind": "json",
-      "size_bytes": 3685,
-      "mtime": "2026-12-18T14:04:47.571Z",
+      "size_bytes": 4913,
+      "mtime": "2026-12-20T02:30:49.185Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -22635,7 +22635,7 @@
       ],
       "key_count": 2,
       "primary_array_key": "documents",
-      "primary_array_length": 5,
+      "primary_array_length": 6,
       "primary_array_first_keys": [
         "id",
         "kind",
@@ -22654,8 +22654,8 @@
     {
       "path": "hna/local-studies.json",
       "kind": "json",
-      "size_bytes": 75696,
-      "mtime": "2026-12-20T01:55:14.993Z",
+      "size_bytes": 74729,
+      "mtime": "2026-12-20T02:30:49.186Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -38554,7 +38554,7 @@
       "path": "market/housing_policy_jurisdictions_co.geojson",
       "kind": "geojson",
       "size_bytes": 1229990,
-      "mtime": "2026-12-20T01:55:15.269Z",
+      "mtime": "2026-12-20T02:30:49.457Z",
       "shape": "geojson",
       "feature_count": 336,
       "property_keys": [
@@ -39784,7 +39784,7 @@
       "path": "paper/figures.json",
       "kind": "json",
       "size_bytes": 16275,
-      "mtime": "2026-12-20T01:56:46.408Z",
+      "mtime": "2026-12-20T02:31:33.881Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39808,7 +39808,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-20T01:56:46.029Z",
+      "mtime": "2026-12-20T02:31:33.510Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
@@ -42326,7 +42326,7 @@
       "path": "policy/housing-policy-scorecard.json",
       "kind": "json",
       "size_bytes": 183122,
-      "mtime": "2026-12-20T01:55:15.453Z",
+      "mtime": "2026-12-20T02:30:49.641Z",
       "shape": "object",
       "keys": [
         "metadata",

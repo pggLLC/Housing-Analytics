@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-20T01:56:16.629Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-20T02:31:05.109Z. Do not edit by hand.
 
 ---
 
@@ -78,7 +78,7 @@
 | `pipeline.html` | How Affordable Housing Gets Built in Colorado | COHO Analytics | 2.2 KB |
 | `places-hub.html` | Places and need · COHO Analytics | 14.8 KB |
 | `policy-briefs.html` | Housing News | COHO Analytics | 54.1 KB |
-| `policy-hub.html` | Policy and research · COHO Analytics | 17.6 KB |
+| `policy-hub.html` | Policy and research · COHO Analytics | 18.2 KB |
 | `preservation-guide.html` | Preservation in Colorado | COHO Analytics | 12.5 KB |
 | `preservation.html` | Preservation Inventory | COHO Analytics | 16.8 KB |
 | `privacy-policy.html` | Privacy Policy | COHO Analytics | 14.3 KB |
@@ -1106,8 +1106,8 @@
 | `data/hna/local-notes.json` | 751 B | ✅ | — |
 | `data/hna/local-resources-candidates.json` | 6.5 KB | ✅ | — |
 | `data/hna/local-resources.json` | 146.1 KB | ✅ | — |
-| `data/hna/local-studies-additions.json` | 3.6 KB | ✅ | — |
-| `data/hna/local-studies.json` | 73.9 KB | ✅ | — |
+| `data/hna/local-studies-additions.json` | 4.8 KB | ✅ | — |
+| `data/hna/local-studies.json` | 73.0 KB | ✅ | — |
 | `data/hna/ownership-need.json` | 798.3 KB | ✅ | — |
 | `data/hna/permits.json` | 270.2 KB | ✅ | — |
 | `data/hna/place-chas-coverage-stats.json` | 11.7 KB | ✅ | — |
