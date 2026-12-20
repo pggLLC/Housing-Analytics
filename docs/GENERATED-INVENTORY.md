@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-20T16:03:49.419Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-20T16:41:25.410Z. Do not edit by hand.
 
 ---
 
@@ -72,7 +72,7 @@
 | `market-analysis.html` | Full market study | COHO Analytics | 9.5 KB |
 | `market-intelligence.html` | Colorado Deep Dive | COHO Analytics | 1.1 KB |
 | `member-sign-in.html` | Member sign in | COHO Analytics | 9.9 KB |
-| `methods.html` | Computational Methods | COHO Analytics | 48.7 KB |
+| `methods.html` | Computational Methods | COHO Analytics | 54.3 KB |
 | `og-card.html` | Share card — COHO Analytics | 2.1 KB |
 | `opportunities-hub.html` | Opportunities · COHO Analytics | 12.2 KB |
 | `pipeline.html` | How Affordable Housing Gets Built in Colorado | COHO Analytics | 2.2 KB |
@@ -335,7 +335,7 @@
 | `data/fixtures/example-for-sale-family.scenario.json` | 6.6 KB | ✅ | — |
 | `data/fixtures/example-for-sale.scenario.json` | 6.5 KB | ✅ | — |
 | `data/fred-data.json` | 1.26 MB | ✅ | — |
-| `data/glossary.json` | 84.9 KB | ✅ | — |
+| `data/glossary.json` | 87.1 KB | ✅ | — |
 | `data/history/colorado-before-1940.json` | 15.7 KB | ✅ | — |
 | `data/history/colorado-decades.json` | 89.2 KB | ✅ | — |
 | `data/history/hud-subsidized-co.json` | 336.1 KB | ✅ | — |

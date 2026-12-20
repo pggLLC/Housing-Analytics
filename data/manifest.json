@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-20T16:04:42.247691Z",
+  "generated": "2026-12-20T16:42:07.274581Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -1214,7 +1214,7 @@
     "data/glossary.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 86918
+      "bytes": 89147
     },
     "data/history/colorado-before-1940.json": {
       "featureCount": 0,
