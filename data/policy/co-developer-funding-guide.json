@@ -2,7 +2,7 @@
   "meta": {
     "title": "Colorado developer funding resources",
     "as_of": "2026-10-10",
-    "last_checked": "2026-12-02",
+    "last_checked": "2026-12-18",
     "review_by": "2027-01-15",
     "scope": "Programs that finance affordable rental and for-sale housing development in Colorado: federal and state tax credits, CHFA loans, Proposition 123 funds, Division of Housing funds, federal and agency debt and grants, rental assistance, the largest city funds, and the state and federal programs that pay for public infrastructure serving housing sites.",
     "method": "Every term was read from the administrator's own page, the statute, eCFR, IRS, Federal Register (govinfo) or the CHFA QAP on the date in last_checked, and each one carries a verbatim quote and its URL in evidence. A term the official source does not publish is null and listed in unverified with the reason. Nothing is filled from memory or from third-party summaries.",
@@ -3442,7 +3442,7 @@
       "affordability_period": "30-year Regulatory Agreement; designates property a 'qualified property' under C.R.S. 29-4-1202 with a local-government right of first refusal.",
       "eligible_applicants": "For-profits, nonprofits, governmental entities including housing authorities, and tribal governments.",
       "eligible_projects": "Low-income and middle-income multifamily rental, and preservation of at-risk developments.",
-      "application_cycle": "Strategic Investment Round: November 24 to December 16, 2026, 5:00pm MT, only for developments that aggregate demand for Colorado factory-built housing manufacturers (manufacturer MOU or similar required). Selections announced February 2027.",
+      "application_cycle": "Strategic Investment Round: November 24 to December 16, 2026, 5:00pm MT (closed), only for developments that aggregate demand for Colorado factory-built housing manufacturers (manufacturer MOU or similar required). CHFA will announce selected applicants in February 2027.",
       "key_considerations": [
         "Cannot be combined with 4% or 9% LIHTC or state tax credit equity; other tax credits may be paired.",
         "Option 1 (affordability-driven): lower returns, 1.10 minimum DSCR, developer fee up to 7%.",
@@ -3596,7 +3596,7 @@
           "reason": "Program page says remaining capital paid 'in full or in part' at a capital event; the January 2026 guidelines summary table says 'paid in full'. Body text of guidelines allows partial repayment with buyer assumption."
         }
       ],
-      "last_checked": "2026-11-30",
+      "last_checked": "2026-12-18",
       "fit": {
         "role": "capital",
         "execution": [
@@ -3619,9 +3619,9 @@
           "label": "Strategic Investment Round (only developments that aggregate demand for Colorado factory-built housing manufacturers)",
           "opens": "2026-11-24T00:00:00-07:00",
           "closes": "2026-12-16T17:00:00-07:00",
-          "quote": "Applications for the Proposition 123 Equity program will be accepted beginning November 24, 2026. The round will close on Wednesday, December 16th, at 5:00pm MT. The Strategic Investment Round will be focused on affordable housing developments that will provide demand aggregation for Colorado's factory-built housing manufacturers.",
+          "quote": "The application period is currently closed. Applications for the Proposition 123 Equity program were accepted beginning November 24, 2026. The round closed on Wednesday, December 16th, at 5:00pm MT.",
           "source": "https://coloradoaffordablehousingfinancingfund.com/equity/",
-          "checked": "2026-11-30"
+          "checked": "2026-12-18"
         }
       ]
     },
@@ -3649,7 +3649,7 @@
       "affordability_period": "At least 30 years after final improvements for rental; at least 30 years for homeownership via ground lease or similar; waiver to 20 years possible with a market analysis.",
       "eligible_applicants": "Local and tribal governments (grants); nonprofits with a demonstrated history of providing affordable housing (forgivable loans).",
       "eligible_projects": "Acquisition of land for affordable rental and for-sale housing; new money prioritized over refinance or existing project gaps.",
-      "application_cycle": "Rural and Rural Resort round: September 15 to November 30, 2026, 5:00pm MT (closed early \"due to demand and funding availability\"). Round for all projects, including non-rural, opens January 2027. Request an application by emailing landbanking@chfainfo.com.",
+      "application_cycle": "Rural and Rural Resort round: September 15 to November 30, 2026, 5:00pm MT (closed early \"due to demand and funding availability\"). Round for all projects, including non-rural: applications accepted beginning January 4, 2027; request an application from CHFA by 5:00pm MT January 29, 2027; applications and due diligence materials due by 5:00pm MT March 15, 2027.",
       "key_considerations": [
         "Grants and loans must be repaid within six months if the 5-year and 10-year milestones are missed (unless land is conveyed for affordable housing with CHFA approval).",
         "For-profit developers are not eligible to receive land banking funds directly.",
@@ -3793,7 +3793,7 @@
           "reason": "FY27 land banking allocation differs between the program page (~$31 million) and the FY2027 Funding Plan ($32M); treat as approximate."
         }
       ],
-      "last_checked": "2026-12-02",
+      "last_checked": "2026-12-18",
       "fit": {
         "role": "capital",
         "execution": [
@@ -3824,13 +3824,12 @@
         },
         {
           "label": "Round for all projects",
-          "opens": "2027-01-01T00:00:00-07:00",
-          "opens_tentative": true,
-          "opens_text": "January 2027 (day not published)",
-          "closes": null,
-          "quote": "As stated in the Fiscal Year 2027 Funding Plan, applications will be accepted for projects, including those not located in Rural or Rural Resort communities, beginning January 2027.",
+          "opens": "2027-01-04T00:00:00-07:00",
+          "closes": "2027-01-29T17:00:00-07:00",
+          "closes_note": "Application request window; applications and due diligence materials are due by 5:00pm MT March 15, 2027.",
+          "quote": "Applications for the Proposition 123 Land Banking program will be accepted beginning January 4, 2027. To apply, project sponsors may request an application from CHFA. The application request window will close at 5:00pm MT on January 29, 2027. Applications and due diligence materials will be due no later than March 15, 2027.",
           "source": "https://coloradoaffordablehousingfinancingfund.com/land-banking/",
-          "checked": "2026-11-30"
+          "checked": "2026-12-18"
         }
       ]
     },
@@ -5049,7 +5048,7 @@
       "affordability_period": "DOH minimum 30 years.",
       "eligible_applicants": "Supportive housing project teams (owner, developer, lead service provider, property manager) statewide; DOH-approved voucher administrator required.",
       "eligible_projects": "Net new supportive housing units via new construction, rehabilitation, or acquisition of non-supportive property.",
-      "application_cycle": "2025-26 RFA: Round D LOIs were due October 1, 2026; applications due November 2, 2026 by 5:00 pm MT. Rounds A (9% aligned, apps due Feb 2, 2026), B (May 1, 2026) and C (4% plus state credit aligned, Aug 3, 2026) are past.",
+      "application_cycle": "2027 RFA (reissued after a previously awarded project did not move forward): Round A (9% aligned) LOIs due December 21, 2026, applications February 1, 2027; Round B LOIs April 1, applications May 3, 2027; Round C (state credit plus 4% aligned) LOIs June 1, applications August 2, 2027; Round D LOIs October 1, applications November 1, 2027. All by 5:00 pm MT.",
       "key_considerations": [
         "DOH policy: PSH projects get a grant or deferred loan, not amortizing debt.",
         "Not required for CHFA tax credit applications, but CHFA and DOH encourage PSH projects to participate.",
@@ -5140,13 +5139,9 @@
         {
           "field": "term",
           "reason": "No term published."
-        },
-        {
-          "field": "application_cycle",
-          "reason": "The 2026-27 RFA (rounds after Round D) had not been published as of 2026-10-10."
         }
       ],
-      "last_checked": "2026-10-26",
+      "last_checked": "2026-12-16",
       "fit": {
         "role": "capital",
         "execution": [
@@ -5169,13 +5164,40 @@
       },
       "rounds": [
         {
-          "label": "Creation of Supportive Housing RFA, Round D",
+          "label": "2027 RFA, Round A (aligned with CHFA's federal 9% credits)",
           "opens": null,
-          "closes": "2026-11-02T17:00:00-07:00",
-          "after": "next round not yet published",
-          "quote": "Round D LOIs due October 1, 2026 by 5:00 pm MT - applications due November 2, 2026 by 5:00 pm MT.",
+          "closes": "2027-02-01T17:00:00-07:00",
+          "loi_due": "2026-12-21T17:00:00-07:00",
+          "quote": "Round A (aligned with CHFA's federal 9 percent Housing Tax Credits) LOIs due December 21, 2026 by 5:00 pm MT - applications due February 1, 2027 by 5:00 pm MT.",
           "source": "https://doh.colorado.gov/creation-of-supportive-housing-rfa",
-          "checked": "2026-10-26"
+          "checked": "2026-12-16"
+        },
+        {
+          "label": "2027 RFA, Round B",
+          "opens": null,
+          "closes": "2027-05-03T17:00:00-06:00",
+          "loi_due": "2027-04-01T17:00:00-06:00",
+          "quote": "Round B LOIs due April 1, 2027 by 5:00 pm MT - applications due May 3, 2027 by 5:00 pm MT.",
+          "source": "https://doh.colorado.gov/creation-of-supportive-housing-rfa",
+          "checked": "2026-12-16"
+        },
+        {
+          "label": "2027 RFA, Round C (aligned with CHFA state credit plus 4%)",
+          "opens": null,
+          "closes": "2027-08-02T17:00:00-06:00",
+          "loi_due": "2027-06-01T17:00:00-06:00",
+          "quote": "Round C (aligned with CHFA's state credit applications with noncompetitive federal 4 percent Housing Tax Credit) LOIs due June 1, 2027 by 5:00 pm MT - applications due August 2, 2027 by 5:00 pm MT.",
+          "source": "https://doh.colorado.gov/creation-of-supportive-housing-rfa",
+          "checked": "2026-12-16"
+        },
+        {
+          "label": "2027 RFA, Round D",
+          "opens": null,
+          "closes": "2027-11-01T17:00:00-06:00",
+          "loi_due": "2027-10-01T17:00:00-06:00",
+          "quote": "Round D LOIs due October 1, 2027 by 5:00 pm MT - applications due November 1, 2027 by 5:00 pm MT.",
+          "source": "https://doh.colorado.gov/creation-of-supportive-housing-rfa",
+          "checked": "2026-12-16"
         }
       ]
     },
@@ -7407,7 +7429,7 @@
       "affordability_period": "The period stated in the project's recorded covenant or similar agreement; the statute sets no minimum.",
       "eligible_applicants": "Municipalities, counties, cities and city-counties certified by DOLA as Transit Oriented Communities. A pre-application meeting with DOLA is required before the portal opens to the applicant.",
       "eligible_projects": "On-site infrastructure for affordable housing in a Transit or Neighborhood Center, and public infrastructure in or primarily benefiting one. A housing component needs at least 15 dwelling units per acre. A 25% local match is required; administrative costs are not eligible.",
-      "application_cycle": "The pilot round ran October 27 to December 12, 2025. DOLA says a second round will be held in 2027 (no dates yet), with an information session tentatively in fall 2026, and that more funding is not guaranteed.",
+      "application_cycle": "The pilot round ran October 27, 2025 to December 12, 2025. The second and final round opens March 22, 2027 and closes April 26, 2027. Prospective applicants can signal interest through DOLA's short survey; a pre-application meeting with DOLA is required.",
       "key_considerations": [
         "Only a jurisdiction DOLA has certified as a Transit Oriented Community can apply.",
         "The town or county applies; the grant pays for infrastructure, not the housing itself."
@@ -7545,7 +7567,18 @@
           "reason": "The TOCI page and guidelines state no grant performance period."
         }
       ],
-      "last_checked": "2026-10-26"
+      "last_checked": "2026-12-16",
+      "rounds": [
+        {
+          "label": "Second and final round",
+          "opens": "2027-03-22T00:00:00-06:00",
+          "closes": "2027-04-26T23:59:00-06:00",
+          "closes_text": "April 26, 2027 (time not published)",
+          "quote": "The second and final funding round will open for applications on March 22, 2027. The application round will close on April 26, 2027.",
+          "source": "https://dlg.colorado.gov/toci-grant-program",
+          "checked": "2026-12-16"
+        }
+      ]
     },
     {
       "id": "dola-cdbg-public-facilities",

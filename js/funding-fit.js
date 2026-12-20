@@ -68,7 +68,9 @@
       var o = r.opens ? Date.parse(r.opens) : NaN, c = r.closes ? Date.parse(r.closes) : NaN;
       if (r.opens_tentative || (isFinite(o) && o > t)) { if (!next || (isFinite(o) && o < Date.parse(next.opens))) next = r; return; }
       if (isFinite(c) && c <= t) { if (!last || c > Date.parse(last.closes)) last = r; return; }
-      if (isFinite(o) || isFinite(c)) open = r;
+      // Several rounds can be open at once (an RFA lists rounds A to D with LOI dates but no opening dates):
+      // the one in force is the one that closes first.
+      if (isFinite(o) || isFinite(c)) { if (!open || (isFinite(c) && (!open.closes || c < Date.parse(open.closes)))) open = r; }
     });
     if (open) return { status: 'open', round: open };
     if (next) return { status: 'scheduled', round: next };

@@ -27,9 +27,15 @@ const cases = [
   ['prop123-ahff-land-banking', '2026-11-30T16:59:00-07:00', 'open'],
   ['prop123-ahff-land-banking', '2026-11-30T17:00:00-07:00', 'scheduled'],
   ['prop123-ahff-land-banking', '2026-12-31T12:00:00-07:00', 'scheduled'],
-  // January 2027 is named without a day, so the round stays scheduled until a real date is recorded.
+  // The all-projects round: opens 4 Jan 2027, application requests close 29 Jan 2027 at 5 pm MT (page read 18 Dec 2026).
   ['prop123-ahff-land-banking', '2027-01-02T12:00:00-07:00', 'scheduled'],
-  ['prop123-ahff-land-banking', '2027-02-15T12:00:00-07:00', 'scheduled'],
+  ['prop123-ahff-land-banking', '2027-01-04T12:00:00-07:00', 'open'],
+  ['prop123-ahff-land-banking', '2027-01-29T16:59:00-07:00', 'open'],
+  ['prop123-ahff-land-banking', '2027-02-15T12:00:00-07:00', 'closed'],
+  ['dola-toci', '2027-03-21T12:00:00-06:00', 'scheduled'],
+  ['dola-toci', '2027-04-01T12:00:00-06:00', 'open'],
+  ['doh-creation-of-supportive-housing-rfa', '2026-12-20T12:00:00-07:00', 'open'],
+  ['doh-creation-of-supportive-housing-rfa', '2027-11-02T12:00:00-07:00', 'closed'],
   ['prop123-ahff-equity', '2026-11-23T12:00:00-07:00', 'scheduled'],
   ['prop123-ahff-equity', '2026-12-16T16:59:00-07:00', 'open'],
   ['prop123-ahff-equity', '2026-12-16T17:00:00-07:00', 'closed'],
@@ -45,7 +51,7 @@ cases.forEach(([id, when, want]) => {
 
 // The round line says when, in Mountain Time.
 assert.match(F.roundNote(byId('prop123-ahff-land-banking'), at('2026-11-30T09:00:00-07:00')), /close.*Nov.*30.*2026.*MT/i);
-assert.match(F.roundNote(byId('prop123-ahff-land-banking'), at('2026-12-01T09:00:00-07:00')), /opens.*January 2027/i);
+assert.match(F.roundNote(byId('prop123-ahff-land-banking'), at('2026-12-01T09:00:00-07:00')), /opens.*Jan.*4.*2027/i);
 assert.match(F.roundNote(byId('prop123-ahff-lihtc-gap'), at('2026-11-30T09:00:00-07:00')), /closed.*Nov.*10.*2026/i);
 
 // Programs without rounds keep their stored status.
