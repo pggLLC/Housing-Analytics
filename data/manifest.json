@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19T13:53:26.350409Z",
+  "generated": "2026-12-20T01:56:51.298393Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -5064,7 +5064,7 @@
     "data/hna/local-resources.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 145667
+      "bytes": 149647
     },
     "data/hna/local-studies-additions.json": {
       "featureCount": 0,
@@ -5074,7 +5074,7 @@
     "data/hna/local-studies.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 71976
+      "bytes": 75696
     },
     "data/hna/ownership-need.json": {
       "featureCount": 0,
@@ -8974,7 +8974,7 @@
     "data/market/housing_policy_jurisdictions_co.geojson": {
       "featureCount": 336,
       "placeholder": false,
-      "bytes": 1230089
+      "bytes": 1229990
     },
     "data/market/hud_assisted_occupancy_co.json": {
       "featureCount": 0,
@@ -9774,7 +9774,7 @@
     "data/policy/housing-policy-scorecard.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 183208
+      "bytes": 183122
     },
     "data/policy/housing-roll-calls.json": {
       "featureCount": 0,

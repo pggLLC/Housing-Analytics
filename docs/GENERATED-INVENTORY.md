@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-19T11:02:45.008Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-20T01:56:16.629Z. Do not edit by hand.
 
 ---
 
@@ -327,7 +327,7 @@
 | `data/derived/market-analysis/neighborhood_access.json` | 3.87 MB | ✅ | — |
 | `data/derived/market-analysis/site_opportunities.json` | 9.3 KB | ✅ | — |
 | `data/derived/market-analysis/subsidy_layers.json` | 1.8 KB | ✅ | — |
-| `data/discovery-reports/latest.json` | 304.6 KB | ✅ | — |
+| `data/discovery-reports/latest.json` | 305.2 KB | ✅ | — |
 | `data/entitled-land/findings.json` | 2.1 KB | ✅ | — |
 | `data/environmental/epa-superfund-co.json` | 333.4 KB | ✅ | — |
 | `data/fixtures/example-for-sale-broad-income.scenario.json` | 7.0 KB | ✅ | — |
@@ -573,7 +573,7 @@
 | `data/hna/jurisdiction-metrics-digest/0813590.json` | 44.1 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0813845.json` | 45.9 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0814175.json` | 45.1 KB | ✅ | — |
-| `data/hna/jurisdiction-metrics-digest/0814587.json` | 44.1 KB | ✅ | — |
+| `data/hna/jurisdiction-metrics-digest/0814587.json` | 44.2 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0814765.json` | 45.3 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0815165.json` | 44.1 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0815302.json` | 44.0 KB | ✅ | — |
@@ -655,7 +655,7 @@
 | `data/hna/jurisdiction-metrics-digest/0827810.json` | 45.6 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0827865.json` | 45.6 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0827950.json` | 44.1 KB | ✅ | — |
-| `data/hna/jurisdiction-metrics-digest/0827975.json` | 45.5 KB | ✅ | — |
+| `data/hna/jurisdiction-metrics-digest/0827975.json` | 45.6 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0828105.json` | 45.8 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0828250.json` | 44.3 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0828305.json` | 45.7 KB | ✅ | — |
@@ -686,7 +686,7 @@
 | `data/hna/jurisdiction-metrics-digest/0831935.json` | 44.3 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0832155.json` | 45.6 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0832650.json` | 45.4 KB | ✅ | — |
-| `data/hna/jurisdiction-metrics-digest/0833035.json` | 45.5 KB | ✅ | — |
+| `data/hna/jurisdiction-metrics-digest/0833035.json` | 45.6 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0833310.json` | 45.0 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0833420.json` | 44.2 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0833502.json` | 44.1 KB | ✅ | — |
@@ -712,7 +712,7 @@
 | `data/hna/jurisdiction-metrics-digest/0837655.json` | 44.4 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0837820.json` | 45.6 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0837875.json` | 45.6 KB | ✅ | — |
-| `data/hna/jurisdiction-metrics-digest/0838370.json` | 45.6 KB | ✅ | — |
+| `data/hna/jurisdiction-metrics-digest/0838370.json` | 45.5 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0838425.json` | 43.8 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0838480.json` | 44.3 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0838535.json` | 45.4 KB | ✅ | — |
@@ -864,7 +864,7 @@
 | `data/hna/jurisdiction-metrics-digest/0863650.json` | 44.3 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0863705.json` | 44.3 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0864090.json` | 45.4 KB | ✅ | — |
-| `data/hna/jurisdiction-metrics-digest/0864200.json` | 45.4 KB | ✅ | — |
+| `data/hna/jurisdiction-metrics-digest/0864200.json` | 45.5 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0864255.json` | 45.5 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0864870.json` | 44.3 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0864970.json` | 45.5 KB | ✅ | — |
@@ -1105,10 +1105,10 @@
 | `data/hna/local-hna-comparisons.json` | 6.6 KB | ✅ | — |
 | `data/hna/local-notes.json` | 751 B | ✅ | — |
 | `data/hna/local-resources-candidates.json` | 6.5 KB | ✅ | — |
-| `data/hna/local-resources.json` | 142.3 KB | ✅ | — |
+| `data/hna/local-resources.json` | 146.1 KB | ✅ | — |
 | `data/hna/local-studies-additions.json` | 3.6 KB | ✅ | — |
-| `data/hna/local-studies.json` | 70.3 KB | ✅ | — |
-| `data/hna/ownership-need.json` | 798.6 KB | ✅ | — |
+| `data/hna/local-studies.json` | 73.9 KB | ✅ | — |
+| `data/hna/ownership-need.json` | 798.3 KB | ✅ | — |
 | `data/hna/permits.json` | 270.2 KB | ✅ | — |
 | `data/hna/place-chas-coverage-stats.json` | 11.7 KB | ✅ | — |
 | `data/hna/place-chas.json` | 1.28 MB | ✅ | — |
@@ -1120,35 +1120,35 @@
 | `data/hna/place-tract-membership.json` | 416.1 KB | ✅ | — |
 | `data/hna/projections/08.json` | 3.7 KB | ✅ | — |
 | `data/hna/projections/08001.json` | 5.5 KB | ✅ | — |
-| `data/hna/projections/08003.json` | 5.4 KB | ✅ | — |
+| `data/hna/projections/08003.json` | 5.5 KB | ✅ | — |
 | `data/hna/projections/08005.json` | 5.5 KB | ✅ | — |
 | `data/hna/projections/08007.json` | 5.5 KB | ✅ | — |
 | `data/hna/projections/08009.json` | 5.4 KB | ✅ | — |
 | `data/hna/projections/08011.json` | 5.3 KB | ✅ | — |
-| `data/hna/projections/08013.json` | 5.5 KB | ✅ | — |
+| `data/hna/projections/08013.json` | 5.6 KB | ✅ | — |
 | `data/hna/projections/08014.json` | 5.4 KB | ✅ | — |
 | `data/hna/projections/08015.json` | 5.4 KB | ✅ | — |
 | `data/hna/projections/08017.json` | 5.4 KB | ✅ | — |
-| `data/hna/projections/08019.json` | 5.5 KB | ✅ | — |
+| `data/hna/projections/08019.json` | 5.4 KB | ✅ | — |
 | `data/hna/projections/08021.json` | 5.3 KB | ✅ | — |
 | `data/hna/projections/08023.json` | 5.4 KB | ✅ | — |
-| `data/hna/projections/08025.json` | 5.5 KB | ✅ | — |
+| `data/hna/projections/08025.json` | 5.4 KB | ✅ | — |
 | `data/hna/projections/08027.json` | 5.3 KB | ✅ | — |
 | `data/hna/projections/08029.json` | 5.5 KB | ✅ | — |
 | `data/hna/projections/08031.json` | 5.5 KB | ✅ | — |
-| `data/hna/projections/08033.json` | 5.3 KB | ✅ | — |
-| `data/hna/projections/08035.json` | 5.5 KB | ✅ | — |
+| `data/hna/projections/08033.json` | 5.4 KB | ✅ | — |
+| `data/hna/projections/08035.json` | 5.6 KB | ✅ | — |
 | `data/hna/projections/08037.json` | 5.4 KB | ✅ | — |
 | `data/hna/projections/08039.json` | 5.4 KB | ✅ | — |
 | `data/hna/projections/08041.json` | 5.4 KB | ✅ | — |
 | `data/hna/projections/08043.json` | 5.4 KB | ✅ | — |
 | `data/hna/projections/08045.json` | 5.5 KB | ✅ | — |
-| `data/hna/projections/08047.json` | 5.3 KB | ✅ | — |
-| `data/hna/projections/08049.json` | 5.4 KB | ✅ | — |
+| `data/hna/projections/08047.json` | 5.5 KB | ✅ | — |
+| `data/hna/projections/08049.json` | 5.5 KB | ✅ | — |
 | `data/hna/projections/08051.json` | 5.4 KB | ✅ | — |
 | `data/hna/projections/08053.json` | 5.3 KB | ✅ | — |
 | `data/hna/projections/08055.json` | 5.3 KB | ✅ | — |
-| `data/hna/projections/08057.json` | 5.5 KB | ✅ | — |
+| `data/hna/projections/08057.json` | 5.3 KB | ✅ | — |
 | `data/hna/projections/08059.json` | 5.5 KB | ✅ | — |
 | `data/hna/projections/08061.json` | 5.3 KB | ✅ | — |
 | `data/hna/projections/08063.json` | 5.5 KB | ✅ | — |
@@ -1157,13 +1157,13 @@
 | `data/hna/projections/08069.json` | 5.5 KB | ✅ | — |
 | `data/hna/projections/08071.json` | 5.4 KB | ✅ | — |
 | `data/hna/projections/08073.json` | 5.3 KB | ✅ | — |
-| `data/hna/projections/08075.json` | 5.4 KB | ✅ | — |
+| `data/hna/projections/08075.json` | 5.5 KB | ✅ | — |
 | `data/hna/projections/08077.json` | 5.4 KB | ✅ | — |
-| `data/hna/projections/08079.json` | 5.3 KB | ✅ | — |
+| `data/hna/projections/08079.json` | 5.5 KB | ✅ | — |
 | `data/hna/projections/08081.json` | 5.4 KB | ✅ | — |
-| `data/hna/projections/08083.json` | 5.5 KB | ✅ | — |
+| `data/hna/projections/08083.json` | 5.6 KB | ✅ | — |
 | `data/hna/projections/08085.json` | 5.4 KB | ✅ | — |
-| `data/hna/projections/08087.json` | 5.4 KB | ✅ | — |
+| `data/hna/projections/08087.json` | 5.6 KB | ✅ | — |
 | `data/hna/projections/08089.json` | 5.4 KB | ✅ | — |
 | `data/hna/projections/08091.json` | 5.3 KB | ✅ | — |
 | `data/hna/projections/08093.json` | 5.4 KB | ✅ | — |
@@ -1171,14 +1171,14 @@
 | `data/hna/projections/08097.json` | 5.4 KB | ✅ | — |
 | `data/hna/projections/08099.json` | 5.4 KB | ✅ | — |
 | `data/hna/projections/08101.json` | 5.5 KB | ✅ | — |
-| `data/hna/projections/08103.json` | 5.4 KB | ✅ | — |
-| `data/hna/projections/08105.json` | 5.4 KB | ✅ | — |
-| `data/hna/projections/08107.json` | 5.4 KB | ✅ | — |
-| `data/hna/projections/08109.json` | 5.3 KB | ✅ | — |
+| `data/hna/projections/08103.json` | 5.5 KB | ✅ | — |
+| `data/hna/projections/08105.json` | 5.6 KB | ✅ | — |
+| `data/hna/projections/08107.json` | 5.6 KB | ✅ | — |
+| `data/hna/projections/08109.json` | 5.4 KB | ✅ | — |
 | `data/hna/projections/08111.json` | 5.3 KB | ✅ | — |
-| `data/hna/projections/08113.json` | 5.4 KB | ✅ | — |
+| `data/hna/projections/08113.json` | 5.5 KB | ✅ | — |
 | `data/hna/projections/08115.json` | 5.5 KB | ✅ | — |
-| `data/hna/projections/08117.json` | 5.4 KB | ✅ | — |
+| `data/hna/projections/08117.json` | 5.6 KB | ✅ | — |
 | `data/hna/projections/08119.json` | 5.3 KB | ✅ | — |
 | `data/hna/projections/08121.json` | 5.4 KB | ✅ | — |
 | `data/hna/projections/08123.json` | 5.5 KB | ✅ | — |
@@ -1919,7 +1919,7 @@
 | `data/market/walk_bike_map_co.json` | 4.86 MB | ✅ | — |
 | `data/market/walkability_scores_co.json` | 338.1 KB | ✅ | — |
 | `data/market/yardi-matrix-national-multifamily.json` | 3.8 KB | ✅ | — |
-| `data/market/zillow_co_metros.json` | 107.2 KB | ✅ | — |
+| `data/market/zillow_co_metros.json` | 107.7 KB | ✅ | — |
 | `data/market/zoning_compat_index_co.json` | 3.1 KB | ✅ | — |
 | `data/market/zori_rents_co.json` | 23.4 KB | ✅ | — |
 | `data/metadata/rent_burden_sources.json` | 8.3 KB | ✅ | — |
@@ -2070,7 +2070,7 @@
 | `data/policy_briefs_curated.json` | 457.5 KB | ✅ | — |
 | `data/polymarket-curated.json` | 6.1 KB | ✅ | — |
 | `data/polymarket-data.json` | 18.7 KB | ✅ | — |
-| `data/polymarket-history.json` | 288.8 KB | ✅ | — |
+| `data/polymarket-history.json` | 290.8 KB | ✅ | — |
 | `data/processed/rent_burden_crosscheck.json` | 648.2 KB | ✅ | — |
 | `data/provenance/deal-calculator.json` | 3.0 KB | ✅ | — |
 | `data/provenance/hna-scenario-builder.json` | 4.1 KB | ✅ | — |
@@ -2094,7 +2094,7 @@
 
 ## Test Files
 
-821 test files found.
+822 test files found.
 
 | File | Size |
 |------|------|
@@ -2490,6 +2490,7 @@
 | `test/housing-news-leads-with-the-newest.test.mjs` | 24.4 KB |
 | `test/housing-outcome-score-absence.test.js` | 9.4 KB |
 | `test/housing-outcome-score-site-only-label.test.js` | 2.4 KB |
+| `test/housing-scorecard-evidence.test.mjs` | 4.3 KB |
 | `test/housing-type-need-family.test.js` | 4.0 KB |
 | `test/housing-type-need-middle-income.test.js` | 6.0 KB |
 | `test/hub-data-files-ship.test.mjs` | 5.1 KB |
