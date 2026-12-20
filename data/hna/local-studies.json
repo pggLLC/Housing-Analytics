@@ -26,9 +26,9 @@
       "Group role is read from the name by fixed rules (build script ROLE_RULES); unlabelled means no rule matched."
     ],
     "counts": {
-      "documents": 68,
+      "documents": 65,
       "organizations": 159,
-      "geographies_with_a_document": 83
+      "geographies_with_a_document": 85
     }
   },
   "documents": [
@@ -253,31 +253,26 @@
       "id": "roaring-fork-valley-and-colorado-river-valley-regional-housing-needs-a"
     },
     {
-      "kind": "hna",
-      "status": "final",
-      "title": "Eagle County Regional HNA, DOLA-approved 2026-01-14",
-      "date": "2026",
-      "url": "https://dlg.colorado.gov/housing-plans",
-      "source": "town_page",
-      "checked": "2026-10-22",
-      "covers": [
-        "08037"
-      ],
-      "id": "eagle-county-regional-hna-dola-approved-2026-01-14-2026"
-    },
-    {
       "kind": "regional_hna",
       "status": "final",
-      "title": "Eagle County Regional Housing Needs Analysis",
+      "title": "Eagle County Regional Housing Needs Assessment (Economic & Planning Systems)",
+      "client": "Eagle County Housing Partners",
       "date": "2026-01-14",
-      "url": "https://www.avon.org/2382/Housing#docaccess-a177663a8c2d3f397eca9b1979036831907e6ef41ccb4ea5aa15f403cfbd4e4b",
+      "date_note": "DOLA approved it on 14 Jan 2026 (DOLA approved-assessments sheet). The project page says it covers the Eagle River Valley: Avon, Eagle, Gypsum, Minturn, Red Cliff, Vail and unincorporated Eagle County, not Basalt or the Roaring Fork Valley.",
       "dola_approved": "2026-01-14",
-      "source": "dola",
-      "checked": "2026-12-02",
+      "url": "https://www.townofeagle.org/1197/2025-Eagle-County-Regional-Housing-Needs",
       "covers": [
-        "08037"
+        "08037",
+        "0804110",
+        "0822200",
+        "0833695",
+        "0850920",
+        "0863265",
+        "0880040"
       ],
-      "id": "eagle-county-regional-housing-needs-analysis-2026"
+      "source": "town_page",
+      "checked": "2026-12-20",
+      "id": "eagle-county-regional-housing-needs-assessment-economic-planning-syste"
     },
     {
       "kind": "hna",
@@ -307,21 +302,6 @@
         "0816000"
       ],
       "id": "city-of-colorado-springs-and-el-paso-county-regional-housing-needs-ass"
-    },
-    {
-      "kind": "regional_hna",
-      "status": "final",
-      "title": "Eagle County Regional Housing Needs Assessment (EPS; covers Avon, Eagle, Gypsum, Minturn, Red Cliff, Vail, Eagle County; DOLA-approved 2026-01-14)",
-      "date": "2026",
-      "url": "https://www.townofeagle.org/1197/2025-Eagle-County-Regional-Housing-Needs",
-      "source": "town_page",
-      "checked": "2026-10-22",
-      "covers": [
-        "0804110",
-        "0822200",
-        "0833695"
-      ],
-      "id": "eagle-county-regional-housing-needs-assessment-eps-covers-avon-eagle-g"
     },
     {
       "kind": "regional_hna",
@@ -964,19 +944,6 @@
       "id": "vail-housing-2027-strategic-plan-2018",
       "checked": null,
       "checked_note": "Link carried over from the local resources file; page not re-read yet."
-    },
-    {
-      "kind": "regional_hna",
-      "status": "final",
-      "title": "Eagle County Regional Housing Needs Analysis, DOLA-approved 2026-01-14 (posted on avon.org; town list not verified)",
-      "date": "2026",
-      "url": "https://www.avon.org/2382/Housing",
-      "source": "town_page",
-      "checked": "2026-10-22",
-      "covers": [
-        "0880040"
-      ],
-      "id": "eagle-county-regional-housing-needs-analysis-dola-approved-2026-01-14-"
     },
     {
       "kind": "hna",
