@@ -462,7 +462,10 @@ OFF_TOPIC_RE = re.compile(
 # abandoned building". On their own they do not outweigh an off-topic word.
 WEAK_HOUSING_RE = re.compile(
     r'(?:construct\w*|develop\w*|land|lots?|parcels?|permit\w*|buildings?|shelters?|propert(?:y|ies)|water|'
-    r'sewer|infrastructure|grants?|growth|bonds?|neighborhoods?|workforce|groundbreaking|annex\w*)', re.I)
+    r'sewer|infrastructure|grants?|growth|bonds?|neighborhoods?|workforce|groundbreaking|annex\w*|'
+    # "Education Tax Credit", "Scholarship Tax Credit" (Governor's newsroom, 18 Dec 2026, audit CP-P002):
+    # a tax credit is housing only beside a housing word ("Housing Tax Credit", "LIHTC", "CHFA").
+    r'tax credits?)', re.I)
 # A crime or fire story is not housing news because it happened at an
 # apartment ("Man arrested on suspicion of setting fires near Pueblo
 # apartments", paul 2026-10-22). Only a housing-policy word keeps one:
@@ -1055,6 +1058,8 @@ def with_agency_releases(stories: list[dict], geos: dict, prior: dict | None) ->
             if st['source'] != first['source'] and all(x['source'] != st['source'] for x in first['also']):
                 first['also'].append({'source': st['source'], 'link': st['link'], 'date': st['date']})
             by_link.add(_link_key(st['link']))
+            continue
+        if not says_housing(st['title']):  # the same headline rule as the Today box (audit CP-P002)
             continue
         places, _ = find_places(st['title'], geos, st['source'], True)
         st['places'] = [{'geoid': g['geoid'], 'name': g['name'], 'type': g['type']} for g in places]
