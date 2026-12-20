@@ -138,7 +138,7 @@
         </p>
         <p class="mx-byline">
           <span>Paul Glasgow &mdash; <a href="https://pggllc.org">pggLLC</a>, working with AI</span>
-          <span>Constants extracted from source at commit <code data-figure="methods.extracted_at_commit">b8b0e01182</code></span>
+          <span>Constants extracted from source at commit <code data-figure="methods.extracted_at_commit">064bb48c58</code></span>
           <span>Companion to the <a href="working-paper.html">working paper</a></span>
           <span>COHO Analytics, by pggLLC; <a href="about.html#who-built-coho">who we are and any conflicts</a></span>
           <span>Every section last read against its code on <time data-spec-reviewed>2026-10-10</time></span>
@@ -223,6 +223,7 @@
           <li><a href="#m-footprint">How the site is built, and its environmental footprint</a></li>
           <li><a href="#m-conventions">Site-wide conventions and core sources</a></li>
           <li><a href="#m-capture">Capture rate: one definition, named counts</a></li>
+          <li><a href="#m-screen-cuts">The rental and ownership screen: its cut points</a></li>
           <li><a href="#m-need-demand">Homes needed, market demand and what gets built</a></li>
         </ol>
       </nav>
@@ -313,7 +314,7 @@
           <p>
             The first commit is dated <strong data-figure="repo.first_commit">2026-02-20</strong>. By
             <strong data-figure="repo.last_commit">2026-12-20</strong> the repository held
-            <strong><span data-figure="repo.total_commits" data-figure-format="comma">11,205</span></strong>
+            <strong><span data-figure="repo.total_commits" data-figure-format="comma">11,208</span></strong>
             commits. Commits per month:
           </p>
           <figure>
@@ -329,7 +330,7 @@
         <div class="wp-bar-row"><span>2026-09</span><span class="wp-bar-track"><span class="wp-bar-fill" style="width:91.4%"></span></span><span class="v">1,429</span></div>
         <div class="wp-bar-row"><span>2026-10</span><span class="wp-bar-track"><span class="wp-bar-fill" style="width:100%"></span></span><span class="v">1,563</span></div>
         <div class="wp-bar-row"><span>2026-11</span><span class="wp-bar-track"><span class="wp-bar-fill" style="width:82.4%"></span></span><span class="v">1,288</span></div>
-        <div class="wp-bar-row"><span>2026-12</span><span class="wp-bar-track"><span class="wp-bar-fill" style="width:51.2%"></span></span><span class="v">800</span></div>
+        <div class="wp-bar-row"><span>2026-12</span><span class="wp-bar-track"><span class="wp-bar-fill" style="width:51.4%"></span></span><span class="v">803</span></div>
           </div>
             <figcaption>Commits per month on <code>origin/main</code>. The last month
               (<span data-figure="repo.partial_month">2026-12</span>) is partial.</figcaption>
@@ -354,9 +355,9 @@
           </div>
           <p>
             <strong>What a team would bill to rebuild it.</strong> The scope is
-            <span data-figure="scope.hand_written_lines" data-figure-format="comma">486,234</span>
+            <span data-figure="scope.hand_written_lines" data-figure-format="comma">486,321</span>
             hand-written lines (not counting
-            <span data-figure="scope.generated_place_page_lines" data-figure-format="comma">287,035</span>
+            <span data-figure="scope.generated_place_page_lines" data-figure-format="comma">290,374</span>
             generated lines of place pages), <span data-figure="scope.top_level_pages">84</span> pages of
             which <span data-figure="scope.substantial_tools">19</span> are substantial tools, and
             <span data-figure="scope.declared_data_sources">95</span> declared data sources. Summed by
@@ -458,6 +459,7 @@
           <p><strong>Ranking Logic:</strong> Sorted descending by selected metric; ties follow stable sort / alphabetical where applicable.</p>
           <p><strong>Index Series:</strong> CPI and PPI are index levels, not dollar amounts. Changes are computed directly on index levels.</p>
           <p><strong>Units &amp; Scaling:</strong> Charts show native units — SAAR (seasonally adjusted annual rate), percentage points, index levels, or dollars — as labeled on each chart.</p>
+          <p id="m-sdo-revision"><strong>Household forecasts (State Demography Office):</strong> county household counts and forecasts come from the Colorado State Demography Office (SDO), <a href="https://demography.dola.colorado.gov/assets/html/sdodata.html" target="_blank" rel="noopener">County Household Estimates and Forecasts, Vintage 2025</a>. Two changes in December 2026: on 12 December SDO re-posted this file with revised figures under the same &ldquo;Prepared October 2026&rdquo; label (statewide 2026 households about 58,700 lower, 2.4%, with every county and years back to 2020 revised), and the site&rsquo;s estimates, need counts and town figures were rebuilt on it by 15 December. On 18 December the site switched to one household series: every year is SDO&rsquo;s own count from that file, so a county no longer shows two different 2026 figures. Year-to-year change is SDO&rsquo;s forecast either way, so need figures did not move with that second change. Years after SDO&rsquo;s last estimate year are SDO&rsquo;s forecast, not one CoHO makes.</p>
           <p><strong>Maps:</strong> Maps are rendered with Leaflet; basemap tiles may be sourced from OpenStreetMap contributors (per tile provider attribution).</p>
           <h3 id="m-sources">12.3 &middot; Core sources</h3>
         <h4>Economy &amp; Inflation</h4>
@@ -534,16 +536,46 @@
         </div>
       </section>
 
+      <section aria-labelledby="m-screen-cuts">
+        <h2 id="m-screen-cuts"><span class="num">14</span> The rental and ownership screen: its cut points</h2>
+        <div class="col">
+          <p><strong>What it is.</strong> The &ldquo;Affordable ownership need&rdquo; section on each town and county page reads three tiers from HUD CHAS counts: rental pressure, ownership pressure and shared-equity fit. Each measure below is scored 0 to 3 by how many of its three cut points it passes. A tier&rsquo;s measures are averaged: 2.5 or more reads Very High, 1.75 High, 0.75 Moderate, below that Low. Fit then moves with the typical home price: priced beyond 100% AMI adds 0.75 to its score, within reach at 80% AMI caps it at Moderate. The code is <code>js/hna/hna-ownership-need.js</code> (<code>CONSTANTS</code>).</p>
+          <p><strong>Where the cut points come from.</strong> They are CoHO&rsquo;s own screening lines, not a CHFA, HUD or DOLA standard, and no published source sets them. Only the crowding cuts are tied to a stated figure: one, one and a half and two times Colorado&rsquo;s rate of homes with more than one person per room (2.4%, ACS 2020&ndash;2024). Read every tier as a screen for where to look, not a finding, and check a place that sits close to a cut. Under 50 households in a tenure, that side gets no tier.</p>
+        </div>
+        <div class="mx-scroll">
+          <table data-no-source="definition: CoHO's own screening cut points, js/hna/hna-ownership-need.js CONSTANTS">
+            <caption>Table 5 &middot; The screen&rsquo;s cut points (a measure passing all three scores 3)</caption>
+            <thead>
+              <tr><th scope="col">Tier</th><th scope="col">Measure</th><th scope="col">Cut points</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Rental pressure</td><td>Renter households paying more than 30% of income</td><td>35%, 42%, 47%</td></tr>
+              <tr><td>Rental pressure</td><td>Renter households paying more than 50% of income</td><td>15%, 21%, 24%</td></tr>
+              <tr><td>Rental pressure</td><td>Renters as a share of all households (or crowding, whichever reads higher)</td><td>24%, 28%, 32% (crowding 2.4%, 3.6%, 4.8%)</td></tr>
+              <tr><td>Ownership pressure</td><td>Owner households paying more than 30% of income</td><td>19%, 21%, 25%</td></tr>
+              <tr><td>Ownership pressure</td><td>Owner households paying more than 50% of income</td><td>8%, 9%, 10%</td></tr>
+              <tr><td>Ownership pressure</td><td>Owners at 51&ndash;100% of area median income paying more than 30%</td><td>18%, 29%, 36%</td></tr>
+              <tr><td>Shared-equity fit</td><td>Renter households at 51&ndash;100% of area median income</td><td>200, 500, 1,400 households</td></tr>
+              <tr><td>Shared-equity fit</td><td>Those renters as a share of all renters</td><td>30%, 33%, 36%</td></tr>
+              <tr><td>Deep need</td><td>Renters at or below 30% of area median income paying more than half their income</td><td>57% of them, at least 150 households, and at least 3% of all households (all three)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="col">
+          <p><strong>How the reading is chosen.</strong> High rental and high ownership pressure reads a rental and ownership mix; high rental pressure with low fit reads rental priority; then deep need; then high ownership pressure with moderate fit or more reads ownership-supportive. A place that passes the deep need test under another reading says so in its detail line.</p>
+        </div>
+      </section>
+
       <!-- Need-vs-market audit F8 (paul card 20 Dec 2026, "Fixes now, new parts in redesign"): the public page explained
            capture in full but not the need count, so a visitor could not tell the two apart. -->
       <section aria-labelledby="m-need-demand">
-        <h2 id="m-need-demand"><span class="num">14</span> Homes needed, market demand and what gets built</h2>
+        <h2 id="m-need-demand"><span class="num">15</span> Homes needed, market demand and what gets built</h2>
         <div class="col">
           <p><strong>Three questions, three numbers.</strong> A place&rsquo;s pages answer three different questions, and their numbers are not meant to agree. <em>Homes needed</em> asks how many homes the place should add. <em>Market demand</em> asks whether one project could fill its homes today. <em>What gets built</em> asks how many homes are actually being permitted. A small town can need more than a hundred homes over ten years while fewer than a hundred renters qualify for one project at one rent level today, and both figures are right.</p>
         </div>
         <div class="mx-scroll">
           <table>
-            <caption>Table 5 &middot; The three kinds of figure on a place&rsquo;s pages</caption>
+            <caption>Table 6 &middot; The three kinds of figure on a place&rsquo;s pages</caption>
             <thead>
               <tr><th scope="col">Figure</th><th scope="col">Question</th><th scope="col">Who it counts</th><th scope="col">Years</th><th scope="col">Where</th></tr>
             </thead>
