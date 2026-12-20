@@ -44,7 +44,7 @@ const drawsHeader = (html) => /<header class="site-header">|src="\/?js\/navigati
     // A breadcrumb, not a step bar (audit CP-P005): the hub's own markup, its menu named in hub/nav.js's words, its last
     // item the page's own title, and every link a page the build serves.
     const crumbs = (/<nav class="crumbs" aria-label="Breadcrumb">([\s\S]*?)<\/nav>/.exec(html) || [])[1];
-    const items = crumbs ? [...crumbs.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => m[1].replace(/<[^>]+>/g, '')) : [];
+    const items = crumbs ? [...crumbs.matchAll(/<li>(?:<a [^>]*>|<span [^>]*>)([^<]*)<\/(?:a|span)><\/li>/g)].map((m) => m[1]) : [];
     const links = crumbs ? [...crumbs.matchAll(/href="\/([^"#]*)/g)].map((m) => m[1] || 'index.html') : [];
     const h1 = (/<h1>([^<]*)<\/h1>/.exec(html) || [])[1];
     ok(crumbs && one(/class="crumbs"/g) && !/<[a-z]+[^>]*class="[^"]*\b(ma-step-bar|step-bar)\b/.test(html) && items[0] === 'Home' &&
