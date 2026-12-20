@@ -52,6 +52,14 @@ cases.forEach(([id, when, want]) => {
 // The round line says when, in Mountain Time.
 assert.match(F.roundNote(byId('prop123-ahff-land-banking'), at('2026-11-30T09:00:00-07:00')), /close.*Nov.*30.*2026.*MT/i);
 assert.match(F.roundNote(byId('prop123-ahff-land-banking'), at('2026-12-01T09:00:00-07:00')), /opens.*Jan.*4.*2027/i);
+// Codex #3437: Land Banking's 29 Jan date ends application requests, not submissions; TOCI publishes no closing time.
+const lbJan = F.roundNote(byId('prop123-ahff-land-banking'), at('2027-01-10T09:00:00-07:00'));
+assert.match(lbJan, /requests for an application close January 29, 2027 at 5:00 PM MT\. Applications and due diligence materials are then due no later than March 15, 2027\./, lbJan);
+const lbFeb = F.roundNote(byId('prop123-ahff-land-banking'), at('2027-02-10T09:00:00-07:00'));
+assert.match(lbFeb, /requests for an application closed January 29, 2027.*March 15, 2027/, lbFeb);
+const toci = F.roundNote(byId('dola-toci'), at('2027-04-01T09:00:00-06:00'));
+assert.match(toci, /applications close April 26, 2027 \(time not published\)\./, toci);
+assert(!/11:59/.test(toci), 'no invented closing time: ' + toci);
 assert.match(F.roundNote(byId('prop123-ahff-lihtc-gap'), at('2026-11-30T09:00:00-07:00')), /closed.*Nov.*10.*2026/i);
 
 // Programs without rounds keep their stored status.
