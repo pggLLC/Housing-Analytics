@@ -1,0 +1,34 @@
+{
+ "meta": {
+  "description": "Awards an agency's annual report prints that its award report does not list yet, read by a person from the report. scripts/funding/build_funding_awards.py adds each one to the ledger only while no parsed award report carries the same program, year and project, and only if the parsed and added awards for that program and year add up to the total the annual report states. Each report is pinned to its sha256 so a re-published report is read again.",
+  "reviewed_by": "pggLLC COHO data review"
+ },
+ "reports": [
+  {
+   "file": "2026-MIHTC-YE-Report-Letter.pdf",
+   "url": "https://www.chfainfo.com/getContentAsset/6bd47a48-0400-487b-a218-252fefba52de/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2026-MIHTC-YE-Report-Letter.pdf",
+   "title": "CHFA, Middle-income Housing Tax Credit 2026 Annual Report (31 December 2026)",
+   "sha256": "37e00870246b11fb0d8bb503423be29b4f4285dde877d1b3baa7b2d326f242c5",
+   "reviewed_at": "2026-12-20",
+   "agency": "CHFA",
+   "program": "MIHTC",
+   "year": 2026,
+   "stated_total": {"mihtc_credit": 4540000, "awards": 2},
+   "stated_quote": "\"CHFA awarded $4,540,000 in MIHTC to two developments to support the construction of 171 units\"",
+   "why": "CHFA's 2026 MIHTC award report (2026-MIHTC-Award-Report.pdf) lists Lumberyard Apartments only; the annual report lists Ingraham Wright as the second 2026 award.",
+   "awards": [
+    {
+     "name": "Ingraham Wright",
+     "sponsor": "Archway Investment Corporation",
+     "location": "Pueblo",
+     "county_fips": "08101",
+     "total_units": 53,
+     "restricted_units": 53,
+     "mihtc_credit": 1650000,
+     "detail": "53 @ 80% AMI",
+     "quote": "Ingraham Wright, Pueblo, Pueblo County; Developer | Archway Investment Corporation; 53 units: 39 One-bedroom; 14 Two-bedroom; 53 @ 80% AMI; MIHTC Amount Awarded: $1,650,000"
+    }
+   ]
+  }
+ ]
+}

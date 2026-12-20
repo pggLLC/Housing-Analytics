@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-12-10T20:40:30Z",
+  "generated_at": "2026-12-20T16:42:14Z",
   "generator": "scripts/funding/build_lihtc_applications.py",
   "source": "https://www.chfainfo.com/rental-housing/housing-credit/awards",
   "first_year": 2023,
@@ -1425,8 +1425,15 @@
    "source_file": "CHFA-Rolling-MIHTC-LOI-and-Applicant-Report.pdf",
    "source_url": "https://www.chfainfo.com/getContentAsset/86a9169d-7951-4ffc-a9aa-b984d7833805/50c2bc4c-a8ff-46ba-95c2-0e74752d147f/CHFA-Rolling-MIHTC-LOI-and-Applicant-Report.pdf",
    "source_as_of": "2026-10-13",
-   "outcome": "letter_of_intent",
-   "outcome_detail": "Letter of intent on CHFA's rolling list; no application yet"
+   "outcome": "awarded",
+   "outcome_detail": "On CHFA's annual report 2026-MIHTC-YE-Report-Letter.pdf (2026)",
+   "award": {
+    "name": "Ingraham Wright",
+    "year": 2026,
+    "round": null,
+    "program": "MIHTC",
+    "source_url": "https://www.chfainfo.com/getContentAsset/6bd47a48-0400-487b-a218-252fefba52de/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2026-MIHTC-YE-Report-Letter.pdf"
+   }
   },
   {
    "year": 2026,

@@ -1,9 +1,9 @@
 {
   "meta": {
     "generator": "scripts/funding/build_award_rows.py",
-    "ledger_generated_at": "2026-11-17T04:20:50Z",
+    "ledger_generated_at": "2026-12-20T16:39:56Z",
     "method": "Each award PDF read as tables with pdfplumber; each ledger award matched to the printed row that carries both its amount and its unit count. Contact columns are never read. The quote is the row as printed, heading by heading.",
-    "rows": 467,
+    "rows": 468,
     "unmatched": 0,
     "sponsors_from_applications": 2
   },
@@ -2290,6 +2290,15 @@
       "sponsor_heading": "Sponsor",
       "location": "Aspen",
       "quote": "Type: I/F, N; Name: Lumberyard Apartments; Address: 300 Woodward Lane; City: Aspen; County: Pitkin; Total Units: 173; Total MIHTC Units: 118; MIHTC Amount Requested: $2,890,000; Sponsor: Gorman & Company"
+    },
+    {
+      "key": "2026-MIHTC-YE-Report-Letter.pdf|1650000|53#1",
+      "source_file": "2026-MIHTC-YE-Report-Letter.pdf",
+      "name": "Ingraham Wright",
+      "sponsor": "Archway Investment Corporation",
+      "sponsor_heading": "Developer",
+      "location": "Pueblo",
+      "quote": "As printed in the annual report: Ingraham Wright, Pueblo, Pueblo County; Developer | Archway Investment Corporation; 53 units: 39 One-bedroom; 14 Two-bedroom; 53 @ 80% AMI; MIHTC Amount Awarded: $1,650,000"
     },
     {
       "key": "2026-Round-One-Housing-Tax-Credit-Award-Report.pdf|1613506|50#1",

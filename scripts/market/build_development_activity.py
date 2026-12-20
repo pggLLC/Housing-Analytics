@@ -357,8 +357,10 @@ def ev(stage: str, year, agency: str, program: str, source_url: str | None, quot
     return e
 
 
+# a heading ends at a colon ("Sponsor: X") or, as CHFA's annual reports print
+# it, a pipe ("Developer | X")
 SPONSOR_FIELD = re.compile(
-    r'\s*[^:;]*\b(sponsor|owner|developer|contact|e-?mail|phone|grantee|borrower|applicant|partner)\w*[^:;]*:', re.I)
+    r'\s*[^:;|]*\b(sponsor|owner|developer|contact|e-?mail|phone|grantee|borrower|applicant|partner)\w*[^:;|]*[:|]', re.I)
 
 
 CONTACT = re.compile(r'[\w.+-]+@[\w-]+(\.[\w-]+)+|\(?\b\d{3}\)?[-. ]\d{3}[-. ]\d{4}\b')
