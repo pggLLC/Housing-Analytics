@@ -571,6 +571,9 @@ output[id$="-v"], .stress-slider output { font-variant-numeric: tabular-nums; fo
 .tc-check { display: inline-flex; gap: .4rem; align-items: center; font-weight: 600; }
 .tc-check input { width: 1.2rem; height: 1.2rem; }
 .tc-table-wrap { max-width: 100%; overflow-x: auto; }
+/* Every hub table wrapper scrolls inside its own box on a phone, so an opened fold never widens the page
+   (Market check at 390: the HUD-assisted properties table made the page 587px wide). */
+.table-wrap { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 @media (max-width: 40rem) {
   .tc-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .tc-table table, .tc-table tbody, .tc-table tr, .tc-table td { display: block; width: 100%; }
