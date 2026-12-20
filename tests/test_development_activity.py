@@ -827,3 +827,12 @@ def test_an_application_with_an_unknown_county_in_a_county_spanning_city_stays_u
     for key in unknown:
         if key in rows:
             assert rows[key]['county_fips'] is None, key
+
+
+def test_strip_sponsor_removes_a_pipe_heading():
+    # CHFA's MIHTC annual report prints "Developer | <company>"
+    q = ('As printed in the annual report: Ingraham Wright, Pueblo, Pueblo County; '
+         'Developer | Archway Investment Corporation; 53 units: 39 One-bedroom; 14 Two-bedroom')
+    out = dev.strip_sponsor(q)
+    assert 'Archway' not in out and 'Developer' not in out
+    assert out.startswith('As printed in the annual report: Ingraham Wright') and '53 units' in out
