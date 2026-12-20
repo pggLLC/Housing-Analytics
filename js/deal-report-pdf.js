@@ -553,8 +553,20 @@
       if (note && oneLine(note.textContent)) w.para(clean(oneLine(note.textContent)), 8, 'normal', [80, 80, 80], 0, 4);
     }
 
+    // How the price is figured, from the report record (audit CX-49), so the price can be checked by hand.
+    var op = s.snapshot && s.snapshot.reportMeta && s.snapshot.reportMeta.ownershipPrice;
+    var opLines = op && global.DealCalculatorReportMeta && global.DealCalculatorReportMeta.ownershipPriceLines ? global.DealCalculatorReportMeta.ownershipPriceLines(op) : [];
+    if (opLines.length) {
+      w.heading('How the buyer’s price is figured', 2);
+      w.kv(opLines.map(function (l) { var i = l.indexOf(': '); return i > 0 ? [clean(l.slice(0, i)), clean(l.slice(i + 2))] : [clean(l), '']; }));
+    }
+
     var groups = (r.budget && r.budget.groups) || {};
     var labels = (global.DealCostBasis && global.DealCostBasis.GROUPS) || [];
+    if (r.budget && r.budget.reason) {
+      w.heading('Development cost', 2);
+      w.para(clean('Every result uses the total development cost, ' + money(r.tdc) + '. ' + r.budget.reason + ' The itemized lines in the appendix are not used.'), 9, 'normal', null, 0, 4);
+    }
     var uses = labels.filter(function (g) { return num(groups[g.id]) && groups[g.id] > 0; }).map(function (g) { return [g.label, money(groups[g.id])]; });
     if (uses.length) {
       w.heading('Development cost', 2);

@@ -299,9 +299,11 @@
              this Deal Calc scenario URL so the reader can drill back in. -->
         <button id="dc-share-ic" type="button"
                 style="padding:6px 12px;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:var(--radius-sm);font-weight:600;font-size:.84rem;cursor:pointer;min-height:36px;">
-          📑 Open IC Summary →
+          <span data-dc-mode="rental">📑 Open IC Summary →</span><span data-dc-mode="ownership" hidden>📑 Rental tax credit summary for this place →</span>
         </button>
       </div>
+      <!-- Audit CX-52: the summary is the place's rental tax credit report; it does not show a for-sale case. -->
+      <p data-dc-mode="ownership" hidden style="margin:.25rem 0 0;font-size:.84rem;color:var(--muted);text-align:right;">The summary covers rental tax credit context for this place. It does not show this for-sale case: its price, cost and gap stay on this page and in the PDF and deal file.</p>
       <p data-dc-mode="ownership" hidden><a href="for-sale-market-study.html">Full for-sale market study (members)</a> &middot; <a id="dc-shared-equity-brief" href="research-brief.html?id=shared-equity-for-sale-rental-2026">Shared equity brief</a></p>
       <div id="dealCalcMount"></div>
       <!-- The market test (workbook piece 7): capture by tier and bedroom from the saved market check for this place.
