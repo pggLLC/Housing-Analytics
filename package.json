@@ -671,7 +671,7 @@
     "test:capitol-money-ledger": "node test/capitol-money-ledger.test.mjs"
   },
   "dependencies": {
-    "jsdom": "^31.0.1"
+    "jsdom": "^31.2.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.0",
