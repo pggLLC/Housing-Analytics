@@ -150,7 +150,8 @@
 
   // Supply: tax credit properties in the county, and this year's awards there.
   function supplyPart(s) {
-    var proxy = { level: 'county-proxy', countyName: s.countyName };
+    // A county's own figures are not a proxy for it (audit CP-07: Hinsdale County was called a proxy for itself).
+    var proxy = s.isCounty ? { level: 'county' } : { level: 'county-proxy', countyName: s.countyName };
     // Both 2026 rounds: the CHFA list carries neither yet (paul, 18 Nov 2026: add Round Two "where it should be")
     var rounds = [s.x.roundOne, s.x.roundTwo].filter(function (b) { return b && b.awards; });
     var r1 = [].concat.apply([], rounds.map(function (b) { return b.awards.filter(function (a) { return a.county_fips === s.fips; }).map(function (a) { return Object.assign({ round: b.metadata.round }, a); }); }));
@@ -211,10 +212,11 @@
           'The rate below counts every qualified renter in the county, so it only holds if the project draws from across ' + esc(s.countyName) + '. A market study would draw a smaller market area. We flag places under 5% of the county’s renters; that cut-off is our judgement, not a CHFA rule.</p>';
       }
     }
-    var html = form + smallNote + '<figure class="viz cap-figure"><figcaption><strong>Capture rate</strong>' + Pl.scope({ level: 'county-proxy', countyName: s.countyName }) + '</figcaption>' +
+    var html = form + smallNote + '<figure class="viz cap-figure"><figcaption><strong>Capture rate</strong>' + Pl.scope(s.isCounty ? { level: 'county' } : { level: 'county-proxy', countyName: s.countyName }) + '</figcaption>' +
       '<p class="viz-answer">' + esc(answer) + '</p>' +
-      meter('Capture rate, this project', capture, num(units) + ' homes \u00f7 ' + num(q.value) + ' renter households who qualify for a ' + tier + '% AMI home.') +
+      meter('Capture rate, this project', capture, num(units) + ' homes \u00f7 ' + num(q.value) + ' renter households who qualify for a ' + tier + '% AMI home, counted on Census ACS 2020\u20132024 renters as published.') +
       (pen != null ? meter('Penetration, all tax credit homes', pen, '(' + num(existing) + ' existing + ' + num(units) + ' proposed) \u00f7 ' + num(pool.value) + ' renter households who qualify at 20 to 80% AMI.') : '') +
+      '<p class="note">Which renters: this county-wide rate counts renter households as the Census published them (ACS 2020\u20132024).' + (global.LabTractCapture ? ' The market area figures above, and the whole-county view under Who could rent here, count renters as of 2026 (the 2026 estimate), so their rates differ a little from this one.' : '') + '</p>' +
       '<p class="note">The marked line is 85%: CHFA\u2019s 2027\u201328 QAP (adopted October 2026) will not accept a rate above it without more demand data. The 2025\u201326 QAP sets no number. Qualified renters follow CHFA\u2019s Market Study Guide: income at or under the limit, rent no more than 40% of income, 1 to 3 bedroom household sizes.</p>' +
       '<p class="metric-source">' + Pl.srcLine([[(src.chas ? src.chas.name : 'HUD CHAS 2019\u20132023'), src.chas && src.chas.url], [(src.pums ? src.pums.name : 'Census ACS PUMS'), src.pums && src.pums.url], ['CHFA 2026 rent limits', LINKS.chfa], ['CHFA Housing Tax Credit property list', s.d.lihtc.source]]) + '</p></figure>';
     return { html: html, capture: capture, penetration: pen, qualified: q.value, pool: pool.value, small: !!smallNote };
@@ -230,6 +232,18 @@
     Shell.render();
   });
 
+  // The project set under Capture rate goes on to the Deal calculator with the place (audit CP-J05, paul's pick
+  // 17 Dec 2026). Kept for this place in this tab only (sessionStorage, never in a copied link); site/deal-quick.js
+  // reads it, starts its mix from it and says so, with a way back to its own starting mix. The record is rewritten only
+  // when the homes or the level change, so a mix set aside in the calculator stays set aside.
+  var MARKET_KEY = 'coho-market-scenario-v1';
+  function keepScenario(g, u, t) {
+    try {
+      var o = JSON.parse(global.sessionStorage.getItem(MARKET_KEY) || 'null');
+      if (o && o.g === g && +o.u === u && +o.t === t) return;
+      global.sessionStorage.setItem(MARKET_KEY, JSON.stringify({ v: 1, g: g, u: u, t: t, at: Date.now() }));
+    } catch (e) { /* storage off: the calculator opens on its starting mix, as before */ }
+  }
   function market(params) {
     var g = params.get('g');
     // A site first (paul, 15 Nov 2026: "Market check should allow a site (address)"), then a whole town or county.
@@ -252,6 +266,7 @@
     var rent = rentPart(s), supply = supplyPart(s);
     var units = Math.max(1, Math.min(1000, Math.round(+params.get('u')) || 60)), tier = CAP_TIERS.indexOf(+params.get('t')) > -1 ? +params.get('t') : 60;
     var cap = capturePart(s, units, tier);
+    if (params.get('u') || params.get('t')) keepScenario(g, units, tier);
     // With a site, the page answers for the site's market area first: the census tracts suggested round it (or as
     // set on the map), counted by the same engine in site/tract-capture.js. Town and county figures follow.
     var site = shownSite(params), lead = !!(site && global.LabTractCapture), centre = !!(site && site.centre);

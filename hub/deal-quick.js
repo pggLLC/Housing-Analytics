@@ -597,6 +597,10 @@
     return { kind: 'rental', hash: withPlace(rentalParams(inputs, q)), blocked: null };
   }
   // The full calculator, on this page's place and carrying the estimate. base defaults to the live page.
+  // The full pro forma, on this site's own calculator (deal-tool.js uses the same address for its Next button).
+  function nextLink(cls, words) {
+    return handoff().blocked ? '' : '<a class="' + cls + '" href="' + esc(fullTool((global.LAB_LIVE != null ? global.LAB_LIVE : 'https://cohoanalytics.com/') + 'deal-calculator.html')) + '">' + esc(words) + '</a>';
+  }
   function fullTool(base) {
     var p = pagePlace(), h = handoff();
     return (base || LIVE_TOOL) + (p ? '?geoid=' + p : '') + (h.hash ? '#' + h.hash : '');
@@ -618,7 +622,7 @@
       // another place's page (which does not redraw the estimate), the boxes still hold the old place (Codex, #2949).
       if (followed === null) return; // the boxes were never set from a place: nothing to bring back
       var S = global.LabDealQuickSale;
-      global.sessionStorage.setItem(KEEP, JSON.stringify({ v: 1, place: followed || '', kind: kind, q: q, sale: S && S.state ? S.state() : null }));
+      global.sessionStorage.setItem(KEEP, JSON.stringify({ v: 1, place: followed || '', kind: kind, q: q, sale: S && S.state ? S.state() : null, at: Date.now() }));
     } catch (e) { /* storage off or full: Back shows the example, as before */ }
   }
   function unkeep() {
@@ -632,7 +636,41 @@
       kind = o.kind === 'sale' ? 'sale' : 'rental';
       if (o.sale && S && S.state) Object.assign(S.state(), o.sale);
       followed = pagePlace(); // the boxes already hold this place: do not reset them to it
+      keptAt = Number(o.at) || 0;
     } catch (e) { /* unreadable: start from the example */ }
+  }
+  // The market check's project comes with the place (audit CP-J05, paul's pick 17 Dec 2026: "carry homes and income
+  // level across, with a visible 'from your market check' line and an undo"). site/market.js keeps the homes and the
+  // income level the reader set under Capture rate, for that place, in this tab only (sessionStorage, never in the
+  // address). It replaces only the starting mix: a mix the reader typed, or an estimate brought back from the full
+  // calculator after the market check was run, is never overwritten. Use the starting mix puts the example back and
+  // marks that market check as set aside, so it does not come back on the next visit.
+  var MARKET_KEY = 'coho-market-scenario-v1', keptAt = 0, fromMk = null;
+  function marketScenario(g) {
+    try {
+      var o = JSON.parse(global.sessionStorage.getItem(MARKET_KEY) || 'null');
+      if (!o || o.v !== 1 || o.g !== g || o.undone) return null;
+      var u = Math.round(+o.u), t = +o.t;
+      return u >= 1 && u <= 1000 && TIERS.indexOf(t) > -1 ? { g: o.g, u: u, t: t, at: Number(o.at) || 0 } : null;
+    } catch (e) { return null; }
+  }
+  function mixOf(m) { var o = {}; TIERS.forEach(function (t) { o[t] = t === m.t ? m.u : 0; }); return o; }
+  function sameMix(a) { return TIERS.every(function (t) { return (q.tiers[t] || 0) === (a[t] || 0); }); }
+  function fromMarket() {
+    var g = pagePlace();
+    var m = g ? marketScenario(g) : null;
+    if (m && m.at > keptAt && (!fromMk || m.at > fromMk.at) && (sameMix(START.tiers) || (fromMk && sameMix(mixOf(fromMk))))) {
+      q.tiers = mixOf(m); fromMk = m;
+    }
+    // The line shows while the mix is still the market check's, on its place.
+    return fromMk && fromMk.g === g && sameMix(mixOf(fromMk)) ? fromMk : null;
+  }
+  function undoMarket() {
+    try {
+      var o = JSON.parse(global.sessionStorage.getItem(MARKET_KEY) || 'null');
+      if (o && fromMk && o.g === fromMk.g) { o.undone = true; global.sessionStorage.setItem(MARKET_KEY, JSON.stringify(o)); }
+    } catch (e) { /* storage off: the starting mix still comes back for this visit */ }
+    q.tiers = JSON.parse(JSON.stringify(START.tiers)); fromMk = null;
   }
   if (typeof global.addEventListener === 'function') global.addEventListener('pagehide', function () { if (kept) keep(); });
   function follow() {
@@ -847,7 +885,10 @@
     live = '<p class="quick-live"><span class="quick-live-k">Result so far</span>' +
       [['Funding gap', r.gap], ['Federal credit equity', r.equity], ['First mortgage', r.mortgage]].map(function (x) {
         return '<span><b>' + x[0] + '</b> ' + (known(x[1]) ? esc(money(x[1])) : 'not available') + '</span>';
-      }).join('') + '<button type="button" class="linklike" data-quick-jump="result">Full result ↓</button></p>';
+      }).join('') + '<button type="button" class="linklike" data-quick-jump="result">Full result ↓</button>' +
+      // The way on stays in view while the reader edits (audit CP-J03: the full pro forma's Next sat 2,000 to 4,400px
+      // down the page). The same link as the Next button under the result; none while the estimate cannot go on.
+      nextLink('quick-live-next', 'Full pro forma →') + '</p>';
     return DISCLAIMER + '<p class="quick-back"><button type="button" class="linklike" data-quick-jump="inputs">↑ Back to the inputs</button></p>' +
       '<dl class="quick-out" id="quick-result" tabindex="-1" aria-live="polite">' + cards + '</dl>' + bar + proForma(r, units) + sourcesUses(r, soft) + assumptionsList(r, units) +
       (missing ? '<p class="note">An answer the quick estimate does not ask for, such as floor space when some homes are above the credit limits, goes in the <a href="' + esc(fullTool()) + '">full Deal Calculator ↗</a>.</p>' : '');
@@ -1035,6 +1076,7 @@
     load();
     unkeep();
     follow();
+    var mk = fromMarket();
     var sale = kind === 'sale' && global.LabDealQuickSale;
     var tabs = global.LabDealQuickSale ? global.LabTpl.seg('Kind of deal', [['rental', 'Rental tax credit'], ['sale', 'Homes for sale']].map(function (k) {
       return { label: k[1], attrs: ' data-quick-kind="' + k[0] + '"', current: (sale ? 'sale' : 'rental') === k[0] };
@@ -1075,11 +1117,12 @@
       '<fieldset class="quick-tiers"><legend>Homes by income limit (% of area median income)</legend><div class="tier-grid">' + TIERS.map(function (t) {
         return '<label class="field">' + t + '%<input name="quick:tier:' + t + '" type="number" min="0" step="1" inputmode="numeric" value="' + esc(String(q.tiers[t] || 0)) + '"></label>';
       }).join('') + '</div><p class="note">' + units + ' homes in all.' + (TIERS.every(function (t) { return (q.tiers[t] || 0) === START.tiers[t]; }) ? ' Starting mix, not yours: 15 homes at each of 30, 40, 50 and 60%.' : '') + '</p>' +
+      (mk ? '<p class="callout quick-from-market" data-from-market="' + esc(mk.g) + '"><strong>From your market check:</strong> ' + esc(String(mk.u)) + ' homes at ' + mk.t + '% AMI, as you set them under Capture rate. <button type="button" class="linklike" data-quick-undo-market="1">Use the starting mix instead</button></p>' : '') +
       (TIERS.every(function (t) { return (q.tiers[t] || 0) === START.tiers[t]; }) ? '<details class="quick-help" data-quick-fold="tiers-why"' + (folds['tiers-why'] ? ' open' : '') + '><summary>Why this mix?</summary><p>An even example that meets the federal test every tax credit rental must pass: here every home is at 60% of area median income or less, more than the 40% the usual election requires. The 60 homes match the full Deal Calculator’s starting count. Replace the mix with your plan.</p><p class="quick-help-src">Source: <a href="' + IRC + '">26 U.S.C. 42(g)(1)</a>.</p></details>' : '') +
       help('tiers', 'How many homes rent at each income limit, as a percent of the area’s median income. A home at 60% can only go to a household earning 60% or less, and its rent, with utilities, is capped at 30% of that income. Under the usual election at least 40% of the homes must be at 60% or less.',
         '<a href="' + IRC + '">26 U.S.C. 42(g)(1) and 42(g)(2)(A)</a>.') + '</fieldset>' +
       (q.county ? basicFields(units) + foldedExtras(units) + termsField() : '') + '</form>' +
-      '<div class="quick-res">' + out + '</div></div>' +
+      '<div class="quick-res">' + (nextLink('button-link', 'Next: full pro forma, every line →') ? '<p class="quick-res-next">' + nextLink('button-link', 'Next: full pro forma, every line →') + '</p>' : '') + out + '</div></div>' +
       '<p class="note">Every assumption is listed under Assumptions used. Boost designations are HUD’s ' + esc(String(designations(data, q.county).year || '')) + ' lists.</p></section>';
   }
 
@@ -1131,6 +1174,7 @@
       if (to) { to.scrollIntoView({ block: 'center' }); to.focus({ preventScroll: true }); }
       return;
     }
+    if (ev.target && ev.target.closest && ev.target.closest('[data-quick-undo-market]')) { undoMarket(); Shell.render(); return; }
     var b = ev.target && ev.target.closest && ev.target.closest('[data-quick-reset]');
     if (!b) return;
     if (b.getAttribute('data-quick-reset') === 'fed') q.fedPrice = null; else q.state.price = STATE_PRICE;

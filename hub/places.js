@@ -371,6 +371,14 @@
   // over 100 is not drawn green: priced is not available.
   // want 'story': return the HUD story band the headline tells (ladderWho's st), or null when the page has no HUD
   // story, so the place page can drop the Census shortfall it would otherwise repeat.
+  // The price-only count leaves out homes rented for no cash rent; the matched minimum counts them, as the HNA summary
+  // does (audit CX-58: Hinsdale County read "8 short" here and "no minimum shortfall" on its Housing needs page, with
+  // the 9 no-cash-rent homes named only there). Said beside the price-only count when the two differ.
+  function matchedNote(f, first, short) {
+    var m = first && first.matched, nc = f && f.noCash;
+    if (!(short > 0) || m == null || !(m < short) || !(nc > 0)) return '';
+    return '. Counting the ' + num(nc) + ' homes rented for no cash rent, ' + (m === 0 ? 'the count finds no minimum shortfall, which does not mean no need' : 'at least ' + num(m) + ' short');
+  }
   function ladder(f, hud, want) {
     var steps = (f.bands || []).filter(function (b) { return ['30', '50', '80', '100'].indexOf(String(b.band)) > -1 && b.households > 0 && b.homes != null; });
     if (steps.length < 2) return '';
@@ -388,7 +396,7 @@
     var priced = per(first) + ' homes for every 100 renter households at or below 30% AMI' + (short > 0 ? ', ' + num(short) + ' short' : '');
     var finding = worst ? name + ': about ' + num(worst.short) + ' rental homes short for renters up to ' + worst.band + '% AMI, counting only homes these renters can get (HUD). On price alone, ' + priced + '.'
       : hudRows.length ? name + ': ' + priced + ' on price; HUD finds no shortfall of homes these renters can get, up to ' + hudRows[hudRows.length - 1].band + '% AMI.'
-      : name + ': ' + priced;
+      : name + ': ' + priced + (short > 0 ? ' on price alone' : '') + matchedNote(f, first, short);
     var hv = hud && hud.vintage ? hud.vintage : '';
     var srcs = [['Census ACS 2020–2024', SRC.acsGap], ['HUD FY2026 income limits', SRC.hudIl]].concat(hudRows.length ? [['HUD CHAS ' + hv, SRC.chas]] : []);
     var who = hudRows.length ? ladderWho(steps, hud, hudRows, ok, per, name, f.bands) : null;

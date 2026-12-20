@@ -222,8 +222,10 @@
     };
     var more = picked === 'fund' || picked === 'analyze';
     return '<div class="home-doors home-who"><p class="hd-ask" id="hd-ask">Who it’s for</p><ul class="hw-list" aria-labelledby="hd-ask">' +
-      ['council', 'build', 'operate'].map(row).join('') +
-      '<li class="hh-help"><a href="#/assistance" class="hw-row"' + (picked === 'rent' ? ' aria-current="true"' : '') + '><span><b>Looking for a home?</b><span class="hw-what">Rent help, homebuying help, vouchers · English y español</span></span><span class="hw-go" aria-hidden="true">→</span></a></li></ul>' +
+      // Looking for a home leads the list (audit CP-J06: as the fourth row it sat below the first screen on a phone and
+      // on a 1280x900 desktop). The order on screen is the order in the page, so keyboard and screen reader agree.
+      '<li class="hh-help"><a href="#/assistance" class="hw-row"' + (picked === 'rent' ? ' aria-current="true"' : '') + '><span><b>Looking for a home?</b><span class="hw-what">Rent help, homebuying help, vouchers · English y español</span></span><span class="hw-go" aria-hidden="true">→</span></a></li>' +
+      ['council', 'build', 'operate'].map(row).join('') + '</ul>' +
       '<details class="hw-more"' + (more ? ' open' : '') + '><summary>More roles: funders and investors, researchers and reporters</summary><ul class="hw-list">' + ['fund', 'analyze'].map(row).join('') + '</ul></details>' +
       (d ? '<div class="hd-next"><p class="hd-title">Next steps for you</p>' + doorLinks(d, g) + '</div>' : '') + '</div>';
   }
@@ -419,8 +421,9 @@
       : sq + '<dl class="ha-facts">' + afterSquare(facts, sq).map(function (f) {
           return '<div><dt>' + esc(f.label) + '</dt><dd><b>' + esc(f.value) + '</b> ' + esc(f.note) + ' <span class="metric-source">' + esc(f.source) + '</span></dd></div>';
         }).join('') + '</dl>';
-    return '<section class="home-answer" aria-labelledby="ha-h"><h2 id="ha-h">' + esc(label) + '</h2>' + shortLine(g) + body + duesFor(e, label) +
-      '<p class="actions"><a class="button-link" href="#/place/' + esc(g) + '">Open ' + esc(label) + '’s full needs assessment →</a></p>' +
+    // The way on comes before the figures (audit CP-J04: after a long summary it sat 800 to 980px down a phone screen).
+    return '<section class="home-answer" aria-labelledby="ha-h"><h2 id="ha-h">' + esc(label) + '</h2>' +
+      '<p class="actions"><a class="button-link" href="#/place/' + esc(g) + '">Open ' + esc(label) + '’s full needs assessment →</a></p>' + shortLine(g) + body + duesFor(e, label) +
       (d ? '<p class="hd-title">Next steps for you</p>' + doorLinks(d, g) : '') +
       // The old home page's own two extras for a picked place: its short profile page and its data file.
       '<p class="ha-more">' + (e && /^places\//.test(e.path || '') ? '<a href="' + esc(LIVE + e.path) + '">' + esc(label) + '’s short profile page</a> · ' : '') +
@@ -859,9 +862,11 @@
       // The search comes before the county figure, so it is on the first phone screen; a picked town answers here.
       '<div class="hh-find">' + Shell.searchBox('home-place', 'Find your town or county', params.get('q') || '', 'For example Fruita or Mesa County') +
       found(params) + answer(params) + resume(params) +
-      (g || params.get('q') ? '' : '<p class="hh-try">Try <a href="' + esc(homeHref(params, { town: '0828745' })) + '">Fruita</a> · <a href="' + esc(homeHref(params, { town: '08077' })) + '">Mesa County</a> · <a href="' + esc(homeHref(params, { town: '0862000' })) + '">Pueblo</a></p>') +
-      // Each kind of visitor is one tap from their path, right under the search (idea 3, paul 2 Dec 2026).
-      doors(params) + '</div>' +
+      // Each kind of visitor is one tap from their path, right under the search (idea 3, paul 2 Dec 2026). The examples
+      // follow the rows, so Looking for a home is on the first phone screen (audit CP-J06, 20 Dec 2026); the search box
+      // names the same examples.
+      doors(params) +
+      (g || params.get('q') ? '' : '<p class="hh-try">Try <a href="' + esc(homeHref(params, { town: '0828745' })) + '">Fruita</a> · <a href="' + esc(homeHref(params, { town: '08077' })) + '">Mesa County</a> · <a href="' + esc(homeHref(params, { town: '0862000' })) + '">Pueblo</a></p>') + '</div>' +
       // The three ways in sit in the hero, under the search, where the five things leave room (paul, 24 Nov 2026:
       // "blank spaces that result in more scrolling"); after the five things in reading order, as before.
       fiveThings(f) + startPaths() + '</section>' +

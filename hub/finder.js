@@ -86,7 +86,7 @@
   var STRENGTH_ORDER = { strong: 3, mixed: 2, thin: 1 };
 
   function finderHref(p, change) {
-    var o = { t: p.get('t') || '9', sort: p.get('sort') || '', boost: p.get('boost') || '', nm: p.get('nm') || '', thin: p.get('thin') || '', q: p.get('q') || '' };
+    var o = { t: p.get('t') || '9', sort: p.get('sort') || '', boost: p.get('boost') || '', nm: p.get('nm') || '', thin: p.get('thin') || '', q: p.get('q') || '', all: p.get('all') === '1' ? '1' : '' };
     Object.keys(change || {}).forEach(function (k) { o[k] = change[k]; });
     var qs = Object.keys(o).filter(function (k) { return o[k] !== ''; }).map(function (k) { return k + '=' + encodeURIComponent(o[k]); }).join('&');
     return '#/finder' + (qs ? '?' + qs : '');
@@ -194,6 +194,9 @@
     });
 
     var sortedBy = COLS.filter(function (c) { return c[0] === sort; })[0][1];
+    // The first 150 rows, then every place on one tap (audit CP-05, paul's pick 17 Dec 2026: thin-data places sort last,
+    // so 332 of them never showed). Same order, same rows; all=1 keeps the whole list across sorts and filters.
+    var showAll = params.get('all') === '1', cut = showAll ? rows.length : 150;
     var onCount = (boost ? 1 : 0) + (nm ? 1 : 0) + (hide ? 1 : 0);
     var toggles = '<div class="finder-controls">' +
       T.seg('Deal type', [['9', '9% competitive'], ['4', '4% with bonds']].map(function (o) {
@@ -213,7 +216,7 @@
     var table = '<div class="table-scroll" role="region" aria-label="Places" tabindex="0"><table class="finder-table"><thead><tr>' + COLS.map(function (c) {
       var on = c[0] === sort;
       return '<th scope="col"' + (c[0] !== 'name' ? ' class="num"' : '') + (on ? ' aria-sort="descending"' : '') + ' title="' + esc(c[2]) + '"><a href="' + esc(finderHref(params, { sort: c[0] })) + '">' + esc(c[1]) + (on ? ' ▼' : '') + '</a></th>';
-    }).join('') + '</tr></thead><tbody>' + rows.slice(0, 150).map(function (r) {
+    }).join('') + '</tr></thead><tbody>' + rows.slice(0, cut).map(function (r) {
       return '<tr' + (r.strength === 'thin' ? ' class="finder-thin"' : '') + '><th scope="row"><a href="#/place/' + esc(r.g) + '">' + esc(r.name) + '</a><span class="finder-sub">' + esc(r.county) + (r.cdp ? ' · unincorporated' : '') + '</span></th>' +
         '<td class="num">' + (r.short60 == null ? '—' : num(r.short60)) + '</td>' +
         '<td class="num">' + (r.qct == null ? '—' : r.qct) + '</td>' +
@@ -221,11 +224,13 @@
         '<td class="num">' + (r.last || 'None on record') + '</td>' +
         '<td class="num">' + (r.since == null ? '—' : r.since) + '</td>' +
         '<td class="num"><span class="tier tier-' + (r.strength === 'strong' ? 'good' : r.strength === 'mixed' ? 'fair' : 'use_with_caution') + '">' + STRENGTH[r.strength] + '</span></td></tr>';
-    }).join('') + '</tbody></table></div>';
+    }).join('') + '</tbody></table></div>' +
+      (rows.length > 150 ? '<p class="finder-all"><a class="button-link secondary" href="' + esc(finderHref(params, { all: showAll ? '' : '1' })) + '">' +
+        (showAll ? 'Show the first 150 only' : 'Show all ' + num(rows.length) + ' places') + '</a></p>' : '');
 
     // The list comes before its map (UX re-test, 6 Dec 2026), so the first rows show on the first screen. Same rows, same order.
     return headFor(Object.assign({}, x.data, shared.data)) + toggles +
-      '<p class="count" role="status">' + (rows.length > 150 ? 'Showing 150 of ' + rows.length : rows.length) + ' places, sorted by ' + esc(sortedBy.toLowerCase()) + '.' + (hide ? ' ' + thinCount + ' places with thin survey data are hidden.' : ' Places with thin survey data come after the rest.') + ' Thin data means we know less about a place, not that its need is lower.</p>' + table +
+      '<p class="count" role="status">' + (rows.length > cut ? 'Showing 150 of ' + rows.length : rows.length) + ' places, sorted by ' + esc(sortedBy.toLowerCase()) + '.' + (hide ? ' ' + thinCount + ' places with thin survey data are hidden.' : ' Places with thin survey data come after the rest.') + ' Thin data means we know less about a place, not that its need is lower.</p>' + table +
       '<p class="chapter-finding">' + esc(why) + '</p>' + townMap(rows, x.data, sortedBy) +
       '<p class="metric-source">' + Pl.srcLine([['HUD QCT and DDA designations, ' + esc(String(x.data.dda.designationYear || '')), 'https://www.huduser.gov/portal/datasets/qct.html'], ['CHFA Housing Tax Credit property list, ' + String(shared.data.lihtc.fetchedAt).slice(0, 10), shared.data.lihtc.source], ['Census ACS 2020–2024', Pl.SRC.acsGap], ['Census TIGER 2024 place and tract boundaries', 'https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html']]) + '</p>' +
       '<div class="callout">These are facts, not a ranking or a prediction of CHFA points. A Small Area DDA counts only for a site inside the ZIP. Awards match by city name, so a project listed under a neighboring city is not counted here. The full Opportunity finder adds COHO’s weighted screen, maps and local support.</div>' +
