@@ -20,23 +20,32 @@ for (const d of ls.documents) {
   for (const g of d.covers) (docKinds[g] = docKinds[g] || new Set()).add(d.kind);
 }
 for (const o of ls.organizations) {
-  if (!o.url || (o.role && !NONPROFIT_ROLES.has(o.role))) continue;
+  if (!o.url || o.kind !== 'group' || !NONPROFIT_ROLES.has(o.role)) continue;
   for (const g of o.serves) groups[g] = (groups[g] || 0) + 1;
 }
 const real = (u) => /^https?:\/\//.test(u || '') && !/google\.com\/search/.test(u);
 for (const v of Object.values(lr)) for (const f of ['advocacy', 'housingPlans']) for (const x of v[f] || []) ok(!x.url || real(x.url), `${f} ${x.name}: no search stand-in`);
 
+const geo = read('data/hna/geo-config.json');
+const countyOf = {};
+for (const x of [...(geo.places || []), ...(geo.cdps || [])]) countyOf[x.geoid] = x.containingCounty;
 const county = {};
 for (const [g, s] of Object.entries(sc.scores)) if (s.type === 'county') county[g] = s;
 for (const [g, s] of Object.entries(sc.scores)) {
   const d = s.dimensions, key = `${s.type}:${g}`, e = lr[key] || {};
   ok(d.has_housing_nonprofits !== false, `${s.name}: nonprofits is yes or unknown, never "no" from a partial list`);
+  if (d.has_housing_nonprofits === true) {
+    const c = countyOf[g];
+    ok((e.advocacy || []).length || groups[g] || (c && (((lr[`county:${c}`] || {}).advocacy || []).length || groups[c])),
+      `${s.name}: a nonprofits yes has a listed group (housing authorities do not count)`);
+  }
   const plans = e.housingPlans || [];
   if (d.has_hna === true) ok(plans.some((p) => /^(HNA|HOUSING NEEDS ASSESSMENT)$/i.test(p.type || '')) || ['hna', 'regional_hna'].some((k) => docKinds[g] && docKinds[g].has(k)), `${s.name}: a yes for a needs assessment has a listed one`);
   if (d.has_comp_plan === true && s.type !== 'county') ok(plans.some((p) => /^(comprehensive plan|master plan|comp plan)$/i.test(p.type || '')) || (docKinds[g] && docKinds[g].has('comprehensive_plan')), `${s.name}: a yes for a comprehensive plan has a listed one`);
   if (s.type === 'county') ok(d.has_comp_plan === true, `${s.name}: counties must adopt master plans`);
   ok(s.totalScore === Object.values(d).filter((v) => v === true).length && s.knownDimensions === Object.values(d).filter((v) => v !== null).length, `${s.name}: totals match its dimensions`);
 }
+ok(!Object.values(ls.organizations).some((o) => o.kind === 'housing_authority' && NONPROFIT_ROLES.has(o.role)), 'no housing authority carries a nonprofit role');
 const den = sc.scores['0820000'];
 ok(den && den.dimensions.has_comp_plan === true && den.dimensions.has_housing_nonprofits === true, 'Denver keeps its comprehensive plan and nonprofits');
 ok(den.totalScore >= 6, `Denver scores ${den.totalScore}`);

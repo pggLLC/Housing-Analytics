@@ -613,7 +613,14 @@
     "_employers_source": {
       "label": "Pagosa Springs Chamber + Region 9",
       "url": "https://www.pagosachamber.com/"
-    }
+    },
+    "advocacy": [
+      {
+        "name": "Habitat for Humanity of Archuleta County",
+        "url": "https://www.habitatarchuleta.org/",
+        "checked": "2026-12-20"
+      }
+    ]
   },
   "county:08009": {
     "prop123": {
@@ -2697,7 +2704,14 @@
     "_employers_source": {
       "label": "Summit County BOCC + Vail Resorts disclosures",
       "url": "https://www.summitcountyco.gov/"
-    }
+    },
+    "advocacy": [
+      {
+        "name": "Summit Habitat for Humanity",
+        "url": "https://www.summithabitat.org/",
+        "checked": "2026-12-20"
+      }
+    ]
   },
   "county:08119": {
     "prop123": {

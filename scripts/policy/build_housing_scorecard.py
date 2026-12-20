@@ -128,7 +128,9 @@ def build_studies_lookup(studies):
         for g in d.get('covers', []):
             docs[g].add(d.get('kind'))
     for o in (studies or {}).get('organizations', []):
-        if not o.get('url') or (o.get('role') and o['role'] not in NONPROFIT_ROLES):
+        # Only groups with a qualifying role: housing authorities (kind housing_authority, no role) count
+        # under has_housing_authority, never twice.
+        if not o.get('url') or o.get('kind') != 'group' or o.get('role') not in NONPROFIT_ROLES:
             continue
         for g in o.get('serves', []):
             groups[g] += 1

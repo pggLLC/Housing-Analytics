@@ -27,7 +27,7 @@
     ],
     "counts": {
       "documents": 68,
-      "organizations": 157,
+      "organizations": 159,
       "geographies_with_a_document": 83
     }
   },
@@ -1244,6 +1244,17 @@
       "checked_note": "Carried over from the local resources file; not re-read yet."
     },
     {
+      "name": "Habitat for Humanity of Archuleta County",
+      "kind": "group",
+      "serves": [
+        "08007"
+      ],
+      "role": "builder",
+      "url": "https://www.habitatarchuleta.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
       "name": "Habitat for Humanity of La Plata County",
       "kind": "group",
       "serves": [
@@ -1631,6 +1642,17 @@
       ],
       "role": "services",
       "url": "https://www.springsrescuemission.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Summit Habitat for Humanity",
+      "kind": "group",
+      "serves": [
+        "08117"
+      ],
+      "role": "builder",
+      "url": "https://www.summithabitat.org/",
       "checked": null,
       "checked_note": "Carried over from the local resources file; not re-read yet."
     },
