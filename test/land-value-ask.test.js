@@ -20,7 +20,9 @@ const sales = [{ pricePerAcre: 300000 }, { pricePerAcre: 400000 }, { pricePerAcr
 const noAcres = T.analyzeComps(sales, '');
 ok(noAcres.medianPerAcre === 400000 && noAcres.estimatedValue === null && noAcres.rangeValue.low === null, 'sales with no site acres: a price an acre, no site value');
 ok(T.analyzeComps(sales, 2).estimatedValue === 800000, 'sales times the site acres');
-ok(T.computeNegotiationBand(noAcres, res, 50).market === 0 && T.computeNegotiationBand(noAcres, res, 50).publicPartner === 0, 'band with no site value reads 0, never NaN');
+const nb = T.computeNegotiationBand(noAcres, res, 50);
+ok(nb.market === null && nb.seller === null && nb.publicPartner === null && nb.valueUnknown === true, 'band with no site value keeps it unknown (null), never 0 or NaN');
+ok(T.computeNegotiationBand(T.analyzeComps(sales, 2), res, 50).market === 800000 && !T.computeNegotiationBand(T.analyzeComps(sales, 2), res, 50).valueUnknown, 'with acres the band has the site value');
 ok(T.evaluateAsk(0, res, 0, 40) === null && T.evaluateAsk('', res, 0, 40) === null, 'no price entered, no check');
 const fits = T.evaluateAsk(600000, res, 0, 40);
 ok(fits.verdict === 'fits' && fits.room === 200000 && fits.perUnit === 5000, 'a price under the most the deal can pay fits, with the room per home');

@@ -132,17 +132,20 @@
     var band = { seller: 0, market: 0, developer: 0, publicPartner: 0 };
 
     // Seller's ask: high end of comps (or market if no comps)
-    band.seller = compAnalysis ? compAnalysis.rangeValue.high || 0 : 0;
+    // Sales with no site acres give no site value: those marks stay null (unknown), never 0.
+    var unknownValue = !!compAnalysis && compAnalysis.estimatedValue == null;
+    band.seller = compAnalysis ? compAnalysis.rangeValue.high : 0;
 
     // Market value: median of comps
-    band.market = compAnalysis ? compAnalysis.estimatedValue || 0 : 0;
+    band.market = compAnalysis ? compAnalysis.estimatedValue : 0;
 
     // Developer's max bid: adjusted residual
     band.developer = residual ? residual.adjustedResidual : 0;
 
     // Public partner contribution: market value * discount
     var discount = _n(publicDiscount) / 100;
-    band.publicPartner = Math.round(band.market * (1 - discount));
+    band.publicPartner = unknownValue ? null : Math.round(band.market * (1 - discount));
+    band.valueUnknown = unknownValue;
 
     return band;
   }
@@ -402,7 +405,7 @@
 
     // Negotiation Band
     if (band.seller > 0 || band.developer > 0 || ask) {
-      var maxVal = Math.max(band.seller, band.market, band.developer, band.publicPartner || 0, ask ? ask.ask : 0) || 1;
+      var maxVal = Math.max(band.seller || 0, band.market || 0, band.developer, band.publicPartner || 0, ask ? ask.ask : 0) || 1;
       var _bar = function (val, label, color) {
         var pct = Math.round((val / maxVal) * 100);
         var onColor = color.indexOf('--bad') !== -1 ? 'var(--on-bad)' :
@@ -420,15 +423,17 @@
       html += '<div class="lvt-result-card">' +
         '<h4 class="lvt-result-title">Negotiation Band</h4>' +
         '<div class="lvt-band">' +
-          (ask ? _bar(ask.ask, 'Asking price (entered)', 'var(--bad, #dc2626)') : _bar(band.seller, 'Seller\'s ask (high comp)', 'var(--bad, #dc2626)')) +
-          (band.market > 0 || !ask ? _bar(band.market, 'Market value (median comp)', 'var(--warn, #d97706)') : '') +
+          (ask ? _bar(ask.ask, 'Asking price (entered)', 'var(--bad, #dc2626)') : band.valueUnknown ? '' : _bar(band.seller, 'Seller\'s ask (high comp)', 'var(--bad, #dc2626)')) +
+          (band.market > 0 || (!ask && !band.valueUnknown) ? _bar(band.market, 'Market value (median comp)', 'var(--warn, #d97706)') : '') +
           (band.publicPartner > 0 && band.publicPartner < band.market
             ? _bar(band.publicPartner, 'Public partner price (' + _n(state.publicLandDiscount) + '% discount)', 'var(--accent, #0d9488)')
             : '') +
           _bar(band.developer, 'Developer\'s max bid (residual)', 'var(--good, #059669)') +
         '</div>' +
         '<div class="lvt-band-note">' +
-          (ask && !(band.market > 0)
+          (band.valueUnknown && !ask
+            ? 'Enter the site\'s acres to compare its market value with what the project can pay.'
+            : ask && !(band.market > 0)
             ? (ask.verdict === 'unknown' ? ask.reason : ask.verdict === 'fits' || ask.verdict === 'free' ? 'The deal can pay the price entered. Negotiate for the best price.' : 'The price entered is above what the deal can pay. Add comparable sales above to see where market value sits.')
             : band.developer >= band.market
             ? 'The project can support market-rate land acquisition. Negotiate for best price.'
