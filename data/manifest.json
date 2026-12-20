@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-20T11:58:43.000401Z",
+  "generated": "2026-12-20T12:18:58.741418Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -9039,12 +9039,12 @@
     "data/market/market-direction.json": {
       "featureCount": 64,
       "placeholder": false,
-      "bytes": 788459
+      "bytes": 788463
     },
     "data/market/market-types.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 437562
+      "bytes": 437566
     },
     "data/market/natural_barriers_co.geojson": {
       "featureCount": 43599,
@@ -9804,7 +9804,7 @@
     "data/policy/incentive-peer-profiles.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 41047
+      "bytes": 41051
     },
     "data/policy/jchs-state-of-nations-housing.json": {
       "featureCount": 0,
