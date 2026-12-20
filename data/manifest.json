@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-20T02:31:39.320763Z",
+  "generated": "2026-12-20T04:19:10.822193Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -9989,7 +9989,7 @@
     "data/policy_briefs_curated.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 468451
+      "bytes": 468474
     },
     "data/polymarket-curated.json": {
       "featureCount": 0,

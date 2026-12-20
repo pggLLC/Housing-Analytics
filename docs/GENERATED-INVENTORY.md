@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-20T02:31:05.109Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-20T04:18:26.840Z. Do not edit by hand.
 
 ---
 
@@ -37,13 +37,13 @@
 | `data-map-browser.html` | Data Map · Geographic Datasets · COHO Analytics | 85.3 KB |
 | `data-review-hub.html` | Data Trust Center | COHO Analytics | 39.8 KB |
 | `data-status.html` | Data Status | COHO Analytics | 25.3 KB |
-| `deal-calculator.html` | Deal calculator | COHO Analytics | 85.1 KB |
+| `deal-calculator.html` | Deal calculator | COHO Analytics | 85.4 KB |
 | `deal-hub.html` | Build a deal · COHO Analytics | 13.8 KB |
 | `deal-market-analysis.html` | Full market study | COHO Analytics | 9.5 KB |
 | `deal-reference.html` | Deal reference | COHO Analytics | 17.1 KB |
 | `deal-summary.html` | Deal Summaries | COHO Analytics | 2.5 KB |
 | `economic-dashboard.html` | Economic Dashboard | COHO Analytics | 96.7 KB |
-| `for-sale-calculator.html` | For-sale deal calculator | COHO Analytics | 85.1 KB |
+| `for-sale-calculator.html` | For-sale deal calculator | COHO Analytics | 85.3 KB |
 | `for-sale-market-study.html` | Full for-sale market study | COHO Analytics | 9.4 KB |
 | `green-building-guide.html` | Green Building in a Colorado Deal | COHO Analytics | 16.9 KB |
 | `help-for-homebuyers.html` | Help for homebuyers | COHO Analytics | 6.0 KB |
@@ -2094,7 +2094,7 @@
 
 ## Test Files
 
-822 test files found.
+825 test files found.
 
 | File | Size |
 |------|------|
@@ -2162,6 +2162,7 @@
 | `test/chas-range-label.test.js` | 1.8 KB |
 | `test/chas-tier-shares.test.js` | 6.9 KB |
 | `test/chfa-award-coverage.test.mjs` | 5.0 KB |
+| `test/chfa-award-history-scope.test.js` | 2.7 KB |
 | `test/chfa-cost-basis-limits.test.js` | 5.7 KB |
 | `test/chfa-dda-qct-absence.test.js` | 13.4 KB |
 | `test/chfa-older-renter-demand.test.js` | 3.6 KB |
@@ -2172,7 +2173,7 @@
 | `test/chfa-rent-limits.test.js` | 11.4 KB |
 | `test/chfa-round-two-brief.test.mjs` | 7.4 KB |
 | `test/chrome-working-place.test.mjs` | 5.3 KB |
-| `test/ci-suite.txt` | 14.4 KB |
+| `test/ci-suite.txt` | 14.5 KB |
 | `test/ci-tools-are-declared.test.mjs` | 9.3 KB |
 | `test/ci-verifies-bot-commits.test.js` | 5.8 KB |
 | `test/co-construction-labor-cost.test.js` | 16.2 KB |
@@ -2249,7 +2250,7 @@
 | `test/deal-calc-provenance.test.js` | 16.9 KB |
 | `test/deal-calc-rent-programs.test.js` | 11.1 KB |
 | `test/deal-calc-reopen-slow-area-data.test.js` | 5.1 KB |
-| `test/deal-calc-report-meta.test.js` | 20.8 KB |
+| `test/deal-calc-report-meta.test.js` | 23.4 KB |
 | `test/deal-calc-sale-sizing.test.js` | 9.1 KB |
 | `test/deal-calc-schedule.test.js` | 25.7 KB |
 | `test/deal-calc-screening-apply.test.js` | 7.3 KB |
@@ -2305,6 +2306,7 @@
 | `test/denver-income-limits.test.js` | 2.6 KB |
 | `test/dependency-overrides-hold.test.mjs` | 4.6 KB |
 | `test/derived-commit-rebase.test.mjs` | 9.8 KB |
+| `test/design-brief-seniors.test.js` | 1.6 KB |
 | `test/developable-land-context.test.js` | 6.8 KB |
 | `test/developer-geoids.test.js` | 6.6 KB |
 | `test/discover-local-resources-cdp.test.js` | 5.1 KB |
@@ -2585,10 +2587,10 @@
 | `test/ownership-decision-chain.test.js` | 8.2 KB |
 | `test/ownership-finance.test.js` | 23.3 KB |
 | `test/ownership-funding-schema.test.js` | 6.1 KB |
-| `test/ownership-rental-separation.test.js` | 16.6 KB |
+| `test/ownership-rental-separation.test.js` | 17.1 KB |
 | `test/ownership-resale.test.js` | 20.3 KB |
 | `test/package-4-user-visible.test.js` | 7.8 KB |
-| `test/page-consistency.test.js` | 6.7 KB |
+| `test/page-consistency.test.js` | 7.8 KB |
 | `test/page-dates.test.mjs` | 11.3 KB |
 | `test/page-pdf.test.mjs` | 10.9 KB |
 | `test/pages-availability-check.js` | 19.5 KB |
@@ -2615,6 +2617,7 @@
 | `test/place-lehd-apportionment.test.js` | 4.8 KB |
 | `test/place-pages.test.js` | 7.8 KB |
 | `test/place-profile-format.test.mjs` | 7.8 KB |
+| `test/place-profile-no-gold.test.js` | 5.5 KB |
 | `test/places-hub-port.test.js` | 9.5 KB |
 | `test/planned-sources-are-not-unknown.test.js` | 8.1 KB |
 | `test/planned-tax-credit-homes.test.js` | 10.4 KB |
@@ -2634,7 +2637,7 @@
 | `test/pma-transit-stops.test.js` | 32.0 KB |
 | `test/pma-transit.test.js` | 15.9 KB |
 | `test/pmi-gate-is-one-rule.test.mjs` | 11.2 KB |
-| `test/policy-briefs-curated.test.js` | 70.8 KB |
+| `test/policy-briefs-curated.test.js` | 71.2 KB |
 | `test/policy-data-currency.test.js` | 3.2 KB |
 | `test/policy-page-currency.test.mjs` | 6.3 KB |
 | `test/policy-review-status.test.mjs` | 11.5 KB |
@@ -2701,7 +2704,7 @@
 | `test/research-journal.test.mjs` | 9.7 KB |
 | `test/resident-services.test.mjs` | 12.1 KB |
 | `test/resort-programs.test.mjs` | 7.8 KB |
-| `test/retired-names.test.js` | 3.4 KB |
+| `test/retired-names.test.js` | 8.4 KB |
 | `test/run-ci-suite.test.mjs` | 6.2 KB |
 | `test/runtime-contrast-scanner-errors.test.mjs` | 7.7 KB |
 | `test/runtime-contrast-scanner-fixtures.test.mjs` | 8.1 KB |
@@ -2929,7 +2932,7 @@
 
 | File | Size |
 |------|------|
-| `.github/workflows/a11y-audit.yml` | 4.1 KB |
+| `.github/workflows/a11y-audit.yml` | 4.3 KB |
 | `.github/workflows/accessibility.yml` | 5.3 KB |
 | `.github/workflows/archive-audit-post-merge.yml` | 9.0 KB |
 | `.github/workflows/audit-endpoints.yml` | 14.6 KB |
@@ -3011,7 +3014,7 @@
 | `.github/workflows/update-co-housing-costs.yml` | 7.4 KB |
 | `.github/workflows/upstream-vintage-watch.yml` | 8.8 KB |
 | `.github/workflows/url-health-weekly.yml` | 6.9 KB |
-| `.github/workflows/ux-pass.yml` | 2.2 KB |
+| `.github/workflows/ux-pass.yml` | 2.4 KB |
 | `.github/workflows/weekly_housing_brief.yml` | 15.5 KB |
 | `.github/workflows/workflow-comment-trigger.yml` | 3.4 KB |
 | `.github/workflows/workflow-outcome-monitor.yml` | 7.3 KB |
