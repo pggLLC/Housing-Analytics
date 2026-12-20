@@ -528,6 +528,22 @@
   if (document.getElementById && document.getElementById('site-nav')) {
     render();
     var nav = document.getElementById('site-nav');
+    // On a phone Get help is drawn first in the Menu sheet (templates.css, `order: -1`), so it is also first in keyboard
+    // and screen-reader order there (audit CP-09, 17 Dec 2026: Tab reached it last). On a wide screen it goes back to
+    // where render() put it, at the right end, so the frozen desktop menu (6 Dec 2026) is unchanged.
+    var phoneMenu = global.matchMedia ? global.matchMedia('(max-width: 1179px)') : null;
+    var placeHelp = function () {
+      var ul = nav.querySelector('.menus'), help = ul && ul.querySelector(':scope > li.menu-help');
+      if (!help) return;
+      if (phoneMenu && phoneMenu.matches) {
+        if (ul.firstElementChild !== help) { help.labHome = { next: help.nextElementSibling }; ul.insertBefore(help, ul.firstElementChild); }
+      } else if (help.labHome) {
+        ul.insertBefore(help, help.labHome.next && help.labHome.next.parentNode === ul ? help.labHome.next : null);
+        help.labHome = null;
+      }
+    };
+    placeHelp();
+    if (phoneMenu) (phoneMenu.addEventListener ? phoneMenu.addEventListener('change', placeHelp) : phoneMenu.addListener(placeHelp));
     // Below 1180px the open Menu list is a sheet over the whole page (design review, 4 Dec 2026, as Census and GOV.UK
     // do): the header and its Close button stay at the top, the list fills the rest of the screen and scrolls, and the
     // page behind it does not move. Whatever opens or closes the list (the page's Menu button, a link that closes it),
