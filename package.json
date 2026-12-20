@@ -285,6 +285,7 @@
     "test:denver-income-limits": "node test/denver-income-limits.test.js",
     "test:shared-parts": "node test/shared-parts.test.js",
     "test:retired-names": "node test/retired-names.test.js",
+    "test:place-profile-no-gold": "node test/place-profile-no-gold.test.js",
     "test:sentence-case": "node test/sentence-case.test.js",
     "test:calc-page-names": "node test/calc-page-names.test.js",
     "test:chart-axes-legend-shapes": "node test/chart-axes-legend-shapes.test.js",

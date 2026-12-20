@@ -1075,7 +1075,7 @@
     {
       id: 'market-reference-projects',
       name: 'Market Reference Projects',
-      category: 'Market Analysis',
+      category: 'Rental market check',
       format: 'JSON',
       provider: 'CHFA (properties) + COHO (score today)',
       url: null,
@@ -1801,7 +1801,7 @@
     {
       id: 'market-direction',
       name: 'Housing Market Direction (derived)',
-      category: 'Market Analysis',
+      category: 'Rental market check',
       format: 'JSON',
       provider: 'COHO Analytics, from DOLA, Census BPS and LEHD, FHFA, Zillow, HUD and CHFA',
       url: null,
@@ -1819,7 +1819,7 @@
     {
       id: 'market-types',
       name: 'Market Types and Strategy Menu (derived)',
-      category: 'Market Analysis',
+      category: 'Rental market check',
       format: 'JSON',
       provider: 'COHO Analytics, from the market direction calls, ACS seasonal homes, LEHD commuting and the cited program records',
       url: null,

@@ -276,11 +276,11 @@ test('the confidence claim names the project steps it does not cover', () => {
   const conf = jurisdictionOnly.conclusions.find((c) => c.id === 'confidence');
   assert(conf && conf.verdict, 'Larimer County has no confidence verdict; pick a digest that has one');
   assert(/public-data confidence/.test(conf.verdict), 'the verdict does not say it is about public data: ' + conf.verdict);
-  ['Market analysis', 'Scenarios', 'Deal test'].forEach((label) => {
+  ['Rental market check', 'Scenarios', 'Deal test'].forEach((label) => {
     assert(conf.plain.includes(label), 'confidence text does not name the unrun "' + label + '": ' + conf.plain);
     assert(jurisdictionOnly.headline.plain.includes(label), 'headline does not name the unrun "' + label + '"');
   });
-  assert.deepStrictEqual(jurisdictionOnly.projectStepsNotRun, ['Market analysis', 'Scenarios', 'Deal test']);
+  assert.deepStrictEqual(jurisdictionOnly.projectStepsNotRun, ['Rental market check', 'Scenarios', 'Deal test']);
 
   const done = (extra) => Object.assign({ completedAt: '2026-09-24T00:00:00Z' }, extra);
   const complete = Contract.build({ digest, generatedAt: 'x', project: {

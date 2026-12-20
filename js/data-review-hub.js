@@ -662,7 +662,7 @@
 
   function guessWhereUsed(s) {
     var map = {
-      'lihtc':      ['LIHTC Dashboard', 'Compliance Dashboard', 'Market Analysis'],
+      'lihtc':      ['LIHTC Dashboard', 'Compliance Dashboard', 'Rental market check'],
       'chfa':       ['LIHTC Dashboard', 'CHFA Portfolio'],
       'fred':       ['Economic Dashboard', 'Colorado Market'],
       'census':     ['Housing Needs Assessment', 'Colorado Deep Dive'],
@@ -670,7 +670,7 @@
       'ami':        ['Housing Needs Assessment', 'Compliance Dashboard'],
       'car':        ['Colorado Market', 'Economic Dashboard'],
       'boundaries': ['All Maps'],
-      'amenity':    ['Market Analysis'],
+      'amenity':    ['Rental market check'],
       'nhpd':       ['Preservation Dashboard']
     };
     var tags = (s.tags || []).join(' ').toLowerCase() + ' ' + (s.id || '').toLowerCase();

@@ -30,6 +30,7 @@ const drawsHeader = (html) => /<header class="site-header">|src="\/?js\/navigati
 (async () => {
   console.log('\nPage consistency: one header, menu and type on every free page');
 
+  const MENU_TITLES = [...fs.readFileSync(path.join(ROOT, 'hub/nav.js'), 'utf8').matchAll(/\{ id: '[a-z]+', title: '([^']+)'/g)].map((m) => m[1]);
   const { LANDING_PAGES, landingPage } = await import(path.join(ROOT, 'scripts/lib/tool-landing-pages.mjs'));
   for (const name of LANDING_PAGES.keys()) {
     const html = landingPage(name, 'cohoanalytics.com');
@@ -40,6 +41,15 @@ const drawsHeader = (html) => /<header class="site-header">|src="\/?js\/navigati
       /<body[^>]*class="[^"]*\bchrome-page\b/.test(html) &&
       !/(^|[\s,}])body\s*\{[^}]*font/.test(style) && !/h1\s*\{[^}]*font-(family|size)/.test(style),
     `explore/${name}: site header, menu, footer and shared type`);
+    // A breadcrumb, not a step bar (audit CP-P005): the hub's own markup, its menu named in hub/nav.js's words, its last
+    // item the page's own title, and every link a page the build serves.
+    const crumbs = (/<nav class="crumbs" aria-label="Breadcrumb">([\s\S]*?)<\/nav>/.exec(html) || [])[1];
+    const items = crumbs ? [...crumbs.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => m[1].replace(/<[^>]+>/g, '')) : [];
+    const links = crumbs ? [...crumbs.matchAll(/href="\/([^"#]*)/g)].map((m) => m[1] || 'index.html') : [];
+    const h1 = (/<h1>([^<]*)<\/h1>/.exec(html) || [])[1];
+    ok(crumbs && one(/class="crumbs"/g) && !/<[a-z]+[^>]*class="[^"]*\b(ma-step-bar|step-bar)\b/.test(html) && items[0] === 'Home' &&
+      MENU_TITLES.indexOf(items[1]) > -1 && items[items.length - 1] === h1 && links.every((f) => fs.existsSync(path.join(ROOT, f))),
+    `explore/${name}: breadcrumb ${items.join(' / ')} (menu from hub/nav.js, ends on the title, links served)`);
   }
 
   const pages = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html') && !f.startsWith('developer'));
