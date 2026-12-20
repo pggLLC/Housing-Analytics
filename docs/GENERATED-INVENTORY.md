@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-20T16:41:25.410Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-20T17:39:28.093Z. Do not edit by hand.
 
 ---
 
@@ -99,7 +99,7 @@
 
 ## Data Files (`data/**/*.json`)
 
-1986 JSON files found.
+1987 JSON files found.
 
 | File | Size | Valid JSON | Notes |
 |------|------|-----------|-------|
@@ -1827,7 +1827,7 @@
 | `data/insights-meta.json` | 970 B | ✅ | — |
 | `data/insights/catalog.json` | 14.0 KB | ✅ | — |
 | `data/jurisdiction-briefs/_lihtc-applications-excluded.json` | 465 B | ✅ | — |
-| `data/jurisdiction-briefs/_lihtc-applications.json` | 438.6 KB | ✅ | — |
+| `data/jurisdiction-briefs/_lihtc-applications.json` | 438.9 KB | ✅ | — |
 | `data/kalshi/prediction-market.json` | 11.3 KB | ✅ | — |
 | `data/lihtc-trends-by-county.json` | 13.9 KB | ✅ | — |
 | `data/manifest.json` | 252.4 KB | ✅ | — |
@@ -2011,14 +2011,15 @@
 | `data/policy/developer-ownership-funding.json` | 23.4 KB | ✅ | — |
 | `data/policy/fee-reductions.json` | 576.7 KB | ✅ | — |
 | `data/policy/forest-service-admin-sites.json` | 32.7 KB | ✅ | — |
+| `data/policy/funding-awards/annual-report-awards.json` | 1.8 KB | ✅ | — |
 | `data/policy/funding-awards/applicant-report-counts.json` | 4.0 KB | ✅ | — |
-| `data/policy/funding-awards/award-rows.json` | 260.7 KB | ✅ | — |
+| `data/policy/funding-awards/award-rows.json` | 261.2 KB | ✅ | — |
 | `data/policy/funding-awards/developer-aliases.json` | 7.4 KB | ✅ | — |
-| `data/policy/funding-awards/documents.json` | 50.2 KB | ✅ | — |
+| `data/policy/funding-awards/documents.json` | 51.1 KB | ✅ | — |
 | `data/policy/funding-awards/dola-awards.json` | 534.4 KB | ✅ | — |
 | `data/policy/funding-awards/land-banking-corrections.json` | 9.4 KB | ✅ | — |
 | `data/policy/funding-awards/land-banking-status-research.json` | 8.2 KB | ✅ | — |
-| `data/policy/funding-awards/ledger.json` | 385.4 KB | ✅ | — |
+| `data/policy/funding-awards/ledger.json` | 386.5 KB | ✅ | — |
 | `data/policy/funding-awards/reviewed-documents.json` | 23.0 KB | ✅ | — |
 | `data/policy/funding-watch-sources.json` | 13.0 KB | ✅ | — |
 | `data/policy/green-building.json` | 58.5 KB | ✅ | — |
@@ -2094,7 +2095,7 @@
 
 ## Test Files
 
-825 test files found.
+826 test files found.
 
 | File | Size |
 |------|------|
@@ -2865,7 +2866,7 @@
 | `tests/test_co_construction_labor_cost.py` | 10.0 KB |
 | `tests/test_data_plausibility.py` | 23.8 KB |
 | `tests/test_deal_summaries.py` | 3.9 KB |
-| `tests/test_development_activity.py` | 45.6 KB |
+| `tests/test_development_activity.py` | 46.0 KB |
 | `tests/test_epa_sld_walk_index.py` | 2.1 KB |
 | `tests/test_estimate_2026.py` | 5.1 KB |
 | `tests/test_fdic_branches_co.py` | 954 B |
@@ -2876,6 +2877,7 @@
 | `tests/test_fetch_tract_rental_vacancy_moe.py` | 4.1 KB |
 | `tests/test_fmr_extractor.py` | 3.4 KB |
 | `tests/test_fmr_parsing.py` | 8.9 KB |
+| `tests/test_funding_annual_report_awards.py` | 4.0 KB |
 | `tests/test_funding_awards_parser.py` | 9.4 KB |
 | `tests/test_funding_watch.py` | 79.8 KB |
 | `tests/test_governance_stress.py` | 30.7 KB |

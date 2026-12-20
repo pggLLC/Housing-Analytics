@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generated_at": "2026-12-20T16:42:03.800Z",
+    "generated_at": "2026-12-20T17:39:59.951Z",
     "root": "data/",
-    "file_count": 2034,
-    "total_size_bytes": 252949470,
+    "file_count": 2035,
+    "total_size_bytes": 252954527,
     "kinds": {
-      "json": 1985,
+      "json": 1986,
       "geojson": 35,
       "csv": 14
     }
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-20T16:41:59.932Z",
+      "mtime": "2026-12-20T17:39:56.852Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -6518,8 +6518,8 @@
     {
       "path": "derived/funding-map.json",
       "kind": "json",
-      "size_bytes": 1628512,
-      "mtime": "2026-11-18T19:05:07.719Z",
+      "size_bytes": 1629051,
+      "mtime": "2026-12-20T17:38:31.404Z",
       "shape": "object",
       "keys": [
         "title",
@@ -6535,7 +6535,7 @@
       ],
       "key_count": 10,
       "primary_array_key": "awards",
-      "primary_array_length": 1707,
+      "primary_array_length": 1708,
       "primary_array_first_keys": [
         "id",
         "site",
@@ -6554,8 +6554,8 @@
     {
       "path": "derived/funding-vs-need.json",
       "kind": "json",
-      "size_bytes": 139463,
-      "mtime": "2026-12-20T12:14:37.533Z",
+      "size_bytes": 139469,
+      "mtime": "2026-12-20T17:38:31.404Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -37410,8 +37410,8 @@
     {
       "path": "jurisdiction-briefs/_lihtc-applications.json",
       "kind": "json",
-      "size_bytes": 449164,
-      "mtime": "2026-12-10T20:40:30.614Z",
+      "size_bytes": 449437,
+      "mtime": "2026-12-20T17:38:31.662Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -38238,8 +38238,8 @@
     {
       "path": "market/development-activity.json",
       "kind": "json",
-      "size_bytes": 1379048,
-      "mtime": "2026-12-20T12:14:43.750Z",
+      "size_bytes": 1378907,
+      "mtime": "2026-12-20T17:38:31.688Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -38852,7 +38852,7 @@
       "path": "market/market-direction.json",
       "kind": "json",
       "size_bytes": 788459,
-      "mtime": "2026-12-20T16:03:32.880Z",
+      "mtime": "2026-12-20T17:38:31.791Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -39786,7 +39786,7 @@
       "path": "paper/figures.json",
       "kind": "json",
       "size_bytes": 16275,
-      "mtime": "2026-12-20T16:42:01.864Z",
+      "mtime": "2026-12-20T17:39:58.429Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39810,7 +39810,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-20T16:42:01.432Z",
+      "mtime": "2026-12-20T17:39:58.044Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
@@ -42004,6 +42004,34 @@
       ]
     },
     {
+      "path": "policy/funding-awards/annual-report-awards.json",
+      "kind": "json",
+      "size_bytes": 1854,
+      "mtime": "2026-12-20T17:38:31.892Z",
+      "shape": "object",
+      "keys": [
+        "meta",
+        "reports"
+      ],
+      "key_count": 2,
+      "primary_array_key": "reports",
+      "primary_array_length": 1,
+      "primary_array_first_keys": [
+        "file",
+        "url",
+        "title",
+        "sha256",
+        "reviewed_at",
+        "agency",
+        "program",
+        "year",
+        "stated_total",
+        "stated_quote",
+        "why",
+        "awards"
+      ]
+    },
+    {
       "path": "policy/funding-awards/applicant-report-counts.json",
       "kind": "json",
       "size_bytes": 4100,
@@ -42020,8 +42048,8 @@
     {
       "path": "policy/funding-awards/award-rows.json",
       "kind": "json",
-      "size_bytes": 266993,
-      "mtime": "2026-11-17T05:00:15.135Z",
+      "size_bytes": 267496,
+      "mtime": "2026-12-20T17:38:31.893Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -42030,7 +42058,7 @@
       ],
       "key_count": 3,
       "primary_array_key": "rows",
-      "primary_array_length": 467,
+      "primary_array_length": 468,
       "primary_array_first_keys": [
         "key",
         "source_file",
@@ -42059,8 +42087,8 @@
     {
       "path": "policy/funding-awards/documents.json",
       "kind": "json",
-      "size_bytes": 51405,
-      "mtime": "2026-11-17T05:00:15.135Z",
+      "size_bytes": 52323,
+      "mtime": "2026-12-20T17:38:31.894Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -42068,7 +42096,7 @@
       ],
       "key_count": 2,
       "primary_array_key": "documents",
-      "primary_array_length": 43,
+      "primary_array_length": 44,
       "primary_array_first_keys": [
         "file",
         "url",
@@ -42149,8 +42177,8 @@
     {
       "path": "policy/funding-awards/ledger.json",
       "kind": "json",
-      "size_bytes": 394685,
-      "mtime": "2026-11-17T05:00:15.136Z",
+      "size_bytes": 395794,
+      "mtime": "2026-12-20T17:38:31.895Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -42158,7 +42186,7 @@
       ],
       "key_count": 2,
       "primary_array_key": "awards",
-      "primary_array_length": 467,
+      "primary_array_length": 468,
       "primary_array_first_keys": [
         "agency",
         "program",
@@ -42832,8 +42860,8 @@
     {
       "path": "policy/prop123-land-banking-status.json",
       "kind": "json",
-      "size_bytes": 36906,
-      "mtime": "2026-12-20T12:14:43.936Z",
+      "size_bytes": 36902,
+      "mtime": "2026-12-20T17:38:31.899Z",
       "shape": "object",
       "keys": [
         "meta",
