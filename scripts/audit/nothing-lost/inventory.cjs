@@ -1,9 +1,9 @@
-// inv5: strict "nothing lost" inventory. Crawls every same-site page and hub route reachable from the sitemap and the
+// inventory.cjs (nothing-lost gate): strict "nothing lost" inventory. Crawls every same-site page and hub route reachable from the sitemap and the
 // hub landings, at 390 and 1280, with every fold opened and every "show all" / collapsed control expanded, plus named
 // extra states (full calculator opened, for-sale mode, Home with and without a town). Records, per view, every link
 // (with destination), download, button (text or screen-reader name, with context for unnamed ones), field, drop-down
 // choice, group label, caption, column heading, heading h1-h6, fold, table (with its column headings), chart, map, image.
-// Usage: node inv5.js <base-url> <out.json> [--routes routes.txt] [--max N] [--par 6]
+// Usage: node inventory.cjs <base-url> <out.json> [--routes routes.txt] [--max N] [--par 6]
 const { chromium } = require('playwright'); const fs = require('fs');
 const args = process.argv.slice(2); const BASE = args[0].replace(/\/$/, '') + '/'; const OUT = args[1];
 const opt = (k, d) => { const i = args.indexOf(k); return i > 0 ? args[i + 1] : d; };
@@ -144,7 +144,7 @@ async function clickText(p, re) {
         await c.close();
       }
     }
-    for (const d of disc) { if (!d || d.startsWith('mailto:') || d.startsWith('tel:') || d.startsWith('javascript:')) continue;
+    for (const d of disc) { if (!d || /^(mailto|tel|javascript|data|vbscript|blob):/i.test(d)) continue;
       const abs = d.startsWith('#') ? BASE + route.split('#')[0] + d : d.startsWith('http') ? d : BASE + d;
       const n = norm(abs); if (n != null && !seen.has(n) && seen.size < MAX && capOk(n)) { seen.add(n); todo.push(n); } }
     done++; if (done % 20 === 0) { fs.writeFileSync(OUT, JSON.stringify(res)); console.log('done', done, 'queued', todo.length, 'seen', seen.size); }

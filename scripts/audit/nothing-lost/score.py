@@ -7,6 +7,7 @@ text) fail, because the kind is part of the match. Allowed renames or moves go i
 Usage: score5.py base.json cand.json [--allow allow.tsv] [--report out.md] ; exit 1 on any loss."""
 import json, re, sys, collections, html
 from urllib.parse import urljoin, urlsplit
+SITE = 'https://' + 'site.invalid/'  # placeholder origin for comparing links; never fetched
 
 SAMPLE = '0867280'
 def nm(s):
@@ -18,14 +19,14 @@ OWN_GEO = re.compile(r'(?<!\d)(0867280|0842330|08015)(?!\d)')  # the sample plac
 def dest(route, d):
     if not d: return ''
     if d.startswith(('mailto:', 'tel:', 'javascript:', '(data)')): return d.split('?')[0]
-    base = 'https://site/' + route.split('#')[0]
+    base = SITE + route.split('#')[0]
     u = urljoin(base, d) if not d.startswith('#') else base + d
     if '#' in u and not u.split('#', 1)[1].startswith('/'): u = u.split('#')[0]  # #v=... saved inputs or an in-page anchor: state, not a destination
     if u.startswith('https://members.cohoanalytics.com/'): u = u.split('?')[0].split('#')[0]  # member links carry the current inputs, which change as the page loads
     own = re.findall(r'(?<!\d)\d{7}(?!\d)|(?<!\d)\d{5}(?!\d)', route)
     u = OWN_GEO.sub('GEO', u)
     for g in own: u = re.sub(r'(?<!\d)' + g + r'(?!\d)', 'GEO', u)  # only the view's own place is blanked; a link to another town keeps its id
-    u = u.replace('https://cohoanalytics.com/', 'https://site/').replace('index.html', '').rstrip('/')
+    u = u.replace('https://cohoanalytics.com/', SITE).replace('index.html', '').rstrip('/')
     return u
 def sig(route, it):
     k = it['kind']; n = nm(it.get('name'))
