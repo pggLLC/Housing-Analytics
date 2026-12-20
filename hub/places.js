@@ -397,7 +397,9 @@
     // 6 Dec 2026: the card showed rent and income but not how many homes the place is short).
     if (want === 'head') return who ? { text: who.head, st: who.st, vintage: hv } : null;
     if (who) return '<figure class="ladder has-hud ladder-who" aria-label="' + esc((global.LabTpl && global.LabTpl.alt || function (f, s) { return f + '. Source: ' + s + '.'; })(who.head + ' ' + who.story, 'HUD CHAS, Census ACS')) + '">' +
-      '<figcaption><strong>' + esc(who.head) + '</strong></figcaption>' + who.body + '<p class="metric-source">HUD CHAS counts of renter households, of rentals by rent and who rents them, and of homes vacant for rent. ' +
+      // Plain words on first use (audit CP-11, 17 Dec 2026): the headline is the first thing a phone shows, so the
+      // acronyms in it are spelled out under it, by the shared list every page head uses.
+      '<figcaption><strong>' + esc(who.head) + '</strong>' + (global.LabTpl && global.LabTpl.firstTerms ? global.LabTpl.firstTerms(who.head) : '') + '</figcaption>' + who.body + '<p class="metric-source">HUD CHAS counts of renter households, of rentals by rent and who rents them, and of homes vacant for rent. ' +
       'Each band includes every lower income, and its shortfall never falls as the band widens. The price-only column is Census. Small places carry wide margins. ' +
       srcLine(srcs) + '</p></figure>';
     // Homes short never falls as the band widens (paul, 25 Nov 2026: one rule on every page; Codex whole-site review W1,
@@ -482,7 +484,7 @@
     var lo = st.moe != null ? Math.max(0, r10(st.short - st.moe)) : null, hi = st.moe != null ? r10(st.short + st.moe) : null;
     var small = st.short > 0 && lo === 0;
     var homes = num(st.short) + ' rental home' + (st.short === 1 ? '' : 's');
-    var head = st.short <= 0 ? name + ': HUD counts no shortfall of rental homes its renters ' + upto(st.band) + ' can afford and get.'
+    var head = st.short <= 0 ? name + ': HUD counts no shortfall of rental homes its renters ' + upto(st.band) + ' (AMI) can afford and get.'
       : small ? name + ' may be short about ' + homes + ' its ' + who + ' can afford and get, but HUD\u2019s sample here is small.'
       : name + ' is short about ' + homes + ' its ' + who + ' can afford and get.';
     // HUD's own cost burden for the same renters (Table 7, the place file the Afford tab's burden chart reads), only
