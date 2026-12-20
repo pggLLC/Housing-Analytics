@@ -612,7 +612,7 @@ function amiShareMetrics(entry, chasSources) {
     denominator_key: 'chas_households_with_ami',
     denominator: total,
     min_denominator: MIN_RATE_DENOMINATOR,
-    denominator_floor_applied: total !== null && total < MIN_RATE_DENOMINATOR,
+    denominator_floor_applied: Boolean(total) && total < MIN_RATE_DENOMINATOR, // 0 households: no share ("missing"), so no small-count floor either
   });
   return {
     pct_ami_lte30: metric(tierTotals.lte30),
@@ -624,7 +624,9 @@ function amiShareMetrics(entry, chasSources) {
 
 function acsRegionalMetric(value, entry, sourceId, denominatorKey, denominator, asOf, confidence = 'high') {
   const denom = numberOrNull(denominator);
-  const floorApplies = denom !== null && denom < MIN_RATE_DENOMINATOR;
+  // No share over 0 households (value null) is "missing", not a small-count "low". A value from another source keeps the floor.
+  const noShare = denom === 0 && (value === null || value === undefined);
+  const floorApplies = denom !== null && !noShare && denom < MIN_RATE_DENOMINATOR;
   return {
     value,
     geography_level: localLevel(entry),
@@ -981,7 +983,8 @@ function digestMetric(metric, value, entry, summary, denom) {
     : denominatorKey
       ? denom[denominatorKey]
       : null;
-  const floorApplies = denominatorKey ? denominator !== null && denominator < MIN_RATE_DENOMINATOR : false;
+  const noShare = denominator === 0 && (value === null || value === undefined);
+  const floorApplies = denominatorKey ? denominator !== null && !noShare && denominator < MIN_RATE_DENOMINATOR : false;
   const sourceConfidence = source.confidence || confidenceFromMultiplier(entry.metrics.score_confidence_multiplier);
   return {
     value: value === undefined ? null : value,
