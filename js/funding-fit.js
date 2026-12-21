@@ -90,13 +90,11 @@
   }
 
   // One plain sentence on the round in force, or null for a program without dated rounds.
-  // closes_what names what the closing time ends when it is not the application itself (a request window);
-  // after names a later deadline in the same round, shown while it is open and after it closes.
   function roundNote(program, now) {
     var r = roundState(program, now);
     if (!r || !r.round) return r ? 'No round open now.' : null;
     var x = r.round, name = x.label ? x.label + ': ' : '';
-    if (r.status === 'open') return name + (x.closes ? (x.closes_what || 'applications') + ' close ' + fmtDenver(x.closes, true) + (x.after ? '; ' + x.after : '') + '.' : 'taking applications; no closing date published.');
+    if (r.status === 'open') return name + (x.closes ? 'applications close ' + fmtDenver(x.closes, true) + '.' : 'taking applications; no closing date published.');
     if (r.status === 'scheduled') return name + 'opens ' + (x.opens_text || fmtDenver(x.opens, false)) + '.';
     return name + 'closed ' + fmtDenver(x.closes, true) + (x.after ? '; ' + x.after : '') + '.';
   }

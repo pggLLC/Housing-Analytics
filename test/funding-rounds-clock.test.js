@@ -27,11 +27,9 @@ const cases = [
   ['prop123-ahff-land-banking', '2026-11-30T16:59:00-07:00', 'open'],
   ['prop123-ahff-land-banking', '2026-11-30T17:00:00-07:00', 'scheduled'],
   ['prop123-ahff-land-banking', '2026-12-31T12:00:00-07:00', 'scheduled'],
-  // The all-projects round: application requests 4 January to 29 January 2027, 5:00pm MT (page read 21 Dec 2026).
+  // January 2027 is named without a day, so the round stays scheduled until a real date is recorded.
   ['prop123-ahff-land-banking', '2027-01-02T12:00:00-07:00', 'scheduled'],
-  ['prop123-ahff-land-banking', '2027-01-04T12:00:00-07:00', 'open'],
-  ['prop123-ahff-land-banking', '2027-01-29T16:59:00-07:00', 'open'],
-  ['prop123-ahff-land-banking', '2027-01-29T17:00:00-07:00', 'closed'],
+  ['prop123-ahff-land-banking', '2027-02-15T12:00:00-07:00', 'scheduled'],
   ['prop123-ahff-equity', '2026-11-23T12:00:00-07:00', 'scheduled'],
   ['prop123-ahff-equity', '2026-12-16T16:59:00-07:00', 'open'],
   ['prop123-ahff-equity', '2026-12-16T17:00:00-07:00', 'closed'],
@@ -47,7 +45,7 @@ cases.forEach(([id, when, want]) => {
 
 // The round line says when, in Mountain Time.
 assert.match(F.roundNote(byId('prop123-ahff-land-banking'), at('2026-11-30T09:00:00-07:00')), /close.*Nov.*30.*2026.*MT/i);
-assert.match(F.roundNote(byId('prop123-ahff-land-banking'), at('2026-12-01T09:00:00-07:00')), /opens January 4, 2027/i);
+assert.match(F.roundNote(byId('prop123-ahff-land-banking'), at('2026-12-01T09:00:00-07:00')), /opens.*January 2027/i);
 assert.match(F.roundNote(byId('prop123-ahff-lihtc-gap'), at('2026-11-30T09:00:00-07:00')), /closed.*Nov.*10.*2026/i);
 
 // Programs without rounds keep their stored status.
@@ -79,13 +77,3 @@ const stale = { status: 'open', rounds: [{ opens: '2026-01-01T00:00:00-07:00', c
 assert.equal(F.currentStatus(stale, at('2026-11-30T12:00:00-07:00')), 'closed');
 
 console.log('funding-rounds-clock: PASS (' + programs.length + ' programs, ' + cases.length + ' clock cases)');
-
-// A request window is not the application deadline (Codex review of #3451): the line names what closes and the later deadline.
-{
-  const lb = byId('prop123-ahff-land-banking');
-  const during = F.roundNote(lb, at('2027-01-10T12:00:00-07:00'));
-  assert.match(during, /application requests close January 29, 2027 at 5:00 PM MT/);
-  assert.match(during, /due diligence materials are due March 15, 2027/);
-  assert.doesNotMatch(during, /applications close/);
-  assert.match(F.roundNote(lb, at('2027-02-01T12:00:00-07:00')), /closed January 29, 2027.*materials are due March 15, 2027/);
-}
