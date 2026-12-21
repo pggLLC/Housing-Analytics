@@ -1,20 +1,20 @@
 # Data Source Discovery Report
 
-**Scan timestamp:** 2026-12-20T13:14:45.875Z
+**Scan timestamp:** 2026-12-21T16:51:40.061Z
 
 ## Summary
 
 | Metric | Count |
 |---|---|
-| Files scanned | 2039 |
-| New (unregistered) | 2007 |
+| Files scanned | 2040 |
+| New (unregistered) | 2008 |
 | Registered | 31 |
 | Stale (overdue) | 0 |
 | Aging (due soon) | 7 |
 
 ## 🆕 New Unregistered Sources
 
-- `data/_manifest.json` (1003 KB)
+- `data/_manifest.json` (1004 KB)
 - `data/_qa-status.json` (7 KB)
 - `data/affordable-housing/chfa-awards/2026-round-one.json` (16 KB)
 - `data/affordable-housing/chfa-awards/2026-round-two.json` (29 KB)
@@ -34,7 +34,7 @@
 - `data/affordable-housing/property-aliases.json` (1 KB)
 - `data/affordable-housing/property-websites.json` (31 KB)
 - `data/affordable-housing/regrid-parcels-by-place.json` (1 KB)
-- `data/alerts/alerts_archive.json` (4813 KB)
+- `data/alerts/alerts_archive.json` (4847 KB)
 - `data/alerts/outlet-decisions.json` (6 KB)
 - `data/alerts/outlet-register.json` (31 KB)
 - `data/alerts/outlet-review.json` (39 KB)
@@ -224,7 +224,7 @@
 - `data/deals/willoughby-corner-phase-ia-senior-lafayette.json` (15 KB)
 - `data/deals/willoughby-corner-phase-ib-family-lafayette.json` (15 KB)
 - `data/deals/windtrail-park-fort-collins.json` (20 KB)
-- `data/derived/funding-map.json` (1590 KB)
+- `data/derived/funding-map.json` (1591 KB)
 - `data/derived/funding-vs-need.json` (136 KB)
 - `data/derived/market-analysis/market_demand.json` (8 KB)
 - `data/derived/market-analysis/neighborhood_access.json` (3961 KB)
@@ -238,7 +238,7 @@
 - `data/fixtures/example-for-sale-compact.scenario.json` (7 KB)
 - `data/fixtures/example-for-sale-family.scenario.json` (7 KB)
 - `data/fixtures/example-for-sale.scenario.json` (6 KB)
-- `data/glossary.json` (85 KB)
+- `data/glossary.json` (87 KB)
 - `data/history/colorado-before-1940.json` (16 KB)
 - `data/history/colorado-decades.json` (89 KB)
 - `data/history/hud-subsidized-co.json` (336 KB)
@@ -454,7 +454,7 @@
 - `data/hna/jurisdiction-metrics-digest/0811810.json` (45 KB)
 - `data/hna/jurisdiction-metrics-digest/08119.json` (44 KB)
 - `data/hna/jurisdiction-metrics-digest/0811975.json` (44 KB)
-- `data/hna/jurisdiction-metrics-digest/0812030.json` (45 KB)
+- `data/hna/jurisdiction-metrics-digest/0812030.json` (46 KB)
 - `data/hna/jurisdiction-metrics-digest/0812045.json` (46 KB)
 - `data/hna/jurisdiction-metrics-digest/08121.json` (44 KB)
 - `data/hna/jurisdiction-metrics-digest/08123.json` (44 KB)
@@ -595,7 +595,7 @@
 - `data/hna/jurisdiction-metrics-digest/0833640.json` (46 KB)
 - `data/hna/jurisdiction-metrics-digest/0833695.json` (46 KB)
 - `data/hna/jurisdiction-metrics-digest/0834520.json` (46 KB)
-- `data/hna/jurisdiction-metrics-digest/0834630.json` (44 KB)
+- `data/hna/jurisdiction-metrics-digest/0834630.json` (45 KB)
 - `data/hna/jurisdiction-metrics-digest/0834685.json` (44 KB)
 - `data/hna/jurisdiction-metrics-digest/0834740.json` (45 KB)
 - `data/hna/jurisdiction-metrics-digest/0834960.json` (45 KB)
@@ -662,7 +662,7 @@
 - `data/hna/jurisdiction-metrics-digest/0845145.json` (44 KB)
 - `data/hna/jurisdiction-metrics-digest/0845255.json` (46 KB)
 - `data/hna/jurisdiction-metrics-digest/0845530.json` (45 KB)
-- `data/hna/jurisdiction-metrics-digest/0845680.json` (44 KB)
+- `data/hna/jurisdiction-metrics-digest/0845680.json` (45 KB)
 - `data/hna/jurisdiction-metrics-digest/0845695.json` (46 KB)
 - `data/hna/jurisdiction-metrics-digest/0845750.json` (44 KB)
 - `data/hna/jurisdiction-metrics-digest/0845955.json` (46 KB)
@@ -868,7 +868,7 @@
 - `data/hna/jurisdiction-metrics-digest/0885155.json` (46 KB)
 - `data/hna/jurisdiction-metrics-digest/0885485.json` (46 KB)
 - `data/hna/jurisdiction-metrics-digest/0885705.json` (45 KB)
-- `data/hna/jurisdiction-metrics-digest/0885760.json` (44 KB)
+- `data/hna/jurisdiction-metrics-digest/0885760.json` (45 KB)
 - `data/hna/jurisdiction-metrics-digest/0886090.json` (46 KB)
 - `data/hna/jurisdiction-metrics-digest/0886117.json` (44 KB)
 - `data/hna/jurisdiction-metrics-digest/0886200.json` (44 KB)
@@ -1010,8 +1010,8 @@
 - `data/hna/local-resources.json` (146 KB)
 - `data/hna/local-studies-additions.json` (5 KB)
 - `data/hna/local-studies.json` (73 KB)
-- `data/hna/ownership-need.json` (798 KB)
-- `data/hna/permits.json` (270 KB)
+- `data/hna/ownership-need.json` (805 KB)
+- `data/hna/permits.json` (290 KB)
 - `data/hna/place-chas-coverage-stats.json` (12 KB)
 - `data/hna/place-chas.json` (1314 KB)
 - `data/hna/place-decade-trends.json` (155 KB)
@@ -1851,7 +1851,7 @@
 - `data/market/zori_rents_co.json` (23 KB)
 - `data/metadata/rent_burden_sources.json` (8 KB)
 - `data/multifamily-inventory-co.json` (101 KB)
-- `data/news-digest/index.json` (5 KB)
+- `data/news-digest/index.json` (6 KB)
 - `data/paper/compute-footprint.json` (2 KB)
 - `data/paper/figures.json` (16 KB)
 - `data/paper/model-parameters.json` (6 KB)
@@ -1931,21 +1931,22 @@
 - `data/policy/chfa-awards-historical.json` (11 KB)
 - `data/policy/chfa-common-app-tables.json` (14 KB)
 - `data/policy/chfa-watchlist.json` (10 KB)
-- `data/policy/co-developer-funding-guide.json` (432 KB)
+- `data/policy/co-developer-funding-guide.json` (436 KB)
 - `data/policy/colorado-deal-rules.json` (2 KB)
 - `data/policy/county-ownership.json` (8 KB)
 - `data/policy/county-parcel-sources.json` (22 KB)
 - `data/policy/developer-ownership-funding.json` (23 KB)
 - `data/policy/fee-reductions.json` (577 KB)
 - `data/policy/forest-service-admin-sites.json` (33 KB)
+- `data/policy/funding-awards/annual-report-awards.json` (2 KB)
 - `data/policy/funding-awards/applicant-report-counts.json` (4 KB)
 - `data/policy/funding-awards/award-rows.json` (261 KB)
 - `data/policy/funding-awards/developer-aliases.json` (7 KB)
-- `data/policy/funding-awards/documents.json` (50 KB)
+- `data/policy/funding-awards/documents.json` (51 KB)
 - `data/policy/funding-awards/dola-awards.json` (534 KB)
 - `data/policy/funding-awards/land-banking-corrections.json` (9 KB)
 - `data/policy/funding-awards/land-banking-status-research.json` (8 KB)
-- `data/policy/funding-awards/ledger.json` (385 KB)
+- `data/policy/funding-awards/ledger.json` (387 KB)
 - `data/policy/funding-awards/reviewed-documents.json` (23 KB)
 - `data/policy/funding-watch-sources.json` (13 KB)
 - `data/policy/green-building.json` (58 KB)
@@ -1995,11 +1996,11 @@
 - `data/policy/unit-size-standards.json` (5 KB)
 - `data/policy/vacancy-tax.json` (46 KB)
 - `data/policy/where-to-build-context.json` (34 KB)
-- `data/policy_briefs.json` (1049 KB)
+- `data/policy_briefs.json` (1045 KB)
 - `data/policy_briefs_curated.json` (458 KB)
 - `data/polymarket-curated.json` (6 KB)
 - `data/polymarket-data.json` (19 KB)
-- `data/polymarket-history.json` (293 KB)
+- `data/polymarket-history.json` (295 KB)
 - `data/processed/co_county_housing_indicators.geojson` (447 KB)
 - `data/processed/rent_burden_crosscheck.json` (648 KB)
 - `data/provenance/deal-calculator.json` (3 KB)
@@ -2010,7 +2011,7 @@
 - `data/reports/data-source-health.json` (8 KB)
 - `data/reports/developer-url-health.json` (28 KB)
 - `data/reports/repo-link-audit.json` (1965 KB)
-- `data/research-journal.json` (86 KB)
+- `data/research-journal.json` (87 KB)
 - `data/resort-workforce-housing-programs.json` (159 KB)
 - `data/schema/semantic-label-evidence.json` (6 KB)
 - `data/source-registry.json` (6 KB)
@@ -2024,10 +2025,10 @@
 
 ## ⏳ Aging Sources
 
-- undefined — 288 days since last update
-- undefined — 288 days since last update
-- undefined — 322 days since last update
-- undefined — 296 days since last update
-- undefined — 294 days since last update
-- undefined — 300 days since last update
-- undefined — 282 days since last update
+- undefined — 290 days since last update
+- undefined — 290 days since last update
+- undefined — 323 days since last update
+- undefined — 297 days since last update
+- undefined — 295 days since last update
+- undefined — 301 days since last update
+- undefined — 283 days since last update
