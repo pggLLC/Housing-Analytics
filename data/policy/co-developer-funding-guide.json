@@ -490,7 +490,7 @@
         },
         {
           "field": "application_cycle",
-          "quote": "Application Deadline – February 2, 2026, by 5:00pm MT",
+          "quote": "Application Deadline \u2013 February 2, 2026, by 5:00pm MT",
           "url": "https://www.chfainfo.com/rental-housing/housing-credit/dates-and-deadlines-7a0d2c0727864a506470f2f4352cf192"
         },
         {
@@ -851,7 +851,7 @@
         },
         {
           "field": "application_cycle",
-          "quote": "Application Deadline – August 3, 2026, by 5:00pm MT",
+          "quote": "Application Deadline \u2013 August 3, 2026, by 5:00pm MT",
           "url": "https://www.chfainfo.com/rental-housing/housing-credit/dates-and-deadlines-7a0d2c0727864a506470f2f4352cf192"
         },
         {
@@ -1062,12 +1062,12 @@
         },
         {
           "field": "key_considerations",
-          "quote": "This Allocation Plan is approved by CHFA’s Board. It is separate from CHFA’s QAP",
+          "quote": "This Allocation Plan is approved by CHFA\u2019s Board. It is separate from CHFA\u2019s QAP",
           "url": "https://www.chfainfo.com/getattachment/72c474a6-bbe5-40d2-a889-784447fe09b5/2026-MIHTC-AllocationPlan-Amended.pdf"
         },
         {
           "field": "key_considerations",
-          "quote": "Letter of Intent Deadline – March 16, 2026, by 5:00pm MT",
+          "quote": "Letter of Intent Deadline \u2013 March 16, 2026, by 5:00pm MT",
           "url": "https://www.chfainfo.com/rental-housing/housing-credit/dates-and-deadlines-7a0d2c0727864a506470f2f4352cf192"
         },
         {
@@ -1326,7 +1326,7 @@
       "evidence": [
         {
           "field": "award_size",
-          "quote": "A 20% income tax credit is available for the rehabilitation of historic buildings that are determined by the Secretary of the Interior, through the National Park Service, to be “certified historic structures.",
+          "quote": "A 20% income tax credit is available for the rehabilitation of historic buildings that are determined by the Secretary of the Interior, through the National Park Service, to be \u201ccertified historic structures.",
           "url": "https://www.nps.gov/subjects/taxincentives/about.htm"
         },
         {
@@ -1568,7 +1568,7 @@
         },
         {
           "field": "award_size",
-          "quote": "if a qualifying investment is held for at least five years, a taxpayer’s basis in the qualifying investment increases by 10 percent (or 30 percent, in the case of any investment in a qualified rural opportunity fund, as defined in § 1400Z-2(b)(2)(C)).",
+          "quote": "if a qualifying investment is held for at least five years, a taxpayer\u2019s basis in the qualifying investment increases by 10 percent (or 30 percent, in the case of any investment in a qualified rural opportunity fund, as defined in \u00a7 1400Z-2(b)(2)(C)).",
           "url": "https://www.irs.gov/irb/2026-28_irb"
         },
         {
@@ -1583,7 +1583,7 @@
         },
         {
           "field": "key_considerations",
-          "quote": "effective on January 1, 2027, for purposes of §§ 1400Z-1 and 1400Z-2 of the Internal Revenue Code (Code) , as amended by § 70421 of Public Law 119-21",
+          "quote": "effective on January 1, 2027, for purposes of \u00a7\u00a7 1400Z-1 and 1400Z-2 of the Internal Revenue Code (Code) , as amended by \u00a7 70421 of Public Law 119-21",
           "url": "https://www.irs.gov/irb/2026-20_IRB"
         },
         {
@@ -2366,7 +2366,7 @@
         },
         {
           "field": "eligible_applicants",
-          "quote": "a bank partner of the sponsor’s choosing provides a construction loan to collateralize the bonds during construction.",
+          "quote": "a bank partner of the sponsor\u2019s choosing provides a construction loan to collateralize the bonds during construction.",
           "url": "https://www.chfainfo.com/rental-housing/multifamily-lending/pairable-program"
         },
         {
@@ -4145,7 +4145,7 @@
       "affordability_period": "DOH minimum 30 years.",
       "eligible_applicants": "Grantees: nonprofit developers, housing authorities, local governments. Borrowers: for-profit and nonprofit developers, housing authorities, local governments.",
       "eligible_projects": "Rental supportive housing.",
-      "application_cycle": "Applied for through DOH's Creation of Supportive Housing RFA: Round D LOIs were due October 1, 2026; applications due November 2, 2026 by 5:00 pm MT.",
+      "application_cycle": "Applied for through DOH's Creation of Supportive Housing RFA. 2027 RFA: Round A (9% aligned) LOIs due December 21, 2026, applications February 1, 2027; Round B LOIs April 1, applications May 3, 2027; Round C (state credit plus 4% aligned) LOIs June 1, applications August 2, 2027; Round D LOIs October 1, applications November 1, 2027. All by 5:00 pm MT.",
       "key_considerations": [
         "Office of Homeless Initiatives programs are the only Prop 123 programs that do not require a local commitment on file.",
         "Expect to pair with project-based vouchers and a funded supportive services plan through the PSH RFA.",
@@ -4217,7 +4217,7 @@
         },
         {
           "field": "application_cycle",
-          "quote": "Round D LOIs due October 1, 2026 by 5:00 pm MT - applications due November 2, 2026 by 5:00 pm MT.",
+          "quote": "Round A (aligned with CHFA's federal 9 percent Housing Tax Credits) LOIs due December 21, 2026 by 5:00 pm MT - applications due February 1, 2027 by 5:00 pm MT.",
           "url": "https://doh.colorado.gov/creation-of-supportive-housing-rfa"
         },
         {
@@ -4246,7 +4246,7 @@
           "reason": "The $60,000 per-unit figure is a DOH cost-range benchmark for PSH, not a published PEH program cap."
         }
       ],
-      "last_checked": "2026-10-10",
+      "last_checked": "2026-12-16",
       "fit": {
         "role": "capital",
         "execution": [
@@ -4269,13 +4269,40 @@
       },
       "rounds": [
         {
-          "label": "Creation of Supportive Housing RFA, Round D",
+          "label": "2027 RFA, Round A (aligned with CHFA's federal 9% credits)",
           "opens": null,
-          "closes": "2026-11-02T17:00:00-07:00",
-          "after": "next round not yet published",
-          "quote": "Round D LOIs due October 1, 2026 by 5:00 pm MT - applications due November 2, 2026 by 5:00 pm MT.",
+          "closes": "2027-02-01T17:00:00-07:00",
+          "loi_due": "2026-12-21T17:00:00-07:00",
+          "quote": "Round A (aligned with CHFA's federal 9 percent Housing Tax Credits) LOIs due December 21, 2026 by 5:00 pm MT - applications due February 1, 2027 by 5:00 pm MT.",
           "source": "https://doh.colorado.gov/creation-of-supportive-housing-rfa",
-          "checked": "2026-10-10"
+          "checked": "2026-12-16"
+        },
+        {
+          "label": "2027 RFA, Round B",
+          "opens": null,
+          "closes": "2027-05-03T17:00:00-06:00",
+          "loi_due": "2027-04-01T17:00:00-06:00",
+          "quote": "Round B LOIs due April 1, 2027 by 5:00 pm MT - applications due May 3, 2027 by 5:00 pm MT.",
+          "source": "https://doh.colorado.gov/creation-of-supportive-housing-rfa",
+          "checked": "2026-12-16"
+        },
+        {
+          "label": "2027 RFA, Round C (aligned with CHFA state credit plus 4%)",
+          "opens": null,
+          "closes": "2027-08-02T17:00:00-06:00",
+          "loi_due": "2027-06-01T17:00:00-06:00",
+          "quote": "Round C (aligned with CHFA's state credit applications with noncompetitive federal 4 percent Housing Tax Credit) LOIs due June 1, 2027 by 5:00 pm MT - applications due August 2, 2027 by 5:00 pm MT.",
+          "source": "https://doh.colorado.gov/creation-of-supportive-housing-rfa",
+          "checked": "2026-12-16"
+        },
+        {
+          "label": "2027 RFA, Round D",
+          "opens": null,
+          "closes": "2027-11-01T17:00:00-06:00",
+          "loi_due": "2027-10-01T17:00:00-06:00",
+          "quote": "Round D LOIs due October 1, 2027 by 5:00 pm MT - applications due November 1, 2027 by 5:00 pm MT.",
+          "source": "https://doh.colorado.gov/creation-of-supportive-housing-rfa",
+          "checked": "2026-12-16"
         }
       ]
     },
@@ -4325,7 +4352,7 @@
         },
         {
           "field": "application_cycle",
-          "quote": "The spring 2027 funding cycle opens March 1 – 31.",
+          "quote": "The spring 2027 funding cycle opens March 1 \u2013 31.",
           "url": "https://dlg.colorado.gov/local-planning-capacity-grant-program"
         },
         {
@@ -4384,7 +4411,7 @@
           "label": "Spring 2027 cycle",
           "opens": "2027-03-01T00:00:00-07:00",
           "closes": "2027-03-31T12:00:00-06:00",
-          "quote": "The spring 2027 funding cycle opens March 1 – 31. Applications will be due on Wednesday, March 31, 2027 at 12:00 noon.",
+          "quote": "The spring 2027 funding cycle opens March 1 \u2013 31. Applications will be due on Wednesday, March 31, 2027 at 12:00 noon.",
           "source": "https://dlg.colorado.gov/local-planning-capacity-grant-program",
           "checked": "2026-12-02"
         }
@@ -5073,12 +5100,7 @@
       "evidence": [
         {
           "field": "application_cycle",
-          "quote": "Round D LOIs due October 1, 2026 by 5:00 pm MT - applications due November 2, 2026 by 5:00 pm MT.",
-          "url": "https://doh.colorado.gov/creation-of-supportive-housing-rfa"
-        },
-        {
-          "field": "application_cycle",
-          "quote": "Round A (aligned with CHFA's federal 9 percent Housing Tax Credits) LOIs due December 1, 2025 by 5:00 pm MT - applications due February 2, 2026 by 5:00 pm MT.",
+          "quote": "Round A (aligned with CHFA's federal 9 percent Housing Tax Credits) LOIs due December 21, 2026 by 5:00 pm MT - applications due February 1, 2027 by 5:00 pm MT.",
           "url": "https://doh.colorado.gov/creation-of-supportive-housing-rfa"
         },
         {
@@ -6211,7 +6233,7 @@
         },
         {
           "field": "what_it_funds",
-          "quote": "The FHLBank System’s Affordable Housing Program is one of the largest privately funded housing grant programs in the United States.",
+          "quote": "The FHLBank System\u2019s Affordable Housing Program is one of the largest privately funded housing grant programs in the United States.",
           "url": "https://www.fhlbtopeka.com/ahp"
         }
       ],
@@ -7360,7 +7382,7 @@
         },
         {
           "field": "ami_restriction",
-          "quote": "“Affordable housing” for this program is defined in statute as up to 140% AMI for ownership in most areas and up to 160% AMI for homeownership in rural resort communities. The AMI for rental properties is 140%.",
+          "quote": "\u201cAffordable housing\u201d for this program is defined in statute as up to 140% AMI for ownership in most areas and up to 160% AMI for homeownership in rural resort communities. The AMI for rental properties is 140%.",
           "url": "https://dlg.colorado.gov/strong-communities-infrastructure-guidelines"
         },
         {
@@ -7426,7 +7448,7 @@
       "award_size": "No suggested minimum or maximum. The pilot round awarded $13,327,830 in February 2026.",
       "rate": null,
       "term": null,
-      "ami_restriction": "Regulated affordable housing (C.R.S. § 29-35-103(16)) must meet all three tests: it carries a recorded use covenant or similar agreement as a condition of funding, or is income-restricted under a local inclusionary ordinance or other program; it caps rent or sale prices for a household size at an area median income set annually by HUD; and it is occupied by low- to moderate-income households for a period set in the covenant. The statute names no single AMI level; the project's covenant sets it.",
+      "ami_restriction": "Regulated affordable housing (C.R.S. \u00a7 29-35-103(16)) must meet all three tests: it carries a recorded use covenant or similar agreement as a condition of funding, or is income-restricted under a local inclusionary ordinance or other program; it caps rent or sale prices for a household size at an area median income set annually by HUD; and it is occupied by low- to moderate-income households for a period set in the covenant. The statute names no single AMI level; the project's covenant sets it.",
       "affordability_period": "The period stated in the project's recorded covenant or similar agreement; the statute sets no minimum.",
       "eligible_applicants": "Municipalities, counties, cities and city-counties certified by DOLA as Transit Oriented Communities. A pre-application meeting with DOLA is required before the portal opens to the applicant.",
       "eligible_projects": "On-site infrastructure for affordable housing in a Transit or Neighborhood Center, and public infrastructure in or primarily benefiting one. A housing component needs at least 15 dwelling units per acre. A 25% local match is required; administrative costs are not eligible.",
@@ -7457,7 +7479,7 @@
           "url": "https://docs.google.com/document/d/1NmIASlRckCkg5sSOziJPOcW_2zeb3H6FqdYVCHGM9cQ/export?format=txt"
         },
         {
-          "label": "HB24-1313 (enrolled), C.R.S. § 29-35-103(16)",
+          "label": "HB24-1313 (enrolled), C.R.S. \u00a7 29-35-103(16)",
           "url": "https://content.leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1313_enr.pdf"
         }
       ],
@@ -7499,7 +7521,7 @@
         },
         {
           "field": "ami_restriction",
-          "quote": "Regulated affordable housing refers to affordable units that, as a condition of funding, encumbers the property with a restricted use covenant or similar recorded agreement to ensure affordability, or has been income-restricted under a local inclusionary zoning ordinance or other regulation or program (C.R.S. § 29-35-103(16)).",
+          "quote": "Regulated affordable housing refers to affordable units that, as a condition of funding, encumbers the property with a restricted use covenant or similar recorded agreement to ensure affordability, or has been income-restricted under a local inclusionary zoning ordinance or other regulation or program (C.R.S. \u00a7 29-35-103(16)).",
           "url": "https://docs.google.com/document/d/1NmIASlRckCkg5sSOziJPOcW_2zeb3H6FqdYVCHGM9cQ/export?format=txt"
         },
         {
@@ -7930,7 +7952,7 @@
         },
         {
           "field": "eligible_applicants",
-          "quote": "Colorado’s Drinking Water Revolving Fund (DWRF) provides financial assistance to government agencies and private, non-profit public water systems.",
+          "quote": "Colorado\u2019s Drinking Water Revolving Fund (DWRF) provides financial assistance to government agencies and private, non-profit public water systems.",
           "url": "https://drive.google.com/uc?export=download&id=1MyS_mb-fqJxC0kp6K76UhN2taTnReiIb"
         },
         {
@@ -8140,7 +8162,7 @@
         },
         {
           "field": "eligible_applicants",
-          "quote": "Colorado’s Water Pollution Control Revolving Fund (WPCRF) provides financial assistance to governmental agencies to construct wastewater projects that improve public and environmental health.",
+          "quote": "Colorado\u2019s Water Pollution Control Revolving Fund (WPCRF) provides financial assistance to governmental agencies to construct wastewater projects that improve public and environmental health.",
           "url": "https://drive.google.com/uc?export=download&id=1Ct-WGr84rNjqYKaxw9u6yIbp76Bye3oM"
         },
         {
