@@ -113,8 +113,10 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: nothing-lost-shard-${{ matrix.shard }}
+          # base.json is this shard's inventory of the base branch: together the shards are a full baseline of main
           path: |
             losses.md
             routes.txt
+            base.json
           retention-days: 14
           if-no-files-found: ignore
