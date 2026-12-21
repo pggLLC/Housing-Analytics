@@ -4,6 +4,7 @@ Mirrors the audit thread's 19 drops (gate-drop-test.py) plus 3 more. Usage: drop
 import json, copy, sys, collections, re, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from score import score, nm
 with open(sys.argv[1]) as f: B = json.load(f)
+if not B or not any(v.get('items') for v in B.values()): sys.exit('drop tests: the inventory is empty')
 def keys(pfx): return [k for k in B if k.startswith(pfx)]
 def views(route, widths=(390, 1280)): return [k for k in B if k.split('|')[0] == route and int(k.split('|')[1]) in widths and len(k.split('|')) == 2]
 # a view key is route|width or route|width|state
@@ -74,6 +75,7 @@ T = [
  ('T23 group label removed', FU, lambda x: x['kind'] == 'group', 'del', (390, 1280), 0),
  ('T24 map pop-up item removed', MK, lambda x: x['kind'] == 'popup', 'del', (390, 1280), 0),
  ('T37 map pop-up kept but emptied', MK, lambda x: x['kind'] == 'popup', 'blank', (390, 1280), 0),
+ ('T38 download pointed at another file', MK, lambda x: x['kind'] == 'download' and x.get('dest'), 'dest', (390, 1280), 0),
  ('T25 message removed', FU, lambda x: x['kind'] == 'message', 'del', (390, 1280), 0),
 ]
 for name, route, pred, how, widths, nth in T:

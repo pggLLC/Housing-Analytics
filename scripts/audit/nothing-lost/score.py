@@ -39,6 +39,8 @@ def sig(route, it):
     if k == 'image' and re.fullmatch(r'img # (png|jpg|jpeg|webp)', n): return None  # map tiles named only by number load as the map pans
     vis = 'shown' if it.get('shown', True) else 'hidden'  # a control hidden with CSS but left in the page is not kept
     if k == 'link': return (k, n or nm(it.get('aria')) or 'ctx:' + nm(it.get('ctx')), dest(route, it.get('dest')), vis)
+    # a download link keeps its file: a repointed PDF or CSV fails; download buttons have no address and match by name
+    if k == 'download' and it.get('dest'): return (k, n or nm(it.get('aria')) or 'ctx:' + nm(it.get('ctx')), dest(route, it.get('dest')), vis)
     if k in ('button', 'download', 'expander'): return (k, n or nm(it.get('aria')) or 'ctx:' + nm(it.get('ctx')), vis)
     if k == 'field': return (k, n or 'ctx:' + nm(it.get('ctx')), it.get('type', ''), vis)
     # a map's pop-up is opened on its first marker or shape, and which layer draws first changes between loads,

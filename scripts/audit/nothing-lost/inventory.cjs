@@ -124,7 +124,7 @@ async function clickText(p, re) {
   const seen = new Set(); const perPat = new Map();
   // one view per record type is enough to see its template: keep up to 3 of each pattern (record ids and parameter values blanked);
   // static town profiles (places/N.html) are all kept, as in the snapshot
-  const capOk = n => { if (/^places\/\d+\.html$/.test(n) || !/\d{2,}|=/.test(n)) return true; const pt = n.replace(/\d+/g, 'N').replace(/=[^&#]*/g, '=X'); const c = perPat.get(pt) || 0; if (c >= 3) return false; perPat.set(pt, c + 1); return true; }; const todo = []; for (const q of queue) { const n = norm(BASE + q, !!ROUTES); if (n != null && !seen.has(n)) { seen.add(n); todo.push(n); } }
+  const capOk = n => { if (/^places\/\d+\.html$/.test(n) || !/\d{2,}|=/.test(n)) return true; const pt = n.replace(/\d+/g, 'N').replace(/=[^&#]*/g, '=X'); const c = perPat.get(pt) || 0; if (c >= 3) return false; perPat.set(pt, c + 1); return true; }; const todo = []; const given = []; for (const q of queue) { const n = norm(BASE + q, !!ROUTES); if (n != null && !seen.has(n)) { seen.add(n); todo.push(n); given.push(n); } }
   let done = 0;
   async function one(route) {
     const disc = new Set();
@@ -168,4 +168,11 @@ async function clickText(p, re) {
   await Promise.all(workers);
   fs.writeFileSync(OUT, JSON.stringify(res)); fs.writeFileSync(OUT.replace(/\.json$/, '-routes.txt'), [...seen].join('\n') + '\n');
   console.log('views', Object.keys(res).length, 'routes', seen.size); await b.close();
+  // a route asked for by name that produced no view (or a view with nothing in it) fails the crawl, so a broken
+  // baseline cannot pass by leaving that route out of the comparison
+  if (ROUTES) {
+    const got = new Map(); for (const [k, v] of Object.entries(res)) { const r = k.split('|')[0]; got.set(r, (got.get(r) || 0) + ((v.items || []).length ? 1 : 0)); }
+    const bad = given.filter(n => !got.get(n));
+    if (bad.length) { console.log('NOT INVENTORIED (' + bad.length + '):\n' + bad.slice(0, 50).join('\n')); process.exitCode = 1; }
+  }
 })();
