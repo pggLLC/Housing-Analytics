@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-21T14:49:16.211Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-21T16:51:59.689Z. Do not edit by hand.
 
 ---
 
@@ -327,7 +327,7 @@
 | `data/derived/market-analysis/neighborhood_access.json` | 3.87 MB | ✅ | — |
 | `data/derived/market-analysis/site_opportunities.json` | 9.3 KB | ✅ | — |
 | `data/derived/market-analysis/subsidy_layers.json` | 1.8 KB | ✅ | — |
-| `data/discovery-reports/latest.json` | 305.2 KB | ✅ | — |
+| `data/discovery-reports/latest.json` | 305.3 KB | ✅ | — |
 | `data/entitled-land/findings.json` | 2.1 KB | ✅ | — |
 | `data/environmental/epa-superfund-co.json` | 333.4 KB | ✅ | — |
 | `data/fixtures/example-for-sale-broad-income.scenario.json` | 7.0 KB | ✅ | — |
@@ -2004,7 +2004,7 @@
 | `data/policy/chfa-awards-historical.json` | 10.7 KB | ✅ | — |
 | `data/policy/chfa-common-app-tables.json` | 14.1 KB | ✅ | — |
 | `data/policy/chfa-watchlist.json` | 9.5 KB | ✅ | — |
-| `data/policy/co-developer-funding-guide.json` | 432.4 KB | ✅ | — |
+| `data/policy/co-developer-funding-guide.json` | 436.4 KB | ✅ | — |
 | `data/policy/colorado-deal-rules.json` | 2.5 KB | ✅ | — |
 | `data/policy/county-ownership.json` | 8.0 KB | ✅ | — |
 | `data/policy/county-parcel-sources.json` | 22.5 KB | ✅ | — |
@@ -2370,7 +2370,7 @@
 | `test/funding-eligibility-claims.test.js` | 13.8 KB |
 | `test/funding-fit.test.js` | 12.6 KB |
 | `test/funding-links-land-on-funding.test.js` | 2.0 KB |
-| `test/funding-rounds-clock.test.js` | 4.6 KB |
+| `test/funding-rounds-clock.test.js` | 9.6 KB |
 | `test/funding-vs-need.test.mjs` | 20.6 KB |
 | `test/generated-change-can-wait.test.mjs` | 9.7 KB |
 | `test/geo-config-county-consistency.test.js` | 2.7 KB |
