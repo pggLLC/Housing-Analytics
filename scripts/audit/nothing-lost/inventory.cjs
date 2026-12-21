@@ -24,13 +24,15 @@ const STATES = [
   [/^places-hub\.html$|^$/, 'town-no-match', [{ fill: /town|county|place/i, value: 'Zzqxville' }]],
   [/^(|#\/\?town=\d+|[a-z-]+-hub\.html|deal-calculator\.html.*|places\/\d+\.html)$/, 'menu-open', [/^(menu|open menu|☰)$/i], 390],
 ];
-function norm(u) {
-  // one sample town for every place-specific route; drop tracking-free query noise
+function norm(u, keepGeo) {
+  // one sample town for every place-specific route found by crawling; a route given in --routes keeps its town
+  // (routes.txt lists Lake City and Chaffee County views beside Salida); drop tracking-free query noise
   try {
     const x = new URL(u, BASE); if (x.origin + '/' !== new URL(BASE).origin + '/' && !u.startsWith(BASE)) return null;
     let p = x.pathname.replace(/^\//, '') + x.search; let h = x.hash || '';
-    p = p.replace(/geoid=\d{5,7}/, 'geoid=' + SAMPLE).replace(/\?$/, '');
-    h = h.replace(/([?&](g|town|geoid)=)\d{5,7}/g, '$1' + SAMPLE).replace(/\/place\/\d{5,7}/, '/place/' + SAMPLE).replace(/\/plan\/\d{5,7}/, '/plan/' + SAMPLE);
+    if (!keepGeo) p = p.replace(/geoid=\d{5,7}/, 'geoid=' + SAMPLE);
+    p = p.replace(/\?$/, '');
+    if (!keepGeo) h = h.replace(/([?&](g|town|geoid)=)\d{5,7}/g, '$1' + SAMPLE).replace(/\/place\/\d{5,7}/, '/place/' + SAMPLE).replace(/\/plan\/\d{5,7}/, '/plan/' + SAMPLE);
     if (/\.(csv|pdf|xlsx|json|md|zip|geojson|png|jpg|svg|xml|txt)$/i.test(x.pathname)) return null;
     if (h === '#' || /^#(main|content|top)/.test(h)) h = '';
     if (h && !h.startsWith('#/')) h = '';
@@ -122,7 +124,7 @@ async function clickText(p, re) {
   const seen = new Set(); const perPat = new Map();
   // one view per record type is enough to see its template: keep up to 3 of each pattern (record ids and parameter values blanked);
   // static town profiles (places/N.html) are all kept, as in the snapshot
-  const capOk = n => { if (/^places\/\d+\.html$/.test(n) || !/\d{2,}|=/.test(n)) return true; const pt = n.replace(/\d+/g, 'N').replace(/=[^&#]*/g, '=X'); const c = perPat.get(pt) || 0; if (c >= 3) return false; perPat.set(pt, c + 1); return true; }; const todo = []; for (const q of queue) { const n = norm(BASE + q); if (n != null && !seen.has(n)) { seen.add(n); todo.push(n); } }
+  const capOk = n => { if (/^places\/\d+\.html$/.test(n) || !/\d{2,}|=/.test(n)) return true; const pt = n.replace(/\d+/g, 'N').replace(/=[^&#]*/g, '=X'); const c = perPat.get(pt) || 0; if (c >= 3) return false; perPat.set(pt, c + 1); return true; }; const todo = []; for (const q of queue) { const n = norm(BASE + q, !!ROUTES); if (n != null && !seen.has(n)) { seen.add(n); todo.push(n); } }
   let done = 0;
   async function one(route) {
     const disc = new Set();
