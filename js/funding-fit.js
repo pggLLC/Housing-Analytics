@@ -68,7 +68,9 @@
       var o = r.opens ? Date.parse(r.opens) : NaN, c = r.closes ? Date.parse(r.closes) : NaN;
       if (r.opens_tentative || (isFinite(o) && o > t)) { if (!next || (isFinite(o) && o < Date.parse(next.opens))) next = r; return; }
       if (isFinite(c) && c <= t) { if (!last || c > Date.parse(last.closes)) last = r; return; }
-      if (isFinite(o) || isFinite(c)) open = r;
+      // Several rounds can be open at once (an RFA lists rounds A to D with LOI dates but no opening dates):
+      // the one in force is the one that closes first.
+      if (isFinite(o) || isFinite(c)) { if (!open || (isFinite(c) && (!open.closes || c < Date.parse(open.closes)))) open = r; }
     });
     if (open) return { status: 'open', round: open };
     if (next) return { status: 'scheduled', round: next };
@@ -94,9 +96,14 @@
     var r = roundState(program, now);
     if (!r || !r.round) return r ? 'No round open now.' : null;
     var x = r.round, name = x.label ? x.label + ': ' : '';
-    if (r.status === 'open') return name + (x.closes ? 'applications close ' + fmtDenver(x.closes, true) + '.' : 'taking applications; no closing date published.');
+    // closes_what: what the closing date ends when it is not the application itself (Land Banking's 29 Jan is the last day
+    // to request an application); closes_text: the date as the program prints it, when it publishes no time (TOCI);
+    // closes_note: the step after (Codex #3437).
+    var closeWhen = x.closes_text || (x.closes ? fmtDenver(x.closes, true) : null);
+    var after = x.closes_note ? ' ' + x.closes_note : '';
+    if (r.status === 'open') return name + (x.closes ? (x.closes_what || 'applications') + ' close ' + closeWhen + '.' + after : 'taking applications; no closing date published.');
     if (r.status === 'scheduled') return name + 'opens ' + (x.opens_text || fmtDenver(x.opens, false)) + '.';
-    return name + 'closed ' + fmtDenver(x.closes, true) + (x.after ? '; ' + x.after : '') + '.';
+    return name + (x.closes_what ? x.closes_what + ' ' : '') + 'closed ' + closeWhen + (x.after ? '; ' + x.after : '') + '.' + after;
   }
 
   function availability(program, now) {

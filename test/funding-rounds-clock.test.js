@@ -27,9 +27,15 @@ const cases = [
   ['prop123-ahff-land-banking', '2026-11-30T16:59:00-07:00', 'open'],
   ['prop123-ahff-land-banking', '2026-11-30T17:00:00-07:00', 'scheduled'],
   ['prop123-ahff-land-banking', '2026-12-31T12:00:00-07:00', 'scheduled'],
-  // January 2027 is named without a day, so the round stays scheduled until a real date is recorded.
+  // The all-projects round: opens 4 Jan 2027, application requests close 29 Jan 2027 at 5 pm MT (page read 18 Dec 2026).
   ['prop123-ahff-land-banking', '2027-01-02T12:00:00-07:00', 'scheduled'],
-  ['prop123-ahff-land-banking', '2027-02-15T12:00:00-07:00', 'scheduled'],
+  ['prop123-ahff-land-banking', '2027-01-04T12:00:00-07:00', 'open'],
+  ['prop123-ahff-land-banking', '2027-01-29T16:59:00-07:00', 'open'],
+  ['prop123-ahff-land-banking', '2027-02-15T12:00:00-07:00', 'closed'],
+  ['dola-toci', '2027-03-21T12:00:00-06:00', 'scheduled'],
+  ['dola-toci', '2027-04-01T12:00:00-06:00', 'open'],
+  ['doh-creation-of-supportive-housing-rfa', '2026-12-20T12:00:00-07:00', 'open'],
+  ['doh-creation-of-supportive-housing-rfa', '2027-11-02T12:00:00-07:00', 'closed'],
   ['prop123-ahff-equity', '2026-11-23T12:00:00-07:00', 'scheduled'],
   ['prop123-ahff-equity', '2026-12-16T16:59:00-07:00', 'open'],
   ['prop123-ahff-equity', '2026-12-16T17:00:00-07:00', 'closed'],
@@ -45,8 +51,72 @@ cases.forEach(([id, when, want]) => {
 
 // The round line says when, in Mountain Time.
 assert.match(F.roundNote(byId('prop123-ahff-land-banking'), at('2026-11-30T09:00:00-07:00')), /close.*Nov.*30.*2026.*MT/i);
-assert.match(F.roundNote(byId('prop123-ahff-land-banking'), at('2026-12-01T09:00:00-07:00')), /opens.*January 2027/i);
+assert.match(F.roundNote(byId('prop123-ahff-land-banking'), at('2026-12-01T09:00:00-07:00')), /opens.*Jan.*4.*2027/i);
+// Codex #3437: the round line must agree with the round's own record, not with a frozen sentence. What the
+// deadline ends (closes_what) is named with the closing date, so Land Banking's 29 Jan reads as the end of
+// application requests, not of submissions; every date the line prints is one the source quote prints; and a
+// round with no published closing time says so instead of inventing one.
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const denverDay = (iso) => {
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Denver', year: 'numeric', month: 'numeric', day: 'numeric' })
+    .formatToParts(new Date(iso)).map((x) => [x.type, x.value]));
+  return MONTHS[Number(parts.month) - 1] + ' ' + Number(parts.day) + ', ' + parts.year;
+};
+const escapeRe = (t) => String(t).replace(/[\\^$.*+?()[\]{}|]/g, '\\$&');
+const datesIn = (text) => (String(text).match(/\b(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, \d{4}\b/g) || []);
+function roundLineAgrees(program, when) {
+  const note = F.roundNote(program, at(when));
+  const r = program.rounds.find((x) => Date.parse(x.closes) >= Date.parse(when) || x === program.rounds[program.rounds.length - 1]);
+  const problems = [];
+  const closeDay = r.closes_text || denverDay(r.closes);
+  if (!note.includes(closeDay)) problems.push('closing date ' + closeDay + ' missing');
+  if (r.closes_what && !new RegExp(escapeRe(r.closes_what) + ' closed? ' + escapeRe(closeDay)).test(note)) problems.push('closing date not tied to "' + r.closes_what + '"');
+  if (!r.closes_what && /request/i.test(note)) problems.push('a request deadline the record does not carry');
+  datesIn(note).forEach((d) => { if (!r.quote.includes(d)) problems.push(d + ' is not in the source quote'); });
+  if (r.closes_text && /\d{1,2}:\d{2}/.test(note)) problems.push('a closing time the source does not publish');
+  return { note, problems };
+}
+const lb = byId('prop123-ahff-land-banking');
+for (const when of ['2027-01-10T09:00:00-07:00', '2027-02-10T09:00:00-07:00']) {
+  const { note, problems } = roundLineAgrees(lb, when);
+  assert.deepEqual(problems, [], note);
+  assert(datesIn(note).includes('March 15, 2027'), 'the submission deadline is shown with the request deadline: ' + note);
+}
+const tociCheck = roundLineAgrees(byId('dola-toci'), '2027-04-01T09:00:00-06:00');
+assert.deepEqual(tociCheck.problems, [], tociCheck.note);
+const toci = tociCheck.note;
+{
+  // A harmless rewording of the note still agrees.
+  const reworded = JSON.parse(JSON.stringify(lb));
+  reworded.rounds[1].closes_note = 'Applications and due diligence materials are due by March 15, 2027.';
+  assert.deepEqual(roundLineAgrees(reworded, '2027-01-10T09:00:00-07:00').problems, [], 'rewording passes');
+  // A date the source does not print is caught.
+  const wrong = JSON.parse(JSON.stringify(lb));
+  wrong.rounds[1].closes_note = 'Applications and due diligence materials are then due no later than March 1, 2027.';
+  assert(roundLineAgrees(wrong, '2027-01-10T09:00:00-07:00').problems.some((x) => /March 1, 2027/.test(x)), 'contradictory date caught');
+  // A request deadline moved away from the source's date is caught.
+  const moved = JSON.parse(JSON.stringify(lb));
+  moved.rounds[1].closes = '2027-01-30T17:00:00-07:00';
+  assert(roundLineAgrees(moved, '2027-01-10T09:00:00-07:00').problems.some((x) => /January 30, 2027 missing|not in the source quote/.test(x)), 'a request deadline that disagrees with the source is caught');
+}
+assert(!/11:59/.test(toci), 'no invented closing time: ' + toci);
 assert.match(F.roundNote(byId('prop123-ahff-lihtc-gap'), at('2026-11-30T09:00:00-07:00')), /closed.*Nov.*10.*2026/i);
+
+// Codex #3437: programs applied for through the same round (the same source page and round label) carry the
+// same dates, so the guide never calls one route open and the other closed. PEH funding is applied for through
+// DOH's Creation of Supportive Housing RFA.
+{
+  const byRound = new Map();
+  programs.forEach((p) => p.rounds.forEach((r) => {
+    const key = r.source + ' | ' + r.label;
+    (byRound.get(key) || byRound.set(key, []).get(key)).push({ id: p.id, opens: r.opens, closes: r.closes, loi_due: r.loi_due });
+  }));
+  byRound.forEach((list, key) => list.forEach((x) => assert.deepEqual(
+    { opens: x.opens, closes: x.closes, loi_due: x.loi_due },
+    { opens: list[0].opens, closes: list[0].closes, loi_due: list[0].loi_due }, key + ': ' + x.id + ' vs ' + list[0].id)));
+  const rfa = (id) => byId(id).rounds.map((r) => r.label + ' ' + r.closes).join('; ');
+  assert.equal(rfa('prop123-dola-persons-experiencing-homelessness'), rfa('doh-creation-of-supportive-housing-rfa'), 'PEH follows the PSH RFA rounds');
+}
 
 // Programs without rounds keep their stored status.
 assert.equal(F.currentStatus({ status: 'rolling' }, at('2026-11-30T12:00:00-07:00')), 'rolling');
