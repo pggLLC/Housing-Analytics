@@ -20,7 +20,7 @@ on:
       - 'hub/**'
       - 'css/**'
       - 'js/**'
-      - '*.html'
+      - '**/*.html'
       - 'scripts/hna/build_place_pages.py'
       - 'scripts/audit/nothing-lost/**'
       - '.github/workflows/nothing-lost.yml'

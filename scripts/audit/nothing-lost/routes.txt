@@ -1541,3 +1541,8 @@ terms-of-use.html
 where-housing-money-goes.html
 working-paper.html
 working-paper.html?classic=1
+places-hub.html#/place/08015
+places-hub.html#/place/0842330
+deal-hub.html#/sale-deal?g=0867280
+deal-hub.html#/sale-deal?g=08015
+deal-hub.html#/sale-deal?g=0842330
