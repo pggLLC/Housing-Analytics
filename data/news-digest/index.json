@@ -2,9 +2,23 @@
   "meta": {
     "description": "Sunday digest of Colorado affordable housing news. One edition per week, Monday to Sunday, written from official releases and checked newsrooms. Each edition is a Markdown file in this folder.",
     "schedule": "Sundays, about 6:40 am Mountain Time; published on the site when the weekly pull request merges",
-    "updated": "2026-12-13"
+    "updated": "2026-12-20"
   },
   "editions": [
+    {
+      "date": "2026-12-20",
+      "window_start": "2026-12-14",
+      "window_end": "2026-12-20",
+      "title": "Colorado Housing Week: Dec 14 – 20, 2026",
+      "file": "data/news-digest/2026-12-20.md",
+      "summary": [
+        "HUD's mixed-status rule is on hold nationwide, and the stopgap keeping HUD at current funding through March 19 was signed Dec 12.",
+        "Jefferson County adopted a new land use code on Dec 15 but took duplexes out of its main single-family zones for now.",
+        "Arapahoe County rezoned near transit to meet the state's transit-oriented communities law, opening room for more than 19,000 homes.",
+        "DOLA gave $693,240 to six towns, including Grand Junction, Salida, Lake City and Crested Butte, to help homeowners build ADUs.",
+        "CHFA lent $3.7 million for 13 for-sale homes in Trinidad, and the 30-year mortgage rate fell to 7.15%."
+      ]
+    },
     {
       "date": "2026-12-13",
       "window_start": "2026-12-07",
