@@ -206,6 +206,13 @@ A passing check list answers "did the jobs report success", not "did the work ha
 - **`cancelled` is a failure mode, not a neutral outcome.** A hung step is killed by the job timeout and recorded as `cancelled`, which renders grey rather than as a red X. Scanning for red misses it. Worse, the timeout is not reliable: on 2026-08-19 a job with `timeout-minutes: 30` was still `in_progress` at 232 minutes.
 - **Is `main` itself green right now?** Data crons suppress CI on their own commits, so `main` can be broken for hours with no failing run to show for it. A PR failing on files it never touched is the usual first symptom — check `main` before debugging your own diff.
 
+## Nothing is lost (owner rule, 2026-12-21)
+A redesign, restyle or cleanup keeps every item a live page has, at 390 and 1280 and in every state the gate opens: every link (same destination), download (same file), button, field and choice, heading, fold, table (all rows), chart and map (its marks), message and empty state.
+- An item may move, be restyled or go behind a fold. It may not be dropped, turned into plain text, hidden with CSS, or repointed.
+- Anything that looks like it should go (a duplicate, an outdated line) is **listed for the owner** in the PR body, with where it is and what repeats it. It goes only after the owner approves it by name, and the approved line is added to `scripts/audit/nothing-lost/allow.tsv` in the same PR. Never add an allow line on your own judgment.
+- Mockups follow the same rule: a mockup of a page type places every live item of that page, not only its first screen.
+- The `nothing-lost` check (`.github/workflows/nothing-lost.yml`, `scripts/audit/nothing-lost/README.md`) runs on every PR and fails on any loss. A red `nothing-lost` is never re-run away: read `losses.md` in its artifact.
+
 ## Human-experience check on every page change
 
 Data checks say whether a page is right; nothing else says whether a first-time
