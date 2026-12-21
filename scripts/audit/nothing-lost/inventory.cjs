@@ -80,18 +80,21 @@ const collect = () => {
 };
 async function openAll(p) {
   await p.evaluate(() => document.querySelectorAll('details').forEach(d => { if (d.open) d.setAttribute('data-was-open', '1'); d.open = true; })).catch(() => {});
-  for (let round = 0; round < 3; round++) {
+  // stop only after two quiet rounds 900 ms apart: a fold can draw its table (and its Show all) a moment after it opens
+  for (let round = 0, quiet = 0; round < 6; round++) {
     const n = await p.evaluate(() => {
       let k = 0; const T = s => (s || '').replace(/\s+/g, ' ').trim();
+      // open folds first, so a "Show all" inside a fold that was just opened is found in this same round
+      document.querySelectorAll('details').forEach(d => { if (!d.open) { d.open = true; k++; } });
       for (const b of document.querySelectorAll('button,[role=button]')) {
         if (b.closest('header,footer,nav,[role=dialog],[role=menu]')) continue; if (!b.getClientRects().length || b.disabled) continue;
         const t = T(b.innerText || b.getAttribute('aria-label'));
         const exp = b.getAttribute('aria-expanded') === 'false';
         if ((exp && !/menu|search|sign|filter/i.test(t)) || /^(show all|show every|see all|show more|more rows|show the rest)/i.test(t)) { if (b.dataset.inv5) continue; b.dataset.inv5 = '1'; b.click(); k++; }
       }
-      document.querySelectorAll('details').forEach(d => { if (!d.open) d.open = true; });
       return k; }).catch(() => 0);
-    if (!n) break; await p.waitForTimeout(900);
+    if (n) quiet = 0; else if (++quiet >= 2) break;
+    await p.waitForTimeout(900);
   }
 }
 async function fillText(p, st) {
@@ -137,6 +140,8 @@ async function clickText(p, re) {
         // let late parts finish drawing: wait until the page stops changing for 1.5 s (at most 10 s)
         await p.evaluate(() => new Promise(res => { let t = setTimeout(done, 1500); const mo = new MutationObserver(() => { clearTimeout(t); t = setTimeout(done, 1500); }); const stop = setTimeout(done, 10000);
           function done() { mo.disconnect(); clearTimeout(stop); res(); } mo.observe(document.body, { childList: true, subtree: true }); })).catch(() => {});
+        // a part drawn late can bring its own "Show all" (the deep dive's county table): open again once the page is still
+        if (state !== 'menu-open') { await openAll(p); await p.waitForTimeout(1200); }
         const items = await p.evaluate(collect).catch(e => []); items.push(...pre);
         if (items.some(it => it.kind === 'map')) {  // map pop-ups: open the first marker or shape on each map, record what it shows
           const pops = await p.evaluate(async () => { const T = s => (s || '').replace(/\s+/g, ' ').trim(); const out = [];
