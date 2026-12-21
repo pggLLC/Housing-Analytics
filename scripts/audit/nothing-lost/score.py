@@ -6,7 +6,7 @@ A view missing from the candidate fails whole. Words that stay but lose their co
 text) fail, because the kind is part of the match. Allowed renames or moves go in an allow file that paul approves.
 Usage: score5.py base.json cand.json [--allow allow.tsv] [--report out.md] ; exit 1 on any loss."""
 import json, re, sys, collections, html
-from urllib.parse import urljoin, urlsplit, urlunsplit
+from urllib.parse import urljoin, urlunsplit
 SITE = urlunsplit(('https', 'site.invalid', '/', '', ''))  # placeholder origin for comparing links; never fetched
 
 SAMPLE = '0867280'
@@ -15,9 +15,13 @@ def nm(s):
     s = re.sub(r'\d{1,3}(,\d{3})+', '#', s)  # figures may change between data refreshes; words may not
     s = re.sub(r'\$?\d+(\.\d+)?%?', '#', s)
     return re.sub(r'[^a-z#]+', ' ', s).strip()[:80]
+# the address the site is served from, raw or percent-encoded inside another link (the Spanish link passes the page's own
+# address to the translator): base and head are served on different ports, so it is not part of a destination
+LOCAL = re.compile(r'https?(?::|%3a)(?://|%2f%2f)(?:127\.0\.0\.1|localhost|cohoanalytics\.com)(?:(?::|%3a)\d+)?', re.I)
 OWN_GEO = re.compile(r'(?<!\d)(0867280|0842330|08015)(?!\d)')  # the sample places every crawl uses
 def dest(route, d):
     if not d: return ''
+    d = LOCAL.sub(lambda m: SITE.rstrip('/') if '//' in m.group(0) else 'SITE', d)
     if d.startswith(('mailto:', 'tel:', 'javascript:', '(data)')): return d.split('?')[0]
     base = SITE + route.split('#')[0]
     u = urljoin(base, d) if not d.startswith('#') else base + d

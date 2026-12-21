@@ -2,7 +2,7 @@
 """Confirm losses before failing: re-crawl each view that lost items (twice), keep the most of each item seen in any run,
 and score again. A timing hiccup on the new site then cannot fail the gate; a real removal still does.
 Usage: confirm.py base.json head.json head_url [--allow f] [--report out.md]"""
-import json, subprocess, sys, collections, tempfile, os
+import subprocess, sys, collections, tempfile, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from score import score, sig, load_allow, load_json, nm
 B, H = load_json(sys.argv[1]), load_json(sys.argv[2]); url = sys.argv[3]
 a = sys.argv[4:]; opt = lambda k: a[a.index(k) + 1] if k in a else None
