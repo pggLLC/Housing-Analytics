@@ -44,7 +44,7 @@
   var HSRC = {
     dp04: 'https://data.census.gov/table/ACSDP5Y2024.DP04', dp03: 'https://data.census.gov/table/ACSDP5Y2024.DP03',
     b25070: 'https://data.census.gov/table/ACSDT5Y2024.B25070', b25119: 'https://data.census.gov/table/ACSDT5Y2024.B25119', b25118: 'https://data.census.gov/table/ACSDT5Y2024.B25118',
-    chas: 'https://www.huduser.gov/portal/datasets/cp.html', dola: 'https://demography.dola.colorado.gov/',
+    chas: 'https://www.huduser.gov/portal/datasets/cp.html', dola: 'https://demography.dola.colorado.gov/', stateHna: 'https://cdola.colorado.gov/press-release/dola-releases-first-ever-statewide-housing-needs-assessment',
     chfa: 'https://www.chfainfo.com/rental-housing/housing-credit'
   };
   // The state's own 2026 count (paul, 17 Nov "fix the home burden line"): Colorado Housing Needs Assessment, Statewide
@@ -716,8 +716,11 @@
     var t30 = f.t30 || {}, g = f.og || {};
     // tag, the sentence (figure in bold), why it matters, source, link
     var items = [
-      fin(f.need) ? ['All homes', 'Colorado needs about <strong class="hh-n">' + num(roundTo(f.need, 1000)) + '</strong> more homes by ' + esc(f.needYear) + ' as households grow, at every income.',
-        'If building falls short of this, the shortage grows and prices climb for everyone.', 'COHO estimate from the State Demography Office forecast' + (f.sdoVintage ? ', Vintage ' + f.sdoVintage : ''), HSRC.dola] : null,
+      // Need-vs-market audit F5 (paul card 20 Dec 2026): the 10-year figure first, in the same years as a place's
+      // 10-year count and the state's own study (Colorado Housing Needs Assessment, DOLA, November 2026, Table 12,
+      // p. 73, statewide 314,350 for 2026 to 2036, the figure site/place-brief.js cites); COHO's 20-year growth figure after it.
+      fin(f.need) ? ['All homes', 'Colorado needs about <strong class="hh-n">314,350</strong> more homes from 2026 to 2036, by the state\u2019s own housing needs assessment, and about ' + num(roundTo(f.need, 1000)) + ' by ' + esc(f.needYear) + ' as households grow, at every income.',
+        'If building falls short of this, the shortage grows and prices climb for everyone.', 'Colorado Housing Needs Assessment (DOLA, November 2026), Table 12, p. 73; 20-year figure: COHO estimate from the State Demography Office forecast' + (f.sdoVintage ? ', Vintage ' + f.sdoVintage : ''), HSRC.stateHna] : null,
       fin(f.burden) ? ['Renters', '<strong class="hh-n">' + Math.round(f.burden) + '%</strong> of Colorado renters pay 30% or more of their income for rent and utilities.',
         'That leaves little for food, child care or savings, and one rent increase can force a move.', 'ACS 2020–2024, B25070', HSRC.b25070] : null,
       fin(t30.homes_short) ? ['Renters', 'The lowest-income renters, who earn 30% of area median income or less, are about <strong class="hh-n">' + num(roundTo(t30.homes_short, 100)) + '</strong> homes short.',

@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#0fd4cf" media="(prefers-color-scheme: dark)">
   <title>Computational Methods | COHO Analytics</title>
   <meta name="author" content="Paul Glasgow — pggLLC">
-  <meta name="description" content="This is the short version of Methods: how the site is built and its environmental footprint, the conventions and core sources every page follows, and how a capture rate is counted. The full Methods, with every formula, the scoring chain and the known defects, is for members.">
+  <meta name="description" content="This is the short version of Methods: how the site is built and its environmental footprint, the conventions and core sources every page follows, how a capture rate is counted, and how homes needed differs from market demand. The full Methods, with every formula, the scoring chain and the known defects, is for members.">
   <meta property="og:title" content="Computational Methods | COHO Analytics">
   <meta property="og:description" content="The full mathematical specification, with every constant read out of the source file that defines it, so the published formulas are provably the ones that execute.">
   <meta property="og:type" content="article">
@@ -138,7 +138,7 @@
         </p>
         <p class="mx-byline">
           <span>Paul Glasgow &mdash; <a href="https://pggllc.org">pggLLC</a>, working with AI</span>
-          <span>Constants extracted from source at commit <code data-figure="methods.extracted_at_commit">51fc31a707</code></span>
+          <span>Constants extracted from source at commit <code data-figure="methods.extracted_at_commit">3e96387edd</code></span>
           <span>Companion to the <a href="working-paper.html">working paper</a></span>
           <span>COHO Analytics, by pggLLC; <a href="about.html#who-built-coho">who we are and any conflicts</a></span>
           <span>Every section last read against its code on <time data-spec-reviewed>2026-10-10</time></span>
@@ -223,12 +223,14 @@
           <li><a href="#m-footprint">How the site is built, and its environmental footprint</a></li>
           <li><a href="#m-conventions">Site-wide conventions and core sources</a></li>
           <li><a href="#m-capture">Capture rate: one definition, named counts</a></li>
+          <li><a href="#m-screen-cuts">The rental and ownership screen: its cut points</a></li>
+          <li><a href="#m-need-demand">Homes needed, market demand and what gets built</a></li>
         </ol>
       </nav>
 
       <section class="member-short-card" aria-labelledby="member-short-h">
         <h2 id="member-short-h">The full version is for members</h2>
-        <p>This is the short version of Methods: how the site is built and its environmental footprint, the conventions and core sources every page follows, and how a capture rate is counted. The full Methods, with every formula, the scoring chain and the known defects, is for members.</p>
+        <p>This is the short version of Methods: how the site is built and its environmental footprint, the conventions and core sources every page follows, how a capture rate is counted, and how homes needed differs from market demand. The full Methods, with every formula, the scoring chain and the known defects, is for members.</p>
         <ul><li id="m-notation">Notation and conventions</li><li id="m-apportion">Town figures: HUD place file, tract split as fallback</li><li id="m-anchor">The ACS occupied-household anchor</li><li id="m-burden">Cost burden and published shares</li><li id="m-affordability">Ownership affordability &mdash; seven models, not one</li><li id="m-score"><span id="scoreTreeTitle"></span>The scoring chain</li><li id="m-absence">Absence propagation</li><li id="m-repro">Reproducibility and known defects</li><li id="m-loss">What future need counts, and what it leaves out</li><li id="m-alternatives"><span id="m-sampling-error"></span>Why this method and not another</li><li id="m-site-score"><span id="m-site-feasibility"></span><span id="m-site-env"></span><span id="m-site-need"></span>Site score: feasibility and the site&rsquo;s environment</li></ul>
         <p class="member-short-actions"><a class="button-link" data-member-link href="https://members.cohoanalytics.com/methods.html">Member sign in</a> <a class="button-link secondary" href="index.html#/request-access">Request member access</a></p>
       </section>
@@ -311,8 +313,8 @@
           <h3 id="m-footprint-size">How big the build is</h3>
           <p>
             The first commit is dated <strong data-figure="repo.first_commit">2026-02-20</strong>. By
-            <strong data-figure="repo.last_commit">2026-12-20</strong> the repository held
-            <strong><span data-figure="repo.total_commits" data-figure-format="comma">11,202</span></strong>
+            <strong data-figure="repo.last_commit">2026-12-21</strong> the repository held
+            <strong><span data-figure="repo.total_commits" data-figure-format="comma">11,230</span></strong>
             commits. Commits per month:
           </p>
           <figure>
@@ -328,7 +330,7 @@
         <div class="wp-bar-row"><span>2026-09</span><span class="wp-bar-track"><span class="wp-bar-fill" style="width:91.4%"></span></span><span class="v">1,429</span></div>
         <div class="wp-bar-row"><span>2026-10</span><span class="wp-bar-track"><span class="wp-bar-fill" style="width:100%"></span></span><span class="v">1,563</span></div>
         <div class="wp-bar-row"><span>2026-11</span><span class="wp-bar-track"><span class="wp-bar-fill" style="width:82.4%"></span></span><span class="v">1,288</span></div>
-        <div class="wp-bar-row"><span>2026-12</span><span class="wp-bar-track"><span class="wp-bar-fill" style="width:51%"></span></span><span class="v">797</span></div>
+        <div class="wp-bar-row"><span>2026-12</span><span class="wp-bar-track"><span class="wp-bar-fill" style="width:52.8%"></span></span><span class="v">825</span></div>
           </div>
             <figcaption>Commits per month on <code>origin/main</code>. The last month
               (<span data-figure="repo.partial_month">2026-12</span>) is partial.</figcaption>
@@ -342,22 +344,22 @@
               <tbody>
                 <tr><th scope="row">Geographies</th><td data-figure="inventory.geographies">546</td><td class="lbl"><span data-figure="inventory.counties">64</span> counties &middot; <span data-figure="inventory.incorporated_places">272</span> places &middot; <span data-figure="inventory.cdps">210</span> CDPs</td></tr>
                 <tr><th scope="row">Places with CHAS detail</th><td data-figure="inventory.places_with_chas">482</td><td class="lbl">Tenure &times; AMI band &times; cost burden</td></tr>
-                <tr><th scope="row">Data files</th><td data-figure="inventory.data_files" data-figure-format="comma">2,082</td><td class="lbl">Tracked JSON, CSV, GeoJSON and Parquet</td></tr>
+                <tr><th scope="row">Data files</th><td data-figure="inventory.data_files" data-figure-format="comma">2,084</td><td class="lbl">Tracked JSON, CSV, GeoJSON and Parquet</td></tr>
                 <tr><th scope="row">HTML pages</th><td data-figure="inventory.html_pages_total">579</td><td class="lbl"><span data-figure="inventory.html_pages_toplevel">84</span> top-level; <span data-figure="inventory.place_pages">484</span> generated per place</td></tr>
-                <tr><th scope="row">Build and fetch scripts</th><td data-figure="inventory.scripts">432</td><td class="lbl">Python and Node, run on schedule</td></tr>
-                <tr><th scope="row">Workflows</th><td data-figure="inventory.workflows">87</td><td class="lbl"><span data-figure="inventory.scheduled_workflows">74</span> run on a schedule</td></tr>
-                <tr><th scope="row">Test files</th><td data-figure="inventory.test_files">741</td><td class="lbl"><span data-figure="inventory.absence_tests">119</span> check that a missing value is never shown as 0</td></tr>
+                <tr><th scope="row">Build and fetch scripts</th><td data-figure="inventory.scripts">440</td><td class="lbl">Python and Node, run on schedule</td></tr>
+                <tr><th scope="row">Workflows</th><td data-figure="inventory.workflows">88</td><td class="lbl"><span data-figure="inventory.scheduled_workflows">74</span> run on a schedule</td></tr>
+                <tr><th scope="row">Test files</th><td data-figure="inventory.test_files">742</td><td class="lbl"><span data-figure="inventory.absence_tests">119</span> check that a missing value is never shown as 0</td></tr>
                 <tr><th scope="row">LIHTC properties</th><td data-figure="inventory.lihtc_features">926</td><td class="lbl">CHFA portfolio, refreshed weekly</td></tr>
               </tbody>
             </table>
           </div>
           <p>
             <strong>What a team would bill to rebuild it.</strong> The scope is
-            <span data-figure="scope.hand_written_lines" data-figure-format="comma">486,234</span>
+            <span data-figure="scope.hand_written_lines" data-figure-format="comma">487,038</span>
             hand-written lines (not counting
-            <span data-figure="scope.generated_place_page_lines" data-figure-format="comma">287,035</span>
+            <span data-figure="scope.generated_place_page_lines" data-figure-format="comma">291,340</span>
             generated lines of place pages), <span data-figure="scope.top_level_pages">84</span> pages of
-            which <span data-figure="scope.substantial_tools">19</span> are substantial tools, and
+            which <span data-figure="scope.substantial_tools">20</span> are substantial tools, and
             <span data-figure="scope.declared_data_sources">95</span> declared data sources. Summed by
             workstream, a commissioned team would plausibly need
             <span data-figure="scope.estimate.person_years_low">6.1</span>&ndash;<span data-figure="scope.estimate.person_years_high">11.1</span>
@@ -457,6 +459,7 @@
           <p><strong>Ranking Logic:</strong> Sorted descending by selected metric; ties follow stable sort / alphabetical where applicable.</p>
           <p><strong>Index Series:</strong> CPI and PPI are index levels, not dollar amounts. Changes are computed directly on index levels.</p>
           <p><strong>Units &amp; Scaling:</strong> Charts show native units — SAAR (seasonally adjusted annual rate), percentage points, index levels, or dollars — as labeled on each chart.</p>
+          <p id="m-sdo-revision"><strong>Household forecasts (State Demography Office):</strong> county household counts and forecasts come from the Colorado State Demography Office (SDO), <a href="https://demography.dola.colorado.gov/assets/html/sdodata.html" target="_blank" rel="noopener">County Household Estimates and Forecasts, Vintage 2025</a>. Two changes in December 2026: on 12 December SDO re-posted this file with revised figures under the same &ldquo;Prepared October 2026&rdquo; label (statewide 2026 households about 58,700 lower, 2.4%, with every county and years back to 2020 revised), and the site&rsquo;s estimates, need counts and town figures were rebuilt on it by 15 December. On 18 December the site switched to one household series: every year is SDO&rsquo;s own count from that file, so a county no longer shows two different 2026 figures. Year-to-year change is SDO&rsquo;s forecast either way, so need figures did not move with that second change. Years after SDO&rsquo;s last estimate year are SDO&rsquo;s forecast, not one CoHO makes.</p>
           <p><strong>Maps:</strong> Maps are rendered with Leaflet; basemap tiles may be sourced from OpenStreetMap contributors (per tile provider attribution).</p>
           <h3 id="m-sources">12.3 &middot; Core sources</h3>
         <h4>Economy &amp; Inflation</h4>
@@ -530,6 +533,66 @@
         <div class="col">
           <p><strong>Why the counts differ for the same project.</strong> A bigger area holds more renters, so the county count reads lower than a market area drawn round a site. CHFA&rsquo;s rule leaves out renters whose income is too low for the rent or whose household does not fit the home, so it reads higher than the county share. The start panel counts 1 to 3 bedroom homes; Financials counts the sizes the deal&rsquo;s homes come in, so the two agree only for a deal of 1 to 3 bedroom homes.</p>
           <p><strong>Where the count is made.</strong> CHFA&rsquo;s rule is one function, <code>chfaQualifiedRenters</code> in <code>js/market-analysis-scoring.js</code>, used by Market check, the tract map, the start panel, Financials and the Full market study simulator and panel. The county share is the one count made outside it, from <code>data/co_ami_gap_by_county.json</code>. Data: HUD CHAS 2019&ndash;2023, Census ACS 2020&ndash;2024 and PUMS, CHFA 2026 rent limits, CHFA&rsquo;s Housing Tax Credit property list.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="m-screen-cuts">
+        <h2 id="m-screen-cuts"><span class="num">14</span> The rental and ownership screen: its cut points</h2>
+        <div class="col">
+          <p><strong>What it is.</strong> The &ldquo;Affordable ownership need&rdquo; section on each town and county page reads three tiers from HUD CHAS counts: rental pressure, ownership pressure and shared-equity fit. Each measure below is scored 0 to 3 by how many of its three cut points it passes. A tier&rsquo;s measures are averaged: 2.5 or more reads Very High, 1.75 High, 0.75 Moderate, below that Low. Fit then moves with the typical home price: priced beyond 100% AMI adds 0.75 to its score, within reach at 80% AMI caps it at Moderate. The code is <code>js/hna/hna-ownership-need.js</code> (<code>CONSTANTS</code>).</p>
+          <p><strong>Where the cut points come from.</strong> They are CoHO&rsquo;s own screening lines, not a CHFA, HUD or DOLA standard, and no published source sets them. Only the crowding cuts are tied to a stated figure: one, one and a half and two times Colorado&rsquo;s rate of homes with more than one person per room (2.4%, ACS 2020&ndash;2024). Read every tier as a screen for where to look, not a finding, and check a place that sits close to a cut. Under 50 households in a tenure, that side gets no tier.</p>
+        </div>
+        <div class="mx-scroll">
+          <table data-no-source="definition: CoHO's own screening cut points, js/hna/hna-ownership-need.js CONSTANTS">
+            <caption>Table 5 &middot; The screen&rsquo;s cut points (a measure passing all three scores 3)</caption>
+            <thead>
+              <tr><th scope="col">Tier</th><th scope="col">Measure</th><th scope="col">Cut points</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Rental pressure</td><td>Renter households paying more than 30% of income</td><td>35%, 42%, 47%</td></tr>
+              <tr><td>Rental pressure</td><td>Renter households paying more than 50% of income</td><td>15%, 21%, 24%</td></tr>
+              <tr><td>Rental pressure</td><td>Renters as a share of all households (or crowding, whichever reads higher)</td><td>24%, 28%, 32% (crowding 2.4%, 3.6%, 4.8%)</td></tr>
+              <tr><td>Ownership pressure</td><td>Owner households paying more than 30% of income</td><td>19%, 21%, 25%</td></tr>
+              <tr><td>Ownership pressure</td><td>Owner households paying more than 50% of income</td><td>8%, 9%, 10%</td></tr>
+              <tr><td>Ownership pressure</td><td>Owners at 51&ndash;100% of area median income paying more than 30%</td><td>18%, 29%, 36%</td></tr>
+              <tr><td>Shared-equity fit</td><td>Renter households at 51&ndash;100% of area median income</td><td>200, 500, 1,400 households</td></tr>
+              <tr><td>Shared-equity fit</td><td>Those renters as a share of all renters</td><td>30%, 33%, 36%</td></tr>
+              <tr><td>Deep need</td><td>Renters at or below 30% of area median income paying more than half their income</td><td>57% of them, at least 150 households, and at least 3% of all households (all three)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="col">
+          <p><strong>How the reading is chosen.</strong> High rental and high ownership pressure reads a rental and ownership mix; high rental pressure with low fit reads rental priority; then deep need; then high ownership pressure with moderate fit or more reads ownership-supportive. A place that passes the deep need test under another reading says so in its detail line.</p>
+        </div>
+      </section>
+
+      <!-- Need-vs-market audit F8 (paul card 20 Dec 2026, "Fixes now, new parts in redesign"): the public page explained
+           capture in full but not the need count, so a visitor could not tell the two apart. -->
+      <section aria-labelledby="m-need-demand">
+        <h2 id="m-need-demand"><span class="num">15</span> Homes needed, market demand and what gets built</h2>
+        <div class="col">
+          <p><strong>Three questions, three numbers.</strong> A place&rsquo;s pages answer three different questions, and their numbers are not meant to agree. <em>Homes needed</em> asks how many homes the place should add. <em>Market demand</em> asks whether one project could fill its homes today. <em>What gets built</em> asks how many homes are actually being permitted. A small town can need more than a hundred homes over ten years while fewer than a hundred renters qualify for one project at one rent level today, and both figures are right.</p>
+        </div>
+        <div class="mx-scroll">
+          <table>
+            <caption>Table 6 &middot; The three kinds of figure on a place&rsquo;s pages</caption>
+            <thead>
+              <tr><th scope="col">Figure</th><th scope="col">Question</th><th scope="col">Who it counts</th><th scope="col">Years</th><th scope="col">Where</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Homes needed, 2026 to 2036 (COHO&rsquo;s 10-year count)</th><td class="lbl">How many homes should the place add?</td><td class="lbl">Every income, renters and owners, households to come</td><td class="lbl">10 years</td><td class="lbl">Housing needs, Overview</td></tr>
+              <tr><th scope="row">Homes needed over 20 years</th><td class="lbl">The same, over a longer view</td><td class="lbl">Resident growth plus in-commuters who would move closer; not today&rsquo;s shortage</td><td class="lbl">20 years from 2024</td><td class="lbl">Housing needs, Overview</td></tr>
+              <tr><th scope="row">Capture rate, renters who qualify</th><td class="lbl">Could one project fill its homes now?</td><td class="lbl">Today&rsquo;s renters at one income level who can pay the rent, in a market area (&sect;13)</td><td class="lbl">Today (2026 estimate)</td><td class="lbl">Market check</td></tr>
+              <tr><th scope="row">Permits a year</th><td class="lbl">How many homes are being built?</td><td class="lbl">Homes at every price, mostly market rate</td><td class="lbl">Last 5 years</td><td class="lbl">Place profile</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="col">
+          <p><strong>What the 10-year count adds up.</strong> Four parts, following the <a href="https://cdola.colorado.gov/housing-plans">DOLA Housing Needs Assessment Guide</a> (December 2024): household growth from the State Demography Office forecast; homes short today by DOLA&rsquo;s test (one home for every two overcrowded homes, plus the homes that bring vacancy up to 5% for rentals and 2% for owner homes, ACS 2020&ndash;2024); homes that wear out over the ten years; and tax credit rentals whose rent limits reach year 30 in the window. In-commuters are in the 20-year figure, not here.</p>
+          <p><strong>Three different &ldquo;short&rdquo; counts.</strong> The first answer on a place&rsquo;s needs page is a price gap: low-income renter households, at up to 30%, 50% or 80% of area median income, against the homes priced for them that they can get (HUD CHAS 2019&ndash;2023). The &ldquo;short today&rdquo; part of the 10-year count is DOLA&rsquo;s crowding and vacancy test. The market check&rsquo;s gap is on price alone, at up to 30% AMI (Census). Each measures a different thing. Only the 10-year count is a count of homes to add.</p>
+          <p><strong>Why need is not demand.</strong> The capture rate divides a project&rsquo;s homes by renters who qualify today by CHFA&rsquo;s rule. It leaves out owners, every income outside the project&rsquo;s levels, households yet to form, and, in its headline, in-commuters and renters priced out of nearby towns; CHFA counts in-migration only where comparable properties show it. So the two answer different questions and can point different ways: a fast-growing place can need far more homes than one project&rsquo;s qualified renters, and a slow-growing place, or a market area wider than the town, can have more qualified renters than homes needed. Neither order is an error.</p>
+          <p><strong>What none of these counts.</strong> No figure here says how many homes a place&rsquo;s land, water, sewer, builders and money allow. The State Demography Office forecast also carries past limits on building, so where land, water or money held growth back it can count low. And forecasts miss: when simple trend forecasts were run on the State Demography Office&rsquo;s own county counts from 1980 on, two in three missed what happened by no more than 8% to 18% of the forecast at 10 years and 16% to 32% at 20, wider for smaller counties (<code>data/hna/forecast-error.json</code>). That tests trend forecasts, not the State&rsquo;s own, for which no track record is published.</p>
+          <p><strong>Other studies.</strong> A local housing needs assessment may count differently, for example by splitting a county total by each town&rsquo;s share of jobs where COHO splits by households and permits, and it may add surveys, a building pipeline and council input that these counts lack. Where a local study exists, its count is the one a town files.</p>
         </div>
       </section>
 

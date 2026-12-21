@@ -1,0 +1,2 @@
+# Losses the owner approved by name. One line each: view<TAB>kind<TAB>name (use * as the view for every view).
+# Add a line only in the PR that makes the change, after the owner approves that item in writing. Empty = nothing may be lost.

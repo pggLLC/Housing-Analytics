@@ -304,8 +304,17 @@ def parse_place_year(lines: list[str]) -> dict[str, dict[str, Any]]:
         rec = out.setdefault(
             geoid,
             {"name": name, "total": 0, "sf": 0, "mf": 0,
-             "value_sf": 0, "value_mf": 0},
+             "value_sf": 0, "value_mf": 0, "months": None},
         )
+        # "Number of Months Rep" (column 15): months the place itself reported. Census fills in the
+        # rest, so a year under 12 is partly imputed (paul, 20 Dec 2026: flag partial permit years).
+        # A town split across counties keeps its fewest months.
+        try:
+            months = int(row[15].strip())
+        except (ValueError, IndexError):
+            months = None
+        if months is not None:
+            rec["months"] = months if rec["months"] is None else min(rec["months"], months)
         rec["total"] += total
         rec["sf"] += sf
         rec["mf"] += mf
@@ -642,6 +651,10 @@ def main() -> int:
             name = next(
                 by_year[y][geoid]["name"] for y in reversed(years) if geoid in by_year[y]
             )
+            months = [
+                (by_year[y][geoid].get("months") if geoid in by_year[y] else None)
+                for y in years
+            ]
             recs[geoid] = {
                 "name": name,
                 "units_total": total,
@@ -652,6 +665,10 @@ def main() -> int:
                 "avg_annual_sf_5yr": trailing_avg(sf, years, 5),
                 "avg_annual_mf_5yr": trailing_avg(mf, years, 5),
             }
+            # Places only (county rows carry no month count): years the place reported under 12 months.
+            if any(m is not None for m in months):
+                recs[geoid]["months_reported"] = months
+                recs[geoid]["partial_years"] = [y for y, m in zip(years, months) if m is not None and m < 12]
             if with_value:
                 value_sf = [
                     (by_year[y][geoid].get("value_sf") if geoid in by_year[y] else None)
@@ -787,6 +804,12 @@ def main() -> int:
                 "to the containing county's annual need scaled by household "
                 "share (need_method=county_share_scaled), clamped to "
                 "[0.02, 0.98]. UIs must label the need per need_method."
+            ),
+            "months_note": (
+                "places[].months_reported: months each place itself reported to the Building "
+                "Permits Survey that year (null where the place had no row). Census imputes the "
+                "missing months, so units_total for a year listed in partial_years is partly an "
+                "estimate; 0 months means the whole year is imputed."
             ),
             "cdp_note": (
                 "CDPs and other unincorporated communities never appear in "

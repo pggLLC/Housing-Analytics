@@ -194,6 +194,24 @@
       "years_used": 5,
       "window": "2021-2025"
     },
+    "months_reported": [
+      12,
+      12,
+      12,
+      12,
+      12,
+      0,
+      12,
+      0,
+      0,
+      0
+    ],
+    "partial_years": [
+      2021,
+      2023,
+      2024,
+      2025
+    ],
     "containingCounty": "08109",
     "production_vs_need": {
       "permits_avg_annual_5yr": 0.0,
@@ -378,7 +396,7 @@
         <div class="place-stat"><span class="label">&nbsp;&nbsp;single-family</span><span class="value" id="psPermitsSf">—</span></div>
         <div class="place-stat"><span class="label">&nbsp;&nbsp;multifamily (2+ units)</span><span class="value" id="psPermitsMf">—</span></div>
         <div class="place-stat"><span class="label">Projected growth need (10-yr DOLA, growth only)</span><span class="value" id="psNeedAnnual">—</span></div>
-        <div class="place-stat"><span class="label">Production ÷ need</span><span class="value" id="psNeedRatio">—</span></div>
+        <div class="place-stat"><span class="label">Permits ÷ growth need</span><span class="value" id="psNeedRatio">—</span></div>
         <p id="psPermitsNote" style="display:none;margin:.6rem 0 0;font-size:.8rem;color:var(--muted);line-height:1.45"></p>
         <p class="place-src">Sources: <a href="https://www.census.gov/construction/bps/">Census Building Permits Survey, 2016-2025</a> (place files, <a href="../data/hna/permits.json">site copy</a>); need from <a href="https://demography.dola.colorado.gov/">Colorado State Demography Office (DOLA) household forecasts</a>, base year 2024.</p>
       </div>
@@ -574,12 +592,14 @@
           var needExplain = pvn.need_method === 'place_permit_blend'
             ? 'Need is this community\'s own projection — the county DOLA forecast downscaled by a 50/50 blend of its household share and its share of county building permits' +
               (pvn.blended_share_used != null ? ' (blended share ' + Math.round(pvn.blended_share_used * 100) + '%)' : '') +
-              ' — the same figure the HNA dashboard shows'
+              ''
             : 'Need is the county DOLA projection scaled to this community\'s share of county households (' +
               Math.round((pvn.county_share_used || 0) * 100) + '%)';
           say('At the recent pace (' + one(avg.value) + ' permitted units/yr, ' + (avg.window || '') + '), production ' + closes +
               ' the projected growth need of ' + one(pvn.annual_need_10yr_dola) + ' units/yr over the 10 years from ' + pvn.need_base_year +
-              '. ' + needExplain + '; it counts growth only, not today\'s shortage, so keeping pace does not mean there is no shortage.');
+              '. ' + needExplain + '; it counts growth only, not today\'s shortage, so keeping pace does not mean there is no shortage. ' +
+              'It is not the needs assessment\'s 10-year count of homes needed, 2026 to 2036, which adds today\'s shortage, homes that wear out and rent limits that may end. ' +
+              'Permits count homes at every price, mostly market rate, so this says nothing about homes for lower-income households.');
         } else {
           setV('psNeedRatio', 'n/a');
           say('DOLA projects little or no household growth for this area, so a production-to-need ratio is not meaningful. Recent permitting: ' +

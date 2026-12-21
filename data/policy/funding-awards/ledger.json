@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-11-17T04:20:50Z",
+  "generated_at": "2026-12-20T16:39:56Z",
   "generator": "scripts/funding/build_funding_awards.py",
   "sources": [
    "https://www.chfainfo.com/rental-housing/housing-credit/awards",
@@ -9,8 +9,8 @@
   "method": "Each award PDF is read with pdftotext -layout; every value is mapped to the column heading printed above it, and the parsed rows are checked against the TOTAL line the PDF prints, dollars and unit counts alike. Only documents whose rows add up to their totals (status ok), or that print no total (status no_total_line), contribute rows; a document whose dollars add up but whose units column does not (status units_withheld) contributes its awards with those unit counts null.",
   "amount_note": "federal_credit, state_credit, toc_credit and mihtc_credit are the ANNUAL credit amounts CHFA prints, not the 10-year total. amount_awarded and amount_requested are Prop 123 dollars; preliminary selection lists print only the amount requested.",
   "county_note": "county_fips comes from a County column when the PDF prints one, then from the CHFA LIHTC feed by project name, then from the location matched to a Colorado place. A location in more than one county is left null with the reason.",
-  "award_count": 467,
-  "document_count": 43
+  "award_count": 468,
+  "document_count": 44
  },
  "awards": [
   {
@@ -11989,6 +11989,33 @@
    "bond_amount": null,
    "federal_credit_type": "9%",
    "county_method": "location matched to a place"
+  },
+  {
+   "agency": "CHFA",
+   "program": "MIHTC",
+   "year": 2026,
+   "round": null,
+   "fiscal_year": null,
+   "name": "Ingraham Wright",
+   "sponsor": "Archway Investment Corporation",
+   "location": "Pueblo",
+   "county_fips": "08101",
+   "total_units": 53,
+   "restricted_units": 53,
+   "detail": "53 @ 80% AMI",
+   "source_file": "2026-MIHTC-YE-Report-Letter.pdf",
+   "source_url": "https://www.chfainfo.com/getContentAsset/6bd47a48-0400-487b-a218-252fefba52de/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2026-MIHTC-YE-Report-Letter.pdf",
+   "reconciled": true,
+   "federal_credit": null,
+   "state_credit": null,
+   "toc_credit": null,
+   "mihtc_credit": 1650000,
+   "amount_awarded": null,
+   "amount_requested": null,
+   "bond_amount": null,
+   "federal_credit_type": "MIHTC",
+   "county_method": "county printed in the annual report",
+   "source_note": "CHFA, Middle-income Housing Tax Credit 2026 Annual Report (31 December 2026). The award report does not list this award yet; the annual report states \"CHFA awarded $4,540,000 in MIHTC to two developments to support the construction of 171 units\"."
   },
   {
    "agency": "CHFA",

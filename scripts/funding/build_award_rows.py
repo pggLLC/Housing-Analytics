@@ -38,6 +38,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 DIR = os.path.join(ROOT, 'data', 'policy', 'funding-awards')
 LEDGER = os.path.join(DIR, 'ledger.json')
 DOCUMENTS = os.path.join(DIR, 'documents.json')
+ANNUAL_REPORTS = os.path.join(DIR, 'annual-report-awards.json')
 OUTPUT = os.path.join(DIR, 'award-rows.json')
 # CHFA's applicant reports name the sponsor of each federal 4% application;
 # the rolling 4% award list does not. Read by scripts/funding/build_lihtc_applications.py.
@@ -286,7 +287,25 @@ def build(cache: str) -> dict:
         keys[id(r)] = k
     apps = read_json(APPLICATIONS).get('applications', []) if os.path.exists(APPLICATIONS) else []
     out, unmatched = [], []
+    # an annual report prints its awards as prose, not a table: its awards
+    # carry the text a person read from it (annual-report-awards.json)
+    annual = {}
+    if os.path.exists(ANNUAL_REPORTS):
+        for rep in read_json(ANNUAL_REPORTS).get('reports', []):
+            for a in rep.get('awards', []):
+                annual[(rep['file'], a['name'])] = a
     for file in sorted(by_file):
+        if docs.get(file, {}).get('program_family') == 'annual-report':
+            for r in by_file[file]:
+                a = annual.get((file, r.get('name')))
+                if a is None:
+                    unmatched.append({'key': keys[id(r)], 'source_file': file, 'ledger_name': r.get('name'),
+                                      'reason': 'no entry in annual-report-awards.json'})
+                    continue
+                out.append({'key': keys[id(r)], 'source_file': file, 'name': a['name'], 'sponsor': a.get('sponsor'),
+                            'sponsor_heading': 'Developer', 'location': a.get('location'),
+                            'quote': 'As printed in the annual report: ' + a['quote']})
+            continue
         path = os.path.join(cache, file)
         if not os.path.exists(path):
             fetch(docs[file]['url'], path)

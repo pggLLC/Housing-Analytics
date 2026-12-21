@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generated_at": "2026-12-20T14:19:07.513Z",
+    "generated_at": "2026-12-21T15:00:30.880Z",
     "root": "data/",
-    "file_count": 2034,
-    "total_size_bytes": 252915294,
+    "file_count": 2035,
+    "total_size_bytes": 252988703,
     "kinds": {
-      "json": 1985,
+      "json": 1986,
       "geojson": 35,
       "csv": 14
     }
@@ -400,8 +400,8 @@
     {
       "path": "alerts/alerts_archive.json",
       "kind": "json",
-      "size_bytes": 4928843,
-      "mtime": "2026-12-20T09:34:16.179Z",
+      "size_bytes": 4963497,
+      "mtime": "2026-12-21T10:53:30.407Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -409,7 +409,7 @@
       ],
       "key_count": 2,
       "primary_array_key": "alerts",
-      "primary_array_length": 7356,
+      "primary_array_length": 7407,
       "primary_array_first_keys": [
         "title",
         "date",
@@ -425,7 +425,7 @@
       "path": "alerts/outlet-decisions.json",
       "kind": "json",
       "size_bytes": 5909,
-      "mtime": "2026-12-20T09:34:17.787Z",
+      "mtime": "2026-12-21T10:53:32.497Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -468,7 +468,7 @@
       "path": "alerts/outlet-review.json",
       "kind": "json",
       "size_bytes": 39972,
-      "mtime": "2026-12-20T09:40:06.003Z",
+      "mtime": "2026-12-21T10:59:23.204Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -492,7 +492,7 @@
       "path": "alerts/owner-news.json",
       "kind": "json",
       "size_bytes": 324,
-      "mtime": "2026-12-20T09:34:17.341Z",
+      "mtime": "2026-12-21T10:53:31.834Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -685,8 +685,8 @@
     {
       "path": "audit/funding-watch.json",
       "kind": "json",
-      "size_bytes": 728830,
-      "mtime": "2026-12-20T11:05:28.127Z",
+      "size_bytes": 729216,
+      "mtime": "2026-12-21T13:30:04.652Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-20T14:19:03.063Z",
+      "mtime": "2026-12-21T14:49:59.846Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -6518,8 +6518,8 @@
     {
       "path": "derived/funding-map.json",
       "kind": "json",
-      "size_bytes": 1628512,
-      "mtime": "2026-11-18T19:05:07.719Z",
+      "size_bytes": 1629051,
+      "mtime": "2026-12-20T17:38:31.404Z",
       "shape": "object",
       "keys": [
         "title",
@@ -6535,7 +6535,7 @@
       ],
       "key_count": 10,
       "primary_array_key": "awards",
-      "primary_array_length": 1707,
+      "primary_array_length": 1708,
       "primary_array_first_keys": [
         "id",
         "site",
@@ -6554,8 +6554,8 @@
     {
       "path": "derived/funding-vs-need.json",
       "kind": "json",
-      "size_bytes": 139463,
-      "mtime": "2026-12-20T12:14:37.533Z",
+      "size_bytes": 139469,
+      "mtime": "2026-12-20T17:38:31.404Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -6877,8 +6877,8 @@
     {
       "path": "fred-data.json",
       "kind": "json",
-      "size_bytes": 1320365,
-      "mtime": "2026-12-20T10:53:35.086Z",
+      "size_bytes": 1320311,
+      "mtime": "2026-12-21T13:27:21.079Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -6892,8 +6892,8 @@
     {
       "path": "glossary.json",
       "kind": "json",
-      "size_bytes": 86918,
-      "mtime": "2026-12-18T14:47:33.299Z",
+      "size_bytes": 89147,
+      "mtime": "2026-12-20T16:40:13.089Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -6901,7 +6901,7 @@
       ],
       "key_count": 2,
       "primary_array_key": "terms",
-      "primary_array_length": 192,
+      "primary_array_length": 195,
       "primary_array_first_keys": [
         "term",
         "full",
@@ -8813,8 +8813,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0800620.json",
       "kind": "json",
-      "size_bytes": 45084,
-      "mtime": "2026-12-20T12:18:33.466Z",
+      "size_bytes": 45094,
+      "mtime": "2026-12-20T16:03:32.444Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -8870,8 +8870,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0800870.json",
       "kind": "json",
-      "size_bytes": 45352,
-      "mtime": "2026-12-20T12:18:33.393Z",
+      "size_bytes": 45372,
+      "mtime": "2026-12-20T16:03:32.444Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -9079,8 +9079,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0801640.json",
       "kind": "json",
-      "size_bytes": 45331,
-      "mtime": "2026-12-20T12:18:33.486Z",
+      "size_bytes": 45376,
+      "mtime": "2026-12-20T16:03:32.446Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -9117,8 +9117,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0801740.json",
       "kind": "json",
-      "size_bytes": 45293,
-      "mtime": "2026-12-20T12:18:33.390Z",
+      "size_bytes": 45318,
+      "mtime": "2026-12-20T16:03:32.446Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -9155,8 +9155,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0801915.json",
       "kind": "json",
-      "size_bytes": 45300,
-      "mtime": "2026-12-20T12:18:33.483Z",
+      "size_bytes": 45330,
+      "mtime": "2026-12-20T16:03:32.447Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -9288,8 +9288,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0802850.json",
       "kind": "json",
-      "size_bytes": 45569,
-      "mtime": "2026-12-20T12:18:33.478Z",
+      "size_bytes": 45614,
+      "mtime": "2026-12-20T16:03:32.448Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -9497,8 +9497,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0803730.json",
       "kind": "json",
-      "size_bytes": 45497,
-      "mtime": "2026-12-20T12:18:33.385Z",
+      "size_bytes": 45532,
+      "mtime": "2026-12-20T16:03:32.449Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -9516,8 +9516,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0803840.json",
       "kind": "json",
-      "size_bytes": 45338,
-      "mtime": "2026-12-20T12:18:33.472Z",
+      "size_bytes": 45383,
+      "mtime": "2026-12-20T16:03:32.449Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -9630,8 +9630,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0804165.json",
       "kind": "json",
-      "size_bytes": 45339,
-      "mtime": "2026-12-20T12:18:33.471Z",
+      "size_bytes": 45369,
+      "mtime": "2026-12-20T16:03:32.450Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -9687,8 +9687,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0804620.json",
       "kind": "json",
-      "size_bytes": 45379,
-      "mtime": "2026-12-20T12:18:33.477Z",
+      "size_bytes": 45424,
+      "mtime": "2026-12-20T16:03:32.450Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -10200,8 +10200,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0807410.json",
       "kind": "json",
-      "size_bytes": 46492,
-      "mtime": "2026-12-20T12:18:33.434Z",
+      "size_bytes": 46512,
+      "mtime": "2026-12-20T16:03:32.454Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -10219,8 +10219,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0807420.json",
       "kind": "json",
-      "size_bytes": 45308,
-      "mtime": "2026-12-20T12:18:33.477Z",
+      "size_bytes": 45353,
+      "mtime": "2026-12-20T16:03:32.454Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -10238,8 +10238,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0807455.json",
       "kind": "json",
-      "size_bytes": 45358,
-      "mtime": "2026-12-20T12:18:33.481Z",
+      "size_bytes": 45403,
+      "mtime": "2026-12-20T16:03:32.454Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -10276,8 +10276,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0807571.json",
       "kind": "json",
-      "size_bytes": 46889,
-      "mtime": "2026-12-20T12:18:33.485Z",
+      "size_bytes": 46934,
+      "mtime": "2026-12-20T16:03:32.454Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -10295,8 +10295,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0807580.json",
       "kind": "json",
-      "size_bytes": 45362,
-      "mtime": "2026-12-20T12:18:33.447Z",
+      "size_bytes": 45407,
+      "mtime": "2026-12-20T16:03:32.454Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -10390,8 +10390,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0808070.json",
       "kind": "json",
-      "size_bytes": 46805,
-      "mtime": "2026-12-20T12:18:33.415Z",
+      "size_bytes": 46825,
+      "mtime": "2026-12-20T16:03:32.455Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -10428,8 +10428,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0808290.json",
       "kind": "json",
-      "size_bytes": 45295,
-      "mtime": "2026-12-20T12:18:33.482Z",
+      "size_bytes": 45340,
+      "mtime": "2026-12-20T16:03:32.455Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -10523,8 +10523,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0808530.json",
       "kind": "json",
-      "size_bytes": 45354,
-      "mtime": "2026-12-20T12:18:33.484Z",
+      "size_bytes": 45399,
+      "mtime": "2026-12-20T16:03:32.455Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -11017,8 +11017,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0811645.json",
       "kind": "json",
-      "size_bytes": 46238,
-      "mtime": "2026-12-20T12:18:33.475Z",
+      "size_bytes": 46263,
+      "mtime": "2026-12-20T16:03:32.458Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -11093,8 +11093,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0811975.json",
       "kind": "json",
-      "size_bytes": 45338,
-      "mtime": "2026-12-20T12:18:33.479Z",
+      "size_bytes": 45383,
+      "mtime": "2026-12-20T16:03:32.459Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -11112,8 +11112,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0812030.json",
       "kind": "json",
-      "size_bytes": 46523,
-      "mtime": "2026-12-20T12:18:33.467Z",
+      "size_bytes": 46632,
+      "mtime": "2026-12-20T16:03:32.459Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -11226,8 +11226,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0812393.json",
       "kind": "json",
-      "size_bytes": 45512,
-      "mtime": "2026-12-20T12:18:33.389Z",
+      "size_bytes": 45552,
+      "mtime": "2026-12-20T16:03:32.459Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -11264,8 +11264,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0812450.json",
       "kind": "json",
-      "size_bytes": 45316,
-      "mtime": "2026-12-20T12:18:33.485Z",
+      "size_bytes": 45361,
+      "mtime": "2026-12-20T16:03:32.460Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -11302,8 +11302,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0812470.json",
       "kind": "json",
-      "size_bytes": 45382,
-      "mtime": "2026-12-20T12:18:33.382Z",
+      "size_bytes": 45412,
+      "mtime": "2026-12-20T16:03:32.460Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -11606,8 +11606,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0815440.json",
       "kind": "json",
-      "size_bytes": 45400,
-      "mtime": "2026-12-20T12:18:33.478Z",
+      "size_bytes": 45445,
+      "mtime": "2026-12-20T16:03:32.462Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -11625,8 +11625,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0815550.json",
       "kind": "json",
-      "size_bytes": 46715,
-      "mtime": "2026-12-20T12:18:33.469Z",
+      "size_bytes": 46725,
+      "mtime": "2026-12-20T16:03:32.462Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -11663,8 +11663,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0815825.json",
       "kind": "json",
-      "size_bytes": 45338,
-      "mtime": "2026-12-20T12:18:33.467Z",
+      "size_bytes": 45383,
+      "mtime": "2026-12-20T16:03:32.462Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -11758,8 +11758,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0816465.json",
       "kind": "json",
-      "size_bytes": 45367,
-      "mtime": "2026-12-20T12:18:33.458Z",
+      "size_bytes": 45412,
+      "mtime": "2026-12-20T16:03:32.462Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -11796,8 +11796,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0816715.json",
       "kind": "json",
-      "size_bytes": 45240,
-      "mtime": "2026-12-20T12:18:33.478Z",
+      "size_bytes": 45344,
+      "mtime": "2026-12-20T16:03:32.463Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -11834,8 +11834,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0817150.json",
       "kind": "json",
-      "size_bytes": 45284,
-      "mtime": "2026-12-20T12:18:33.410Z",
+      "size_bytes": 45319,
+      "mtime": "2026-12-20T16:03:32.463Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -11872,8 +11872,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0817485.json",
       "kind": "json",
-      "size_bytes": 45314,
-      "mtime": "2026-12-20T12:18:33.484Z",
+      "size_bytes": 45344,
+      "mtime": "2026-12-20T16:03:32.463Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -11948,8 +11948,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0818420.json",
       "kind": "json",
-      "size_bytes": 46652,
-      "mtime": "2026-12-20T12:18:33.483Z",
+      "size_bytes": 46682,
+      "mtime": "2026-12-20T16:03:32.463Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -12233,8 +12233,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0820605.json",
       "kind": "json",
-      "size_bytes": 45311,
-      "mtime": "2026-12-20T12:18:33.431Z",
+      "size_bytes": 45356,
+      "mtime": "2026-12-20T16:03:32.465Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -12442,8 +12442,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0822882.json",
       "kind": "json",
-      "size_bytes": 45391,
-      "mtime": "2026-12-20T12:18:33.470Z",
+      "size_bytes": 45436,
+      "mtime": "2026-12-20T16:03:32.466Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -12556,8 +12556,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0823630.json",
       "kind": "json",
-      "size_bytes": 45410,
-      "mtime": "2026-12-20T12:18:33.408Z",
+      "size_bytes": 45455,
+      "mtime": "2026-12-20T16:03:32.467Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -12898,8 +12898,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0827095.json",
       "kind": "json",
-      "size_bytes": 45331,
-      "mtime": "2026-12-20T12:18:33.436Z",
+      "size_bytes": 45361,
+      "mtime": "2026-12-20T16:03:32.469Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -12936,8 +12936,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0827370.json",
       "kind": "json",
-      "size_bytes": 45326,
-      "mtime": "2026-12-20T12:18:33.382Z",
+      "size_bytes": 45346,
+      "mtime": "2026-12-20T16:03:32.469Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -13088,8 +13088,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0828105.json",
       "kind": "json",
-      "size_bytes": 46865,
-      "mtime": "2026-12-20T12:18:33.376Z",
+      "size_bytes": 46895,
+      "mtime": "2026-12-20T16:03:32.470Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -13107,8 +13107,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0828250.json",
       "kind": "json",
-      "size_bytes": 45384,
-      "mtime": "2026-12-20T12:18:33.398Z",
+      "size_bytes": 45429,
+      "mtime": "2026-12-20T16:03:32.470Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -13221,8 +13221,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0828830.json",
       "kind": "json",
-      "size_bytes": 45418,
-      "mtime": "2026-12-20T12:18:33.474Z",
+      "size_bytes": 45522,
+      "mtime": "2026-12-20T16:03:32.471Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -13259,8 +13259,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0829240.json",
       "kind": "json",
-      "size_bytes": 45362,
-      "mtime": "2026-12-20T12:18:33.485Z",
+      "size_bytes": 45407,
+      "mtime": "2026-12-20T16:03:32.471Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -13278,8 +13278,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0829295.json",
       "kind": "json",
-      "size_bytes": 45363,
-      "mtime": "2026-12-20T12:18:33.483Z",
+      "size_bytes": 45412,
+      "mtime": "2026-12-20T16:03:32.471Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -13354,8 +13354,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0829845.json",
       "kind": "json",
-      "size_bytes": 45377,
-      "mtime": "2026-12-20T12:18:33.484Z",
+      "size_bytes": 45407,
+      "mtime": "2026-12-20T16:03:32.472Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -13411,8 +13411,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0830350.json",
       "kind": "json",
-      "size_bytes": 45320,
-      "mtime": "2026-12-20T12:18:33.473Z",
+      "size_bytes": 45365,
+      "mtime": "2026-12-20T16:03:32.472Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -13601,8 +13601,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0831935.json",
       "kind": "json",
-      "size_bytes": 45363,
-      "mtime": "2026-12-20T12:18:33.440Z",
+      "size_bytes": 45403,
+      "mtime": "2026-12-20T16:03:32.473Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -13696,8 +13696,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0833420.json",
       "kind": "json",
-      "size_bytes": 45306,
-      "mtime": "2026-12-20T12:18:33.459Z",
+      "size_bytes": 45351,
+      "mtime": "2026-12-20T16:03:32.474Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -13791,8 +13791,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0834630.json",
       "kind": "json",
-      "size_bytes": 45498,
-      "mtime": "2026-12-20T12:18:33.414Z",
+      "size_bytes": 45607,
+      "mtime": "2026-12-20T16:03:32.474Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -13905,8 +13905,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0835860.json",
       "kind": "json",
-      "size_bytes": 45328,
-      "mtime": "2026-12-20T12:18:33.476Z",
+      "size_bytes": 45373,
+      "mtime": "2026-12-20T16:03:32.475Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -13962,8 +13962,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0836940.json",
       "kind": "json",
-      "size_bytes": 45327,
-      "mtime": "2026-12-20T12:18:33.438Z",
+      "size_bytes": 45362,
+      "mtime": "2026-12-20T16:03:32.475Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -14171,8 +14171,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0838425.json",
       "kind": "json",
-      "size_bytes": 44856,
-      "mtime": "2026-12-20T12:18:33.471Z",
+      "size_bytes": 44876,
+      "mtime": "2026-12-20T16:03:32.477Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -14247,8 +14247,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0838810.json",
       "kind": "json",
-      "size_bytes": 45453,
-      "mtime": "2026-12-20T12:18:33.439Z",
+      "size_bytes": 45478,
+      "mtime": "2026-12-20T16:03:32.477Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -14323,8 +14323,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0839250.json",
       "kind": "json",
-      "size_bytes": 45363,
-      "mtime": "2026-12-20T12:18:33.466Z",
+      "size_bytes": 45408,
+      "mtime": "2026-12-20T16:03:32.477Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -14342,8 +14342,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0839745.json",
       "kind": "json",
-      "size_bytes": 45300,
-      "mtime": "2026-12-20T12:18:33.474Z",
+      "size_bytes": 45330,
+      "mtime": "2026-12-20T16:03:32.477Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -14361,8 +14361,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0839800.json",
       "kind": "json",
-      "size_bytes": 45389,
-      "mtime": "2026-12-20T12:18:33.433Z",
+      "size_bytes": 45434,
+      "mtime": "2026-12-20T16:03:32.478Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -14532,8 +14532,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0840900.json",
       "kind": "json",
-      "size_bytes": 45304,
-      "mtime": "2026-12-20T12:18:33.479Z",
+      "size_bytes": 45339,
+      "mtime": "2026-12-20T16:03:32.478Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -14570,8 +14570,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0841065.json",
       "kind": "json",
-      "size_bytes": 45466,
-      "mtime": "2026-12-20T12:18:33.464Z",
+      "size_bytes": 45496,
+      "mtime": "2026-12-20T16:03:32.478Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -14627,8 +14627,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0842000.json",
       "kind": "json",
-      "size_bytes": 45258,
-      "mtime": "2026-12-20T12:18:33.467Z",
+      "size_bytes": 45308,
+      "mtime": "2026-12-20T16:03:32.479Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -14684,8 +14684,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0842165.json",
       "kind": "json",
-      "size_bytes": 45370,
-      "mtime": "2026-12-20T12:18:33.469Z",
+      "size_bytes": 45415,
+      "mtime": "2026-12-20T16:03:32.479Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -14798,8 +14798,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0843550.json",
       "kind": "json",
-      "size_bytes": 46862,
-      "mtime": "2026-12-20T12:18:33.417Z",
+      "size_bytes": 46882,
+      "mtime": "2026-12-20T16:03:32.480Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -14874,8 +14874,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0844265.json",
       "kind": "json",
-      "size_bytes": 45358,
-      "mtime": "2026-12-20T12:18:33.475Z",
+      "size_bytes": 45378,
+      "mtime": "2026-12-20T16:03:32.480Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -14893,8 +14893,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0844270.json",
       "kind": "json",
-      "size_bytes": 45517,
-      "mtime": "2026-12-20T12:18:33.427Z",
+      "size_bytes": 45562,
+      "mtime": "2026-12-20T16:03:32.480Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -14950,8 +14950,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0844595.json",
       "kind": "json",
-      "size_bytes": 45371,
-      "mtime": "2026-12-20T12:18:33.470Z",
+      "size_bytes": 45416,
+      "mtime": "2026-12-20T16:03:32.481Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -14969,8 +14969,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0844695.json",
       "kind": "json",
-      "size_bytes": 45260,
-      "mtime": "2026-12-20T12:18:33.429Z",
+      "size_bytes": 45369,
+      "mtime": "2026-12-20T16:03:32.481Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -15045,8 +15045,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0845530.json",
       "kind": "json",
-      "size_bytes": 46534,
-      "mtime": "2026-12-20T12:18:33.458Z",
+      "size_bytes": 46559,
+      "mtime": "2026-12-20T16:03:32.481Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -15064,8 +15064,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0845680.json",
       "kind": "json",
-      "size_bytes": 45535,
-      "mtime": "2026-12-20T12:18:33.416Z",
+      "size_bytes": 45580,
+      "mtime": "2026-12-20T16:03:32.481Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -15102,8 +15102,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0845750.json",
       "kind": "json",
-      "size_bytes": 45449,
-      "mtime": "2026-12-20T12:18:33.436Z",
+      "size_bytes": 45474,
+      "mtime": "2026-12-20T16:03:32.482Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -15216,8 +15216,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0847015.json",
       "kind": "json",
-      "size_bytes": 45213,
-      "mtime": "2026-12-20T12:18:33.471Z",
+      "size_bytes": 45313,
+      "mtime": "2026-12-20T16:03:32.482Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -15273,8 +15273,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0847345.json",
       "kind": "json",
-      "size_bytes": 45243,
-      "mtime": "2026-12-20T12:18:33.447Z",
+      "size_bytes": 45352,
+      "mtime": "2026-12-20T16:03:32.483Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -15387,8 +15387,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0848940.json",
       "kind": "json",
-      "size_bytes": 45316,
-      "mtime": "2026-12-20T12:18:33.468Z",
+      "size_bytes": 45346,
+      "mtime": "2026-12-20T16:03:32.483Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -15406,8 +15406,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0849215.json",
       "kind": "json",
-      "size_bytes": 45333,
-      "mtime": "2026-12-20T12:18:33.476Z",
+      "size_bytes": 45378,
+      "mtime": "2026-12-20T16:03:32.483Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -15444,8 +15444,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0849490.json",
       "kind": "json",
-      "size_bytes": 45399,
-      "mtime": "2026-12-20T12:18:33.420Z",
+      "size_bytes": 45434,
+      "mtime": "2026-12-20T16:03:32.484Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -15520,8 +15520,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0850026.json",
       "kind": "json",
-      "size_bytes": 45065,
-      "mtime": "2026-12-20T12:18:33.394Z",
+      "size_bytes": 45090,
+      "mtime": "2026-12-20T16:03:32.484Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -15710,8 +15710,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0851975.json",
       "kind": "json",
-      "size_bytes": 45378,
-      "mtime": "2026-12-20T12:18:33.462Z",
+      "size_bytes": 45423,
+      "mtime": "2026-12-20T16:03:32.485Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -15748,8 +15748,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0852210.json",
       "kind": "json",
-      "size_bytes": 45408,
-      "mtime": "2026-12-20T12:18:33.444Z",
+      "size_bytes": 45453,
+      "mtime": "2026-12-20T16:03:32.486Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -15824,8 +15824,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0852820.json",
       "kind": "json",
-      "size_bytes": 45351,
-      "mtime": "2026-12-20T12:18:33.434Z",
+      "size_bytes": 45381,
+      "mtime": "2026-12-20T16:03:32.486Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -15843,8 +15843,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0853010.json",
       "kind": "json",
-      "size_bytes": 45363,
-      "mtime": "2026-12-20T12:18:33.428Z",
+      "size_bytes": 45408,
+      "mtime": "2026-12-20T16:03:32.486Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -15938,8 +15938,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0853875.json",
       "kind": "json",
-      "size_bytes": 44913,
-      "mtime": "2026-12-20T12:18:33.422Z",
+      "size_bytes": 44943,
+      "mtime": "2026-12-20T16:03:32.487Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -15957,8 +15957,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0853945.json",
       "kind": "json",
-      "size_bytes": 45244,
-      "mtime": "2026-12-20T12:18:33.450Z",
+      "size_bytes": 45353,
+      "mtime": "2026-12-20T16:03:32.487Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -16299,8 +16299,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0856695.json",
       "kind": "json",
-      "size_bytes": 45260,
-      "mtime": "2026-12-20T12:18:33.465Z",
+      "size_bytes": 45300,
+      "mtime": "2026-12-20T16:03:32.489Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -16375,8 +16375,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0857245.json",
       "kind": "json",
-      "size_bytes": 46229,
-      "mtime": "2026-12-20T12:18:33.476Z",
+      "size_bytes": 46244,
+      "mtime": "2026-12-20T16:03:32.489Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -16432,8 +16432,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0857445.json",
       "kind": "json",
-      "size_bytes": 45402,
-      "mtime": "2026-12-20T12:18:33.391Z",
+      "size_bytes": 45447,
+      "mtime": "2026-12-20T16:03:32.489Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -16489,8 +16489,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0857850.json",
       "kind": "json",
-      "size_bytes": 45314,
-      "mtime": "2026-12-20T12:18:33.418Z",
+      "size_bytes": 45334,
+      "mtime": "2026-12-20T16:03:32.490Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -16584,8 +16584,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0858675.json",
       "kind": "json",
-      "size_bytes": 45319,
-      "mtime": "2026-12-20T12:18:33.404Z",
+      "size_bytes": 45369,
+      "mtime": "2026-12-20T16:03:32.490Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -16603,8 +16603,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0858785.json",
       "kind": "json",
-      "size_bytes": 45340,
-      "mtime": "2026-12-20T12:18:33.458Z",
+      "size_bytes": 45370,
+      "mtime": "2026-12-20T16:03:32.490Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -16622,8 +16622,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0858960.json",
       "kind": "json",
-      "size_bytes": 45318,
-      "mtime": "2026-12-20T12:18:33.480Z",
+      "size_bytes": 45363,
+      "mtime": "2026-12-20T16:03:32.490Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -16679,8 +16679,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0859520.json",
       "kind": "json",
-      "size_bytes": 45381,
-      "mtime": "2026-12-20T12:18:33.440Z",
+      "size_bytes": 45426,
+      "mtime": "2026-12-20T16:03:32.491Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -16698,8 +16698,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0859830.json",
       "kind": "json",
-      "size_bytes": 46877,
-      "mtime": "2026-12-20T12:18:33.460Z",
+      "size_bytes": 46907,
+      "mtime": "2026-12-20T16:03:32.491Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -16755,8 +16755,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0860600.json",
       "kind": "json",
-      "size_bytes": 46832,
-      "mtime": "2026-12-20T12:18:33.428Z",
+      "size_bytes": 46847,
+      "mtime": "2026-12-20T16:03:32.491Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -16774,8 +16774,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0860655.json",
       "kind": "json",
-      "size_bytes": 45511,
-      "mtime": "2026-12-20T12:18:33.454Z",
+      "size_bytes": 45541,
+      "mtime": "2026-12-20T16:03:32.491Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -16793,8 +16793,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0860765.json",
       "kind": "json",
-      "size_bytes": 45369,
-      "mtime": "2026-12-20T12:18:33.435Z",
+      "size_bytes": 45414,
+      "mtime": "2026-12-20T16:03:32.491Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -16945,8 +16945,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0863320.json",
       "kind": "json",
-      "size_bytes": 45401,
-      "mtime": "2026-12-20T12:18:33.440Z",
+      "size_bytes": 45446,
+      "mtime": "2026-12-20T16:03:32.492Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -16983,8 +16983,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0863650.json",
       "kind": "json",
-      "size_bytes": 45355,
-      "mtime": "2026-12-20T12:18:33.423Z",
+      "size_bytes": 45400,
+      "mtime": "2026-12-20T16:03:32.492Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -17002,8 +17002,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0863705.json",
       "kind": "json",
-      "size_bytes": 45368,
-      "mtime": "2026-12-20T12:18:33.457Z",
+      "size_bytes": 45398,
+      "mtime": "2026-12-20T16:03:32.492Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -17078,8 +17078,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0864870.json",
       "kind": "json",
-      "size_bytes": 45358,
-      "mtime": "2026-12-20T12:18:33.445Z",
+      "size_bytes": 45403,
+      "mtime": "2026-12-20T16:03:32.493Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -17135,8 +17135,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0865685.json",
       "kind": "json",
-      "size_bytes": 45381,
-      "mtime": "2026-12-20T12:18:33.426Z",
+      "size_bytes": 45426,
+      "mtime": "2026-12-20T16:03:32.493Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -17211,8 +17211,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0866995.json",
       "kind": "json",
-      "size_bytes": 45319,
-      "mtime": "2026-12-20T12:18:33.450Z",
+      "size_bytes": 45364,
+      "mtime": "2026-12-20T16:03:32.493Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -17249,8 +17249,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0867040.json",
       "kind": "json",
-      "size_bytes": 45372,
-      "mtime": "2026-12-20T12:18:33.425Z",
+      "size_bytes": 45402,
+      "mtime": "2026-12-20T16:03:32.494Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -17268,8 +17268,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0867142.json",
       "kind": "json",
-      "size_bytes": 45349,
-      "mtime": "2026-12-20T12:18:33.420Z",
+      "size_bytes": 45379,
+      "mtime": "2026-12-20T16:03:32.494Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -17325,8 +17325,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0867500.json",
       "kind": "json",
-      "size_bytes": 45349,
-      "mtime": "2026-12-20T12:18:33.479Z",
+      "size_bytes": 45394,
+      "mtime": "2026-12-20T16:03:32.494Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -17382,8 +17382,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0868655.json",
       "kind": "json",
-      "size_bytes": 46600,
-      "mtime": "2026-12-20T12:18:33.481Z",
+      "size_bytes": 46645,
+      "mtime": "2026-12-20T16:03:32.494Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -17420,8 +17420,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0868875.json",
       "kind": "json",
-      "size_bytes": 45325,
-      "mtime": "2026-12-20T12:18:33.393Z",
+      "size_bytes": 45370,
+      "mtime": "2026-12-20T16:03:32.494Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -17439,8 +17439,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0868930.json",
       "kind": "json",
-      "size_bytes": 46562,
-      "mtime": "2026-12-20T12:18:33.480Z",
+      "size_bytes": 46582,
+      "mtime": "2026-12-20T16:03:32.495Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -17458,8 +17458,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0868985.json",
       "kind": "json",
-      "size_bytes": 45357,
-      "mtime": "2026-12-20T12:18:33.456Z",
+      "size_bytes": 45382,
+      "mtime": "2026-12-20T16:03:32.495Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -17496,8 +17496,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0869110.json",
       "kind": "json",
-      "size_bytes": 45384,
-      "mtime": "2026-12-20T12:18:33.377Z",
+      "size_bytes": 45404,
+      "mtime": "2026-12-20T16:03:32.495Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -17572,8 +17572,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0869700.json",
       "kind": "json",
-      "size_bytes": 46251,
-      "mtime": "2026-12-20T12:18:33.451Z",
+      "size_bytes": 46276,
+      "mtime": "2026-12-20T16:03:32.495Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -17667,8 +17667,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0870360.json",
       "kind": "json",
-      "size_bytes": 46442,
-      "mtime": "2026-12-20T12:18:33.468Z",
+      "size_bytes": 46467,
+      "mtime": "2026-12-20T16:03:32.496Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -17781,8 +17781,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0871790.json",
       "kind": "json",
-      "size_bytes": 45310,
-      "mtime": "2026-12-20T12:18:33.442Z",
+      "size_bytes": 45355,
+      "mtime": "2026-12-20T16:03:32.497Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -17800,8 +17800,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0871845.json",
       "kind": "json",
-      "size_bytes": 45331,
-      "mtime": "2026-12-20T12:18:33.451Z",
+      "size_bytes": 45380,
+      "mtime": "2026-12-20T16:03:32.497Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -17819,8 +17819,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0872320.json",
       "kind": "json",
-      "size_bytes": 45354,
-      "mtime": "2026-12-20T12:18:33.429Z",
+      "size_bytes": 45379,
+      "mtime": "2026-12-20T16:03:32.497Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -17914,8 +17914,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0873925.json",
       "kind": "json",
-      "size_bytes": 45489,
-      "mtime": "2026-12-20T12:18:33.422Z",
+      "size_bytes": 45519,
+      "mtime": "2026-12-20T16:03:32.497Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -18085,8 +18085,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0874980.json",
       "kind": "json",
-      "size_bytes": 45389,
-      "mtime": "2026-12-20T12:18:33.395Z",
+      "size_bytes": 45419,
+      "mtime": "2026-12-20T16:03:32.498Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -18104,8 +18104,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0875585.json",
       "kind": "json",
-      "size_bytes": 45380,
-      "mtime": "2026-12-20T12:18:33.381Z",
+      "size_bytes": 45410,
+      "mtime": "2026-12-20T16:03:32.498Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -18180,8 +18180,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0876325.json",
       "kind": "json",
-      "size_bytes": 45398,
-      "mtime": "2026-12-20T12:18:33.414Z",
+      "size_bytes": 45443,
+      "mtime": "2026-12-20T16:03:32.499Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -18332,8 +18332,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0878345.json",
       "kind": "json",
-      "size_bytes": 45313,
-      "mtime": "2026-12-20T12:18:33.445Z",
+      "size_bytes": 45358,
+      "mtime": "2026-12-20T16:03:32.499Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -18389,8 +18389,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0879105.json",
       "kind": "json",
-      "size_bytes": 45495,
-      "mtime": "2026-12-20T12:18:33.449Z",
+      "size_bytes": 45540,
+      "mtime": "2026-12-20T16:03:32.500Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -18408,8 +18408,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0879270.json",
       "kind": "json",
-      "size_bytes": 46254,
-      "mtime": "2026-12-20T12:18:33.471Z",
+      "size_bytes": 46299,
+      "mtime": "2026-12-20T16:03:32.500Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -18446,8 +18446,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0879800.json",
       "kind": "json",
-      "size_bytes": 45513,
-      "mtime": "2026-12-20T12:18:33.452Z",
+      "size_bytes": 45558,
+      "mtime": "2026-12-20T16:03:32.500Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -18484,8 +18484,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0880095.json",
       "kind": "json",
-      "size_bytes": 45341,
-      "mtime": "2026-12-20T12:18:33.428Z",
+      "size_bytes": 45386,
+      "mtime": "2026-12-20T16:03:32.500Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -18503,8 +18503,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0880370.json",
       "kind": "json",
-      "size_bytes": 45310,
-      "mtime": "2026-12-20T12:18:33.389Z",
+      "size_bytes": 45345,
+      "mtime": "2026-12-20T16:03:32.500Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -18522,8 +18522,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0880755.json",
       "kind": "json",
-      "size_bytes": 45239,
-      "mtime": "2026-12-20T12:18:33.450Z",
+      "size_bytes": 45348,
+      "mtime": "2026-12-20T16:03:32.500Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -18693,8 +18693,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0882900.json",
       "kind": "json",
-      "size_bytes": 45472,
-      "mtime": "2026-12-20T12:18:33.432Z",
+      "size_bytes": 45512,
+      "mtime": "2026-12-20T16:03:32.501Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -18788,8 +18788,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0883500.json",
       "kind": "json",
-      "size_bytes": 45347,
-      "mtime": "2026-12-20T12:18:33.449Z",
+      "size_bytes": 45377,
+      "mtime": "2026-12-20T16:03:32.501Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -18826,8 +18826,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0884000.json",
       "kind": "json",
-      "size_bytes": 45298,
-      "mtime": "2026-12-20T12:18:33.446Z",
+      "size_bytes": 45328,
+      "mtime": "2026-12-20T16:03:32.502Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -18978,8 +18978,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0885760.json",
       "kind": "json",
-      "size_bytes": 45476,
-      "mtime": "2026-12-20T12:18:33.413Z",
+      "size_bytes": 45585,
+      "mtime": "2026-12-20T16:03:32.502Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -19035,8 +19035,8 @@
     {
       "path": "hna/jurisdiction-metrics-digest/0886200.json",
       "kind": "json",
-      "size_bytes": 45373,
-      "mtime": "2026-12-20T12:18:33.406Z",
+      "size_bytes": 45418,
+      "mtime": "2026-12-20T16:03:32.502Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -22678,8 +22678,8 @@
     {
       "path": "hna/ownership-need.json",
       "kind": "json",
-      "size_bytes": 817477,
-      "mtime": "2026-12-20T12:18:33.298Z",
+      "size_bytes": 823819,
+      "mtime": "2026-12-20T16:03:32.511Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -22694,8 +22694,8 @@
     {
       "path": "hna/permits.json",
       "kind": "json",
-      "size_bytes": 276706,
-      "mtime": "2026-12-13T19:26:51.507Z",
+      "size_bytes": 296535,
+      "mtime": "2026-12-20T16:03:32.512Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -37410,8 +37410,8 @@
     {
       "path": "jurisdiction-briefs/_lihtc-applications.json",
       "kind": "json",
-      "size_bytes": 449164,
-      "mtime": "2026-12-10T20:40:30.614Z",
+      "size_bytes": 449437,
+      "mtime": "2026-12-20T17:38:31.662Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -37481,8 +37481,8 @@
     {
       "path": "manifest.json",
       "kind": "json",
-      "size_bytes": 258463,
-      "mtime": "2026-12-20T14:18:12.028Z",
+      "size_bytes": 258605,
+      "mtime": "2026-12-21T06:15:16.532Z",
       "shape": "object",
       "keys": [
         "generated",
@@ -38238,8 +38238,8 @@
     {
       "path": "market/development-activity.json",
       "kind": "json",
-      "size_bytes": 1379048,
-      "mtime": "2026-12-20T12:14:43.750Z",
+      "size_bytes": 1378907,
+      "mtime": "2026-12-20T17:38:31.688Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -38851,8 +38851,8 @@
     {
       "path": "market/market-direction.json",
       "kind": "json",
-      "size_bytes": 788463,
-      "mtime": "2026-12-20T12:14:45.001Z",
+      "size_bytes": 788459,
+      "mtime": "2026-12-20T17:38:31.791Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -39744,8 +39744,8 @@
     {
       "path": "news-digest/index.json",
       "kind": "json",
-      "size_bytes": 5594,
-      "mtime": "2026-12-15T13:36:06.446Z",
+      "size_bytes": 6505,
+      "mtime": "2026-12-21T14:47:54.374Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -39753,7 +39753,7 @@
       ],
       "key_count": 2,
       "primary_array_key": "editions",
-      "primary_array_length": 6,
+      "primary_array_length": 7,
       "primary_array_first_keys": [
         "date",
         "window_start",
@@ -39785,8 +39785,8 @@
     {
       "path": "paper/figures.json",
       "kind": "json",
-      "size_bytes": 16273,
-      "mtime": "2026-12-20T14:19:05.037Z",
+      "size_bytes": 16275,
+      "mtime": "2026-12-21T15:00:29.211Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39810,7 +39810,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-20T14:19:04.601Z",
+      "mtime": "2026-12-21T15:00:28.851Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
@@ -42004,6 +42004,34 @@
       ]
     },
     {
+      "path": "policy/funding-awards/annual-report-awards.json",
+      "kind": "json",
+      "size_bytes": 1854,
+      "mtime": "2026-12-20T17:38:31.892Z",
+      "shape": "object",
+      "keys": [
+        "meta",
+        "reports"
+      ],
+      "key_count": 2,
+      "primary_array_key": "reports",
+      "primary_array_length": 1,
+      "primary_array_first_keys": [
+        "file",
+        "url",
+        "title",
+        "sha256",
+        "reviewed_at",
+        "agency",
+        "program",
+        "year",
+        "stated_total",
+        "stated_quote",
+        "why",
+        "awards"
+      ]
+    },
+    {
       "path": "policy/funding-awards/applicant-report-counts.json",
       "kind": "json",
       "size_bytes": 4100,
@@ -42020,8 +42048,8 @@
     {
       "path": "policy/funding-awards/award-rows.json",
       "kind": "json",
-      "size_bytes": 266993,
-      "mtime": "2026-11-17T05:00:15.135Z",
+      "size_bytes": 267496,
+      "mtime": "2026-12-20T17:38:31.893Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -42030,7 +42058,7 @@
       ],
       "key_count": 3,
       "primary_array_key": "rows",
-      "primary_array_length": 467,
+      "primary_array_length": 468,
       "primary_array_first_keys": [
         "key",
         "source_file",
@@ -42059,8 +42087,8 @@
     {
       "path": "policy/funding-awards/documents.json",
       "kind": "json",
-      "size_bytes": 51405,
-      "mtime": "2026-11-17T05:00:15.135Z",
+      "size_bytes": 52323,
+      "mtime": "2026-12-20T17:38:31.894Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -42068,7 +42096,7 @@
       ],
       "key_count": 2,
       "primary_array_key": "documents",
-      "primary_array_length": 43,
+      "primary_array_length": 44,
       "primary_array_first_keys": [
         "file",
         "url",
@@ -42149,8 +42177,8 @@
     {
       "path": "policy/funding-awards/ledger.json",
       "kind": "json",
-      "size_bytes": 394685,
-      "mtime": "2026-11-17T05:00:15.136Z",
+      "size_bytes": 395794,
+      "mtime": "2026-12-20T17:38:31.895Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -42158,7 +42186,7 @@
       ],
       "key_count": 2,
       "primary_array_key": "awards",
-      "primary_array_length": 467,
+      "primary_array_length": 468,
       "primary_array_first_keys": [
         "agency",
         "program",
@@ -42300,7 +42328,7 @@
       "path": "policy/housing-events.json",
       "kind": "json",
       "size_bytes": 147067,
-      "mtime": "2026-12-20T09:40:05.937Z",
+      "mtime": "2026-12-21T10:59:23.145Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -42832,8 +42860,8 @@
     {
       "path": "policy/prop123-land-banking-status.json",
       "kind": "json",
-      "size_bytes": 36906,
-      "mtime": "2026-12-20T12:14:43.936Z",
+      "size_bytes": 36902,
+      "mtime": "2026-12-20T17:38:31.899Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -43336,8 +43364,8 @@
     {
       "path": "policy_briefs.json",
       "kind": "json",
-      "size_bytes": 1073731,
-      "mtime": "2026-12-20T09:39:53.330Z",
+      "size_bytes": 1069789,
+      "mtime": "2026-12-21T10:59:18.224Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -43349,7 +43377,7 @@
       ],
       "key_count": 6,
       "primary_array_key": "stories",
-      "primary_array_length": 774,
+      "primary_array_length": 775,
       "primary_array_first_keys": [
         "title",
         "source",
@@ -43368,8 +43396,8 @@
     {
       "path": "policy_briefs_curated.json",
       "kind": "json",
-      "size_bytes": 469060,
-      "mtime": "2026-12-20T10:16:34.971Z",
+      "size_bytes": 469069,
+      "mtime": "2026-12-20T15:16:04.031Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -43421,8 +43449,8 @@
     {
       "path": "polymarket-data.json",
       "kind": "json",
-      "size_bytes": 19129,
-      "mtime": "2026-12-20T11:17:51.986Z",
+      "size_bytes": 19138,
+      "mtime": "2026-12-21T13:27:23.442Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -43441,8 +43469,8 @@
     {
       "path": "polymarket-history.json",
       "kind": "json",
-      "size_bytes": 299835,
-      "mtime": "2026-12-20T11:17:51.986Z",
+      "size_bytes": 301905,
+      "mtime": "2026-12-21T13:27:23.487Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -43450,7 +43478,7 @@
       ],
       "key_count": 2,
       "primary_array_key": "rows",
-      "primary_array_length": 246,
+      "primary_array_length": 247,
       "primary_array_first_keys": [
         "date",
         "events"
@@ -43711,8 +43739,8 @@
     {
       "path": "research-journal.json",
       "kind": "json",
-      "size_bytes": 88406,
-      "mtime": "2026-12-20T10:16:34.978Z",
+      "size_bytes": 88931,
+      "mtime": "2026-12-20T15:16:04.039Z",
       "shape": "object",
       "keys": [
         "schema",

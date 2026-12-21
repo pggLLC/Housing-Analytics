@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generatedAt": "2026-12-20T12:09:31Z",
+  "generatedAt": "2026-12-20T16:39:56Z",
   "generator": "scripts/funding/build_funding_vs_need.mjs",
   "window": {
    "first_year": 2016,
@@ -1280,7 +1280,7 @@
   "documents_needing_review": []
  },
  "statewide": {
-  "tax_credit_awards": 325,
+  "tax_credit_awards": 326,
   "round_report_lihtc_units": 26464,
   "bond_deals_outside_rounds": 122,
   "bond_units_outside_rounds": 14057,
@@ -1407,7 +1407,7 @@
    },
    {
     "year": 2026,
-    "tax_credit_awards": 31,
+    "tax_credit_awards": 32,
     "lihtc_units": 2122,
     "round_report_lihtc_units": 2122,
     "bond_deals_outside_rounds": 0,
@@ -2626,7 +2626,7 @@
     "chfa_60ami_max_rent_2br": 1315
    },
    "funding": {
-    "tax_credit_awards": 5,
+    "tax_credit_awards": 6,
     "lihtc_units": 553,
     "round_report_lihtc_units": 399,
     "bond_deals_outside_rounds": 1,
@@ -2635,7 +2635,7 @@
     "federal_9pct_credit_annual": 4778124,
     "federal_4pct_credit_annual": 3618656,
     "state_credit_annual": 1800000,
-    "mihtc_credit_annual": 0,
+    "mihtc_credit_annual": 1650000,
     "toc_credit_annual": 0,
     "prop123_awards": 2,
     "prop123_dollars": 12536571,

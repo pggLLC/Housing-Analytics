@@ -99,14 +99,14 @@
     "housing_gap_rate_lte30": {
       "value": null,
       "geography_level": "place",
-      "confidence": "low",
+      "confidence": "missing",
       "source_id": "ami-gap-place-acs",
       "as_of": "ACS 2020-2024 5-year",
       "measure_type": "level",
       "denominator_key": "low_income_households_lte30",
       "denominator": 0,
       "min_denominator": 50,
-      "denominator_floor_applied": true
+      "denominator_floor_applied": false
     },
     "pct_cost_burdened": {
       "value": 100,
@@ -135,14 +135,14 @@
     "pct_deep_tier_burdened": {
       "value": null,
       "geography_level": "place",
-      "confidence": "low",
+      "confidence": "missing",
       "source_id": "hud-chas-place",
       "as_of": "HUD CHAS 2019-2023",
       "measure_type": "level",
       "denominator_key": "low_income_households_lte30",
       "denominator": 0,
       "min_denominator": 50,
-      "denominator_floor_applied": true
+      "denominator_floor_applied": false
     },
     "ami_gap_30pct": {
       "value": 0,
@@ -179,50 +179,50 @@
     "pct_burdened_lte30": {
       "value": null,
       "geography_level": "place",
-      "confidence": "low",
+      "confidence": "missing",
       "source_id": "hud-chas-place",
       "as_of": "HUD CHAS 2019-2023",
       "measure_type": "level",
       "denominator_key": "low_income_households_lte30",
       "denominator": 0,
       "min_denominator": 50,
-      "denominator_floor_applied": true
+      "denominator_floor_applied": false
     },
     "pct_burdened_31to50": {
       "value": null,
       "geography_level": "place",
-      "confidence": "low",
+      "confidence": "missing",
       "source_id": "hud-chas-place",
       "as_of": "HUD CHAS 2019-2023",
       "measure_type": "level",
       "denominator_key": "low_income_households_lte30",
       "denominator": 0,
       "min_denominator": 50,
-      "denominator_floor_applied": true
+      "denominator_floor_applied": false
     },
     "pct_burdened_51to80": {
       "value": null,
       "geography_level": "place",
-      "confidence": "low",
+      "confidence": "missing",
       "source_id": "hud-chas-place",
       "as_of": "HUD CHAS 2019-2023",
       "measure_type": "level",
       "denominator_key": "low_income_households_lte30",
       "denominator": 0,
       "min_denominator": 50,
-      "denominator_floor_applied": true
+      "denominator_floor_applied": false
     },
     "pct_burdened_81to100": {
       "value": null,
       "geography_level": "place",
-      "confidence": "low",
+      "confidence": "missing",
       "source_id": "hud-chas-place",
       "as_of": "HUD CHAS 2019-2023",
       "measure_type": "level",
       "denominator_key": "low_income_households_lte30",
       "denominator": 0,
       "min_denominator": 50,
-      "denominator_floor_applied": true
+      "denominator_floor_applied": false
     },
     "pct_burdened_100plus": {
       "value": 100,

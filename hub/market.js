@@ -821,7 +821,9 @@
       li('qualified', (older ? 'Older-adult renter households (62+) who qualify' : 'Renter households who qualify') + ' for a ' + tier + '% AMI home, market area', older ? 'HUD CHAS, Census ACS PUMS, CHFA older-adult rules' : 'Census ACS 2020–2024, CHFA rules') +
       li('capture', 'Capture rate, ' + num(units) + (older ? ' older-adult' : '') + ' homes at ' + tier + '% AMI', 'COHO capture engine') +
       li('existing', 'Tax credit homes in the market area', 'HUD tax credit property list') +
-      li('pen', older ? 'Penetration: shown for family projects only' : 'Penetration, all tax credit homes (CHFA line: 85%)', 'COHO capture engine') + '</ul>';
+      li('pen', older ? 'Penetration: shown for family projects only' : 'Penetration, all tax credit homes (CHFA line: 85%)', 'COHO capture engine') + '</ul>' +
+      // Need-vs-market audit F17 (paul card 20 Dec 2026): what the rate leaves out, and that it is not the place's need.
+      '<p class="note mk-not-counted">Not in this rate: in-commuters (the readings below add a quarter), renters priced out of nearby towns, and growth after 2026; CHFA counts those only where comparable properties show them. This is demand for one project today, not the place\u2019s 10-year housing need.</p>';
   }
   function fillSiteFacts() {
     var TC = global.LabTractCapture, ul = document.querySelector && document.querySelector('[data-mk-area-for]');
@@ -840,7 +842,14 @@
     var src = ul.querySelector('[data-mk-area-src="qualified"]');
     if (src) src.textContent = now.older ? 'HUD CHAS, Census ACS PUMS, CHFA older-adult rules' + (now.est26 ? ', grown to 2026 (estimate)' : '')
       : now.est26 ? 'Census ACS 2020–2024 grown to 2026 (estimate), CHFA rules' : 'Census ACS 2020–2024, CHFA rules';
-    set('capture', m && m.capture != null ? shareBox(m.capture) : '—', 'Capture rate, ' + num(units) + ' homes at ' + tier + '% AMI' + (cc ? ' (' + ul.getAttribute('data-county') + ': ' + cc + ')' : ''));
+    // Need-vs-market audit F17 (paul card 20 Dec 2026): the all-levels rate beside the one-level rate, on the first screen.
+    // Codex on HA #3443: the CHFA all-levels rate is a different count (adds the comparable homes, counts renters at
+    // every level up to the top one), so it is named as CHFA's and given its own homes and renters, never as a lower
+    // rate for the same renters.
+    var all = now.all ? 'CHFA’s all-levels rate: ' + shareBox(now.all.rate) + ', ' + num(now.all.homes) + ' homes (this project plus ' +
+      num(now.all.existing) + ' comparable) over ' + num(now.all.qualified) + ' renters who qualify at any level to ' + now.all.top + '% AMI' : null;
+    set('capture', m && m.capture != null ? shareBox(m.capture) : '—', 'Capture rate, ' + num(units) + ' homes over renters who qualify at ' + tier + '% AMI' +
+      (cc ? ' (' + ul.getAttribute('data-county') + ': ' + cc + ')' : '') + (all ? '. ' + all : ''));
     set('existing', m ? num(m.existing) : '—', 'Tax credit homes in the market area' + (m ? ', ' + num(m.projects) + (m.projects === 1 ? ' property' : ' properties') : ''));
     set('pen', m && m.pen != null ? shareBox(m.pen) : '—');
     var sc = document.querySelector('[data-mk-area-scope]'); if (sc) sc.textContent = areaScope(now, !!site.centre);
