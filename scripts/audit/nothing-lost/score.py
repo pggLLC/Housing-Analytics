@@ -43,7 +43,8 @@ def sig(route, it):
     if k == 'field': return (k, n or 'ctx:' + nm(it.get('ctx')), it.get('type', ''), vis)
     # a map's pop-up is opened on its first marker or shape, and which layer draws first changes between loads,
     # so a pop-up counts by its presence, not by the feature it happened to show
-    if k == 'popup': return (k, vis)
+    # (an emptied pop-up still fails: it must keep some words)
+    if k == 'popup': return (k, 'filled' if re.search(r'[a-z]{2}', n) else 'empty', vis)
     if k in ('heading', 'fold', 'message'): return (k, n, vis)
     if k in ('option', 'colhead'): return (k, nm(it.get('of')), n, vis)
     if k == 'table': return (k, n, nm(it.get('cols')), vis)

@@ -25,6 +25,7 @@ def mutate(route, pred, how='del', widths=(390, 1280), nth=0):
         elif how == 'at': its[i]['dest'] = re.sub(r'at=[^&#]*', 'at=sec-other', its[i]['dest'])
         elif how == 'rows': its[i]['rows'] = max(0, (its[i].get('rows') or 0) // 2)
         elif how == 'empty': its[i]['marks'] = 0
+        elif how == 'blank': its[i]['name'] = ''
         elif how == 'table':
             t = its[i]; cap = nm(t.get('name')); del its[i]
             C[k]['items'] = [x for x in its if not (x['kind'] in ('colhead', 'caption') and (nm(x.get('of')) == cap or nm(x.get('name')) == cap))]
@@ -72,6 +73,7 @@ T = [
  ('T36 input field hidden with CSS', FU, lambda x: x['kind'] == 'field' and x.get('shown'), 'hide', (390, 1280), 0),
  ('T23 group label removed', FU, lambda x: x['kind'] == 'group', 'del', (390, 1280), 0),
  ('T24 map pop-up item removed', MK, lambda x: x['kind'] == 'popup', 'del', (390, 1280), 0),
+ ('T37 map pop-up kept but emptied', MK, lambda x: x['kind'] == 'popup', 'blank', (390, 1280), 0),
  ('T25 message removed', FU, lambda x: x['kind'] == 'message', 'del', (390, 1280), 0),
 ]
 for name, route, pred, how, widths, nth in T:

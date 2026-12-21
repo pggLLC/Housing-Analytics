@@ -22,7 +22,7 @@ unknown address; site search and town search with no match; phone menu open.
 Per view (route, width, state), every item in the base must be in the head the same number of times, as the same
 kind, with the same name (figures blanked, so data refreshes do not fail it), the same link destination (only the
 view's own place id is blanked, so a link repointed to another town fails), and still shown. A view missing from the
-head fails. A map pop-up counts by its presence, since which layer draws first changes between loads. The address
+head fails. A map pop-up counts by its presence and must keep some words, since which layer draws first changes between loads. The address
 the site is served from is ignored inside links (base and head run on different ports). A table that loses rows or a chart or map that loses more than half its marks fails. Views that lost
 something are crawled twice more and the most of each item seen is kept before the job fails, so a slow page
 cannot fail a PR but a real removal does.
@@ -38,7 +38,7 @@ folded onto Salida. A change to hub/, css/, js/, the place-page builder or this 
 checks that page's routes; data-only changes check none (figures go through the figure ledger).
 
 ## Proofs
-`drop-tests.py` plants each kind of loss in a copy of an inventory and checks the score catches it (41 kinds on the full
+`drop-tests.py` plants each kind of loss in a copy of an inventory and checks the score catches it (42 kinds on the full
 baseline of main, 21 Dec). CI runs it on each shard's base as a self-test; on a small shard most kinds have no target and are
 skipped.
 A change to this gate's own files runs every route with base and head showing the same site, so a green run there
