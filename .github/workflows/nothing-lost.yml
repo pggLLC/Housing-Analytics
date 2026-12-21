@@ -14,16 +14,10 @@ name: Nothing lost (redesign gate)
 # one page checks that page's routes. Method and limits: scripts/audit/nothing-lost/README.md.
 
 on:
+  # Runs on every PR so its one result check ("nothing-lost") can be required on main: a PR that touches no
+  # page (data only, docs) is planned with 0 routes, skips the crawl and passes in under a minute.
   pull_request:
     branches: [ main ]
-    paths:
-      - 'hub/**'
-      - 'css/**'
-      - 'js/**'
-      - '**/*.html'
-      - 'scripts/hna/build_place_pages.py'
-      - 'scripts/audit/nothing-lost/**'
-      - '.github/workflows/nothing-lost.yml'
   workflow_dispatch:
 
 permissions:
@@ -34,7 +28,30 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      routes: ${{ steps.pick.outputs.routes }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Count the routes this PR can reach
+        id: pick
+        run: |
+          if [ -n "${{ github.event.pull_request.base.sha }}" ]; then
+            git diff --name-only "${{ github.event.pull_request.base.sha }}" HEAD > changed.txt
+          else
+            echo "hub/" > changed.txt   # a manual run checks every route
+          fi
+          n=$(python3 scripts/audit/nothing-lost/select.py changed.txt scripts/audit/nothing-lost/routes.txt | grep -c . || true)
+          echo "routes=$n" >> "$GITHUB_OUTPUT"
+          echo "routes this PR can reach: $n"
+
   inventory:
+    needs: plan
+    if: needs.plan.outputs.routes != '0'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
@@ -120,3 +137,18 @@ jobs:
             base.json
           retention-days: 14
           if-no-files-found: ignore
+
+  # The one check to require on main. Passes when the crawl passed, or when the PR reaches no route.
+  result:
+    name: nothing-lost
+    needs: [plan, inventory]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Gate result
+        run: |
+          plan="${{ needs.plan.result }}"; inv="${{ needs.inventory.result }}"; n="${{ needs.plan.outputs.routes }}"
+          echo "plan: $plan, routes: $n, inventory: $inv"
+          if [ "$plan" != "success" ]; then echo "::error::the plan step failed"; exit 1; fi
+          if [ "$n" = "0" ] && [ "$inv" = "skipped" ]; then echo "No page this PR can reach changed."; exit 0; fi
+          if [ "$inv" != "success" ]; then echo "::error::nothing-lost found losses or could not finish (see the inventory shards and their losses.md)"; exit 1; fi
