@@ -113,7 +113,7 @@ async function clickText(p, re) {
   let queue = [];
   if (ROUTES) queue = fs.readFileSync(ROUTES, 'utf8').split('\n').map(s => s.trim()).filter(Boolean);
   else {
-    const sm = fs.readFileSync('/home/user/Housing-Analytics/sitemap.xml', 'utf8'); const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].replace('https://cohoanalytics.com/', ''));
+    const sm = fs.readFileSync(require('path').join(__dirname, '..', '..', '..', 'sitemap.xml'), 'utf8'); const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].replace('https://cohoanalytics.com/', ''));
     queue = ['', '#/?town=' + SAMPLE, 'deal-hub.html#/sale-deal?g=' + SAMPLE, 'places-hub.html#/place/' + SAMPLE, ...locs, 'places-hub.html', 'deal-hub.html', 'data-hub.html', 'policy-hub.html', 'opportunities-hub.html'];
   }
   const seen = new Set(); const perPat = new Map();

@@ -6,8 +6,8 @@ A view missing from the candidate fails whole. Words that stay but lose their co
 text) fail, because the kind is part of the match. Allowed renames or moves go in an allow file that paul approves.
 Usage: score5.py base.json cand.json [--allow allow.tsv] [--report out.md] ; exit 1 on any loss."""
 import json, re, sys, collections, html
-from urllib.parse import urljoin, urlsplit
-SITE = 'https://' + 'site.invalid/'  # placeholder origin for comparing links; never fetched
+from urllib.parse import urljoin, urlsplit, urlunsplit
+SITE = urlunsplit(('https', 'site.invalid', '/', '', ''))  # placeholder origin for comparing links; never fetched
 
 SAMPLE = '0867280'
 def nm(s):
