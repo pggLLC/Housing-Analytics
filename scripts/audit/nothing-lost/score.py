@@ -18,7 +18,6 @@ def nm(s):
 # the address the site is served from, raw or percent-encoded inside another link (the Spanish link passes the page's own
 # address to the translator): base and head are served on different ports, so it is not part of a destination
 LOCAL = re.compile(r'https?(?::|%3a)(?://|%2f%2f)(?:127\.0\.0\.1|localhost|cohoanalytics\.com)(?:(?::|%3a)\d+)?', re.I)
-OWN_GEO = re.compile(r'(?<!\d)(0867280|0842330|08015)(?!\d)')  # the sample places every crawl uses
 def dest(route, d):
     if not d: return ''
     d = LOCAL.sub(lambda m: SITE.rstrip('/') if '//' in m.group(0) else 'SITE', d)
@@ -28,7 +27,6 @@ def dest(route, d):
     if '#' in u and not u.split('#', 1)[1].startswith('/'): u = u.split('#')[0]  # #v=... saved inputs or an in-page anchor: state, not a destination
     if u.startswith('https://members.cohoanalytics.com/'): u = u.split('?')[0].split('#')[0]  # member links carry the current inputs, which change as the page loads
     own = re.findall(r'(?<!\d)\d{7}(?!\d)|(?<!\d)\d{5}(?!\d)', route)
-    u = OWN_GEO.sub('GEO', u)
     for g in own: u = re.sub(r'(?<!\d)' + g + r'(?!\d)', 'GEO', u)  # only the view's own place is blanked; a link to another town keeps its id
     u = u.replace('https://cohoanalytics.com/', SITE).replace('index.html', '').rstrip('/')
     return u

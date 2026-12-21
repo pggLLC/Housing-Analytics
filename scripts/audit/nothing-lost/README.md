@@ -38,7 +38,7 @@ folded onto Salida. A change to hub/, css/, js/, the place-page builder or this 
 checks that page's routes; data-only changes check none (figures go through the figure ledger).
 
 ## Proofs
-`drop-tests.py` plants each kind of loss in a copy of an inventory and checks the score catches it (43 kinds on the full
+`drop-tests.py` plants each kind of loss in a copy of an inventory and checks the score catches it (44 kinds on the full
 baseline of main, 21 Dec). CI runs it on each shard's base as a self-test; on a small shard most kinds have no target and are
 skipped.
 A change to this gate's own files runs every route with base and head showing the same site, so a green run there

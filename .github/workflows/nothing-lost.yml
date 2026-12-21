@@ -45,7 +45,10 @@ jobs:
           else
             echo "hub/" > changed.txt   # a manual run checks every route
           fi
-          n=$(python3 scripts/audit/nothing-lost/select.py changed.txt scripts/audit/nothing-lost/routes.txt | grep -c . || true)
+          # a failed selection must fail here, never read as "0 routes"
+          python3 scripts/audit/nothing-lost/select.py changed.txt scripts/audit/nothing-lost/routes.txt > reach.txt
+          [ "$(grep -c . scripts/audit/nothing-lost/routes.txt)" -gt 1000 ] || { echo "::error::routes.txt is missing or short"; exit 1; }
+          n=$(grep -c . reach.txt || true)
           echo "routes=$n" >> "$GITHUB_OUTPUT"
           echo "routes this PR can reach: $n"
 

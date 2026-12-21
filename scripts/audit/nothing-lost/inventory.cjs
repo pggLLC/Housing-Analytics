@@ -72,7 +72,7 @@ const collect = () => {
   for (const g of document.querySelectorAll('legend,[role=group][aria-label],[role=radiogroup][aria-label]')) push('group', g, g.textContent || g.getAttribute('aria-label'));
   for (const c of document.querySelectorAll('caption')) push('caption', c, c.textContent);
   for (const t of document.querySelectorAll('table')) { const cols = [...(t.tHead ? t.tHead.querySelectorAll('th') : (t.rows[0] ? t.rows[0].querySelectorAll('th') : []))].map(x => T(x.textContent).slice(0, 40));
-    push('table', t, (t.caption && t.caption.textContent) || t.getAttribute('aria-label') || cols.join(' | ') || 'table', { cols: cols.join(' | '), rows: t.rows.length });
+    push('table', t, (t.caption && t.caption.textContent) || t.getAttribute('aria-label') || cols.join(' | ') || 'table', { cols: cols.join(' | '), rows: [...t.rows].filter(r => r.getClientRects().length).length }  /* rows a visitor can see */);
     for (const c of cols) push('colhead', t, c, { of: T((t.caption && t.caption.textContent) || '').slice(0, 50) }); }
   for (const s of document.querySelectorAll('svg,canvas,.leaflet-container,iframe,img,[role=img]')) { if (s.tagName === 'svg' && s.parentElement && s.parentElement.closest('svg')) continue; if (s.closest('.leaflet-container,.leaflet-pane,.leaflet-tile-container,.maplibregl-map,.mapboxgl-map') && !(s.classList && s.classList.contains('leaflet-container'))) continue; if (s.classList && (s.classList.contains('leaflet-tile') || s.classList.contains('leaflet-zoom-animated'))) continue; if (s.closest('button,a') && s.tagName === 'svg') continue;
     const r = s.getBoundingClientRect(); if (r.width < 120 || r.height < 80) continue;

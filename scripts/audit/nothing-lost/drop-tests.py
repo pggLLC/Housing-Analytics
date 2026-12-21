@@ -23,6 +23,7 @@ def mutate(route, pred, how='del', widths=(390, 1280), nth=0):
         elif how == 'dest': its[i]['dest'] = 'deal-hub.html#/somewhere-else'
         elif how == 'hide': its[i]['shown'] = False
         elif how == 'town': its[i]['dest'] = re.sub(r'0867280', '0808400', its[i]['dest'])
+        elif how == 'sample-town': its[i]['dest'] = re.sub(r'0842330', '08015', its[i]['dest'])
         elif how == 'at': its[i]['dest'] = re.sub(r'at=[^&#]*', 'at=sec-other', its[i]['dest'])
         elif how == 'rows': its[i]['rows'] = max(0, (its[i].get('rows') or 0) // 2)
         elif how == 'empty': its[i]['marks'] = 0
@@ -76,6 +77,7 @@ T = [
  ('T24 map pop-up item removed', MK, lambda x: x['kind'] == 'popup', 'del', (390, 1280), 0),
  ('T37 map pop-up kept but emptied', MK, lambda x: x['kind'] == 'popup', 'blank', (390, 1280), 0),
  ('T38 download pointed at another file', MK, lambda x: x['kind'] == 'download' and x.get('dest'), 'dest', (390, 1280), 0),
+ ('T39 link to Lake City repointed to Chaffee County', None, lambda x: x['kind'] == 'link' and '0842330' in x.get('dest', ''), 'sample-town', (390, 1280), 0),
  ('T25 message removed', FU, lambda x: x['kind'] == 'message', 'del', (390, 1280), 0),
 ]
 for name, route, pred, how, widths, nth in T:
