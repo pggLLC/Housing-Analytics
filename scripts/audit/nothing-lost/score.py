@@ -41,7 +41,10 @@ def sig(route, it):
     if k == 'link': return (k, n or nm(it.get('aria')) or 'ctx:' + nm(it.get('ctx')), dest(route, it.get('dest')), vis)
     if k in ('button', 'download', 'expander'): return (k, n or nm(it.get('aria')) or 'ctx:' + nm(it.get('ctx')), vis)
     if k == 'field': return (k, n or 'ctx:' + nm(it.get('ctx')), it.get('type', ''), vis)
-    if k in ('heading', 'fold', 'message', 'popup'): return (k, n, vis)
+    # a map's pop-up is opened on its first marker or shape, and which layer draws first changes between loads,
+    # so a pop-up counts by its presence, not by the feature it happened to show
+    if k == 'popup': return (k, vis)
+    if k in ('heading', 'fold', 'message'): return (k, n, vis)
     if k in ('option', 'colhead'): return (k, nm(it.get('of')), n, vis)
     if k == 'table': return (k, n, nm(it.get('cols')), vis)
     return (k, n, vis)
