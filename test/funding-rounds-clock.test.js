@@ -79,3 +79,13 @@ const stale = { status: 'open', rounds: [{ opens: '2026-01-01T00:00:00-07:00', c
 assert.equal(F.currentStatus(stale, at('2026-11-30T12:00:00-07:00')), 'closed');
 
 console.log('funding-rounds-clock: PASS (' + programs.length + ' programs, ' + cases.length + ' clock cases)');
+
+// A request window is not the application deadline (Codex review of #3451): the line names what closes and the later deadline.
+{
+  const lb = byId('prop123-ahff-land-banking');
+  const during = F.roundNote(lb, at('2027-01-10T12:00:00-07:00'));
+  assert.match(during, /application requests close January 29, 2027 at 5:00 PM MT/);
+  assert.match(during, /due diligence materials are due March 15, 2027/);
+  assert.doesNotMatch(during, /applications close/);
+  assert.match(F.roundNote(lb, at('2027-02-01T12:00:00-07:00')), /closed January 29, 2027.*materials are due March 15, 2027/);
+}

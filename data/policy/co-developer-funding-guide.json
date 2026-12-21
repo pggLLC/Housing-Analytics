@@ -3826,6 +3826,8 @@
           "label": "Round for all projects",
           "opens": "2027-01-04T00:00:00-07:00",
           "closes": "2027-01-29T17:00:00-07:00",
+          "closes_what": "application requests",
+          "after": "completed applications and due diligence materials are due March 15, 2027 at 5:00 PM MT",
           "quote": "Applications for the Proposition 123 Land Banking program will be accepted beginning January 4, 2027. To apply, project sponsors may request an application from CHFA. The application request window will close at 5:00pm MT on January 29, 2027. Applications and due diligence materials will be due no later than March 15, 2027.",
           "source": "https://coloradoaffordablehousingfinancingfund.com/land-banking/",
           "checked": "2026-12-21"
