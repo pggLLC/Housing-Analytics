@@ -62,6 +62,7 @@ const denverDay = (iso) => {
     .formatToParts(new Date(iso)).map((x) => [x.type, x.value]));
   return MONTHS[Number(parts.month) - 1] + ' ' + Number(parts.day) + ', ' + parts.year;
 };
+const escapeRe = (t) => String(t).replace(/[\\^$.*+?()[\]{}|]/g, '\\$&');
 const datesIn = (text) => (String(text).match(/\b(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, \d{4}\b/g) || []);
 function roundLineAgrees(program, when) {
   const note = F.roundNote(program, at(when));
@@ -69,7 +70,7 @@ function roundLineAgrees(program, when) {
   const problems = [];
   const closeDay = r.closes_text || denverDay(r.closes);
   if (!note.includes(closeDay)) problems.push('closing date ' + closeDay + ' missing');
-  if (r.closes_what && !new RegExp(r.closes_what + ' closed? ' + closeDay.replace(/[()]/g, '\\$&')).test(note)) problems.push('closing date not tied to "' + r.closes_what + '"');
+  if (r.closes_what && !new RegExp(escapeRe(r.closes_what) + ' closed? ' + escapeRe(closeDay)).test(note)) problems.push('closing date not tied to "' + r.closes_what + '"');
   if (!r.closes_what && /request/i.test(note)) problems.push('a request deadline the record does not carry');
   datesIn(note).forEach((d) => { if (!r.quote.includes(d)) problems.push(d + ' is not in the source quote'); });
   if (r.closes_text && /\d{1,2}:\d{2}/.test(note)) problems.push('a closing time the source does not publish');
