@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-21T13:36:41.645Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-21T14:49:16.211Z. Do not edit by hand.
 
 ---
 
@@ -1924,7 +1924,7 @@
 | `data/market/zori_rents_co.json` | 23.4 KB | ✅ | — |
 | `data/metadata/rent_burden_sources.json` | 8.3 KB | ✅ | — |
 | `data/multifamily-inventory-co.json` | 100.5 KB | ✅ | — |
-| `data/news-digest/index.json` | 5.5 KB | ✅ | — |
+| `data/news-digest/index.json` | 6.4 KB | ✅ | — |
 | `data/paper/compute-footprint.json` | 1.8 KB | ✅ | — |
 | `data/paper/figures.json` | 15.9 KB | ✅ | — |
 | `data/paper/model-parameters.json` | 6.1 KB | ✅ | — |

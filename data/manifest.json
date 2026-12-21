@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-21T13:37:17.141759Z",
+  "generated": "2026-12-21T14:50:08.647049Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -9269,7 +9269,7 @@
     "data/news-digest/index.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5594
+      "bytes": 6505
     },
     "data/paper/compute-footprint.json": {
       "featureCount": 0,
