@@ -410,6 +410,10 @@
     // want 'head': the place page's own headline line and its HUD vintage, for the Home town card (new-visitor test,
     // 6 Dec 2026: the card showed rent and income but not how many homes the place is short).
     if (want === 'head') return who ? { text: who.head, st: who.st, vintage: hv } : null;
+    // want 'pair': the two named counts' one-line title (HUD and Census for the story band), for pages that lead with
+    // the shortfall in words (free report, Rental market check, county Summary), so every page leads the same way
+    // (figure check 21 Dec 2026, fix 1; paul 22 Dec "go on the figure fixes").
+    if (want === 'pair') return who && who.pair ? { title: who.pair.title, st: who.st, vintage: hv } : null;
     // want 'bands' (Recommendation, paul 21 Dec 2026 option B): keep the per-band strip (every band, the Census bar and,
     // at 30, 50 and 80% AMI, HUD's thin bar), led by the two named counts for the story band and the range between them.
     var pairFirst = want === 'bands' && who && who.pair ? who.pair : null;
@@ -497,7 +501,9 @@
     // or "can't get" (most of these renters rent pricier homes). The story gives the counts, the burden line and a
     // likely range COHO works out from HUD's CHAS margins; where the range reaches 0 the headline says the sample is small.
     var upto = function (band) { return 'earning up to ' + (band === '50' ? 'half' : band + '%') + ' of the area\u2019s median income'; };
-    var who = (st.band === '80' ? 'lower' : 'lowest') + '-income renters';
+    // Figure check 21 Dec 2026 (paul "go on the figure fixes", fix 4): the headline names its income band. "Lowest-income"
+    // meant 30%, 50% or 80% AMI by place, and Home's statewide card uses it for 30% only.
+    var who = 'renters ' + upto(st.band);
     var r10 = function (v) { return Math.round(v / 10) * 10; };
     var lo = st.moe != null ? Math.max(0, r10(st.short - st.moe)) : null, hi = st.moe != null ? r10(st.short + st.moe) : null;
     var small = st.short > 0 && lo === 0;
@@ -585,6 +591,20 @@
         '</ul><p class="note lw-pair-why">' + esc(why) + '</p></div>' };
     }
     return { st: st, head: head, story: story, pair: pair, body: bars + '<p class="lw-story">' + esc(story) + '</p>' + notCount + range + (pair ? pair.html : '') + how + more }; // picture first, then the words (4 Dec 2026)
+  }
+
+  // The one shortfall lead every page uses (figure check 21 Dec 2026, fix 1): HUD's count and the Census price-only
+  // count for the same renters, each named, as the place page's pair shows them. null where the place has no complete
+  // HUD record or Census band, and the page keeps its own Census line, labelled price alone.
+  function shortLead(f, d) {
+    var hud = f && hudFor(f, d), p = hud ? ladder(f, hud, 'pair') : null;
+    if (!p) return null;
+    var v = String(p.vintage || '2019-2023').replace('-', '\u2013');
+    // Codex on HA #3459 (P1): the title's range is sorted low to high, so each count is named with its own number here
+    // (Mesa reads HUD first, Denver Census first).
+    var sh = function (x) { return x > 0 ? num(x) + ' short' : 'none short'; };
+    return { text: p.title + '. HUD (CHAS ' + v + '): ' + sh(p.st.short) + ', counting only homes these renters can get, with income limits sized to each household. Census (ACS 2020\u20132024): ' + sh(p.st.census) + ', counting every home priced for them, with one four-person limit.',
+      st: p.st, title: p.title };
   }
 
   function useHref(entry) {
@@ -867,7 +887,7 @@
   Shell.views.places = placesView;
   Shell.views.place = placeView;
   global.LabPlaces = { entryFor: entryFor, entryPending: entryPending, retiredTo: retiredTo, countyEntries: countyEntries, TERMS: TERMS, bandsOwn: bandsOwn, needMap: needMap, per10: per10, MAP_BINS: MAP_BINS,
-    shortfall: shortfall, shortNested: shortNested, gapMetric: gapMetric, gapRecordFor: gapRecordFor, GAP_KEYS: GAP_KEYS, netGap: netGap, placeFacts: placeFacts, hudFor: hudFor, countyFacts: countyFacts, QUESTIONS: QUESTIONS, FILES: FILES, LIVE: LIVE,
+    shortfall: shortfall, shortNested: shortNested, gapMetric: gapMetric, gapRecordFor: gapRecordFor, GAP_KEYS: GAP_KEYS, netGap: netGap, placeFacts: placeFacts, hudFor: hudFor, shortLead: shortLead, countyFacts: countyFacts, QUESTIONS: QUESTIONS, FILES: FILES, LIVE: LIVE,
     // Shared with hna.js, which builds the place page's chapters.
     data: function () { load(); return { data: data, error: error }; }, card: card, scope: scope, AT: AT, srcLine: srcLine, SRC: SRC, gapCard: gapCard, gapChart: gapChart, ladder: ladder, useHref: useHref, num: num, money: money
   };

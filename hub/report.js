@@ -67,8 +67,12 @@
     // 1. Households and homes.
     var vac = v('active_market_vacancy_rate_pct');
     var gapLine = b30 && b30.shortfall != null ? (b30.shortfall > 0
-      ? name + ' has ' + num(b30.households) + ' renter households at or below 30% AMI and ' + num(b30.homes) + ' homes priced for them, ' + num(b30.shortfall) + ' more renters than homes.'
+      ? 'On price alone (Census), ' + name + ' has ' + num(b30.households) + ' renter households at or below 30% AMI and ' + num(b30.homes) + ' homes priced for them, ' + num(b30.shortfall) + ' more renters than homes.'
       : 'Homes priced at or below 30% AMI outnumber or match the renters at that income in ' + name + '.') : '';
+    // Figure check 21 Dec 2026, fix 1: the report leads with the same two named counts the place page shows; the
+    // Census-only sentence stays where the place has no complete HUD record.
+    var lead1 = s.place && Pl.shortLead ? Pl.shortLead(s.place, s.d) : null;
+    if (lead1) gapLine = lead1.text;
     var one = '<h2>1. Households and homes</h2>' + (gapLine ? '<p class="chapter-finding">' + esc(gapLine) + '</p>' : '') +
       tiles([
         tile('Median household income', v('median_hh_income') != null ? money(v('median_hh_income')) : null, 'Source: ' + (srcOf(s, 'median_hh_income') || '')),

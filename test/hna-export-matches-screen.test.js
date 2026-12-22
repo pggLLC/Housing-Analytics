@@ -761,7 +761,7 @@ async function exportAll(c) {
     const head = 'Mesa County needs about ' + about(T.total) + ' more homes from 2026 to 2036.';
     const i = mesa.indexOf(head), j = mesa.indexOf('at least ' + Number(short30).toLocaleString('en-US') + ' would be short'), k = mesa.indexOf('1. Demographic snapshot');
     assert(i !== -1, 'the Mesa PDF has no ten-year headline: wanted "' + head + '"');
-    assert(mesa.indexOf(T.parts.shortToday.total.toLocaleString('en-US') + ' short today') > i, 'the Mesa PDF lead does not carry today\'s shortage');
+    assert(mesa.indexOf(T.parts.shortToday.total.toLocaleString('en-US') + ' to ease crowding and low vacancy today') > i, 'the Mesa PDF lead does not carry today\'s shortage');
     assert(j > i && j < k, 'the Mesa PDF does not give the 30% AMI matched minimum (' + short30 + ') before its first section');
     const town = (await exportAll(CASES.find((c) => c.geoid === '0828745'))).pdf.map(String).join(' ');
     assert(!/more homes from 2026 to 2036\./.test(town), 'a town PDF carries the county lead');

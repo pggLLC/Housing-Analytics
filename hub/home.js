@@ -647,7 +647,7 @@
       // no-cash-rent minimum, is on the deep dive, so Home never shows two numbers for one gap.
       [cnt(t50.homes_short), 'Homes short for renters ≤50% AMI (includes ≤30%)', '<a href="' + HSRC.chas + '">HUD CHAS ' + esc(f.chasVintage) + '</a>: ' + cnt(t50.renter_households) + ' households, ' + cnt(t50.affordable_available_homes) + ' homes they can afford that are vacant or rented within the group, ' + (fin(t50.homes_per_100_households) ? Math.round(t50.homes_per_100_households) : '—') + ' per 100 (HUD has no 60% tier).'],
       [fin(f.lihtcCount) && f.lihtcCount > 0 ? num(f.lihtcCount) : '—', 'CHFA tax credit properties', '<a href="' + HSRC.chfa + '">CHFA tax credit properties</a>, all listed through 2025'],
-      [fin(f.lihtcPerYr) && f.lihtcPerYr > 0 ? num(f.lihtcPerYr) : '—', 'Tax credit homes a year (10-year average)', '<a href="' + HSRC.chfa + '">CHFA tax credit properties</a>, by award year']
+      [fin(f.lihtcPerYr) && f.lihtcPerYr > 0 ? num(f.lihtcPerYr) : '—', 'Tax credit homes a year, new and rehab (10-year average)', '<a href="' + HSRC.chfa + '">CHFA tax credit properties</a>, by award year']
     ];
     return '<section class="home-more" aria-labelledby="h-more"><h2 id="h-more">More Colorado numbers</h2>' +
       '<ul class="fact-strip home-facts">' + rows.map(function (r) { return '<li><span class="fact-value">' + r[0] + '</span><span class="fact-label">' + r[1] + '</span><span class="fact-source">' + r[2] + '</span></li>'; }).join('') + '</ul>' +
