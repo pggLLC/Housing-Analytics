@@ -877,9 +877,17 @@
     });
     var sc = document.querySelector('[data-mk-area-scope]'); if (sc) sc.textContent = areaScope(now, !!site.centre);
     var ld = document.querySelector('[data-mk-lead]'), ls = document.querySelector('[data-mk-lead-src]');
-    if (ld && m && m.capture != null) {
-      ld.innerHTML = esc(num(units)) + ' homes would need <em>' + esc(shareCounty(m.capture)) + '</em> of the ' + esc(num(m.qualified)) + ' renter households who qualify for a ' + esc(tier) + '% AMI home.';
-      if (ls) ls.textContent = 'Capture rate at ' + tier + '% AMI across ' + (now.label || 'the market area') + ', ' + num(now.tracts) + (now.tracts === 1 ? ' census tract' : ' census tracts') + '. COHO capture engine, Census ACS 2020–2024' + (now.est26 ? ' grown to 2026' : '') + ', CHFA rules.';
+    // The headline follows the market area as it is now, also when it has no rate (Codex on HA #3463: an area with no
+    // qualifying renters, or with every tract taken out, kept the last area's figure).
+    if (ld) {
+      var areaWords = (now.label || 'the market area') + ', ' + num(now.tracts || 0) + (now.tracts === 1 ? ' census tract' : ' census tracts');
+      if (m && m.capture != null) {
+        ld.innerHTML = esc(num(units)) + ' homes would need <em>' + esc(shareCounty(m.capture)) + '</em> of the ' + esc(num(m.qualified)) + ' renter households who qualify for a ' + esc(tier) + '% AMI home.';
+        if (ls) ls.textContent = 'Capture rate at ' + tier + '% AMI across ' + areaWords + '. COHO capture engine, Census ACS 2020–2024' + (now.est26 ? ' grown to 2026' : '') + ', CHFA rules.';
+      } else {
+        ld.textContent = !now.tracts ? 'No capture rate yet: the market area has no census tracts in it.' : 'No capture rate here: no renter household in the market area qualifies under CHFA’s rules.';
+        if (ls) ls.textContent = !now.tracts ? 'Put tracts back on the map below to see the rate.' : 'Across ' + areaWords + '. COHO capture engine, Census ACS 2020–2024, CHFA rules.';
+      }
     }
   }
   document.addEventListener('tc:drawn', fillSiteFacts);

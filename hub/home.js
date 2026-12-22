@@ -868,9 +868,7 @@
       '<ol class="hh-steps"><li><b>Where things stand</b> What each town and county is short, for renters and buyers, now and over the next 10 and 20 years.</li>' +
       '<li><b>What it will take</b> Strategies, funding sources and local data to build, preserve and finance what’s needed.</li></ol>' +
       '<p class="lede">So every community can plan for housing with dignity for all.</p>' +
-      '<p class="hh-free">Every figure sourced and dated. Much of it is free; members get deeper tools.</p>' +
-      // Who it's for, as on every page top (redesign, 22 Dec 2026; the shared line from site/templates.js).
-      T.whoFor({ who: { who: 'Anyone in Colorado: residents, town staff, builders, lenders and nonprofits', how: 'Pick your town to see what it needs, then follow the five steps or jump to a tool.' } }) + '</div>' +
+      '<p class="hh-free">Every figure sourced and dated. Much of it is free; members get deeper tools.</p></div>' +
       // The search comes before the county figure, so it is on the first phone screen; a picked town answers here.
       '<div class="hh-find">' + Shell.searchBox('home-place', 'Find your town or county', params.get('q') || '', 'For example Fruita or Mesa County') +
       found(params) + answer(params) + resume(params) +
@@ -878,7 +876,10 @@
       // follow the rows, so Looking for a home is on the first phone screen (audit CP-J06, 20 Dec 2026); the search box
       // names the same examples.
       doors(params) +
-      (g || params.get('q') ? '' : '<p class="hh-try">Try <a href="' + esc(homeHref(params, { town: '0828745' })) + '">Fruita</a> · <a href="' + esc(homeHref(params, { town: '08077' })) + '">Mesa County</a> · <a href="' + esc(homeHref(params, { town: '0862000' })) + '">Pueblo</a></p>') + '</div>' +
+      (g || params.get('q') ? '' : '<p class="hh-try">Try <a href="' + esc(homeHref(params, { town: '0828745' })) + '">Fruita</a> · <a href="' + esc(homeHref(params, { town: '08077' })) + '">Mesa County</a> · <a href="' + esc(homeHref(params, { town: '0862000' })) + '">Pueblo</a></p>') +
+      // Who it's for, as on every page top (redesign, 22 Dec 2026; the shared line from site/templates.js). After the
+      // search and the roles, so only the headline and a short opening come before the search (HA test/home-answer-card).
+      T.whoFor({ who: { who: 'Anyone in Colorado: residents, town staff, builders, lenders and nonprofits', how: 'Pick your town to see what it needs, then follow the five steps or jump to a tool.' } }) + '</div>' +
       // The three ways in sit in the hero, under the search, where the five things leave room (paul, 24 Nov 2026:
       // "blank spaces that result in more scrolling"); after the five things in reading order, as before.
       fiveThings(f) + startPaths() + '</section>' +

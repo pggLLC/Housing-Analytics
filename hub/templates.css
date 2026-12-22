@@ -240,7 +240,9 @@ html { overflow-x: clip; }
 .crumbs a:hover { color: var(--green); text-decoration: underline; }
 .crumbs a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .crumbs [aria-current] { color: var(--ink); font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
-.page-kind { display: inline-block; margin: 0 0 .5rem; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--green); }
+/* A block, not inline-block: an inline-block sits on its parent's line, so its place moved by a pixel between block,
+   grid and flex page tops and between font builds (HA shared-parts h1Top 55 vs 56, 22 Dec 2026). */
+.page-kind { display: block; width: fit-content; margin: 0 0 .5rem; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--green); }
 .page-head h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.15; margin: 0 0 .75rem; text-wrap: balance; color: var(--ink); }
 .page-answer { font-size: 19px; line-height: 1.5; max-width: 42rem; margin: 0 0 .75rem; color: var(--ink); }
 .page-terms { font-size: 15px; line-height: 1.5; max-width: 42rem; margin: -.25rem 0 .75rem; color: var(--ink-soft); }
@@ -2587,7 +2589,6 @@ nav.step-path ol > li.sp-current > .sp-box::before { margin: 0 0 8px; height: 6p
   .page-head.has-lead:not(.has-side) > .page-who { grid-column: 2; grid-row: 2 / span 2; flex-direction: column; gap: .7rem; margin: .5rem 0 0; }
   .page-head.has-lead:not(.has-side) > .page-who > span { flex: none; }
   .page-head.has-lead:not(.has-side) > .page-who b { display: block; margin: 0 0 .15rem; }
-  .page-head.has-lead:not(.has-side) > .page-kind { margin-top: 4px; }
 }
 /* A rate tile's bar, 0 to 100%, with a line where a rule sits (Market check, redesign 22 Dec 2026). */
 .fact-bar { position: relative; display: block; height: 10px; margin: .5rem 0 .35rem; background: var(--grey-line); border-radius: 5px; }
@@ -2600,18 +2601,16 @@ nav.step-path ol > li.sp-current > .sp-box::before { margin: 0 0 8px; height: 6p
   .page-head.has-lead:not(.has-side) > :is(.crumbs, .page-kind, h1, .page-lead) { order: 0; }
   .page-head.has-lead:not(.has-side) > :is(.fact-strip, .first-strip) { order: 1; }
   .page-head.has-lead:not(.has-side) > .mk-not-counted { order: 2; }
-  /* A flex item is not on a line of text, so it loses the 4px the inline label sits down by elsewhere. */
-  .page-head.has-lead:not(.has-side) > .page-kind { margin-top: 4px; }
 }
 /* Deal calculator quick estimate (redesign, 22 Dec 2026): numbered input groups, the result in one card with the gap
    first, kept in view beside the inputs on a wide screen. */
 section.quick form.homes { counter-reset: qgrp; }
 .quick-grp { counter-increment: qgrp; font-family: var(--font-display); font-size: 18px; line-height: 1.3; margin: 1.4rem 0 .6rem; padding-top: .9rem; border-top: 1px solid var(--grey-line); color: var(--ink); }
-.quick-grp::before { content: counter(qgrp); display: inline-grid; place-items: center; width: 26px; height: 26px; margin-right: .6rem; border-radius: 50%; background: var(--gold-text); color: #fff; font: 700 14px/1 var(--font-body, system-ui, sans-serif); vertical-align: 2px; }
+.quick-grp::before { content: counter(qgrp); display: inline-grid; place-items: center; width: 26px; height: 26px; margin-right: .6rem; border-radius: 50%; background: var(--gold-text); color: #fff; font: 700 14px/1 var(--font-sans, system-ui, sans-serif); vertical-align: 2px; }
 .quick-grp.quick-grp-opt::before { background: var(--muted); }
 section.quick form.homes > .quick-grp:first-of-type { border-top: 0; margin-top: 0; padding-top: 0; }
 .quick-res-head { margin: 0 0 .5rem; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-text); }
-section.quick .quick-res { background: var(--white, #fff); border: 1px solid var(--grey-line); border-top: 4px solid var(--gold-text); border-radius: 12px; padding: 1rem 1.1rem; }
+section.quick .quick-res { background: var(--card); border: 1px solid var(--grey-line); border-top: 4px solid var(--gold-text); border-radius: 12px; padding: 1rem 1.1rem; }
 section.quick #quick-result { display: flex; flex-direction: column; }
 section.quick #quick-result > div[data-out="gap"] { order: -1; }
 .deal-about { max-width: 46rem; }
