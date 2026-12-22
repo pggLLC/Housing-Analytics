@@ -152,15 +152,24 @@ if (dataMatch) {
     const sub = (html.match(/<p class="place-sub">([^<]*)<\/p>/) || [])[1] || '';
     const renters = d.summary.total_renter_hh || 0;
     scanned += 1;
-    // Pinned to the data, not the wording: the opening line prints the page's own embedded share, or no share at all.
+    // Pinned to the data, not the wording. Figure check fix 7 (21 Dec 2026): the opening line leads with the Census
+    // survey's rate from the jurisdiction digest (its own 50-renter floor), as Home and the free report do, and gives
+    // HUD's rate second, the page's embedded share, under the HUD floor. With no Census rate, HUD's rate leads alone.
     const share = d.summary.renter_cb30_share || 0;
-    const printed = sub.match(/(\d+\.\d)%/);
-    if (renters < FLOOR) {
-      if (printed) assert(false, f + ': under ' + FLOOR + ' renter households, yet the opening line prints a rate');
-    } else if (share > 0) {
-      // Python and JavaScript round a half differently at one decimal, so allow that half step.
-      if (!printed || Math.abs(Number(printed[1]) - share * 100) > 0.051) assert(false, f + ': the opening line prints ' + (printed ? printed[1] + '%' : 'no rate') + ', the data says ' + (share * 100).toFixed(1) + '%');
+    const rates = (sub.match(/(\d+\.\d)%/g) || []).map((x) => Number(x.slice(0, -1)));
+    const geoid = f.replace(/\.html$/, '');
+    let acs = null;
+    try {
+      const m = (JSON.parse(readRel('data/hna/jurisdiction-metrics-digest/' + geoid + '.json')).metrics || {}).pct_cost_burdened || {};
+      if (typeof m.value === 'number' && !m.denominator_floor_applied && !(m.denominator < (m.min_denominator || FLOOR))) acs = m.value;
+    } catch (e) { acs = null; }
+    const hudOk = renters >= FLOOR && share > 0;
+    const want = (acs != null ? [acs] : []).concat(hudOk ? [share * 100] : []);
+    const near = (a, b) => Math.abs(a - b) <= 0.051;
+    if (rates.length !== want.length || !rates.every((r, i) => near(r, want[i]))) {
+      assert(false, f + ': the opening line prints ' + (rates.length ? rates.join('%, ') + '%' : 'no rate') + ', the data says ' + (want.length ? want.join('%, ') + '%' : 'no rate') + ' (Census first, then HUD)');
     }
+    if (acs != null && !/Census survey, 2020 to 2024/.test(sub)) assert(false, f + ': the Census rate leads without its source');
     // The opening line is a sentence about this place: it names the place the H1 names.
     const h1 = ((html.match(/<h1>([^<]*)<\/h1>/) || [])[1] || '').trim();
     if (!h1 || sub.indexOf(h1) < 0) assert(false, f + ': the opening line does not name ' + (h1 || 'the place') + ': ' + sub);

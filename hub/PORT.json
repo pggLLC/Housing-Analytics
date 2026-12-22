@@ -21,7 +21,7 @@
   "policy-hub.html"
  ],
  "lab": {
-  "commit": "6644a7f5062b0b66be5c8875755f4467750a2678",
+  "commit": "842c5760f17e582ce255f9e58d749d482f64f27a",
   "dirty": false
  },
  "files": {
@@ -58,7 +58,7 @@
   "hub/deal-quick-sale.js": "fe3f2254e56b7cc983b417fb320208027bd71d8ea0b230aefb8dc8b23d9bbf30",
   "hub/deal-quick.js": "3d823bc5b8f1f76f6e6f794d4d8a44f3d501c43a840bdccabe68b72ab9a49f38",
   "hub/deal-tool.js": "50fc28a7d280ce1d21c1d12dc931b68514515deeeea7aeec1183fa6609230e28",
-  "hub/deal-town.js": "ff1d569519879d746c28fc8bd1ba4fdcadd3d084893bbcdceacb4b99b239a998",
+  "hub/deal-town.js": "6f8933bb7d77b97a9b96c027b6277e783b3a0e492f4f024a5e3be611ba19205b",
   "hub/deals.js": "636f1d4c6b024ac32b62ab5c80f170993c81479086af30031cf8b1633232e14b",
   "hub/deep-dive.css": "92b76ff0fc6aa72e72dad971fcc9394d3eacb581e75db038b01700b625fcc606",
   "hub/deep-dive.js": "dd3c04f277587d140d6cd9fa340870047f1c611315ab0755a303921b34fc3372",
@@ -77,7 +77,7 @@
   "hub/guide-extract.js": "a32f06640c58f375eda96ac707162552ceabfe297aabad523e97c86cf6d1633d",
   "hub/guide.js": "3998f8c6d7adcaa4a1fc154ceebecc108617adc6909de6fc8e949b611c337377",
   "hub/hna-dola.js": "e0b8b7dd61ab756937573cefb30ec4dbc8936c5563be93c7bb460d2406411694",
-  "hub/hna.js": "b31a7e599453729c5ebf31e8971e0321cc7b94e6f0af4daf49396d5aa3d42dd3",
+  "hub/hna.js": "0030c0fec7ee46a83afe7528d1a56f4cf985d83525de381c787d14d1479f4e6e",
   "hub/home.css": "6f6249b9166478731a8b60292b197842863184f64a2c3fed41b1a07c14e36aad",
   "hub/home.js": "2c05da8ccfc152ecf892d5758fbf909920e45266f327fde9bedc27ef390bed2a",
   "hub/homes.js": "048cc62e0cfd9789252368d9aecf8e951c96500f207d94bb41f54dc7e6684d2b",
@@ -110,7 +110,7 @@
   "hub/places-combine.js": "895859a244f104ca1944fb43dd2c1ff761dd2e5b75998ee5021bfd5de3ae4e4d",
   "hub/places-more.js": "bde8fcbffeb39a0afce1b39454be723d0832778ec723e2e59820f8821ce73aef",
   "hub/places-state.js": "ed35c94ade1f60fbe84126dcec4336734a903a0ac9ca412ed477b88cdab21ebf",
-  "hub/places.js": "b2ef0dacc1181c37c29d7695626acf1cfa5281455554302e25fafda9ea9ca568",
+  "hub/places.js": "cd1ad5f0121f25d000742a228e7d8f7db93818825bfa5a6f4dbfb23f858918a5",
   "hub/policy-more.js": "d8eacb69cdfaaf315aab77e01877f3e978b1f2124bc0c9c5f66f9107a23704b8",
   "hub/policy.js": "87f25192e5ae29cb4a1dfa11353687c99ce1c8ab1a49e1411f140896b0c3ab39",
   "hub/profile.css": "9e85e344dcec384c243ec26a9ccea6ae128893c8f30c102434676ddea9f2a883",
@@ -118,7 +118,7 @@
   "hub/redraw.js": "0aa306638ac0e4dd3ca9a88c54459bdf16d7f486ae4c3ed3472c23e532622c16",
   "hub/rent-income.css": "18df821d5b2db2727c1bd868e7193e4c01c70d3464555236d2152b659639112f",
   "hub/rent-income.js": "66c1152438f96da197f8d30713b466476849ccee4e467cb1db6d9b7de83e1222",
-  "hub/report.js": "122659d8cca815ef0456444c76f44a6222c1fd40fb64bfa2c78dcd022436948f",
+  "hub/report.js": "98d48a78ebf8b8c5366af413a0b1d48e98b730bc9c0e1a44576c5311f825cd75",
   "hub/route-catalog.json": "801464f319594cdea68e3440079f70feb3ac91a2b6f5a42f5f04e9e1188104ed",
   "hub/sale-deal.js": "3cda754aa0e6ab4bc257101d2d15a153a3a6ce24bbde6e22c8fe989f50a67c67",
   "hub/shell.css": "eaa197d3ee5f7d3734113c2951f527be9a6e3b83e9a827df22d81f2b2e6a4ce5",
