@@ -2517,3 +2517,26 @@ nav.step-path ol > li.sp-current > .sp-box::before { margin: 0 0 8px; height: 6p
 /* Viewing a place while a member site is kept elsewhere: one tap to make it the site (18 Dec 2026). */
 .sp-where .sp-place .sp-keep { margin-left: .4rem; padding: 0; border: 0; background: none; color: var(--pine); font: inherit; text-decoration: underline; cursor: pointer; }
 .sp-where .sp-place .sp-keep:focus-visible { outline: 3px solid var(--pine); outline-offset: 2px; }
+/* paul 21 Dec 2026 (option B): the two named counts for one income band, side by side, with why they differ
+   (site/places.js ladderWho pair; on the place page under the story, on Recommendation at the top of the strip).
+   Same scale as the ladder: the black tick is 100 homes per 100 renter households. */
+.lw-pair { margin: .55rem 0 .75rem; padding: .6rem .7rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+.lw-pair-h { margin: 0 0 .35rem; font-size: 14px; color: var(--ink); }
+.lw-pairs { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+.lw-p { display: grid; grid-template-columns: minmax(0, 1fr); gap: .2rem; font-size: 14px; color: var(--ink); }
+.lw-pl strong { display: block; }
+.lw-pl .note { display: block; font-size: 13px; color: var(--ink-soft); }
+.lw-pt { position: relative; height: 12px; background: var(--track); border-radius: 3px; }
+.lw-pt i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; }
+.lw-p-hud .lw-pt i { background: var(--c-green); }
+.lw-p-cen .lw-pt i { background: var(--c-blue); }
+.lw-pv b { font-size: 16px; }
+.lw-pair .lw-pair-why { margin: .5rem 0 0; font-size: 13px; color: var(--ink); }
+@media (min-width: 641px) {
+  .lw-p { grid-template-columns: 17rem minmax(0, 1fr) 15rem; column-gap: .6rem; align-items: center; }
+}
+/* On a wide screen the strip is a grid (site/look.css): the two counts sit full width under the title, as on a phone. */
+@media (min-width: 900px) {
+  .ladder:has(.ladder-dots) > .lw-pair { grid-column: 1 / -1; grid-row: 2; }
+  .ladder:has(> .lw-pair):has(.ladder-dots) > .ladder-rows, .ladder:has(> .lw-pair):has(.ladder-dots) > .ladder-dots { grid-row: 3; }
+}
