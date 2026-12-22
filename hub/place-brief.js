@@ -160,7 +160,7 @@
     var tenParts = function () {
       var P = T.parts, b = [];
       if (!P.growth.decline) b.push(num(P.growth.total) + ' for new households');
-      if (P.shortToday) b.push(num(P.shortToday.total) + ' short today');
+      if (P.shortToday) b.push(num(P.shortToday.total) + ' to ease crowding and low vacancy today');
       if (P.wearOut) b.push(num(P.wearOut.total) + ' to replace homes that wear out');
       if (P.rentLimits && P.rentLimits.total > 0) b.push(num(P.rentLimits.total) + ' tax credit rentals whose rent limits may end');
       return b.length > 1 ? b.slice(0, -1).join(', ') + ' and ' + b[b.length - 1] : b.join('');
@@ -192,11 +192,18 @@
       ? '<strong>' + esc(short) + '’s forecast has fewer households in 2036 than today</strong>, so growth adds no homes.' + (lost10 != null ? ' About ' + about(lost10) + ' homes will still need replacing as they wear out' : noRep) + ' (' + S.sdo + '; COHO estimate).'
       : '<strong>' + esc(short) + ' needs about ' + about(need10) + ' more homes from 2026 to 2036</strong>: ' + num(grow10) + ' for new households' + (lost10 != null ? ' and ' + num(lost10) + ' to replace homes that wear out.' : '.' + noRep) +
         (ownShare != null ? ' If new households own and rent as today’s do, that is about ' + about(need10 * ownShare) + ' owner homes and ' + about(need10 * (1 - ownShare)) + ' rental homes.' : '') + ' (' + S.sdo + '; COHO estimate.)');
+    // Figure check 21 Dec 2026, fix 3 (paul 22 Dec, "go on the figure fixes"): the county Summary showed no HUD count,
+    // while the town pages lead with it (Mesa: HUD 2,800, Census 3,107). It now leads with the same two named counts the
+    // place page, the free report and the market check show (LabPlaces.shortLead), and the Census detail at 30% AMI
+    // follows, labelled price alone. Without a HUD record the Census finding stands as before.
+    var PL = global.LabPlaces, sd = PL && PL.data ? PL.data().data : null, pf = sd && PL.placeFacts ? PL.placeFacts(g, sd) : null;
+    var hudLead = pf && PL.shortLead ? PL.shortLead(pf, sd) : null;
+    var hudHead = hudLead ? '<strong>' + esc(hudLead.title) + '.</strong> ' + esc(hudLead.text.slice(hudLead.title.length + 2)) + ' (<a href="' + CHAS_URL + '">HUD CHAS</a>; ' + S.acs + '.) On price alone, ' : '';
     if (short30 != null && le30 != null && homes30 != null) f.push(short30 > 0
-      ? '<strong>The deepest shortage is for the lowest-income renters.</strong> ' + num(le30) + ' renter households earn 30% of area median income or less (about ' + money(ami * 0.3) + ' a year for a family of four). Only ' + num(homes30) + ' homes rent for what they can pay, ' + money(rent30) + ' a month or less. Even if all of them' + (noCash > 0 ? ', and the ' + num(noCash) + ' homes rented for no cash rent,' : '') + ' went to these households, at least ' + num(short30) + ' would be short (' + S.acs + '; ' + S.hud + ').'
+      ? (hudHead || '<strong>The deepest shortage is for the lowest-income renters.</strong> ') + num(le30) + ' renter households earn 30% of area median income or less (about ' + money(ami * 0.3) + ' a year for a family of four). Only ' + num(homes30) + ' homes rent for what they can pay, ' + money(rent30) + ' a month or less. Even if all of them' + (noCash > 0 ? ', and the ' + num(noCash) + ' homes rented for no cash rent,' : '') + ' went to these households, at least ' + num(short30) + ' would be short (' + S.acs + '; ' + S.hud + ').'
       // A zero matched minimum is a lower bound, not proof of no need: show every part of the count (QA/QC 25 Nov
       // 2026, Hinsdale: "2 homes, 10 renter households" left out the 9 homes rented for no cash rent).
-      : '<strong>At 30% of area median income, the count finds no minimum shortfall, which does not mean no need.</strong> ' + num(le30) + ' renter households earn 30% of area median income or less. ' + num(homes30) + ' homes rent for what they can pay, ' + money(rent30) + ' a month or less' +
+      : (hudHead ? hudHead + 'at 30% of area median income the count finds no minimum shortfall, which does not mean no need. ' : '<strong>At 30% of area median income, the count finds no minimum shortfall, which does not mean no need.</strong> ') + num(le30) + ' renter households earn 30% of area median income or less. ' + num(homes30) + ' homes rent for what they can pay, ' + money(rent30) + ' a month or less' +
         (noCash > 0 ? ', and ' + num(noCash) + ' more are rented for no cash rent: ' + num(homes30 + noCash) + ' homes in all' : '') +
         '. That makes the shortfall at least zero, a lower bound: those homes may be rented by higher earners or not open to these households, so it does not show that every household can get a home it can afford (' + S.acs + '; ' + S.hud + ').');
     f.push('<strong>' + pct(rb) + ' of renter households pay 30% or more of income on rent and utilities.</strong> For owner households it is ' + pct(ob) + ' (renters: ' + S.rent + '; owners: ' + S.own + ').');
@@ -229,11 +236,11 @@
       if (!P.growth.decline) li.push(num(P.growth.total) + ' for ' + hhTxt + 'new households, with room for people to move: ' + num(P.growth.renter) + ' rentals and ' + num(P.growth.owner) + ' owner homes.');
       if (P.shortToday) {
         var st = P.shortToday, cr = st.carried, vacN = st.survey.total - st.crowded;
-        li.push(num(st.total) + ' short today' + (cr ? ', carried to ' + cr.to : '') + ': the 2020–2024 survey finds ' + num(st.survey.total) + ', one home for every two overcrowded homes (' + num(st.crowded) + '), ' +
+        li.push(num(st.total) + ' to ease crowding and low vacancy today' + (cr ? ', carried to ' + cr.to : '') + ': the 2020–2024 survey finds ' + num(st.survey.total) + ', one home for every two overcrowded homes (' + num(st.crowded) + '), ' +
           // Vacancy above DOLA's 5% and 2% targets takes homes off the count: say "less 1", never "plus -1" (audit
           // batch 5, Hinsdale County).
           (vacN < 0 ? 'less ' + num(-vacN) + ' for homes vacant above the 5% for rent and 2% for sale DOLA aims for' : 'plus ' + num(vacN) + ' to bring vacancy to 5% for rent and 2% for sale') +
-          ', seasonal homes left out. This is DOLA’s catch-up (' + S.dola + ').' +
+          ', seasonal homes left out. This is DOLA’s catch-up (' + S.dola + '), for every household, rented and owned; it is not HUD’s count of rentals short for lower-income renters in the findings above.' +
           (st.ownVacancyRange ? ' The for-sale part, ' + (Math.min(st.ownVacancy, vacN) < 0 ? 'less ' + num(-Math.min(st.ownVacancy, vacN)) : num(Math.min(st.ownVacancy, vacN))) + ', could be ' + num(st.ownVacancyRange[0]) + ' to ' + num(st.ownVacancyRange[1]) + ': the Census count of homes for sale has a wide margin (' + S.acs + ').' : '') +
           (cr ? ' Carried to ' + cr.to + ': ' + (cr.fell ? 'the forecast loses households in ' + cr.surveyYear + '–' + cr.to + ', which frees no homes for those short today' : num(cr.grew) + ' more homes the forecast needs for ' + cr.surveyYear + '–' + cr.to) + (cr.residentShare != null && cr.residentShare < 0.995
               ? ', less ' + num(cr.built) + ' of the ' + num(cr.permitted) + ' homes permitted in ' + cr.surveyYear + '–' + (cr.to - 1) + ' (<a href="https://www.census.gov/construction/bps/">Census Building Permits Survey</a>): only ' + Math.round(cr.residentShare * 100) + '% of the homes added here from 2014 to 2024 went to people who live here, and the rest became second, seasonal or other empty homes (' + SDO_HH + ')'

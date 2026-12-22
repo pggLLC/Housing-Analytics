@@ -567,7 +567,7 @@
     var w = fvn.meta.window;
     var byYear = Viz.timeLines({
       title: 'Tax credit homes awarded each year, ' + w.first_year + ' to ' + w.last_year,
-      answer: num(sw.lihtc_units) + ' tax credit homes across ' + num(sw.tax_credit_awards) + ' round awards' + (typeof sw.bond_deals_outside_rounds === 'number' ? ' and ' + num(sw.bond_deals_outside_rounds) + ' 4% bond deals' : '') + '; Prop 123 added ' + money(sw.prop123_dollars) + ' across ' + num(sw.prop123_awards) + ' awards since 2023.',
+      answer: num(sw.lihtc_units) + ' tax credit homes across ' + num(sw.tax_credit_awards) + ' round awards' + (typeof sw.bond_deals_outside_rounds === 'number' ? ' and ' + num(sw.bond_deals_outside_rounds) + ' 4% bond deals' : '') + '; Prop 123 added ' + money(sw.prop123_dollars) + ' across ' + num(sw.prop123_awards) + ' awards since 2023 (not counting modular-finance loans; the amount requested where a list prints no award).',
       series: [{ label: 'Tax credit homes', color: C.homes, points: sw.by_year.map(function (y) { return [y.year, y.lihtc_units]; }) }], fmt: num,
       note: w.last_year + ' counts only the awards made so far this year.', source: '<a href="#/money">CHFA, OEDIT and DOLA award lists</a>'
     });

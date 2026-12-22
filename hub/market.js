@@ -108,6 +108,12 @@
   });
 
   // Everything a page needs for one place, or a loading or error line.
+  // Figure check 21 Dec 2026, fix 1: the same two named counts the place page and the free report lead with, above
+  // the Census chart, so the market check never leads with a different shortfall. Nothing where HUD has no record.
+  function shortLeadP(s) {
+    var l = s.place && Pl.shortLead ? Pl.shortLead(s.place, s.d) : null;
+    return l ? '<p class="chapter-finding mk-short-lead">' + esc(l.text) + '</p>' : '';
+  }
   function gather(geoid, title, menu) {
     var entry = Pl.entryFor(geoid);
     var head = function (body) { return T.head({ kind: 'tool', crumbs: T.trail(menu || 'deal', title), title: title }) + body; };
@@ -296,7 +302,7 @@
       facts: facts
     });
     return head +
-      '<h2>Renters and the homes priced for them</h2>' + (s.place ? Pl.gapChart(s.place, null, s.d) : '<p class="note">The income gap file has no row for this place.</p>') +
+      '<h2>Renters and the homes priced for them</h2>' + shortLeadP(s) + (s.place ? Pl.gapChart(s.place, null, s.d) : '<p class="note">The income gap file has no row for this place.</p>') +
       '<h2>Rents</h2>' + rent.fig +
       '<h2>Tax credit supply in ' + esc(s.countyName) + '</h2>' + supply.html +
       '<h2>Capture rate</h2>' + cap.html +
