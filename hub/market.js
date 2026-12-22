@@ -195,7 +195,7 @@
     var p1 = function (x) { return (Math.round(x * 1000) / 10).toFixed(1).replace(/\.0$/, '') + '%'; };
     var form = noForm ? '' : '<form class="capture-form" data-capture="' + esc(s.entry.geoid) + '"><label>Homes in the project <input name="u" type="number" min="1" max="1000" step="1" value="' + units + '"></label>' +
       '<label>Rent and income level <select name="t">' + CAP_TIERS.map(function (t) { return '<option value="' + t + '"' + (t === tier ? ' selected' : '') + '>' + t + '% AMI</option>'; }).join('') + '</select></label></form>';
-    if (capture == null) return { html: form + '<p class="callout">No capture rate: ' + esc(q.reason || 'no renter household in ' + s.countyName + ' qualifies for a ' + tier + '% AMI home under CHFA\u2019s rules') + '.</p>', capture: null };
+    if (capture == null) return { html: form + '<p class="callout">No capture rate: ' + esc(q.reason || 'no renter household in ' + s.countyName + ' qualifies for a ' + tier + '% AMI home under CHFA\u2019s rules') + '.</p>', capture: null, reason: q.reason || null };
     var meter = function (label, v, note) {
       var w = Math.min(v / 1.2, 1) * 100, lw = line / 1.2 * 100;
       return '<div class="cap-row"><p class="cap-label">' + esc(label) + ' <strong>' + p1(v) + '</strong></p>' +
@@ -841,7 +841,7 @@
   // The page top's answer: how much of the renters who qualify one project would need (the capture rate).
   function countyLead(cap, units, tier, s) {
     return cap && cap.capture != null ? esc(num(units)) + ' homes would need <em>' + esc(shareCounty(cap.capture)) + '</em> of the ' + esc(num(cap.qualified)) + ' renter households in ' + esc(s.countyName) + ' who qualify for a ' + esc(tier) + '% AMI home.'
-      : 'No capture rate here: no renter household qualifies under CHFA’s rules.';
+      : cap && cap.reason ? 'No capture rate yet: ' + esc(cap.reason) + '.' : 'No capture rate here: no renter household qualifies under CHFA’s rules.';
   }
   function countyLeadSrc(s) { return 'Capture rate across the whole county. COHO capture engine, Census ACS 2020–2024, CHFA rules.'; }
   function fillSiteFacts() {
@@ -885,7 +885,11 @@
         ld.innerHTML = esc(num(units)) + ' homes would need <em>' + esc(shareCounty(m.capture)) + '</em> of the ' + esc(num(m.qualified)) + ' renter households who qualify for a ' + esc(tier) + '% AMI home.';
         if (ls) ls.textContent = 'Capture rate at ' + tier + '% AMI across ' + areaWords + '. COHO capture engine, Census ACS 2020–2024' + (now.est26 ? ' grown to 2026' : '') + ', CHFA rules.';
       } else {
-        ld.textContent = !now.tracts ? 'No capture rate yet: the market area has no census tracts in it.' : 'No capture rate here: no renter household in the market area qualifies under CHFA’s rules.';
+        // An unmeasured count (the older-adult file still loading or failed) keeps its own reason, as the market area
+        // section does (site/tract-capture.js drawHead); "no household qualifies" is only for a measured zero (Codex on HA #3463).
+        var why = m && m.reason ? String(m.reason) : '';
+        ld.textContent = !now.tracts ? 'No capture rate yet: the market area has no census tracts in it.'
+          : why ? 'No capture rate yet: ' + why + '.' : 'No capture rate here: no renter household in the market area qualifies under CHFA’s rules.';
         if (ls) ls.textContent = !now.tracts ? 'Put tracts back on the map below to see the rate.' : 'Across ' + areaWords + '. COHO capture engine, Census ACS 2020–2024, CHFA rules.';
       }
     }
