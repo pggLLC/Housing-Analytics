@@ -113,8 +113,11 @@
     // o.besideVisual: the aside sits under the picture, in the page top's right column on desktop; on a phone the picture
     // stays beside the title, as before (place pages, redesign 22 Dec 2026).
     var side = o.visual && o.besideVisual;
-    return bar + '<header class="page-head page-' + esc(o.kind) + (bar ? ' page-step' : '') + (o.visual ? ' has-visual' : '') + (o.lead && o.lead.html ? ' has-lead' : '') + (side ? ' has-side' : '') + '" data-template="' + esc(TEMPLATES[o.kind] || 'prose') + '">' + (bar ? '' : crumbs(o.crumbs)) +
-      (o.visual ? '<div class="ph-visual">' + o.visual + '</div>' : '') + (side ? '<div class="ph-main">' : '') +
+    // o.panel: a tool that opens the page (the place search on Town or county) in the page top's right column on a wide
+    // screen, with the aside (Terms used on this page) under it; on a phone it follows the title (redesign, 22 Dec 2026).
+    var panel = !side && o.panel;
+    return bar + '<header class="page-head page-' + esc(o.kind) + (bar ? ' page-step' : '') + (o.visual ? ' has-visual' : '') + (o.lead && o.lead.html ? ' has-lead' : '') + (side ? ' has-side' : '') + (panel ? ' has-panel' : '') + '" data-template="' + esc(TEMPLATES[o.kind] || 'prose') + '">' + (bar ? '' : crumbs(o.crumbs)) +
+      (o.visual ? '<div class="ph-visual">' + o.visual + '</div>' : '') + (side || panel ? '<div class="ph-main">' : '') +
       // o.kindLabel: the menu a hub sits in, named over its title, so the menu word and the page agree (launch audit,
       // 25 Nov: the menu said "Money and deals", the page only "Build a deal").
       '<p class="page-kind">' + esc(o.kindLabel || KINDS[o.kind]) + '</p>' +
@@ -123,7 +126,8 @@
       // Gemini round 10, pick A (paul 11-05): a graphic strip under 200 px, after the sentence that says what the page is for.
       (o.strip ? '<div class="first-strip">' + o.strip + '</div>' : '') +
       (o.meta || o.dated ? '<p class="page-meta">' + (o.meta || '') + (o.dated && newest(o.dated) ? (o.meta ? ' ' : '') + stamp(o.datedWord || 'Data updated', newest(o.dated)) : '') + '</p>' : '') +
-      (side ? '' : o.aside || '') + factStrip(o.facts) + (side ? '</div><div class="ph-side">' + (o.aside || '') + '</div>' : '') + '</header>';
+      (side || panel ? '' : o.aside || '') + factStrip(o.facts) + (side ? '</div><div class="ph-side">' + (o.aside || '') + '</div>' : '') +
+      (panel ? '</div><div class="ph-panel">' + o.panel + (o.aside || '') + '</div>' : '') + '</header>';
   }
 
   // The one segmented switch (paul, 6 Dec 2026: the finder's two-line switch was "kinda big"). One line, 44px tall,
@@ -910,5 +914,5 @@
     }).join('') + '</ul>';
   }
 
-  global.LabTpl = { TEMPLATES: TEMPLATES, summary: summary, ownerGap: ownerGap, short: short, B25119_URL: B25119_URL, newest: newest, stamp: stamp, means: means, terms: terms, firstTerms: firstTerms, alt: alt, ALT_MAX: ALT_MAX, gapTone: gapTone, toneBadge: toneBadge, crumbs: crumbs, trail: trail, head: head, factStrip: factStrip, onThisPage: onThisPage, pageTabs: pageTabs, next: next, seg: seg, source: source, fold: fold, foldHtml: foldHtml, openAround: openAround, printBar: printBar, loadPdfTools: loadPdfTools, loadBrand: loadBrand, brandCsv: brandCsv, foldSources: foldSources, sortable: sortable, flow: flow, dots: dots, choices: choices, tel: tel, telLinks: telLinks };
+  global.LabTpl = { TEMPLATES: TEMPLATES, summary: summary, ownerGap: ownerGap, short: short, B25119_URL: B25119_URL, newest: newest, stamp: stamp, means: means, terms: terms, firstTerms: firstTerms, whoFor: whoFor, alt: alt, ALT_MAX: ALT_MAX, gapTone: gapTone, toneBadge: toneBadge, crumbs: crumbs, trail: trail, head: head, factStrip: factStrip, onThisPage: onThisPage, pageTabs: pageTabs, next: next, seg: seg, source: source, fold: fold, foldHtml: foldHtml, openAround: openAround, printBar: printBar, loadPdfTools: loadPdfTools, loadBrand: loadBrand, brandCsv: brandCsv, foldSources: foldSources, sortable: sortable, flow: flow, dots: dots, choices: choices, tel: tel, telLinks: telLinks };
 })(window);

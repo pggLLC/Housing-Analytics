@@ -387,3 +387,17 @@
 .hw-more > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; border-top: 1px solid color-mix(in srgb, var(--hero-text) 30%, transparent); color: var(--hero-text); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
 .hw-more > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .home-who .hd-next { margin-top: .75rem; color: var(--ink); }
+
+/* The renters tile's picture (redesign, 22 Dec 2026): its figure as 100 squares. */
+.hh-five .hh-waffle { display: grid; grid-template-columns: repeat(10, 12px); gap: 3px; margin: .7rem 0 .25rem; }
+.hh-five .hh-waffle i { width: 12px; height: 12px; border-radius: 2px; background: var(--grey-line, #cbd5e1); }
+.hh-five .hh-waffle i.on { background: var(--accent, #155a8c); }
+.hh-five .hw-key { display: block; font-size: 13px; color: var(--muted, #334155); margin-bottom: .4rem; }
+.home-hero .page-who { margin: .8rem 0 0; }
+.hh-warm .page-who, .hh-warm .page-who b { color: var(--hero-text); }
+.hh-warm .page-who > span { border-left-color: var(--brand-accent); }
+@media (max-width: 640px) {
+  .home-hero .page-who { display: block; padding-left: .75rem; border-left: 3px solid var(--brand-accent); font-size: 13.5px; }
+  .home-hero .page-who > span { display: inline; padding-left: 0; border-left: 0; }
+  .home-hero .page-who > .pw-how { margin-left: .6rem; }
+}

@@ -2546,7 +2546,7 @@ nav.step-path ol > li.sp-current > .sp-box::before { margin: 0 0 8px; height: 6p
    The page's name sits small above its answer; the answer is the first big line; Who it's for and How to use it
    follow in two short lines. A place page keeps its locator map and tools in a right column on desktop. */
 .page-head.has-lead h1 { margin-bottom: .35rem; }
-.lead-answer { font-family: var(--font-display); font-weight: 600; font-size: clamp(22px, 1.4vw + 14px, 30px); line-height: 1.18; letter-spacing: -.01em; color: var(--ink); margin: 0 0 .4rem; max-width: 40rem; text-wrap: balance; }
+.lead-answer { font-family: var(--font-display); font-weight: 600; font-size: clamp(22px, 1.4vw + 14px, 30px); line-height: 1.12; letter-spacing: -.01em; color: var(--ink); margin: 0 0 .3rem; max-width: 40rem; text-wrap: balance; }
 .lead-answer em { font-style: normal; color: var(--gold-text); }
 .lead-src { font-size: 13px; line-height: 1.45; color: var(--muted); margin: 0 0 .75rem; max-width: 46rem; }
 .page-who { display: flex; flex-wrap: wrap; gap: .3rem 2rem; margin: .1rem 0 .7rem; font-size: 14px; line-height: 1.4; color: var(--slate-text); }
@@ -2559,13 +2559,12 @@ nav.step-path ol > li.sp-current > .sp-box::before { margin: 0 0 8px; height: 6p
 .ph-side { margin-top: .4rem; }
 /* Phone: the place top stays short enough that the price-gap bars reach the first screen (review of PR 625). */
 @media (max-width: 640px) {
-  .page-head.has-side .lead-answer { font-size: 21px; }
-  .page-head.has-side .lead-src { font-size: 12.5px; margin-bottom: .5rem; }
-  .page-head.has-side .page-answer { font-size: 15px; margin-bottom: .5rem; }
-  .page-head.has-side .page-who { margin-bottom: .3rem; }
-  .page-head.has-side .page-who { display: block; padding-left: .75rem; border-left: 3px solid var(--grey-line); font-size: 13.5px; }
-  .page-head.has-side .page-who > span { display: inline; padding-left: 0; border-left: 0; }
-  .page-head.has-side .page-who > .pw-how { margin-left: .6rem; }
+  .page-head.has-lead .lead-answer { font-size: 21px; }
+  .page-head.has-lead .lead-src { font-size: 12.5px; margin-bottom: .5rem; }
+  .page-head.has-lead .page-answer { font-size: 15px; margin-bottom: .5rem; }
+  .page-head.has-lead .page-who { display: block; margin-bottom: .3rem; padding-left: .75rem; border-left: 3px solid var(--grey-line); font-size: 13.5px; }
+  .page-head.has-lead .page-who > span { display: inline; padding-left: 0; border-left: 0; }
+  .page-head.has-lead .page-who > .pw-how { margin-left: .6rem; }
   .page-head.has-side .strength { column-gap: .5rem; padding: 0 0 0 .6rem; flex-wrap: nowrap; }
   .page-head.has-side .strength:has(.strength-about[open]) { flex-wrap: wrap; }
   .page-head.has-side .strength-label, .page-head.has-side .strength-about summary { font-size: 14px; }
@@ -2579,4 +2578,66 @@ nav.step-path ol > li.sp-current > .sp-box::before { margin: 0 0 8px; height: 6p
   .page-head.has-side > .ph-visual { grid-column: 2; grid-row: 1; float: none; width: 100%; margin: 0; }
   .page-head.has-side > .ph-side { grid-column: 2; grid-row: 2; display: flex; flex-direction: column; gap: .9rem; margin-top: .9rem; }
   .page-head.has-side .place-tools { margin: 0; display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+}
+/* Desktop: a page whose top leads with an answer puts Who it's for / How to use it beside it, as in the mockup. */
+@media (min-width: 1100px) {
+  .page-head.has-lead:not(.has-side) { display: grid; grid-template-columns: minmax(0, 1fr) 300px; column-gap: 2.5rem; align-items: start; }
+  .page-head.has-lead:not(.has-side) > * { grid-column: 1 / -1; }
+  .page-head.has-lead:not(.has-side) > :is(.page-kind, h1, .page-lead, .page-answer, .page-meta, .first-terms) { grid-column: 1; }
+  .page-head.has-lead:not(.has-side) > .page-who { grid-column: 2; grid-row: 2 / span 2; flex-direction: column; gap: .7rem; margin: .5rem 0 0; }
+  .page-head.has-lead:not(.has-side) > .page-who > span { flex: none; }
+  .page-head.has-lead:not(.has-side) > .page-who b { display: block; margin: 0 0 .15rem; }
+  .page-head.has-lead:not(.has-side) > .page-kind { margin-top: 4px; }
+}
+/* A rate tile's bar, 0 to 100%, with a line where a rule sits (Market check, redesign 22 Dec 2026). */
+.fact-bar { position: relative; display: block; height: 10px; margin: .5rem 0 .35rem; background: var(--grey-line); border-radius: 5px; }
+.fact-bar i { display: block; height: 100%; width: 0; background: var(--gold-text); border-radius: 5px; }
+.fact-bar u { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--ink); text-decoration: none; }
+/* Phone: a page that leads with an answer shows its figures next; what the page checks and where follows them. */
+@media (max-width: 640px) {
+  .page-head.has-lead:not(.has-side) { display: flex; flex-direction: column; }
+  .page-head.has-lead:not(.has-side) > * { order: 3; }
+  .page-head.has-lead:not(.has-side) > :is(.crumbs, .page-kind, h1, .page-lead) { order: 0; }
+  .page-head.has-lead:not(.has-side) > :is(.fact-strip, .first-strip) { order: 1; }
+  .page-head.has-lead:not(.has-side) > .mk-not-counted { order: 2; }
+  /* A flex item is not on a line of text, so it loses the 4px the inline label sits down by elsewhere. */
+  .page-head.has-lead:not(.has-side) > .page-kind { margin-top: 4px; }
+}
+/* Deal calculator quick estimate (redesign, 22 Dec 2026): numbered input groups, the result in one card with the gap
+   first, kept in view beside the inputs on a wide screen. */
+section.quick form.homes { counter-reset: qgrp; }
+.quick-grp { counter-increment: qgrp; font-family: var(--font-display); font-size: 18px; line-height: 1.3; margin: 1.4rem 0 .6rem; padding-top: .9rem; border-top: 1px solid var(--grey-line); color: var(--ink); }
+.quick-grp::before { content: counter(qgrp); display: inline-grid; place-items: center; width: 26px; height: 26px; margin-right: .6rem; border-radius: 50%; background: var(--gold-text); color: #fff; font: 700 14px/1 var(--font-body, system-ui, sans-serif); vertical-align: 2px; }
+.quick-grp.quick-grp-opt::before { background: var(--muted); }
+section.quick form.homes > .quick-grp:first-of-type { border-top: 0; margin-top: 0; padding-top: 0; }
+.quick-res-head { margin: 0 0 .5rem; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-text); }
+section.quick .quick-res { background: var(--white, #fff); border: 1px solid var(--grey-line); border-top: 4px solid var(--gold-text); border-radius: 12px; padding: 1rem 1.1rem; }
+section.quick #quick-result { display: flex; flex-direction: column; }
+section.quick #quick-result > div[data-out="gap"] { order: -1; }
+.deal-about { max-width: 46rem; }
+@media (min-width: 1000px) {
+  section.quick .quick-cols > .quick-res { position: sticky; top: 16px; align-self: start; }
+}
+.quick-live .quick-live-bar { display: flex; flex-basis: 100%; height: 10px; margin: .35rem 0 .2rem; border-radius: 4px; overflow: hidden; }
+
+/* Page top with a tool panel (Town or county start, redesign 22 Dec 2026): the search opens the page beside the title on
+   a wide screen, with Terms used on this page under it; on a phone it follows the title. */
+.page-head.has-panel .ph-panel .search { margin: .6rem 0 0; max-width: none; }
+.page-head.has-panel .ph-panel > details { margin-top: .6rem; }
+@media (min-width: 900px) {
+  .page-head.has-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 360px); column-gap: 2rem; align-items: start; }
+  .page-head.has-panel > .crumbs { grid-column: 1 / -1; }
+  .page-head.has-panel > .ph-main { grid-column: 1; }
+  .page-head.has-panel > .ph-panel { grid-column: 2; }
+  .page-head.has-panel .ph-panel .search { margin-top: 0; }
+}
+.start-side { margin: 1rem 0; }
+/* The county map's measure note beside its picker on a wide screen, so the map starts higher (Town or county start,
+   redesign review 22 Dec 2026). Same note, same order for a screen reader. */
+@media (min-width: 1100px) {
+  .county-need > figcaption { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1.5rem; align-items: end; }
+  .county-need > figcaption > * { grid-column: 1 / -1; }
+  .county-need > figcaption > .cn-stepper { grid-column: 1; }
+  .county-need > figcaption > .cn-about { grid-column: 2; align-self: center; }
+  .county-need > figcaption > .cn-about .cn-what { margin: 0; font-size: 14px; }
 }

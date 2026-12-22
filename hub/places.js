@@ -750,11 +750,12 @@
     var head = T.head({
       kind: 'hub', crumbs: [{ label: 'Home', href: '#/' }, { label: 'Town or county' }], title: 'Town or county',
       // Step 1's picker (UX re-test, 6 Dec 2026): the first line says what to do here.
-      answer: 'Pick your town or county to start: type its name below, or pick a county on the map. Each of the ' + num(profiles.length) + ' Colorado places shows its renters, homes and housing need.',
+      answer: 'Pick your town or county to start: type its name in the search box, or pick a county on the map. Each of the ' + num(profiles.length) + ' Colorado places shows its renters, homes and housing need.',
       meta: '<span class="scope-tag">Scope: Colorado, by county and place</span> Census ACS 2020\u20132024 with HUD FY2026 income limits.',
-      aside: T.terms(TERMS), step: { at: '#/places' }
+      aside: T.terms(TERMS), step: { at: '#/places' },
+      // The search opens the page, in the page top (redesign, 22 Dec 2026: a narrow card under the top left blank space).
+      panel: Shell.searchBox('place-q', 'Find a town or county', q, 'For example Fruita or 0828745', 'Pick your town or county')
     });
-    var search = Shell.searchBox('place-q', 'Find a town or county', q, 'For example Fruita or 0828745', 'Pick your town or county');
     var working = global.LabHna && global.LabHna.working ? global.LabHna.working() : null;
     var means = T.means([
       { text: 'Each place has its own count of renters and the homes priced for them, so the need you see is that town\u2019s or county\u2019s, not the state\u2019s.' }
@@ -767,6 +768,8 @@
         '<ul class="route-list">' + hits.slice(0, 25).map(function (e) { return placeRow(e, data); }).join('') + '</ul>';
     }
 
+    var recent = !q ? recentProjects() : null;
+    var side = !q ? (recent.has ? recent.html : notSure()) : '';
     var glance = '';
     if (!q && data) {
       var sign = data.gapCounty.meta.gap_sign;
@@ -789,7 +792,7 @@
         }).join('') + '</ol>';
       };
       glance = '<h2>Housing need by county: renters and owners</h2>' + (global.LabCountyNeed ? global.LabCountyNeed.figure(data, params) : needMap(data)) +
-        means +
+        (side ? '<div class="start-side">' + side + '</div>' : '') + means +
         // Colorado as a whole lives on the Deep dive's Funding vs need tab (paul, 16 Nov 2026: statewide figures are not
         // much help on the page where a reader picks a place). One card links there; every figure and the "How this is
         // counted" note are in that section.
@@ -809,9 +812,9 @@
           return '<li><strong>' + esc(r[0]) + ':</strong> ' + esc(r[2]) + '</li>';
         }).join('') + '</ul></details>';
     } else if (!q && error) {
-      glance = '<p class="callout">' + esc(error) + '</p>';
+      glance = '<p class="callout">' + esc(error) + '</p>' + (side ? '<div class="start-side">' + side + '</div>' : '');
     } else if (!q) {
-      glance = '<p role="status" class="note">Loading Colorado figures…</p>';
+      glance = '<p role="status" class="note">Loading Colorado figures…</p>' + (side ? '<div class="start-side">' + side + '</div>' : '');
     }
 
     var groups = QUESTIONS.map(function (g) {
@@ -826,9 +829,8 @@
     // On a wide screen the search and its neighbour share one row (paul, 26 Nov 2026: a narrow search card beside an
     // empty half of the screen). The neighbour is the saved projects, or with none yet the three ways in for a visitor
     // with no place in mind; the other of the two keeps its place lower down. Each stacks under the search on a phone.
-    var recent = !q ? recentProjects() : null;
-    var side = !q ? (recent.has ? recent.html : notSure()) : '';
-    var start = side ? '<div class="start-row">' + search + '<div class="start-side">' + side + '</div></div>' : search;
+    // The search is in the page top; the three ways in for a visitor with no place in mind follow the county map.
+    var start = '';
     // Clear sits with the picker, not on the step bar (one page top, 6 Dec 2026: the bar's Working-on line is the same
     // on every step page). It forgets the place this browser is working on.
     if (working) start += '<p class="note pick-clear">Picked: ' + esc(working.label) + '. <button type="button" class="link-button" data-sp-clear="1">Clear it</button></p>';

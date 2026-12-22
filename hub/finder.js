@@ -159,9 +159,13 @@
   }
   function finder(params) {
     var t = params.get('t') === '4' ? '4' : '9';
-    var headFor = function (dated) { return T.head({
+    // n: how many places the list holds, once the data is in; the lead says it (redesign, 22 Dec 2026).
+    var headFor = function (dated, n) { return T.head({
       kind: 'tool', crumbs: T.trail('opportunities', 'Opportunity finder'), title: 'Opportunity finder', step: { at: '#/finder' },
-      answer: 'Every Colorado town and CDP on the facts that matter for a ' + t + '% tax credit deal. Free. It sets no score: sort by what matters to you.',
+      lead: n ? { html: '<em>' + num(n) + '</em> Colorado places, side by side on the facts a ' + t + '% tax credit deal turns on.',
+        src: 'Every town and CDP, free. It sets no score: sort by what matters to you.' } : null,
+      // With the lead, its line under it carries the answer's words (the first rows stay on a 1280x900 first screen).
+      answer: n ? null : 'Every Colorado town and CDP on the facts that matter for a ' + t + '% tax credit deal. Free. It sets no score: sort by what matters to you.',
       dated: dated
     }) + viewSwitch(params.get('g')); };
     var head = headFor();
@@ -229,7 +233,7 @@
         (showAll ? 'Show the first 150 only' : 'Show all ' + num(rows.length) + ' places') + '</a></p>' : '');
 
     // The list comes before its map (UX re-test, 6 Dec 2026), so the first rows show on the first screen. Same rows, same order.
-    return headFor(Object.assign({}, x.data, shared.data)) + toggles +
+    return headFor(Object.assign({}, x.data, shared.data), all.length) + toggles +
       '<p class="count" role="status">' + (rows.length > cut ? 'Showing 150 of ' + rows.length : rows.length) + ' places, sorted by ' + esc(sortedBy.toLowerCase()) + '.' + (hide ? ' ' + thinCount + ' places with thin survey data are hidden.' : ' Places with thin survey data come after the rest.') + ' Thin data means we know less about a place, not that its need is lower.</p>' + table +
       '<p class="chapter-finding">' + esc(why) + '</p>' + townMap(rows, x.data, sortedBy) +
       '<p class="metric-source">' + Pl.srcLine([['HUD QCT and DDA designations, ' + esc(String(x.data.dda.designationYear || '')), 'https://www.huduser.gov/portal/datasets/qct.html'], ['CHFA Housing Tax Credit property list, ' + String(shared.data.lihtc.fetchedAt).slice(0, 10), shared.data.lihtc.source], ['Census ACS 2020–2024', Pl.SRC.acsGap], ['Census TIGER 2024 place and tract boundaries', 'https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html']]) + '</p>' +
@@ -483,6 +487,22 @@
     return place ? Pl.ladder(place, Pl.hudFor ? Pl.hudFor(place, sh.data) : null, 'bands') : '';
   }
 
+  // The page top's answer (redesign, 22 Dec 2026): the direction the public data gives, or that it gives none. Both are
+  // the headline's own words, moved up.
+  function recLead(h, entry, n) {
+    if (!h) return null;
+    var name = esc(shortName(entry.label));
+    if (h.state !== 'insufficient' && h.verdict) {
+      var w = String(h.verdict).toLowerCase();
+      return { html: 'For ' + name + ', the public data points to ' + (/^[aeiou]/.test(w) ? 'an' : 'a') + ' <em>' + esc(w) + '</em>.',
+        src: (h.state === 'established' ? 'Established' : 'Provisional') + ': from the ' + (n || 'several') + ' questions below; each says how much weight it can bear.' };
+    }
+    // No direction: that is the answer, said as the headline below says it; the need itself is the ladder's own title
+    // just under the page top, so it is not repeated here.
+    return { html: 'The public data does not point to rental or ownership for ' + name + '. That is a finding, not a gap.',
+      src: 'The need it would answer is counted just below.' };
+  }
+
   function recommendation(params) {
     var g = params.get('g');
     // Opened with no place (recommendation.html, or the menu): the step bar still shows, saying no place is
@@ -515,12 +535,14 @@
             '<td>' + esc(global.LabHna.sourceOf({ source_id: e.source, as_of: e.asOf }, { geoid: g }) || e.source || 'source not recorded') + (e.why ? '<span class="note"> ' + esc(e.why) + '</span>' : '') + '</td></tr>';
         }).join('') + '</tbody></table></div></details></article>';
     }).join('');
+    var strip = ladderFor(g);
     return T.head({
       kind: 'tool', crumbs: T.trail('deal', title, [{ label: 'Pick a place', href: '#/recommendation' }]), title: 'Recommendation: ' + entry.label, step: { at: '#/recommendation', geoid: g },
+      lead: recLead(h, entry, r.conclusions.length),
       answer: 'What the public data says ' + esc(shortName(entry.label)) + ' needs, one question at a time. Each answer says how much weight it can bear.',
       // Gemini round 16, page 06 (paul 11-06 "fix the gaps"): the first phone screen shows the gap the place's
       // homes leave at each income, the same ladder as its county overview, read from the same gap files.
-      strip: ladderFor(g)
+      strip: strip
     }) + T.printBar() +
       '<section class="rec-headline rec-card-' + esc(h.state) + '"><p class="rec-q">The direction</p><h2>' + esc(h.verdict) + ' ' + chip(h.state) + '</h2><p>' + esc(h.plain) + '</p></section>' +
       '<div class="rec-cards">' + cards + '</div>' +
