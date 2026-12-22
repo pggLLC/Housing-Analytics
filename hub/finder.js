@@ -479,7 +479,8 @@
     var sh = Pl.data && Pl.data();
     if (!sh || !sh.data || !Pl.ladder || !Pl.placeFacts) return '';
     var place = Pl.placeFacts(g, sh.data);
-    return place ? Pl.ladder(place) : '';
+    // paul 21 Dec 2026 (option B): pass HUD's record, so the strip names both counts and says why they differ.
+    return place ? Pl.ladder(place, Pl.hudFor ? Pl.hudFor(place, sh.data) : null, 'bands') : '';
   }
 
   function recommendation(params) {
