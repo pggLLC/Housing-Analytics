@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-21T16:51:59.689Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-22T23:42:33.521Z. Do not edit by hand.
 
 ---
 
@@ -2060,7 +2060,7 @@
 | `data/policy/stewardship-providers.json` | 1.8 KB | ✅ | — |
 | `data/policy/tariffs-construction-costs.json` | 32.3 KB | ✅ | — |
 | `data/policy/tariffs-cost-note.json` | 2.0 KB | ✅ | — |
-| `data/policy/tax-credit-legislation.json` | 41.3 KB | ✅ | — |
+| `data/policy/tax-credit-legislation.json` | 41.5 KB | ✅ | — |
 | `data/policy/tax-exemption-routes.json` | 20.8 KB | ✅ | — |
 | `data/policy/thiz-map-status.json` | 4.7 KB | ✅ | — |
 | `data/policy/tool-watch.json` | 5.4 KB | ✅ | — |
@@ -2616,7 +2616,7 @@
 | `test/place-deals-limits.test.js` | 11.5 KB |
 | `test/place-glossary-path.test.js` | 1.5 KB |
 | `test/place-lehd-apportionment.test.js` | 4.8 KB |
-| `test/place-pages.test.js` | 7.8 KB |
+| `test/place-pages.test.js` | 8.6 KB |
 | `test/place-profile-format.test.mjs` | 7.8 KB |
 | `test/place-profile-no-gold.test.js` | 5.5 KB |
 | `test/places-hub-port.test.js` | 9.5 KB |
@@ -2774,7 +2774,7 @@
 | `test/test_soft_funding_tracker.js` | 13.5 KB |
 | `test/through-commuters.test.mjs` | 6.2 KB |
 | `test/tigerweb-timeout.test.js` | 6.2 KB |
-| `test/tool-real-inputs.test.js` | 17.4 KB |
+| `test/tool-real-inputs.test.js` | 17.5 KB |
 | `test/tool-watch.test.js` | 4.6 KB |
 | `test/tract-drive-times.test.js` | 3.5 KB |
 | `test/tract-geometry-integrity.test.js` | 18.0 KB |

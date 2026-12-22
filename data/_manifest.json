@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-21T16:52:47.853Z",
+    "generated_at": "2026-12-22T23:43:04.296Z",
     "root": "data/",
     "file_count": 2035,
-    "total_size_bytes": 252992936,
+    "total_size_bytes": 252993130,
     "kinds": {
       "json": 1986,
       "geojson": 35,
@@ -14,8 +14,8 @@
     {
       "path": "_qa-status.json",
       "kind": "json",
-      "size_bytes": 7515,
-      "mtime": "2026-12-20T14:18:11.633Z",
+      "size_bytes": 7519,
+      "mtime": "2026-12-22T23:42:17.738Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-21T16:52:43.215Z",
+      "mtime": "2026-12-22T23:43:00.549Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -8604,7 +8604,7 @@
       "path": "hna/estimate-2026.json",
       "kind": "json",
       "size_bytes": 1386881,
-      "mtime": "2026-12-18T06:10:45.163Z",
+      "mtime": "2026-12-22T23:42:17.856Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -37482,7 +37482,7 @@
       "path": "manifest.json",
       "kind": "json",
       "size_bytes": 258605,
-      "mtime": "2026-12-21T16:51:59.643Z",
+      "mtime": "2026-12-22T23:42:18.111Z",
       "shape": "object",
       "keys": [
         "generated",
@@ -39786,7 +39786,7 @@
       "path": "paper/figures.json",
       "kind": "json",
       "size_bytes": 16275,
-      "mtime": "2026-12-21T16:52:45.633Z",
+      "mtime": "2026-12-22T23:43:02.165Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39810,7 +39810,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-21T16:52:45.012Z",
+      "mtime": "2026-12-22T23:43:01.796Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
@@ -43167,8 +43167,8 @@
     {
       "path": "policy/tax-credit-legislation.json",
       "kind": "json",
-      "size_bytes": 42268,
-      "mtime": "2026-12-05T17:06:44.791Z",
+      "size_bytes": 42458,
+      "mtime": "2026-12-22T23:42:18.394Z",
       "shape": "object",
       "keys": [
         "schema",
