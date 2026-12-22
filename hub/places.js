@@ -600,7 +600,10 @@
     var hud = f && hudFor(f, d), p = hud ? ladder(f, hud, 'pair') : null;
     if (!p) return null;
     var v = String(p.vintage || '2019-2023').replace('-', '\u2013');
-    return { text: p.title + '. HUD (CHAS ' + v + ') counts only homes these renters can get, with income limits sized to each household; the Census count (ACS 2020\u20132024) takes every home priced for them, with one four-person limit.',
+    // Codex on HA #3459 (P1): the title's range is sorted low to high, so each count is named with its own number here
+    // (Mesa reads HUD first, Denver Census first).
+    var sh = function (x) { return x > 0 ? num(x) + ' short' : 'none short'; };
+    return { text: p.title + '. HUD (CHAS ' + v + '): ' + sh(p.st.short) + ', counting only homes these renters can get, with income limits sized to each household. Census (ACS 2020\u20132024): ' + sh(p.st.census) + ', counting every home priced for them, with one four-person limit.',
       st: p.st, title: p.title };
   }
 
