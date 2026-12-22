@@ -56,7 +56,7 @@ const CASES = [
   ['market', 'deal-hub.html#/market', [['fill', '#mk-site-q', 'K 1/2 Rd, Fruita, CO'], ['click', 'Check']], /Rental market check: K 1\/2/, true, /I 1\/2 Road/],
   ['market', 'deal-hub.html#/market', [['fill', '#mk-site-q', 'County Road 501, Bayfield, CO'], ['click', 'Check']], /Rental market check: County Road 501/, true],
   ['deal-calc', 'deal-hub.html#/deal-calculator', [['select', 'main select', 'Hinsdale County']], /Working on: Hinsdale County/],
-  ['recommendation', 'deal-hub.html#/recommendation', [['pick', '#recommendation-q', 'Bayfield']], /Recommendation: Bayfield[\s\S]*homes for every 100/],
+  ['recommendation', 'deal-hub.html#/recommendation', [['pick', '#recommendation-q', 'Bayfield']], /Recommendation: Bayfield[\s\S]*(homes for every 100|homes short for renters up to \d+% AMI[\s\S]*per 100)/], // the strip's title gives HUD's and Census's counts since lab #620
   ['recommendation', 'deal-hub.html#/recommendation', [['pick', '#recommendation-q', 'Mineral County']], /Recommendation: Mineral County/],
   ['for-sale', 'deal-hub.html#/for-sale', [['pick', '#for-sale-q', 'Salida']], /Buyer market check: Salida/],
   ['for-sale', 'deal-hub.html#/for-sale', [['pick', '#for-sale-q', 'San Juan County']], /Buyer market check: San Juan County/],
