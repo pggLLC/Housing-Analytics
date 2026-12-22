@@ -685,6 +685,7 @@
       var vals = keys.map(function (k) { return P[k].total; }), shown = {}, r = isCounty ? vals : tens(vals);
       keys.forEach(function (k, i) { shown[k] = r[i]; });
       var total = r.reduce(function (a, x) { return a + x; }, 0), split = isCounty ? [t.renter, t.owner] : tens([t.renter, t.owner]);
+      TEN_LEAD[geoid] = total;
       bits.push(P.growth.decline ? 'Growth adds none: the State Demography Office\u2019s forecast has about ' + needNum(P.growth.decline) + ' fewer homes\u2019 worth of households by ' + TEN_TO : num(shown.growth) + ' for growth');
       if (P.shortToday) bits.push(num(shown.shortToday) + ' to ease crowding and low vacancy today (DOLA\u2019s method)');
       if (P.wearOut) bits.push(num(shown.wearOut) + ' to replace homes that wear out');
@@ -3128,6 +3129,9 @@
       return ' That counts every rental priced for each income, whoever rents it. HUD\u2019s count of homes affordable and available to renters at or below 30% AMI, which leaves out homes rented by higher-income households, is ' +
         (x.homes_short > 0 ? num(x.homes_short) + ' short' : 'not short') + ' (CHAS ' + h.vintage + ').';
     }
+    // The page top's answer (redesign, 22 Dec 2026) is the 10-year count; a tab other than the Overview asks for it
+    // on its own, so the answer does not wait for the Overview to have drawn (Codex on HA #3463).
+    if (tab === TEN_ONLY) { tenYearCard(); return ''; }
     var finding = {
       overview: function () {
         // With the HUD story up top (both counts side by side), the finding says what closes the gap, not the counts again.
@@ -3454,9 +3458,12 @@
     // The free summary's SB24-174 basics come from the place view; a county's Summary and a member chapter's card do
     // not draw it, so the report can draw it out of sight when a file is asked for (basicsFor).
     VIEW_ARGS[geoid] = [c, entry, place];
+    if (TEN_LEAD[geoid] == null && tab !== 'overview') view(c, geoid, TEN_ONLY, entry, place);
     return global.LabTpl.head({
       kind: 'place', crumbs: global.LabTpl.trail('places', entry.label, [{ label: 'Find a place', href: '#/places' }]), title: entry.label,
-      visual: locator(geoid, entry.label, fips, county, shared.data.counties),
+      visual: locator(geoid, entry.label, fips, county, shared.data.counties), besideVisual: true,
+      lead: TEN_LEAD[geoid] != null && TEN_LEAD[geoid] > 0 ? { html: 'About <em>' + esc(num(TEN_LEAD[geoid])) + ' more homes</em> are needed here from ' + TEN_FROM_ALL + ' to ' + TEN_TO_ALL + '.',
+        src: 'COHO 10-year count, rented and owned: growth, today\u2019s shortage, worn-out homes, tax credit rent limits that end.' } : null,
       answer: esc(coverLine(geoid, entry.label, county)),
       // The Summary answers first (fresh-eyes review, 23 Nov 2026: five controls sat above the first fact on a phone);
       // its data strength, ranges and labels fold together under the facts. The chapters keep them up top.
@@ -3478,6 +3485,9 @@
   // The State check (SB24-174, DOLA's Tables 1 to 4) is free too (paul, 2 Dec 2026: "the very basics for meeting the
   // legislative mandate should be free"); the free summary files carry the same basics.
   var FREE_TABS = { summary: true, overview: true, dola: true };
+  // The 10-year count each place's page drew last, for its answer title (redesign, paul 22 Dec 2026). Set by
+  // tenYearCard while the page is drawn, so the title and the card always show the same number.
+  var TEN_LEAD = {}, TEN_ONLY = '\u0000ten', TEN_FROM_ALL = 2026, TEN_TO_ALL = 2036;
   function locked(id) { return !FREE_TABS[id] && !!(Shell.memberOnly && Shell.memberOnly()); }
   function chapterCard(geoid, entry, current) {
     var first = String(geoid).length === 5 && global.LabPlaceBrief && global.LabPlaceBrief.forCounty(geoid) ? 'Summary' : 'Overview';

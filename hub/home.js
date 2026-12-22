@@ -221,7 +221,7 @@
         '<span><b>' + esc(w[0]) + '</b><span class="hw-what">' + esc(w[1]) + '</span></span><span class="hw-go" aria-hidden="true">→</span></a></li>';
     };
     var more = picked === 'fund' || picked === 'analyze';
-    return '<div class="home-doors home-who"><p class="hd-ask" id="hd-ask">Who it’s for</p><ul class="hw-list" aria-labelledby="hd-ask">' +
+    return '<div class="home-doors home-who"><p class="hd-ask" id="hd-ask">Start from your role</p><ul class="hw-list" aria-labelledby="hd-ask">' +
       // Looking for a home leads the list (audit CP-J06: as the fourth row it sat below the first screen on a phone and
       // on a 1280x900 desktop). The order on screen is the order in the page, so keyboard and screen reader agree.
       '<li class="hh-help"><a href="#/assistance" class="hw-row"' + (picked === 'rent' ? ' aria-current="true"' : '') + '><span><b>Looking for a home?</b><span class="hw-what">Rent help, homebuying help, vouchers · English y español</span></span><span class="hw-go" aria-hidden="true">→</span></a></li>' +
@@ -710,6 +710,13 @@
   // Five things to know about Colorado (reorg step 2b, paul 23 Nov 2026 "build Home and the menu"): the hero's figures
   // as sentences, the way a county's Summary reads, each tagged Renters, Owners or All homes, each with why it matters
   // (paul, 15 Nov) and its dated source. The same figures as before: the four-number strip and the owner card's buying gap.
+  // A picture in the renters tile (redesign, 22 Dec 2026: Home had no picture on its first screen, and this tile left
+  // blank space beside the first): its own figure as 100 squares, n of them filled. For the eye; the sentence carries it.
+  function waffle(pct) {
+    var n = Math.round(pct), sq = '';
+    for (var i = 0; i < 100; i++) sq += '<i' + (i < n ? ' class="on"' : '') + '></i>';
+    return '<span class="hh-waffle" aria-hidden="true">' + sq + '</span><span class="hw-key" aria-hidden="true">' + n + ' of every 100 renter households</span>';
+  }
   function roundTo(v, step) { return Math.round(v / step) * step; }
   function fiveThings(f) {
     if (!f) return '<section class="hh-facts hh-five" role="region" aria-labelledby="h-five"><h2 id="h-five">Five things to know about Colorado</h2><p role="status" class="note">Loading Colorado’s figures…</p></section>';
@@ -722,7 +729,7 @@
       fin(f.need) ? ['All homes', 'Colorado needs about <strong class="hh-n">314,350</strong> more homes from 2026 to 2036, by the state\u2019s own housing needs assessment, and about ' + num(roundTo(f.need, 1000)) + ' by ' + esc(f.needYear) + ' as households grow, at every income.',
         'If building falls short of this, the shortage grows and prices climb for everyone.', 'Colorado Housing Needs Assessment (DOLA, November 2026), Table 12, p. 73; 20-year figure: COHO estimate from the State Demography Office forecast' + (f.sdoVintage ? ', Vintage ' + f.sdoVintage : ''), HSRC.stateHna] : null,
       fin(f.burden) ? ['Renters', '<strong class="hh-n">' + Math.round(f.burden) + '%</strong> of Colorado renters pay 30% or more of their income for rent and utilities.',
-        'That leaves little for food, child care or savings, and one rent increase can force a move.', 'ACS 2020–2024, B25070', HSRC.b25070] : null,
+        'That leaves little for food, child care or savings, and one rent increase can force a move.', 'ACS 2020–2024, B25070', HSRC.b25070, waffle(f.burden)] : null,
       fin(t30.homes_short) ? ['Renters', 'The lowest-income renters, who earn 30% of area median income or less, are about <strong class="hh-n">' + num(roundTo(t30.homes_short, 100)) + '</strong> homes short.',
         'These households are the likeliest to fall behind or lose their home, and rents this low rarely get built without public money.', 'HUD CHAS ' + f.chasVintage, HSRC.chas] : null,
       // Each number says what it is (paul, 25 Nov: "$539,400 against $95,470 a year" was unclear). DP04_0089 is the
@@ -739,7 +746,7 @@
       // The large figure is for the eye; the sentence carries it for screen readers.
       var big = (/<strong class="hh-n">([^<]+)<\/strong>/.exec(x[1]) || [])[1] || '';
       return '<li><span class="hh-tag hh-tag-' + x[0].replace(/\W+/g, '').toLowerCase() + '">' + esc(x[0]) + '</span>' +
-        (big ? '<span class="hh-fig" aria-hidden="true">' + big + '</span>' : ' ') + x[1] +
+        (big ? '<span class="hh-fig" aria-hidden="true">' + big + '</span>' : ' ') + x[1] + (x[5] || '') +
         // Why it matters folds under its figure (paul, 4 Dec 2026, visual redesign: fold, not delete).
         ' <details class="hf-whyd"><summary>Why it matters</summary><span class="hf-why">' + esc(x[2]) + '</span></details> <a class="hh-s" href="' + esc(x[4]) + '">' + esc(x[3]) + '</a></li>';
     }).join('') + '</ol></section>';
@@ -869,7 +876,10 @@
       // follow the rows, so Looking for a home is on the first phone screen (audit CP-J06, 20 Dec 2026); the search box
       // names the same examples.
       doors(params) +
-      (g || params.get('q') ? '' : '<p class="hh-try">Try <a href="' + esc(homeHref(params, { town: '0828745' })) + '">Fruita</a> · <a href="' + esc(homeHref(params, { town: '08077' })) + '">Mesa County</a> · <a href="' + esc(homeHref(params, { town: '0862000' })) + '">Pueblo</a></p>') + '</div>' +
+      (g || params.get('q') ? '' : '<p class="hh-try">Try <a href="' + esc(homeHref(params, { town: '0828745' })) + '">Fruita</a> · <a href="' + esc(homeHref(params, { town: '08077' })) + '">Mesa County</a> · <a href="' + esc(homeHref(params, { town: '0862000' })) + '">Pueblo</a></p>') +
+      // Who it's for, as on every page top (redesign, 22 Dec 2026; the shared line from site/templates.js). After the
+      // search and the roles, so only the headline and a short opening come before the search (HA test/home-answer-card).
+      T.whoFor({ who: { who: 'Anyone in Colorado: residents, town staff, builders, lenders and nonprofits', how: 'Pick your town to see what it needs, then follow the five steps or jump to a tool.' } }) + '</div>' +
       // The three ways in sit in the hero, under the search, where the five things leave room (paul, 24 Nov 2026:
       // "blank spaces that result in more scrolling"); after the five things in reading order, as before.
       fiveThings(f) + startPaths() + '</section>' +

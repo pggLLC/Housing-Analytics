@@ -75,20 +75,59 @@
     var S = global.LabStep;
     return step && S && S.path ? S.path(step.away !== false, step.at, step.geoid, title) : '';
   }
+  // Who it's for and how to use it, on the shared page top (paul, 22 Dec 2026: "shouldn't there be a description of
+  // what the page is about or a how to? Like Jason said, who is this for?"). One table, keyed by route, so every page
+  // says it the same way; o.who ({ who, how }) overrides it for a page the table cannot name.
+  var WHO = [
+    [/^#\/guide\/(renter-help|homebuyer-help)/, 'Renters and people looking for a home', 'Find the kind of help that fits you, then follow its link.'],
+    [/^#\/assistance/, 'Residents who need help with rent, a deposit or buying a home', 'Pick what you need; each option links to who can help.'],
+    [/^#\/places\/?$/, 'Anyone starting with a town or county: residents, staff, builders', 'Type a town or county, or pick a county on the map, then open its page.'],
+    [/^#\/report/, 'Anyone who needs a short, sourced summary to share', 'Read it here, or save it as a PDF for a meeting or an application.'],
+    [/^#\/places\/scenario/, 'Town staff and planners testing what-ifs', 'Change growth or how many homes get built; the need updates below.'],
+    [/^#\/place\/\d{5,7}/, 'Town and county staff, councils, housing groups', 'Read the need, then open Market check.'],
+    [/^#\/market/, 'Developers and town staff weighing a rental project', 'Keep the town center or place your site, then compare each rate with CHFA\u2019s line.'],
+    [/^#\/deal-calculator/, 'Developers, lenders and towns testing a project', 'Change the cost, homes and credit; the funding gap updates as you go.'],
+    [/^#\/recommendation/, 'Anyone deciding what kind of housing to build', 'It sums up the earlier steps; each answer says how much weight it can bear.'],
+    [/^#\/for-sale/, 'Builders and towns weighing homes for sale', 'Compare what buyers at each income can pay with home prices here.'],
+    [/^#\/sale-deal/, 'Builders testing a for-sale project', 'Change the price and cost; the gap for each home updates.'],
+    [/^#\/projects\/?$/, 'Developers and towns starting a project', 'Pick the step you are on, or open a saved project.'],
+    [/^#\/finder/, 'Developers, funders and the state comparing places', 'Sort or filter the list, or pick a place on the map.'],
+    [/^#\/opportunity\/preservation/, 'Housing authorities, nonprofits and towns keeping homes affordable', 'See whose rent limits end soon and where, then open a place for detail.'],
+    [/^#\/data\/sources/, 'Anyone checking where a figure comes from', 'Find a source to see who publishes it and when it was last brought in.']
+  ];
+  function whoFor(o) {
+    var h = (global.location && global.location.hash) || '', w = o.who;
+    if (!w) { var r = WHO.filter(function (x) { return x[0].test(h.split('?')[0]); })[0]; w = r ? { who: r[1], how: r[2] } : null; }
+    return w ? '<p class="page-who"><span class="pw-who"><b>Who it\u2019s for</b> ' + esc(w.who) + '</span><span class="pw-how"><b>How to use it</b> ' + esc(w.how) + '</span></p>' : '';
+  }
+  // The answer as the page's first big line (redesign, paul 22 Dec 2026, reviewed against Our World in Data and
+  // USAFacts): o.lead = { html, src }. html is the page's own figure in a short sentence, already escaped; src names
+  // where it comes from. The page's name stays above it, smaller.
+  function lead(o) {
+    return o.lead && o.lead.html ? '<div class="page-lead"><p class="lead-answer" role="heading" aria-level="2">' + o.lead.html + '</p>' +
+      (o.lead.src ? '<p class="lead-src">' + o.lead.src + '</p>' : '') + '</div>' : '';
+  }
   function head(o) {
     var bar = stepBar(o.step, o.title);
     // o.visual: a small picture beside the title (a locator map on place pages; big visual pass, paul 11-06).
-    return bar + '<header class="page-head page-' + esc(o.kind) + (bar ? ' page-step' : '') + (o.visual ? ' has-visual' : '') + '" data-template="' + esc(TEMPLATES[o.kind] || 'prose') + '">' + (bar ? '' : crumbs(o.crumbs)) +
-      (o.visual ? '<div class="ph-visual">' + o.visual + '</div>' : '') +
+    // o.besideVisual: the aside sits under the picture, in the page top's right column on desktop; on a phone the picture
+    // stays beside the title, as before (place pages, redesign 22 Dec 2026).
+    var side = o.visual && o.besideVisual;
+    // o.panel: a tool that opens the page (the place search on Town or county) in the page top's right column on a wide
+    // screen, with the aside (Terms used on this page) under it; on a phone it follows the title (redesign, 22 Dec 2026).
+    var panel = !side && o.panel;
+    return bar + '<header class="page-head page-' + esc(o.kind) + (bar ? ' page-step' : '') + (o.visual ? ' has-visual' : '') + (o.lead && o.lead.html ? ' has-lead' : '') + (side ? ' has-side' : '') + (panel ? ' has-panel' : '') + '" data-template="' + esc(TEMPLATES[o.kind] || 'prose') + '">' + (bar ? '' : crumbs(o.crumbs)) +
+      (o.visual ? '<div class="ph-visual">' + o.visual + '</div>' : '') + (side || panel ? '<div class="ph-main">' : '') +
       // o.kindLabel: the menu a hub sits in, named over its title, so the menu word and the page agree (launch audit,
       // 25 Nov: the menu said "Money and deals", the page only "Build a deal").
       '<p class="page-kind">' + esc(o.kindLabel || KINDS[o.kind]) + '</p>' +
-      '<h1>' + esc(o.title) + '</h1>' +
-      (o.answer ? '<p class="page-answer">' + o.answer + '</p>' : '') + firstTerms(o.title + ' ' + (o.answer || '')) +
+      '<h1>' + esc(o.title) + '</h1>' + lead(o) +
+      (o.answer ? '<p class="page-answer">' + o.answer + '</p>' : '') + firstTerms(o.title + ' ' + (o.answer || '')) + whoFor(o) +
       // Gemini round 10, pick A (paul 11-05): a graphic strip under 200 px, after the sentence that says what the page is for.
       (o.strip ? '<div class="first-strip">' + o.strip + '</div>' : '') +
       (o.meta || o.dated ? '<p class="page-meta">' + (o.meta || '') + (o.dated && newest(o.dated) ? (o.meta ? ' ' : '') + stamp(o.datedWord || 'Data updated', newest(o.dated)) : '') + '</p>' : '') +
-      (o.aside || '') + factStrip(o.facts) + '</header>';
+      (side || panel ? '' : o.aside || '') + factStrip(o.facts) + (side ? '</div><div class="ph-side">' + (o.aside || '') + '</div>' : '') +
+      (panel ? '</div><div class="ph-panel">' + o.panel + (o.aside || '') + '</div>' : '') + '</header>';
   }
 
   // The one segmented switch (paul, 6 Dec 2026: the finder's two-line switch was "kinda big"). One line, 44px tall,
@@ -875,5 +914,5 @@
     }).join('') + '</ul>';
   }
 
-  global.LabTpl = { TEMPLATES: TEMPLATES, summary: summary, ownerGap: ownerGap, short: short, B25119_URL: B25119_URL, newest: newest, stamp: stamp, means: means, terms: terms, firstTerms: firstTerms, alt: alt, ALT_MAX: ALT_MAX, gapTone: gapTone, toneBadge: toneBadge, crumbs: crumbs, trail: trail, head: head, factStrip: factStrip, onThisPage: onThisPage, pageTabs: pageTabs, next: next, seg: seg, source: source, fold: fold, foldHtml: foldHtml, openAround: openAround, printBar: printBar, loadPdfTools: loadPdfTools, loadBrand: loadBrand, brandCsv: brandCsv, foldSources: foldSources, sortable: sortable, flow: flow, dots: dots, choices: choices, tel: tel, telLinks: telLinks };
+  global.LabTpl = { TEMPLATES: TEMPLATES, summary: summary, ownerGap: ownerGap, short: short, B25119_URL: B25119_URL, newest: newest, stamp: stamp, means: means, terms: terms, firstTerms: firstTerms, whoFor: whoFor, alt: alt, ALT_MAX: ALT_MAX, gapTone: gapTone, toneBadge: toneBadge, crumbs: crumbs, trail: trail, head: head, factStrip: factStrip, onThisPage: onThisPage, pageTabs: pageTabs, next: next, seg: seg, source: source, fold: fold, foldHtml: foldHtml, openAround: openAround, printBar: printBar, loadPdfTools: loadPdfTools, loadBrand: loadBrand, brandCsv: brandCsv, foldSources: foldSources, sortable: sortable, flow: flow, dots: dots, choices: choices, tel: tel, telLinks: telLinks };
 })(window);
