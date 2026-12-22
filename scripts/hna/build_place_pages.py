@@ -383,7 +383,26 @@ DEFAULT_TEMPLATE = '''<!DOCTYPE html>
 MIN_HH_FOR_RATE = 50
 
 
-def build_subtitle(place_chas: dict, cross_county: dict | None, place_name: str = '') -> str:
+def acs_burden(geoid: str):
+    """The Census survey's renter burden rate for a place (ACS 2020-2024, DP04 GRAPI), as every other page leads
+    with it (Home, free report, Recommendation, Housing needs): the jurisdiction digest's pct_cost_burdened, or None
+    where the digest has none or withholds it under its renter floor (figure check 21 Dec 2026, fix 7)."""
+    p = os.path.join(REPO_ROOT, 'data', 'hna', 'jurisdiction-metrics-digest', f'{geoid}.json')
+    try:
+        with open(p) as f:
+            m = (json.load(f).get('metrics') or {}).get('pct_cost_burdened') or {}
+    except (OSError, ValueError):
+        return None
+    v = m.get('value')
+    if not isinstance(v, (int, float)) or m.get('denominator_floor_applied'):
+        return None
+    d = m.get('denominator')
+    if isinstance(d, (int, float)) and d < (m.get('min_denominator') or MIN_HH_FOR_RATE):
+        return None
+    return float(v)
+
+
+def build_subtitle(place_chas: dict, cross_county: dict | None, place_name: str = '', acs_rate=None) -> str:
     """The page's opening line: one sentence on what the page answers (first-screen
     sweep, paul 26 Nov 2026: "the message on every page"). It names the place, the
     households, and the share of renters paying 30% or more of income for housing,
@@ -399,7 +418,14 @@ def build_subtitle(place_chas: dict, cross_county: dict | None, place_name: str 
     # households" read as 5,273 households in need on every place page).
     if total > 0:
         bits.append(f"about {int(round(total)):,} households live here")
-    if cb30 > 0 and renters >= MIN_HH_FOR_RATE:
+    # Figure check 21 Dec 2026, fix 7 (paul 22 Dec, "go on the figure fixes"): the first sentence leads with the Census
+    # survey's rate, as Home, the free report and the Recommendation do, and names HUD's rate second, as the card
+    # below shows it. Where the Census rate is missing or withheld, HUD's rate leads, named, as before.
+    hud_ok = cb30 > 0 and renters >= MIN_HH_FOR_RATE
+    if acs_rate is not None:
+        bits.append(f"{acs_rate:.1f}% of renters pay 30% or more of their income for housing (Census survey, 2020 to 2024"
+                    + (f"; HUD\u2019s count for 2019 to 2023, in the card below, puts it at {cb30*100:.1f}%)" if hud_ok else ")"))
+    elif hud_ok:
         bits.append(f"{cb30*100:.1f}% of renters pay 30% or more of their income for housing "
                     "(the U.S. Department of Housing and Urban Development\u2019s count of households by income and housing cost, 2019 to 2023)")
     line = f"{name}: " + ', and '.join(bits) + '.' if bits else f"Housing need in {name}, Colorado."
@@ -530,7 +556,7 @@ def generate_page(
 
     place_type = 'cdp' if (' (cdp)' in place_name.lower() or 'cdp' in (place_name or '').lower()) else 'place'
 
-    subtitle = build_subtitle(place_chas, cross_county, place_name)
+    subtitle = build_subtitle(place_chas, cross_county, place_name, acs_burden(geoid))
 
     replacements = {
         '{{MIN_HH}}':         str(MIN_HH_FOR_RATE),

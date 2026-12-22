@@ -127,7 +127,7 @@
     var lines = '<div class="quick-town" role="note" data-town-band="' + esc(r.band) + '" data-town-uses="' + (r.useTown ? 'town' : 'county') + '">' +
       '<p><strong>' + esc(name) + ': ' + esc(b.label) + '.</strong> ' + esc(says) + (r.pop != null ? ' Population ' + esc(count(r.pop)) + '.' : '') + '</p>' +
       '<p>Median rent paid: ' + esc(name) + ' ' + esc(figure(r.rent, money)) + '; ' + esc(o.countyName || 'county') + ' ' + esc(figure(r.countyRent, money)) + '. ' +
-        'Renter households: ' + esc(figure(r.renters, count)) + '.</p>' +
+        'Renter households (Census survey): ' + esc(figure(r.renters, count)) + '.</p>' +
       (r.useTown ? '' : '<details class="quick-collect"><summary>Local data to collect before relying on this</summary><ul>' +
         COLLECT.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul></details>') +
       '<p class="note">Census ' + esc(span) + ' estimates with their 90% margin of error, checked ' + esc(r.checked) + '. Rated good up to 15%, fair to 30%, use with caution above. Median rent paid covers all sizes and ages of homes, so it reads low next to new construction.</p></div>';

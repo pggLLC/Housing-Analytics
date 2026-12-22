@@ -862,7 +862,7 @@
     return back + '<h1>' + esc(entry.label) + '</h1>' +
       '<p class="lede">Renter housing need in ' + esc(entry.label) + ', in ' + esc(countyName) + '. Each figure names its source and year.</p>' + actions +
       '<h2>Who rents here, and what they can pay</h2><div class="metrics">' +
-      card('Renter households', num(f.rec.renter_households_total), null, 'Census ACS 2020–2024', SRC.acsGap, AT.place) +
+      card('Renter households (Census)', num(f.rec.renter_households_total), null, 'Census ACS 2020–2024', SRC.acsGap, AT.place) +
       card('Median gross rent', rentVal, rentVal ? null : 'The Census Bureau does not publish a median for this place.', 'Census ACS 2020–2024, B25064', SRC.acsRent, AT.place) +
       card('Area median income, family of four', money(f.rec.ami_4person), countyName + ' limit', 'HUD FY2026', SRC.hudIl, AT.countyLimit(countyName)) +
       card('Rent affordable at 60% AMI', money(b60.rent), '30% of the income limit, per month', 'HUD FY2026', SRC.hudIl, AT.countyLimit(countyName)) +

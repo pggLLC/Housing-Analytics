@@ -189,7 +189,7 @@ def build_one(geoid: str, name: str, chas: dict, margins: dict | None, acs: dict
     shares = {
         'census_2020': census['renter'] / census['occupied'] if census and census.get('occupied') else None,
         'acs_2020_2024': renter_pct / 100.0 if renter_pct is not None else None,
-        'chas_2018_2022': chas_renter / chas_all if chas_all else None,
+        'chas_2019_2023': chas_renter / chas_all if chas_all else None,
     }
     # Renter share follows the practice SDO and Esri use: start from the 2020 Census
     # full count (no sampling margin) and move it with newer survey data only where
@@ -287,9 +287,9 @@ def build_one(geoid: str, name: str, chas: dict, margins: dict | None, acs: dict
         cap = max(hi, cnt)
         block['cost_burdened_30pct'] = arng(cb30, product_moe(cnt, cnt_m, rate30, m30), cap=cap)
         block['cost_burdened_50pct'] = arng(cb50, product_moe(cnt, cnt_m, rate50, m50), cap=cap)
-        block['burden_rate_chas_2018_2022'] = round(rate30, 4)
+        block['burden_rate_chas_2019_2023'] = round(rate30, 4)
         block['by_ami'] = by_tier
-        block['chas_2018_2022'] = {'households': round(chas_total), 'cost_burdened_30pct': round(chas_cb30),
+        block['chas_2019_2023'] = {'households': round(chas_total), 'cost_burdened_30pct': round(chas_cb30),
                                    'cost_burdened_50pct': round(chas_cb50)}
         est = block['cost_burdened_30pct']
         width = est['high'] - est['low']

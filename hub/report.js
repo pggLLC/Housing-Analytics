@@ -58,7 +58,7 @@
       '<p class="rpt-place">' + esc(s.entry.label) + (s.isCounty ? '' : ', ' + esc(s.countyName)) + '</p>' +
       '<p class="rpt-date">Public data as of ' + esc(dated) + '</p><p class="rpt-edition">Free edition</p>' +
       tiles([
-        tile('Renter households', s.place ? num(s.place.rec.renter_households_total) : null, 'Source: Census ACS 2020–2024'),
+        tile('Renter households (Census)', s.place ? num(s.place.rec.renter_households_total) : null, 'Source: Census ACS 2020–2024'),
         (function (x, n) { return tile(n.label, x != null ? num(x) : null, (n.note ? n.note + ' ' : '') + 'Source: ' + (srcOf(s, 'future_units_needed_20yr') || 'COHO HNA')); })(v('future_units_needed_20yr'), global.LabHna.needTwenty(v('future_units_needed_20yr'))),
         tile('Data strength', grade ? STRENGTH[grade] : null, 'Basis: Census survey margins', 'The margins file did not load.')
       ]) +

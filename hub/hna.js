@@ -2222,7 +2222,7 @@
       // Households: the survey, the full count, the State's estimate, HUD.
       var own = ar && ar.DP04_0046E, rent = ar && ar.DP04_0047E;
       var hhA = own && rent && own.e != null && rent.e != null ? { e: own.e + rent.e, m: own.m != null && rent.m != null ? Math.round(Math.sqrt(own.m * own.m + rent.m * rent.m)) : null, s: own.s, y: own.y } : null;
-      var hud = est && est.renter && est.owner && est.renter.chas_2018_2022 && est.owner.chas_2018_2022 ? est.renter.chas_2018_2022.households + est.owner.chas_2018_2022.households : null;
+      var hudR = est && chasOf(est.renter), hudO = est && chasOf(est.owner), hud = hudR && hudO ? hudR.households + hudO.households : null;
       var hhNote = null;
       if (hhA && t20 && t20.occupied) {
         var gap = apart(hhA.e, t20.occupied);
@@ -2239,14 +2239,15 @@
       var rs = est && est.renter_share, rp = ar && ar.DP04_0047PE, shares = [];
       if (t20 && t20.share != null) shares.push(t20.share);
       if (rp && rp.e != null) shares.push(rp.e);
-      if (rs && rs.chas_2018_2022 != null) shares.push(rs.chas_2018_2022 * 100);
+      var rsH = chasOf(rs);
+      if (rsH != null) shares.push(rsH * 100);
       out.push(row('Share of households who rent', [
         rp && rp.e != null && li(pct(rp.e) + (rp.m != null ? ' (±' + Number(rp.m).toFixed(1).replace(/\.0$/, '') + ' points)' : ''), survey(rp), 'Census ACS, DP04', acsUrl('DP04')),
         t20 && t20.share != null && li(pct(t20.share), '2020 Census, full count', '2020 Census DHC, H4', H4),
-        rs && rs.chas_2018_2022 != null && li(pct(rs.chas_2018_2022 * 100), 'HUD, 2019–2023', 'HUD CHAS 2019–2023', LINKS.chas)
+        rsH != null && li(pct(rsH * 100), 'HUD, 2019–2023', 'HUD CHAS 2019–2023', LINKS.chas)
       ], shares.length > 1 ? 'The readings span ' + (Math.max.apply(null, shares) - Math.min.apply(null, shares)).toFixed(1).replace(/\.0$/, '') + ' points.' : null));
       // Renters paying over 30% of income.
-      var rb = ar && ar.rent_burden_30plus, hb = est && est.renter && est.renter.burden_rate_chas_2018_2022;
+      var rb = ar && ar.rent_burden_30plus, hb = est && est.renter ? chasRate(est.renter) : null;
       out.push(row('Renters paying over 30% of income', [
         rb && rb.e != null && li(pct(rb.e) + (rb.m != null ? ' (±' + Number(rb.m).toFixed(1).replace(/\.0$/, '') + ' points)' : ''), survey(rb) + ', renters who reported their income', 'Census ACS, DP04', acsUrl('DP04')),
         hb != null && li(pct(hb * 100), 'HUD, 2019–2023, all renter households', 'HUD CHAS 2019–2023', LINKS.chas)
@@ -2820,16 +2821,20 @@
     }
     // Renters paying over 30%, as one card (paul 2 Dec 2026, decision card "One card, both lines"): the Census share
     // leads; a second line gives HUD's rate and the 2026 count it makes, and says why the two differ. Before, two
+    // The 2026 estimate file's HUD CHAS fields are named for 2019-2023 (chas_2019_2023), the years they hold; files
+    // built before 22 Dec 2026 name them chas_2018_2022 (figure check fix 10). Read either, the new name first.
+    function chasOf(x) { return x ? (x.chas_2019_2023 != null ? x.chas_2019_2023 : x.chas_2018_2022 != null ? x.chas_2018_2022 : null) : null; }
+    function chasRate(x) { return x ? (x.burden_rate_chas_2019_2023 != null ? x.burden_rate_chas_2019_2023 : x.burden_rate_chas_2018_2022 != null ? x.burden_rate_chas_2018_2022 : null) : null; }
     // cards sat side by side (Census 41% beside 56 of 293 at HUD's 19%) with no word why.
     function burdenGlance() {
       var title = 'Renters paying over 30% of income', x = m('pct_cost_burdened'), r = est26Rec();
       if (!x || !r) return mc(title, 'pct_cost_burdened', function (y) { return pct(y); });
-      var rh = r.renter.households, cb = r.renter.cost_burdened_30pct, rate = r.renter.burden_rate_chas_2018_2022;
+      var rh = r.renter.households, cb = r.renter.cost_burdened_30pct, rate = chasRate(r.renter);
       var at = scopeOf(d.pct_cost_burdened, 'pct_cost_burdened', sctx);
       if (at) at.metric = title;
       var note = x.note ? String(x.note) + ' ' : '';
       var hud = rate != null ? 'HUD’s rate for 2019–2023 is ' + pct(rate * 100) + ': at that rate, about ' : 'At HUD’s 2019–2023 rate, about ';
-      var detail = note + 'Census survey, 2020–2024. ' + hud + num(cb.est) + ' of some ' + num(rh.est) + ' renter households pay over 30% in 2026 (likely ' +
+      var detail = note + 'Census survey, 2020–2024. ' + hud + num(cb.est) + ' of some ' + num(rh.est) + ' renter households in COHO’s 2026 estimate pay over 30% (likely ' +
         num(cb.low) + '–' + num(cb.high) + ').';
       // Why the two differ folds under the figures (paul 3 Dec 2026, "fold the place page"); both lines stay open.
       var why = 'The 2026 count is COHO’s estimate, not a HUD figure. The two differ because they come from different surveys and years, and ' + (rh.est < 1500 ? 'a small place’s figures carry wide margins.' : 'each carries a margin of error.') +
