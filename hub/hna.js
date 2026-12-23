@@ -686,6 +686,7 @@
       keys.forEach(function (k, i) { shown[k] = r[i]; });
       var total = r.reduce(function (a, x) { return a + x; }, 0), split = isCounty ? [t.renter, t.owner] : tens([t.renter, t.owner]);
       TEN_LEAD[geoid] = total;
+      TEN_SPLIT[geoid] = split;
       bits.push(P.growth.decline ? 'Growth adds none: the State Demography Office\u2019s forecast has about ' + needNum(P.growth.decline) + ' fewer homes\u2019 worth of households by ' + TEN_TO : num(shown.growth) + ' for growth');
       if (P.shortToday) bits.push(num(shown.shortToday) + ' to ease crowding and low vacancy today (DOLA\u2019s method)');
       if (P.wearOut) bits.push(num(shown.wearOut) + ' to replace homes that wear out');
@@ -3462,8 +3463,9 @@
     return global.LabTpl.head({
       kind: 'place', crumbs: global.LabTpl.trail('places', entry.label, [{ label: 'Find a place', href: '#/places' }]), title: entry.label,
       visual: locator(geoid, entry.label, fips, county, shared.data.counties), besideVisual: true,
-      lead: TEN_LEAD[geoid] != null && TEN_LEAD[geoid] > 0 ? { html: 'About <em>' + esc(num(TEN_LEAD[geoid])) + ' more homes</em> are needed here from ' + TEN_FROM_ALL + ' to ' + TEN_TO_ALL + '.',
-        src: 'COHO 10-year count, rented and owned: growth, today\u2019s shortage, worn-out homes, tax credit rent limits that end.' } : null,
+      lead: TEN_LEAD[geoid] != null && TEN_LEAD[geoid] > 0 ? { html: 'About <em>' + esc(num(TEN_LEAD[geoid])) + ' more homes</em> are needed here from ' + TEN_FROM_ALL + ' to ' + TEN_TO_ALL + leadSplit(TEN_SPLIT[geoid]) + '.',
+        // paul 23 Dec 2026 ("what kinda homes"): the lead says rented or owned, and that the count is every price, not one income band.
+        src: 'COHO 10-year count of homes at every price, not split by income: growth, today\u2019s shortage, worn-out homes, tax credit rent limits that end.' } : null,
       answer: esc(coverLine(geoid, entry.label, county)),
       // The Summary answers first (fresh-eyes review, 23 Nov 2026: five controls sat above the first fact on a phone);
       // its data strength, ranges and labels fold together under the facts. The chapters keep them up top.
@@ -3487,7 +3489,12 @@
   var FREE_TABS = { summary: true, overview: true, dola: true };
   // The 10-year count each place's page drew last, for its answer title (redesign, paul 22 Dec 2026). Set by
   // tenYearCard while the page is drawn, so the title and the card always show the same number.
-  var TEN_LEAD = {}, TEN_ONLY = '\u0000ten', TEN_FROM_ALL = 2026, TEN_TO_ALL = 2036;
+  // The 10-year count's renter and owner split, as its card rounds it: ": about 150 to rent and 570 to own".
+  function leadSplit(sp) {
+    if (!sp || !(sp[0] >= 0) || !(sp[1] >= 0) || sp[0] + sp[1] <= 0) return '';
+    return ': about ' + num(sp[0]) + ' to rent and ' + num(sp[1]) + ' to own';
+  }
+  var TEN_SPLIT = {}, TEN_LEAD = {}, TEN_ONLY = '\u0000ten', TEN_FROM_ALL = 2026, TEN_TO_ALL = 2036;
   function locked(id) { return !FREE_TABS[id] && !!(Shell.memberOnly && Shell.memberOnly()); }
   function chapterCard(geoid, entry, current) {
     var first = String(geoid).length === 5 && global.LabPlaceBrief && global.LabPlaceBrief.forCounty(geoid) ? 'Summary' : 'Overview';
