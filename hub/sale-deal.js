@@ -326,10 +326,11 @@
     if (o) followed = pagePlace(); else follow(quick());
     var link = linkNote(o);
     var s = quick(), bad = Q().problem(s), r = s.county && !bad ? run(s, x, data) : null, ok = r && r.status === 'ok';
-    if (ok && r.subsidyGapPerUnit > 0) head = headWith({ html: '<em>' + esc(money(r.subsidyGapPerUnit)) + '</em> gap a home: what each costs to build, less what a buyer at ' + esc(String(s.target)) + '% of median income can pay.',
-      src: 'COHO Deal Engine, from the cost in the boxes below and HUD FY2026 income limits.' });
-    else if (ok) head = headWith({ html: 'The price a buyer at ' + esc(String(s.target)) + '% of median income can pay covers the cost, with <em>' + esc(money(r.surplusPerUnit)) + '</em> room a home.',
-      src: 'COHO Deal Engine, from the cost in the boxes below and HUD FY2026 income limits.' });
+    // The buyer's income comes from CHFA's published limit where there is one, else HUD's median times the target (Codex
+    // P2 on HA #3475): the line names the limit and its source the way the price tiles do.
+    var leadSrc = ok ? 'COHO Deal Engine, from the cost in the boxes below. ' + Q().incomeNote(build(s, x, data), s.target, data) : '';
+    if (ok && r.subsidyGapPerUnit > 0) head = headWith({ html: '<em>' + esc(money(r.subsidyGapPerUnit)) + '</em> gap a home: what each costs to build, less what a buyer at the ' + esc(String(s.target)) + '% income limit can pay.', src: leadSrc });
+    else if (ok) head = headWith({ html: 'The price a buyer at the ' + esc(String(s.target)) + '% income limit can pay covers the cost, with <em>' + esc(money(r.surplusPerUnit)) + '</em> room a home.', src: leadSrc });
     var counties = (data.hud.counties || []).slice().sort(function (a, b) { return String(a.county_name).localeCompare(String(b.county_name)); });
     var county = counties.filter(function (c) { return c.fips === s.county; })[0];
     var inputs = '<form class="homes sale-form" data-action="sale-full" novalidate>' +
