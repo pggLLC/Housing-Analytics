@@ -735,7 +735,12 @@
   // The hero's picture: Colorado's 64 counties, each shaded by the share of its renter households paying 30% or more
   // of income for housing (HUD CHAS), in four equal-count groups, so a rural county reads as plainly as a Front Range one.
   var CO_GEO = 'data/boundaries/counties_co.geojson';
-  function heroMap(burden, geo, params) {
+  // The map's context layers (paul, 23 Dec 2026: "simple cartography, not high quality cartography"): the state's outer
+  // edge and the three interstates (Census TIGER/Line 2024 Primary Roads), so a visitor can place themself without
+  // knowing the county shapes.
+  var CO_CTX = 'data/boundaries/co_map_context.json';
+  var CO_RELIEF = 'data/boundaries/co_hillshade_3dep.webp';
+  function heroMap(burden, geo, params, ctx) {
     var M = global.LabMap, cs = burden && burden.counties;
     if (!M || !cs || !geo || !geo.features) return '';
     var rate = {};
@@ -749,22 +754,71 @@
     var cut = [1, 2, 3].map(function (q) { return vals[Math.floor(vals.length * q / 4)]; });
     var grp = function (v) { return v < cut[0] ? 0 : v < cut[1] ? 1 : v < cut[2] ? 2 : 3; };
     var pct = function (v) { return Math.round(v * 100) + '%'; };
+    var line = function (pts) { return 'M' + pts.map(function (c) { return M.x(c[0]).toFixed(1) + ' ' + M.y(c[1]).toFixed(1); }).join('L'); };
+    // Colorado's borders are straight lines of latitude and longitude: a county point within 0.03 degrees of the frame
+    // sits on it, so the simplified county edges meet one true straight state edge (review of HA #3473).
+    var B = M.BOX, snap = function (c) { var lon = c[0], lat = c[1];
+      if (Math.abs(lon - B.w) < .03) lon = B.w; else if (Math.abs(lon - B.e) < .03) lon = B.e;
+      if (Math.abs(lat - B.s) < .03) lat = B.s; else if (Math.abs(lat - B.n) < .03) lat = B.n;
+      return [lon, lat]; };
+    var cpath = function (g) {
+      var polys = !g ? [] : g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : [];
+      return polys.map(function (p) { return p.map(function (r) { return line(r.map(snap)) + 'Z'; }).join(''); }).join('');
+    };
     var shapes = geo.features.map(function (ft) {
       var id = ft.properties.GEOID, v = rate[id];
       var nm = esc(ft.properties.NAMELSAD || ft.properties.NAME), tip = nm + ': ' + (v == null ? 'no figure' : pct(v));
       // Each county opens its own figures here, as the start map does (review of PR 639).
-      return '<a href="' + esc(homeHref(params, { town: id, q: '' })) + '" aria-label="' + tip + '"><path class="hm-c' + (v == null ? ' hm-none' : ' hm-g' + grp(v)) + '" d="' + M.path(ft.geometry) + '"><title>' + tip + '</title></path></a>';
+      return '<a href="' + esc(homeHref(params, { town: id, q: '' })) + '" aria-label="' + tip + '" data-hm-name="' + nm + '" data-hm-v="' + (v == null ? '' : pct(v)) + '"><path class="hm-c' + (v == null ? ' hm-none' : ' hm-g' + grp(v)) + '" d="' + cpath(ft.geometry) + '"><title>' + tip + '</title></path></a>';
     }).join('');
-    var keys = [[vals[0], cut[0]], [cut[0], cut[1]], [cut[1], cut[2]], [cut[2], vals[vals.length - 1]]];
-    var meta = burden.meta || {};
-    return '<figure class="hh-map"><svg viewBox="0 0 ' + M.W + ' ' + M.H + '" role="img" aria-label="Map of Colorado’s 64 counties by the share of renter households paying 30% or more of income for housing, from ' + pct(vals[0]) + ' to ' + pct(vals[vals.length - 1]) + '">' + shapes + (M.cities ? M.cities() : '') + '</svg>' +
-      // How to read it, for a visitor who doesn't know the county shapes (paul, 23 Dec 2026: "not everyone know the
-      // county shapes or even what counties are"): eight anchor cities on the map, and one plain line under it.
-      '<figcaption><span class="hm-title">Renters paying 30% or more of income for housing, by county</span>' +
+    // Context, drawn over the counties and never tappable: interstates as a dark casing under a light line, each with a
+    // shield where it crosses open ground; the state's edge as one firm line.
+    var roads = '', outline = '';
+    if (ctx && ctx.interstates) {
+      var all = [];
+      Object.keys(ctx.interstates).forEach(function (k) { ctx.interstates[k].forEach(function (seg) { all.push(line(seg)); }); });
+      var d = all.join('');
+      var SHIELD = { 'I-25': [-104.83, 38.55], 'I-70': [-103.05, 39.27], 'I-76': [-102.75, 40.72] };
+      var clip = ' clip-path="url(#hm-clip)"';
+      roads = '<g class="hm-roads" aria-hidden="true" pointer-events="none"><g' + clip + '><path class="hm-road-case" d="' + d + '"></path><path class="hm-road" d="' + d + '"></path></g>' +
+        Object.keys(SHIELD).filter(function (k) { return ctx.interstates[k]; }).map(function (k) {
+          return '<g transform="translate(' + M.x(SHIELD[k][0]).toFixed(1) + ' ' + M.y(SHIELD[k][1]).toFixed(1) + ')"><g class="mk-city hm-shield"><path d="M-9 -8h18v9c0 5-5 8-9 9c-4-1-9-4-9-9z"></path><text y="3">' + k.slice(2) + '</text></g></g>';
+        }).join('') + '</g>';
+    }
+    if (ctx) {
+      var edge = 'M0 0H' + M.W + 'V' + M.H + 'H0Z';
+      outline = '<defs><clipPath id="hm-clip"><path d="' + edge + '"></path></clipPath></defs><path class="hm-edge" aria-hidden="true" pointer-events="none" d="' + edge + '"></path>';
+    }
+    var meta = burden.meta || {}, ends = [vals[0], cut[0], cut[1], cut[2], vals[vals.length - 1]];
+    // The title, how to read it and the key come first, as every benchmark chart does (review of HA #3473). The key is
+    // one graduated bar with the class breaks at its ticks, read left (lower share) to right (higher share).
+    return '<figure class="hh-map"><figcaption><span class="hm-title">Renters paying 30% or more of income for housing, by county</span>' +
       '<span class="hm-read">Each shape is one of Colorado’s 64 counties. The darker it is, the more renters there pay too much for housing. Tap a county to see its figures.</span>' +
-      '<span class="hm-key"><span class="hm-end">Fewer</span>' + keys.map(function (k, i) { return '<span><i class="hm-g' + i + '"></i>' + pct(k[0]) + '–' + pct(k[1]) + '</span>'; }).join('') + '<span class="hm-end">More</span></span>' +
-      '<a class="hh-s" href="' + esc(meta.url || 'https://www.huduser.gov/portal/datasets/cp.html') + '">HUD CHAS ' + esc(meta.vintage || '') + ', all renter households by county</a></figcaption></figure>';
+      '<span class="hm-key" aria-label="Key: four groups of 16 counties, from ' + pct(ends[0]) + ' to ' + pct(ends[4]) + '"><span class="hm-bar">' + [0, 1, 2, 3].map(function (i) { return '<i class="hm-g' + i + '"></i>'; }).join('') + '</span>' +
+      '<span class="hm-ticks">' + ends.map(function (v) { return '<span>' + pct(v) + '</span>'; }).join('') + '</span>' +
+      '<span class="hm-ends"><span>Lower share</span><span>Higher share</span></span></span>' +
+      '<a class="hh-s" href="' + esc(meta.url || 'https://www.huduser.gov/portal/datasets/cp.html') + '">HUD CHAS ' + esc(meta.vintage || '') + ', all renter households by county</a>' +
+      (ctx && ctx.interstates ? '<span class="hm-roads-src">Interstates: <a class="hh-s" href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html">Census TIGER/Line 2024</a> · Relief: <a class="hh-s" href="https://www.usgs.gov/3d-elevation-program">USGS 3DEP</a></span>' : '') + '</figcaption>' +
+      '<div class="hm-stage"><svg viewBox="0 0 ' + M.W + ' ' + M.H + '" role="group" aria-label="Map of Colorado’s 64 counties by the share of renter households paying 30% or more of income for housing, from ' + pct(vals[0]) + ' to ' + pct(vals[vals.length - 1]) + '">' +
+      '<g class="hm-counties">' + shapes + '</g>' +
+      // Shaded relief (USGS 3DEP, the same frame as the map), blended into the colours so the mountains and plains read.
+      (ctx ? '<image class="hm-relief" href="' + esc((global.LAB_VENDOR) + CO_RELIEF) + '" x="0" y="0" width="' + M.W + '" height="' + M.H + '" preserveAspectRatio="none" aria-hidden="true" pointer-events="none"' + ' clip-path="url(#hm-clip)"' + '></image>' : '') +
+      outline + roads + (M.cities ? M.cities() : '') + '</svg>' +
+      '<p class="hm-readout" aria-hidden="true"></p></div></figure>';
   }
+  // The readout names the county under the pointer or focus, so a visitor need not know the shapes.
+  if (global.document && !global.__hmReadout) {
+    global.__hmReadout = true;
+    var show = function (ev) {
+      var a = ev.target && ev.target.closest && ev.target.closest('.hh-map a[data-hm-name]');
+      if (!a) return;
+      var out = a.closest('.hh-map').querySelector('.hm-readout');
+      if (out) out.innerHTML = '<b>' + a.getAttribute('data-hm-name') + '</b> ' + (a.getAttribute('data-hm-v') ? a.getAttribute('data-hm-v') + ' of renters' : 'no figure');
+    };
+    global.document.addEventListener('mouseover', show);
+    global.document.addEventListener('focusin', show);
+  }
+
   function heroStrip(pct) {
     var n = Math.round(pct), sq = '';
     for (var i = 0; i < 100; i++) sq += '<i' + (i < n ? ' class="on"' : '') + '></i>';
@@ -918,7 +972,9 @@
     // Incomes by tenure load on their own, so Home draws without them (the owner lines wait for them).
     var ten = UI.load({ tenure: 'data/hna/tenure-income.json' });
     // The county outlines for the hero's map load on their own too; Home draws without them.
-    var coGeo = UI.load({ geo: CO_GEO }); coGeo = { data: coGeo.data && coGeo.data.geo };
+    var coGeo = UI.load({ geo: CO_GEO }), coCtx = UI.load({ ctx: CO_CTX });
+    // The context layers load on their own, so the map still draws if they don't arrive.
+    coGeo = { data: coGeo.data && coGeo.data.geo, ctx: coCtx.data && coCtx.data.ctx };
     var f = x.data ? homeFigures(Object.assign({ sum: sum || null, tenure: ten.data && ten.data.tenure }, x.data)) : null;
     var figures = x.error ? '<p class="callout">' + esc(x.error) + '</p>' : !f ? '<p role="status" class="note">Loading Colorado’s figures…</p>' : '';
     var g = params.get('town');
@@ -943,7 +999,7 @@
       // Each kind of visitor is one tap from their path, right under the search (idea 3, paul 2 Dec 2026). The examples
       // follow the rows, so Looking for a home is on the first phone screen (audit CP-J06, 20 Dec 2026); the search box
       // names the same examples.
-      doors(params) + (g || params.get('q') ? '' : heroMap(x.data && x.data.burden, coGeo.data, params)) + '</div>' +
+      doors(params) + (g || params.get('q') ? '' : heroMap(x.data && x.data.burden, coGeo.data, params, coGeo.ctx)) + '</div>' +
       // The three ways in sit in the hero, under the search, where the five things leave room (paul, 24 Nov 2026:
       // "blank spaces that result in more scrolling"); after the five things in reading order, as before.
       // Home look (redesign, 23 Dec 2026, paul: "still looks like an old 1980s message board"): the hero holds only the

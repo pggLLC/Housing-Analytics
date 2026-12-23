@@ -514,10 +514,10 @@ main .home-hero.hh-warm .hh-map { margin: 0; }
 .hh-map .hm-c { stroke: var(--hero-bg); stroke-width: 1.2; stroke-linejoin: round; transition: opacity .15s; }
 .hh-map .hm-c:hover { opacity: .8; }
 /* The lab's one map ramp for "more of something" (graphics checklist C3), its lighter four steps on the navy. */
-.hm-g0 { fill: var(--map-1); background: var(--map-1); } .hm-g1 { fill: var(--map-2); background: var(--map-2); }
-.hm-g2 { fill: var(--map-3); background: var(--map-3); } .hm-g3 { fill: var(--map-4); background: var(--map-4); }
+.hm-g0 { fill: var(--map-2); background: var(--map-2); } .hm-g1 { fill: var(--map-3); background: var(--map-3); }
+.hm-g2 { fill: var(--map-4); background: var(--map-4); } .hm-g3 { fill: var(--map-5); background: var(--map-5); }
 .hh-map .hm-none { fill: color-mix(in srgb, #fff 20%, transparent); }
-:root:not(#_) main .home-hero.hh-warm .hh-map figcaption { margin: .6rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1rem; font-size: var(--fs-note); line-height: 1.4; color: var(--hero-text); }
+:root:not(#_) main .home-hero.hh-warm .hh-map figcaption { margin: 0 0 .6rem; display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1rem; font-size: var(--fs-note); line-height: 1.4; color: var(--hero-text); }
 .hh-map .hm-title { flex: 1 1 100%; color: var(--hero-ink); font-weight: 700; font-size: var(--fs-small); }
 .hh-map .hm-key { display: flex; flex-wrap: wrap; gap: .25rem .8rem; }
 .hh-map .hm-key i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: .3rem; vertical-align: -1px; }
@@ -557,3 +557,37 @@ main .hh-map svg a:focus-visible { outline: none; }
 /* Reading the map (paul, 23 Dec 2026): anchor cities, one plain line, and a Fewer-to-More key. */
 main .hh-map .hm-read { display: block; margin: .15rem 0 .45rem; font-size: var(--fs-note); line-height: 1.4; opacity: .85; }
 main .hh-map .hm-end { font-size: var(--fs-note); font-weight: 600; opacity: .8; }
+
+/* The start cards now sit on the light page, under the hero (Codex P1 on HA #3473): their source line takes the page's
+   text and link colours, not the hero's. */
+:root:not(#_) main .home-key .hh-paths .hh-paths-src { color: var(--slate-text); }
+:root:not(#_) main .home-key .hh-paths .hh-paths-src a { color: var(--ink); }
+:root:not(#_) main .home-key .hh-paths .fold-src > summary { color: var(--slate-text); }
+
+/* Map cartography (paul, 23 Dec 2026: "simple cartography, not high quality cartography"). Counties in a five-step
+   teal ramp's darker four (the lightest read as "no data", review of HA #3473), hairline borders in the hero's colour,
+   one firm state edge, interstates with a casing and shields, and a readout naming the county under the pointer. */
+main .hh-map .hm-stage { position: relative; }
+main .hh-map svg { display: block; width: 100%; height: auto; overflow: visible; isolation: isolate; filter: drop-shadow(0 6px 14px rgb(0 0 0 / .35)); }
+:root:not(#_) main .hh-map .hm-c { stroke: var(--hero-bg); stroke-width: .7; stroke-opacity: .75; vector-effect: non-scaling-stroke; }
+main .hh-map svg a:is(:hover, :focus-visible) .hm-c { stroke: #fff; stroke-width: 2.5; stroke-opacity: 1; }
+main .hh-map svg a:is(:hover, :focus-visible) { filter: brightness(1.08); }
+main .hh-map .hm-edge { fill: none; stroke: var(--hero-ink); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+main .hh-map .hm-road-case { fill: none; stroke: var(--hero-bg); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; stroke-opacity: .55; vector-effect: non-scaling-stroke; }
+main .hh-map .hm-road { fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+main .hh-map .hm-shield path { fill: var(--hero-bg); stroke: #fff; stroke-width: 1.4; }
+main .hh-map .hm-shield text { fill: #fff; font-size: 9px; font-weight: 700; text-anchor: middle; }
+main .hh-map .mk-cities .mk-city-name { font-size: 12px; }
+main .hh-map .hm-readout { position: absolute; right: .5rem; bottom: .5rem; margin: 0; padding: .3rem .6rem; border-radius: 6px; background: var(--hero-bg); color: var(--hero-ink); font-size: var(--fs-note); pointer-events: none; }
+main .hh-map .hm-readout b { font-weight: 700; }
+/* The key: one graduated bar, the class breaks at its ticks, lower share to higher share. */
+:root:not(#_) main .home-hero.hh-warm .hh-map .hm-key { display: grid; grid-template-columns: minmax(0, 22rem); gap: .2rem; flex: 1 1 100%; }
+main .hh-map .hm-bar { display: grid; grid-template-columns: repeat(4, 1fr); height: 12px; border-radius: 3px; overflow: hidden; }
+main .hh-map .hm-key .hm-bar i { display: block; width: auto; height: 100%; margin: 0; border-radius: 0; }
+main .hh-map .hm-ticks, main .hh-map .hm-ends { display: flex; justify-content: space-between; font-size: 12px; font-variant-numeric: tabular-nums; }
+main .hh-map .hm-ends { opacity: .8; }
+main .hh-map .hm-roads-src { font-size: 12px; opacity: .85; }
+@media (hover: none) { main .hh-map .hm-readout { display: none; } }
+main .hh-map .hm-readout:empty { display: none; }
+main .hh-map .hm-edge { stroke-width: 2.5; }
+main .hh-map .hm-relief { mix-blend-mode: soft-light; opacity: .35; }
