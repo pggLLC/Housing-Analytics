@@ -689,7 +689,9 @@
     var src = [];
     if (out.need) src.push('<a href="' + HSRC.b25070 + '">Census ACS 2020–2024, B25070</a> (renters paying 30% or more)');
     if (out.deal && m.press_release_url) src.push('<a href="' + esc(m.press_release_url) + '">CHFA ' + esc(m.round) + ' awards, ' + esc(longDate(m.announcement_date)) + '</a>');
-    out.src = src.length ? '<p class="metric-source hh-paths-src">Sources: ' + src.join(' · ') + '</p>' : '';
+    // Behind one "Source" toggle, as before the cards moved below the hero: at full width the line fits on one row, and
+    // the shared fold leaves a one-row source open (nothing-lost on HA #3473).
+    out.src = src.length ? '<details class="fold-src source-fold fold-src-1"><summary>Source</summary><p class="metric-source hh-paths-src">Sources: ' + src.join(' · ') + '</p></details>' : '';
     return out;
   }
 
@@ -717,6 +719,121 @@
     for (var i = 0; i < 100; i++) sq += '<i' + (i < n ? ' class="on"' : '') + '></i>';
     return '<span class="hh-waffle" aria-hidden="true">' + sq + '</span><span class="hw-key" aria-hidden="true">' + n + ' of every 100 renter households</span>';
   }
+  // Small charts for the five things (paul, 23 Dec 2026: "missing the graphic improvements"). Each draws its own
+  // tile's figures and nothing else; the sentence carries them for screen readers.
+  function miniBars(rows, label) {
+    var max = Math.max.apply(null, rows.map(function (r) { return r[1]; }));
+    if (!(max > 0)) return '';
+    return '<figure class="hh-mini" role="img" aria-label="' + esc(label) + '">' + rows.map(function (r) {
+      return '<span class="hm-row' + (r[3] ? ' ' + r[3] : '') + '"><span class="hm-l">' + esc(r[0]) + '</span><span class="hm-t"><i style="width:' + (r[1] / max * 100).toFixed(1) + '%"></i></span><b>' + esc(r[2]) + '</b></span>';
+    }).join('') + '</figure>';
+  }
+  function yearsBar(years) {
+    if (!fin(years)) return '';
+    var n = Math.ceil(years), cells = '';
+    for (var i = 0; i < n; i++) cells += '<i style="--f:' + Math.min(1, years - i).toFixed(2) + '"></i>';
+    return '<figure class="hh-mini hh-years" role="img" aria-label="' + esc(years.toFixed(1) + ' years of the typical owner household’s income') + '"><span class="hy-cells">' + cells + '</span><span class="hm-l">Each block is one year of income</span></figure>';
+  }
+  // The hero's picture: Colorado's 64 counties, each shaded by the share of its renter households paying 30% or more
+  // of income for housing (HUD CHAS), in four equal-count groups, so a rural county reads as plainly as a Front Range one.
+  var CO_GEO = 'data/boundaries/counties_co.geojson';
+  // The map's context layers (paul, 23 Dec 2026: "simple cartography, not high quality cartography"): the state's outer
+  // edge and the three interstates (Census TIGER/Line 2024 Primary Roads), so a visitor can place themself without
+  // knowing the county shapes.
+  var CO_CTX = 'data/boundaries/co_map_context.json';
+  var CO_RELIEF = 'data/boundaries/co_hillshade_3dep.webp';
+  function heroMap(burden, geo, params, ctx) {
+    var M = global.LabMap, cs = burden && burden.counties;
+    if (!M || !cs || !geo || !geo.features) return '';
+    var rate = {};
+    Object.keys(cs).forEach(function (k) {
+      var x = cs[k].renter_hh_by_ami || {}, b = 0, t = 0;
+      Object.keys(x).forEach(function (band) { b += x[band].cost_burdened_30pct || 0; t += x[band].total || 0; });
+      if (t > 0) rate[k] = b / t;
+    });
+    var vals = Object.keys(rate).map(function (k) { return rate[k]; }).sort(function (a, b) { return a - b; });
+    if (vals.length < 8) return '';
+    var cut = [1, 2, 3].map(function (q) { return vals[Math.floor(vals.length * q / 4)]; });
+    var grp = function (v) { return v < cut[0] ? 0 : v < cut[1] ? 1 : v < cut[2] ? 2 : 3; };
+    var pct = function (v) { return Math.round(v * 100) + '%'; };
+    var line = function (pts) { return 'M' + pts.map(function (c) { return M.x(c[0]).toFixed(1) + ' ' + M.y(c[1]).toFixed(1); }).join('L'); };
+    // Colorado's borders are straight lines of latitude and longitude: a county point within 0.03 degrees of the frame
+    // sits on it, so the simplified county edges meet one true straight state edge (review of HA #3473).
+    var B = M.BOX, snap = function (c) { var lon = c[0], lat = c[1];
+      if (Math.abs(lon - B.w) < .03) lon = B.w; else if (Math.abs(lon - B.e) < .03) lon = B.e;
+      if (Math.abs(lat - B.s) < .03) lat = B.s; else if (Math.abs(lat - B.n) < .03) lat = B.n;
+      return [lon, lat]; };
+    var cpath = function (g) {
+      var polys = !g ? [] : g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : [];
+      return polys.map(function (p) { return p.map(function (r) { return line(r.map(snap)) + 'Z'; }).join(''); }).join('');
+    };
+    var shapes = geo.features.map(function (ft) {
+      var id = ft.properties.GEOID, v = rate[id];
+      var nm = esc(ft.properties.NAMELSAD || ft.properties.NAME), tip = nm + ': ' + (v == null ? 'no figure' : pct(v));
+      // Each county opens its own figures here, as the start map does (review of PR 639).
+      return '<a href="' + esc(homeHref(params, { town: id, q: '' })) + '" aria-label="' + tip + '" data-hm-name="' + nm + '" data-hm-v="' + (v == null ? '' : pct(v)) + '"><path class="hm-c' + (v == null ? ' hm-none' : ' hm-g' + grp(v)) + '" d="' + cpath(ft.geometry) + '"><title>' + tip + '</title></path></a>';
+    }).join('');
+    // Context, drawn over the counties and never tappable: interstates as a dark casing under a light line, each with a
+    // shield where it crosses open ground; the state's edge as one firm line.
+    var roads = '', outline = '';
+    if (ctx && ctx.interstates) {
+      var all = [];
+      Object.keys(ctx.interstates).forEach(function (k) { ctx.interstates[k].forEach(function (seg) { all.push(line(seg)); }); });
+      var d = all.join('');
+      var SHIELD = { 'I-25': [-104.83, 38.55], 'I-70': [-103.05, 39.27], 'I-76': [-102.75, 40.72] };
+      var clip = ' clip-path="url(#hm-clip)"';
+      roads = '<g class="hm-roads" aria-hidden="true" pointer-events="none"><g' + clip + '><path class="hm-road-case" d="' + d + '"></path><path class="hm-road" d="' + d + '"></path></g>' +
+        Object.keys(SHIELD).filter(function (k) { return ctx.interstates[k]; }).map(function (k) {
+          return '<g transform="translate(' + M.x(SHIELD[k][0]).toFixed(1) + ' ' + M.y(SHIELD[k][1]).toFixed(1) + ')"><g class="mk-city hm-shield"><path d="M-9 -8h18v9c0 5-5 8-9 9c-4-1-9-4-9-9z"></path><text y="3">' + k.slice(2) + '</text></g></g>';
+        }).join('') + '</g>';
+    }
+    if (ctx) {
+      var edge = 'M0 0H' + M.W + 'V' + M.H + 'H0Z';
+      outline = '<defs><clipPath id="hm-clip"><path d="' + edge + '"></path></clipPath></defs><path class="hm-edge" aria-hidden="true" pointer-events="none" d="' + edge + '"></path>';
+    }
+    var meta = burden.meta || {}, ends = [vals[0], cut[0], cut[1], cut[2], vals[vals.length - 1]];
+    // The title, how to read it and the key come first, as every benchmark chart does (review of HA #3473). The key is
+    // one graduated bar with the class breaks at its ticks, read left (lower share) to right (higher share).
+    return '<figure class="hh-map"><figcaption><span class="hm-title">Renters paying 30% or more of income for housing, by county</span>' +
+      '<span class="hm-read">Each shape is one of Colorado’s 64 counties. The darker it is, the more renters there pay too much for housing. Tap a county to see its figures.</span>' +
+      '<span class="hm-key" aria-label="Key: four groups of 16 counties, from ' + pct(ends[0]) + ' to ' + pct(ends[4]) + '"><span class="hm-bar">' + [0, 1, 2, 3].map(function (i) { return '<i class="hm-g' + i + '"></i>'; }).join('') + '</span>' +
+      '<span class="hm-ticks">' + ends.map(function (v) { return '<span>' + pct(v) + '</span>'; }).join('') + '</span>' +
+      '<span class="hm-ends"><span>Lower share</span><span>Higher share</span></span></span>' +
+      '<a class="hh-s" href="' + esc(meta.url || 'https://www.huduser.gov/portal/datasets/cp.html') + '">HUD CHAS ' + esc(meta.vintage || '') + ', all renter households by county</a>' +
+      (ctx && ctx.interstates ? '<span class="hm-roads-src">Interstates: <a class="hh-s" href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html">Census TIGER/Line 2024</a> · Relief: <a class="hh-s" href="https://www.usgs.gov/3d-elevation-program">USGS 3DEP</a></span>' : '') + '</figcaption>' +
+      '<div class="hm-stage"><svg viewBox="0 0 ' + M.W + ' ' + M.H + '" role="group" aria-label="Map of Colorado’s 64 counties by the share of renter households paying 30% or more of income for housing, from ' + pct(vals[0]) + ' to ' + pct(vals[vals.length - 1]) + '">' +
+      '<g class="hm-counties">' + shapes + '</g>' +
+      // Shaded relief (USGS 3DEP, the same frame as the map), blended into the colours so the mountains and plains read.
+      (ctx ? '<image class="hm-relief" href="' + esc((global.LAB_VENDOR) + CO_RELIEF) + '" x="0" y="0" width="' + M.W + '" height="' + M.H + '" preserveAspectRatio="none" aria-hidden="true" pointer-events="none"' + ' clip-path="url(#hm-clip)"' + '></image>' : '') +
+      outline + roads + (M.cities ? M.cities() : '') + '</svg>' +
+      '<p class="hm-readout" aria-hidden="true"></p></div></figure>';
+  }
+  // The readout names the county under the pointer or focus, so a visitor need not know the shapes.
+  if (global.document && !global.__hmReadout) {
+    global.__hmReadout = true;
+    var show = function (ev) {
+      var a = ev.target && ev.target.closest && ev.target.closest('.hh-map a[data-hm-name]');
+      if (!a) return;
+      var out = a.closest('.hh-map').querySelector('.hm-readout');
+      if (!out) return;
+      // Built from text nodes, never as HTML (CodeQL on HA #3473).
+      var b = global.document.createElement('b');
+      b.textContent = a.getAttribute('data-hm-name');
+      out.textContent = '';
+      out.appendChild(b);
+      out.appendChild(global.document.createTextNode(' ' + (a.getAttribute('data-hm-v') ? a.getAttribute('data-hm-v') + ' of renters' : 'no figure')));
+    };
+    global.document.addEventListener('mouseover', show);
+    global.document.addEventListener('focusin', show);
+  }
+
+  function heroStrip(pct) {
+    var n = Math.round(pct), sq = '';
+    for (var i = 0; i < 100; i++) sq += '<i' + (i < n ? ' class="on"' : '') + '></i>';
+    return '<figure class="hh-strip"><span class="hh-strip-sq" aria-hidden="true">' + sq + '</span>' +
+      '<figcaption><strong>' + n + ' of every 100</strong> Colorado renter households pay 30% or more of their income for rent and utilities. ' +
+      '<a class="hh-s" href="' + esc(HSRC.b25070) + '">ACS 2020–2024, B25070</a></figcaption></figure>';
+  }
   function roundTo(v, step) { return Math.round(v / step) * step; }
   function fiveThings(f) {
     if (!f) return '<section class="hh-facts hh-five" role="region" aria-labelledby="h-five"><h2 id="h-five">Five things to know about Colorado</h2><p role="status" class="note">Loading Colorado’s figures…</p></section>';
@@ -727,17 +844,20 @@
       // 10-year count and the state's own study (Colorado Housing Needs Assessment, DOLA, November 2026, Table 12,
       // p. 73, statewide 314,350 for 2026 to 2036, the figure site/place-brief.js cites); COHO's 20-year growth figure after it.
       fin(f.need) ? ['All homes', 'Colorado needs about <strong class="hh-n">314,350</strong> more homes from 2026 to 2036, by the state\u2019s own housing needs assessment, and about ' + num(roundTo(f.need, 1000)) + ' by ' + esc(f.needYear) + ' as households grow, at every income.',
-        'If building falls short of this, the shortage grows and prices climb for everyone.', 'Colorado Housing Needs Assessment (DOLA, November 2026), Table 12, p. 73; 20-year figure: COHO estimate from the State Demography Office forecast' + (f.sdoVintage ? ', Vintage ' + f.sdoVintage : ''), HSRC.stateHna] : null,
+        'If building falls short of this, the shortage grows and prices climb for everyone.', 'Colorado Housing Needs Assessment (DOLA, November 2026), Table 12, p. 73; 20-year figure: COHO estimate from the State Demography Office forecast' + (f.sdoVintage ? ', Vintage ' + f.sdoVintage : ''), HSRC.stateHna,
+        miniBars([['2026 to 2036', 314350, '314,350'], ['By ' + f.needYear, roundTo(f.need, 1000), num(roundTo(f.need, 1000)), 'hm-later']], 'More homes Colorado needs: 314,350 from 2026 to 2036, about ' + num(roundTo(f.need, 1000)) + ' by ' + f.needYear)] : null,
       fin(f.burden) ? ['Renters', '<strong class="hh-n">' + Math.round(f.burden) + '%</strong> of Colorado renters pay 30% or more of their income for rent and utilities.',
         'That leaves little for food, child care or savings, and one rent increase can force a move.', 'ACS 2020–2024, B25070', HSRC.b25070, waffle(f.burden)] : null,
       fin(t30.homes_short) ? ['Renters', 'The lowest-income renters, who earn 30% of area median income or less, are about <strong class="hh-n">' + num(roundTo(t30.homes_short, 100)) + '</strong> homes short.',
-        'These households are the likeliest to fall behind or lose their home, and rents this low rarely get built without public money.', 'HUD CHAS ' + f.chasVintage, HSRC.chas] : null,
+        'These households are the likeliest to fall behind or lose their home, and rents this low rarely get built without public money.', 'HUD CHAS ' + f.chasVintage, HSRC.chas,
+        per100Bar(t30.homes_per_100_households, Math.round(t30.homes_per_100_households) + ' affordable, available homes for every 100 renter households at or below 30% of area median income')] : null,
       // Each number says what it is (paul, 25 Nov: "$539,400 against $95,470 a year" was unclear). DP04_0089 is the
       // median value of owner-occupied homes; DP03_0062 is the median income of all households.
       fin(f.priceRatio) ? ['Owners', 'A typical home costs <strong class="hh-n">' + f.priceRatio.toFixed(1) + ' years</strong> of a typical owner household’s income: the typical owner’s home is valued at $' + num(f.value) + ', and the typical owner household earns $' + num(f.incOwner) + ' a year.',
-        'First-time buyers need a far bigger income or down payment, so more households keep renting.', 'ACS ' + (f.tenureYears || '2020–2024') + ', DP04 and B25119', HSRC.b25119] : null,
+        'First-time buyers need a far bigger income or down payment, so more households keep renting.', 'ACS ' + (f.tenureYears || '2020–2024') + ', DP04 and B25119', HSRC.b25119, yearsBar(f.priceRatio)] : null,
       g.buy && fin(f.incRenter) ? ['Owners', 'Buying the typical home takes about <strong class="hh-n">$' + num(g.buy) + '</strong> a year in income. Renter households, the would-be first-time buyers, earn <strong>$' + num(f.incRenter) + '</strong>.',
-        'At 30% of income, ' + Math.round((g.down || 0.1) * 100) + '% down and ' + (g.rate ? (g.rate * 100).toFixed(2) + '%' : 'today’s rate') + ' for 30 years, with taxes and insurance.', 'ACS ' + (f.tenureYears || '2020–2024') + ', B25119; Freddie Mac' + (g.week ? ', week of ' + g.week : ''), HSRC.b25119] : null
+        'At 30% of income, ' + Math.round((g.down || 0.1) * 100) + '% down and ' + (g.rate ? (g.rate * 100).toFixed(2) + '%' : 'today’s rate') + ' for 30 years, with taxes and insurance.', 'ACS ' + (f.tenureYears || '2020–2024') + ', B25119; Freddie Mac' + (g.week ? ', week of ' + g.week : ''), HSRC.b25119,
+        miniBars([['Income to buy', g.buy, '$' + num(g.buy)], ['Renters earn', f.incRenter, '$' + num(f.incRenter), 'hm-rent']], 'Income needed to buy the typical home, $' + num(g.buy) + ' a year, against renter household income, $' + num(f.incRenter))] : null
     ].filter(Boolean);
     // .hh-facts li .hh-n stays the page's ready marker (Housing-Analytics scripts/audit/ux-budget.json), and the
     // explicit region role is how Housing-Analytics' accessibility gate finds Home's figure strip (tests/test_stage3_accessibility.py).
@@ -859,6 +979,10 @@
     var x = UI.load(HOME_FILES), sum = stateSummary().data;
     // Incomes by tenure load on their own, so Home draws without them (the owner lines wait for them).
     var ten = UI.load({ tenure: 'data/hna/tenure-income.json' });
+    // The county outlines for the hero's map load on their own too; Home draws without them.
+    var coGeo = UI.load({ geo: CO_GEO }), coCtx = UI.load({ ctx: CO_CTX });
+    // The context layers load on their own, so the map still draws if they don't arrive.
+    coGeo = { data: coGeo.data && coGeo.data.geo, ctx: coCtx.data && coCtx.data.ctx };
     var f = x.data ? homeFigures(Object.assign({ sum: sum || null, tenure: ten.data && ten.data.tenure }, x.data)) : null;
     var figures = x.error ? '<p class="callout">' + esc(x.error) + '</p>' : !f ? '<p role="status" class="note">Loading Colorado’s figures…</p>' : '';
     var g = params.get('town');
@@ -872,17 +996,23 @@
       // The search comes before the county figure, so it is on the first phone screen; a picked town answers here.
       '<div class="hh-find">' + Shell.searchBox('home-place', 'Find your town or county', params.get('q') || '', 'For example Fruita or Mesa County') +
       found(params) + answer(params) + resume(params) +
+      // Try and Who/How follow the search on phone too (review of PR 639: they sat about 1,000px below it).
+      (g || params.get('q') ? '' : '<p class="hh-try">Try <a href="' + esc(homeHref(params, { town: '0828745' })) + '">Fruita</a> · <a href="' + esc(homeHref(params, { town: '08077' })) + '">Mesa County</a> · <a href="' + esc(homeHref(params, { town: '0862000' })) + '">Pueblo</a></p>') +
+      // Who it's for, as on every page top (redesign, 22 Dec 2026; the shared line from site/templates.js). After the
+      // search, so only the headline and a short opening come before the search (HA test/home-answer-card).
+      T.whoFor({ who: { who: 'Anyone in Colorado: residents, town staff, builders, lenders and nonprofits', how: 'Pick your town to see what it needs, then follow the five steps or jump to a tool.' } }) +
+      // A picture on the first screen at both widths (review of PR 639: the hero was text and links only). The renters
+      // tile's own figure, as a strip of 100 squares; the tile below keeps its own copy, sentence and source.
+      (g || params.get('q') || !f || !fin(f.burden) ? '' : heroStrip(f.burden)) +
       // Each kind of visitor is one tap from their path, right under the search (idea 3, paul 2 Dec 2026). The examples
       // follow the rows, so Looking for a home is on the first phone screen (audit CP-J06, 20 Dec 2026); the search box
       // names the same examples.
-      doors(params) +
-      (g || params.get('q') ? '' : '<p class="hh-try">Try <a href="' + esc(homeHref(params, { town: '0828745' })) + '">Fruita</a> · <a href="' + esc(homeHref(params, { town: '08077' })) + '">Mesa County</a> · <a href="' + esc(homeHref(params, { town: '0862000' })) + '">Pueblo</a></p>') +
-      // Who it's for, as on every page top (redesign, 22 Dec 2026; the shared line from site/templates.js). After the
-      // search and the roles, so only the headline and a short opening come before the search (HA test/home-answer-card).
-      T.whoFor({ who: { who: 'Anyone in Colorado: residents, town staff, builders, lenders and nonprofits', how: 'Pick your town to see what it needs, then follow the five steps or jump to a tool.' } }) + '</div>' +
+      doors(params) + (g || params.get('q') ? '' : heroMap(x.data && x.data.burden, coGeo.data, params, coGeo.ctx)) + '</div>' +
       // The three ways in sit in the hero, under the search, where the five things leave room (paul, 24 Nov 2026:
       // "blank spaces that result in more scrolling"); after the five things in reading order, as before.
-      fiveThings(f) + startPaths() + '</section>' +
+      // Home look (redesign, 23 Dec 2026, paul: "still looks like an old 1980s message board"): the hero holds only the
+      // promise and the search; the five things and the three ways in follow it on the page, in the same order.
+      '</section><div class="home-key">' + fiveThings(f) + startPaths() + '</div>' +
       (f && global.LabTpl.newest(x.data) ? '<p class="page-meta home-stamp">' + global.LabTpl.stamp('Figures updated', global.LabTpl.newest(x.data)) + '</p>' : '') +
       // Search, five things and the three ways in (the one "Start here" entry the public site's tests hold), then one
       // row of goals; the rest in folds (reorg step 2b).

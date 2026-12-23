@@ -401,3 +401,193 @@
   .home-hero .page-who > span { display: inline; padding-left: 0; border-left: 0; }
   .home-hero .page-who > .pw-how { margin-left: .6rem; }
 }
+
+/* ── Home look (redesign, 23 Dec 2026; paul: "still looks like an old 1980s message board rather than a professional
+   website"). One system instead of layers of fixes: a full-width hero band, about 520px tall on a desktop, with the
+   promise on the left and the search and roles on the right, a ridge line for Colorado at its foot; then the five
+   things as an open figure band (a coloured rule, the figure, the line, its source; no boxes) on the first screen, and
+   the three ways in as three cards. Benchmarks: Our World in Data, USAFacts, PolicyMap, NLIHC. Every item stays, in
+   the same reading order; only how it looks changes. Type stays on the site's scale (look.css --fs-*). */
+main .home-hero.hh-warm {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: none; grid-template-rows: auto auto auto;
+  gap: 0 3.5rem; align-items: start; border-radius: 0; margin: -1.5rem 0 0; padding: 1.9rem 0 2.6rem;
+  background: var(--hero-bg);
+  box-shadow: 0 0 0 100vmax var(--hero-bg); clip-path: inset(0 -100vmax);
+}
+/* The find column's parts sit on the hero's own grid: the search, Try and Who it's for on the right of the promise,
+   then the roles in one row of four across the hero's foot. */
+main .home-hero.hh-warm { position: relative; }
+main .home-hero.hh-warm::after { content: ""; position: absolute; z-index: 0; bottom: 0; left: calc(50% - 50vw); width: 100vw; height: 56px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120 L0 86 L90 58 L150 74 L240 30 L300 52 L360 40 L430 70 L520 22 L600 60 L660 48 L740 78 L820 34 L880 56 L960 26 L1040 64 L1110 46 L1200 70 L1200 120 Z' fill='%23ffffff' fill-opacity='.06'/%3E%3Cpath d='M0 120 L0 100 L120 80 L200 92 L310 66 L400 88 L480 72 L590 96 L700 70 L790 90 L900 64 L1000 92 L1090 78 L1200 94 L1200 120 Z' fill='%23ffffff' fill-opacity='.07'/%3E%3C/svg%3E") bottom / 100% 100% no-repeat; }
+main .home-hero.hh-warm > * { position: relative; z-index: 1; }
+main .home-hero.hh-warm .hh-find { display: contents; }
+main .home-hero.hh-warm .hh-copy { grid-column: 1; grid-row: 1 / span 3; align-self: start; }
+main .home-hero.hh-warm .hh-find > * { grid-column: 2; }
+main .home-hero.hh-warm .hh-find > .hh-try { margin: .7rem 0 0; }
+main .home-hero.hh-warm .hh-find > .page-who { margin: .9rem 0 0; }
+main .home-hero.hh-warm .hh-find > .home-who { grid-column: 1 / -1; grid-row: 4; margin: 1.1rem 0 0; }
+:root:not(#_) main .home-hero.hh-warm h1 { font-size: var(--fs-title); margin: .4rem 0 .9rem; max-width: none; width: auto; text-wrap: balance; }
+main .home-hero.hh-warm .hh-steps { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem 1.5rem; margin: 0 0 .9rem; padding: 0; }
+main .home-hero.hh-warm .hh-steps li { margin: 0; padding: .6rem 0 0; border-top: 1px solid color-mix(in srgb, var(--brand-accent) 55%, transparent); }
+main .home-hero.hh-warm .hh-steps li::before { display: none; }
+main .home-hero.hh-warm .hh-steps b { display: block; margin-bottom: .1rem; color: var(--hero-ink); }
+:root:not(#_) main .home-hero.hh-warm .hh-steps li { font-size: var(--fs-small); line-height: 1.45; }
+:root:not(#_) main .home-hero.hh-warm .hh-steps b { font-size: var(--fs-body); }
+main .home-hero.hh-warm .lede { color: var(--hero-ink); margin: 0 0 .25rem; }
+main .home-hero.hh-warm .hh-free { margin: 0; }
+main .home-hero.hh-warm .search { max-width: none; padding: 1rem 1.2rem 1.1rem; border-radius: 14px; box-shadow: 0 18px 44px rgba(0, 0, 0, .28); }
+:root:not(#_) main .home-hero.hh-warm .hh-find label { font-family: var(--font-display); font-size: var(--fs-h2); font-weight: 600; }
+main .home-hero.hh-warm .search input { min-height: 52px; border-radius: 10px; }
+/* Roles: one row of four short tiles. */
+main .home-hero.hh-warm .home-who > .hd-ask { margin: 0 0 .5rem; }
+:root:not(#_) main .home-hero.hh-warm .home-who > .hw-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; margin: 0; padding: 0; border: 0; }
+:root:not(#_) main .home-hero.hh-warm .home-who > .hw-list > li { margin: 0; border: 0; border-radius: 10px; background: color-mix(in srgb, #fff 8%, transparent); }
+:root:not(#_) main .home-hero.hh-warm .home-who > .hw-list > li > a { height: 100%; box-sizing: border-box; border: 0; padding: .6rem .75rem; min-height: 44px; border-radius: 10px; align-items: start; }
+:root:not(#_) main .home-hero.hh-warm .home-who > .hw-list > li > a:hover { background: color-mix(in srgb, #fff 8%, transparent); }
+main .home-hero.hh-warm .home-who > .hw-more { margin-top: .35rem; }
+
+/* The five things: an open band of figures on the page, not cards in the hero. */
+.home-key { margin: 1.6rem 0 0; }
+main .home-key .hh-five { margin: 0; }
+:root:not(#_) main .home-key .hh-five > h2 { font-family: var(--font-display); font-size: var(--fs-figure); line-height: 1.15; color: var(--ink); margin: 0 0 .9rem; padding: 0; border: 0; }
+:root:not(#_) main .home-key .hh-five > ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.75rem 1.5rem; margin: 0; padding: 0; list-style: none; }
+:root:not(#_) main .home-key .hh-five > ol > li { grid-column: auto; display: block; margin: 0; padding: .9rem 0 0; background: none; border: 0; border-top: 4px solid var(--grey-line); border-radius: 0; box-shadow: none; color: var(--slate-text); font-size: var(--fs-small); line-height: 1.5; }
+:root:not(#_) main .home-key .hh-five > ol > li:has(.hh-tag-renters) { border-top-color: var(--pine); }
+:root:not(#_) main .home-key .hh-five > ol > li:has(.hh-tag-owners) { border-top-color: var(--own); }
+:root:not(#_) main .home-key .hh-five > ol > li:has(.hh-tag-allhomes) { border-top-color: var(--ink); }
+main .home-key .hh-tag { display: inline-block; }
+:root:not(#_) main .home-key .hh-fig { display: block; font-family: var(--font-display); font-size: var(--fs-title); line-height: 1; font-weight: 600; color: var(--ink); letter-spacing: -.01em; margin: .5rem 0 .45rem; }
+main .home-key .hh-five strong { color: var(--ink); }
+main .home-key .hh-waffle { max-width: 140px; margin: .35rem 0 0; }
+main .home-key .hf-whyd { margin: .5rem 0 .2rem; }
+:root:not(#_) main .home-key .hh-s { font-size: var(--fs-note); color: var(--muted); text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; }
+
+/* The three ways in: three cards in a row. */
+main .home-key .hh-paths { margin: 2.75rem 0 0; }
+main .home-key .hh-paths > ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+main .home-key .hh-paths > ul > li { margin: 0; }
+main .home-key .hh-paths > ul > li > a { display: flex; flex-direction: column; gap: .5rem; height: 100%; box-sizing: border-box; padding: 1.35rem 1.4rem 1.25rem; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 1px 2px rgba(15, 30, 50, .05), 0 8px 24px rgba(15, 30, 50, .06); color: var(--ink); text-decoration: none; transition: transform .15s ease, box-shadow .15s ease; }
+main .home-key .hh-paths > ul > li > a:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(15, 30, 50, .06), 0 14px 32px rgba(15, 30, 50, .1); }
+:root:not(#_) main .home-key .hh-path-d { font-size: var(--fs-small); }
+main .home-key .hh-paths .hh-path-go { margin-top: auto; color: var(--link, var(--pine)); font-weight: 700; }
+
+/* More room between the sections that follow, so each reads as its own part. */
+main .home-key ~ .home-why, main .home-key ~ .home-rent, main .home-key ~ .home-due { margin-top: 3.25rem; }
+main .home-key ~ .hd-hands { margin-top: 2.5rem; max-width: 46rem; line-height: 1.6; }
+
+@media (max-width: 1099px) {
+  :root:not(#_) main .home-key .hh-five > ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 899px) {
+  main .home-hero.hh-warm { grid-template-columns: minmax(0, 1fr); padding: 1.75rem 0 3.25rem; }
+  main .home-hero.hh-warm .hh-copy, main .home-hero.hh-warm .hh-find > *, main .home-hero.hh-warm .hh-find > :is(.home-who, .page-who, .search, .hh-strip, .hh-try) { grid-column: 1; grid-row: auto; }
+  :root:not(#_) main .home-hero.hh-warm .home-who > .hw-list { grid-template-columns: 1fr 1fr; }
+  main .home-key .hh-paths > ul { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  main .home-hero.hh-warm { margin-top: -1rem; padding: 1.4rem 0 2.75rem; }
+  main .home-hero.hh-warm .hh-steps { grid-template-columns: minmax(0, 1fr); gap: .6rem; margin-bottom: .8rem; }
+  main .home-hero.hh-warm .hh-steps li { padding-top: .5rem; }
+  :root:not(#_) main .home-hero.hh-warm h1 { margin-bottom: .8rem; }
+  main .home-hero.hh-warm .hh-copy { margin-bottom: 1rem; }
+  :root:not(#_) main .home-hero.hh-warm .home-who > .hw-list { grid-template-columns: minmax(0, 1fr); }
+  .home-key { margin-top: 1.75rem; }
+  :root:not(#_) main .home-key .hh-five > ol { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+  main .home-key .hh-paths { margin-top: 2.25rem; }
+}
+
+/* The hero's picture (review of PR 639): the renters figure as one strip of 100 squares, under the search. */
+main .home-hero.hh-warm .hh-strip { margin: 1rem 0 0; padding: 0; }
+.hh-strip-sq { display: grid; grid-template-columns: repeat(25, 1fr); gap: 3px; max-width: 100%; }
+.hh-strip-sq i { display: block; aspect-ratio: 1; border-radius: 2px; background: color-mix(in srgb, #fff 18%, transparent); }
+.hh-strip-sq i.on { background: var(--brand-accent); }
+:root:not(#_) main .home-hero.hh-warm .hh-strip figcaption { margin: .55rem 0 0; font-size: var(--fs-small); line-height: 1.45; color: var(--hero-text); }
+main .home-hero.hh-warm .hh-strip strong { color: var(--hero-ink); }
+:root:not(#_) main .home-hero.hh-warm .hh-strip .hh-s { font-size: var(--fs-note); color: var(--hero-text); }
+/* On a desktop the five figures' band is the first screen's picture (review of PR 639), so the strip is for phones. */
+@media (min-width: 900px) { main .home-hero.hh-warm .hh-strip { display: none; } }
+
+/* Graphic pass (paul, 23 Dec 2026: "missing the graphic improvements"). The hero's county map, and a small chart on
+   each of the five things. */
+main .home-hero.hh-warm .hh-map { margin: 0; }
+.hh-map svg { display: block; width: 100%; height: auto; }
+.hh-map .hm-c { stroke: var(--hero-bg); stroke-width: 1.2; stroke-linejoin: round; transition: opacity .15s; }
+.hh-map .hm-c:hover { opacity: .8; }
+/* The lab's one map ramp for "more of something" (graphics checklist C3), its lighter four steps on the navy. */
+.hm-g0 { fill: var(--map-2); background: var(--map-2); } .hm-g1 { fill: var(--map-3); background: var(--map-3); }
+.hm-g2 { fill: var(--map-4); background: var(--map-4); } .hm-g3 { fill: var(--map-5); background: var(--map-5); }
+.hh-map .hm-none { fill: color-mix(in srgb, #fff 20%, transparent); }
+:root:not(#_) main .home-hero.hh-warm .hh-map figcaption { margin: 0 0 .6rem; display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1rem; font-size: var(--fs-note); line-height: 1.4; color: var(--hero-text); }
+.hh-map .hm-title { flex: 1 1 100%; color: var(--hero-ink); font-weight: 700; font-size: var(--fs-small); }
+.hh-map .hm-key { display: flex; flex-wrap: wrap; gap: .25rem .8rem; }
+.hh-map .hm-key i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: .3rem; vertical-align: -1px; }
+:root:not(#_) main .home-hero.hh-warm .hh-map .hh-s { color: var(--hero-text); }
+/* Desktop: the map fills the right side beside the promise; the search, Try and Who it's for go under the promise. */
+@media (min-width: 900px) {
+  main .home-hero.hh-warm .hh-copy { grid-column: 1; grid-row: 1; }
+  main .home-hero.hh-warm .hh-find > * { grid-column: 1; }
+  main .home-hero.hh-warm .hh-find > .search { grid-row: 2; }
+  main .home-hero.hh-warm .hh-find > .hh-try { grid-row: 3; }
+  main .home-hero.hh-warm .hh-find > .page-who { grid-row: 4; }
+  main .home-hero.hh-warm .hh-find > .hh-map { grid-column: 2; grid-row: 1 / span 4; align-self: center; }
+  main .home-hero.hh-warm .hh-find > .home-who { grid-column: 1 / -1; grid-row: 5; }
+  main .home-hero.hh-warm .search { margin-top: .4rem; }
+}
+/* Five things: small charts. */
+.hh-mini { margin: .7rem 0 .2rem; padding: 0; display: grid; gap: .4rem; }
+.hm-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "l b" "t t"; align-items: end; gap: .2rem .5rem; font-size: var(--fs-note); color: var(--slate-text); }
+.hm-row .hm-l { grid-area: l; } .hm-row b { grid-area: b; } .hm-row .hm-t { grid-area: t; }
+.hm-t { display: block; height: 12px; background: var(--grey-line); border-radius: 5px; overflow: hidden; }
+.hm-t i { display: block; height: 100%; background: var(--ink); border-radius: 5px; }
+.hm-row.hm-later .hm-t i { background: color-mix(in srgb, var(--ink) 45%, var(--grey-line)); }
+.hm-row.hm-rent .hm-t i { background: var(--pine); }
+li:has(.hh-tag-owners) .hm-row:not(.hm-rent) .hm-t i { background: var(--own); }
+.hm-row b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.hh-years .hy-cells { display: flex; gap: 4px; }
+.hh-years .hy-cells i { position: relative; flex: 0 0 26px; height: 26px; border-radius: 4px; background: var(--grey-line); overflow: hidden; }
+.hh-years .hy-cells i::before { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--f) * 100%); background: var(--own); }
+.hh-years .hm-l { font-size: var(--fs-note); color: var(--muted); }
+main .home-key .hh-five .hg-bar { margin: .7rem 0 .25rem; height: 12px; background: var(--grey-line); border: 0; }
+main .home-key .hh-five .hg-bar .hg-fill { background: var(--pine); }
+
+/* Counties are links (review of PR 639). */
+main .hh-map svg a:focus-visible path, main .hh-map svg a:hover path { stroke: #fff; stroke-width: 2.5; }
+main .hh-map svg a:focus-visible { outline: none; }
+
+/* Reading the map (paul, 23 Dec 2026): anchor cities, one plain line, and a Fewer-to-More key. */
+main .hh-map .hm-read { display: block; margin: .15rem 0 .45rem; font-size: var(--fs-note); line-height: 1.4; opacity: .85; }
+main .hh-map .hm-end { font-size: var(--fs-note); font-weight: 600; opacity: .8; }
+
+/* The start cards now sit on the light page, under the hero (Codex P1 on HA #3473): their source line takes the page's
+   text and link colours, not the hero's. */
+:root:not(#_) main .home-key .hh-paths .hh-paths-src { color: var(--slate-text); }
+:root:not(#_) main .home-key .hh-paths .hh-paths-src a { color: var(--ink); }
+:root:not(#_) main .home-key .hh-paths .fold-src > summary { color: var(--slate-text); }
+
+/* Map cartography (paul, 23 Dec 2026: "simple cartography, not high quality cartography"). Counties in a five-step
+   teal ramp's darker four (the lightest read as "no data", review of HA #3473), hairline borders in the hero's colour,
+   one firm state edge, interstates with a casing and shields, and a readout naming the county under the pointer. */
+main .hh-map .hm-stage { position: relative; }
+main .hh-map svg { display: block; width: 100%; height: auto; overflow: visible; isolation: isolate; filter: drop-shadow(0 6px 14px rgb(0 0 0 / .35)); }
+:root:not(#_) main .hh-map .hm-c { stroke: var(--hero-bg); stroke-width: .7; stroke-opacity: .75; vector-effect: non-scaling-stroke; }
+main .hh-map svg a:is(:hover, :focus-visible) .hm-c { stroke: #fff; stroke-width: 2.5; stroke-opacity: 1; }
+main .hh-map svg a:is(:hover, :focus-visible) { filter: brightness(1.08); }
+main .hh-map .hm-edge { fill: none; stroke: var(--hero-ink); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+main .hh-map .hm-road-case { fill: none; stroke: var(--hero-bg); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; stroke-opacity: .55; vector-effect: non-scaling-stroke; }
+main .hh-map .hm-road { fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+main .hh-map .hm-shield path { fill: var(--hero-bg); stroke: #fff; stroke-width: 1.4; }
+main .hh-map .hm-shield text { fill: #fff; font-size: 9px; font-weight: 700; text-anchor: middle; }
+main .hh-map .mk-cities .mk-city-name { font-size: 12px; }
+main .hh-map .hm-readout { position: absolute; right: .5rem; bottom: .5rem; margin: 0; padding: .3rem .6rem; border-radius: 6px; background: var(--hero-bg); color: var(--hero-ink); font-size: var(--fs-note); pointer-events: none; }
+main .hh-map .hm-readout b { font-weight: 700; }
+/* The key: one graduated bar, the class breaks at its ticks, lower share to higher share. */
+:root:not(#_) main .home-hero.hh-warm .hh-map .hm-key { display: grid; grid-template-columns: minmax(0, 22rem); gap: .2rem; flex: 1 1 100%; }
+main .hh-map .hm-bar { display: grid; grid-template-columns: repeat(4, 1fr); height: 12px; border-radius: 3px; overflow: hidden; }
+main .hh-map .hm-key .hm-bar i { display: block; width: auto; height: 100%; margin: 0; border-radius: 0; }
+main .hh-map .hm-ticks, main .hh-map .hm-ends { display: flex; justify-content: space-between; font-size: 12px; font-variant-numeric: tabular-nums; }
+main .hh-map .hm-ends { opacity: .8; }
+main .hh-map .hm-roads-src { font-size: 12px; opacity: .85; }
+@media (hover: none) { main .hh-map .hm-readout { display: none; } }
+main .hh-map .hm-readout:empty { display: none; }
+main .hh-map .hm-edge { stroke-width: 2.5; }
+main .hh-map .hm-relief { mix-blend-mode: soft-light; opacity: .35; }
