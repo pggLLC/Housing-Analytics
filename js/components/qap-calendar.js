@@ -65,6 +65,8 @@
       '.qc-next__label { font-size:.8125rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }',
       '.qc-next__event { flex:1 1 240px; font-size:.92rem; font-weight:600; }',
       '.qc-next__date  { font-size:.82rem; color:var(--muted); }',
+      // On a phone the countdown reads on one line (Next deadline 40 days), so the notice under it starts higher.
+      '@media (max-width:640px){ .qc-next > div:first-child { display:flex; align-items:baseline; gap:.35rem; flex-wrap:wrap; } }',
       // F178 — LOI prerequisite subline. Past LOI = critical (red-tint);
       // upcoming LOI = highlight (amber-tint, the operative gate).
       '.qc-next__loi { margin-top:.4rem; padding:.45rem .55rem; border-radius:5px; font-size:.8125rem; font-weight:500; line-height:1.4; }',
@@ -350,7 +352,8 @@
       if (n) {
         n.style.padding = '.5rem .8rem';
         n.style.margin = '0';
-        n.style.maxWidth = '760px';
+        // Full width of its column, like every other notice: capped at 760px the LOI warning ran
+        // tall in a narrow box beside wide page text (paul, 23 Dec).
       }
     });
   }
