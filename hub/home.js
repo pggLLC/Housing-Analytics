@@ -689,7 +689,9 @@
     var src = [];
     if (out.need) src.push('<a href="' + HSRC.b25070 + '">Census ACS 2020–2024, B25070</a> (renters paying 30% or more)');
     if (out.deal && m.press_release_url) src.push('<a href="' + esc(m.press_release_url) + '">CHFA ' + esc(m.round) + ' awards, ' + esc(longDate(m.announcement_date)) + '</a>');
-    out.src = src.length ? '<p class="metric-source hh-paths-src">Sources: ' + src.join(' · ') + '</p>' : '';
+    // Behind one "Source" toggle, as before the cards moved below the hero: at full width the line fits on one row, and
+    // the shared fold leaves a one-row source open (nothing-lost on HA #3473).
+    out.src = src.length ? '<details class="fold-src source-fold fold-src-1"><summary>Source</summary><p class="metric-source hh-paths-src">Sources: ' + src.join(' · ') + '</p></details>' : '';
     return out;
   }
 
