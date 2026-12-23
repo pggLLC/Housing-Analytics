@@ -2606,13 +2606,12 @@ nav.step-path ol > li.sp-current > .sp-box::before { margin: 0 0 8px; height: 6p
   .page-head .page-who { flex-direction: column; gap: .7rem; }
   .page-head .page-who > span { flex: none; }
   .page-head .page-who b { display: block; margin: 0 0 .15rem; }
-  .page-head .ph-panel > .page-who { margin: 1rem 0 0; }
-  /* Place: the right column is the locator map, so Who / How is one short block in the main column, its two parts
-     side by side with no gap between them. */
-  .page-head.has-side .page-who { display: block; max-width: 46rem; padding-left: .75rem; border-left: 3px solid var(--grey-line); }
-  .page-head.has-side .page-who > span { display: inline; padding-left: 0; border-left: 0; }
-  .page-head.has-side .page-who > .pw-how { margin-left: .6rem; }
-  .page-head.has-side .page-who b { display: inline; margin: 0 .35rem 0 0; }
+  /* Place and Town or county: the right column is the locator map or the search, so Who / How is one short block in
+     the main column, its two parts side by side with no gap between them. */
+  .page-head:is(.has-side, .has-panel) .page-who { display: block; max-width: 46rem; padding-left: .75rem; border-left: 3px solid var(--grey-line); }
+  .page-head:is(.has-side, .has-panel) .page-who > span { display: inline; padding-left: 0; border-left: 0; }
+  .page-head:is(.has-side, .has-panel) .page-who > .pw-how { margin-left: .6rem; }
+  .page-head:is(.has-side, .has-panel) .page-who b { display: inline; margin: 0 .35rem 0 0; }
 }
 /* A rate tile's bar, 0 to 100%, with a line where a rule sits (Market check, redesign 22 Dec 2026). */
 .fact-bar { position: relative; display: block; height: 10px; margin: .5rem 0 .35rem; background: var(--grey-line); border-radius: 5px; }
@@ -2674,10 +2673,12 @@ section.quick #quick-result > div[data-out="gap"] { order: -1; }
   .page-head.has-panel .page-who { display: block; margin: .35rem 0 0; padding-left: .75rem; border-left: 3px solid var(--grey-line); font-size: 14px; }
   .page-head.has-panel .page-who > span { display: inline; padding-left: 0; border-left: 0; }
   .page-head.has-panel .page-who > .pw-how { margin-left: .6rem; }
-  .page-head.has-panel { margin-bottom: 0; }
+  .page-head.has-panel { margin-bottom: 0; padding-bottom: 6px; }
+  .page-head.has-panel .page-who { margin-bottom: .45rem; }
+  .page-head.has-panel .ph-panel .search { row-gap: .3rem; }
   .page-head.has-panel + .page-tabs { margin-top: 4px; }
   .page-head.has-panel ~ h2 { margin-top: 8px; }
-  figure.county-need { display: flex; flex-direction: column; padding-top: 10px; }
+  figure.county-need { display: flex; flex-direction: column; padding-top: 8px; }
   figure.county-need > figcaption { display: contents; }
   figure.county-need > * , figure.county-need > figcaption > * { order: 5; }
   figure.county-need > figcaption > strong { order: 0; }
@@ -2686,3 +2687,10 @@ section.quick #quick-result > div[data-out="gap"] { order: -1; }
   figure.county-need > figcaption > .cn-stepper { order: 3; }
   figure.county-need > figcaption > .cn-about { order: 4; }
 }
+/* The place picked, inside the search card as the search's state (Town or county, whole-site review 23 Dec 2026). */
+.page-head .ph-panel .search .pick-clear { margin: 0; }
+/* Its line sits beside the search's label, so the card stays one row taller at most; the box follows full width. */
+.page-head .ph-panel .search:has(.pick-clear) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: .75rem; }
+.page-head .ph-panel .search:has(.pick-clear) > label { width: auto; grid-column: 1; grid-row: 1; margin-bottom: 0; }
+.page-head .ph-panel .search:has(.pick-clear) > .pick-clear { grid-column: 2; grid-row: 1; text-align: right; }
+.page-head .ph-panel .search:has(.pick-clear) > input { grid-column: 1 / -1; grid-row: 2; }
