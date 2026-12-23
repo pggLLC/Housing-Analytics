@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-23T03:44:09.602Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-23T12:44:19.888Z. Do not edit by hand.
 
 ---
 
@@ -37,7 +37,7 @@
 | `data-map-browser.html` | Data Map · Geographic Datasets · COHO Analytics | 85.3 KB |
 | `data-review-hub.html` | Data Trust Center | COHO Analytics | 39.8 KB |
 | `data-status.html` | Data Status | COHO Analytics | 25.3 KB |
-| `deal-calculator.html` | Deal calculator | COHO Analytics | 85.4 KB |
+| `deal-calculator.html` | Deal calculator | COHO Analytics | 86.4 KB |
 | `deal-hub.html` | Build a deal · COHO Analytics | 13.8 KB |
 | `deal-market-analysis.html` | Full market study | COHO Analytics | 9.5 KB |
 | `deal-reference.html` | Deal reference | COHO Analytics | 17.1 KB |
@@ -123,14 +123,14 @@
 | `data/affordable-housing/property-aliases.json` | 1.3 KB | ✅ | — |
 | `data/affordable-housing/property-websites.json` | 31.2 KB | ✅ | — |
 | `data/affordable-housing/regrid-parcels-by-place.json` | 957 B | ✅ | — |
-| `data/alerts/alerts_archive.json` | 4.73 MB | ✅ | — |
+| `data/alerts/alerts_archive.json` | 4.84 MB | ✅ | — |
 | `data/alerts/outlet-decisions.json` | 5.8 KB | ✅ | — |
 | `data/alerts/outlet-register.json` | 31.0 KB | ✅ | — |
-| `data/alerts/outlet-review.json` | 39.0 KB | ✅ | — |
+| `data/alerts/outlet-review.json` | 42.7 KB | ✅ | — |
 | `data/alerts/owner-news.json` | 324 B | ✅ | — |
 | `data/allocations.json` | 15.6 KB | ✅ | — |
 | `data/audit/chfa-qap-watch.json` | 3.41 MB | ✅ | — |
-| `data/audit/funding-watch.json` | 712.1 KB | ✅ | — |
+| `data/audit/funding-watch.json` | 719.1 KB | ✅ | — |
 | `data/audit/quarantine-candidates.json` | 483 B | ✅ | — |
 | `data/audit/upstream-vintage-watch.json` | 1.2 KB | ✅ | — |
 | `data/benchmarks/str-license-counts.json` | 5.8 KB | ✅ | — |
@@ -2067,11 +2067,11 @@
 | `data/policy/unit-size-standards.json` | 4.9 KB | ✅ | — |
 | `data/policy/vacancy-tax.json` | 45.8 KB | ✅ | — |
 | `data/policy/where-to-build-context.json` | 34.0 KB | ✅ | — |
-| `data/policy_briefs.json` | 1.02 MB | ✅ | — |
+| `data/policy_briefs.json` | 1.03 MB | ✅ | — |
 | `data/policy_briefs_curated.json` | 458.1 KB | ✅ | — |
 | `data/polymarket-curated.json` | 6.1 KB | ✅ | — |
 | `data/polymarket-data.json` | 18.7 KB | ✅ | — |
-| `data/polymarket-history.json` | 294.8 KB | ✅ | — |
+| `data/polymarket-history.json` | 296.9 KB | ✅ | — |
 | `data/processed/rent_burden_crosscheck.json` | 648.2 KB | ✅ | — |
 | `data/provenance/deal-calculator.json` | 3.0 KB | ✅ | — |
 | `data/provenance/hna-scenario-builder.json` | 4.1 KB | ✅ | — |
@@ -2095,7 +2095,7 @@
 
 ## Test Files
 
-826 test files found.
+827 test files found.
 
 | File | Size |
 |------|------|
@@ -2170,7 +2170,7 @@
 | `test/chfa-pma-checklist.test.js` | 17.6 KB |
 | `test/chfa-portfolio-filters.test.js` | 6.3 KB |
 | `test/chfa-portfolio-location-link.test.js` | 6.1 KB |
-| `test/chfa-qap-calendar.test.js` | 14.3 KB |
+| `test/chfa-qap-calendar.test.js` | 15.0 KB |
 | `test/chfa-rent-limits.test.js` | 11.4 KB |
 | `test/chfa-round-two-brief.test.mjs` | 7.4 KB |
 | `test/chrome-working-place.test.mjs` | 5.3 KB |
@@ -2582,6 +2582,7 @@
 | `test/notify-cancelled-outcome.test.js` | 3.5 KB |
 | `test/old-pages-forward.test.mjs` | 25.0 KB |
 | `test/one-canonical-step-sequence.test.mjs` | 6.2 KB |
+| `test/one-step-bar.test.js` | 7.6 KB |
 | `test/orphan-nav-cleanup.test.js` | 3.7 KB |
 | `test/osm-buildings-not-zoning.test.js` | 2.7 KB |
 | `test/ownership-answer-leads.test.js` | 6.4 KB |
@@ -2682,7 +2683,7 @@
 | `test/ranking-scenarios.test.js` | 3.1 KB |
 | `test/rebuild-derived-chain.test.mjs` | 8.9 KB |
 | `test/recommendation-burden-vintages.test.js` | 2.0 KB |
-| `test/recommendation-leads-with-the-conclusion.test.mjs` | 36.6 KB |
+| `test/recommendation-leads-with-the-conclusion.test.mjs` | 37.3 KB |
 | `test/recommendation-transit-zone.test.mjs` | 13.6 KB |
 | `test/redfin-place-market-tracker.test.js` | 4.8 KB |
 | `test/region-membership.test.js` | 4.0 KB |
