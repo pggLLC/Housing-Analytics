@@ -253,8 +253,19 @@
     });
     var apis = I.getApiSources ? I.getApiSources().filter(function (s) { return safe(s.apiEndpoint); }) : [];
     var newest = all.reduce(function (m, s) { return s.lastUpdated && s.lastUpdated > m ? s.lastUpdated : m; }, '');
+    // Redesign: the answer under the name, and the status bar in the page top so a phone sees the picture first.
+    var nOf = {}; all.forEach(function (s) { nOf[s.status] = (nOf[s.status] || 0) + 1; });
+    var shownSt = order.filter(function (k) { return nOf[k]; });
+    var topBar = '<div class="fresh-bar" aria-hidden="true">' + shownSt.map(function (k) {
+      return '<span style="flex:' + nOf[k] + ';background:' + FRESH_COLOR[k] + '"></span>';
+    }).join('') + '</div><p class="fresh-key">' + shownSt.map(function (k) {
+      return '<span><span class="fresh-dot" style="background:' + FRESH_COLOR[k] + '" aria-hidden="true"></span>' + num(nOf[k]) + ' ' + esc(STATUS[k][0].toLowerCase()) + '</span>';
+    }).join(' ') + '</p>';
     return T.head({
       kind: 'data', crumbs: crumbs, title: 'Data sources',
+      lead: all.length ? { html: '<em>' + num(stats.counts.current || 0) + ' of ' + num(stats.total) + '</em> sources are current for how often they change.',
+        src: 'COHO source registry, status as of ' + esc(newest) + ', from each source\u2019s own release date.' } : null,
+      strip: all.length ? '<div class="ds-top-bar">' + topBar + '</div>' : '',
       answer: 'Every source behind the site, who publishes it, when it was last brought in and whether that is recent enough for how often it changes.',
       meta: '<span class="scope-tag">Status as of ' + esc(newest) + '</span> From each source’s own release date, by the site’s rules.',
       facts: [
