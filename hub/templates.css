@@ -851,6 +851,12 @@ th[aria-sort="descending"] > button.th-sort::after { content: "\2193"; color: va
 .fresh-n { font-size: 1.6rem; font-weight: 700; line-height: 1.1; }
 .fresh-word { font-weight: 600; display: inline-flex; align-items: center; gap: .4rem; }
 .fresh-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.first-strip .fresh-bar { margin: .35rem 0 .4rem; }
+/* The page-top copy is for phones and tablets, where the section's own bar sits screens lower. On a wide screen both
+   would share the first screen, so only the section's bar shows there (independent review, 637). */
+@media (min-width: 900px) { .page-head .first-strip:has(> .ds-top-bar) { display: none; } }
+.fresh-key { display: flex; flex-wrap: wrap; gap: .25rem .9rem; margin: 0 0 .5rem; font-size: 13.5px; color: var(--muted, #334155); }
+.fresh-key > span { display: inline-flex; align-items: center; gap: .35rem; white-space: nowrap; }
 .fresh-why { font-size: 13px; color: var(--muted); }
 /* Equity price chart: desktop and phone drawings (3.1); phone labels stay at 13 px. */
 .eq-chart .viz-p { display: none; max-width: 340px; }
@@ -887,6 +893,11 @@ th[aria-sort="descending"] > button.th-sort::after { content: "\2193"; color: va
 /* ---------- Free report (#/report, drawing 4.3): paper sheets on screen, one sheet per printed page ---------- */
 .report-actions { margin: .75rem 0 .25rem; }
 .report-actions button.button-link { font: inherit; cursor: pointer; border: 0; }
+/* Redesign: on phone the three report buttons share one row, so the cover starts on the first screen. */
+@media (max-width: 640px) {
+  .report-actions { display: flex; flex-wrap: nowrap; gap: .35rem; }
+  .report-actions .button-link, .report-actions button.button-link { flex: 1 1 0; min-width: 0; min-height: 44px; padding: .4rem .35rem; font-size: .82rem; line-height: 1.15; text-align: center; display: flex; align-items: center; justify-content: center; }
+}
 .report { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin: 1.25rem 0 2rem; }
 .sheet { min-width: 0; background: var(--card); border: 1px solid var(--line-strong); border-top: 8px solid var(--green); border-radius: 4px; padding: 1.5rem 1.75rem 1rem; max-width: 52rem; box-sizing: border-box; }
 .sheet > h2:first-child { margin-top: 0; color: var(--green); }
@@ -2587,6 +2598,9 @@ nav.step-path ol > li.sp-current > .sp-box::before { margin: 0 0 8px; height: 6p
   .page-head.has-lead:not(.has-side) > * { grid-column: 1 / -1; }
   .page-head.has-lead:not(.has-side) > :is(.page-kind, h1, .page-lead, .page-answer, .page-meta, .first-terms) { grid-column: 1; }
   .page-head.has-lead:not(.has-side) > .page-who { grid-column: 2; grid-row: 2 / span 2; flex-direction: column; gap: .7rem; margin: .5rem 0 0; }
+  /* A page with its breadcrumb in the head has one row more above the name: start Who beside the name, or its
+     height stretches the kicker's row and pushes the name down (Homes at risk, redesign). */
+  .page-head.has-lead:not(.has-side):has(> .crumbs) > .page-who { grid-row: 3 / span 2; }
   .page-head.has-lead:not(.has-side) > .page-who > span { flex: none; }
   .page-head.has-lead:not(.has-side) > .page-who b { display: block; margin: 0 0 .15rem; }
 }

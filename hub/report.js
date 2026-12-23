@@ -53,6 +53,7 @@
     var foot = name + ' · Preliminary summary · Free edition';
     var b30 = s.place ? s.place.bands[0] : null;
 
+    var need20 = v('future_units_needed_20yr');
     // Cover.
     var cover = '<p class="rpt-brand">COHO Analytics</p><h2 class="rpt-title">Preliminary housing needs<br>and market summary</h2>' +
       '<p class="rpt-place">' + esc(s.entry.label) + (s.isCounty ? '' : ', ' + esc(s.countyName)) + '</p>' +
@@ -114,6 +115,9 @@
 
     return T.head({
       kind: 'tool', crumbs: T.trail('places', TITLE, [{ label: 'Pick a place', href: '#/report' }]), title: 'Free report: ' + s.entry.label,
+      // Redesign: the report's headline figure under its name, the same 20-year count as its cover tile, rounded to tens for a town as the needs page does.
+      lead: need20 != null && need20 > 0 ? { html: (s.isCounty ? '' : 'About ') + '<em>' + num(s.isCounty ? need20 : Math.round(need20 / 10) * 10) + ' more homes</em> are needed in ' + esc(name) + ' over 20 years.',
+        src: 'All homes, rented and owned. Source: ' + esc(srcOf(s, 'future_units_needed_20yr') || 'COHO HNA') + '.' } : null,
       answer: 'A preliminary housing needs and market summary you can print or save as a PDF. Five short sections, every figure sourced.',
       aside: '<div class="actions report-actions"><button type="button" class="button-link" data-print>Download PDF</button>' +
         '<a class="button-link secondary" href="#/place/' + esc(g) + '">Full needs assessment</a><a class="button-link secondary" href="#/market?g=' + esc(g) + '">Rental market check</a></div>' +
