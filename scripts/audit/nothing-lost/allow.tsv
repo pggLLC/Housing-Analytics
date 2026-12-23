@@ -2,3 +2,35 @@
 # Add a line only in the PR that makes the change, after the owner approves that item in writing. Empty = nothing may be lost.
 *	link	on the november # # ballot
 *	heading	about # more homes are needed here from # to #
+*	link	see a place s needs salida # of renters pay # or more census acs # # # year star
+*	link	see a place s needs lake city # of renters pay # or more census acs # # # year s
+*	link	see a place s needs chaffee county # of renters pay # or more census acs # # # y
+*	link	see a place s needs pueblo # of renters pay # or more census acs # # # year star
+*	link	test whether a project works # round two # projects # homes funded chfa november
+*	link	find where to build # towns and communities side by side sorted your way census 
+#/?door=build&town=08015|1280	fold	source
+#/?door=build&town=0842330|1280	fold	source
+#/?door=build&town=0867280|1280	fold	source
+#/?door=build|1280	fold	source
+#/?door=council&town=08015|1280	fold	source
+#/?door=council&town=0842330|1280	fold	source
+#/?door=council&town=0867280|1280	fold	source
+#/?door=council|1280	fold	source
+#/?door=operate&town=08015|1280	fold	source
+#/?door=operate&town=0842330|1280	fold	source
+#/?door=operate&town=0867280|1280	fold	source
+#/?door=operate|1280	fold	source
+#/?town=08015&door=build|1280	fold	source
+#/?town=08015&door=council|1280	fold	source
+#/?town=08015&door=operate|1280	fold	source
+#/?town=08015|1280	fold	source
+#/?town=0842330&door=build|1280	fold	source
+#/?town=0842330&door=council|1280	fold	source
+#/?town=0842330&door=operate|1280	fold	source
+#/?town=0842330|1280	fold	source
+#/?town=0867280&door=build|1280	fold	source
+#/?town=0867280&door=council|1280	fold	source
+#/?town=0867280&door=operate|1280	fold	source
+#/?town=0867280|1280	fold	source
+#/|1280	fold	source
+index.html|1280	fold	source

@@ -813,7 +813,13 @@
       var a = ev.target && ev.target.closest && ev.target.closest('.hh-map a[data-hm-name]');
       if (!a) return;
       var out = a.closest('.hh-map').querySelector('.hm-readout');
-      if (out) out.innerHTML = '<b>' + a.getAttribute('data-hm-name') + '</b> ' + (a.getAttribute('data-hm-v') ? a.getAttribute('data-hm-v') + ' of renters' : 'no figure');
+      if (!out) return;
+      // Built from text nodes, never as HTML (CodeQL on HA #3473).
+      var b = global.document.createElement('b');
+      b.textContent = a.getAttribute('data-hm-name');
+      out.textContent = '';
+      out.appendChild(b);
+      out.appendChild(global.document.createTextNode(' ' + (a.getAttribute('data-hm-v') ? a.getAttribute('data-hm-v') + ' of renters' : 'no figure')));
     };
     global.document.addEventListener('mouseover', show);
     global.document.addEventListener('focusin', show);
