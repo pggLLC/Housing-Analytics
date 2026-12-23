@@ -122,12 +122,15 @@
       // 25 Nov: the menu said "Money and deals", the page only "Build a deal").
       '<p class="page-kind">' + esc(o.kindLabel || KINDS[o.kind]) + '</p>' +
       '<h1>' + esc(o.title) + '</h1>' + lead(o) +
-      (o.answer ? '<p class="page-answer">' + o.answer + '</p>' : '') + firstTerms(o.title + ' ' + (o.answer || '')) + whoFor(o) +
+      (o.answer ? '<p class="page-answer">' + o.answer + '</p>' : '') + firstTerms(o.title + ' ' + (o.answer || '')) + (panel ? '' : whoFor(o)) +
       // Gemini round 10, pick A (paul 11-05): a graphic strip under 200 px, after the sentence that says what the page is for.
       (o.strip ? '<div class="first-strip">' + o.strip + '</div>' : '') +
       (o.meta || o.dated ? '<p class="page-meta">' + (o.meta || '') + (o.dated && newest(o.dated) ? (o.meta ? ' ' : '') + stamp(o.datedWord || 'Data updated', newest(o.dated)) : '') + '</p>' : '') +
       (side || panel ? '' : o.aside || '') + factStrip(o.facts) + (side ? '</div><div class="ph-side">' + (o.aside || '') + '</div>' : '') +
-      (panel ? '</div><div class="ph-panel">' + o.panel + (o.aside || '') + '</div>' : '') + '</header>';
+      // Who it's for / How to use it sits in the page top's right column on a wide screen: under the search where the
+      // page has one. A place page's right column holds its map, so there it is one short block under the answer
+      // (one layout, whole-site review 23 Dec 2026).
+      (panel ? '</div><div class="ph-panel">' + o.panel + (o.aside || '') + whoFor(o) + '</div>' : '') + '</header>';
   }
 
   // The one segmented switch (paul, 6 Dec 2026: the finder's two-line switch was "kinda big"). One line, 44px tall,

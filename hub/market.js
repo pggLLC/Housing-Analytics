@@ -669,6 +669,11 @@
     var rec = val(s.c, 'ownership_need_recommendation');
     return T.head({
       kind: 'tool', crumbs: T.trail('deal', 'Buyer market check', [{ label: 'Market check', href: '#/for-sale' }]), title: 'Buyer market check: ' + s.entry.label, step: freeStep('#/for-sale', g),
+      // The answer as the page's first big line, the same sentence as the chart under it (whole-site review 23 Dec 2026).
+      lead: home == null ? null : { html: r.short.length === r.bands.length ? 'Even a household at 120% AMI falls <em>$' + num(home - r.bands[3][1]) + '</em> short of the typical home.'
+          : r.short.length ? 'Households up to ' + esc(r.short[r.short.length - 1][0]) + ' fall short of the typical home; at 80% AMI the gap is <em>$' + num(home - at80) + '</em>.'
+          : 'A household at 60% AMI can afford the typical home.',
+        src: esc('Typical home: ' + r.homeSrc[0] + '. What each income can pay: HUD FY2026 income limits, four-person household, through the site’s ownership engine.') },
       answer: 'Who can buy here, how far each income falls short of the typical home, and how deed-restricted resale formulas keep homes affordable.',
       meta: '<span class="scope-tag">Free screen, not a for-sale study</span>' + (rec ? ' The HNA reads this place as: ' + esc(rec) + '.' : ''),
       facts: facts.filter(Boolean)

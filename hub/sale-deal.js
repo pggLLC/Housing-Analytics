@@ -310,11 +310,14 @@
   }
 
   function view(params) {
-    var head = T.head({ kind: 'tool', crumbs: T.trail('deal', 'Quick for-sale estimate', [{ label: 'Deal calculator', href: '#/deal-calculator' }]), title: 'Quick for-sale estimate', step: { at: '#/sale-deal', geoid: inAddress() || undefined },
+    // The gap a home as the page's first big line once the estimate runs (whole-site review 23 Dec 2026): the same figure
+    // as the result card, so the page top and the card never disagree. Every input redraws the page, top included.
+    var headWith = function (lead) { return T.head({ kind: 'tool', lead: lead, crumbs: T.trail('deal', 'Quick for-sale estimate', [{ label: 'Deal calculator', href: '#/deal-calculator' }]), title: 'Quick for-sale estimate', step: { at: '#/sale-deal', geoid: inAddress() || undefined },
       // The for-sale path's step 4 (Codex P2 on HA #3205): the shared step bar, so the path and its next step stay in view.
       // A place in the address becomes the working place, so the bar, its onward links and the County box name one place
       // (Codex P2 on HA #3205, as deal-tool.js does for the rental calculator). T.head draws it (one page top).
-      answer: 'Does a for-sale project close? What each home costs against the price a buyer at the target income can pay, what may fill the gap, and what the public keeps when the home resells.' });
+      answer: 'Does a for-sale project close? What each home costs against the price a buyer at the target income can pay, what may fill the gap, and what the public keeps when the home resells.' }); };
+    var head = headWith(null);
     if (!Q()) return head;
     Q().load(); load();
     if (failed || Q().failed()) return head + '<p class="callout" role="status">The data did not load (' + esc(failed || Q().failed()) + ').</p>';
@@ -323,6 +326,10 @@
     if (o) followed = pagePlace(); else follow(quick());
     var link = linkNote(o);
     var s = quick(), bad = Q().problem(s), r = s.county && !bad ? run(s, x, data) : null, ok = r && r.status === 'ok';
+    if (ok && r.subsidyGapPerUnit > 0) head = headWith({ html: '<em>' + esc(money(r.subsidyGapPerUnit)) + '</em> gap a home: what each costs to build, less what a buyer at ' + esc(String(s.target)) + '% of median income can pay.',
+      src: 'COHO Deal Engine, from the cost in the boxes below and HUD FY2026 income limits.' });
+    else if (ok) head = headWith({ html: 'The price a buyer at ' + esc(String(s.target)) + '% of median income can pay covers the cost, with <em>' + esc(money(r.surplusPerUnit)) + '</em> room a home.',
+      src: 'COHO Deal Engine, from the cost in the boxes below and HUD FY2026 income limits.' });
     var counties = (data.hud.counties || []).slice().sort(function (a, b) { return String(a.county_name).localeCompare(String(b.county_name)); });
     var county = counties.filter(function (c) { return c.fips === s.county; })[0];
     var inputs = '<form class="homes sale-form" data-action="sale-full" novalidate>' +
