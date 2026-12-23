@@ -202,6 +202,24 @@
       put(dst, 'textContent', text || '—');
       dst.classList.toggle('dq-unavailable', /^Unavailable\b/.test(text));
     });
+    leadSync(noCounty, countySel);
+  }
+
+  // The page's answer under its name (redesign, 23 Dec 2026): the funding gap, read from the pro forma's own gap line
+  // (dc-su-gap) as the four results above are, so the two never differ. Shown only once a county is set; a gap that is
+  // not a dollar figure (blank or unavailable) shows no answer. Rental mode only (deal-calculator.html hides it for sale).
+  function leadSync(noCounty, countySel) {
+    var box = $('dcLead'), ans = $('dcLeadAnswer'), src = $('dcLeadSrc'), cell = $('dc-su-gap');
+    if (!box || !ans) return;
+    var text = !noCounty && cell ? cell.textContent.replace(/\s+/g, ' ').trim() : '';
+    var m = /^\$[\d,]+$/.test(text) ? text : '';
+    if (!m) { put(box, 'hidden', true); return; }
+    var county = countySel && countySel.selectedIndex >= 0 ? countySel.options[countySel.selectedIndex].text.split(' \u2014 ')[0] : '';
+    var html = m === '$0' ? 'On these answers the sources <em>cover the cost</em>, with no funding gap.'
+      : 'On these answers the deal has a funding gap of <em>' + m + '</em>.';
+    if (ans.innerHTML !== html) ans.innerHTML = html;
+    put(src, 'textContent', 'From the pro forma below' + (county ? ', with CHFA rent and income limits for ' + county : '') + '. Screening estimate, not underwriting; every line can be changed.');
+    put(box, 'hidden', false);
   }
 
   // Homes that earn no credit, by the full calculator's own rule (DealEngine.isLihtcCreditEligiblePct).

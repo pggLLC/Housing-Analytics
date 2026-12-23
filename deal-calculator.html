@@ -51,7 +51,9 @@
   <style>/* The header, footer and trail keep the new pages' small-print colour (hub/palette.css, read at build). */
   :is(.skip-link, .site-header, .site-footer, .crumbs, .ma-step-bar, .ma-page-head) { --muted: #64748B; }
   @media screen and (prefers-color-scheme: dark) { :root:not(.light-mode) :is(.skip-link, .site-header, .site-footer, .crumbs, .ma-step-bar, .ma-page-head) { --muted: #A3B3AD; } }
-  @media screen { :root.dark-mode :is(.skip-link, .site-header, .site-footer, .crumbs, .ma-step-bar, .ma-page-head) { --muted: #A3B3AD; } }</style>
+  @media screen { :root.dark-mode :is(.skip-link, .site-header, .site-footer, .crumbs, .ma-step-bar, .ma-page-head) { --muted: #A3B3AD; } }
+  /* The gap answer under the name is the rental pro forma's; the for-sale mode has its own price gap further down. */
+  .ma-page-head:has(> .page-answer[data-dc-mode="ownership"]:not([hidden])) > #dcLead { display: none; }</style>
   <!-- L3 — print stylesheet for IC packet export -->
   <link rel="stylesheet" href="css/print.css" media="print">
   <!-- Counts data requests still in flight, so the developer Deal workbook waits for the CHFA and policy
@@ -219,11 +221,16 @@
 
   <!-- The shared page top (one page top, 6 Dec 2026): the kicker, the title and one line on where to start, drawn as on
        every other step page (deal-market-analysis.html). The step bar above is the page's one strip, so no breadcrumb. -->
-  <header class="page-head page-tool page-step ma-page-head" data-template="tool">
+  <header class="page-head page-tool page-step ma-page-head has-lead" data-template="tool">
     <p class="page-kind">Tool</p>
     <h1><span data-dc-mode="rental">Deal calculator</span><span data-dc-mode="ownership" hidden>For-sale ownership feasibility</span></h1>
+    <!-- Redesign (23 Dec 2026): the answer under the name once a county is set, read from the pro forma's own gap line
+         (js/deal-calculator-quick.js fills it). -->
+    <div class="page-lead" id="dcLead" hidden><p class="lead-answer" role="heading" aria-level="2" id="dcLeadAnswer"></p><p class="lead-src" id="dcLeadSrc"></p></div>
     <p class="page-answer" data-dc-mode="rental"><a href="#dc-inputs-col">Enter the county, total development cost and homes.</a> Credits, equity and the funding gap update as you type.</p>
     <p class="page-answer" data-dc-mode="ownership" hidden><a href="#dc-inputs-col">Start here: enter total development cost, homes and target income.</a> The price gap per home updates as you type.</p>
+    <!-- Redesign (23 Dec 2026): the shared Who it's for line, as on every other page top. -->
+    <p class="page-who"><span class="pw-who"><b>Who it’s for</b> Developers and lenders who need every line of a deal</span><span class="pw-how"><b>How to use it</b> Start with the five quick answers, then change any line of the pro forma.</span></p>
   </header>
   <main id="main-content">
 
