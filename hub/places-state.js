@@ -113,14 +113,13 @@
     var SB = global.ScenarioBuilder, CCM = global.CohortComponentModel;
     // o.lead: the twenty-year figure as the page's first big line once it is worked out (whole-site review 23 Dec 2026).
     // A town rounds to tens and a county stays exact, the same rule as the free report's title, so the two agree.
-    var headWith = function (lead) { return T.head({
-      kind: 'tool', crumbs: T.trail('places', title), title: title, step: step, lead: lead,
+    var head = T.head({
+      kind: 'tool', crumbs: T.trail('places', title), title: title, step: step,
       answer: free ? 'How many homes a Colorado county, town or CDP would need on the state forecast, with half its migration, or with one and a half times its migration.'
         : 'Change the State Demography Office forecast for any Colorado county, town or CDP and see how many homes it would need.',
       meta: free ? 'Three fixed cases from the State Demography Office’s cohort model. The state forecast case matches the needs assessment.'
         : 'The State Demography Office’s cohort model. At 100% on every setting the figures match the needs assessment.'
-    }); };
-    var head = headWith(null);
+    });
     if (!SB || !CCM) return head + '<p class="callout">The forecast model did not load.</p>';
     var g = asked || (work && work.geoid) || '08077';
     var r = rankList(s.data.ranking).filter(function (x) { return x.geoid === g; })[0];
@@ -166,7 +165,7 @@
     var caseName = isDefault ? 'State forecast' : free ? (p.migration_pct === 50 ? 'Half the migration' : '1.5× the migration') : 'Your scenario';
     if (fig && fig.total > 0) {
       var allN = ctx.isCounty ? fig.total : Math.round(fig.total / 10) * 10;
-      head = headWith({ html: (ctx.isCounty ? '' : 'About ') + '<em>' + num(allN) + ' more homes</em> would be needed in ' + esc(geo.name) + ' by ' + fig.year +
+      head = T.withLead(head, { html: (ctx.isCounty ? '' : 'About ') + '<em>' + num(allN) + ' more homes</em> would be needed in ' + esc(geo.name) + ' by ' + fig.year +
         (isDefault ? ' on the state forecast' : free ? ' with ' + esc(caseName.toLowerCase()) : ' in your scenario') + (fig.inCommuters != null ? ', counting people who commute in today' : '') + '.',
         src: 'Colorado State Demography Office forecast' + (ctx.isCounty ? '' : '; ' + esc(geo.name) + '’s share of the county') + (fig.inCommuters != null ? '; people who commute in: LEHD LODES 2024 and ACS PUMS 2020-2024 5-year' : '') + '.' + (ctx.isCounty ? '' : ' The exact count is under Result.') });
     }

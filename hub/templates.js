@@ -107,6 +107,14 @@
     return o.lead && o.lead.html ? '<div class="page-lead"><p class="lead-answer" role="heading" aria-level="2">' + o.lead.html + '</p>' +
       (o.lead.src ? '<p class="lead-src">' + o.lead.src + '</p>' : '') + '</div>' : '';
   }
+  // A page that works out its answer after drawing its top (Growth scenarios, Quick for-sale estimate) adds it here, to
+  // the top already drawn, so the step bar and everything else stay exactly as first drawn (nothing-lost on HA #3475:
+  // drawing the top a second time redrew the step bar after the page had set its working place).
+  function withLead(html, l) {
+    var add = lead({ lead: l });
+    if (!add || html.indexOf('</h1>') < 0) return html;
+    return html.replace('<header class="page-head ', '<header class="page-head has-lead ').replace('</h1>', '</h1>' + add);
+  }
   function head(o) {
     var bar = stepBar(o.step, o.title);
     // o.visual: a small picture beside the title (a locator map on place pages; big visual pass, paul 11-06).
@@ -916,5 +924,5 @@
     }).join('') + '</ul>';
   }
 
-  global.LabTpl = { TEMPLATES: TEMPLATES, summary: summary, ownerGap: ownerGap, short: short, B25119_URL: B25119_URL, newest: newest, stamp: stamp, means: means, terms: terms, firstTerms: firstTerms, whoFor: whoFor, alt: alt, ALT_MAX: ALT_MAX, gapTone: gapTone, toneBadge: toneBadge, crumbs: crumbs, trail: trail, head: head, factStrip: factStrip, onThisPage: onThisPage, pageTabs: pageTabs, next: next, seg: seg, source: source, fold: fold, foldHtml: foldHtml, openAround: openAround, printBar: printBar, loadPdfTools: loadPdfTools, loadBrand: loadBrand, brandCsv: brandCsv, foldSources: foldSources, sortable: sortable, flow: flow, dots: dots, choices: choices, tel: tel, telLinks: telLinks };
+  global.LabTpl = { TEMPLATES: TEMPLATES, summary: summary, ownerGap: ownerGap, short: short, B25119_URL: B25119_URL, newest: newest, stamp: stamp, means: means, terms: terms, firstTerms: firstTerms, whoFor: whoFor, alt: alt, ALT_MAX: ALT_MAX, gapTone: gapTone, toneBadge: toneBadge, crumbs: crumbs, trail: trail, head: head, withLead: withLead, factStrip: factStrip, onThisPage: onThisPage, pageTabs: pageTabs, next: next, seg: seg, source: source, fold: fold, foldHtml: foldHtml, openAround: openAround, printBar: printBar, loadPdfTools: loadPdfTools, loadBrand: loadBrand, brandCsv: brandCsv, foldSources: foldSources, sortable: sortable, flow: flow, dots: dots, choices: choices, tel: tel, telLinks: telLinks };
 })(window);
