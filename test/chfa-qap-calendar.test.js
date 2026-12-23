@@ -234,7 +234,14 @@ function isoOffset(days) {
         { id: 'next-loi', name: 'Next year R1 LOI', date: isoOffset(355), category: '9pct-r1-loi', status: 'upcoming' },
       ],
     };
-    const card = (await renderWith(fx, 'pill')).querySelector('.qc-next__loi');
+    const pill = await renderWith(fx, 'pill');
+    // The closed-LOI note can be dismissed: shown in full with a dismiss button, its one-line form (with Show)
+    // waits hidden under the same key, and nothing is removed.
+    const full = pill.querySelector('.qc-next__loi--full'), short = pill.querySelector('.qc-next__loi--short');
+    assert.ok(full && short && !full.hidden && short.hidden, 'closed LOI: full note shown, one-line form hidden until dismissed');
+    assert.ok(full.querySelector('[data-qc-hide]') && short.querySelector('[data-qc-show]'), 'closed LOI: dismiss and Show buttons');
+    assert.equal(full.getAttribute('data-qc-dismiss'), short.getAttribute('data-qc-dismiss'), 'closed LOI: both forms share one dismiss key');
+    const card = full;
     assert.ok(card, 'next deadline with an LOI must show the LOI line');
     const [y, m, d] = isoOffset(-10).split('-').map(Number);
     const want = new Date(y, m - 1, d).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });

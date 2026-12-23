@@ -48,6 +48,7 @@
   }
 
   function _ensureStyles() {
+    _wireDismiss();
     if (document.getElementById('qc-styles')) return;
     var st = document.createElement('style');
     st.id = 'qc-styles';
@@ -71,6 +72,11 @@
       // upcoming LOI = highlight (amber-tint, the operative gate).
       '.qc-next__loi { margin-top:.4rem; padding:.45rem .55rem; border-radius:5px; font-size:.8125rem; font-weight:500; line-height:1.4; }',
       '.qc-next__loi strong { font-weight:700; }',
+      '.qc-next__loi[hidden] { display:none; }',
+      '.qc-next__loi--full { position:relative; padding-right:2rem; }',
+      '.qc-next__x { position:absolute; top:.2rem; right:.3rem; min-width:28px; min-height:28px; border:0; background:none; color:inherit; font-size:1.15rem; line-height:1; cursor:pointer; border-radius:4px; }',
+      '.qc-next__btn { min-height:24px; line-height:1.3; vertical-align:baseline; border:1px solid currentColor; background:none; color:inherit; font:inherit; font-weight:600; padding:.05rem .5rem; border-radius:4px; cursor:pointer; }',
+      '.qc-next__x:focus-visible, .qc-next__btn:focus-visible { outline:2px solid currentColor; outline-offset:1px; }',
       '.qc-next__loi--past { background:rgba(220,38,38,.1); border:1px solid rgba(220,38,38,.3); color:#991b1b; }',
       '.dark-mode .qc-next__loi--past { background:rgba(248,113,113,.15); color:#fecaca; border-color:rgba(248,113,113,.4); }',
       '.qc-next__loi--upcoming { background:rgba(245,158,11,.12); border:1px solid rgba(245,158,11,.4); color:#92400e; }',
@@ -195,6 +201,27 @@
       '</div>';
   }
 
+  var DISMISS_KEY = 'coho:qap-loi-dismissed:';
+  function _dismissed(k) { try { return localStorage.getItem(k) === '1'; } catch (e) { return false; } }
+  function _wireDismiss() {
+    if (typeof document === 'undefined' || document.__qcDismissWired) return;
+    document.__qcDismissWired = true;
+    document.addEventListener('click', function (ev) {
+      var b = ev.target && ev.target.closest && ev.target.closest('[data-qc-hide],[data-qc-show]');
+      if (!b) return;
+      var box = b.closest('[data-qc-dismiss]'), k = box && box.getAttribute('data-qc-dismiss'), wrap = box && box.parentNode;
+      if (!k || !wrap) return;
+      var hide = b.hasAttribute('data-qc-hide');
+      try { if (hide) localStorage.setItem(k, '1'); else localStorage.removeItem(k); } catch (e) { /* storage blocked: this visit only */ }
+      [].forEach.call(wrap.querySelectorAll('[data-qc-dismiss]'), function (el) {
+        if (el.getAttribute('data-qc-dismiss') !== k) return;
+        el.hidden = el.classList.contains('qc-next__loi--full') ? hide : !hide;
+      });
+      var other = wrap.querySelector('[data-qc-dismiss] ' + (hide ? '[data-qc-show]' : '[data-qc-hide]'));
+      if (other) other.focus();
+    });
+  }
+
   function _renderNextDeadline(events, today, data) {
     // Find the soonest upcoming deadline event (R1/R2 application due
     // OR QAP comment period start). Awards aren't "deadlines" you act on.
@@ -226,8 +253,17 @@
       var loiDays  = _daysUntil(loiDate, today);
       var loiIsPast = loiDate && loiDate.getTime() < today.getTime();
       if (loiIsPast) {
+        // A visitor can dismiss the closed-LOI note (paul, 23 Dec). It folds to its first line with a Show
+        // button, never vanishes, and is remembered for this deadline only: a new round shows it in full again.
+        var dkey = _esc(DISMISS_KEY + (loi.date || '') + '|' + (next.date || '') + '|' + (next.name || ''));
+        var gone = _dismissed(DISMISS_KEY + (loi.date || '') + '|' + (next.date || '') + '|' + (next.name || ''));
         loiHtml =
-          '<div class="qc-next__loi qc-next__loi--past">' +
+          '<div class="qc-next__loi qc-next__loi--past qc-next__loi--short"' + (gone ? '' : ' hidden') + ' data-qc-dismiss="' + dkey + '">' +
+            '<strong>⚠ LOI gate closed</strong> · was due ' + _fmtDate(loiDate) + '. ' +
+            '<button type="button" class="qc-next__btn" data-qc-show aria-label="Show the full LOI note">Show</button>' +
+          '</div>' +
+          '<div class="qc-next__loi qc-next__loi--past qc-next__loi--full"' + (gone ? ' hidden' : '') + ' data-qc-dismiss="' + dkey + '">' +
+            '<button type="button" class="qc-next__x" data-qc-hide aria-label="Dismiss this note">\u00d7</button>' +
             '<strong>⚠ LOI gate closed</strong> · was due ' + _fmtDate(loiDate) +
             '. The application deadline below is informational only. Entering this round now is not realistic for two reasons: ' +
             '(1) the CHFA LOI has already passed, and ' +
