@@ -165,7 +165,7 @@
     var caseName = isDefault ? 'State forecast' : free ? (p.migration_pct === 50 ? 'Half the migration' : '1.5× the migration') : 'Your scenario';
     if (fig && fig.total > 0) {
       var allN = ctx.isCounty ? fig.total : Math.round(fig.total / 10) * 10;
-      head = T.withLead(head, { html: (ctx.isCounty ? '' : 'About ') + '<em>' + num(allN) + ' more homes</em> would be needed in ' + esc(geo.name) + ' by ' + fig.year +
+      head = (T.withLead || function (h) { return h; })(head, { html: (ctx.isCounty ? '' : 'About ') + '<em>' + num(allN) + ' more homes</em> would be needed in ' + esc(geo.name) + ' by ' + fig.year +
         (isDefault ? ' on the state forecast' : free ? ' with ' + esc(caseName.toLowerCase()) : ' in your scenario') + (fig.inCommuters != null ? ', counting people who commute in today' : '') + '.',
         src: 'Colorado State Demography Office forecast' + (ctx.isCounty ? '' : '; ' + esc(geo.name) + '’s share of the county') + (fig.inCommuters != null ? '; people who commute in: LEHD LODES 2024 and ACS PUMS 2020-2024 5-year' : '') + '.' + (ctx.isCounty ? '' : ' The exact count is under Result.') });
     }
