@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-23T12:12:08.311435Z",
+  "generated": "2026-12-23T12:22:02.294684Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -169,7 +169,7 @@
     "data/audit/chfa-qap-watch.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 3575343
+      "bytes": 3570801
     },
     "data/audit/funding-watch.json": {
       "featureCount": 0,
