@@ -205,7 +205,11 @@ function toolPage(file, t) {
     .ms-card li:not(#_) { position: relative; padding-left: 1.6rem; }
     .ms-card li:not(#_)::before { content: ""; position: absolute; left: .15rem; top: .3em; width: .55rem; height: .9rem; border: solid var(--pine); border-width: 0 3px 3px 0; transform: rotate(45deg); }
     .ms-members .note:not(#_) { font-size: 13px; color: var(--slate-text) !important; }
+    /* Returning members reach sign-in on a phone's first screen (review of HA #3474); wider screens show the card. */
+    .ms-top-signin:not(#_) { margin: .9rem 0 0; font-size: 14px; }
+    .ms-top-signin a:not(#_) { color: var(--ink); font-weight: 600; }
     @media (min-width: 900px) {
+      .ms-top-signin:not(#_) { display: none; }
       .member-short-body:has(> .ms-card) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); align-items: stretch; gap: 1.5rem; }
       .ms-members ul:not(#_) { grid-template-columns: 1fr 1fr; gap: .6rem 1.5rem; }
       .ms-free .member-short-actions:not(#_) { margin: 1rem 0 0; }
@@ -216,12 +220,12 @@ function toolPage(file, t) {
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header id="site-header"></header>
 ${t.step ? '  <div id="maStepBar" class="ma-step-bar"></div>\n' : ''}  <main id="main-content" class="member-short${t.step ? ' has-step' : ''}">
-    <header class="page-head page-tool${t.step ? ' page-step' : ''}" data-template="tool">
+    <header class="page-head page-tool${t.step ? ' page-step' : ''}${t.who ? ' has-lead' : ''}" data-template="tool">
 ${t.step ? '' : `      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="${(t.menu || DEAL_MENU).href}">${esc((t.menu || DEAL_MENU).label)}</a></li><li><span aria-current="page">${esc(t.title)}</span></li></ol></nav>\n`}      <p class="page-kind">Tool</p>
       <h1>${esc(t.title)} <span class="access-tag">Members</span></h1>
       <p class="page-answer">${esc(t.lede)}</p>
 ${t.who ? `      <p class="page-who"><span class="pw-who"><b>Who it’s for</b> ${esc(t.who.who)}</span><span class="pw-how"><b>How to use it</b> ${esc(t.who.how)}</span></p>\n` : ''}    </header>
-    <div class="member-short-body">
+${t.who ? `    <p class="ms-top-signin"><a data-member-link href="${MEMBER_SITE}${file}">Members: sign in</a></p>\n` : ''}    <div class="member-short-body">
     <section class="ms-card ms-free" aria-label="Free">
     <p class="ms-tag">Free for every Colorado town and county</p>
 ${t.freeGets ? `    <ul>${t.freeGets.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>\n` : ''}    <p class="member-short-actions"><a class="button-link" data-carry-place${t.free.place ? ' data-place-route' : ''} href="${t.free.href}">${esc(t.free.label)}</a></p>
