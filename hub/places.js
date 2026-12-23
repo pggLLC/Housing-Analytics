@@ -821,6 +821,8 @@
     } else if (!q) {
       glance = '<p role="status" class="note">Loading Colorado figures…</p>' + T.terms(TERMS) + (side ? '<div class="start-side">' + side + '</div>' : '');
     }
+    // With a search typed there is no map; Terms used on this page follow the results instead.
+    if (q) glance = T.terms(TERMS);
 
     var groups = QUESTIONS.map(function (g) {
       var rows = g.paths.map(function (p) { named[p] = true; return byPath[p]; }).filter(Boolean);
