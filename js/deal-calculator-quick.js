@@ -202,6 +202,30 @@
       put(dst, 'textContent', text || '—');
       dst.classList.toggle('dq-unavailable', /^Unavailable\b/.test(text));
     });
+    leadSync(noCounty, countySel);
+  }
+
+  // The page's answer under its name (redesign, 23 Dec 2026): the funding gap, read from the pro forma's own gap line
+  // (dc-su-gap) as the four results above are, so the two never differ. Shown only once a county is set; a gap that is
+  // not a dollar figure (blank or unavailable) shows no answer. Rental mode only (deal-calculator.html hides it for sale).
+  function leadSync(noCounty, countySel) {
+    var box = $('dcLead'), ans = $('dcLeadAnswer'), src = $('dcLeadSrc'), cell = $('dc-su-gap');
+    if (!box || !ans) return;
+    var text = !noCounty && cell ? cell.textContent.replace(/\s+/g, ' ').trim() : '';
+    var m = /^\$[\d,]+$/.test(text) ? text : '';
+    var own = document.querySelector('.ma-page-head > .page-answer[data-dc-mode="ownership"]');
+    if (!m || (own && !own.hidden)) { put(box, 'hidden', true); return; }
+    var county = countySel && countySel.selectedIndex >= 0 ? countySel.options[countySel.selectedIndex].text.split(' \u2014 ')[0] : '';
+    var html = m === '$0' ? 'On these answers the sources <em>cover the cost</em>, with no funding gap.'
+      : 'On these answers the deal has a funding gap of <em>' + m + '</em>.';
+    if (ans.innerHTML !== html) ans.innerHTML = html;
+    // Name the rent limits the pro forma is using (dc-rent-limit-regime), not always CHFA's (Codex P1 on #3471).
+    var reg = $('dc-rent-limit-regime'), rv = reg ? reg.value : 'chfa_lihtc';
+    var limits = { chfa_lihtc: 'CHFA rent and income limits', home_high: 'HUD High HOME rents', home_low: 'HUD Low HOME rents',
+      prop123: 'Prop 123 rent limits', ami_formula: 'a non-CHFA AMI rent formula', market: 'unrestricted market rents' }[rv] ||
+      (reg && reg.selectedIndex >= 0 ? reg.options[reg.selectedIndex].text : 'the rent limits chosen below');
+    put(src, 'textContent', 'From the pro forma below, with ' + limits + (county ? ' for ' + county : '') + '. This page works every line of the pro forma, so its credit and loan can differ from the quick estimate on the Deal calculator page. Screening estimate, not underwriting.');
+    put(box, 'hidden', false);
   }
 
   // Homes that earn no credit, by the full calculator's own rule (DealEngine.isLihtcCreditEligiblePct).
