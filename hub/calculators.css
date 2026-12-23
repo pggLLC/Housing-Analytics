@@ -100,6 +100,7 @@
 .resale-table td { min-width: 9rem; }
 .resale-table .ro-price { font-weight: 700; font-variant-numeric: tabular-nums; }
 .resale-table tr.is-picked th, .resale-table tr.is-picked td { background: var(--good-bg, var(--tint-green)); }
+.resale-table tr.is-picked small { color: var(--ink-soft); } /* notes on the picked row keep 4.5:1 on its green (axe) */
 .resale-table tr.is-off th, .resale-table tr.is-off td { color: var(--muted); }
 .resale-table .pill { font-size: .72rem; font-weight: 700; background: var(--good, var(--text-green)); color: var(--on-fill); border-radius: 99px; padding: .05rem .45rem; margin-left: .25rem; }
 @media (max-width: 860px) {

@@ -747,16 +747,21 @@
     var coTen = tf && tf.geos && tf.geos['08'];
     var coBuy = coAcs ? T.ownerGap(coAcs.median_home_value).buy : null;
     var buyShort = coBuy && coTen ? T.short(coBuy, coTen.renter) || null : null;
+    var working = global.LabHna && global.LabHna.working ? global.LabHna.working() : null;
+    // Clear sits with the picker, not on the step bar (one page top, 6 Dec 2026: the bar's Working-on line is the same
+    // on every step page). It forgets the place this browser is working on.
+    var pickClear = working ? '<p class="note pick-clear">Picked: ' + esc(working.label) + '. <button type="button" class="link-button" data-sp-clear="1">Clear it</button></p>' : '';
     var head = T.head({
       kind: 'hub', crumbs: [{ label: 'Home', href: '#/' }, { label: 'Town or county' }], title: 'Town or county',
       // Step 1's picker (UX re-test, 6 Dec 2026): the first line says what to do here.
       answer: 'Pick your town or county to start: type its name in the search box, or pick a county on the map. Each of the ' + num(profiles.length) + ' Colorado places shows its renters, homes and housing need.',
       meta: '<span class="scope-tag">Scope: Colorado, by county and place</span> Census ACS 2020\u20132024 with HUD FY2026 income limits.',
-      aside: T.terms(TERMS), step: { at: '#/places' },
+      step: { at: '#/places' },
       // The search opens the page, in the page top (redesign, 22 Dec 2026: a narrow card under the top left blank space).
-      panel: Shell.searchBox('place-q', 'Find a town or county', q, 'For example Fruita or 0828745', 'Pick your town or county')
+      // The place picked sits with the search, as its state; Terms used on this page follow the county map, so the map
+      // reaches a phone's first screen (whole-site review 23 Dec 2026).
+      panel: Shell.searchBox('place-q', 'Find a town or county', q, 'For example Fruita or 0828745', 'Pick your town or county').replace('</form>', pickClear + '</form>')
     });
-    var working = global.LabHna && global.LabHna.working ? global.LabHna.working() : null;
     var means = T.means([
       { text: 'Each place has its own count of renters and the homes priced for them, so the need you see is that town\u2019s or county\u2019s, not the state\u2019s.' }
     ]);
@@ -791,7 +796,7 @@
             '<span class="bar-value">' + esc(num(x.s)) + '</span></li>';
         }).join('') + '</ol>';
       };
-      glance = '<h2>Housing need by county: renters and owners</h2>' + (global.LabCountyNeed ? global.LabCountyNeed.figure(data, params) : needMap(data)) +
+      glance = '<h2>Housing need by county: renters and owners</h2>' + (global.LabCountyNeed ? global.LabCountyNeed.figure(data, params) : needMap(data)) + T.terms(TERMS) +
         (side ? '<div class="start-side">' + side + '</div>' : '') + means +
         // Colorado as a whole lives on the Deep dive's Funding vs need tab (paul, 16 Nov 2026: statewide figures are not
         // much help on the page where a reader picks a place). One card links there; every figure and the "How this is
@@ -812,10 +817,12 @@
           return '<li><strong>' + esc(r[0]) + ':</strong> ' + esc(r[2]) + '</li>';
         }).join('') + '</ul></details>';
     } else if (!q && error) {
-      glance = '<p class="callout">' + esc(error) + '</p>' + (side ? '<div class="start-side">' + side + '</div>' : '');
+      glance = '<p class="callout">' + esc(error) + '</p>' + T.terms(TERMS) + (side ? '<div class="start-side">' + side + '</div>' : '');
     } else if (!q) {
-      glance = '<p role="status" class="note">Loading Colorado figures…</p>' + (side ? '<div class="start-side">' + side + '</div>' : '');
+      glance = '<p role="status" class="note">Loading Colorado figures…</p>' + T.terms(TERMS) + (side ? '<div class="start-side">' + side + '</div>' : '');
     }
+    // With a search typed there is no map; Terms used on this page follow the results instead.
+    if (q) glance = T.terms(TERMS);
 
     var groups = QUESTIONS.map(function (g) {
       var rows = g.paths.map(function (p) { named[p] = true; return byPath[p]; }).filter(Boolean);
@@ -831,9 +838,6 @@
     // with no place in mind; the other of the two keeps its place lower down. Each stacks under the search on a phone.
     // The search is in the page top; the three ways in for a visitor with no place in mind follow the county map.
     var start = '';
-    // Clear sits with the picker, not on the step bar (one page top, 6 Dec 2026: the bar's Working-on line is the same
-    // on every step page). It forgets the place this browser is working on.
-    if (working) start += '<p class="note pick-clear">Picked: ' + esc(working.label) + '. <button type="button" class="link-button" data-sp-clear="1">Clear it</button></p>';
     // Deadlines for towns and counties, moved here from Home's old "Due next" (paul, 5 Dec 2026; site/home.js dueSection).
     var due = !q && global.LabDue ? global.LabDue.section('towns') : '';
     return head + start + results + glance + groups + (rest.length ? '<h2>More tools</h2>' + Shell.list(rest) : '') + due +

@@ -2592,17 +2592,26 @@ nav.step-path ol > li.sp-current > .sp-box::before { margin: 0 0 8px; height: 6p
   .page-head.has-side > .ph-side { grid-column: 2; grid-row: 2; display: flex; flex-direction: column; gap: .9rem; margin-top: .9rem; }
   .page-head.has-side .place-tools { margin: 0; display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
 }
-/* Desktop: a page whose top leads with an answer puts Who it's for / How to use it beside it, as in the mockup. */
-@media (min-width: 1100px) {
-  .page-head.has-lead:not(.has-side) { display: grid; grid-template-columns: minmax(0, 1fr) 300px; column-gap: 2.5rem; align-items: start; }
-  .page-head.has-lead:not(.has-side) > * { grid-column: 1 / -1; }
-  .page-head.has-lead:not(.has-side) > :is(.page-kind, h1, .page-lead, .page-answer, .page-meta, .first-terms) { grid-column: 1; }
-  .page-head.has-lead:not(.has-side) > .page-who { grid-column: 2; grid-row: 2 / span 2; flex-direction: column; gap: .7rem; margin: .5rem 0 0; }
+/* Wide screen: Who it's for / How to use it sits in the page top's right column on every page, as in the mockup: beside
+   the title here, under the search or map where the page has one (templates.js puts it there). One layout from 900px
+   (whole-site review 23 Dec 2026: eight pages had it as a row with an empty middle). */
+@media (min-width: 900px) {
+  .page-head:not(.has-side):not(.has-panel):has(> .page-who) { display: grid; grid-template-columns: minmax(0, 1fr) 300px; column-gap: 2.5rem; align-items: start; }
+  .page-head:not(.has-side):not(.has-panel):has(> .page-who) > * { grid-column: 1 / -1; }
+  .page-head:not(.has-side):not(.has-panel):has(> .page-who) > :is(.page-kind, h1, .page-lead, .page-answer, .page-meta, .first-terms) { grid-column: 1; }
+  .page-head:not(.has-side):not(.has-panel) > .page-who { grid-column: 2; grid-row: 2 / span 2; margin: .5rem 0 0; }
   /* A page with its breadcrumb in the head has one row more above the name: start Who beside the name, or its
      height stretches the kicker's row and pushes the name down (Homes at risk, redesign). */
-  .page-head.has-lead:not(.has-side):has(> .crumbs) > .page-who { grid-row: 3 / span 2; }
-  .page-head.has-lead:not(.has-side) > .page-who > span { flex: none; }
-  .page-head.has-lead:not(.has-side) > .page-who b { display: block; margin: 0 0 .15rem; }
+  .page-head:not(.has-side):not(.has-panel):has(> .crumbs) > .page-who { grid-row: 3 / span 2; }
+  .page-head .page-who { flex-direction: column; gap: .7rem; }
+  .page-head .page-who > span { flex: none; }
+  .page-head .page-who b { display: block; margin: 0 0 .15rem; }
+  /* Place and Town or county: the right column is the locator map or the search, so Who / How is one short block in
+     the main column, its two parts side by side with no gap between them. */
+  .page-head:is(.has-side, .has-panel) .page-who { display: block; max-width: 46rem; padding-left: .75rem; border-left: 3px solid var(--grey-line); }
+  .page-head:is(.has-side, .has-panel) .page-who > span { display: inline; padding-left: 0; border-left: 0; }
+  .page-head:is(.has-side, .has-panel) .page-who > .pw-how { margin-left: .6rem; }
+  .page-head:is(.has-side, .has-panel) .page-who b { display: inline; margin: 0 .35rem 0 0; }
 }
 /* A rate tile's bar, 0 to 100%, with a line where a rule sits (Market check, redesign 22 Dec 2026). */
 .fact-bar { position: relative; display: block; height: 10px; margin: .5rem 0 .35rem; background: var(--grey-line); border-radius: 5px; }
@@ -2654,3 +2663,34 @@ section.quick #quick-result > div[data-out="gap"] { order: -1; }
   .county-need > figcaption > .cn-about { grid-column: 2; align-self: center; }
   .county-need > figcaption > .cn-about .cn-what { margin: 0; font-size: 14px; }
 }
+/* Town or county on a phone: the county map reaches the first screen (whole-site review 23 Dec 2026, must-fix 4). The
+   search card is tighter, Who / How is one short block, and in the map card the map comes right after its headline,
+   with the source, measure picker and its note under it. Same elements, same reading order for a screen reader. */
+@media (max-width: 640px) {
+  .page-head.has-panel .ph-panel .search { padding: .75rem .9rem; }
+  .page-head.has-panel .ph-panel .search h2, .page-head.has-panel .ph-panel .search label { margin-bottom: .35rem; }
+  .page-head.has-panel .ph-panel > details { margin-top: .35rem; }
+  .page-head.has-panel .page-who { display: block; margin: .35rem 0 0; padding-left: .75rem; border-left: 3px solid var(--grey-line); font-size: 14px; }
+  .page-head.has-panel .page-who > span { display: inline; padding-left: 0; border-left: 0; }
+  .page-head.has-panel .page-who > .pw-how { margin-left: .6rem; }
+  .page-head.has-panel { margin-bottom: 0; padding-bottom: 6px; }
+  .page-head.has-panel .page-who { margin-bottom: .45rem; }
+  .page-head.has-panel .ph-panel .search { row-gap: .3rem; }
+  .page-head.has-panel + .page-tabs { margin-top: 4px; }
+  .page-head.has-panel ~ h2 { margin-top: 8px; }
+  figure.county-need { display: flex; flex-direction: column; padding-top: 8px; }
+  figure.county-need > figcaption { display: contents; }
+  figure.county-need > * , figure.county-need > figcaption > * { order: 5; }
+  figure.county-need > figcaption > strong { order: 0; }
+  figure.county-need > .cn-grid { order: 1; }
+  figure.county-need > figcaption > .cn-what { order: 2; }
+  figure.county-need > figcaption > .cn-stepper { order: 3; }
+  figure.county-need > figcaption > .cn-about { order: 4; }
+}
+/* The place picked, inside the search card as the search's state (Town or county, whole-site review 23 Dec 2026). */
+.page-head .ph-panel .search .pick-clear { margin: 0; }
+/* Its line sits beside the search's label, so the card stays one row taller at most; the box follows full width. */
+.page-head .ph-panel .search:has(.pick-clear) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: .75rem; }
+.page-head .ph-panel .search:has(.pick-clear) > label { width: auto; grid-column: 1; grid-row: 1; margin-bottom: 0; }
+.page-head .ph-panel .search:has(.pick-clear) > .pick-clear { grid-column: 2; grid-row: 1; text-align: right; }
+.page-head .ph-panel .search:has(.pick-clear) > input { grid-column: 1 / -1; grid-row: 2; }
