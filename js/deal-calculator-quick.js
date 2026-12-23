@@ -224,7 +224,7 @@
     var limits = { chfa_lihtc: 'CHFA rent and income limits', home_high: 'HUD High HOME rents', home_low: 'HUD Low HOME rents',
       prop123: 'Prop 123 rent limits', ami_formula: 'a non-CHFA AMI rent formula', market: 'unrestricted market rents' }[rv] ||
       (reg && reg.selectedIndex >= 0 ? reg.options[reg.selectedIndex].text : 'the rent limits chosen below');
-    put(src, 'textContent', 'From the pro forma below, with ' + limits + (county ? ' for ' + county : '') + '. Screening estimate, not underwriting; every line can be changed.');
+    put(src, 'textContent', 'From the pro forma below, with ' + limits + (county ? ' for ' + county : '') + '. This page works every line of the pro forma, so its credit and loan can differ from the quick estimate on the Deal calculator page. Screening estimate, not underwriting.');
     put(box, 'hidden', false);
   }
 
