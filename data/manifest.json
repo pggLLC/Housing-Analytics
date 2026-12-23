@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-23T15:10:53.248035Z",
+  "generated": "2026-12-23T15:41:15.939257Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 1028031
+      "bytes": 1028585
     },
     "data/_qa-status.json": {
       "featureCount": 0,
@@ -190,6 +190,11 @@
       "featureCount": 0,
       "placeholder": false,
       "bytes": 5921
+    },
+    "data/boundaries/co_map_context.json": {
+      "featureCount": 0,
+      "placeholder": false,
+      "bytes": 20912
     },
     "data/boundaries/counties_co.geojson": {
       "featureCount": 64,
@@ -9279,7 +9284,7 @@
     "data/paper/figures.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 16275
+      "bytes": 16273
     },
     "data/paper/model-parameters.json": {
       "featureCount": 0,
