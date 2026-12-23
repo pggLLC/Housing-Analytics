@@ -48,6 +48,8 @@ const TOOLS = {
     lede: 'The full market study for one site is a member tool. For any Colorado town or county, the free market check shows renters, rents, homes being built and a capture rate.',
     members: ['Draw the market area around your site', 'Capture rate, rents and comparable properties for that area', 'Environmental, flood and parcel layers on the map', 'A PDF to share with a lender or attach to an application'],
     free: { href: 'deal-hub.html#/market', label: 'Run the free market check' },
+    freeGets: ['Renters and what they earn', 'Rents and the homes being built', 'A capture rate for the town or county'],
+    who: { who: 'Developers and lenders testing one site', how: 'Run the free market check for your town now; members draw the market area around the site.' },
     // Step 4 of the seven from a town to a deal: the short page keeps the bar every step draws (paul, 2 Dec 2026:
     // "missing the 7 item sub menu?"), drawn as the full page draws it (js/components/ma-step-bar.js, hub/step-bar.js).
     step: true
@@ -57,14 +59,18 @@ const TOOLS = {
     description: 'The full for-sale project study is a member tool. The free Buyer market check shows what each income can pay for a home in any Colorado place.',
     lede: 'The full for-sale study is a member tool. The free Buyer market check shows what each income can pay for a home in any Colorado town, and how resale formulas work.',
     members: ['Test project scenarios and land structures', 'Shared equity and resale over the years', 'Effective demand and capture for a for-sale project'],
-    free: { href: 'deal-hub.html#/for-sale', label: 'Open the free Buyer market check' }
+    free: { href: 'deal-hub.html#/for-sale', label: 'Open the free Buyer market check' },
+    freeGets: ['What each income can pay for a home', 'How resale formulas work'],
+    who: { who: 'Builders and towns planning homes for sale', how: 'Open the free Buyer market check for your town now; members test a project’s scenarios.' }
   },
   'lihtc-opportunity-finder.html': {
     title: 'Opportunity finder: ranked view',
     description: 'The ranked view of the opportunity finder is a member tool. The free opportunity finder lists every Colorado town on the facts that matter for 4% and 9% tax credit deals.',
     lede: 'The ranked view of the opportunity finder is a member tool. The free opportunity finder lists every Colorado town on the facts that matter for 4% and 9% tax credit deals, without a score.',
     members: ['A weighted score for every town', 'Weights tuned to the deal type you pick', 'Local support points and flags where survey data is thin'],
-    free: { href: 'opportunities-hub.html#/finder', label: 'Open the free opportunity finder' }
+    free: { href: 'opportunities-hub.html#/finder', label: 'Open the free opportunity finder' },
+    freeGets: ['Every Colorado town on the facts that matter for 4% and 9% tax credit deals', 'No score: you sort the list your way'],
+    who: { who: 'Developers choosing where to file for tax credits', how: 'Use the free list of every town now; members add a weighted score.' }
   }
 };
 // The old-format market study page, still linked from older pages and bookmarks.
@@ -187,23 +193,49 @@ function toolPage(file, t) {
     .member-short-body { max-width: 44rem; }
     .member-short-body ul { padding-left: 1.2em; }
     .member-short-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.2rem 0; }
+    /* Redesign (23 Dec 2026): the free tool first, then what members get as one card with a tick on each line, so the
+       page reads as two clear choices and leaves no blank half at desktop width. */
+    .member-short-body:has(> .ms-card) { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 1.25rem; }
+    .ms-card > :first-child { margin-top: 0; } .ms-card > :last-child { margin-bottom: 0; }
+    .ms-free:not(#_) { padding: 1.25rem 1.4rem; border: 1px solid var(--grey-line); border-radius: 12px; }
+    .ms-tag:not(#_) { margin: 0 0 .5rem; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--slate-text) !important; }
+    .ms-members:not(#_) { padding: 1.25rem 1.4rem; border: 1px solid var(--grey-line); border-radius: 12px; background: var(--card); }
+    .ms-members h2:not(#_) { margin: 0 0 .6rem; }
+    .ms-card ul:not(#_) { list-style: none; padding: 0; margin: 0; display: grid; gap: .45rem; }
+    .ms-card li:not(#_) { position: relative; padding-left: 1.6rem; }
+    .ms-card li:not(#_)::before { content: ""; position: absolute; left: .15rem; top: .3em; width: .55rem; height: .9rem; border: solid var(--pine); border-width: 0 3px 3px 0; transform: rotate(45deg); }
+    .ms-members .note:not(#_) { font-size: 13px; color: var(--slate-text) !important; }
+    /* Returning members reach sign-in on a phone's first screen (review of HA #3474); wider screens show the card. */
+    .ms-top-signin:not(#_) { margin: .9rem 0 0; font-size: 14px; }
+    .ms-top-signin a:not(#_) { color: var(--ink); font-weight: 600; }
+    @media (min-width: 900px) {
+      .ms-top-signin:not(#_) { display: none; }
+      .member-short-body:has(> .ms-card) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); align-items: stretch; gap: 1.5rem; }
+      .ms-members ul:not(#_) { grid-template-columns: 1fr 1fr; gap: .6rem 1.5rem; }
+      .ms-free .member-short-actions:not(#_) { margin: 1rem 0 0; }
+    }
   </style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header id="site-header"></header>
 ${t.step ? '  <div id="maStepBar" class="ma-step-bar"></div>\n' : ''}  <main id="main-content" class="member-short${t.step ? ' has-step' : ''}">
-    <header class="page-head page-tool${t.step ? ' page-step' : ''}" data-template="tool">
+    <header class="page-head page-tool${t.step ? ' page-step' : ''}${t.who ? ' has-lead' : ''}" data-template="tool">
 ${t.step ? '' : `      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="${(t.menu || DEAL_MENU).href}">${esc((t.menu || DEAL_MENU).label)}</a></li><li><span aria-current="page">${esc(t.title)}</span></li></ol></nav>\n`}      <p class="page-kind">Tool</p>
       <h1>${esc(t.title)} <span class="access-tag">Members</span></h1>
       <p class="page-answer">${esc(t.lede)}</p>
-    </header>
-    <div class="member-short-body">
-    <p class="member-short-actions"><a class="button-link" data-carry-place${t.free.place ? ' data-place-route' : ''} href="${t.free.href}">${esc(t.free.label)}</a></p>
+${t.who ? `      <p class="page-who"><span class="pw-who"><b>Who it’s for</b> ${esc(t.who.who)}</span><span class="pw-how"><b>How to use it</b> ${esc(t.who.how)}</span></p>\n` : ''}    </header>
+${t.who ? `    <p class="ms-top-signin"><a data-member-link href="${MEMBER_SITE}${file}">Members: sign in</a></p>\n` : ''}    <div class="member-short-body">
+    <section class="ms-card ms-free" aria-label="Free">
+    <p class="ms-tag">Free for every Colorado town and county</p>
+${t.freeGets ? `    <ul>${t.freeGets.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>\n` : ''}    <p class="member-short-actions"><a class="button-link" data-carry-place${t.free.place ? ' data-place-route' : ''} href="${t.free.href}">${esc(t.free.label)}</a></p>
+    </section>
+    <section class="ms-card ms-members">
     <h2>What members get</h2>
     <ul>${t.members.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>
     ${memberButtons(file)}
     <p class="note">Members open this same address on the member site and get the full tool.</p>
+    </section>
     </div>
   </main>
   <script src="js/contrast-guard.js"></script>
