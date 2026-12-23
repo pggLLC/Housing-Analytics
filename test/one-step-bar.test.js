@@ -60,15 +60,17 @@ let failed = 0, n = 0;
   const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || (fs.existsSync(bundled) ? bundled : fs.existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : await require('puppeteer').executablePath());
   const browser = await chromium.launch({ headless: true, executablePath, args: ['--no-sandbox'] });
   const jobs = [];
-  VIEWS.forEach((v) => PRODUCTS.forEach((p) => jobs.push([v, p])));
+  // Both widths: a phone style can show a rail or a breadcrumb that the desktop hides.
+  const WIDTHS = [[390, 844], [1280, 900]];
+  VIEWS.forEach((v) => PRODUCTS.forEach((p) => WIDTHS.forEach((w) => jobs.push([v, p, w]))));
   const bad = [];
   let next = 0;
   async function worker() {
     for (;;) {
       const job = jobs[next++];
       if (!job) return;
-      const [view, product] = job;
-      const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+      const [view, product, [w, h]] = job;
+      const ctx = await browser.newContext({ viewport: { width: w, height: h } });
       // The local member gate (the member site sits behind Cloudflare Access); the product the visitor chose.
       await ctx.addInitScript((p) => { try { sessionStorage.setItem('ib-auth-v1', JSON.stringify({ ts: Date.now() })); if (p) localStorage.setItem('coho:guided-product', p); } catch (e) { /* blocked */ } }, product);
       const page = await ctx.newPage();
@@ -79,20 +81,20 @@ let failed = 0, n = 0;
         await page.waitForTimeout(2500);
         const found = await page.evaluate(inspect);
         n++;
-        if (found.length) bad.push(view + (product ? ' [' + product + ']' : ' [no product]') + ': ' + found.join('; '));
+        if (found.length) bad.push(view + ' [' + (product || 'no product') + ', ' + w + 'px]: ' + found.join('; '));
       } catch (e) {
-        n++; bad.push(view + ' [' + (product || 'no product') + ']: did not load (' + e.message.split('\n')[0] + ')');
+        n++; bad.push(view + ' [' + (product || 'no product') + ', ' + w + 'px]: did not load (' + e.message.split('\n')[0] + ')');
       }
       await ctx.close();
     }
   }
-  await Promise.all([1, 2, 3, 4].map(worker));
+  await Promise.all([1, 2, 3, 4, 5, 6].map(worker));
   await browser.close();
   server.close();
   bad.sort().forEach((b) => console.log('  \u2717 ' + b));
   failed = bad.length;
   const pages = new Set(bad.map((b) => b.split(' [')[0])).size;
-  console.log('\none step bar: ' + (failed ? 'FAIL' : 'PASS') + ' (' + n + ' views, ' + VIEWS.length + ' pages x ' + PRODUCTS.length + ' product choices; ' +
+  console.log('\none step bar: ' + (failed ? 'FAIL' : 'PASS') + ' (' + n + ' views, ' + VIEWS.length + ' pages x ' + PRODUCTS.length + ' product choices x 2 widths; ' +
     (failed ? failed + ' views on ' + pages + ' pages fail)' : 'all pass)'));
   process.exit(failed ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });
