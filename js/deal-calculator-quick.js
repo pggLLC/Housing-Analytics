@@ -213,12 +213,18 @@
     if (!box || !ans) return;
     var text = !noCounty && cell ? cell.textContent.replace(/\s+/g, ' ').trim() : '';
     var m = /^\$[\d,]+$/.test(text) ? text : '';
-    if (!m) { put(box, 'hidden', true); return; }
+    var own = document.querySelector('.ma-page-head > .page-answer[data-dc-mode="ownership"]');
+    if (!m || (own && !own.hidden)) { put(box, 'hidden', true); return; }
     var county = countySel && countySel.selectedIndex >= 0 ? countySel.options[countySel.selectedIndex].text.split(' \u2014 ')[0] : '';
     var html = m === '$0' ? 'On these answers the sources <em>cover the cost</em>, with no funding gap.'
       : 'On these answers the deal has a funding gap of <em>' + m + '</em>.';
     if (ans.innerHTML !== html) ans.innerHTML = html;
-    put(src, 'textContent', 'From the pro forma below' + (county ? ', with CHFA rent and income limits for ' + county : '') + '. Screening estimate, not underwriting; every line can be changed.');
+    // Name the rent limits the pro forma is using (dc-rent-limit-regime), not always CHFA's (Codex P1 on #3471).
+    var reg = $('dc-rent-limit-regime'), rv = reg ? reg.value : 'chfa_lihtc';
+    var limits = { chfa_lihtc: 'CHFA rent and income limits', home_high: 'HUD High HOME rents', home_low: 'HUD Low HOME rents',
+      prop123: 'Prop 123 rent limits', ami_formula: 'a non-CHFA AMI rent formula', market: 'unrestricted market rents' }[rv] ||
+      (reg && reg.selectedIndex >= 0 ? reg.options[reg.selectedIndex].text : 'the rent limits chosen below');
+    put(src, 'textContent', 'From the pro forma below, with ' + limits + (county ? ' for ' + county : '') + '. Screening estimate, not underwriting; every line can be changed.');
     put(box, 'hidden', false);
   }
 
