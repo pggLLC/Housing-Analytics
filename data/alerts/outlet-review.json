@@ -1,15 +1,33 @@
 {
   "meta": {
-    "generated": "2026-12-21T10:59:23Z",
+    "generated": "2026-12-23T10:35:15Z",
     "method": "Housing News publishers not in data/alerts/outlet-register.json. Their stories show with an \"Unverified outlet\" tag until the outlet is ticked in the \"Outlets to review\" issue.",
     "week": {
-      "since": "2026-12-15",
-      "checked": 39,
-      "unverified": 2,
-      "weak": 2
+      "since": "2026-12-17",
+      "checked": 36,
+      "unverified": 1,
+      "weak": 1
     }
   },
   "outlets": [
+    {
+      "id": "220a89d588",
+      "name": "Yahoo Finance",
+      "domains": [
+        "finance.yahoo.com"
+      ],
+      "stories": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "headlines": [
+        {
+          "title": "Housing Week Ahead: Spotlight on Steamboat Springs, New-Home Sales, and Mortgage Rates",
+          "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOT0UyVmtjTTltM0dKdF9jTTQ1cWZScEdJazNiZnZ0V2NJVjhCQVdxUGZkalB2SVF2NjVncUJ2a1hXcDdrLVYzU2tCX1A3RENFRzlGOXFjV25Wdm15c1JUdFZuWlE0Ui1YUXh1cG85Wk85WE9vbnJ1bGxMVmNHYUV2OE5qSjJ2bGF2ZUpPXzRCUWQ2OUQxSWJobWJ4a1pNT21wVFE?oc=5",
+          "date": "2026-12-21"
+        }
+      ],
+      "first_listed": "2026-12-23"
+    },
     {
       "id": "5550a12fa2",
       "name": "Pasadena Now",
@@ -761,6 +779,24 @@
       "first_listed": "2026-11-20"
     },
     {
+      "id": "793ec32623",
+      "name": "thenews-ia.com",
+      "domains": [
+        "thenews-ia.com"
+      ],
+      "stories": 1,
+      "first_seen": "2026-11-05",
+      "last_seen": "2026-11-05",
+      "headlines": [
+        {
+          "title": "In South Denver, Colorado, Temporary Rate Buydowns Are Expiring – and the Safety Net Isn’t There",
+          "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQU2hvalRycDJOV1FycW1Ubl9tNTdWaW81Q0M0bjdQLS0yOUdUWFYxSWtZcy12SFgxbmhpaWJ0V3BVZ19qMThEZWVuLXhCcHlGcXk4SEU0LWt5aFBzcUVFWTdTSVJwemVNajROdk9XUVhYRTFQdmdEZFRlTk9YY1NrdkY4b2tta2xscFhKR3lmN0FRUWkzZnU2UnFVazVMd2pYX2o3N1A1RjlZc0RwYlB5Z1dtWnFwYjRzUDlvdi1jUEpRYndsNE5XYldONA?oc=5",
+          "date": "2026-11-05"
+        }
+      ],
+      "first_listed": "2026-12-23"
+    },
+    {
       "id": "dfe07acf99",
       "name": "City and County of Denver",
       "domains": [
@@ -833,6 +869,24 @@
       "first_listed": "2026-11-10"
     },
     {
+      "id": "c134af2187",
+      "name": "National Association of REALTORS®",
+      "domains": [
+        "nar.realtor"
+      ],
+      "stories": 1,
+      "first_seen": "2026-11-02",
+      "last_seen": "2026-11-02",
+      "headlines": [
+        {
+          "title": "FHA Launches Express Lane for Affordable Housing Developments Using Tax Credits",
+          "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxObWVGZUJad1Q5UnMxZjBQaVRfV2NqRGxhRnVPeG9UTmgwRkU1aVRQYTNocFgtdG9DdFZSRmZ1YUlMd0lrem4zdm4wSmUwRERiMER3S252aFA1QndaYXQ4MnItd1hINDhDNFRKWGVORVRtWW1NZnQxU0ZLLXhqU1dUR3F2SVpIcEZEUUJaMlFBQzd0VmtuZjFJUHhTNmFzVGdVSW1YS29pUDAyMG9NODBBZndLU2p6a0JhMDFMWDU5dXNjVm5t?oc=5",
+          "date": "2026-11-02"
+        }
+      ],
+      "first_listed": "2026-12-23"
+    },
+    {
       "id": "784eec053d",
       "name": "Senior Living News",
       "domains": [
@@ -867,6 +921,42 @@
         }
       ],
       "first_listed": "2026-11-06"
+    },
+    {
+      "id": "78c14121a9",
+      "name": "Building Design + Construction",
+      "domains": [
+        "bdcnetwork.com"
+      ],
+      "stories": 1,
+      "first_seen": "2026-10-19",
+      "last_seen": "2026-10-19",
+      "headlines": [
+        {
+          "title": "One of the world’s largest 3D-printed communities advances in Colorado",
+          "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOcU50R3lVTlVwdkFpOV9rVm1Tc0ZiQVRuczEwNU5mX1B1V3ExQzE2NENsaWlwZm94LS1QZUhBM1BWbEhGWW5rZkNqS0xid29oLVpXMjQxc2lLWWN1bmhQOTkyMDBPc2ZFeXBoUE80ZkVPY3BKN3hJOXdBYWxPd2VmLXFLbW9VTmpkUUtSSFAwQnlERDEzMmtyNElnMGZseXI4dWxGUHNBVVRrU2hsbC0ydHBOY3U3STV0Y2xadElmaHNyV0FVUXZZRFhyelhzSWs?oc=5",
+          "date": "2026-10-19"
+        }
+      ],
+      "first_listed": "2026-12-23"
+    },
+    {
+      "id": "b97afe0fb0",
+      "name": "RealEstateNews.com",
+      "domains": [
+        "realestatenews.com"
+      ],
+      "stories": 1,
+      "first_seen": "2026-10-14",
+      "last_seen": "2026-10-14",
+      "headlines": [
+        {
+          "title": "Sellers sue REX, Colorado brokerage over alleged ‘blacklisting’",
+          "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPNExVMXBlUHMtNklIOE1xWVo1RW1rMzV5NmNaVkFodjI1OWlacXlLNTNQWUZidm1iRDNNNVp6VUhKb3hHaW0ySTVkQ0U2Yi0xSXhnWFJrUE1rMWdOUXowZzYyckxSaDNFM2haUjQxaUpoM216eUpmUGFqam1EZ1RfYjNDTGRCd0ozMjlxU2pNVFFDNWxvTDZjeVZJeGRvS29BRnltMw?oc=5",
+          "date": "2026-10-14"
+        }
+      ],
+      "first_listed": "2026-12-23"
     },
     {
       "id": "efa7fee197",
