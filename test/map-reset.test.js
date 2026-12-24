@@ -19,5 +19,6 @@ for (const f of fs.readdirSync(root).filter(n => n.endsWith('.html'))) {
   else if (r > m.index) fails.push(f + ': loads hub/map-reset.js after Leaflet');
 }
 if (!fs.existsSync(path.join(root, 'hub/map-reset.js'))) fails.push('hub/map-reset.js is missing');
+if (pages === 0) fails.push('scanned no page with a street map: the Leaflet matcher no longer matches the site');
 if (fails.length) { console.error('map reset: FAIL\n  ' + fails.join('\n  ')); process.exit(1); }
 console.log('map reset: PASS (' + pages + ' pages with a street map)');
