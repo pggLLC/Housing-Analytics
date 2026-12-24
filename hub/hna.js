@@ -1912,7 +1912,7 @@
       });
       if (!r || r.dataQuality === 'Unavailable') return '<h2>Affordable ownership need</h2><p class="note">Not published for this place.</p>';
       var PLAIN = { 'Rental + ownership mix': 'Both rental and ownership tools look worth screening here.', 'Rental priority': 'Rental is where the need concentrates here.',
-        'Ownership-supportive strategy': 'Ownership tools look worth screening here.', 'Ownership only with subsidy': 'Ownership needs subsidy here: the typical home costs more than a household at area median income can buy.', 'Deep affordability priority': 'The need here concentrates at the deepest income levels.',
+        'Ownership-supportive strategy': 'Ownership tools look worth screening here.', 'Deep affordability priority': 'The need here concentrates at the deepest income levels.',
         'Verify locally': 'No clear signal either way. This one needs local judgement.' };
       var at = fallback ? { level: 'county-proxy', countyName: countyName } : here, t = r.affordabilityTest;
       var ownSrc = Pl.srcLine('HUD CHAS ' + (((chas.meta || {}).vintage || (chas.meta || {}).vintage_chas) || '2019-2023') + (t ? '; home value: ' + ({ zhvi: 'Zillow Home Value Index', county_zhvi_adjusted: 'Zillow index adjusted to the county ACS', fhfa_county_hpi_anchor: 'ACS median carried forward by the FHFA county price index', acs_raw: 'ACS median' }[t.source] || t.source || 'ACS') + (home && home.as_of ? ', ' + home.as_of : '') : ''), 'https://www.huduser.gov/portal/datasets/cp.html');
