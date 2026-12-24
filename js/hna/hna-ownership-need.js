@@ -694,6 +694,11 @@
     else if (rentalHigh && fitLow) recommendation = 'Rental priority';
     else if (deepAffordabilityHigh) recommendation = 'Deep affordability priority';
     else if (ownershipHigh && fitModerateOrUp) recommendation = 'Ownership-supportive strategy';
+    // Priced out (paul 24 Dec 2026, Fruita, "Add it to #3481"): where the typical home costs more than a household at
+    // 100% AMI can buy, owner burden and a moderate-income renter base do not show that the market supports buying.
+    // The line is the screen's own priced-out test (affordabilityTest), so no new threshold.
+    var pricedOutOwnership = recommendation === 'Ownership-supportive strategy' && !!homeTest && homeTest.classification === 'priced-out';
+    if (pricedOutOwnership) recommendation = 'Ownership only with subsidy';
 
     // With either side unmeasured the comparison could flip once the missing figures arrive, so no tenure conclusion is drawn.
     if (renterMissing || ownerMissing || renterTooFew || ownerTooFew) recommendation = 'Insufficient data - verify locally';
@@ -705,6 +710,11 @@
       detail = 'Rental pressure is the clearest signal; ownership-oriented strategies should be secondary unless local verification shows a specific moderate-income path.';
     } else if (recommendation === 'Ownership-supportive strategy') {
       detail = 'Owner cost burden and a moderate-income renter base suggest ownership tools may complement rental strategies after local price and assistance checks.';
+    } else if (recommendation === 'Ownership only with subsidy') {
+      var priceTimes = homeTest.maxPriceAt100Ami ? Math.round(homeTest.medianHomeValue / homeTest.maxPriceAt100Ami * 100) / 100 : null;
+      detail = 'Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs ' +
+        (priceTimes != null ? priceTimes.toFixed(2) + ' times' : 'more than') + ' what a 100% AMI household can buy. ' +
+        'Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.';
     } else if (recommendation === 'Deep affordability priority') {
       detail = 'Severe burden among the lowest-income renter households points first to deep rental affordability and supportive subsidy tools.' +
         (ownershipHigh && fitModerateOrUp ? ' Owner cost burden is also high, so ownership tools may complement rental after local price and assistance checks.' : '');
