@@ -698,7 +698,7 @@
     // 100% AMI can buy, owner burden and a moderate-income renter base do not show that the market supports buying.
     // The line is the screen's own priced-out test (affordabilityTest), so no new threshold.
     var pricedOutOwnership = recommendation === 'Ownership-supportive strategy' && !!homeTest && homeTest.classification === 'priced-out';
-    if (pricedOutOwnership) recommendation = 'Ownership only with subsidy';
+    if (pricedOutOwnership) recommendation = 'Subsidized ownership strategy';
 
     // With either side unmeasured the comparison could flip once the missing figures arrive, so no tenure conclusion is drawn.
     if (renterMissing || ownerMissing || renterTooFew || ownerTooFew) recommendation = 'Insufficient data - verify locally';
@@ -710,7 +710,7 @@
       detail = 'Rental pressure is the clearest signal; ownership-oriented strategies should be secondary unless local verification shows a specific moderate-income path.';
     } else if (recommendation === 'Ownership-supportive strategy') {
       detail = 'Owner cost burden and a moderate-income renter base suggest ownership tools may complement rental strategies after local price and assistance checks.';
-    } else if (recommendation === 'Ownership only with subsidy') {
+    } else if (recommendation === 'Subsidized ownership strategy') {
       var priceTimes = homeTest.maxPriceAt100Ami ? Math.round(homeTest.medianHomeValue / homeTest.maxPriceAt100Ami * 100) / 100 : null;
       detail = 'Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs ' +
         (priceTimes != null ? priceTimes.toFixed(2) + ' times' : 'more than') + ' what a 100% AMI household can buy. ' +
