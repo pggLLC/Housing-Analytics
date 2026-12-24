@@ -6,7 +6,8 @@
 // builds gets the button. Load it before Leaflet or after it, as long as it runs before the page builds its maps: if
 // Leaflet is not there yet, it waits for window.L to be set and hooks it then (Leaflet sets window.L last).
 //
-// The whole view is the view the page itself sets: the last setView or fitBounds before anyone touches the map. A
+// The whole view is the view the page itself sets: its last setView or fitBounds that no hand on the map caused, so a
+// new place picked outside the map (a menu, a search) moves the whole view with it, and a zoom by hand does not. A
 // map that does not zoom (no zoom buttons, wheel, pinch, double-click or box zoom, or a single zoom level) gets none.
 (function (global) {
   'use strict';
@@ -32,9 +33,11 @@
     L.Map.__cohoReset = true;
     var P = L.Map.prototype, fit = P.fitBounds, view = P.setView;
 
-    // The page's own view, kept until someone touches the map. setView also runs inside every zoom and pan, so only
-    // a call from outside them (depth 0) counts.
-    function keep(map, home) { if (!map.__resetTouched && !map.__resetDepth) map.__resetHome = home; }
+    // The page's own view. setView also runs inside every zoom and pan, so only a call from outside them (depth 0)
+    // counts, and not one that a hand on the map just caused (wheel, pinch, double-click, box zoom, keys).
+    var HAND_MS = 700;
+    function byHand(map) { return map.__resetInput && Date.now() - map.__resetInput < HAND_MS; }
+    function keep(map, home) { if (!map.__resetDepth && !byHand(map)) map.__resetHome = home; }
     P.fitBounds = function (bounds, opts) {
       try { keep(this, { b: L.latLngBounds(bounds), o: opts ? L.extend({}, opts) : null }); } catch (e) { /* not bounds */ }
       this.__resetDepth = (this.__resetDepth || 0) + 1;
@@ -87,9 +90,9 @@
     L.Map.addInitHook(function () {
       var map = this, c = map.getContainer && map.getContainer();
       if (!c || map.options.resetControl === false) return;
-      // Someone touched the map: from here on the page's view stays the whole view.
-      var touched = function () { map.__resetTouched = true; };
-      ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(function (ev) { c.addEventListener(ev, touched, { passive: true, capture: true }); });
+      // A hand on the map: a view change in the next moment is the visitor's, not the page's.
+      var touched = function () { map.__resetInput = Date.now(); };
+      ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'wheel', 'touchstart', 'touchend', 'keydown', 'dblclick'].forEach(function (ev) { c.addEventListener(ev, touched, { passive: true, capture: true }); });
       var ctl = new Reset();
       map.resetControl = ctl;
       map.addControl(ctl);
