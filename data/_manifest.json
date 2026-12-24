@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-24T13:59:56.590Z",
+    "generated_at": "2026-12-24T15:41:54.416Z",
     "root": "data/",
     "file_count": 2036,
-    "total_size_bytes": 253241080,
+    "total_size_bytes": 253241231,
     "kinds": {
       "json": 1987,
       "geojson": 35,
@@ -15,7 +15,7 @@
       "path": "_qa-status.json",
       "kind": "json",
       "size_bytes": 7517,
-      "mtime": "2026-12-23T15:38:59.668Z",
+      "mtime": "2026-12-24T15:40:59.539Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-24T12:51:03.123Z",
+      "mtime": "2026-12-24T15:41:50.225Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -6690,8 +6690,8 @@
     {
       "path": "discovery-reports/latest.json",
       "kind": "json",
-      "size_bytes": 312663,
-      "mtime": "2026-12-23T15:38:59.799Z",
+      "size_bytes": 312816,
+      "mtime": "2026-12-24T15:40:59.638Z",
       "shape": "object",
       "keys": [
         "scanTimestamp",
@@ -6706,7 +6706,7 @@
       ],
       "key_count": 9,
       "primary_array_key": "newSources",
-      "primary_array_length": 2008,
+      "primary_array_length": 2009,
       "primary_array_first_keys": [
         "path",
         "sizeBytes",
@@ -37511,7 +37511,7 @@
       "path": "manifest.json",
       "kind": "json",
       "size_bytes": 258731,
-      "mtime": "2026-12-24T12:39:49.738Z",
+      "mtime": "2026-12-24T15:40:59.901Z",
       "shape": "object",
       "keys": [
         "generated",
@@ -39814,8 +39814,8 @@
     {
       "path": "paper/figures.json",
       "kind": "json",
-      "size_bytes": 16275,
-      "mtime": "2026-12-24T12:51:05.060Z",
+      "size_bytes": 16273,
+      "mtime": "2026-12-24T15:41:52.119Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39839,7 +39839,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-24T12:51:04.622Z",
+      "mtime": "2026-12-24T15:41:51.681Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
