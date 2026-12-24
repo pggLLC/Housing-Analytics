@@ -513,6 +513,8 @@ main .home-hero.hh-warm .hh-map { margin: 0; }
 .hh-map svg { display: block; width: 100%; height: auto; }
 .hh-map .hm-c { stroke: var(--hero-bg); stroke-width: 1.2; stroke-linejoin: round; transition: opacity .15s; }
 .hh-map .hm-c:hover { opacity: .8; }
+/* County links hold only a shape and its <title>; give them the hero's text colour so the title (what the contrast audit and screen readers read) passes on the dark hero. The shape's fill is unchanged. */
+:root:not(#_) main .home-hero .hh-map svg a { color: var(--hero-text); }
 /* The lab's one map ramp for "more of something" (graphics checklist C3), its lighter four steps on the navy. */
 .hm-g0 { fill: var(--map-2); background: var(--map-2); } .hm-g1 { fill: var(--map-3); background: var(--map-3); }
 .hm-g2 { fill: var(--map-4); background: var(--map-4); } .hm-g3 { fill: var(--map-5); background: var(--map-5); }
