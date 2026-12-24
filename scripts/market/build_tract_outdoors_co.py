@@ -49,6 +49,7 @@ def get(url, params, tries=4):
             if i == tries - 1:
                 raise
             time.sleep(2 ** i * 3)
+    raise RuntimeError('no answer from %s' % url)
 
 
 def fetch_all(url, where, fields, extra=None):
@@ -94,6 +95,8 @@ def check(doc):
                 sys.exit('%s: bad %s %r' % (g, k, r.get(k)))
         if r.get('area_acres') and r['public_acres'] > r['area_acres'] * 1.01 + 1:
             sys.exit('%s: public land above tract area' % g)
+        if any(u['acres'] > r['public_acres'] + 1 for u in r.get('top_public') or []):
+            sys.exit('%s: one public unit above the tract public land' % g)
     s = doc.get('meta', {}).get('state', {})
     if not (15000 < s.get('trail_mi', 0) < 30000):
         sys.exit('statewide trail miles %r out of range' % s.get('trail_mi'))
@@ -149,12 +152,17 @@ def main():
         hits = [pl[i] for i in ptree.query(poly, predicate='intersects')]
         pub = unary_union([h[0].intersection(poly) for h in hits]) if hits else None
         ac = (pub.area / M2_PER_ACRE) if pub is not None and not pub.is_empty else 0.0
-        units = {}
+        # One unit can have several PAD-US records that overlap (e.g. fee and easement parts): merge them per unit
+        # before measuring, as for the tract total, so no unit can show more acres than the tract's public land.
+        parts = {}
         for g, nm, mg in hits:
-            a = g.intersection(poly).area / M2_PER_ACRE
-            if nm and a >= 1:
-                k = (nm, mg)
-                units[k] = units.get(k, 0) + a
+            if nm:
+                parts.setdefault((nm, mg), []).append(g.intersection(poly))
+        units = {}
+        for k, gs in parts.items():
+            a = unary_union(gs).area / M2_PER_ACRE
+            if a >= 1:
+                units[k] = a
         top = [{'name': k[0], 'manager': k[1], 'acres': round(v)} for k, v in sorted(units.items(), key=lambda x: -x[1])[:3]]
         nparks = len(ktree.query(poly, predicate='contains'))
         state_mi += mi

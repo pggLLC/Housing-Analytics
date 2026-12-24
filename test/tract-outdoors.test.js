@@ -25,6 +25,9 @@ check(ids.length === geoids.size && ids.every((g) => geoids.has(g)), 'one record
 const bad = ids.filter((g) => { const r = t[g];
   return !(r.trail_mi >= 0 && r.public_acres >= 0 && r.parks >= 0 && Number.isInteger(r.parks) && r.area_acres > 0 && r.public_acres <= r.area_acres * 1.01 + 1 && Array.isArray(r.top_public)); });
 check(bad.length === 0, 'every tract has trail miles, public acres within its area, a park count and a list of public units (bad: ' + bad.slice(0, 5).join(', ') + ')');
+// A public unit is part of the tract's public land, so it can never hold more acres than the tract total (Codex, HA #3478).
+const overUnit = ids.filter((g) => (t[g].top_public || []).some((u) => u.acres > t[g].public_acres + 1));
+check(overUnit.length === 0, 'no public unit holds more acres than its tract\'s public land (over: ' + overUnit.slice(0, 5).join(', ') + ')');
 
 // 3. The tract sums add up to the statewide totals the meta gives.
 const sumMi = ids.reduce((s, g) => s + t[g].trail_mi, 0), sumAc = ids.reduce((s, g) => s + t[g].public_acres, 0);
