@@ -95,7 +95,8 @@ function assertProjectionData() {
     closeEnough(milliken.shares.household, 0.024131, 'Milliken household share remains pinned (ACS 2025 1-year county households)');
   }
   closeEnough(milliken.shares.permit, 0.014352, 'Milliken permit share remains pinned');
-  closeEnough(milliken.shares.blended, Math.round((0.5 * milliken.shares.household + 0.5 * milliken.shares.permit) * 1e6) / 1e6, 'Milliken blended share is half household, half permit');
+  // paul 24 Dec 2026 ("Household share + what-if"): the place share is the household share; the permit share stays for reference.
+  closeEnough(milliken.shares.blended, milliken.shares.household, 'Milliken share is its household share (permit weight 0 since 24 Dec 2026)');
 
   const exactZeroPermitCount = Object.values(places).filter((row) => row && row.shares && row.shares.permit === 0).length;
   assert.equal(exactZeroPermitCount, 0, 'No place projection row should retain shares.permit === 0');
