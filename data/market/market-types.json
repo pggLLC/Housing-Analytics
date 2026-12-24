@@ -2,7 +2,7 @@
  "meta": {
   "title": "COHO market patterns and a Colorado strategy menu",
   "generator": "scripts/market/build_market_types.py",
-  "generated_at": "2026-12-20T11:59:35.139Z",
+  "generated_at": "2026-12-20T16:42:14Z",
   "generated_at_note": "the market-direction stamp this was built from, not the time this ran",
   "sources": [
    "data/market/market-direction.json",
@@ -277,7 +277,7 @@
     "name": "Proposition 123 Land Banking Program",
     "kind": "funding",
     "status": "rounds",
-    "status_reason": "Rural and Rural Resort round: September 15 to November 30, 2026, 5:00pm MT (closed early \"due to demand and funding availability\"). Round for all projects, including non-rural, opens January 2027. Request an application by emailing landbanking@chfainfo.com.",
+    "status_reason": "Rural and Rural Resort round: September 15 to November 30, 2026, 5:00pm MT (closed early \"due to demand and funding availability\"). Round for all projects, including non-rural: applications accepted beginning January 4, 2027; request an application from CHFA by 5:00pm MT January 29, 2027; applications and due diligence materials due by 5:00pm MT March 15, 2027.",
     "what": "Land acquisition for future affordable rental or for-sale housing (mixed use allowed if affordable housing is the predominant use).",
     "url": "https://coloradoaffordablehousingfinancingfund.com/land-banking/",
     "quote": "Lesser of $5 million or CHFA's concluded appraised value",

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-24T10:48:02.166916Z",
+  "generated": "2026-12-24T15:06:16.768021Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -174,7 +174,7 @@
     "data/audit/funding-watch.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 736356
+      "bytes": 735304
     },
     "data/audit/quarantine-candidates.json": {
       "featureCount": 0,
@@ -1174,7 +1174,7 @@
     "data/discovery-reports/latest.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 312663
+      "bytes": 312816
     },
     "data/entitled-land/findings.json": {
       "featureCount": 0,
@@ -1214,7 +1214,7 @@
     "data/fred-data.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 1320903
+      "bytes": 1321274
     },
     "data/glossary.json": {
       "featureCount": 0,
@@ -8844,7 +8844,7 @@
     "data/market/co-construction-labor-cost.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 156819
+      "bytes": 157416
     },
     "data/market/co-urban-renewal-authorities.json": {
       "featureCount": 0,
@@ -9049,7 +9049,7 @@
     "data/market/market-types.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 437566
+      "bytes": 437668
     },
     "data/market/natural_barriers_co.geojson": {
       "featureCount": 43599,
@@ -9814,7 +9814,7 @@
     "data/policy/incentive-peer-profiles.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 41051
+      "bytes": 41047
     },
     "data/policy/jchs-state-of-nations-housing.json": {
       "featureCount": 0,
@@ -10009,12 +10009,12 @@
     "data/polymarket-data.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 19149
+      "bytes": 19132
     },
     "data/polymarket-history.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 303985
+      "bytes": 306058
     },
     "data/processed/co_county_housing_indicators.geojson": {
       "featureCount": 64,

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T02:02:22Z",
+  "generatedAt": "2026-12-24T12:39:58Z",
   "sources": [
     {
       "id": "bls-ces-state",
@@ -628,18 +628,23 @@
         },
         {
           "period": "2026-10",
-          "value": 191.4,
+          "value": 193.0,
+          "preliminary": false
+        },
+        {
+          "period": "2026-11",
+          "value": 190.2,
           "preliminary": true
         }
       ],
       "latest": {
-        "period": "2026-10",
-        "value": 191.4,
+        "period": "2026-11",
+        "value": 190.2,
         "preliminary": true
       },
       "yoy": {
-        "period": "2026-10",
-        "value": 1.27,
+        "period": "2026-11",
+        "value": 2.48,
         "basis": "pct"
       },
       "yoyUnavailableReason": null,
@@ -1240,18 +1245,23 @@
         },
         {
           "period": "2026-10",
-          "value": 43.8,
+          "value": 43.98,
+          "preliminary": false
+        },
+        {
+          "period": "2026-11",
+          "value": 44.19,
           "preliminary": true
         }
       ],
       "latest": {
-        "period": "2026-10",
-        "value": 43.8,
+        "period": "2026-11",
+        "value": 44.19,
         "preliminary": true
       },
       "yoy": {
-        "period": "2026-10",
-        "value": 3.23,
+        "period": "2026-11",
+        "value": 2.74,
         "basis": "pct"
       },
       "yoyUnavailableReason": null,
@@ -1852,18 +1862,23 @@
         },
         {
           "period": "2026-10",
-          "value": 1747.62,
+          "value": 1746.01,
+          "preliminary": false
+        },
+        {
+          "period": "2026-11",
+          "value": 1749.92,
           "preliminary": true
         }
       ],
       "latest": {
-        "period": "2026-10",
-        "value": 1747.62,
+        "period": "2026-11",
+        "value": 1749.92,
         "preliminary": true
       },
       "yoy": {
-        "period": "2026-10",
-        "value": 2.97,
+        "period": "2026-11",
+        "value": 1.21,
         "basis": "pct"
       },
       "yoyUnavailableReason": null,
@@ -2460,16 +2475,25 @@
         {
           "period": "2026-10",
           "value": 4.4,
+          "preliminary": false
+        },
+        {
+          "period": "2026-11",
+          "value": 4.4,
           "preliminary": true
         }
       ],
       "latest": {
-        "period": "2026-10",
+        "period": "2026-11",
         "value": 4.4,
         "preliminary": true
       },
-      "yoy": null,
-      "yoyUnavailableReason": "No usable October 2025 observation to compare against.",
+      "yoy": {
+        "period": "2026-11",
+        "value": 0.6,
+        "basis": "pts"
+      },
+      "yoyUnavailableReason": null,
       "unavailableReason": null
     },
     "JTU230000000000000JOR": {
@@ -5775,11 +5799,11 @@
     ]
   },
   "summary": {
-    "period": "2026-10",
-    "text": "Colorado construction average hourly earnings rose 3.2% year over year in October 2026 (preliminary), while prices of net inputs to multifamily construction rose 9.6%; construction employment was 1.3% higher than a year earlier.",
-    "laborWageYoyPct": 3.23,
-    "employmentYoyPct": 1.27,
-    "materialsYoyPct": 9.57
+    "period": "2026-11",
+    "text": "Colorado construction average hourly earnings rose 2.7% year over year in November 2026 (preliminary), while prices of net inputs to multifamily construction rose 9.7%; construction employment was 2.5% higher than a year earlier.",
+    "laborWageYoyPct": 2.74,
+    "employmentYoyPct": 2.48,
+    "materialsYoyPct": 9.7
   },
   "history": [
     {
@@ -6486,9 +6510,15 @@
     },
     {
       "period": "2026-10",
-      "laborWageYoyPct": 3.23,
-      "employmentYoyPct": 1.27,
+      "laborWageYoyPct": 3.65,
+      "employmentYoyPct": 2.12,
       "materialsYoyPct": 9.57
+    },
+    {
+      "period": "2026-11",
+      "laborWageYoyPct": 2.74,
+      "employmentYoyPct": 2.48,
+      "materialsYoyPct": 9.7
     }
   ]
 }
