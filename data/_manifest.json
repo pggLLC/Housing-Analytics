@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-24T12:40:09.651Z",
+    "generated_at": "2026-12-24T13:59:56.590Z",
     "root": "data/",
     "file_count": 2036,
-    "total_size_bytes": 253240076,
+    "total_size_bytes": 253241080,
     "kinds": {
       "json": 1987,
       "geojson": 35,
@@ -685,8 +685,8 @@
     {
       "path": "audit/funding-watch.json",
       "kind": "json",
-      "size_bytes": 736356,
-      "mtime": "2026-12-23T12:38:54.073Z",
+      "size_bytes": 735304,
+      "mtime": "2026-12-24T12:45:52.422Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-24T05:20:07.969Z",
+      "mtime": "2026-12-24T12:51:03.123Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -1204,7 +1204,7 @@
       "path": "census-multifamily-co.json",
       "kind": "json",
       "size_bytes": 118702,
-      "mtime": "2026-12-23T13:56:51.714Z",
+      "mtime": "2026-12-24T13:59:54.019Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -1320,7 +1320,7 @@
       "path": "co-county-demographics.json",
       "kind": "json",
       "size_bytes": 49065,
-      "mtime": "2026-12-23T13:56:49.440Z",
+      "mtime": "2026-12-24T13:59:52.007Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -39757,7 +39757,7 @@
       "path": "multifamily-inventory-co.json",
       "kind": "json",
       "size_bytes": 102932,
-      "mtime": "2026-12-23T13:56:51.786Z",
+      "mtime": "2026-12-24T13:59:54.102Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -39815,7 +39815,7 @@
       "path": "paper/figures.json",
       "kind": "json",
       "size_bytes": 16275,
-      "mtime": "2026-12-24T12:23:56.749Z",
+      "mtime": "2026-12-24T12:51:05.060Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39839,7 +39839,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-24T12:23:56.163Z",
+      "mtime": "2026-12-24T12:51:04.622Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
@@ -43478,8 +43478,8 @@
     {
       "path": "polymarket-data.json",
       "kind": "json",
-      "size_bytes": 19149,
-      "mtime": "2026-12-23T12:36:45.172Z",
+      "size_bytes": 19132,
+      "mtime": "2026-12-24T12:44:19.506Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -43498,8 +43498,8 @@
     {
       "path": "polymarket-history.json",
       "kind": "json",
-      "size_bytes": 303985,
-      "mtime": "2026-12-23T12:36:45.226Z",
+      "size_bytes": 306058,
+      "mtime": "2026-12-24T12:44:19.564Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -43507,7 +43507,7 @@
       ],
       "key_count": 2,
       "primary_array_key": "rows",
-      "primary_array_length": 248,
+      "primary_array_length": 249,
       "primary_array_first_keys": [
         "date",
         "events"

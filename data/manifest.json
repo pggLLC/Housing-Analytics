@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-24T12:40:15.396018Z",
+  "generated": "2026-12-24T15:06:16.768021Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -174,7 +174,7 @@
     "data/audit/funding-watch.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 736356
+      "bytes": 735304
     },
     "data/audit/quarantine-candidates.json": {
       "featureCount": 0,
@@ -1174,7 +1174,7 @@
     "data/discovery-reports/latest.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 312663
+      "bytes": 312816
     },
     "data/entitled-land/findings.json": {
       "featureCount": 0,
@@ -10009,12 +10009,12 @@
     "data/polymarket-data.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 19149
+      "bytes": 19132
     },
     "data/polymarket-history.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 303985
+      "bytes": 306058
     },
     "data/processed/co_county_housing_indicators.geojson": {
       "featureCount": 64,

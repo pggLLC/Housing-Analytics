@@ -25,7 +25,9 @@
   var PATH = [
     ['Pick a place', 'A town or county, or find one with the Opportunity Finder', '#/places', null, ['#/finder']],
     ['Housing needs', 'Need by income level, and growth scenarios', 'here', null, ['#/places/scenario']],
-    ['Market check', 'The full market study for a site (members)', null, 'deal-market-analysis.html'],
+    // On the member site this step opens the full study, and the free Rental market check (#/market) is the same step
+    // when a member opens it (paul, 24 Dec 2026: the member market check "doesn't have progress bar").
+    ['Market check', 'The full market study for a site (members)', null, 'deal-market-analysis.html', ['#/market']],
     ['Deal calculator', 'Sources, uses and the gap', '#/deal-calculator'],
     ['Recommendation', 'What the data says, and how sure', '#/recommendation']];
   // The product a developer chose on the live site (js/components/workflow-progress.js getProduct: the open
@@ -38,7 +40,8 @@
   // Five steps (4 Dec 2026): the market and deal steps swap to the ownership tools; who can afford to buy is in the
   // needs assessment's What to do chapter, and land value is listed under the bar.
   var OWN = {
-    2: ['Market check', 'Full for-sale market study (members): buyer demand, capture and resale', 'for-sale-market-study.html'],
+    // The free For-sale page (#/for-sale) is this step too when a member opens it (24 Dec 2026, as #/market above).
+    2: ['Market check', 'Full for-sale market study (members): buyer demand, capture and resale', 'for-sale-market-study.html', null, '#/for-sale'],
     // The for-sale deal calculator has its own live page (paul, 4 Dec 2026, rent-or-own paths; HA #3239). A fourth entry
     // would make the step a lab route; a fifth is a lab page that is also this step (the quick for-sale estimate).
     3: ['For-sale deal calculator', 'The subsidy gap per home', 'for-sale-calculator.html', null, '#/sale-deal']

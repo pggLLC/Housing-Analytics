@@ -364,6 +364,7 @@ test:place-profile-no-gold
 test:sentence-case
 test:calc-page-names
 test:one-step-bar
+test:map-reset
 test:chas-range-label
 test:chart-axes-legend-shapes
 

@@ -885,6 +885,19 @@
     }).join('') + '</ul></section>';
   }
 
+  // What COHO works toward, in the open (paul, 24 Dec 2026: "Where did the aspirational ideas go, collaboration,
+  // housing with dignity, comfort, sense of community/belonging"; card "Add the band as written").
+  function values() {
+    var V = [
+      ['Homes with dignity.', 'Safe, comfortable and within reach.'],
+      ['Belonging.', 'People can stay in the town they call home.'],
+      ['Working together.', 'Towns, builders, lenders and neighbors start from the same facts.']
+    ];
+    return '<section class="home-values" aria-labelledby="h-values"><h2 id="h-values">What we’re working toward</h2><ul class="hv-list">' + V.map(function (v) {
+      return '<li><strong>' + esc(v[0]) + '</strong> ' + esc(v[1]) + '</li>';
+    }).join('') + '</ul></section>';
+  }
+
   // Owners beside renters (paul, 15 Nov). Colorado only, like the rent card above it. The bar box that repeated the
   // card's own value and income came out (paul, 29 Nov: a repeat stays only if it adds detail); its Census note moved
   // into the card's sentence and its sources stay in the footer.
@@ -1017,7 +1030,7 @@
       // Search, five things and the three ways in (the one "Start here" entry the public site's tests hold), then one
       // row of goals; the rest in folds (reorg step 2b).
       (g ? quick(g) : '') +
-      '<p class="hd-hands"><strong>It takes many hands, working from the same facts.</strong> Town staff, builders, lenders, nonprofits and neighbors each have a part. Plans move faster when everyone starts from the same numbers, and every number here links to where it came from.</p>' + why() +
+      '<p class="hd-hands"><strong>It takes many hands, working from the same facts.</strong> Town staff, builders, lenders, nonprofits and neighbors each have a part. Plans move faster when everyone starts from the same numbers, and every number here links to where it came from.</p>' + why() + values() +
       // Colorado only: one picker on Home (the search above); counties and towns are on their own pages.
       // The chart shows open again (paul, 23 Nov: "the graphic nature and ux are important too").
       '<section class="home-rent" aria-labelledby="h-rent"><h2 id="h-rent">Rent and home prices against income</h2>' +
