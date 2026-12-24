@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-24T12:23:59.084Z",
+    "generated_at": "2026-12-24T12:40:09.651Z",
     "root": "data/",
     "file_count": 2036,
-    "total_size_bytes": 253239108,
+    "total_size_bytes": 253240076,
     "kinds": {
       "json": 1987,
       "geojson": 35,
@@ -6906,8 +6906,8 @@
     {
       "path": "fred-data.json",
       "kind": "json",
-      "size_bytes": 1320903,
-      "mtime": "2026-12-23T12:21:12.047Z",
+      "size_bytes": 1321274,
+      "mtime": "2026-12-24T12:39:49.420Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -37511,7 +37511,7 @@
       "path": "manifest.json",
       "kind": "json",
       "size_bytes": 258731,
-      "mtime": "2026-12-24T05:19:22.892Z",
+      "mtime": "2026-12-24T12:39:49.738Z",
       "shape": "object",
       "keys": [
         "generated",
@@ -38089,8 +38089,8 @@
     {
       "path": "market/co-construction-labor-cost.json",
       "kind": "json",
-      "size_bytes": 156819,
-      "mtime": "2026-12-16T02:02:22.506Z",
+      "size_bytes": 157416,
+      "mtime": "2026-12-24T12:39:58.146Z",
       "shape": "object",
       "keys": [
         "generatedAt",
@@ -38103,7 +38103,7 @@
       ],
       "key_count": 7,
       "primary_array_key": "history",
-      "primary_array_length": 118,
+      "primary_array_length": 119,
       "primary_array_first_keys": [
         "period",
         "laborWageYoyPct",

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-24T12:26:42.629939Z",
+  "generated": "2026-12-24T12:40:15.396018Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -8844,7 +8844,7 @@
     "data/market/co-construction-labor-cost.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 156819
+      "bytes": 157416
     },
     "data/market/co-urban-renewal-authorities.json": {
       "featureCount": 0,
