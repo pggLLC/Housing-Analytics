@@ -355,12 +355,12 @@
     return { fig: reach, ami: ami, home: home, homeM: homeM, homeSrc: homeSrc, recorded: !!sold, at80: at80, bands: bands, short: short };
   }
 
-  // On the public site the free Market check is step 4 and, for for-sale homes, the free For-sale page is too, so they
-  // draw the step bar (3 Dec 2026). On the member site the full tools are those steps, so these pages draw none.
+  // The free Market check and, for for-sale homes, the free For-sale page are the Market check step, so they draw the
+  // step bar (3 Dec 2026). On the member site too, where the bar's step opens the full study and these pages are the
+  // same step (site/step-bar.js; paul, 24 Dec 2026: the member market check "doesn't have progress bar").
   // The step these pages are, for the shared page top (T.head draws the bar). The Buyer market check is step 3 on
   // the for-sale path whatever product was picked (paul, 6 Dec 2026: every step page has the same bar).
   function freeStep(route, g) {
-    if (!(Shell.memberOnly && Shell.memberOnly())) return undefined;
     return { at: route, geoid: /^08\d{3}(\d{2})?$/.test(String(g)) ? String(g) : undefined };
   }
   // How many local renter households could buy at a price (paul, 3 Dec 2026: a simple free version of each step). A
