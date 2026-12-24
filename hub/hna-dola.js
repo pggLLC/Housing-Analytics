@@ -39,6 +39,8 @@
   ];
   var BELOW_MARKET = ['lte30', '31to50', '51to80'];
   var RENT_VAC = 0.05, OWN_VAC = 0.02, YEARS = 10;
+  // Income tiers at or below 80% AMI (TIERS keys).
+  var LOW_TIERS = ['lte30', '31to50', '51to80'];
 
   var SRC = {
     act: 'https://leg.colorado.gov/sites/default/files/2024a_174_signed.pdf',
@@ -313,6 +315,14 @@
     var win = [0];
     for (var i = 1; i <= YEARS; i++) win.push(n(s[k + i]) == null ? null : s[k + i] - s[k]);
     var ku = keepUp(win, os, o.chas);
+    // Where the typical home costs more than a household at 100% AMI can buy (o.pricedOut: the ownership screen's
+    // "priced-out" class, data/hna/ownership-need.json), new owner households at or below 80% AMI cannot buy, so their
+    // homes are counted as rentals (paul 24 Dec 2026, Fruita, "Build all three"). Only growth moves: today's shortage and
+    // homes that wear out keep their own split. DOLA's Table 2 (keepUp) is left as DOLA builds it.
+    var moved = 0;
+    if (ku && o.pricedOut && !(ku.parts && ku.parts.decline)) {
+      ku.rows.forEach(function (r) { if (LOW_TIERS.indexOf(r.tier) !== -1) moved += r.owner; });
+    }
     var cu = catchUp(o.profile, o.vac, o.chas);
     var carry = carryShort(cu, ku, s, base, from, o.surveyYear, o.permits, o.replacement, o.check);
     var rp = o.replacement, lost = rp && n(rp[k]) != null && n(rp[k + YEARS]) != null ? Math.round(rp[k + YEARS] - rp[k]) : null;
@@ -320,7 +330,7 @@
     var lostOwn = lost != null && os != null ? Math.round(lost * os) : null;
     var ex = o.credits ? o.credits.units : null;
     var parts = {
-      growth: ku ? { total: ku.total, owner: ku.owner, renter: ku.renter, decline: ku.parts.decline || 0 } : null,
+      growth: ku ? { total: ku.total, owner: ku.owner - moved, renter: ku.renter + moved, decline: ku.parts.decline || 0, ownerToRent: moved } : null,
       shortToday: cu ? { total: carry ? carry.total : cu.total, owner: carry ? carry.owner : cu.owner, renter: carry ? carry.renter : cu.renter,
         crowded: Math.round(cu.parts.crowdUnits), rentVacancy: Math.round(cu.parts.addRent), ownVacancy: Math.round(cu.parts.addOwn),
         ownVacancyRange: cu.parts.addOwnRange ? cu.parts.addOwnRange.map(Math.round) : null,
@@ -408,7 +418,7 @@
         'plus rentals to bring vacancy to 5% (now ' + pctTxt(cu.parts.rentVacNow) + ', ' + fmt(cu.parts.forRent) + ' for rent' + moeTxt(cu.parts.moe && cu.parts.moe.for_rent) + ') and homes to bring owner vacancy to 2% (now ' + pctTxt(cu.parts.ownVacNow) + ', ' + fmt(cu.parts.forSale) + ' for sale' + moeTxt(cu.parts.moe && cu.parts.moe.for_sale_only) + '), seasonal homes left out ' +
         '(<a href="' + SRC.b25004 + '" rel="noopener">ACS B25004</a>; DOLA guide pp. 43–44). Crowding is split by tenure share of households, an assumption. ' +
         'Table 2: <a href="' + SRC.sdo + '" rel="noopener">State Demography Office</a> household forecast with a 5% rental and 2% owner allowance (guide p. 45)' +
-        (o.isCounty ? '' : ', ' + esc(short) + '’s share as the HNA sets it (households and permits, blended), split into renters and owners as ' + esc(short) + '’s own households are') + '. Income tiers: <a href="' + SRC.chas + '" rel="noopener">HUD CHAS 2019–2023</a>; CHAS stops at “over 100% AMI”, so DOLA’s 81–120% and 120%+ rows are shown as 81–100% and over 100%.</p>';
+        (o.isCounty ? '' : ', ' + esc(short) + '’s share as the HNA sets it (its share of county households), split into renters and owners as ' + esc(short) + '’s own households are') + '. Income tiers: <a href="' + SRC.chas + '" rel="noopener">HUD CHAS 2019–2023</a>; CHAS stops at “over 100% AMI”, so DOLA’s 81–120% and 120%+ rows are shown as 81–100% and over 100%.</p>';
       h += allocationTable(cu, ku, short, st);
       h += '<section class="dola-t4" aria-labelledby="dola-t4-h"><h2 id="dola-t4-h">Table 4 · Supportive, accessible and visitable homes</h2><div class="dola-two">' +
         '<div class="dola-card"><h3>Accessible and visitable</h3>' + (ac && ku.parts.decline ? '<p class="dola-big">None needed for growth</p><p>The forecast shows no growth here, so no new homes are counted. ' + (ac.share * 100).toFixed(1) + '% of ' + ac.base + ' have a disability (' + esc(o.acsLabel || 'ACS') + ', DP02); DOLA’s guide applies that share to new homes (p. 52).</p>'

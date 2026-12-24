@@ -565,7 +565,11 @@
     // Need-vs-market audit F1 (paul card 20 Dec 2026, "Fixes now, new parts in redesign"): three different "short"
     // counts sit on a place's pages (this HUD price gap, the 10-year count's DOLA crowding-and-vacancy test, the market
     // check's Census price-only gap). Say once, beside this one, that it is a price gap today, not homes to build.
-    var notCount = st.short > 0 ? '<p class="note lw-not">This is a gap in price today, for renters already here. It is not the number of homes to build: the 10-year count of homes needed answers that.</p>' : '';
+    // paul 24 Dec 2026 (Fruita, "Build all three"): say what the leak to higher earners means for what closes the gap,
+    // and that the 10-year count does not include these renters, so the two are read apart, never added.
+    var leak = st.others > 0 && st.priced > 0 ? Math.round(st.others / st.priced * 10) : 0;
+    var notCount = st.short > 0 ? '<p class="note lw-not">This is a gap in price today, for renters already here. It is not the number of homes to build: the 10-year count of homes needed answers that, and it does not include these renters, so the two are read apart, not added.' +
+      (leak >= 1 ? ' Higher earners rent about ' + leak + ' in 10 of the homes priced for them, so new homes at these rents without income limits reach fewer of these renters than are built; homes with rents and incomes held to their level close the gap one for one.' : '') + '</p>' : '';
     // paul 21 Dec 2026 (option B, "b"): both counts side by side, each named, with one line on why they differ, for
     // the story band, open on the page; the per-band table and the long explanation stay in the fold under it. The
     // Census line is the same price-only count the Recommendation strip draws, so the two pages now agree on their face.

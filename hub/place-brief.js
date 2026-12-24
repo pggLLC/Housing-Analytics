@@ -35,7 +35,7 @@
     Promise.all([hna, getJson('data/hna/projections/' + g + '.json'), getJson('data/co_ami_gap_by_county.json'),
       opt('data/hna/vacancy-status.json'), opt('data/hna/chas_affordability_gap.json'), opt('data/hna/lihtc/' + g + '.json'),
       opt('data/hna/workforce-need.json'), opt('data/market/co-construction-labor-cost.json'), opt('data/hna/permits.json'),
-      opt('data/hna/sdo-household-check.json'), opt('data/hna/forecast-error.json')]).then(function (r) {
+      opt('data/hna/sdo-household-check.json'), opt('data/hna/forecast-error.json'), opt('data/hna/ownership-need.json')]).then(function (r) {
       c.digest = r[0][0]; c.summary = r[0][1]; c.proj = r[1];
       c.vac = r[3] && r[3].geographies ? r[3].geographies[g] || null : null;
       c.chas = r[4] && r[4].counties ? r[4].counties[g] || null : null;
@@ -48,6 +48,8 @@
       // SDO's own counts: where new homes went and where its forecast starts; and how far past forecasts missed (paul 18 Dec 2026).
       c.sdo = r[9] && r[9].counties ? r[9].counties[g] || null : null;
       c.fe = r[10] || null;
+      // The ownership screen's price class: "priced-out" moves owner growth at or below 80% AMI to rentals (tenYear).
+      c.own = r[11] && r[11].records ? r[11].records[g] || null : null;
       var cs = r[2].counties; cs = Array.isArray(cs) ? cs : Object.keys(cs).map(function (k) { return cs[k]; });
       c.gap = cs.filter(function (x) { return x.fips === g; })[0] || null;
       c.ready = true; Shell.render();
@@ -133,7 +135,8 @@
     var T = D && D.tenYear && grow10 != null ? D.tenYear({ series: ts.incremental_units_needed_tenure_adjusted, baseYear: c.proj.baseYear,
       replacement: (hn.replacement || {}).cumulative_units, ownerShare: ts.owner_share, profile: a, vac: c.vac, chas: c.chas,
       credits: c.credits ? D.rentLimitsEnding(c.credits, null, 2026, 2036) : null, permits: c.permits,
-      check: c.sdo ? { residentShare: c.sdo.new_homes ? c.sdo.new_homes.resident_share : null, lastEstimate: c.sdo.households ? c.sdo.households.last_estimate_year : null } : null, from: 2026, to: 2036 }) : null;
+      check: c.sdo ? { residentShare: c.sdo.new_homes ? c.sdo.new_homes.resident_share : null, lastEstimate: c.sdo.households ? c.sdo.households.last_estimate_year : null } : null, from: 2026, to: 2036,
+      pricedOut: !!c.own && c.own.affordability_classification === 'priced-out' }) : null;
     if (T && !T.parts.growth) T = null;
     var path = T && D.forecastPath && c.sdo ? D.forecastPath(c.sdo, 2026, 2036) : null;
     var miss = T && D.forecastMiss && c.proj.population_dola ? D.forecastMiss(c.fe, c.proj.population_dola[0], 10) : null;
@@ -233,7 +236,8 @@
     var hhTxt = fin(hh26) && fin(hh36) ? num(Math.abs(hh36 - hh26)) + ' ' : '';
     var tenList = function () {
       var P = T.parts, li = [];
-      if (!P.growth.decline) li.push(num(P.growth.total) + ' for ' + hhTxt + 'new households, with room for people to move: ' + num(P.growth.renter) + ' rentals and ' + num(P.growth.owner) + ' owner homes.');
+      if (!P.growth.decline) li.push(num(P.growth.total) + ' for ' + hhTxt + 'new households, with room for people to move: ' + num(P.growth.renter) + ' rentals and ' + num(P.growth.owner) + ' owner homes.' +
+        (P.growth.ownerToRent >= 1 ? ' The rentals include ' + num(Math.round(P.growth.ownerToRent)) + ' homes for new households at or below 80% AMI who would otherwise be counted as owners: the typical home here costs more than a household at 100% AMI can buy, so they are counted as renters (COHO ownership screen).' : ''));
       if (P.shortToday) {
         var st = P.shortToday, cr = st.carried, vacN = st.survey.total - st.crowded;
         li.push(num(st.total) + ' to ease crowding and low vacancy today' + (cr ? ', carried to ' + cr.to : '') + ': the 2020–2024 survey finds ' + num(st.survey.total) + ', one home for every two overcrowded homes (' + num(st.crowded) + '), ' +

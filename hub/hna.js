@@ -593,6 +593,7 @@
     // 20-year figure and the lowest-income rent gap beside, so nothing is counted twice. Null until its files arrive,
     // and for a town too small for a forecast of its own.
     var TEN_FROM = 2026, TEN_TO = 2036;
+    var OWN_NEED = 'data/hna/ownership-need.json';
     function tenYearRun() {
       var D = global.LabHnaDola;
       if (!D || !D.tenYear || smallRec() || typeof dolaInputs !== 'function') return null;
@@ -602,7 +603,10 @@
       // (and closing an open menu) a moment after it looks finished.
       var lf = extraFile(EXTRA.lihtcCounty(o.countyFips)), pj = extraFile(EXTRA.projection(o.countyFips)), pp = isCounty ? {} : extraFile(EXTRA.projection('places'));
       var wf = extraFile(EXTRA.workforce), lb = extraFile(EXTRA.labor), pm = extraFile(EXTRA.permits), sc = extraFile(EXTRA.sdoCheck), fe = extraFile(EXTRA.forecastError);
-      if (o.loading || !lf || !pj || !pp || !wf || !lb || !pm || !sc || !fe) return null;
+      var on = extraFile(OWN_NEED);
+      if (o.loading || !lf || !pj || !pp || !wf || !lb || !pm || !sc || !fe || !on) return null;
+      // The ownership screen's price class for this place: "priced-out" moves owner growth at or below 80% AMI to rentals.
+      var onRec = extraFailed(OWN_NEED) ? null : (on.records || {})[geoid] || null;
       // The county's SDO record: where its new homes went and where its forecast starts. A town takes its county's.
       var scr = extraFailed(EXTRA.sdoCheck) ? null : (sc.counties || {})[o.countyFips] || null;
       var check = scr ? { residentShare: scr.new_homes ? scr.new_homes.resident_share : null, lastEstimate: scr.households ? scr.households.last_estimate_year : null } : null;
@@ -617,7 +621,8 @@
       if (!list) return null;
       // A list that did not load is not "no rent limits ending": that part is left out and named as missing.
       var credits = extraFailed(listFile) ? null : D.rentLimitsEnding(list.features, isCounty ? null : placeShort, TEN_FROM, TEN_TO);
-      var t = D.tenYear({ series: o.series, baseYear: o.baseYear, replacement: rep, ownerShare: o.ownerShare, profile: o.profile, vac: o.vac, chas: o.chas, credits: credits, permits: permits, check: check, from: TEN_FROM, to: TEN_TO });
+      var t = D.tenYear({ series: o.series, baseYear: o.baseYear, replacement: rep, ownerShare: o.ownerShare, profile: o.profile, vac: o.vac, chas: o.chas, credits: credits, permits: permits, check: check, from: TEN_FROM, to: TEN_TO,
+        pricedOut: !!onRec && onRec.affordability_classification === 'priced-out' });
       if (!t || !t.parts.growth) return null;
       var wrec = ((isCounty ? wf.counties : wf.places) || {})[geoid];
       t.beside = D.jobsBeside(wrec, lb);
@@ -673,6 +678,18 @@
       return ' Beside this count, not in it: about ' + num(round10(ic.homes)) + ' homes if a quarter of the ' + num(round10(ic.people)) + ' people who commute in to work moved closer' +
         (times != null && times >= 1.5 ? ', ' + (times >= 10 ? 'more than 10' : Math.round(times)) + ' times today\u2019s shortage' : '') + ' (Census LODES 2024; in the 20-year figure).';
     }
+    // What if workers who commute in moved closer: a quarter of them (Census LODES 2024, households at or below 120% AMI).
+    // A what-if with no published source for the quarter, so it is named as one and never added to the count.
+    function whatIfText(t) {
+      var ic = t.incommuters;
+      if (!ic || !(ic.homes > 0) || !(ic.people > 0)) return '';
+      return 'What if: about ' + num(round10(ic.homes)) + ' more homes if a quarter of the ' + num(round10(ic.people)) + ' people who commute in to work moved closer. Not in this count; the quarter is an assumption, not a measured figure (Census LODES 2024). ';
+    }
+    // Owner growth at or below 80% AMI counted as rentals where the typical home is out of reach (site/hna-dola.js tenYear).
+    function ownerToRentText(g) {
+      if (!g || !(g.ownerToRent >= 1)) return '';
+      return ' The rentals include about ' + num(isCounty ? Math.round(g.ownerToRent) : Math.round(g.ownerToRent / 10) * 10) + ' homes for new households at or below 80% AMI who would otherwise be counted as owners: the typical home here costs more than a household at 100% AMI can buy, so they are counted as renters.';
+    }
     var BESIDE_SRC = [['LEHD LODES 2024, jobs by worker age', 'https://lehd.ces.census.gov/data/#lodes'], ['BLS Job Openings and Labor Turnover Survey, Colorado', 'https://www.bls.gov/jlt/']];
     var TEN_PART = { growth: 'growth', shortToday: 'today\u2019s shortage', wearOut: 'homes that wear out', rentLimits: 'tax credit rent limits that may end' };
     function tenYearCard() {
@@ -692,12 +709,14 @@
       if (P.wearOut) bits.push(num(shown.wearOut) + ' to replace homes that wear out');
       if (P.rentLimits) bits.push(P.rentLimits.total > 0 ? num(shown.rentLimits) + ' tax credit rentals whose rent limits may end' : 'no tax credit rent limits reach 30 years');
       // Audit F4 (paul 20 Dec, "fixes now"): each need card says what it counts and what it leaves out.
-      var detail = 'Includes growth, today\u2019s shortage, homes that wear out and rent limits that may end; leaves out workers who commute in. ' +
-        bits.join('; ') + '. About ' + num(split[0]) + ' rentals and ' + num(split[1]) + ' owner homes.' +
+      // paul 24 Dec 2026 ("Household share + what-if"): the in-commuter what-if leads the card, labelled, never added.
+      var wi = whatIfText(t);
+      var detail = wi + 'Includes growth, today\u2019s shortage, homes that wear out and rent limits that may end; leaves out workers who commute in, and renters already here who pay more than they can afford (the price gap counts them). ' +
+        bits.join('; ') + '. About ' + num(split[0]) + ' rentals and ' + num(split[1]) + ' owner homes.' + ownerToRentText(P.growth) +
         carriedText(P.shortToday, isCounty) +
         (P.rentLimits && P.rentLimits.undatedUnits ? ' Not counted: ' + num(P.rentLimits.undatedUnits) + ' tax credit homes with no opening year on file.' : '') +
         (t.missing.length ? ' Not counted, because its file did not load: ' + t.missing.map(function (k) { return TEN_PART[k]; }).join(', ') + '.' : '') +
-        forecastText(t, P) + incommuterText(t, P) + besideText(t.beside);
+        forecastText(t, P) + (wi ? '' : incommuterText(t, P)) + besideText(t.beside);
       return Pl.card('Homes needed, ' + TEN_FROM + ' to ' + TEN_TO + ', rented and owned', num(total), detail,
         [[dolaName(), LINKS.dola], [acs + ', DP04 and B25004', acsUrl('DP04')], ['DOLA Housing Needs Assessment Guide, pp. 42\u201346', DOLA_GUIDE], ['CHFA tax credit properties', 'https://www.chfainfo.com/rental-housing/housing-credit'], ['Census Building Permits Survey', 'https://www.census.gov/construction/bps/']].concat(t.beside && (t.beside.older != null || t.beside.rate != null) ? BESIDE_SRC : []), null,
         { level: 'estimate', metric: 'Homes needed, ' + TEN_FROM + ' to ' + TEN_TO, from: 'COHO\u2019s 10-year count: growth, today\u2019s shortage, homes that wear out and rent limits that may end' });
@@ -1276,7 +1295,11 @@
         series: [{ label: 'For new households', color: Viz.COLORS.homes, points: ys.map(function (y, i) { return [y, inc[i]]; }) }]
           .concat(rep ? [{ label: 'To replace homes lost', color: Viz.COLORS.muted, dash: true, points: ys.map(function (y, i) { return [y, rep[i]]; }) }] : []),
         answer: 'Growth here needs about ' + needNum(inc[n]) + ' more homes by ' + ys[n] + (rep ? ', plus ' + num(rep[n]) + ' to replace homes lost.' : '.'),
-        note: 'The share blends ' + placeShort + '’s ' + (r.shares.household * 100).toFixed(1) + '% of county households with its ' + (r.shares.permit == null ? 'permits' : (r.shares.permit * 100).toFixed(1) + '% of county permits, ' + r.shares.permit_window) + '. Replacement is not in the 20-year figure above.',
+        // Since 24 Dec 2026 (paul, "Household share + what-if") the share is the household share alone; the permit share is
+        // kept in the file and named for reference. An older file that still blends them says so.
+        note: (r.shares.blended != null && r.shares.household != null && Math.abs(r.shares.blended - r.shares.household) < 1e-6
+          ? 'The share is ' + placeShort + '’s ' + (r.shares.household * 100).toFixed(1) + '% of county households' + (r.shares.permit == null ? '' : '; its ' + (r.shares.permit * 100).toFixed(1) + '% of county permits, ' + r.shares.permit_window + ', is not used, so past building does not set future need')
+          : 'The share blends ' + placeShort + '’s ' + (r.shares.household * 100).toFixed(1) + '% of county households with its ' + (r.shares.permit == null ? 'permits' : (r.shares.permit * 100).toFixed(1) + '% of county permits, ' + r.shares.permit_window)) + '. Replacement is not in the 20-year figure above.',
         source: Pl.srcLine('Colorado State Demography Office forecast, base year ' + DOLA_BASE + ', shared out to the town', LINKS.dola) });
     }
 
@@ -1912,7 +1935,7 @@
       });
       if (!r || r.dataQuality === 'Unavailable') return '<h2>Affordable ownership need</h2><p class="note">Not published for this place.</p>';
       var PLAIN = { 'Rental + ownership mix': 'Both rental and ownership tools look worth screening here.', 'Rental priority': 'Rental is where the need concentrates here.',
-        'Ownership-supportive strategy': 'Ownership tools look worth screening here.', 'Deep affordability priority': 'The need here concentrates at the deepest income levels.',
+        'Ownership-supportive strategy': 'Ownership tools look worth screening here.', 'Subsidized ownership strategy': 'Ownership needs subsidy here: the typical home costs more than a household at area median income can buy.', 'Deep affordability priority': 'The need here concentrates at the deepest income levels.',
         'Verify locally': 'No clear signal either way. This one needs local judgement.' };
       var at = fallback ? { level: 'county-proxy', countyName: countyName } : here, t = r.affordabilityTest;
       var ownSrc = Pl.srcLine('HUD CHAS ' + (((chas.meta || {}).vintage || (chas.meta || {}).vintage_chas) || '2019-2023') + (t ? '; home value: ' + ({ zhvi: 'Zillow Home Value Index', county_zhvi_adjusted: 'Zillow index adjusted to the county ACS', fhfa_county_hpi_anchor: 'ACS median carried forward by the FHFA county price index', acs_raw: 'ACS median' }[t.source] || t.source || 'ACS') + (home && home.as_of ? ', ' + home.as_of : '') : ''), 'https://www.huduser.gov/portal/datasets/cp.html');
