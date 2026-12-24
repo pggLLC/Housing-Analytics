@@ -193,6 +193,7 @@ test:local-studies
 test:url-health-rolling
 test:housing-scorecard-evidence
 test:acs-tract-renter-income
+test:tract-outdoors
 test:planned-tax-credit-homes
 test:survey-rent-basis
 test:acs-rent-by-bedrooms
