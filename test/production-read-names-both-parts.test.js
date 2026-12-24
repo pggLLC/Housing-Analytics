@@ -33,13 +33,18 @@ const BASIS = 'resident_growth_plus_incommuters';
 
 assert(/read: productionRead\(incUnits, growthUnits, incUnitsBasis\)/.test(SRC), 'the decision strip reads its line from productionRead');
 
-// Rangely, as the re-walk saw it.
+// A place like Rangely as the re-walk saw it: households fall, in-commuters keep the figure above zero.
+// Rangely itself no longer is one since the household-share split (24 Dec 2026: growth -35, in-commuters 27),
+// so the first published jurisdiction of that shape stands in; the synthetic check below covers the rule too.
 const rows = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/hna/ranking-index.json'), 'utf8')).rankings;
-const rangely = rows.find((r) => r.geoid === '0862880');
-const m = rangely.metrics;
-assert.equal(m.future_units_needed_20yr, m.future_units_growth_20yr + m.incommuter_need_units, 'Rangely: the figure is its two parts');
-const line = productionRead(m.future_units_needed_20yr, m.future_units_growth_20yr, BASIS);
-assert.equal(line, `Gap remains: ${m.incommuter_need_units} for in-commuters, less ${-m.future_units_growth_20yr} as households fall`, `Rangely: "${line}"`);
+const shaped = rows.find((r) => r.metrics && r.metrics.incommuter_need_units != null &&
+  r.metrics.future_units_growth_20yr < 0 && r.metrics.future_units_needed_20yr > 0);
+if (shaped) {
+  const m = shaped.metrics;
+  assert.equal(m.future_units_needed_20yr, m.future_units_growth_20yr + m.incommuter_need_units, `${shaped.name}: the figure is its two parts`);
+  const line = productionRead(m.future_units_needed_20yr, m.future_units_growth_20yr, BASIS);
+  assert.equal(line, `Gap remains: ${Math.round(m.incommuter_need_units)} for in-commuters, less ${Math.round(-m.future_units_growth_20yr)} as households fall`, `${shaped.name}: "${line}"`);
+}
 
 // On the page the parts are not whole numbers; the named parts still add up
 // to the rounded figure shown (2.4 shows as 2: 23 less 21, not 24 less 21).
@@ -71,4 +76,4 @@ for (const r of rows) {
 }
 assert(named >= 1, 'at least one jurisdiction names both parts');
 
-console.log(`production-read-names-both-parts: PASS (Rangely: "${line}"; ${named} jurisdictions name both parts)`);
+console.log(`production-read-names-both-parts: PASS (${shaped ? shaped.name : "no published case"}; ${named} jurisdictions name both parts)`);

@@ -715,7 +715,7 @@ async function assertHouseholdOnlyPlaceNote() {
   const trace = document.getElementById('projectionCalculationTraceBody').textContent;
   assert(trace.includes('224'), 'Place trace uses the same stored result as the headline');
   assert(trace.includes('39.768%'), 'Place trace shows the stored ACS household share to three decimals');
-  assert(trace.includes('no 50/50 blend is applied'), 'Household-only place trace labels the fallback method');
+  assert(trace.includes('The place result uses household share.'), 'Household-only place trace labels the fallback method');
 }
 
 async function assertBlendedPlaceTrace() {
@@ -788,8 +788,10 @@ async function assertRealDataReconciliation() {
   const mShares = placeDoc.places['0850480'].shares;
   const p3 = (x) => (x * 100).toFixed(3) + '%';
   assert(placeTrace.includes(p3(mShares.household)) && placeTrace.includes(p3(mShares.permit)), `Real place trace displays both stored allocation shares to three decimals (${p3(mShares.household)}, ${p3(mShares.permit)})`);
-  assert(placeTrace.includes('50% ACS household share + 50% BPS permit share'), 'Real place trace labels the 50/50 allocation');
-  assert(placeTrace.includes('Stored blended share used: ' + p3(mShares.blended)), 'Real place trace displays the stored blended share to three decimals');
+  // Real data is household share only since 24 Dec 2026 (PERMIT_WEIGHT 0): the trace says so, and never claims a 50/50 blend.
+  assert(placeTrace.includes('ACS household share only (permit share shown, not used)'), 'Real place trace labels the household-share allocation');
+  assert(!placeTrace.includes('50% ACS household share + 50% BPS permit share'), 'Real place trace does not claim the removed 50/50 blend');
+  assert(placeTrace.includes('Stored share used: ' + p3(mShares.blended)), 'Real place trace displays the stored share to three decimals');
   return { countyHeadline, placeHeadline };
 }
 

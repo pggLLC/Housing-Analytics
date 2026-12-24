@@ -2641,15 +2641,15 @@
         + `${coverage} the ${fmt(annualNeed)} units/yr needed to reach `;
       if (basis === 'resident_growth_plus_incommuters') {
         const scaledNote = (geoType === 'county') ? ''
-          : usedPlaceProjection ? ' from this community’s blended place projection'
+          : usedPlaceProjection ? ' from this community’s own place projection'
           : ' scaled from the county DOLA projection';
         setNote(pace + `the ${endYear} figure: projected growth${scaledNote}, plus homes for a quarter of today’s in-commuter households at or below 120% AMI. `
           + `Existing shortfalls are additional.`);
       } else {
         // Label the need source honestly: covered places get their own
-        // blended projection (places.json, #1040), not county scaling.
+        // place projection (places.json, #1040), not county scaling.
         const scaledNote = (geoType === 'county') ? ''
-          : usedPlaceProjection ? ' (need from this community’s blended place projection)'
+          : usedPlaceProjection ? ' (need from this community’s own place projection)'
           : ' (need scaled from the county DOLA projection)';
         setNote(pace + `the projected ${endYear} requirement${scaledNote}. `
           + `This is growth-driven need only — existing shortfalls are additional.`);
@@ -3631,11 +3631,21 @@
         if (sh.permit == null) {
           projectionMethodNote = ` Place-level projection uses ACS household share only (${((sh.household || 0) * 100).toFixed(1)}%); Census BPS permit data unavailable for this place.`;
         } else {
-          projectionMethodNote = ` Place-level projection uses a 50/50 blend of ACS household share (${((sh.household || 0) * 100).toFixed(1)}%) and permit share ${(sh.permit * 100).toFixed(1)}% from Census BPS ${sh.permit_window || '2020-2024'}.`;
-          // Show what each share alone would give, so the reader sees the range the blend sits in.
+          // Household share only since 24 Dec 2026 (paul, Fruita, "Household share + what-if"): the permit share is
+          // shown, not used. The note follows the stored shares, so a record that still carries the old 50/50 blend says so.
+          const hhOnly = sh.blended != null && sh.household != null && Math.abs(sh.blended - sh.household) < 1e-6;
           const range = window.HNAUtils.placeShareRange ? window.HNAUtils.placeShareRange(growthUnits, sh) : null;
-          if (range && range.householdOnly != null && range.permitOnly != null) {
-            projectionMethodNote += ` Resident growth: about ${window.HNAUtils.fmtNum(Math.round(range.blended))} homes with the blend, ${window.HNAUtils.fmtNum(Math.round(range.householdOnly))} on household share alone, ${window.HNAUtils.fmtNum(Math.round(range.permitOnly))} on permit share alone.`;
+          const fmtN = (v) => window.HNAUtils.fmtNum(Math.round(v));
+          if (hhOnly) {
+            projectionMethodNote = ` Place-level projection uses ACS household share (${((sh.household || 0) * 100).toFixed(1)}%). Its share of county permits, ${(sh.permit * 100).toFixed(1)}% from Census BPS ${sh.permit_window || '2020-2024'}, is shown for comparison and not used.`;
+            if (range && range.permitOnly != null) {
+              projectionMethodNote += ` Resident growth: about ${fmtN(range.blended)} homes on household share, ${fmtN(range.permitOnly)} on permit share alone.`;
+            }
+          } else {
+            projectionMethodNote = ` Place-level projection uses a 50/50 blend of ACS household share (${((sh.household || 0) * 100).toFixed(1)}%) and permit share ${(sh.permit * 100).toFixed(1)}% from Census BPS ${sh.permit_window || '2020-2024'}.`;
+            if (range && range.householdOnly != null && range.permitOnly != null) {
+              projectionMethodNote += ` Resident growth: about ${fmtN(range.blended)} homes with the blend, ${fmtN(range.householdOnly)} on household share alone, ${fmtN(range.permitOnly)} on permit share alone.`;
+            }
           }
         }
       }
@@ -3654,7 +3664,7 @@
             ? window.DataScope.scopeBadge(scope, { countyName: countyName, inline: true })
             : '') +
           (usedPlaceProjection
-            ? ' DOLA county forecast blended with local ACS/BPS shares.'
+            ? ' DOLA county forecast scaled by this place’s ACS household share.'
             : ' DOLA county forecast scaled to selected place/CDP.');
         projectionScopeBadge.hidden = false;
       } else {
