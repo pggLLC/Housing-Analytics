@@ -289,6 +289,7 @@
     "test:sentence-case": "node test/sentence-case.test.js",
     "test:calc-page-names": "node test/calc-page-names.test.js",
     "test:one-step-bar": "node test/one-step-bar.test.js",
+    "test:map-reset": "node test/map-reset.test.js",
     "test:chart-axes-legend-shapes": "node test/chart-axes-legend-shapes.test.js",
     "test:chas-range-label": "node test/chas-range-label.test.js",
     "test:hud-vintage-labels": "node --test test/hud-vintage-labels-sync.test.mjs",
