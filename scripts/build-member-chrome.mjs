@@ -157,7 +157,11 @@ export function build(src, b, name) {
   must((out.match(/<header class="site-header">/g) || []).length === 1 && (out.match(/<footer class="site-footer">/g) || []).length === 1, 'has one site header and one site footer');
   // The page names itself a member page (or, on the free site, a chrome page) for css/member-chrome.css.
   const cls = b.bodyClass || 'member-page';
-  if (!new RegExp('<body[^>]*\\b' + cls + '\\b').test(out)) {
+  // A member step page in the step-page top (body.tool-page with css/pages/market-analysis-hub.css: the full market
+  // studies, as the For-sale deal calculator draws it) stays a tool page: member-chrome.css's member-page rules would
+  // hand its page head back to the old sheets and move it down (paul, 23 Dec 2026: "these still aren't the same").
+  const stepTop = cls === 'member-page' && /<body[^>]*\bclass="[^"]*\btool-page\b/.test(out) && /href="\/?css\/pages\/market-analysis-hub\.css"/.test(out);
+  if (!stepTop && !new RegExp('<body[^>]*\\b' + cls + '\\b').test(out)) {
     if (/<body([^>]*)\bclass="([^"]*)"/.test(out)) out = out.replace(/<body([^>]*)\bclass="([^"]*)"/, (m, a, c) => '<body' + a + 'class="' + (c ? c + ' ' : '') + cls + '"');
     else out = out.replace(/<body([^>]*)>/, '<body$1 class="' + cls + '">');
   }
