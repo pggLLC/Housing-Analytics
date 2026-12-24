@@ -1,12 +1,12 @@
 {
   "meta": {
-    "generated": "2026-12-23T10:35:15Z",
+    "generated": "2026-12-24T10:47:52Z",
     "method": "Housing News publishers not in data/alerts/outlet-register.json. Their stories show with an \"Unverified outlet\" tag until the outlet is ticked in the \"Outlets to review\" issue.",
     "week": {
-      "since": "2026-12-17",
-      "checked": 36,
+      "since": "2026-12-18",
+      "checked": 27,
       "unverified": 1,
-      "weak": 1
+      "weak": 2
     }
   },
   "outlets": [
@@ -52,10 +52,15 @@
       "domains": [
         "legis1.com"
       ],
-      "stories": 1,
+      "stories": 2,
       "first_seen": "2026-12-15",
       "last_seen": "2026-12-15",
       "headlines": [
+        {
+          "title": "Senate Passes Bill to Expand Access to Federal Water Funding",
+          "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9BdFRuck1Ed0c2RUxsMVN0WEhWN2t2WDRmUjRKdzFhZ3F2ai1YQjh4dTZJN0M2ZV9UXzdWblpJdkxoTHdtaDc4eWZJVWxkR2s5MUNjRXJjRFN6Sm9lLVU5c1N2akREaXVUZkVhQkV6eEtyRnFBdlVNdEEwSW9DQQ?oc=5",
+          "date": "2026-12-15"
+        },
         {
           "title": "Federal Housing Aid Reaches One in Four Eligible Families",
           "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5hLVEyRXE3bjJsclp0aWMycHd1VWVZeldpZVhaMDFfaklyVU9wc0xTZTBKaUZQTi1IcGVqOWVOYlBVclVWM01objQ4Q0VSODB3YklQSnlPUm5sNjlfRkJ1UGRfbnlhUnJKcnVoXzRZNUNRWDdSR0k4dw?oc=5",
@@ -741,6 +746,24 @@
         }
       ],
       "first_listed": "2026-11-24"
+    },
+    {
+      "id": "615474d78e",
+      "name": "The Rocky Mountain Collegian",
+      "domains": [
+        "collegian.com"
+      ],
+      "stories": 1,
+      "first_seen": "2026-11-10",
+      "last_seen": "2026-11-10",
+      "headlines": [
+        {
+          "title": "Studying at LSE from Colorado: A Practical Guide to Housing and Arrival",
+          "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPaXU4aDZobU9talU1T1FoUGhxTDM1bWxVUGtZRTF6NUVNMzV2UjJaaWNoVFpaQnFsczR4Qjdmb202MnpRLWZzTHhLZjlVejJsa2dPSHJzMlZFU25NQk9XQmgtUlh2Q3UwdjJjRUxqUkFndHZ2WWhjeTJ1MHVVbXNwSkZPcENveGRHblpBTy1xRGJYcmkxdXlURzJWbjA5cWdpWXgwY3lvdi13UXNOWFV0eQ?oc=5",
+          "date": "2026-11-10"
+        }
+      ],
+      "first_listed": "2026-12-24"
     },
     {
       "id": "a31f0f45ba",

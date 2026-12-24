@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated": "2026-12-23T10:35:15Z",
-    "as_of": "2026-12-23",
+    "generated": "2026-12-24T10:47:52Z",
+    "as_of": "2026-12-24",
     "horizon_days": 120,
     "past_days": 365,
     "categories": {
@@ -48,7 +48,7 @@
       "url": "https://cdola.colorado.gov/calendar",
       "status": "ok",
       "listed": 47,
-      "upcoming": 2
+      "upcoming": 1
     },
     {
       "id": "apa_colorado",
@@ -71,16 +71,16 @@
       "name": "Census Bureau ACS release schedules",
       "url": "https://www.census.gov/programs-surveys/acs/news/data-releases/2025/release-schedule.html",
       "status": "ok",
-      "listed": 3,
-      "upcoming": 0
+      "listed": 4,
+      "upcoming": 1
     },
     {
       "id": "fred",
       "name": "FRED release calendar: CPI, jobs report, housing starts",
       "url": "https://fred.stlouisfed.org/",
       "status": "ok",
-      "listed": 1,
-      "upcoming": 1
+      "listed": 0,
+      "upcoming": 0
     },
     {
       "id": "curated",
@@ -92,30 +92,6 @@
     }
   ],
   "events": [
-    {
-      "title": "Housing starts and permits (New Residential Construction) released",
-      "start": "2026-12-23",
-      "end": null,
-      "time": null,
-      "location": null,
-      "online": true,
-      "organizer": "U.S. Census Bureau",
-      "url": "http://www.census.gov/construction/nrc/",
-      "source": "fred",
-      "category": "release"
-    },
-    {
-      "title": "Proposition 123 Unit Goal and Commitment Office Hours",
-      "start": "2026-12-23",
-      "end": null,
-      "time": "13:00",
-      "location": null,
-      "online": false,
-      "organizer": "DOLA Proposition 123",
-      "url": "https://cdola.colorado.gov/calendar",
-      "source": "prop123",
-      "category": "developer"
-    },
     {
       "title": "Deadline for Proposition 123 Compliance Submissions",
       "start": "2026-12-31",
@@ -151,6 +127,18 @@
       "url": "https://cdola.colorado.gov/calendar",
       "source": "doh",
       "category": "deadline"
+    },
+    {
+      "title": "Census ACS 2025 5-Year estimates released",
+      "start": "2027-01-21",
+      "end": null,
+      "time": null,
+      "location": null,
+      "online": true,
+      "organizer": "U.S. Census Bureau",
+      "url": "https://www.census.gov/programs-surveys/acs/news/data-releases/2025/release-schedule.html",
+      "source": "acs",
+      "category": "release"
     },
     {
       "title": "Federal Reserve rate decision (FOMC meeting)",
@@ -263,6 +251,30 @@
     }
   ],
   "past": [
+    {
+      "title": "Proposition 123 Unit Goal and Commitment Office Hours",
+      "start": "2026-12-23",
+      "end": null,
+      "time": "13:00",
+      "location": null,
+      "online": false,
+      "organizer": "DOLA Proposition 123",
+      "url": "https://cdola.colorado.gov/calendar",
+      "source": "prop123",
+      "category": "developer"
+    },
+    {
+      "title": "Housing starts and permits (New Residential Construction) released",
+      "start": "2026-12-23",
+      "end": null,
+      "time": null,
+      "location": null,
+      "online": true,
+      "organizer": "U.S. Census Bureau",
+      "url": "http://www.census.gov/construction/nrc/",
+      "source": "fred",
+      "category": "release"
+    },
     {
       "title": "Housing Strategies Peer Exchange",
       "start": "2026-12-17",
@@ -4153,18 +4165,6 @@
       "url": "https://forms.gle/EMJbbnyaKpAo3uNr5",
       "source": "doh",
       "category": "other"
-    },
-    {
-      "title": "Proposition 123 Community Support Team Office Hours: Southwestern Region",
-      "start": "2025-12-23",
-      "end": null,
-      "time": "13:00",
-      "location": null,
-      "online": false,
-      "organizer": "DOLA Proposition 123",
-      "url": "https://dlg.colorado.gov/regional-managers-and-regional-assistants",
-      "source": "prop123",
-      "category": "developer"
     }
   ]
 }
