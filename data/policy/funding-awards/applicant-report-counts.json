@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-12-10T20:40:30Z",
+  "generated_at": "2026-12-20T16:42:14Z",
   "generator": "scripts/funding/build_lihtc_applications.py",
   "source": "https://www.chfainfo.com/rental-housing/housing-credit/awards",
   "note": "Rows per CHFA Applicant Report, as CHFA publishes them. A report counts only when its rows add up to the totals it prints (status ok). No project or contact fields.",
