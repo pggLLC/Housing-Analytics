@@ -1357,7 +1357,7 @@
       "measure_type": "derived"
     },
     "ownership_need_ownership_fit_tier": {
-      "value": "Very High",
+      "value": "High",
       "geography_level": "place",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",

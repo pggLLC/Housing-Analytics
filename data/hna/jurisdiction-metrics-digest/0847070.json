@@ -1282,7 +1282,7 @@
       "measure_type": "level"
     },
     "ownership_need_recommendation": {
-      "value": "Ownership-supportive strategy",
+      "value": "Verify locally",
       "geography_level": "place",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
@@ -1362,7 +1362,7 @@
       "measure_type": "derived"
     },
     "ownership_need_ownership_fit_tier": {
-      "value": "Moderate",
+      "value": "Low",
       "geography_level": "place",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",

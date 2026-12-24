@@ -10,8 +10,8 @@
       "geoid": "0804110",
       "name": "Avon (town)",
       "type": "place",
-      "recommendation": "Deep affordability priority",
-      "recommendation_detail": "Severe burden among the lowest-income renter households points first to deep rental affordability and supportive subsidy tools.",
+      "recommendation": "Rental priority",
+      "recommendation_detail": "Rental pressure is the clearest signal; ownership-oriented strategies should be secondary unless local verification shows a specific moderate-income path. Deep need too: 64.7% of renter households at or below 30% AMI (275 households) pay more than half their income on housing, so deep rental subsidy belongs in the mix.",
       "data_quality": "High",
       "renter_cost_burdened": 725,
       "owner_cost_burdened": 205,
@@ -23,7 +23,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0526,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -49,7 +49,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0113,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -75,7 +75,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.037,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -127,7 +127,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0284,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -179,7 +179,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.016,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -205,7 +205,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0344,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -231,7 +231,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.028,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -283,7 +283,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0056,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "Very High",
+      "ownership_fit_tier": "High",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -309,7 +309,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0177,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -361,7 +361,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0093,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "Very High",
+      "ownership_fit_tier": "High",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -413,7 +413,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0881,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "Very High",
+      "ownership_fit_tier": "High",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -426,8 +426,8 @@
       "geoid": "0808400",
       "name": "Breckenridge (town)",
       "type": "place",
-      "recommendation": "Ownership-supportive strategy",
-      "recommendation_detail": "Owner cost burden and a moderate-income renter base suggest ownership tools may complement rental strategies after local price and assistance checks.",
+      "recommendation": "Verify locally",
+      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
       "data_quality": "High",
       "renter_cost_burdened": 205,
       "owner_cost_burdened": 535,
@@ -439,7 +439,7 @@
       "rental_pressure_raised_by_crowding": true,
       "overcrowding_rate": 0.0369,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -595,7 +595,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0206,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -621,7 +621,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0394,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -704,7 +704,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0026,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Very High",
+      "ownership_fit_tier": "High",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -782,7 +782,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.015,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -808,7 +808,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0155,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -847,8 +847,8 @@
       "geoid": "0816110",
       "name": "Columbine (CDP)",
       "type": "cdp",
-      "recommendation": "Verify locally",
-      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
+      "recommendation": "Rental priority",
+      "recommendation_detail": "Rental pressure is the clearest signal; ownership-oriented strategies should be secondary unless local verification shows a specific moderate-income path.",
       "data_quality": "High",
       "renter_cost_burdened": 555,
       "owner_cost_burdened": 1473,
@@ -860,7 +860,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0046,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -969,7 +969,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0212,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -1021,7 +1021,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -1073,7 +1073,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0252,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -1125,7 +1125,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0068,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -1182,7 +1182,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -1364,7 +1364,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -1403,8 +1403,8 @@
       "geoid": "0828690",
       "name": "Frisco (town)",
       "type": "place",
-      "recommendation": "Ownership-supportive strategy",
-      "recommendation_detail": "Owner cost burden and a moderate-income renter base suggest ownership tools may complement rental strategies after local price and assistance checks.",
+      "recommendation": "Verify locally",
+      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
       "data_quality": "High",
       "renter_cost_burdened": 150,
       "owner_cost_burdened": 245,
@@ -1416,7 +1416,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0196,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -1442,7 +1442,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0061,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -1468,7 +1468,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0083,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -1495,7 +1495,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0319,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -1710,7 +1710,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0355,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -1736,7 +1736,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0154,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -1762,7 +1762,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0082,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -1788,7 +1788,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0577,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -1840,7 +1840,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0137,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "Very High",
+      "ownership_fit_tier": "High",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -1866,7 +1866,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0115,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "Very High",
+      "ownership_fit_tier": "High",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -1892,7 +1892,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0147,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -1936,8 +1936,8 @@
       "geoid": "0825115",
       "name": "Estes Park (town)",
       "type": "place",
-      "recommendation": "Deep affordability priority",
-      "recommendation_detail": "Severe burden among the lowest-income renter households points first to deep rental affordability and supportive subsidy tools.",
+      "recommendation": "Rental priority",
+      "recommendation_detail": "Rental pressure is the clearest signal; ownership-oriented strategies should be secondary unless local verification shows a specific moderate-income path. Deep need too: 68.9% of renter households at or below 30% AMI (210 households) pay more than half their income on housing, so deep rental subsidy belongs in the mix.",
       "data_quality": "High",
       "renter_cost_burdened": 400,
       "owner_cost_burdened": 498,
@@ -1949,7 +1949,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0339,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -1975,7 +1975,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0261,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -1988,8 +1988,8 @@
       "geoid": "0856860",
       "name": "Pagosa Springs (town)",
       "type": "place",
-      "recommendation": "Ownership-supportive strategy",
-      "recommendation_detail": "Owner cost burden and a moderate-income renter base suggest ownership tools may complement rental strategies after local price and assistance checks.",
+      "recommendation": "Verify locally",
+      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
       "data_quality": "High",
       "renter_cost_burdened": 168,
       "owner_cost_burdened": 113,
@@ -2001,7 +2001,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0839,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -2027,7 +2027,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -2132,7 +2132,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Not measured",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -2159,7 +2159,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0068,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "Very High",
+      "ownership_fit_tier": "High",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -2185,7 +2185,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -2211,7 +2211,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0199,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -2264,7 +2264,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -2317,7 +2317,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0115,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "Very High",
+      "ownership_fit_tier": "High",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -2343,7 +2343,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0113,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -2369,7 +2369,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0054,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -2447,7 +2447,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0199,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -2473,7 +2473,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -2486,8 +2486,8 @@
       "geoid": "0864200",
       "name": "Ridgway (town)",
       "type": "place",
-      "recommendation": "Verify locally",
-      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
+      "recommendation": "Rental priority",
+      "recommendation_detail": "Rental pressure is the clearest signal; ownership-oriented strategies should be secondary unless local verification shows a specific moderate-income path.",
       "data_quality": "High",
       "renter_cost_burdened": 117,
       "owner_cost_burdened": 34,
@@ -2499,7 +2499,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0943,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -2512,8 +2512,8 @@
       "geoid": "0883230",
       "name": "Wellington (town)",
       "type": "place",
-      "recommendation": "Ownership-supportive strategy",
-      "recommendation_detail": "Owner cost burden and a moderate-income renter base suggest ownership tools may complement rental strategies after local price and assistance checks.",
+      "recommendation": "Verify locally",
+      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
       "data_quality": "High",
       "renter_cost_burdened": 305,
       "owner_cost_burdened": 945,
@@ -2525,7 +2525,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0185,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": {
         "amiPct": 100,
@@ -2556,7 +2556,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0181,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -2608,7 +2608,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -2622,8 +2622,8 @@
       "geoid": "0829625",
       "name": "Genesee (CDP)",
       "type": "cdp",
-      "recommendation": "Verify locally",
-      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
+      "recommendation": "Rental priority",
+      "recommendation_detail": "Rental pressure is the clearest signal; ownership-oriented strategies should be secondary unless local verification shows a specific moderate-income path.",
       "data_quality": "High",
       "renter_cost_burdened": 69,
       "owner_cost_burdened": 248,
@@ -2635,7 +2635,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -2680,8 +2680,8 @@
       "geoid": "0855980",
       "name": "Orchard City (town)",
       "type": "place",
-      "recommendation": "Verify locally",
-      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
+      "recommendation": "Rental priority",
+      "recommendation_detail": "Rental pressure is the clearest signal; ownership-oriented strategies should be secondary unless local verification shows a specific moderate-income path.",
       "data_quality": "High",
       "renter_cost_burdened": 155,
       "owner_cost_burdened": 198,
@@ -2693,7 +2693,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0197,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -2719,7 +2719,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -2790,8 +2790,8 @@
       "geoid": "0853780",
       "name": "Niwot (CDP)",
       "type": "cdp",
-      "recommendation": "Verify locally",
-      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
+      "recommendation": "Rental priority",
+      "recommendation_detail": "Rental pressure is the clearest signal; ownership-oriented strategies should be secondary unless local verification shows a specific moderate-income path.",
       "data_quality": "High",
       "renter_cost_burdened": 165,
       "owner_cost_burdened": 220,
@@ -2803,7 +2803,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -2829,7 +2829,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0319,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -2842,8 +2842,8 @@
       "geoid": "0826600",
       "name": "Firestone (town)",
       "type": "place",
-      "recommendation": "Ownership-supportive strategy",
-      "recommendation_detail": "Owner cost burden and a moderate-income renter base suggest ownership tools may complement rental strategies after local price and assistance checks.",
+      "recommendation": "Verify locally",
+      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
       "data_quality": "High",
       "renter_cost_burdened": 463,
       "owner_cost_burdened": 1318,
@@ -2855,7 +2855,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.031,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -2907,7 +2907,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0249,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -2933,7 +2933,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "Very High",
+      "ownership_fit_tier": "High",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -3011,7 +3011,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -3037,7 +3037,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": null,
       "ownership_pressure_tier": "Not measured",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -3064,7 +3064,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0135,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -3116,7 +3116,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -3142,7 +3142,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0059,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -3169,7 +3169,7 @@
       "rental_pressure_raised_by_crowding": true,
       "overcrowding_rate": 0.0516,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Very High",
+      "ownership_fit_tier": "High",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -3195,7 +3195,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -3274,7 +3274,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0103,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Very High",
+      "ownership_fit_tier": "High",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -3287,8 +3287,8 @@
       "geoid": "0830420",
       "name": "Gleneagle (CDP)",
       "type": "cdp",
-      "recommendation": "Verify locally",
-      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
+      "recommendation": "Rental priority",
+      "recommendation_detail": "Rental pressure is the clearest signal; ownership-oriented strategies should be secondary unless local verification shows a specific moderate-income path.",
       "data_quality": "High",
       "renter_cost_burdened": 280,
       "owner_cost_burdened": 320,
@@ -3300,7 +3300,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -3326,7 +3326,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0311,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "Very High",
+      "ownership_fit_tier": "High",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -3352,7 +3352,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -3379,7 +3379,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0058,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -3405,7 +3405,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0348,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -3418,8 +3418,8 @@
       "geoid": "0804935",
       "name": "Basalt (town)",
       "type": "place",
-      "recommendation": "Ownership-supportive strategy",
-      "recommendation_detail": "Owner cost burden and a moderate-income renter base suggest ownership tools may complement rental strategies after local price and assistance checks.",
+      "recommendation": "Verify locally",
+      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
       "data_quality": "High",
       "renter_cost_burdened": 255,
       "owner_cost_burdened": 485,
@@ -3431,7 +3431,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0194,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -3457,7 +3457,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0121,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -3483,7 +3483,7 @@
       "rental_pressure_raised_by_crowding": true,
       "overcrowding_rate": 0.0412,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -3509,7 +3509,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Very High",
+      "ownership_fit_tier": "High",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -3535,7 +3535,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": null,
       "ownership_pressure_tier": "Not measured",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -3562,7 +3562,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0014,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -3641,7 +3641,7 @@
       "rental_pressure_raised_by_crowding": true,
       "overcrowding_rate": 0.0485,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -3667,7 +3667,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -3694,7 +3694,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0129,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -3746,7 +3746,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0064,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -3798,7 +3798,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0871,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -3850,7 +3850,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -3864,8 +3864,8 @@
       "geoid": "0817375",
       "name": "Cortez (city)",
       "type": "place",
-      "recommendation": "Deep affordability priority",
-      "recommendation_detail": "Severe burden among the lowest-income renter households points first to deep rental affordability and supportive subsidy tools.",
+      "recommendation": "Rental priority",
+      "recommendation_detail": "Rental pressure is the clearest signal; ownership-oriented strategies should be secondary unless local verification shows a specific moderate-income path. Deep need too: 65.1% of renter households at or below 30% AMI (280 households) pay more than half their income on housing, so deep rental subsidy belongs in the mix.",
       "data_quality": "High",
       "renter_cost_burdened": 724,
       "owner_cost_burdened": 394,
@@ -3877,7 +3877,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0153,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": {
         "amiPct": 100,
@@ -3908,7 +3908,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -3935,7 +3935,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0085,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -3961,7 +3961,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Very High",
+      "ownership_fit_tier": "High",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -4013,7 +4013,7 @@
       "rental_pressure_raised_by_crowding": true,
       "overcrowding_rate": 0.276,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -4039,7 +4039,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0087,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -4065,7 +4065,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0338,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "Very High",
+      "ownership_fit_tier": "High",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -4078,8 +4078,8 @@
       "geoid": "0840790",
       "name": "Kiowa (town)",
       "type": "place",
-      "recommendation": "Verify locally",
-      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
+      "recommendation": "Rental priority",
+      "recommendation_detail": "Rental pressure is the clearest signal; ownership-oriented strategies should be secondary unless local verification shows a specific moderate-income path.",
       "data_quality": "High",
       "renter_cost_burdened": 43,
       "owner_cost_burdened": 44,
@@ -4091,7 +4091,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0321,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -4117,7 +4117,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -4170,7 +4170,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -4196,7 +4196,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0195,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -4248,7 +4248,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -4274,7 +4274,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "Very High",
+      "ownership_fit_tier": "High",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -4313,8 +4313,8 @@
       "geoid": "0847070",
       "name": "Lyons (town)",
       "type": "place",
-      "recommendation": "Ownership-supportive strategy",
-      "recommendation_detail": "Owner cost burden and a moderate-income renter base suggest ownership tools may complement rental strategies after local price and assistance checks.",
+      "recommendation": "Verify locally",
+      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
       "data_quality": "High",
       "renter_cost_burdened": 70,
       "owner_cost_burdened": 130,
@@ -4326,7 +4326,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0388,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -4383,7 +4383,7 @@
       "rental_pressure_raised_by_crowding": true,
       "overcrowding_rate": 0.0517,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -4435,7 +4435,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.098,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -4461,7 +4461,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0145,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "Very High",
+      "ownership_fit_tier": "High",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -4513,7 +4513,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -4539,7 +4539,7 @@
       "rental_pressure_raised_by_crowding": true,
       "overcrowding_rate": 0.1398,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -4565,7 +4565,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0108,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -4648,7 +4648,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.022,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -4674,7 +4674,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -4740,8 +4740,8 @@
       "geoid": "0838535",
       "name": "Ignacio (town)",
       "type": "place",
-      "recommendation": "Verify locally",
-      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
+      "recommendation": "Rental priority",
+      "recommendation_detail": "Rental pressure is the clearest signal; ownership-oriented strategies should be secondary unless local verification shows a specific moderate-income path.",
       "data_quality": "High",
       "renter_cost_burdened": 90,
       "owner_cost_burdened": 58,
@@ -4753,7 +4753,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0498,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -4779,7 +4779,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -4832,7 +4832,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": null,
       "ownership_pressure_tier": "Not measured",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -4911,7 +4911,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0162,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "Very High",
+      "ownership_fit_tier": "High",
       "affordability_classification": "priced-out",
       "affordability_near_line": {
         "amiPct": 100,
@@ -4929,8 +4929,8 @@
       "geoid": "0805265",
       "name": "Bayfield (town)",
       "type": "place",
-      "recommendation": "Ownership-supportive strategy",
-      "recommendation_detail": "Owner cost burden and a moderate-income renter base suggest ownership tools may complement rental strategies after local price and assistance checks.",
+      "recommendation": "Verify locally",
+      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
       "data_quality": "High",
       "renter_cost_burdened": 68,
       "owner_cost_burdened": 192,
@@ -4942,7 +4942,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0299,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -4968,7 +4968,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.008,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -4994,7 +4994,7 @@
       "rental_pressure_raised_by_crowding": true,
       "overcrowding_rate": 0.0466,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -5206,8 +5206,8 @@
       "geoid": "0825390",
       "name": "Evergreen (CDP)",
       "type": "cdp",
-      "recommendation": "Ownership-supportive strategy",
-      "recommendation_detail": "Owner cost burden and a moderate-income renter base suggest ownership tools may complement rental strategies after local price and assistance checks.",
+      "recommendation": "Verify locally",
+      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
       "data_quality": "High",
       "renter_cost_burdened": 118,
       "owner_cost_burdened": 817,
@@ -5219,7 +5219,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0152,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -5276,7 +5276,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -5290,8 +5290,8 @@
       "geoid": "0830945",
       "name": "Gold Hill (CDP)",
       "type": "cdp",
-      "recommendation": "Verify locally",
-      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
+      "recommendation": "Rental priority",
+      "recommendation_detail": "Rental pressure is the clearest signal; ownership-oriented strategies should be secondary unless local verification shows a specific moderate-income path.",
       "data_quality": "High",
       "renter_cost_burdened": 95,
       "owner_cost_burdened": 10,
@@ -5303,7 +5303,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -5329,7 +5329,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -5382,7 +5382,7 @@
       "rental_pressure_raised_by_crowding": true,
       "overcrowding_rate": 0.0322,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -5408,7 +5408,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0079,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -5434,7 +5434,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0213,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -5487,7 +5487,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -5567,7 +5567,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -5593,7 +5593,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0523,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -5651,7 +5651,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": null,
       "ownership_pressure_tier": "Not measured",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -5678,7 +5678,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -5704,7 +5704,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -5756,7 +5756,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0449,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -5808,7 +5808,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": null,
       "ownership_pressure_tier": "Not measured",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -5835,7 +5835,7 @@
       "rental_pressure_raised_by_crowding": true,
       "overcrowding_rate": 0.0462,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -5886,7 +5886,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -5964,7 +5964,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -6017,7 +6017,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -6070,7 +6070,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -6097,7 +6097,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": {
         "amiPct": 100,
@@ -6128,7 +6128,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0193,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -6155,7 +6155,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.015,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -6208,7 +6208,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -6235,7 +6235,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0332,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -6261,7 +6261,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0408,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -6288,7 +6288,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0098,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -6341,7 +6341,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0302,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -6452,7 +6452,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": null,
       "ownership_pressure_tier": "Not measured",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -6466,8 +6466,8 @@
       "geoid": "0803950",
       "name": "Ault (town)",
       "type": "place",
-      "recommendation": "Ownership-supportive strategy",
-      "recommendation_detail": "Owner cost burden and a moderate-income renter base suggest ownership tools may complement rental strategies after local price and assistance checks.",
+      "recommendation": "Verify locally",
+      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
       "data_quality": "High",
       "renter_cost_burdened": 55,
       "owner_cost_burdened": 210,
@@ -6479,7 +6479,7 @@
       "rental_pressure_raised_by_crowding": true,
       "overcrowding_rate": 0.0744,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": {
         "amiPct": 100,
@@ -6510,7 +6510,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -6536,7 +6536,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Very High",
+      "ownership_fit_tier": "High",
       "affordability_classification": "priced-out",
       "affordability_near_line": {
         "amiPct": 100,
@@ -6567,7 +6567,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -6673,7 +6673,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -6700,7 +6700,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -6727,7 +6727,7 @@
       "rental_pressure_raised_by_crowding": true,
       "overcrowding_rate": 0.0253,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -6753,7 +6753,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0154,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "Very High",
+      "ownership_fit_tier": "High",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -6793,8 +6793,8 @@
       "geoid": "0835070",
       "name": "Hayden (town)",
       "type": "place",
-      "recommendation": "Ownership-supportive strategy",
-      "recommendation_detail": "Owner cost burden and a moderate-income renter base suggest ownership tools may complement rental strategies after local price and assistance checks.",
+      "recommendation": "Verify locally",
+      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
       "data_quality": "High",
       "renter_cost_burdened": 70,
       "owner_cost_burdened": 171,
@@ -6806,7 +6806,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -6832,7 +6832,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -6846,8 +6846,8 @@
       "geoid": "0855155",
       "name": "Oak Creek (town)",
       "type": "place",
-      "recommendation": "Verify locally",
-      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
+      "recommendation": "Rental priority",
+      "recommendation_detail": "Rental pressure is the clearest signal; ownership-oriented strategies should be secondary unless local verification shows a specific moderate-income path.",
       "data_quality": "High",
       "renter_cost_burdened": 45,
       "owner_cost_burdened": 22,
@@ -6859,7 +6859,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -6912,7 +6912,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.005,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -6939,7 +6939,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0123,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "Very High",
+      "ownership_fit_tier": "High",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -7019,7 +7019,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -7045,7 +7045,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0126,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -7102,7 +7102,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": null,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -7129,7 +7129,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0167,
       "ownership_pressure_tier": "Not measured",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": {
         "amiPct": 100,
@@ -7161,7 +7161,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": {
         "amiPct": 100,
@@ -7180,8 +7180,8 @@
       "geoid": "0843220",
       "name": "Laporte (CDP)",
       "type": "cdp",
-      "recommendation": "Ownership-supportive strategy",
-      "recommendation_detail": "Owner cost burden and a moderate-income renter base suggest ownership tools may complement rental strategies after local price and assistance checks.",
+      "recommendation": "Verify locally",
+      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
       "data_quality": "High",
       "renter_cost_burdened": 55,
       "owner_cost_burdened": 211,
@@ -7193,7 +7193,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.017,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -7206,8 +7206,8 @@
       "geoid": "08007",
       "name": "Archuleta County",
       "type": "county",
-      "recommendation": "Ownership-supportive strategy",
-      "recommendation_detail": "Owner cost burden and a moderate-income renter base suggest ownership tools may complement rental strategies after local price and assistance checks.",
+      "recommendation": "Verify locally",
+      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
       "data_quality": "High",
       "renter_cost_burdened": 597,
       "owner_cost_burdened": 1237,
@@ -7219,7 +7219,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.024,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -7271,7 +7271,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -7386,7 +7386,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Not measured",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -7497,7 +7497,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0187,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -7554,7 +7554,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0199,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "Very High",
+      "ownership_fit_tier": "High",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -7580,7 +7580,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -7607,7 +7607,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0061,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -7633,7 +7633,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0115,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": {
         "amiPct": 100,
@@ -7718,7 +7718,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -7745,7 +7745,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -7771,7 +7771,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0115,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Very High",
+      "ownership_fit_tier": "High",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -7822,7 +7822,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -7875,7 +7875,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -7889,8 +7889,8 @@
       "geoid": "0821155",
       "name": "Dotsero (CDP)",
       "type": "cdp",
-      "recommendation": "Ownership-supportive strategy",
-      "recommendation_detail": "Owner cost burden and a moderate-income renter base suggest ownership tools may complement rental strategies after local price and assistance checks.",
+      "recommendation": "Verify locally",
+      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
       "data_quality": "High",
       "renter_cost_burdened": 0,
       "owner_cost_burdened": 120,
@@ -7902,7 +7902,7 @@
       "rental_pressure_raised_by_crowding": true,
       "overcrowding_rate": 0.1114,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": {
         "amiPct": 100,
@@ -7959,7 +7959,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -8042,7 +8042,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0273,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -8068,7 +8068,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": null,
       "ownership_pressure_tier": "Not measured",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -8152,7 +8152,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": {
         "amiPct": 100,
@@ -8184,7 +8184,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": {
         "amiPct": 100,
@@ -8242,7 +8242,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -8321,7 +8321,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0493,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "Very High",
+      "ownership_fit_tier": "High",
       "affordability_classification": "priced-out",
       "affordability_near_line": {
         "amiPct": 100,
@@ -8379,7 +8379,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -8437,7 +8437,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -8451,8 +8451,8 @@
       "geoid": "0807410",
       "name": "Blue River (town)",
       "type": "place",
-      "recommendation": "Ownership-supportive strategy",
-      "recommendation_detail": "Owner cost burden and a moderate-income renter base suggest ownership tools may complement rental strategies after local price and assistance checks.",
+      "recommendation": "Verify locally",
+      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
       "data_quality": "High",
       "renter_cost_burdened": 8,
       "owner_cost_burdened": 81,
@@ -8464,7 +8464,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0157,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -8543,7 +8543,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -8623,7 +8623,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -8676,7 +8676,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Not measured",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -8690,8 +8690,8 @@
       "geoid": "0845750",
       "name": "Loma (CDP)",
       "type": "cdp",
-      "recommendation": "Ownership-supportive strategy",
-      "recommendation_detail": "Owner cost burden and a moderate-income renter base suggest ownership tools may complement rental strategies after local price and assistance checks.",
+      "recommendation": "Verify locally",
+      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
       "data_quality": "High",
       "renter_cost_burdened": 20,
       "owner_cost_burdened": 90,
@@ -8703,7 +8703,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -8787,7 +8787,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0488,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -8814,7 +8814,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -8866,7 +8866,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -8945,7 +8945,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Not measured",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": {
         "amiPct": 100,
@@ -9074,8 +9074,8 @@
       "geoid": "0838810",
       "name": "Indian Hills (CDP)",
       "type": "cdp",
-      "recommendation": "Ownership-supportive strategy",
-      "recommendation_detail": "Owner cost burden and a moderate-income renter base suggest ownership tools may complement rental strategies after local price and assistance checks.",
+      "recommendation": "Verify locally",
+      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
       "data_quality": "High",
       "renter_cost_burdened": 0,
       "owner_cost_burdened": 100,
@@ -9087,7 +9087,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -9113,7 +9113,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0179,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -9139,7 +9139,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -9192,7 +9192,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -9430,7 +9430,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": null,
       "ownership_pressure_tier": "Not measured",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -9471,8 +9471,8 @@
       "geoid": "0832650",
       "name": "Green Mountain Falls (town)",
       "type": "place",
-      "recommendation": "Ownership-supportive strategy",
-      "recommendation_detail": "Owner cost burden and a moderate-income renter base suggest ownership tools may complement rental strategies after local price and assistance checks.",
+      "recommendation": "Verify locally",
+      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
       "data_quality": "High",
       "renter_cost_burdened": 4,
       "owner_cost_burdened": 80,
@@ -9484,7 +9484,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0332,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": {
         "amiPct": 100,
@@ -9515,7 +9515,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.197,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -9529,8 +9529,8 @@
       "geoid": "08039",
       "name": "Elbert County",
       "type": "county",
-      "recommendation": "Ownership-supportive strategy",
-      "recommendation_detail": "Owner cost burden and a moderate-income renter base suggest ownership tools may complement rental strategies after local price and assistance checks.",
+      "recommendation": "Verify locally",
+      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
       "data_quality": "High",
       "renter_cost_burdened": 168,
       "owner_cost_burdened": 2133,
@@ -9542,7 +9542,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0088,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -9595,7 +9595,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -9622,7 +9622,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0159,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -9700,7 +9700,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": null,
       "ownership_pressure_tier": "Not measured",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -9753,7 +9753,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0195,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -9943,7 +9943,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -10047,7 +10047,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Not measured",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": {
         "amiPct": 100,
@@ -10131,7 +10131,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": null,
       "ownership_pressure_tier": "Not measured",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -10210,7 +10210,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -10237,7 +10237,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -10251,8 +10251,8 @@
       "geoid": "0884770",
       "name": "Wiggins (town)",
       "type": "place",
-      "recommendation": "Ownership-supportive strategy",
-      "recommendation_detail": "Owner cost burden and a moderate-income renter base suggest ownership tools may complement rental strategies after local price and assistance checks.",
+      "recommendation": "Verify locally",
+      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
       "data_quality": "High",
       "renter_cost_burdened": 18,
       "owner_cost_burdened": 95,
@@ -10264,7 +10264,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0315,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -10525,7 +10525,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -10796,7 +10796,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -10876,7 +10876,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0228,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -11121,7 +11121,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0327,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -11200,7 +11200,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -11227,7 +11227,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -11281,7 +11281,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -11333,7 +11333,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -11346,8 +11346,8 @@
       "geoid": "0857300",
       "name": "Paonia (town)",
       "type": "place",
-      "recommendation": "Ownership-supportive strategy",
-      "recommendation_detail": "Owner cost burden and a moderate-income renter base suggest ownership tools may complement rental strategies after local price and assistance checks.",
+      "recommendation": "Verify locally",
+      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
       "data_quality": "High",
       "renter_cost_burdened": 101,
       "owner_cost_burdened": 144,
@@ -11359,7 +11359,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -11490,7 +11490,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.1765,
       "ownership_pressure_tier": "Not measured",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -11543,7 +11543,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -11596,7 +11596,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0284,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -11729,7 +11729,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -11782,7 +11782,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0138,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -11939,7 +11939,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -11965,7 +11965,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0797,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -11992,7 +11992,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -12018,7 +12018,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": null,
       "ownership_pressure_tier": "Not measured",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -12151,7 +12151,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0886,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -12694,7 +12694,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -12721,7 +12721,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -13022,7 +13022,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": null,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -13102,7 +13102,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": null,
       "ownership_pressure_tier": "Not measured",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -13155,7 +13155,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -13273,8 +13273,8 @@
       "geoid": "0844100",
       "name": "La Veta (town)",
       "type": "place",
-      "recommendation": "Ownership-supportive strategy",
-      "recommendation_detail": "Owner cost burden and a moderate-income renter base suggest ownership tools may complement rental strategies after local price and assistance checks.",
+      "recommendation": "Verify locally",
+      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
       "data_quality": "High",
       "renter_cost_burdened": 29,
       "owner_cost_burdened": 82,
@@ -13286,7 +13286,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -13531,7 +13531,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -13611,7 +13611,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -13718,7 +13718,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.3041,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -13851,7 +13851,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Not measured",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -13932,7 +13932,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -14066,7 +14066,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -14079,8 +14079,8 @@
       "geoid": "0872395",
       "name": "South Fork (town)",
       "type": "place",
-      "recommendation": "Ownership-supportive strategy",
-      "recommendation_detail": "Owner cost burden and a moderate-income renter base suggest ownership tools may complement rental strategies after local price and assistance checks.",
+      "recommendation": "Verify locally",
+      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
       "data_quality": "High",
       "renter_cost_burdened": 12,
       "owner_cost_burdened": 70,
@@ -14092,7 +14092,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0156,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -14331,7 +14331,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Not measured",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -14385,7 +14385,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": null,
       "ownership_pressure_tier": "Not measured",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -14412,7 +14412,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0382,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -14572,7 +14572,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": null,
       "ownership_pressure_tier": "Not measured",
-      "ownership_fit_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -14599,7 +14599,7 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0215,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [

@@ -288,6 +288,8 @@ test('affordability test classifies cheap, stretch, expensive, and missing home 
   assert.equal(stretch.affordabilityTest.classification, 'stretch');
   const pricey = compute({ placeChasEntry: fixtureEntry({ modRenter: 1600 }), amiGapEntry: amiGap, homeValueEntry: { value: 700000, source: 'test' } });
   assert.equal(pricey.affordabilityTest.classification, 'priced-out');
+  // A priced-out town's fit is the same as one with no price test (paul 24 Dec 2026): no lift for being out of reach.
+  assert.equal(pricey.ownershipFit.tier, stretch.ownershipFit.tier);
   const missing = compute({ placeChasEntry: fixtureEntry({ modRenter: 1600 }), amiGapEntry: amiGap, homeValueEntry: { value: 700000, review_flags: ['manual'] } });
   assert.equal(missing.affordabilityTest, null);
   assert.equal(missing.ownershipFit.tier, 'Very High');

@@ -654,7 +654,9 @@
       fitTier = capTier(fitTier, 'Moderate');
       caveats.push('Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.');
     } else if (homeTest && homeTest.classification === 'priced-out') {
-      fitTier = tierFromScore(Math.min(3, fitScore + 0.75));
+      // No lift to the fit tier here (paul 24 Dec 2026, Fruita, "Build all three"): until then a priced-out town got
+      // +0.75, so the further homes sat beyond reach the stronger the ownership call read. Renters who cannot afford
+      // the typical home are not a stronger base for buying it; the caveat says what ownership would take.
       caveats.push('Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.');
     } else if (homeTest && homeTest.classification === 'stretch') {
       caveats.push('Modeled home value falls between the 80% and 100% AMI purchase thresholds; verify current listings and carrying costs locally.');
