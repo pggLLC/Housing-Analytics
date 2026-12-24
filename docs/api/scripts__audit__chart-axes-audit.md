@@ -22,8 +22,10 @@ settle, and checks every chart that actually painted:
   Blank labels — any SVG <text> with text content but no rendered box
     (an HTML element inside SVG text renders nothing).
   Legends — two entries with different labels whose swatches are the same
-    color and dash, in a Chart.js legend or in any HTML legend (a class
-    naming "legend", one small colored swatch per entry), fail. So does a
+    color, dash and shape, in a Chart.js legend or in any HTML legend (a
+    class naming "legend", one small colored swatch per entry), fail. A
+    swatch's shape is a box, a dot or a line; a box and a dot of one color
+    are two symbols (a map's shaded area and its points, #3322). So does a
     Chart.js legend entry whose color the canvas cannot draw. On
     2026-10-11 every policy event under the economic-dashboard.html charts
     shared one indigo, and three map-marker categories shared one amber.

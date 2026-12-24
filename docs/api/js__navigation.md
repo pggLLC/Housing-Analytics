@@ -24,9 +24,9 @@ DATA (transparency & quality):
   Data Health, Data Quality, Data Review, Census Explorer
 
 INSIGHTS, in three groups (2026-09-28):
-  Current: Housing News, Policy & Legislation, Colorado Elections
+  Current: Housing News, Policy & legislation, Colorado Elections
   Research: Research & Analysis, Tax Credit Equity Markets, the papers
-  Guides: If You Need Housing Now, Help for Homebuyers
+  Guides: If you need housing now, Help for homebuyers
   It was 11 ungrouped items that overflowed a 1280x720 screen. About and
   Sitemap are in the footer. Each label matches the <h1> of the page it
   opens (test/insights-nav-labels.test.mjs).

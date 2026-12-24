@@ -8,7 +8,8 @@ resolveAssetUrl(relativePath) — prepend APP_BASE_PATH so paths work regardless
 
 safeFetchJSON(relativePath, options) — fetch with:
   - Stable cache-busting query param (?v=<DATA_VERSION|timestamp>)
-  - Optional localStorage caching (24-hour TTL, stale-while-revalidate)
+  - No copy kept in browser storage: the browser's own HTTP cache (GitHub
+    Pages, max-age=600) is the only cache, so a deploy shows within minutes
   - Retry logic (up to 3 attempts with exponential backoff)
   - Timeout (10 s per attempt)
   - Console error on failure
@@ -25,7 +26,7 @@ Resolve a relative asset path against the detected base path.
 - Root-relative paths (starting with "/") are returned unchanged.
 - Relative paths (optionally prefixed with "./") have BASE prepended.
 
-### `showErrorBanner(message)`
+### `showErrorBanner(message, advice)`
 
 Show a persistent red error banner at the top of the page.
 Safe to call multiple times — only one banner is created.
@@ -33,15 +34,6 @@ Safe to call multiple times — only one banner is created.
 ### `updateStatusPanel(message)`
 
 Write a short error note into #statusPanel if it exists on the page.
-
-### `readCache(cacheKey)`
-
-Attempt to read a cached entry from localStorage.
-Returns { stale, value } if found, or null if absent.
-
-### `writeCache(cacheKey, data)`
-
-Write a value into localStorage under the given cache key.
 
 ### `fetchWithTimeout(url, options, timeoutMs, maxRetries)`
 
@@ -63,7 +55,8 @@ Fetch JSON from a local asset path with cache-busting, timeout, and retry.
 @param {object} [options]    - Optional fetch options (method, headers, etc.).
 @returns {Promise<any>}      - Resolves with parsed JSON.
 
-### `pruneOversizeCache()`
+### `clearSavedCopies()`
 
-Drop cache entries larger than CACHE_MAX_CHARS, including those written
-before the limit existed, so the space returns to the user's saved work.
+Remove data copies saved by earlier versions of this file. Only keys
+starting with '_fh_' are touched; saved projects, sites, runs and
+settings use other keys and are kept.
