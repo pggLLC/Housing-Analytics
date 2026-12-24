@@ -3180,8 +3180,8 @@
         <h4>Projection Methodology</h4>
         <p>
           County-level projections use DOLA/SDO cohort-component model outputs.
-          Covered place and CDP projections are scaled from county outputs using
-          a blend of ACS household share and Census BPS permit share; uncovered
+          Covered place and CDP projections are scaled from county outputs by
+          ACS household share (Census BPS permit share is shown, not used); uncovered
           places fall back to containing-county scaling.
           Headship rates are sourced from ACS PUMS microdata.
           Vacancy targets reflect planning-standard minimums for healthy market function.
@@ -4289,11 +4289,18 @@
       rows += row('ACS household share', pct(trace.householdShare, 3), 'ACS DP02 household counts.');
       if (trace.permitShare == null) {
         rows += row('Census BPS permit share', 'not available',
-          'The place result uses household share only; no 50/50 blend is applied.');
+          'The place result uses household share.');
       } else {
         rows += row('Census BPS permit share', pct(trace.permitShare, 3), trace.permitWindow + ' permit series.');
-        rows += row('Allocation blend', '50% ACS household share + 50% BPS permit share',
-          'Stored blended share used: ' + pct(trace.blendedShare, 3) + '.');
+        // The label follows the stored shares: household share alone since 24 Dec 2026 (PERMIT_WEIGHT 0), the old
+        // 50/50 blend only where a stored record still carries it, so the trace says what produced the figure.
+        const hhOnly = trace.blendedShare != null && trace.householdShare != null &&
+          Math.abs(trace.blendedShare - trace.householdShare) < 1e-6;
+        rows += hhOnly
+          ? row('Allocation', 'ACS household share only (permit share shown, not used)',
+            'Stored share used: ' + pct(trace.blendedShare, 3) + '.')
+          : row('Allocation blend', '50% ACS household share + 50% BPS permit share',
+            'Stored blended share used: ' + pct(trace.blendedShare, 3) + '.');
         const range = U().placeShareRange ? U().placeShareRange(trace.growthUnits != null ? trace.growthUnits : trace.incrementalUnits,
           { household: trace.householdShare, permit: trace.permitShare, blended: trace.blendedShare }) : null;
         if (range) {
@@ -5984,6 +5991,7 @@
       'Rental + ownership mix': 'Both rental and ownership tools look worth screening here.',
       'Rental priority': 'Rental is where the need concentrates here.',
       'Ownership-supportive strategy': 'Ownership tools look worth screening here.',
+      'Subsidized ownership strategy': 'Ownership needs subsidy here: the typical home costs more than a household at area median income can buy.',
       'Deep affordability priority': 'The need here concentrates at the deepest income levels.',
       // NOT the same as having no data, and saying so would be its own
       // misstatement. Castle Rock reaches this with High data quality and all

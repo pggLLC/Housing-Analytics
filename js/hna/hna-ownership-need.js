@@ -654,7 +654,9 @@
       fitTier = capTier(fitTier, 'Moderate');
       caveats.push('Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.');
     } else if (homeTest && homeTest.classification === 'priced-out') {
-      fitTier = tierFromScore(Math.min(3, fitScore + 0.75));
+      // No lift to the fit tier here (paul 24 Dec 2026, Fruita, "Build all three"): until then a priced-out town got
+      // +0.75, so the further homes sat beyond reach the stronger the ownership call read. Renters who cannot afford
+      // the typical home are not a stronger base for buying it; the caveat says what ownership would take.
       caveats.push('Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.');
     } else if (homeTest && homeTest.classification === 'stretch') {
       caveats.push('Modeled home value falls between the 80% and 100% AMI purchase thresholds; verify current listings and carrying costs locally.');
@@ -692,6 +694,11 @@
     else if (rentalHigh && fitLow) recommendation = 'Rental priority';
     else if (deepAffordabilityHigh) recommendation = 'Deep affordability priority';
     else if (ownershipHigh && fitModerateOrUp) recommendation = 'Ownership-supportive strategy';
+    // Priced out (paul 24 Dec 2026, Fruita, "Add it to #3481"): where the typical home costs more than a household at
+    // 100% AMI can buy, owner burden and a moderate-income renter base do not show that the market supports buying.
+    // The line is the screen's own priced-out test (affordabilityTest), so no new threshold.
+    var pricedOutOwnership = recommendation === 'Ownership-supportive strategy' && !!homeTest && homeTest.classification === 'priced-out';
+    if (pricedOutOwnership) recommendation = 'Subsidized ownership strategy';
 
     // With either side unmeasured the comparison could flip once the missing figures arrive, so no tenure conclusion is drawn.
     if (renterMissing || ownerMissing || renterTooFew || ownerTooFew) recommendation = 'Insufficient data - verify locally';
@@ -703,6 +710,11 @@
       detail = 'Rental pressure is the clearest signal; ownership-oriented strategies should be secondary unless local verification shows a specific moderate-income path.';
     } else if (recommendation === 'Ownership-supportive strategy') {
       detail = 'Owner cost burden and a moderate-income renter base suggest ownership tools may complement rental strategies after local price and assistance checks.';
+    } else if (recommendation === 'Subsidized ownership strategy') {
+      var priceTimes = homeTest.maxPriceAt100Ami ? Math.round(homeTest.medianHomeValue / homeTest.maxPriceAt100Ami * 100) / 100 : null;
+      detail = 'Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs ' +
+        (priceTimes != null ? priceTimes.toFixed(2) + ' times' : 'more than') + ' what a 100% AMI household can buy. ' +
+        'Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.';
     } else if (recommendation === 'Deep affordability priority') {
       detail = 'Severe burden among the lowest-income renter households points first to deep rental affordability and supportive subsidy tools.' +
         (ownershipHigh && fitModerateOrUp ? ' Owner cost burden is also high, so ownership tools may complement rental after local price and assistance checks.' : '');

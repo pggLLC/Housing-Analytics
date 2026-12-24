@@ -213,14 +213,14 @@
     "production_vs_need": {
       "permits_avg_annual_5yr": 35.8,
       "permits_window": "2021-2025",
-      "annual_need_5yr_dola": 26.4,
-      "annual_need_10yr_dola": 26.9,
+      "annual_need_5yr_dola": 29.3,
+      "annual_need_10yr_dola": 29.8,
       "need_base_year": 2024,
-      "ratio_recent_production_to_10yr_need": 1.33,
+      "ratio_recent_production_to_10yr_need": 1.2,
       "need_method": "place_permit_blend",
       "need_county": "08069",
       "need_source": "data/hna/projections/places.json",
-      "blended_share_used": 0.0167
+      "blended_share_used": 0.0186
     }
   },
   "permits_years": [
@@ -302,8 +302,8 @@
     "geoid": "0825115",
     "name": "Estes Park (town)",
     "type": "place",
-    "recommendation": "Deep affordability priority",
-    "recommendation_detail": "Severe burden among the lowest-income renter households points first to deep rental affordability and supportive subsidy tools.",
+    "recommendation": "Rental priority",
+    "recommendation_detail": "Rental pressure is the clearest signal; ownership-oriented strategies should be secondary unless local verification shows a specific moderate-income path. Deep need too: 68.9% of renter households at or below 30% AMI (210 households) pay more than half their income on housing, so deep rental subsidy belongs in the mix.",
     "data_quality": "High",
     "renter_cost_burdened": 400,
     "owner_cost_burdened": 498,
@@ -315,7 +315,7 @@
     "rental_pressure_raised_by_crowding": false,
     "overcrowding_rate": 0.0339,
     "ownership_pressure_tier": "Moderate",
-    "ownership_fit_tier": "Moderate",
+    "ownership_fit_tier": "Low",
     "affordability_classification": "priced-out",
     "affordability_near_line": null,
     "caveats": [
@@ -581,8 +581,8 @@
           setVc('psNeedRatio', (r > 99 ? '>99' : r.toFixed(2)) + '×', r >= 1 ? 'good' : r >= 0.5 ? 'warn' : 'bad');
           var closes = r >= 1 ? 'keeps pace with' : 'covers only ' + Math.round(r * 100) + '% of';
           var needExplain = pvn.need_method === 'place_permit_blend'
-            ? 'Need is this community\'s own projection — the county DOLA forecast downscaled by a 50/50 blend of its household share and its share of county building permits' +
-              (pvn.blended_share_used != null ? ' (blended share ' + Math.round(pvn.blended_share_used * 100) + '%)' : '') +
+            ? 'Need is this community\'s own projection — the county DOLA forecast downscaled by its share of county households' +
+              (pvn.blended_share_used != null ? ' (share ' + Math.round(pvn.blended_share_used * 100) + '%)' : '') +
               ''
             : 'Need is the county DOLA projection scaled to this community\'s share of county households (' +
               Math.round((pvn.county_share_used || 0) * 100) + '%)';

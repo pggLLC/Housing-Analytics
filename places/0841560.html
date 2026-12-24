@@ -205,8 +205,8 @@
     "geoid": "0841560",
     "name": "Kremmling (town)",
     "type": "place",
-    "recommendation": "Ownership-supportive strategy",
-    "recommendation_detail": "Owner cost burden and a moderate-income renter base suggest ownership tools may complement rental strategies after local price and assistance checks.",
+    "recommendation": "Subsidized ownership strategy",
+    "recommendation_detail": "Owners here are cost-burdened and many renters earn 51\u2013100% AMI, but the typical home costs 1.25 times what a 100% AMI household can buy. Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.",
     "data_quality": "High",
     "renter_cost_burdened": 37,
     "owner_cost_burdened": 154,
@@ -218,7 +218,7 @@
     "rental_pressure_raised_by_crowding": false,
     "overcrowding_rate": 0.0098,
     "ownership_pressure_tier": "Very High",
-    "ownership_fit_tier": "High",
+    "ownership_fit_tier": "Moderate",
     "affordability_classification": "priced-out",
     "affordability_near_line": null,
     "caveats": [
@@ -484,8 +484,8 @@
           setVc('psNeedRatio', (r > 99 ? '>99' : r.toFixed(2)) + '×', r >= 1 ? 'good' : r >= 0.5 ? 'warn' : 'bad');
           var closes = r >= 1 ? 'keeps pace with' : 'covers only ' + Math.round(r * 100) + '% of';
           var needExplain = pvn.need_method === 'place_permit_blend'
-            ? 'Need is this community\'s own projection — the county DOLA forecast downscaled by a 50/50 blend of its household share and its share of county building permits' +
-              (pvn.blended_share_used != null ? ' (blended share ' + Math.round(pvn.blended_share_used * 100) + '%)' : '') +
+            ? 'Need is this community\'s own projection — the county DOLA forecast downscaled by its share of county households' +
+              (pvn.blended_share_used != null ? ' (share ' + Math.round(pvn.blended_share_used * 100) + '%)' : '') +
               ''
             : 'Need is the county DOLA projection scaled to this community\'s share of county households (' +
               Math.round((pvn.county_share_used || 0) * 100) + '%)';

@@ -200,9 +200,26 @@ test('ownership pressure plus moderate fit recommends ownership-supportive strat
   const out = compute({
     placeChasEntry: fixtureEntry({ renterCb30: 250, renterCb50: 80, ownerCb30: 300, ownerCb50: 125, modRenter: 650, modOwner: 500, modOwnerCb: 210 }),
     amiGapEntry: amiGap,
-    homeValueEntry: { value: 430000, source: 'test' },
+    // Within reach of a 100% AMI household (stretch): since 24 Dec 2026 a priced-out home reads "Subsidized ownership strategy".
+    homeValueEntry: { value: Math.round(Ownership.maxAffordablePrice(amiGap.ami_4person, 0.95)), source: 'test' },
   });
+  assert.equal(out.affordabilityTest.classification, 'stretch');
   assert.equal(out.tenureMixRecommendation, 'Ownership-supportive strategy');
+});
+
+test('a priced-out town reads "Subsidized ownership strategy", not ownership-supportive (Fruita, 24 Dec 2026)', () => {
+  // The fixture above with the typical home beyond the 100% AMI purchase price: owner burden and a moderate-income
+  // renter base no longer read as a market that supports buying.
+  const out = compute({
+    placeChasEntry: fixtureEntry({ renterCb30: 250, renterCb50: 80, ownerCb30: 300, ownerCb50: 125, modRenter: 650, modOwner: 500, modOwnerCb: 210 }),
+    amiGapEntry: amiGap,
+    homeValueEntry: { value: 2000000, source: 'test' },
+  });
+  assert.equal(out.affordabilityTest.classification, 'priced-out');
+  assert.equal(out.tenureMixRecommendation, 'Subsidized ownership strategy');
+  const times = (2000000 / out.affordabilityTest.maxPriceAt100Ami).toFixed(2);
+  assert.ok(out.recommendationDetail.includes('costs ' + times + ' times what a 100% AMI household can buy'), out.recommendationDetail);
+  assert.match(out.recommendationDetail, /Rentals with income limits reach these renters with no price gap/);
 });
 
 test('severe deep-tier renter burden outranks the ownership reading (Fruita, 18 Nov 2026)', () => {
@@ -288,6 +305,8 @@ test('affordability test classifies cheap, stretch, expensive, and missing home 
   assert.equal(stretch.affordabilityTest.classification, 'stretch');
   const pricey = compute({ placeChasEntry: fixtureEntry({ modRenter: 1600 }), amiGapEntry: amiGap, homeValueEntry: { value: 700000, source: 'test' } });
   assert.equal(pricey.affordabilityTest.classification, 'priced-out');
+  // A priced-out town's fit is the same as one with no price test (paul 24 Dec 2026): no lift for being out of reach.
+  assert.equal(pricey.ownershipFit.tier, stretch.ownershipFit.tier);
   const missing = compute({ placeChasEntry: fixtureEntry({ modRenter: 1600 }), amiGapEntry: amiGap, homeValueEntry: { value: 700000, review_flags: ['manual'] } });
   assert.equal(missing.affordabilityTest, null);
   assert.equal(missing.ownershipFit.tier, 'Very High');

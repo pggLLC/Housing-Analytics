@@ -211,14 +211,14 @@
     "production_vs_need": {
       "permits_avg_annual_5yr": 0.6,
       "permits_window": "2021-2025",
-      "annual_need_5yr_dola": 0.6,
-      "annual_need_10yr_dola": 0.9,
+      "annual_need_5yr_dola": 1.1,
+      "annual_need_10yr_dola": 1.6,
       "need_base_year": 2024,
-      "ratio_recent_production_to_10yr_need": null,
+      "ratio_recent_production_to_10yr_need": 0.37,
       "need_method": "place_permit_blend",
       "need_county": "08037",
       "need_source": "data/hna/projections/places.json",
-      "blended_share_used": 0.0035
+      "blended_share_used": 0.0059
     }
   },
   "permits_years": [
@@ -301,7 +301,7 @@
     "rental_pressure_raised_by_crowding": false,
     "overcrowding_rate": 0,
     "ownership_pressure_tier": "Very High",
-    "ownership_fit_tier": "High",
+    "ownership_fit_tier": "Moderate",
     "affordability_classification": "priced-out",
     "affordability_near_line": null,
     "caveats": [
@@ -568,8 +568,8 @@
           setVc('psNeedRatio', (r > 99 ? '>99' : r.toFixed(2)) + '×', r >= 1 ? 'good' : r >= 0.5 ? 'warn' : 'bad');
           var closes = r >= 1 ? 'keeps pace with' : 'covers only ' + Math.round(r * 100) + '% of';
           var needExplain = pvn.need_method === 'place_permit_blend'
-            ? 'Need is this community\'s own projection — the county DOLA forecast downscaled by a 50/50 blend of its household share and its share of county building permits' +
-              (pvn.blended_share_used != null ? ' (blended share ' + Math.round(pvn.blended_share_used * 100) + '%)' : '') +
+            ? 'Need is this community\'s own projection — the county DOLA forecast downscaled by its share of county households' +
+              (pvn.blended_share_used != null ? ' (share ' + Math.round(pvn.blended_share_used * 100) + '%)' : '') +
               ''
             : 'Need is the county DOLA projection scaled to this community\'s share of county households (' +
               Math.round((pvn.county_share_used || 0) * 100) + '%)';
