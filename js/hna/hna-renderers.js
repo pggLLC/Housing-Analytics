@@ -5991,7 +5991,7 @@
       'Rental + ownership mix': 'Both rental and ownership tools look worth screening here.',
       'Rental priority': 'Rental is where the need concentrates here.',
       'Ownership-supportive strategy': 'Ownership tools look worth screening here.',
-      'Ownership only with subsidy': 'Homes here cost more than a household at area median income can buy, so ownership needs subsidy; rentals with income limits close the gap.',
+      'Ownership only with subsidy': 'Ownership needs subsidy here: the typical home costs more than a household at area median income can buy.',
       'Deep affordability priority': 'The need here concentrates at the deepest income levels.',
       // NOT the same as having no data, and saying so would be its own
       // misstatement. Castle Rock reaches this with High data quality and all
