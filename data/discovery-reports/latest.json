@@ -1,20 +1,20 @@
 {
-  "scanTimestamp": "2026-12-23T14:50:51.079Z",
-  "totalScanned": 2040,
-  "newSourceCount": 2008,
+  "scanTimestamp": "2026-12-24T14:47:59.980Z",
+  "totalScanned": 2041,
+  "newSourceCount": 2009,
   "existingCount": 31,
   "staleCount": 0,
   "agingCount": 7,
   "newSources": [
     {
       "path": "data/_manifest.json",
-      "sizeBytes": 1028031,
+      "sizeBytes": 1028585,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
       "path": "data/_qa-status.json",
-      "sizeBytes": 7519,
+      "sizeBytes": 7517,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -128,7 +128,7 @@
     },
     {
       "path": "data/alerts/alerts_archive.json",
-      "sizeBytes": 5074054,
+      "sizeBytes": 5153894,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -146,7 +146,7 @@
     },
     {
       "path": "data/alerts/outlet-review.json",
-      "sizeBytes": 43767,
+      "sizeBytes": 44880,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -182,7 +182,7 @@
     },
     {
       "path": "data/audit/funding-watch.json",
-      "sizeBytes": 736356,
+      "sizeBytes": 735304,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -201,6 +201,12 @@
     {
       "path": "data/benchmarks/str-license-counts.json",
       "sizeBytes": 5921,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
+      "path": "data/boundaries/co_map_context.json",
+      "sizeBytes": 20912,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -10544,7 +10550,7 @@
     },
     {
       "path": "data/market/co-construction-labor-cost.json",
-      "sizeBytes": 156819,
+      "sizeBytes": 157416,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -10784,7 +10790,7 @@
     },
     {
       "path": "data/market/market-types.json",
-      "sizeBytes": 437566,
+      "sizeBytes": 437668,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11636,7 +11642,7 @@
     },
     {
       "path": "data/policy/housing-events.json",
-      "sizeBytes": 147067,
+      "sizeBytes": 147047,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11678,7 +11684,7 @@
     },
     {
       "path": "data/policy/incentive-peer-profiles.json",
-      "sizeBytes": 41051,
+      "sizeBytes": 41047,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11900,7 +11906,7 @@
     },
     {
       "path": "data/policy_briefs.json",
-      "sizeBytes": 1079596,
+      "sizeBytes": 1094067,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11918,13 +11924,13 @@
     },
     {
       "path": "data/polymarket-data.json",
-      "sizeBytes": 19149,
+      "sizeBytes": 19132,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
       "path": "data/polymarket-history.json",
-      "sizeBytes": 303985,
+      "sizeBytes": 306058,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -12060,37 +12066,37 @@
     {
       "path": "data/boundaries/counties_co.geojson",
       "name": "US Census Bureau TIGERweb — Colorado County Boundaries",
-      "daysSince": 291
+      "daysSince": 292
     },
     {
       "path": "data/co-county-boundaries.json",
       "name": "US Census Bureau TIGERweb — Colorado County Boundaries (Primary Cache)",
-      "daysSince": 291
+      "daysSince": 292
     },
     {
       "path": "data/car-market.json",
       "name": "Colorado Association of Realtors (CAR) — Statewide Market Summary",
-      "daysSince": 325
+      "daysSince": 326
     },
     {
       "path": "data/car-market-report-2026-02.json",
       "name": "Colorado Association of Realtors (CAR) — Monthly Market Report (Feb 2026)",
-      "daysSince": 299
+      "daysSince": 300
     },
     {
       "path": "data/car-market-report-2026-03.json",
       "name": "Colorado Association of Realtors (CAR) — Monthly Market Report (Mar 2026)",
-      "daysSince": 297
+      "daysSince": 298
     },
     {
       "path": "data/states-10m.json",
       "name": "Natural Earth / US Atlas — US State Boundaries (10m)",
-      "daysSince": 303
+      "daysSince": 304
     },
     {
       "path": "data/market/nhpd_co.geojson",
       "name": "National Housing Preservation Database (NHPD) — Colorado Assisted Housing",
-      "daysSince": 285
+      "daysSince": 286
     }
   ]
 }
