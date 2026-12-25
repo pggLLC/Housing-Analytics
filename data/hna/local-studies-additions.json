@@ -118,6 +118,35 @@
         "https://www.avon.org/2382/Housing#docaccess-a177663a8c2d3f397eca9b1979036831907e6ef41ccb4ea5aa15f403cfbd4e4b",
         "https://dlg.colorado.gov/housing-plans"
       ]
+    },
+    {
+      "id": "at-home-in-fruita-hna-2025",
+      "kind": "hna",
+      "status": "final",
+      "title": "At Home in Fruita Housing Needs Assessment & Housing Action Plan",
+      "client": "City of Fruita",
+      "author": "Points Consulting",
+      "date": "2025-11-10",
+      "date_note": "Final draft dated 10 November 2025; DOLA's approved list shows it approved 11 March 2026.",
+      "dola_approved": "2026-03-11",
+      "url": "https://www.fruita.org/DocumentCenter/View/4185/",
+      "covers": [
+        "0828745"
+      ],
+      "source": "town_page",
+      "checked": "2026-12-25",
+      "replaces_url": "https://www.fruita.org/DocumentCenter/View/4185/",
+      "ten_year_need": {
+        "from": 2024,
+        "to": 2034,
+        "low": 192,
+        "high": 390,
+        "high_rentals": 228,
+        "high_owner": 162,
+        "scenarios": "Expected (low) and Potential (high) growth",
+        "pages": "Tables 3.2-3.4, pp. 16-19"
+      },
+      "method_note": "Grows the city's own population on a trend fit (Census population estimates with DOLA migration, CDC fertility and NVSS survival; p. 14), divides by a fixed 2.62 people per household (ACS 2023; p. 15) from a modeled 5,310 households in 2024, and adds no vacancy allowance. Renters and owners split by today's tenure rate in each income band, with no owners at or below 30% AMI (p. 19)."
     }
   ]
 }

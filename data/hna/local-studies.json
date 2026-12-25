@@ -713,16 +713,30 @@
     {
       "kind": "hna",
       "status": "final",
-      "title": "At Home in Fruita Housing Needs Assessment & Housing Action Plan_December 2025",
-      "date": "2026-03-11",
-      "url": "https://www.fruita.org/DocumentCenter/View/4185/",
+      "title": "At Home in Fruita Housing Needs Assessment & Housing Action Plan",
+      "client": "City of Fruita",
+      "author": "Points Consulting",
+      "date": "2025-11-10",
+      "date_note": "Final draft dated 10 November 2025; DOLA's approved list shows it approved 11 March 2026.",
       "dola_approved": "2026-03-11",
-      "source": "dola",
-      "checked": "2026-12-02",
+      "url": "https://www.fruita.org/DocumentCenter/View/4185/",
       "covers": [
         "0828745"
       ],
-      "id": "at-home-in-fruita-housing-needs-assessment-housing-action-plan-decembe"
+      "source": "town_page",
+      "checked": "2026-12-25",
+      "ten_year_need": {
+        "from": 2024,
+        "to": 2034,
+        "low": 192,
+        "high": 390,
+        "high_rentals": 228,
+        "high_owner": 162,
+        "scenarios": "Expected (low) and Potential (high) growth",
+        "pages": "Tables 3.2-3.4, pp. 16-19"
+      },
+      "method_note": "Grows the city's own population on a trend fit (Census population estimates with DOLA migration, CDC fertility and NVSS survival; p. 14), divides by a fixed 2.62 people per household (ACS 2023; p. 15) from a modeled 5,310 households in 2024, and adds no vacancy allowance. Renters and owners split by today's tenure rate in each income band, with no owners at or below 30% AMI (p. 19).",
+      "id": "at-home-in-fruita-housing-needs-assessment-housing-action-plan-2025"
     },
     {
       "kind": "hna",

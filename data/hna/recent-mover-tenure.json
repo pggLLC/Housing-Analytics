@@ -1,0 +1,7233 @@
+{
+ "colorado": {
+  "groups": {
+   "all": {
+    "100plus": {
+     "households": 1141484,
+     "owner_share": 0.7947,
+     "records": 58347
+    },
+    "31to50": {
+     "households": 255676,
+     "owner_share": 0.5121,
+     "records": 12311
+    },
+    "51to80": {
+     "households": 422082,
+     "owner_share": 0.5759,
+     "records": 19981
+    },
+    "81to100": {
+     "households": 260163,
+     "owner_share": 0.6416,
+     "records": 12465
+    },
+    "lte30": {
+     "households": 294802,
+     "owner_share": 0.4241,
+     "records": 13867
+    }
+   },
+   "movers_2y": {
+    "100plus": {
+     "households": 277976,
+     "owner_share": 0.5263,
+     "records": 12316
+    },
+    "31to50": {
+     "households": 70682,
+     "owner_share": 0.1923,
+     "records": 2722
+    },
+    "51to80": {
+     "households": 120835,
+     "owner_share": 0.2571,
+     "records": 4691
+    },
+    "81to100": {
+     "households": 71010,
+     "owner_share": 0.3216,
+     "records": 2821
+    },
+    "lte30": {
+     "households": 87204,
+     "owner_share": 0.1517,
+     "records": 3306
+    }
+   },
+   "movers_4y": {
+    "100plus": {
+     "households": 541050,
+     "owner_share": 0.64,
+     "records": 25003
+    },
+    "31to50": {
+     "households": 124442,
+     "owner_share": 0.276,
+     "records": 5041
+    },
+    "51to80": {
+     "households": 211580,
+     "owner_share": 0.347,
+     "records": 8524
+    },
+    "81to100": {
+     "households": 130359,
+     "owner_share": 0.4244,
+     "records": 5365
+    },
+    "lte30": {
+     "households": 147986,
+     "owner_share": 0.2133,
+     "records": 5844
+    }
+   }
+  },
+  "median_family_income_2024": 119324
+ },
+ "counties": {
+  "08001": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 89508,
+      "owner_share": 0.8184,
+      "records": 3841
+     },
+     "31to50": {
+      "households": 18508,
+      "owner_share": 0.5182,
+      "records": 682
+     },
+     "51to80": {
+      "households": 29335,
+      "owner_share": 0.6148,
+      "records": 1180
+     },
+     "81to100": {
+      "households": 21264,
+      "owner_share": 0.6552,
+      "records": 872
+     },
+     "lte30": {
+      "households": 16938,
+      "owner_share": 0.4186,
+      "records": 643
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 20227,
+      "owner_share": 0.581,
+      "records": 807
+     },
+     "31to50": {
+      "households": 4727,
+      "owner_share": 0.1453,
+      "records": 142
+     },
+     "51to80": {
+      "households": 6927,
+      "owner_share": 0.2551,
+      "records": 225
+     },
+     "81to100": {
+      "households": 5764,
+      "owner_share": 0.3277,
+      "records": 200
+     },
+     "lte30": {
+      "households": 4955,
+      "owner_share": 0.1391,
+      "records": 136
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 42278,
+      "owner_share": 0.6928,
+      "records": 1679
+     },
+     "31to50": {
+      "households": 8661,
+      "owner_share": 0.2442,
+      "records": 262
+     },
+     "51to80": {
+      "households": 12893,
+      "owner_share": 0.3885,
+      "records": 450
+     },
+     "81to100": {
+      "households": 9952,
+      "owner_share": 0.4368,
+      "records": 370
+     },
+     "lte30": {
+      "households": 8269,
+      "owner_share": 0.2128,
+      "records": 252
+     }
+    }
+   },
+   "median_family_income_2024": 113302,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.581
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.1453
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.2551
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.3277
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.1391
+    }
+   },
+   "pumas": [
+    "01101",
+    "01201",
+    "01202"
+   ]
+  },
+  "08003": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 19734,
+      "owner_share": 0.7976,
+      "records": 1613
+     },
+     "31to50": {
+      "households": 5001,
+      "owner_share": 0.5637,
+      "records": 411
+     },
+     "51to80": {
+      "households": 6914,
+      "owner_share": 0.6644,
+      "records": 590
+     },
+     "81to100": {
+      "households": 4181,
+      "owner_share": 0.6905,
+      "records": 323
+     },
+     "lte30": {
+      "households": 6909,
+      "owner_share": 0.4999,
+      "records": 488
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 3199,
+      "owner_share": 0.5689,
+      "records": 203
+     },
+     "31to50": {
+      "households": 679,
+      "owner_share": 0.0869,
+      "records": 45
+     },
+     "51to80": {
+      "households": 1234,
+      "owner_share": 0.2374,
+      "records": 82
+     },
+     "81to100": {
+      "households": 903,
+      "owner_share": 0.196,
+      "records": 50
+     },
+     "lte30": {
+      "households": 1773,
+      "owner_share": 0.1839,
+      "records": 89
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 6804,
+      "owner_share": 0.6208,
+      "records": 457
+     },
+     "31to50": {
+      "households": 1455,
+      "owner_share": 0.1869,
+      "records": 108
+     },
+     "51to80": {
+      "households": 2560,
+      "owner_share": 0.3914,
+      "records": 189
+     },
+     "81to100": {
+      "households": 1586,
+      "owner_share": 0.3569,
+      "records": 91
+     },
+     "lte30": {
+      "households": 3017,
+      "owner_share": 0.2466,
+      "records": 180
+     }
+    }
+   },
+   "median_family_income_2024": 73932,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.5689
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.0869
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.2374
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.196
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.1839
+    }
+   },
+   "pumas": [
+    "01900"
+   ]
+  },
+  "08005": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 133457,
+      "owner_share": 0.8211,
+      "records": 7587
+     },
+     "31to50": {
+      "households": 27873,
+      "owner_share": 0.4911,
+      "records": 1293
+     },
+     "51to80": {
+      "households": 52717,
+      "owner_share": 0.5455,
+      "records": 2466
+     },
+     "81to100": {
+      "households": 31127,
+      "owner_share": 0.6411,
+      "records": 1530
+     },
+     "lte30": {
+      "households": 30094,
+      "owner_share": 0.4066,
+      "records": 1370
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 29629,
+      "owner_share": 0.5628,
+      "records": 1462
+     },
+     "31to50": {
+      "households": 7206,
+      "owner_share": 0.1984,
+      "records": 279
+     },
+     "51to80": {
+      "households": 15814,
+      "owner_share": 0.2326,
+      "records": 626
+     },
+     "81to100": {
+      "households": 8411,
+      "owner_share": 0.3489,
+      "records": 344
+     },
+     "lte30": {
+      "households": 8585,
+      "owner_share": 0.1214,
+      "records": 346
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 59422,
+      "owner_share": 0.6821,
+      "records": 3015
+     },
+     "31to50": {
+      "households": 13942,
+      "owner_share": 0.2442,
+      "records": 531
+     },
+     "51to80": {
+      "households": 27513,
+      "owner_share": 0.3212,
+      "records": 1113
+     },
+     "81to100": {
+      "households": 15401,
+      "owner_share": 0.4111,
+      "records": 634
+     },
+     "lte30": {
+      "households": 14872,
+      "owner_share": 0.1561,
+      "records": 587
+     }
+    }
+   },
+   "median_family_income_2024": 123837,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.5628
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.1984
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.2326
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.3489
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.1214
+    }
+   },
+   "pumas": [
+    "01301",
+    "01401",
+    "01501",
+    "01601",
+    "01602",
+    "01603"
+   ]
+  },
+  "08007": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 25057,
+      "owner_share": 0.8405,
+      "records": 1564
+     },
+     "31to50": {
+      "households": 6923,
+      "owner_share": 0.569,
+      "records": 337
+     },
+     "51to80": {
+      "households": 8870,
+      "owner_share": 0.6952,
+      "records": 522
+     },
+     "81to100": {
+      "households": 5377,
+      "owner_share": 0.7192,
+      "records": 317
+     },
+     "lte30": {
+      "households": 5998,
+      "owner_share": 0.5463,
+      "records": 354
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 5032,
+      "owner_share": 0.6347,
+      "records": 271
+     },
+     "31to50": {
+      "households": 1849,
+      "owner_share": 0.3386,
+      "records": 59
+     },
+     "51to80": {
+      "households": 1824,
+      "owner_share": 0.3662,
+      "records": 90
+     },
+     "81to100": {
+      "households": 1432,
+      "owner_share": 0.4951,
+      "records": 53
+     },
+     "lte30": {
+      "households": 1735,
+      "owner_share": 0.2559,
+      "records": 69
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 10828,
+      "owner_share": 0.7152,
+      "records": 617
+     },
+     "31to50": {
+      "households": 2907,
+      "owner_share": 0.4699,
+      "records": 114
+     },
+     "51to80": {
+      "households": 3638,
+      "owner_share": 0.4761,
+      "records": 191
+     },
+     "81to100": {
+      "households": 2536,
+      "owner_share": 0.5402,
+      "records": 107
+     },
+     "lte30": {
+      "households": 2693,
+      "owner_share": 0.3156,
+      "records": 128
+     }
+    }
+   },
+   "median_family_income_2024": 97754,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.6347
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.3386
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.3662
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.4951
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.2559
+    }
+   },
+   "pumas": [
+    "02200"
+   ]
+  },
+  "08009": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 19734,
+      "owner_share": 0.7976,
+      "records": 1613
+     },
+     "31to50": {
+      "households": 5001,
+      "owner_share": 0.5637,
+      "records": 411
+     },
+     "51to80": {
+      "households": 6914,
+      "owner_share": 0.6644,
+      "records": 590
+     },
+     "81to100": {
+      "households": 4181,
+      "owner_share": 0.6905,
+      "records": 323
+     },
+     "lte30": {
+      "households": 6909,
+      "owner_share": 0.4999,
+      "records": 488
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 3199,
+      "owner_share": 0.5689,
+      "records": 203
+     },
+     "31to50": {
+      "households": 679,
+      "owner_share": 0.0869,
+      "records": 45
+     },
+     "51to80": {
+      "households": 1234,
+      "owner_share": 0.2374,
+      "records": 82
+     },
+     "81to100": {
+      "households": 903,
+      "owner_share": 0.196,
+      "records": 50
+     },
+     "lte30": {
+      "households": 1773,
+      "owner_share": 0.1839,
+      "records": 89
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 6804,
+      "owner_share": 0.6208,
+      "records": 457
+     },
+     "31to50": {
+      "households": 1455,
+      "owner_share": 0.1869,
+      "records": 108
+     },
+     "51to80": {
+      "households": 2560,
+      "owner_share": 0.3914,
+      "records": 189
+     },
+     "81to100": {
+      "households": 1586,
+      "owner_share": 0.3569,
+      "records": 91
+     },
+     "lte30": {
+      "households": 3017,
+      "owner_share": 0.2466,
+      "records": 180
+     }
+    }
+   },
+   "median_family_income_2024": 73932,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.5689
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.0869
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.2374
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.196
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.1839
+    }
+   },
+   "pumas": [
+    "01900"
+   ]
+  },
+  "08011": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 19734,
+      "owner_share": 0.7976,
+      "records": 1613
+     },
+     "31to50": {
+      "households": 5001,
+      "owner_share": 0.5637,
+      "records": 411
+     },
+     "51to80": {
+      "households": 6914,
+      "owner_share": 0.6644,
+      "records": 590
+     },
+     "81to100": {
+      "households": 4181,
+      "owner_share": 0.6905,
+      "records": 323
+     },
+     "lte30": {
+      "households": 6909,
+      "owner_share": 0.4999,
+      "records": 488
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 3199,
+      "owner_share": 0.5689,
+      "records": 203
+     },
+     "31to50": {
+      "households": 679,
+      "owner_share": 0.0869,
+      "records": 45
+     },
+     "51to80": {
+      "households": 1234,
+      "owner_share": 0.2374,
+      "records": 82
+     },
+     "81to100": {
+      "households": 903,
+      "owner_share": 0.196,
+      "records": 50
+     },
+     "lte30": {
+      "households": 1773,
+      "owner_share": 0.1839,
+      "records": 89
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 6804,
+      "owner_share": 0.6208,
+      "records": 457
+     },
+     "31to50": {
+      "households": 1455,
+      "owner_share": 0.1869,
+      "records": 108
+     },
+     "51to80": {
+      "households": 2560,
+      "owner_share": 0.3914,
+      "records": 189
+     },
+     "81to100": {
+      "households": 1586,
+      "owner_share": 0.3569,
+      "records": 91
+     },
+     "lte30": {
+      "households": 3017,
+      "owner_share": 0.2466,
+      "records": 180
+     }
+    }
+   },
+   "median_family_income_2024": 73932,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.5689
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.0869
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.2374
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.196
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.1839
+    }
+   },
+   "pumas": [
+    "01900"
+   ]
+  },
+  "08013": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 44168,
+      "owner_share": 0.7968,
+      "records": 2466
+     },
+     "31to50": {
+      "households": 11999,
+      "owner_share": 0.4059,
+      "records": 588
+     },
+     "51to80": {
+      "households": 18627,
+      "owner_share": 0.5372,
+      "records": 930
+     },
+     "81to100": {
+      "households": 10849,
+      "owner_share": 0.6148,
+      "records": 534
+     },
+     "lte30": {
+      "households": 18787,
+      "owner_share": 0.3382,
+      "records": 790
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 10492,
+      "owner_share": 0.4905,
+      "records": 519
+     },
+     "31to50": {
+      "households": 4571,
+      "owner_share": 0.126,
+      "records": 197
+     },
+     "51to80": {
+      "households": 5692,
+      "owner_share": 0.1852,
+      "records": 254
+     },
+     "81to100": {
+      "households": 3239,
+      "owner_share": 0.3081,
+      "records": 132
+     },
+     "lte30": {
+      "households": 8874,
+      "owner_share": 0.0778,
+      "records": 328
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 19890,
+      "owner_share": 0.6038,
+      "records": 1038
+     },
+     "31to50": {
+      "households": 6638,
+      "owner_share": 0.177,
+      "records": 301
+     },
+     "51to80": {
+      "households": 9690,
+      "owner_share": 0.251,
+      "records": 442
+     },
+     "81to100": {
+      "households": 5580,
+      "owner_share": 0.3498,
+      "records": 247
+     },
+     "lte30": {
+      "households": 11920,
+      "owner_share": 0.1455,
+      "records": 449
+     }
+    }
+   },
+   "median_family_income_2024": 142976,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.4905
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.126
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.1852
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.3081
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.0778
+    }
+   },
+   "pumas": [
+    "00501",
+    "00502"
+   ]
+  },
+  "08014": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 31750,
+      "owner_share": 0.8237,
+      "records": 1870
+     },
+     "31to50": {
+      "households": 7487,
+      "owner_share": 0.5985,
+      "records": 410
+     },
+     "51to80": {
+      "households": 13233,
+      "owner_share": 0.5705,
+      "records": 741
+     },
+     "81to100": {
+      "households": 8469,
+      "owner_share": 0.6507,
+      "records": 476
+     },
+     "lte30": {
+      "households": 7026,
+      "owner_share": 0.4745,
+      "records": 393
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 7285,
+      "owner_share": 0.5472,
+      "records": 389
+     },
+     "31to50": {
+      "households": 1866,
+      "owner_share": 0.1447,
+      "records": 103
+     },
+     "51to80": {
+      "households": 4481,
+      "owner_share": 0.2486,
+      "records": 214
+     },
+     "81to100": {
+      "households": 2662,
+      "owner_share": 0.2693,
+      "records": 134
+     },
+     "lte30": {
+      "households": 2106,
+      "owner_share": 0.1401,
+      "records": 104
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 14373,
+      "owner_share": 0.6661,
+      "records": 822
+     },
+     "31to50": {
+      "households": 3234,
+      "owner_share": 0.2866,
+      "records": 173
+     },
+     "51to80": {
+      "households": 7047,
+      "owner_share": 0.3119,
+      "records": 347
+     },
+     "81to100": {
+      "households": 4460,
+      "owner_share": 0.4365,
+      "records": 232
+     },
+     "lte30": {
+      "households": 3676,
+      "owner_share": 0.2266,
+      "records": 175
+     }
+    }
+   },
+   "median_family_income_2024": 163750,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.5472
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.1447
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.2486
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.2693
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.1401
+    }
+   },
+   "pumas": [
+    "00601"
+   ]
+  },
+  "08015": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 23797,
+      "owner_share": 0.8673,
+      "records": 1175
+     },
+     "31to50": {
+      "households": 6382,
+      "owner_share": 0.7125,
+      "records": 332
+     },
+     "51to80": {
+      "households": 8288,
+      "owner_share": 0.7119,
+      "records": 440
+     },
+     "81to100": {
+      "households": 5080,
+      "owner_share": 0.8616,
+      "records": 257
+     },
+     "lte30": {
+      "households": 6790,
+      "owner_share": 0.5807,
+      "records": 376
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 4546,
+      "owner_share": 0.6513,
+      "records": 199
+     },
+     "31to50": {
+      "households": 637,
+      "owner_share": 0.4317,
+      "records": 35
+     },
+     "51to80": {
+      "households": 1714,
+      "owner_share": 0.3856,
+      "records": 70
+     },
+     "81to100": {
+      "households": 872,
+      "owner_share": 0.6915,
+      "records": 38
+     },
+     "lte30": {
+      "households": 1271,
+      "owner_share": 0.3769,
+      "records": 61
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 9466,
+      "owner_share": 0.7461,
+      "records": 458
+     },
+     "31to50": {
+      "households": 1917,
+      "owner_share": 0.4883,
+      "records": 96
+     },
+     "51to80": {
+      "households": 3317,
+      "owner_share": 0.5303,
+      "records": 146
+     },
+     "81to100": {
+      "households": 1923,
+      "owner_share": 0.7832,
+      "records": 83
+     },
+     "lte30": {
+      "households": 3048,
+      "owner_share": 0.4167,
+      "records": 133
+     }
+    }
+   },
+   "median_family_income_2024": 97601,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.6513
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.4317
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.3856
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.6915
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.3769
+    }
+   },
+   "pumas": [
+    "02101"
+   ]
+  },
+  "08017": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 21742,
+      "owner_share": 0.8628,
+      "records": 1902
+     },
+     "31to50": {
+      "households": 5158,
+      "owner_share": 0.6008,
+      "records": 498
+     },
+     "51to80": {
+      "households": 8512,
+      "owner_share": 0.6794,
+      "records": 814
+     },
+     "81to100": {
+      "households": 4581,
+      "owner_share": 0.7723,
+      "records": 452
+     },
+     "lte30": {
+      "households": 5979,
+      "owner_share": 0.5093,
+      "records": 597
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 3545,
+      "owner_share": 0.6776,
+      "records": 260
+     },
+     "31to50": {
+      "households": 1077,
+      "owner_share": 0.1634,
+      "records": 54
+     },
+     "51to80": {
+      "households": 1521,
+      "owner_share": 0.4188,
+      "records": 145
+     },
+     "81to100": {
+      "households": 864,
+      "owner_share": 0.588,
+      "records": 66
+     },
+     "lte30": {
+      "households": 1160,
+      "owner_share": 0.2241,
+      "records": 87
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 8188,
+      "owner_share": 0.7325,
+      "records": 588
+     },
+     "31to50": {
+      "households": 2139,
+      "owner_share": 0.2454,
+      "records": 134
+     },
+     "51to80": {
+      "households": 3199,
+      "owner_share": 0.4948,
+      "records": 286
+     },
+     "81to100": {
+      "households": 1765,
+      "owner_share": 0.6278,
+      "records": 149
+     },
+     "lte30": {
+      "households": 2491,
+      "owner_share": 0.2401,
+      "records": 184
+     }
+    }
+   },
+   "median_family_income_2024": 95459,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.6776
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.1634
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.4188
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.588
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.2241
+    }
+   },
+   "pumas": [
+    "01800"
+   ]
+  },
+  "08019": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 22642,
+      "owner_share": 0.9423,
+      "records": 1348
+     },
+     "31to50": {
+      "households": 4690,
+      "owner_share": 0.755,
+      "records": 308
+     },
+     "51to80": {
+      "households": 8484,
+      "owner_share": 0.8488,
+      "records": 490
+     },
+     "81to100": {
+      "households": 4005,
+      "owner_share": 0.8417,
+      "records": 265
+     },
+     "lte30": {
+      "households": 6009,
+      "owner_share": 0.6752,
+      "records": 334
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 4032,
+      "owner_share": 0.813,
+      "records": 216
+     },
+     "31to50": {
+      "households": 749,
+      "owner_share": 0.2817,
+      "records": 40
+     },
+     "51to80": {
+      "households": 1299,
+      "owner_share": 0.4234,
+      "records": 62
+     },
+     "81to100": {
+      "households": 532,
+      "owner_share": 0.4455,
+      "records": 31
+     },
+     "lte30": {
+      "households": 1369,
+      "owner_share": 0.2885,
+      "records": 61
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 7902,
+      "owner_share": 0.8636,
+      "records": 457
+     },
+     "31to50": {
+      "households": 1422,
+      "owner_share": 0.4487,
+      "records": 83
+     },
+     "51to80": {
+      "households": 2472,
+      "owner_share": 0.5635,
+      "records": 137
+     },
+     "81to100": {
+      "households": 1285,
+      "owner_share": 0.6467,
+      "records": 77
+     },
+     "lte30": {
+      "households": 2053,
+      "owner_share": 0.3488,
+      "records": 96
+     }
+    }
+   },
+   "median_family_income_2024": 171082,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.813
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.2817
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.4234
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.4455
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.2885
+    }
+   },
+   "pumas": [
+    "00401"
+   ]
+  },
+  "08021": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 19734,
+      "owner_share": 0.7976,
+      "records": 1613
+     },
+     "31to50": {
+      "households": 5001,
+      "owner_share": 0.5637,
+      "records": 411
+     },
+     "51to80": {
+      "households": 6914,
+      "owner_share": 0.6644,
+      "records": 590
+     },
+     "81to100": {
+      "households": 4181,
+      "owner_share": 0.6905,
+      "records": 323
+     },
+     "lte30": {
+      "households": 6909,
+      "owner_share": 0.4999,
+      "records": 488
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 3199,
+      "owner_share": 0.5689,
+      "records": 203
+     },
+     "31to50": {
+      "households": 679,
+      "owner_share": 0.0869,
+      "records": 45
+     },
+     "51to80": {
+      "households": 1234,
+      "owner_share": 0.2374,
+      "records": 82
+     },
+     "81to100": {
+      "households": 903,
+      "owner_share": 0.196,
+      "records": 50
+     },
+     "lte30": {
+      "households": 1773,
+      "owner_share": 0.1839,
+      "records": 89
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 6804,
+      "owner_share": 0.6208,
+      "records": 457
+     },
+     "31to50": {
+      "households": 1455,
+      "owner_share": 0.1869,
+      "records": 108
+     },
+     "51to80": {
+      "households": 2560,
+      "owner_share": 0.3914,
+      "records": 189
+     },
+     "81to100": {
+      "households": 1586,
+      "owner_share": 0.3569,
+      "records": 91
+     },
+     "lte30": {
+      "households": 3017,
+      "owner_share": 0.2466,
+      "records": 180
+     }
+    }
+   },
+   "median_family_income_2024": 73932,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.5689
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.0869
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.2374
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.196
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.1839
+    }
+   },
+   "pumas": [
+    "01900"
+   ]
+  },
+  "08023": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 19734,
+      "owner_share": 0.7976,
+      "records": 1613
+     },
+     "31to50": {
+      "households": 5001,
+      "owner_share": 0.5637,
+      "records": 411
+     },
+     "51to80": {
+      "households": 6914,
+      "owner_share": 0.6644,
+      "records": 590
+     },
+     "81to100": {
+      "households": 4181,
+      "owner_share": 0.6905,
+      "records": 323
+     },
+     "lte30": {
+      "households": 6909,
+      "owner_share": 0.4999,
+      "records": 488
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 3199,
+      "owner_share": 0.5689,
+      "records": 203
+     },
+     "31to50": {
+      "households": 679,
+      "owner_share": 0.0869,
+      "records": 45
+     },
+     "51to80": {
+      "households": 1234,
+      "owner_share": 0.2374,
+      "records": 82
+     },
+     "81to100": {
+      "households": 903,
+      "owner_share": 0.196,
+      "records": 50
+     },
+     "lte30": {
+      "households": 1773,
+      "owner_share": 0.1839,
+      "records": 89
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 6804,
+      "owner_share": 0.6208,
+      "records": 457
+     },
+     "31to50": {
+      "households": 1455,
+      "owner_share": 0.1869,
+      "records": 108
+     },
+     "51to80": {
+      "households": 2560,
+      "owner_share": 0.3914,
+      "records": 189
+     },
+     "81to100": {
+      "households": 1586,
+      "owner_share": 0.3569,
+      "records": 91
+     },
+     "lte30": {
+      "households": 3017,
+      "owner_share": 0.2466,
+      "records": 180
+     }
+    }
+   },
+   "median_family_income_2024": 73932,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.5689
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.0869
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.2374
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.196
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.1839
+    }
+   },
+   "pumas": [
+    "01900"
+   ]
+  },
+  "08025": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 21742,
+      "owner_share": 0.8628,
+      "records": 1902
+     },
+     "31to50": {
+      "households": 5158,
+      "owner_share": 0.6008,
+      "records": 498
+     },
+     "51to80": {
+      "households": 8512,
+      "owner_share": 0.6794,
+      "records": 814
+     },
+     "81to100": {
+      "households": 4581,
+      "owner_share": 0.7723,
+      "records": 452
+     },
+     "lte30": {
+      "households": 5979,
+      "owner_share": 0.5093,
+      "records": 597
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 3545,
+      "owner_share": 0.6776,
+      "records": 260
+     },
+     "31to50": {
+      "households": 1077,
+      "owner_share": 0.1634,
+      "records": 54
+     },
+     "51to80": {
+      "households": 1521,
+      "owner_share": 0.4188,
+      "records": 145
+     },
+     "81to100": {
+      "households": 864,
+      "owner_share": 0.588,
+      "records": 66
+     },
+     "lte30": {
+      "households": 1160,
+      "owner_share": 0.2241,
+      "records": 87
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 8188,
+      "owner_share": 0.7325,
+      "records": 588
+     },
+     "31to50": {
+      "households": 2139,
+      "owner_share": 0.2454,
+      "records": 134
+     },
+     "51to80": {
+      "households": 3199,
+      "owner_share": 0.4948,
+      "records": 286
+     },
+     "81to100": {
+      "households": 1765,
+      "owner_share": 0.6278,
+      "records": 149
+     },
+     "lte30": {
+      "households": 2491,
+      "owner_share": 0.2401,
+      "records": 184
+     }
+    }
+   },
+   "median_family_income_2024": 95459,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.6776
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.1634
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.4188
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.588
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.2241
+    }
+   },
+   "pumas": [
+    "01800"
+   ]
+  },
+  "08027": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 23797,
+      "owner_share": 0.8673,
+      "records": 1175
+     },
+     "31to50": {
+      "households": 6382,
+      "owner_share": 0.7125,
+      "records": 332
+     },
+     "51to80": {
+      "households": 8288,
+      "owner_share": 0.7119,
+      "records": 440
+     },
+     "81to100": {
+      "households": 5080,
+      "owner_share": 0.8616,
+      "records": 257
+     },
+     "lte30": {
+      "households": 6790,
+      "owner_share": 0.5807,
+      "records": 376
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 4546,
+      "owner_share": 0.6513,
+      "records": 199
+     },
+     "31to50": {
+      "households": 637,
+      "owner_share": 0.4317,
+      "records": 35
+     },
+     "51to80": {
+      "households": 1714,
+      "owner_share": 0.3856,
+      "records": 70
+     },
+     "81to100": {
+      "households": 872,
+      "owner_share": 0.6915,
+      "records": 38
+     },
+     "lte30": {
+      "households": 1271,
+      "owner_share": 0.3769,
+      "records": 61
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 9466,
+      "owner_share": 0.7461,
+      "records": 458
+     },
+     "31to50": {
+      "households": 1917,
+      "owner_share": 0.4883,
+      "records": 96
+     },
+     "51to80": {
+      "households": 3317,
+      "owner_share": 0.5303,
+      "records": 146
+     },
+     "81to100": {
+      "households": 1923,
+      "owner_share": 0.7832,
+      "records": 83
+     },
+     "lte30": {
+      "households": 3048,
+      "owner_share": 0.4167,
+      "records": 133
+     }
+    }
+   },
+   "median_family_income_2024": 97601,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.6513
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.4317
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.3856
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.6915
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.3769
+    }
+   },
+   "pumas": [
+    "02101"
+   ]
+  },
+  "08029": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 21380,
+      "owner_share": 0.8582,
+      "records": 1232
+     },
+     "31to50": {
+      "households": 6210,
+      "owner_share": 0.6934,
+      "records": 335
+     },
+     "51to80": {
+      "households": 7435,
+      "owner_share": 0.7037,
+      "records": 456
+     },
+     "81to100": {
+      "households": 4535,
+      "owner_share": 0.7484,
+      "records": 272
+     },
+     "lte30": {
+      "households": 5200,
+      "owner_share": 0.5788,
+      "records": 285
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 3081,
+      "owner_share": 0.6365,
+      "records": 175
+     },
+     "31to50": {
+      "households": 753,
+      "owner_share": 0.4728,
+      "records": 45
+     },
+     "51to80": {
+      "households": 1606,
+      "owner_share": 0.3294,
+      "records": 83
+     },
+     "81to100": {
+      "households": 873,
+      "owner_share": 0.504,
+      "records": 42
+     },
+     "lte30": {
+      "households": 1024,
+      "owner_share": 0.4023,
+      "records": 55
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 7984,
+      "owner_share": 0.7146,
+      "records": 453
+     },
+     "31to50": {
+      "households": 1940,
+      "owner_share": 0.3912,
+      "records": 106
+     },
+     "51to80": {
+      "households": 3196,
+      "owner_share": 0.5194,
+      "records": 182
+     },
+     "81to100": {
+      "households": 1841,
+      "owner_share": 0.6013,
+      "records": 104
+     },
+     "lte30": {
+      "households": 2102,
+      "owner_share": 0.3944,
+      "records": 112
+     }
+    }
+   },
+   "median_family_income_2024": 89375,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.6365
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.4728
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.3294
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.504
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.4023
+    }
+   },
+   "pumas": [
+    "02401"
+   ]
+  },
+  "08031": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 165042,
+      "owner_share": 0.6151,
+      "records": 7489
+     },
+     "31to50": {
+      "households": 36795,
+      "owner_share": 0.3379,
+      "records": 1416
+     },
+     "51to80": {
+      "households": 60293,
+      "owner_share": 0.3864,
+      "records": 2369
+     },
+     "81to100": {
+      "households": 36211,
+      "owner_share": 0.4205,
+      "records": 1421
+     },
+     "lte30": {
+      "households": 50888,
+      "owner_share": 0.262,
+      "records": 1894
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 59747,
+      "owner_share": 0.3131,
+      "records": 2437
+     },
+     "31to50": {
+      "households": 13099,
+      "owner_share": 0.0815,
+      "records": 425
+     },
+     "51to80": {
+      "households": 23877,
+      "owner_share": 0.1421,
+      "records": 826
+     },
+     "81to100": {
+      "households": 13221,
+      "owner_share": 0.1688,
+      "records": 468
+     },
+     "lte30": {
+      "households": 16827,
+      "owner_share": 0.0701,
+      "records": 569
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 99671,
+      "owner_share": 0.438,
+      "records": 4237
+     },
+     "31to50": {
+      "households": 21221,
+      "owner_share": 0.113,
+      "records": 699
+     },
+     "51to80": {
+      "households": 35968,
+      "owner_share": 0.183,
+      "records": 1295
+     },
+     "81to100": {
+      "households": 22795,
+      "owner_share": 0.2314,
+      "records": 784
+     },
+     "lte30": {
+      "households": 28213,
+      "owner_share": 0.1008,
+      "records": 942
+     }
+    }
+   },
+   "median_family_income_2024": 124887,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.3131
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.0815
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.1421
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.1688
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.0701
+    }
+   },
+   "pumas": [
+    "01701",
+    "01702",
+    "01703",
+    "01704",
+    "01705"
+   ]
+  },
+  "08033": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 25057,
+      "owner_share": 0.8405,
+      "records": 1564
+     },
+     "31to50": {
+      "households": 6923,
+      "owner_share": 0.569,
+      "records": 337
+     },
+     "51to80": {
+      "households": 8870,
+      "owner_share": 0.6952,
+      "records": 522
+     },
+     "81to100": {
+      "households": 5377,
+      "owner_share": 0.7192,
+      "records": 317
+     },
+     "lte30": {
+      "households": 5998,
+      "owner_share": 0.5463,
+      "records": 354
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 5032,
+      "owner_share": 0.6347,
+      "records": 271
+     },
+     "31to50": {
+      "households": 1849,
+      "owner_share": 0.3386,
+      "records": 59
+     },
+     "51to80": {
+      "households": 1824,
+      "owner_share": 0.3662,
+      "records": 90
+     },
+     "81to100": {
+      "households": 1432,
+      "owner_share": 0.4951,
+      "records": 53
+     },
+     "lte30": {
+      "households": 1735,
+      "owner_share": 0.2559,
+      "records": 69
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 10828,
+      "owner_share": 0.7152,
+      "records": 617
+     },
+     "31to50": {
+      "households": 2907,
+      "owner_share": 0.4699,
+      "records": 114
+     },
+     "51to80": {
+      "households": 3638,
+      "owner_share": 0.4761,
+      "records": 191
+     },
+     "81to100": {
+      "households": 2536,
+      "owner_share": 0.5402,
+      "records": 107
+     },
+     "lte30": {
+      "households": 2693,
+      "owner_share": 0.3156,
+      "records": 128
+     }
+    }
+   },
+   "median_family_income_2024": 97754,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.6347
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.3386
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.3662
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.4951
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.2559
+    }
+   },
+   "pumas": [
+    "02200"
+   ]
+  },
+  "08035": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 76891,
+      "owner_share": 0.8931,
+      "records": 3958
+     },
+     "31to50": {
+      "households": 15226,
+      "owner_share": 0.5977,
+      "records": 734
+     },
+     "51to80": {
+      "households": 27653,
+      "owner_share": 0.7003,
+      "records": 1291
+     },
+     "81to100": {
+      "households": 19405,
+      "owner_share": 0.7525,
+      "records": 917
+     },
+     "lte30": {
+      "households": 13310,
+      "owner_share": 0.5603,
+      "records": 607
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 17292,
+      "owner_share": 0.722,
+      "records": 758
+     },
+     "31to50": {
+      "households": 4181,
+      "owner_share": 0.2846,
+      "records": 150
+     },
+     "51to80": {
+      "households": 7511,
+      "owner_share": 0.36,
+      "records": 288
+     },
+     "81to100": {
+      "households": 4785,
+      "owner_share": 0.4395,
+      "records": 203
+     },
+     "lte30": {
+      "households": 4347,
+      "owner_share": 0.2535,
+      "records": 160
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 35054,
+      "owner_share": 0.7974,
+      "records": 1671
+     },
+     "31to50": {
+      "households": 7550,
+      "owner_share": 0.3823,
+      "records": 288
+     },
+     "51to80": {
+      "households": 13920,
+      "owner_share": 0.4861,
+      "records": 563
+     },
+     "81to100": {
+      "households": 9894,
+      "owner_share": 0.5931,
+      "records": 419
+     },
+     "lte30": {
+      "households": 6373,
+      "owner_share": 0.3199,
+      "records": 249
+     }
+    }
+   },
+   "median_family_income_2024": 168128,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.722
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.2846
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.36
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.4395
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.2535
+    }
+   },
+   "pumas": [
+    "00801",
+    "00901",
+    "00902"
+   ]
+  },
+  "08037": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 25318,
+      "owner_share": 0.8159,
+      "records": 899
+     },
+     "31to50": {
+      "households": 5205,
+      "owner_share": 0.4768,
+      "records": 165
+     },
+     "51to80": {
+      "households": 9336,
+      "owner_share": 0.5385,
+      "records": 271
+     },
+     "81to100": {
+      "households": 6013,
+      "owner_share": 0.6552,
+      "records": 189
+     },
+     "lte30": {
+      "households": 6078,
+      "owner_share": 0.5023,
+      "records": 184
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 4509,
+      "owner_share": 0.5602,
+      "records": 151
+     },
+     "31to50": {
+      "households": 1324,
+      "owner_share": 0.256,
+      "records": 39
+     },
+     "51to80": {
+      "households": 2246,
+      "owner_share": 0.1732,
+      "records": 51
+     },
+     "81to100": {
+      "households": 988,
+      "owner_share": 0.4555,
+      "records": 35
+     },
+     "lte30": {
+      "households": 1313,
+      "owner_share": 0.1995,
+      "records": 34
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 10099,
+      "owner_share": 0.6538,
+      "records": 354
+     },
+     "31to50": {
+      "households": 2492,
+      "owner_share": 0.3254,
+      "records": 73
+     },
+     "51to80": {
+      "households": 4247,
+      "owner_share": 0.2498,
+      "records": 105
+     },
+     "81to100": {
+      "households": 2545,
+      "owner_share": 0.4035,
+      "records": 73
+     },
+     "lte30": {
+      "households": 3021,
+      "owner_share": 0.3062,
+      "records": 73
+     }
+    }
+   },
+   "median_family_income_2024": 122845,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.5602
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.256
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.1732
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.4555
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.1995
+    }
+   },
+   "pumas": [
+    "00200"
+   ]
+  },
+  "08039": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 21742,
+      "owner_share": 0.8628,
+      "records": 1902
+     },
+     "31to50": {
+      "households": 5158,
+      "owner_share": 0.6008,
+      "records": 498
+     },
+     "51to80": {
+      "households": 8512,
+      "owner_share": 0.6794,
+      "records": 814
+     },
+     "81to100": {
+      "households": 4581,
+      "owner_share": 0.7723,
+      "records": 452
+     },
+     "lte30": {
+      "households": 5979,
+      "owner_share": 0.5093,
+      "records": 597
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 3545,
+      "owner_share": 0.6776,
+      "records": 260
+     },
+     "31to50": {
+      "households": 1077,
+      "owner_share": 0.1634,
+      "records": 54
+     },
+     "51to80": {
+      "households": 1521,
+      "owner_share": 0.4188,
+      "records": 145
+     },
+     "81to100": {
+      "households": 864,
+      "owner_share": 0.588,
+      "records": 66
+     },
+     "lte30": {
+      "households": 1160,
+      "owner_share": 0.2241,
+      "records": 87
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 8188,
+      "owner_share": 0.7325,
+      "records": 588
+     },
+     "31to50": {
+      "households": 2139,
+      "owner_share": 0.2454,
+      "records": 134
+     },
+     "51to80": {
+      "households": 3199,
+      "owner_share": 0.4948,
+      "records": 286
+     },
+     "81to100": {
+      "households": 1765,
+      "owner_share": 0.6278,
+      "records": 149
+     },
+     "lte30": {
+      "households": 2491,
+      "owner_share": 0.2401,
+      "records": 184
+     }
+    }
+   },
+   "median_family_income_2024": 95459,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.6776
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.1634
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.4188
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.588
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.2241
+    }
+   },
+   "pumas": [
+    "01800"
+   ]
+  },
+  "08041": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 150921,
+      "owner_share": 0.802,
+      "records": 7073
+     },
+     "31to50": {
+      "households": 30373,
+      "owner_share": 0.4942,
+      "records": 1339
+     },
+     "51to80": {
+      "households": 56216,
+      "owner_share": 0.5546,
+      "records": 2388
+     },
+     "81to100": {
+      "households": 34543,
+      "owner_share": 0.6251,
+      "records": 1549
+     },
+     "lte30": {
+      "households": 29997,
+      "owner_share": 0.4478,
+      "records": 1346
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 37430,
+      "owner_share": 0.5672,
+      "records": 1498
+     },
+     "31to50": {
+      "households": 8680,
+      "owner_share": 0.2135,
+      "records": 299
+     },
+     "51to80": {
+      "households": 19472,
+      "owner_share": 0.2894,
+      "records": 676
+     },
+     "81to100": {
+      "households": 11696,
+      "owner_share": 0.3228,
+      "records": 413
+     },
+     "lte30": {
+      "households": 9342,
+      "owner_share": 0.1701,
+      "records": 330
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 74115,
+      "owner_share": 0.6663,
+      "records": 3063
+     },
+     "31to50": {
+      "households": 16056,
+      "owner_share": 0.2902,
+      "records": 608
+     },
+     "51to80": {
+      "households": 32641,
+      "owner_share": 0.3691,
+      "records": 1160
+     },
+     "81to100": {
+      "households": 19398,
+      "owner_share": 0.4455,
+      "records": 730
+     },
+     "lte30": {
+      "households": 15202,
+      "owner_share": 0.2487,
+      "records": 580
+     }
+    }
+   },
+   "median_family_income_2024": 107251,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.5672
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.2135
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.2894
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.3228
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.1701
+    }
+   },
+   "pumas": [
+    "02001",
+    "02002",
+    "02003",
+    "02004",
+    "02005",
+    "02006"
+   ]
+  },
+  "08043": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 23797,
+      "owner_share": 0.8673,
+      "records": 1175
+     },
+     "31to50": {
+      "households": 6382,
+      "owner_share": 0.7125,
+      "records": 332
+     },
+     "51to80": {
+      "households": 8288,
+      "owner_share": 0.7119,
+      "records": 440
+     },
+     "81to100": {
+      "households": 5080,
+      "owner_share": 0.8616,
+      "records": 257
+     },
+     "lte30": {
+      "households": 6790,
+      "owner_share": 0.5807,
+      "records": 376
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 4546,
+      "owner_share": 0.6513,
+      "records": 199
+     },
+     "31to50": {
+      "households": 637,
+      "owner_share": 0.4317,
+      "records": 35
+     },
+     "51to80": {
+      "households": 1714,
+      "owner_share": 0.3856,
+      "records": 70
+     },
+     "81to100": {
+      "households": 872,
+      "owner_share": 0.6915,
+      "records": 38
+     },
+     "lte30": {
+      "households": 1271,
+      "owner_share": 0.3769,
+      "records": 61
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 9466,
+      "owner_share": 0.7461,
+      "records": 458
+     },
+     "31to50": {
+      "households": 1917,
+      "owner_share": 0.4883,
+      "records": 96
+     },
+     "51to80": {
+      "households": 3317,
+      "owner_share": 0.5303,
+      "records": 146
+     },
+     "81to100": {
+      "households": 1923,
+      "owner_share": 0.7832,
+      "records": 83
+     },
+     "lte30": {
+      "households": 3048,
+      "owner_share": 0.4167,
+      "records": 133
+     }
+    }
+   },
+   "median_family_income_2024": 97601,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.6513
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.4317
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.3856
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.6915
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.3769
+    }
+   },
+   "pumas": [
+    "02101"
+   ]
+  },
+  "08045": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 20520,
+      "owner_share": 0.8269,
+      "records": 1066
+     },
+     "31to50": {
+      "households": 4798,
+      "owner_share": 0.5857,
+      "records": 206
+     },
+     "51to80": {
+      "households": 7674,
+      "owner_share": 0.6328,
+      "records": 345
+     },
+     "81to100": {
+      "households": 4774,
+      "owner_share": 0.7202,
+      "records": 221
+     },
+     "lte30": {
+      "households": 5115,
+      "owner_share": 0.5873,
+      "records": 237
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 4045,
+      "owner_share": 0.5837,
+      "records": 185
+     },
+     "31to50": {
+      "households": 1495,
+      "owner_share": 0.3117,
+      "records": 46
+     },
+     "51to80": {
+      "households": 1308,
+      "owner_share": 0.4358,
+      "records": 61
+     },
+     "81to100": {
+      "households": 1036,
+      "owner_share": 0.2741,
+      "records": 47
+     },
+     "lte30": {
+      "households": 1264,
+      "owner_share": 0.2555,
+      "records": 39
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 8823,
+      "owner_share": 0.6992,
+      "records": 428
+     },
+     "31to50": {
+      "households": 2312,
+      "owner_share": 0.4139,
+      "records": 84
+     },
+     "51to80": {
+      "households": 3508,
+      "owner_share": 0.5006,
+      "records": 146
+     },
+     "81to100": {
+      "households": 2327,
+      "owner_share": 0.5208,
+      "records": 94
+     },
+     "lte30": {
+      "households": 2597,
+      "owner_share": 0.3801,
+      "records": 90
+     }
+    }
+   },
+   "median_family_income_2024": 109982,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.5837
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.3117
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.4358
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.2741
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.2555
+    }
+   },
+   "pumas": [
+    "00100"
+   ]
+  },
+  "08047": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 22642,
+      "owner_share": 0.9423,
+      "records": 1348
+     },
+     "31to50": {
+      "households": 4690,
+      "owner_share": 0.755,
+      "records": 308
+     },
+     "51to80": {
+      "households": 8484,
+      "owner_share": 0.8488,
+      "records": 490
+     },
+     "81to100": {
+      "households": 4005,
+      "owner_share": 0.8417,
+      "records": 265
+     },
+     "lte30": {
+      "households": 6009,
+      "owner_share": 0.6752,
+      "records": 334
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 4032,
+      "owner_share": 0.813,
+      "records": 216
+     },
+     "31to50": {
+      "households": 749,
+      "owner_share": 0.2817,
+      "records": 40
+     },
+     "51to80": {
+      "households": 1299,
+      "owner_share": 0.4234,
+      "records": 62
+     },
+     "81to100": {
+      "households": 532,
+      "owner_share": 0.4455,
+      "records": 31
+     },
+     "lte30": {
+      "households": 1369,
+      "owner_share": 0.2885,
+      "records": 61
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 7902,
+      "owner_share": 0.8636,
+      "records": 457
+     },
+     "31to50": {
+      "households": 1422,
+      "owner_share": 0.4487,
+      "records": 83
+     },
+     "51to80": {
+      "households": 2472,
+      "owner_share": 0.5635,
+      "records": 137
+     },
+     "81to100": {
+      "households": 1285,
+      "owner_share": 0.6467,
+      "records": 77
+     },
+     "lte30": {
+      "households": 2053,
+      "owner_share": 0.3488,
+      "records": 96
+     }
+    }
+   },
+   "median_family_income_2024": 171082,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.813
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.2817
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.4234
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.4455
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.2885
+    }
+   },
+   "pumas": [
+    "00401"
+   ]
+  },
+  "08049": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 25318,
+      "owner_share": 0.8159,
+      "records": 899
+     },
+     "31to50": {
+      "households": 5205,
+      "owner_share": 0.4768,
+      "records": 165
+     },
+     "51to80": {
+      "households": 9336,
+      "owner_share": 0.5385,
+      "records": 271
+     },
+     "81to100": {
+      "households": 6013,
+      "owner_share": 0.6552,
+      "records": 189
+     },
+     "lte30": {
+      "households": 6078,
+      "owner_share": 0.5023,
+      "records": 184
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 4509,
+      "owner_share": 0.5602,
+      "records": 151
+     },
+     "31to50": {
+      "households": 1324,
+      "owner_share": 0.256,
+      "records": 39
+     },
+     "51to80": {
+      "households": 2246,
+      "owner_share": 0.1732,
+      "records": 51
+     },
+     "81to100": {
+      "households": 988,
+      "owner_share": 0.4555,
+      "records": 35
+     },
+     "lte30": {
+      "households": 1313,
+      "owner_share": 0.1995,
+      "records": 34
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 10099,
+      "owner_share": 0.6538,
+      "records": 354
+     },
+     "31to50": {
+      "households": 2492,
+      "owner_share": 0.3254,
+      "records": 73
+     },
+     "51to80": {
+      "households": 4247,
+      "owner_share": 0.2498,
+      "records": 105
+     },
+     "81to100": {
+      "households": 2545,
+      "owner_share": 0.4035,
+      "records": 73
+     },
+     "lte30": {
+      "households": 3021,
+      "owner_share": 0.3062,
+      "records": 73
+     }
+    }
+   },
+   "median_family_income_2024": 122845,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.5602
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.256
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.1732
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.4555
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.1995
+    }
+   },
+   "pumas": [
+    "00200"
+   ]
+  },
+  "08051": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 25057,
+      "owner_share": 0.8405,
+      "records": 1564
+     },
+     "31to50": {
+      "households": 6923,
+      "owner_share": 0.569,
+      "records": 337
+     },
+     "51to80": {
+      "households": 8870,
+      "owner_share": 0.6952,
+      "records": 522
+     },
+     "81to100": {
+      "households": 5377,
+      "owner_share": 0.7192,
+      "records": 317
+     },
+     "lte30": {
+      "households": 5998,
+      "owner_share": 0.5463,
+      "records": 354
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 5032,
+      "owner_share": 0.6347,
+      "records": 271
+     },
+     "31to50": {
+      "households": 1849,
+      "owner_share": 0.3386,
+      "records": 59
+     },
+     "51to80": {
+      "households": 1824,
+      "owner_share": 0.3662,
+      "records": 90
+     },
+     "81to100": {
+      "households": 1432,
+      "owner_share": 0.4951,
+      "records": 53
+     },
+     "lte30": {
+      "households": 1735,
+      "owner_share": 0.2559,
+      "records": 69
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 10828,
+      "owner_share": 0.7152,
+      "records": 617
+     },
+     "31to50": {
+      "households": 2907,
+      "owner_share": 0.4699,
+      "records": 114
+     },
+     "51to80": {
+      "households": 3638,
+      "owner_share": 0.4761,
+      "records": 191
+     },
+     "81to100": {
+      "households": 2536,
+      "owner_share": 0.5402,
+      "records": 107
+     },
+     "lte30": {
+      "households": 2693,
+      "owner_share": 0.3156,
+      "records": 128
+     }
+    }
+   },
+   "median_family_income_2024": 97754,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.6347
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.3386
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.3662
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.4951
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.2559
+    }
+   },
+   "pumas": [
+    "02200"
+   ]
+  },
+  "08053": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 25057,
+      "owner_share": 0.8405,
+      "records": 1564
+     },
+     "31to50": {
+      "households": 6923,
+      "owner_share": 0.569,
+      "records": 337
+     },
+     "51to80": {
+      "households": 8870,
+      "owner_share": 0.6952,
+      "records": 522
+     },
+     "81to100": {
+      "households": 5377,
+      "owner_share": 0.7192,
+      "records": 317
+     },
+     "lte30": {
+      "households": 5998,
+      "owner_share": 0.5463,
+      "records": 354
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 5032,
+      "owner_share": 0.6347,
+      "records": 271
+     },
+     "31to50": {
+      "households": 1849,
+      "owner_share": 0.3386,
+      "records": 59
+     },
+     "51to80": {
+      "households": 1824,
+      "owner_share": 0.3662,
+      "records": 90
+     },
+     "81to100": {
+      "households": 1432,
+      "owner_share": 0.4951,
+      "records": 53
+     },
+     "lte30": {
+      "households": 1735,
+      "owner_share": 0.2559,
+      "records": 69
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 10828,
+      "owner_share": 0.7152,
+      "records": 617
+     },
+     "31to50": {
+      "households": 2907,
+      "owner_share": 0.4699,
+      "records": 114
+     },
+     "51to80": {
+      "households": 3638,
+      "owner_share": 0.4761,
+      "records": 191
+     },
+     "81to100": {
+      "households": 2536,
+      "owner_share": 0.5402,
+      "records": 107
+     },
+     "lte30": {
+      "households": 2693,
+      "owner_share": 0.3156,
+      "records": 128
+     }
+    }
+   },
+   "median_family_income_2024": 97754,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.6347
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.3386
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.3662
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.4951
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.2559
+    }
+   },
+   "pumas": [
+    "02200"
+   ]
+  },
+  "08055": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 23797,
+      "owner_share": 0.8673,
+      "records": 1175
+     },
+     "31to50": {
+      "households": 6382,
+      "owner_share": 0.7125,
+      "records": 332
+     },
+     "51to80": {
+      "households": 8288,
+      "owner_share": 0.7119,
+      "records": 440
+     },
+     "81to100": {
+      "households": 5080,
+      "owner_share": 0.8616,
+      "records": 257
+     },
+     "lte30": {
+      "households": 6790,
+      "owner_share": 0.5807,
+      "records": 376
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 4546,
+      "owner_share": 0.6513,
+      "records": 199
+     },
+     "31to50": {
+      "households": 637,
+      "owner_share": 0.4317,
+      "records": 35
+     },
+     "51to80": {
+      "households": 1714,
+      "owner_share": 0.3856,
+      "records": 70
+     },
+     "81to100": {
+      "households": 872,
+      "owner_share": 0.6915,
+      "records": 38
+     },
+     "lte30": {
+      "households": 1271,
+      "owner_share": 0.3769,
+      "records": 61
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 9466,
+      "owner_share": 0.7461,
+      "records": 458
+     },
+     "31to50": {
+      "households": 1917,
+      "owner_share": 0.4883,
+      "records": 96
+     },
+     "51to80": {
+      "households": 3317,
+      "owner_share": 0.5303,
+      "records": 146
+     },
+     "81to100": {
+      "households": 1923,
+      "owner_share": 0.7832,
+      "records": 83
+     },
+     "lte30": {
+      "households": 3048,
+      "owner_share": 0.4167,
+      "records": 133
+     }
+    }
+   },
+   "median_family_income_2024": 97601,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.6513
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.4317
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.3856
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.6915
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.3769
+    }
+   },
+   "pumas": [
+    "02101"
+   ]
+  },
+  "08057": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 25318,
+      "owner_share": 0.8159,
+      "records": 899
+     },
+     "31to50": {
+      "households": 5205,
+      "owner_share": 0.4768,
+      "records": 165
+     },
+     "51to80": {
+      "households": 9336,
+      "owner_share": 0.5385,
+      "records": 271
+     },
+     "81to100": {
+      "households": 6013,
+      "owner_share": 0.6552,
+      "records": 189
+     },
+     "lte30": {
+      "households": 6078,
+      "owner_share": 0.5023,
+      "records": 184
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 4509,
+      "owner_share": 0.5602,
+      "records": 151
+     },
+     "31to50": {
+      "households": 1324,
+      "owner_share": 0.256,
+      "records": 39
+     },
+     "51to80": {
+      "households": 2246,
+      "owner_share": 0.1732,
+      "records": 51
+     },
+     "81to100": {
+      "households": 988,
+      "owner_share": 0.4555,
+      "records": 35
+     },
+     "lte30": {
+      "households": 1313,
+      "owner_share": 0.1995,
+      "records": 34
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 10099,
+      "owner_share": 0.6538,
+      "records": 354
+     },
+     "31to50": {
+      "households": 2492,
+      "owner_share": 0.3254,
+      "records": 73
+     },
+     "51to80": {
+      "households": 4247,
+      "owner_share": 0.2498,
+      "records": 105
+     },
+     "81to100": {
+      "households": 2545,
+      "owner_share": 0.4035,
+      "records": 73
+     },
+     "lte30": {
+      "households": 3021,
+      "owner_share": 0.3062,
+      "records": 73
+     }
+    }
+   },
+   "median_family_income_2024": 122845,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.5602
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.256
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.1732
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.4555
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.1995
+    }
+   },
+   "pumas": [
+    "00200"
+   ]
+  },
+  "08059": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 101114,
+      "owner_share": 0.8506,
+      "records": 5670
+     },
+     "31to50": {
+      "households": 23131,
+      "owner_share": 0.5252,
+      "records": 1187
+     },
+     "51to80": {
+      "households": 40539,
+      "owner_share": 0.5938,
+      "records": 2049
+     },
+     "81to100": {
+      "households": 24710,
+      "owner_share": 0.6896,
+      "records": 1318
+     },
+     "lte30": {
+      "households": 25220,
+      "owner_share": 0.4044,
+      "records": 1249
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 21893,
+      "owner_share": 0.5975,
+      "records": 1084
+     },
+     "31to50": {
+      "households": 5501,
+      "owner_share": 0.1512,
+      "records": 245
+     },
+     "51to80": {
+      "households": 10125,
+      "owner_share": 0.2239,
+      "records": 414
+     },
+     "81to100": {
+      "households": 4930,
+      "owner_share": 0.3292,
+      "records": 232
+     },
+     "lte30": {
+      "households": 6244,
+      "owner_share": 0.1294,
+      "records": 261
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 42744,
+      "owner_share": 0.7069,
+      "records": 2225
+     },
+     "31to50": {
+      "households": 9488,
+      "owner_share": 0.1955,
+      "records": 430
+     },
+     "51to80": {
+      "households": 17915,
+      "owner_share": 0.2901,
+      "records": 762
+     },
+     "81to100": {
+      "households": 10425,
+      "owner_share": 0.4154,
+      "records": 487
+     },
+     "lte30": {
+      "households": 11424,
+      "owner_share": 0.1664,
+      "records": 472
+     }
+    }
+   },
+   "median_family_income_2024": 135962,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.5975
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.1512
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.2239
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.3292
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.1294
+    }
+   },
+   "pumas": [
+    "00401",
+    "00701",
+    "00702",
+    "00703"
+   ]
+  },
+  "08061": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 21742,
+      "owner_share": 0.8628,
+      "records": 1902
+     },
+     "31to50": {
+      "households": 5158,
+      "owner_share": 0.6008,
+      "records": 498
+     },
+     "51to80": {
+      "households": 8512,
+      "owner_share": 0.6794,
+      "records": 814
+     },
+     "81to100": {
+      "households": 4581,
+      "owner_share": 0.7723,
+      "records": 452
+     },
+     "lte30": {
+      "households": 5979,
+      "owner_share": 0.5093,
+      "records": 597
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 3545,
+      "owner_share": 0.6776,
+      "records": 260
+     },
+     "31to50": {
+      "households": 1077,
+      "owner_share": 0.1634,
+      "records": 54
+     },
+     "51to80": {
+      "households": 1521,
+      "owner_share": 0.4188,
+      "records": 145
+     },
+     "81to100": {
+      "households": 864,
+      "owner_share": 0.588,
+      "records": 66
+     },
+     "lte30": {
+      "households": 1160,
+      "owner_share": 0.2241,
+      "records": 87
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 8188,
+      "owner_share": 0.7325,
+      "records": 588
+     },
+     "31to50": {
+      "households": 2139,
+      "owner_share": 0.2454,
+      "records": 134
+     },
+     "51to80": {
+      "households": 3199,
+      "owner_share": 0.4948,
+      "records": 286
+     },
+     "81to100": {
+      "households": 1765,
+      "owner_share": 0.6278,
+      "records": 149
+     },
+     "lte30": {
+      "households": 2491,
+      "owner_share": 0.2401,
+      "records": 184
+     }
+    }
+   },
+   "median_family_income_2024": 95459,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.6776
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.1634
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.4188
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.588
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.2241
+    }
+   },
+   "pumas": [
+    "01800"
+   ]
+  },
+  "08063": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 21742,
+      "owner_share": 0.8628,
+      "records": 1902
+     },
+     "31to50": {
+      "households": 5158,
+      "owner_share": 0.6008,
+      "records": 498
+     },
+     "51to80": {
+      "households": 8512,
+      "owner_share": 0.6794,
+      "records": 814
+     },
+     "81to100": {
+      "households": 4581,
+      "owner_share": 0.7723,
+      "records": 452
+     },
+     "lte30": {
+      "households": 5979,
+      "owner_share": 0.5093,
+      "records": 597
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 3545,
+      "owner_share": 0.6776,
+      "records": 260
+     },
+     "31to50": {
+      "households": 1077,
+      "owner_share": 0.1634,
+      "records": 54
+     },
+     "51to80": {
+      "households": 1521,
+      "owner_share": 0.4188,
+      "records": 145
+     },
+     "81to100": {
+      "households": 864,
+      "owner_share": 0.588,
+      "records": 66
+     },
+     "lte30": {
+      "households": 1160,
+      "owner_share": 0.2241,
+      "records": 87
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 8188,
+      "owner_share": 0.7325,
+      "records": 588
+     },
+     "31to50": {
+      "households": 2139,
+      "owner_share": 0.2454,
+      "records": 134
+     },
+     "51to80": {
+      "households": 3199,
+      "owner_share": 0.4948,
+      "records": 286
+     },
+     "81to100": {
+      "households": 1765,
+      "owner_share": 0.6278,
+      "records": 149
+     },
+     "lte30": {
+      "households": 2491,
+      "owner_share": 0.2401,
+      "records": 184
+     }
+    }
+   },
+   "median_family_income_2024": 95459,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.6776
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.1634
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.4188
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.588
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.2241
+    }
+   },
+   "pumas": [
+    "01800"
+   ]
+  },
+  "08065": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 23797,
+      "owner_share": 0.8673,
+      "records": 1175
+     },
+     "31to50": {
+      "households": 6382,
+      "owner_share": 0.7125,
+      "records": 332
+     },
+     "51to80": {
+      "households": 8288,
+      "owner_share": 0.7119,
+      "records": 440
+     },
+     "81to100": {
+      "households": 5080,
+      "owner_share": 0.8616,
+      "records": 257
+     },
+     "lte30": {
+      "households": 6790,
+      "owner_share": 0.5807,
+      "records": 376
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 4546,
+      "owner_share": 0.6513,
+      "records": 199
+     },
+     "31to50": {
+      "households": 637,
+      "owner_share": 0.4317,
+      "records": 35
+     },
+     "51to80": {
+      "households": 1714,
+      "owner_share": 0.3856,
+      "records": 70
+     },
+     "81to100": {
+      "households": 872,
+      "owner_share": 0.6915,
+      "records": 38
+     },
+     "lte30": {
+      "households": 1271,
+      "owner_share": 0.3769,
+      "records": 61
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 9466,
+      "owner_share": 0.7461,
+      "records": 458
+     },
+     "31to50": {
+      "households": 1917,
+      "owner_share": 0.4883,
+      "records": 96
+     },
+     "51to80": {
+      "households": 3317,
+      "owner_share": 0.5303,
+      "records": 146
+     },
+     "81to100": {
+      "households": 1923,
+      "owner_share": 0.7832,
+      "records": 83
+     },
+     "lte30": {
+      "households": 3048,
+      "owner_share": 0.4167,
+      "records": 133
+     }
+    }
+   },
+   "median_family_income_2024": 97601,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.6513
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.4317
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.3856
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.6915
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.3769
+    }
+   },
+   "pumas": [
+    "02101"
+   ]
+  },
+  "08067": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 25057,
+      "owner_share": 0.8405,
+      "records": 1564
+     },
+     "31to50": {
+      "households": 6923,
+      "owner_share": 0.569,
+      "records": 337
+     },
+     "51to80": {
+      "households": 8870,
+      "owner_share": 0.6952,
+      "records": 522
+     },
+     "81to100": {
+      "households": 5377,
+      "owner_share": 0.7192,
+      "records": 317
+     },
+     "lte30": {
+      "households": 5998,
+      "owner_share": 0.5463,
+      "records": 354
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 5032,
+      "owner_share": 0.6347,
+      "records": 271
+     },
+     "31to50": {
+      "households": 1849,
+      "owner_share": 0.3386,
+      "records": 59
+     },
+     "51to80": {
+      "households": 1824,
+      "owner_share": 0.3662,
+      "records": 90
+     },
+     "81to100": {
+      "households": 1432,
+      "owner_share": 0.4951,
+      "records": 53
+     },
+     "lte30": {
+      "households": 1735,
+      "owner_share": 0.2559,
+      "records": 69
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 10828,
+      "owner_share": 0.7152,
+      "records": 617
+     },
+     "31to50": {
+      "households": 2907,
+      "owner_share": 0.4699,
+      "records": 114
+     },
+     "51to80": {
+      "households": 3638,
+      "owner_share": 0.4761,
+      "records": 191
+     },
+     "81to100": {
+      "households": 2536,
+      "owner_share": 0.5402,
+      "records": 107
+     },
+     "lte30": {
+      "households": 2693,
+      "owner_share": 0.3156,
+      "records": 128
+     }
+    }
+   },
+   "median_family_income_2024": 97754,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.6347
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.3386
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.3662
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.4951
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.2559
+    }
+   },
+   "pumas": [
+    "02200"
+   ]
+  },
+  "08069": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 71269,
+      "owner_share": 0.7995,
+      "records": 3497
+     },
+     "31to50": {
+      "households": 18248,
+      "owner_share": 0.4717,
+      "records": 790
+     },
+     "51to80": {
+      "households": 27659,
+      "owner_share": 0.5364,
+      "records": 1295
+     },
+     "81to100": {
+      "households": 17074,
+      "owner_share": 0.6346,
+      "records": 766
+     },
+     "lte30": {
+      "households": 19982,
+      "owner_share": 0.3549,
+      "records": 862
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 18003,
+      "owner_share": 0.5562,
+      "records": 716
+     },
+     "31to50": {
+      "households": 6828,
+      "owner_share": 0.1579,
+      "records": 228
+     },
+     "51to80": {
+      "households": 9040,
+      "owner_share": 0.1989,
+      "records": 342
+     },
+     "81to100": {
+      "households": 4440,
+      "owner_share": 0.3279,
+      "records": 176
+     },
+     "lte30": {
+      "households": 8461,
+      "owner_share": 0.1177,
+      "records": 285
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 33881,
+      "owner_share": 0.6486,
+      "records": 1432
+     },
+     "31to50": {
+      "households": 10214,
+      "owner_share": 0.2224,
+      "records": 361
+     },
+     "51to80": {
+      "households": 14614,
+      "owner_share": 0.2995,
+      "records": 585
+     },
+     "81to100": {
+      "households": 8692,
+      "owner_share": 0.4283,
+      "records": 341
+     },
+     "lte30": {
+      "households": 11929,
+      "owner_share": 0.1806,
+      "records": 438
+     }
+    }
+   },
+   "median_family_income_2024": 122069,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.5562
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.1579
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.1989
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.3279
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.1177
+    }
+   },
+   "pumas": [
+    "00301",
+    "00302",
+    "00303"
+   ]
+  },
+  "08071": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 19734,
+      "owner_share": 0.7976,
+      "records": 1613
+     },
+     "31to50": {
+      "households": 5001,
+      "owner_share": 0.5637,
+      "records": 411
+     },
+     "51to80": {
+      "households": 6914,
+      "owner_share": 0.6644,
+      "records": 590
+     },
+     "81to100": {
+      "households": 4181,
+      "owner_share": 0.6905,
+      "records": 323
+     },
+     "lte30": {
+      "households": 6909,
+      "owner_share": 0.4999,
+      "records": 488
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 3199,
+      "owner_share": 0.5689,
+      "records": 203
+     },
+     "31to50": {
+      "households": 679,
+      "owner_share": 0.0869,
+      "records": 45
+     },
+     "51to80": {
+      "households": 1234,
+      "owner_share": 0.2374,
+      "records": 82
+     },
+     "81to100": {
+      "households": 903,
+      "owner_share": 0.196,
+      "records": 50
+     },
+     "lte30": {
+      "households": 1773,
+      "owner_share": 0.1839,
+      "records": 89
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 6804,
+      "owner_share": 0.6208,
+      "records": 457
+     },
+     "31to50": {
+      "households": 1455,
+      "owner_share": 0.1869,
+      "records": 108
+     },
+     "51to80": {
+      "households": 2560,
+      "owner_share": 0.3914,
+      "records": 189
+     },
+     "81to100": {
+      "households": 1586,
+      "owner_share": 0.3569,
+      "records": 91
+     },
+     "lte30": {
+      "households": 3017,
+      "owner_share": 0.2466,
+      "records": 180
+     }
+    }
+   },
+   "median_family_income_2024": 73932,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.5689
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.0869
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.2374
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.196
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.1839
+    }
+   },
+   "pumas": [
+    "01900"
+   ]
+  },
+  "08073": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 21742,
+      "owner_share": 0.8628,
+      "records": 1902
+     },
+     "31to50": {
+      "households": 5158,
+      "owner_share": 0.6008,
+      "records": 498
+     },
+     "51to80": {
+      "households": 8512,
+      "owner_share": 0.6794,
+      "records": 814
+     },
+     "81to100": {
+      "households": 4581,
+      "owner_share": 0.7723,
+      "records": 452
+     },
+     "lte30": {
+      "households": 5979,
+      "owner_share": 0.5093,
+      "records": 597
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 3545,
+      "owner_share": 0.6776,
+      "records": 260
+     },
+     "31to50": {
+      "households": 1077,
+      "owner_share": 0.1634,
+      "records": 54
+     },
+     "51to80": {
+      "households": 1521,
+      "owner_share": 0.4188,
+      "records": 145
+     },
+     "81to100": {
+      "households": 864,
+      "owner_share": 0.588,
+      "records": 66
+     },
+     "lte30": {
+      "households": 1160,
+      "owner_share": 0.2241,
+      "records": 87
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 8188,
+      "owner_share": 0.7325,
+      "records": 588
+     },
+     "31to50": {
+      "households": 2139,
+      "owner_share": 0.2454,
+      "records": 134
+     },
+     "51to80": {
+      "households": 3199,
+      "owner_share": 0.4948,
+      "records": 286
+     },
+     "81to100": {
+      "households": 1765,
+      "owner_share": 0.6278,
+      "records": 149
+     },
+     "lte30": {
+      "households": 2491,
+      "owner_share": 0.2401,
+      "records": 184
+     }
+    }
+   },
+   "median_family_income_2024": 95459,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.6776
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.1634
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.4188
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.588
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.2241
+    }
+   },
+   "pumas": [
+    "01800"
+   ]
+  },
+  "08075": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 21742,
+      "owner_share": 0.8628,
+      "records": 1902
+     },
+     "31to50": {
+      "households": 5158,
+      "owner_share": 0.6008,
+      "records": 498
+     },
+     "51to80": {
+      "households": 8512,
+      "owner_share": 0.6794,
+      "records": 814
+     },
+     "81to100": {
+      "households": 4581,
+      "owner_share": 0.7723,
+      "records": 452
+     },
+     "lte30": {
+      "households": 5979,
+      "owner_share": 0.5093,
+      "records": 597
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 3545,
+      "owner_share": 0.6776,
+      "records": 260
+     },
+     "31to50": {
+      "households": 1077,
+      "owner_share": 0.1634,
+      "records": 54
+     },
+     "51to80": {
+      "households": 1521,
+      "owner_share": 0.4188,
+      "records": 145
+     },
+     "81to100": {
+      "households": 864,
+      "owner_share": 0.588,
+      "records": 66
+     },
+     "lte30": {
+      "households": 1160,
+      "owner_share": 0.2241,
+      "records": 87
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 8188,
+      "owner_share": 0.7325,
+      "records": 588
+     },
+     "31to50": {
+      "households": 2139,
+      "owner_share": 0.2454,
+      "records": 134
+     },
+     "51to80": {
+      "households": 3199,
+      "owner_share": 0.4948,
+      "records": 286
+     },
+     "81to100": {
+      "households": 1765,
+      "owner_share": 0.6278,
+      "records": 149
+     },
+     "lte30": {
+      "households": 2491,
+      "owner_share": 0.2401,
+      "records": 184
+     }
+    }
+   },
+   "median_family_income_2024": 95459,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.6776
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.1634
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.4188
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.588
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.2241
+    }
+   },
+   "pumas": [
+    "01800"
+   ]
+  },
+  "08077": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 28329,
+      "owner_share": 0.8407,
+      "records": 1255
+     },
+     "31to50": {
+      "households": 6891,
+      "owner_share": 0.4973,
+      "records": 274
+     },
+     "51to80": {
+      "households": 9674,
+      "owner_share": 0.6425,
+      "records": 460
+     },
+     "81to100": {
+      "households": 7537,
+      "owner_share": 0.6629,
+      "records": 289
+     },
+     "lte30": {
+      "households": 6894,
+      "owner_share": 0.51,
+      "records": 305
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 6632,
+      "owner_share": 0.6663,
+      "records": 258
+     },
+     "31to50": {
+      "households": 1685,
+      "owner_share": 0.2374,
+      "records": 64
+     },
+     "51to80": {
+      "households": 2398,
+      "owner_share": 0.3353,
+      "records": 99
+     },
+     "81to100": {
+      "households": 1865,
+      "owner_share": 0.3534,
+      "records": 61
+     },
+     "lte30": {
+      "households": 1850,
+      "owner_share": 0.2427,
+      "records": 78
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 12882,
+      "owner_share": 0.7356,
+      "records": 526
+     },
+     "31to50": {
+      "households": 3186,
+      "owner_share": 0.3173,
+      "records": 125
+     },
+     "51to80": {
+      "households": 4538,
+      "owner_share": 0.4934,
+      "records": 199
+     },
+     "81to100": {
+      "households": 3857,
+      "owner_share": 0.5056,
+      "records": 132
+     },
+     "lte30": {
+      "households": 3266,
+      "owner_share": 0.3319,
+      "records": 138
+     }
+    }
+   },
+   "median_family_income_2024": 89375,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.6663
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.2374
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.3353
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.3534
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.2427
+    }
+   },
+   "pumas": [
+    "02501"
+   ]
+  },
+  "08079": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 19734,
+      "owner_share": 0.7976,
+      "records": 1613
+     },
+     "31to50": {
+      "households": 5001,
+      "owner_share": 0.5637,
+      "records": 411
+     },
+     "51to80": {
+      "households": 6914,
+      "owner_share": 0.6644,
+      "records": 590
+     },
+     "81to100": {
+      "households": 4181,
+      "owner_share": 0.6905,
+      "records": 323
+     },
+     "lte30": {
+      "households": 6909,
+      "owner_share": 0.4999,
+      "records": 488
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 3199,
+      "owner_share": 0.5689,
+      "records": 203
+     },
+     "31to50": {
+      "households": 679,
+      "owner_share": 0.0869,
+      "records": 45
+     },
+     "51to80": {
+      "households": 1234,
+      "owner_share": 0.2374,
+      "records": 82
+     },
+     "81to100": {
+      "households": 903,
+      "owner_share": 0.196,
+      "records": 50
+     },
+     "lte30": {
+      "households": 1773,
+      "owner_share": 0.1839,
+      "records": 89
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 6804,
+      "owner_share": 0.6208,
+      "records": 457
+     },
+     "31to50": {
+      "households": 1455,
+      "owner_share": 0.1869,
+      "records": 108
+     },
+     "51to80": {
+      "households": 2560,
+      "owner_share": 0.3914,
+      "records": 189
+     },
+     "81to100": {
+      "households": 1586,
+      "owner_share": 0.3569,
+      "records": 91
+     },
+     "lte30": {
+      "households": 3017,
+      "owner_share": 0.2466,
+      "records": 180
+     }
+    }
+   },
+   "median_family_income_2024": 73932,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.5689
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.0869
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.2374
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.196
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.1839
+    }
+   },
+   "pumas": [
+    "01900"
+   ]
+  },
+  "08081": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 20520,
+      "owner_share": 0.8269,
+      "records": 1066
+     },
+     "31to50": {
+      "households": 4798,
+      "owner_share": 0.5857,
+      "records": 206
+     },
+     "51to80": {
+      "households": 7674,
+      "owner_share": 0.6328,
+      "records": 345
+     },
+     "81to100": {
+      "households": 4774,
+      "owner_share": 0.7202,
+      "records": 221
+     },
+     "lte30": {
+      "households": 5115,
+      "owner_share": 0.5873,
+      "records": 237
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 4045,
+      "owner_share": 0.5837,
+      "records": 185
+     },
+     "31to50": {
+      "households": 1495,
+      "owner_share": 0.3117,
+      "records": 46
+     },
+     "51to80": {
+      "households": 1308,
+      "owner_share": 0.4358,
+      "records": 61
+     },
+     "81to100": {
+      "households": 1036,
+      "owner_share": 0.2741,
+      "records": 47
+     },
+     "lte30": {
+      "households": 1264,
+      "owner_share": 0.2555,
+      "records": 39
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 8823,
+      "owner_share": 0.6992,
+      "records": 428
+     },
+     "31to50": {
+      "households": 2312,
+      "owner_share": 0.4139,
+      "records": 84
+     },
+     "51to80": {
+      "households": 3508,
+      "owner_share": 0.5006,
+      "records": 146
+     },
+     "81to100": {
+      "households": 2327,
+      "owner_share": 0.5208,
+      "records": 94
+     },
+     "lte30": {
+      "households": 2597,
+      "owner_share": 0.3801,
+      "records": 90
+     }
+    }
+   },
+   "median_family_income_2024": 109982,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.5837
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.3117
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.4358
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.2741
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.2555
+    }
+   },
+   "pumas": [
+    "00100"
+   ]
+  },
+  "08083": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 25057,
+      "owner_share": 0.8405,
+      "records": 1564
+     },
+     "31to50": {
+      "households": 6923,
+      "owner_share": 0.569,
+      "records": 337
+     },
+     "51to80": {
+      "households": 8870,
+      "owner_share": 0.6952,
+      "records": 522
+     },
+     "81to100": {
+      "households": 5377,
+      "owner_share": 0.7192,
+      "records": 317
+     },
+     "lte30": {
+      "households": 5998,
+      "owner_share": 0.5463,
+      "records": 354
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 5032,
+      "owner_share": 0.6347,
+      "records": 271
+     },
+     "31to50": {
+      "households": 1849,
+      "owner_share": 0.3386,
+      "records": 59
+     },
+     "51to80": {
+      "households": 1824,
+      "owner_share": 0.3662,
+      "records": 90
+     },
+     "81to100": {
+      "households": 1432,
+      "owner_share": 0.4951,
+      "records": 53
+     },
+     "lte30": {
+      "households": 1735,
+      "owner_share": 0.2559,
+      "records": 69
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 10828,
+      "owner_share": 0.7152,
+      "records": 617
+     },
+     "31to50": {
+      "households": 2907,
+      "owner_share": 0.4699,
+      "records": 114
+     },
+     "51to80": {
+      "households": 3638,
+      "owner_share": 0.4761,
+      "records": 191
+     },
+     "81to100": {
+      "households": 2536,
+      "owner_share": 0.5402,
+      "records": 107
+     },
+     "lte30": {
+      "households": 2693,
+      "owner_share": 0.3156,
+      "records": 128
+     }
+    }
+   },
+   "median_family_income_2024": 97754,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.6347
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.3386
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.3662
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.4951
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.2559
+    }
+   },
+   "pumas": [
+    "02200"
+   ]
+  },
+  "08085": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 21380,
+      "owner_share": 0.8582,
+      "records": 1232
+     },
+     "31to50": {
+      "households": 6210,
+      "owner_share": 0.6934,
+      "records": 335
+     },
+     "51to80": {
+      "households": 7435,
+      "owner_share": 0.7037,
+      "records": 456
+     },
+     "81to100": {
+      "households": 4535,
+      "owner_share": 0.7484,
+      "records": 272
+     },
+     "lte30": {
+      "households": 5200,
+      "owner_share": 0.5788,
+      "records": 285
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 3081,
+      "owner_share": 0.6365,
+      "records": 175
+     },
+     "31to50": {
+      "households": 753,
+      "owner_share": 0.4728,
+      "records": 45
+     },
+     "51to80": {
+      "households": 1606,
+      "owner_share": 0.3294,
+      "records": 83
+     },
+     "81to100": {
+      "households": 873,
+      "owner_share": 0.504,
+      "records": 42
+     },
+     "lte30": {
+      "households": 1024,
+      "owner_share": 0.4023,
+      "records": 55
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 7984,
+      "owner_share": 0.7146,
+      "records": 453
+     },
+     "31to50": {
+      "households": 1940,
+      "owner_share": 0.3912,
+      "records": 106
+     },
+     "51to80": {
+      "households": 3196,
+      "owner_share": 0.5194,
+      "records": 182
+     },
+     "81to100": {
+      "households": 1841,
+      "owner_share": 0.6013,
+      "records": 104
+     },
+     "lte30": {
+      "households": 2102,
+      "owner_share": 0.3944,
+      "records": 112
+     }
+    }
+   },
+   "median_family_income_2024": 89375,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.6365
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.4728
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.3294
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.504
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.4023
+    }
+   },
+   "pumas": [
+    "02401"
+   ]
+  },
+  "08087": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 21742,
+      "owner_share": 0.8628,
+      "records": 1902
+     },
+     "31to50": {
+      "households": 5158,
+      "owner_share": 0.6008,
+      "records": 498
+     },
+     "51to80": {
+      "households": 8512,
+      "owner_share": 0.6794,
+      "records": 814
+     },
+     "81to100": {
+      "households": 4581,
+      "owner_share": 0.7723,
+      "records": 452
+     },
+     "lte30": {
+      "households": 5979,
+      "owner_share": 0.5093,
+      "records": 597
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 3545,
+      "owner_share": 0.6776,
+      "records": 260
+     },
+     "31to50": {
+      "households": 1077,
+      "owner_share": 0.1634,
+      "records": 54
+     },
+     "51to80": {
+      "households": 1521,
+      "owner_share": 0.4188,
+      "records": 145
+     },
+     "81to100": {
+      "households": 864,
+      "owner_share": 0.588,
+      "records": 66
+     },
+     "lte30": {
+      "households": 1160,
+      "owner_share": 0.2241,
+      "records": 87
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 8188,
+      "owner_share": 0.7325,
+      "records": 588
+     },
+     "31to50": {
+      "households": 2139,
+      "owner_share": 0.2454,
+      "records": 134
+     },
+     "51to80": {
+      "households": 3199,
+      "owner_share": 0.4948,
+      "records": 286
+     },
+     "81to100": {
+      "households": 1765,
+      "owner_share": 0.6278,
+      "records": 149
+     },
+     "lte30": {
+      "households": 2491,
+      "owner_share": 0.2401,
+      "records": 184
+     }
+    }
+   },
+   "median_family_income_2024": 95459,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.6776
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.1634
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.4188
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.588
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.2241
+    }
+   },
+   "pumas": [
+    "01800"
+   ]
+  },
+  "08089": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 19734,
+      "owner_share": 0.7976,
+      "records": 1613
+     },
+     "31to50": {
+      "households": 5001,
+      "owner_share": 0.5637,
+      "records": 411
+     },
+     "51to80": {
+      "households": 6914,
+      "owner_share": 0.6644,
+      "records": 590
+     },
+     "81to100": {
+      "households": 4181,
+      "owner_share": 0.6905,
+      "records": 323
+     },
+     "lte30": {
+      "households": 6909,
+      "owner_share": 0.4999,
+      "records": 488
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 3199,
+      "owner_share": 0.5689,
+      "records": 203
+     },
+     "31to50": {
+      "households": 679,
+      "owner_share": 0.0869,
+      "records": 45
+     },
+     "51to80": {
+      "households": 1234,
+      "owner_share": 0.2374,
+      "records": 82
+     },
+     "81to100": {
+      "households": 903,
+      "owner_share": 0.196,
+      "records": 50
+     },
+     "lte30": {
+      "households": 1773,
+      "owner_share": 0.1839,
+      "records": 89
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 6804,
+      "owner_share": 0.6208,
+      "records": 457
+     },
+     "31to50": {
+      "households": 1455,
+      "owner_share": 0.1869,
+      "records": 108
+     },
+     "51to80": {
+      "households": 2560,
+      "owner_share": 0.3914,
+      "records": 189
+     },
+     "81to100": {
+      "households": 1586,
+      "owner_share": 0.3569,
+      "records": 91
+     },
+     "lte30": {
+      "households": 3017,
+      "owner_share": 0.2466,
+      "records": 180
+     }
+    }
+   },
+   "median_family_income_2024": 73932,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.5689
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.0869
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.2374
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.196
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.1839
+    }
+   },
+   "pumas": [
+    "01900"
+   ]
+  },
+  "08091": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 21380,
+      "owner_share": 0.8582,
+      "records": 1232
+     },
+     "31to50": {
+      "households": 6210,
+      "owner_share": 0.6934,
+      "records": 335
+     },
+     "51to80": {
+      "households": 7435,
+      "owner_share": 0.7037,
+      "records": 456
+     },
+     "81to100": {
+      "households": 4535,
+      "owner_share": 0.7484,
+      "records": 272
+     },
+     "lte30": {
+      "households": 5200,
+      "owner_share": 0.5788,
+      "records": 285
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 3081,
+      "owner_share": 0.6365,
+      "records": 175
+     },
+     "31to50": {
+      "households": 753,
+      "owner_share": 0.4728,
+      "records": 45
+     },
+     "51to80": {
+      "households": 1606,
+      "owner_share": 0.3294,
+      "records": 83
+     },
+     "81to100": {
+      "households": 873,
+      "owner_share": 0.504,
+      "records": 42
+     },
+     "lte30": {
+      "households": 1024,
+      "owner_share": 0.4023,
+      "records": 55
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 7984,
+      "owner_share": 0.7146,
+      "records": 453
+     },
+     "31to50": {
+      "households": 1940,
+      "owner_share": 0.3912,
+      "records": 106
+     },
+     "51to80": {
+      "households": 3196,
+      "owner_share": 0.5194,
+      "records": 182
+     },
+     "81to100": {
+      "households": 1841,
+      "owner_share": 0.6013,
+      "records": 104
+     },
+     "lte30": {
+      "households": 2102,
+      "owner_share": 0.3944,
+      "records": 112
+     }
+    }
+   },
+   "median_family_income_2024": 89375,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.6365
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.4728
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.3294
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.504
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.4023
+    }
+   },
+   "pumas": [
+    "02401"
+   ]
+  },
+  "08093": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 23797,
+      "owner_share": 0.8673,
+      "records": 1175
+     },
+     "31to50": {
+      "households": 6382,
+      "owner_share": 0.7125,
+      "records": 332
+     },
+     "51to80": {
+      "households": 8288,
+      "owner_share": 0.7119,
+      "records": 440
+     },
+     "81to100": {
+      "households": 5080,
+      "owner_share": 0.8616,
+      "records": 257
+     },
+     "lte30": {
+      "households": 6790,
+      "owner_share": 0.5807,
+      "records": 376
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 4546,
+      "owner_share": 0.6513,
+      "records": 199
+     },
+     "31to50": {
+      "households": 637,
+      "owner_share": 0.4317,
+      "records": 35
+     },
+     "51to80": {
+      "households": 1714,
+      "owner_share": 0.3856,
+      "records": 70
+     },
+     "81to100": {
+      "households": 872,
+      "owner_share": 0.6915,
+      "records": 38
+     },
+     "lte30": {
+      "households": 1271,
+      "owner_share": 0.3769,
+      "records": 61
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 9466,
+      "owner_share": 0.7461,
+      "records": 458
+     },
+     "31to50": {
+      "households": 1917,
+      "owner_share": 0.4883,
+      "records": 96
+     },
+     "51to80": {
+      "households": 3317,
+      "owner_share": 0.5303,
+      "records": 146
+     },
+     "81to100": {
+      "households": 1923,
+      "owner_share": 0.7832,
+      "records": 83
+     },
+     "lte30": {
+      "households": 3048,
+      "owner_share": 0.4167,
+      "records": 133
+     }
+    }
+   },
+   "median_family_income_2024": 97601,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.6513
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.4317
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.3856
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.6915
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.3769
+    }
+   },
+   "pumas": [
+    "02101"
+   ]
+  },
+  "08095": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 21742,
+      "owner_share": 0.8628,
+      "records": 1902
+     },
+     "31to50": {
+      "households": 5158,
+      "owner_share": 0.6008,
+      "records": 498
+     },
+     "51to80": {
+      "households": 8512,
+      "owner_share": 0.6794,
+      "records": 814
+     },
+     "81to100": {
+      "households": 4581,
+      "owner_share": 0.7723,
+      "records": 452
+     },
+     "lte30": {
+      "households": 5979,
+      "owner_share": 0.5093,
+      "records": 597
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 3545,
+      "owner_share": 0.6776,
+      "records": 260
+     },
+     "31to50": {
+      "households": 1077,
+      "owner_share": 0.1634,
+      "records": 54
+     },
+     "51to80": {
+      "households": 1521,
+      "owner_share": 0.4188,
+      "records": 145
+     },
+     "81to100": {
+      "households": 864,
+      "owner_share": 0.588,
+      "records": 66
+     },
+     "lte30": {
+      "households": 1160,
+      "owner_share": 0.2241,
+      "records": 87
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 8188,
+      "owner_share": 0.7325,
+      "records": 588
+     },
+     "31to50": {
+      "households": 2139,
+      "owner_share": 0.2454,
+      "records": 134
+     },
+     "51to80": {
+      "households": 3199,
+      "owner_share": 0.4948,
+      "records": 286
+     },
+     "81to100": {
+      "households": 1765,
+      "owner_share": 0.6278,
+      "records": 149
+     },
+     "lte30": {
+      "households": 2491,
+      "owner_share": 0.2401,
+      "records": 184
+     }
+    }
+   },
+   "median_family_income_2024": 95459,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.6776
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.1634
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.4188
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.588
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.2241
+    }
+   },
+   "pumas": [
+    "01800"
+   ]
+  },
+  "08097": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 25318,
+      "owner_share": 0.8159,
+      "records": 899
+     },
+     "31to50": {
+      "households": 5205,
+      "owner_share": 0.4768,
+      "records": 165
+     },
+     "51to80": {
+      "households": 9336,
+      "owner_share": 0.5385,
+      "records": 271
+     },
+     "81to100": {
+      "households": 6013,
+      "owner_share": 0.6552,
+      "records": 189
+     },
+     "lte30": {
+      "households": 6078,
+      "owner_share": 0.5023,
+      "records": 184
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 4509,
+      "owner_share": 0.5602,
+      "records": 151
+     },
+     "31to50": {
+      "households": 1324,
+      "owner_share": 0.256,
+      "records": 39
+     },
+     "51to80": {
+      "households": 2246,
+      "owner_share": 0.1732,
+      "records": 51
+     },
+     "81to100": {
+      "households": 988,
+      "owner_share": 0.4555,
+      "records": 35
+     },
+     "lte30": {
+      "households": 1313,
+      "owner_share": 0.1995,
+      "records": 34
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 10099,
+      "owner_share": 0.6538,
+      "records": 354
+     },
+     "31to50": {
+      "households": 2492,
+      "owner_share": 0.3254,
+      "records": 73
+     },
+     "51to80": {
+      "households": 4247,
+      "owner_share": 0.2498,
+      "records": 105
+     },
+     "81to100": {
+      "households": 2545,
+      "owner_share": 0.4035,
+      "records": 73
+     },
+     "lte30": {
+      "households": 3021,
+      "owner_share": 0.3062,
+      "records": 73
+     }
+    }
+   },
+   "median_family_income_2024": 122845,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.5602
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.256
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.1732
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.4555
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.1995
+    }
+   },
+   "pumas": [
+    "00200"
+   ]
+  },
+  "08099": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 19734,
+      "owner_share": 0.7976,
+      "records": 1613
+     },
+     "31to50": {
+      "households": 5001,
+      "owner_share": 0.5637,
+      "records": 411
+     },
+     "51to80": {
+      "households": 6914,
+      "owner_share": 0.6644,
+      "records": 590
+     },
+     "81to100": {
+      "households": 4181,
+      "owner_share": 0.6905,
+      "records": 323
+     },
+     "lte30": {
+      "households": 6909,
+      "owner_share": 0.4999,
+      "records": 488
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 3199,
+      "owner_share": 0.5689,
+      "records": 203
+     },
+     "31to50": {
+      "households": 679,
+      "owner_share": 0.0869,
+      "records": 45
+     },
+     "51to80": {
+      "households": 1234,
+      "owner_share": 0.2374,
+      "records": 82
+     },
+     "81to100": {
+      "households": 903,
+      "owner_share": 0.196,
+      "records": 50
+     },
+     "lte30": {
+      "households": 1773,
+      "owner_share": 0.1839,
+      "records": 89
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 6804,
+      "owner_share": 0.6208,
+      "records": 457
+     },
+     "31to50": {
+      "households": 1455,
+      "owner_share": 0.1869,
+      "records": 108
+     },
+     "51to80": {
+      "households": 2560,
+      "owner_share": 0.3914,
+      "records": 189
+     },
+     "81to100": {
+      "households": 1586,
+      "owner_share": 0.3569,
+      "records": 91
+     },
+     "lte30": {
+      "households": 3017,
+      "owner_share": 0.2466,
+      "records": 180
+     }
+    }
+   },
+   "median_family_income_2024": 73932,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.5689
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.0869
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.2374
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.196
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.1839
+    }
+   },
+   "pumas": [
+    "01900"
+   ]
+  },
+  "08101": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 30128,
+      "owner_share": 0.8309,
+      "records": 1724
+     },
+     "31to50": {
+      "households": 6729,
+      "owner_share": 0.5167,
+      "records": 368
+     },
+     "51to80": {
+      "households": 11078,
+      "owner_share": 0.6044,
+      "records": 590
+     },
+     "81to100": {
+      "households": 6877,
+      "owner_share": 0.6904,
+      "records": 361
+     },
+     "lte30": {
+      "households": 8994,
+      "owner_share": 0.3827,
+      "records": 450
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 4552,
+      "owner_share": 0.621,
+      "records": 241
+     },
+     "31to50": {
+      "households": 1455,
+      "owner_share": 0.2069,
+      "records": 73
+     },
+     "51to80": {
+      "households": 2112,
+      "owner_share": 0.3546,
+      "records": 91
+     },
+     "81to100": {
+      "households": 1547,
+      "owner_share": 0.4299,
+      "records": 73
+     },
+     "lte30": {
+      "households": 1936,
+      "owner_share": 0.2288,
+      "records": 84
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 11561,
+      "owner_share": 0.7127,
+      "records": 583
+     },
+     "31to50": {
+      "households": 2826,
+      "owner_share": 0.2873,
+      "records": 140
+     },
+     "51to80": {
+      "households": 4685,
+      "owner_share": 0.4143,
+      "records": 218
+     },
+     "81to100": {
+      "households": 2972,
+      "owner_share": 0.4899,
+      "records": 139
+     },
+     "lte30": {
+      "households": 4040,
+      "owner_share": 0.2097,
+      "records": 172
+     }
+    }
+   },
+   "median_family_income_2024": 81220,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.621
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.2069
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.3546
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.4299
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.2288
+    }
+   },
+   "pumas": [
+    "02301"
+   ]
+  },
+  "08103": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 20520,
+      "owner_share": 0.8269,
+      "records": 1066
+     },
+     "31to50": {
+      "households": 4798,
+      "owner_share": 0.5857,
+      "records": 206
+     },
+     "51to80": {
+      "households": 7674,
+      "owner_share": 0.6328,
+      "records": 345
+     },
+     "81to100": {
+      "households": 4774,
+      "owner_share": 0.7202,
+      "records": 221
+     },
+     "lte30": {
+      "households": 5115,
+      "owner_share": 0.5873,
+      "records": 237
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 4045,
+      "owner_share": 0.5837,
+      "records": 185
+     },
+     "31to50": {
+      "households": 1495,
+      "owner_share": 0.3117,
+      "records": 46
+     },
+     "51to80": {
+      "households": 1308,
+      "owner_share": 0.4358,
+      "records": 61
+     },
+     "81to100": {
+      "households": 1036,
+      "owner_share": 0.2741,
+      "records": 47
+     },
+     "lte30": {
+      "households": 1264,
+      "owner_share": 0.2555,
+      "records": 39
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 8823,
+      "owner_share": 0.6992,
+      "records": 428
+     },
+     "31to50": {
+      "households": 2312,
+      "owner_share": 0.4139,
+      "records": 84
+     },
+     "51to80": {
+      "households": 3508,
+      "owner_share": 0.5006,
+      "records": 146
+     },
+     "81to100": {
+      "households": 2327,
+      "owner_share": 0.5208,
+      "records": 94
+     },
+     "lte30": {
+      "households": 2597,
+      "owner_share": 0.3801,
+      "records": 90
+     }
+    }
+   },
+   "median_family_income_2024": 109982,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.5837
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.3117
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.4358
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.2741
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.2555
+    }
+   },
+   "pumas": [
+    "00100"
+   ]
+  },
+  "08105": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 19734,
+      "owner_share": 0.7976,
+      "records": 1613
+     },
+     "31to50": {
+      "households": 5001,
+      "owner_share": 0.5637,
+      "records": 411
+     },
+     "51to80": {
+      "households": 6914,
+      "owner_share": 0.6644,
+      "records": 590
+     },
+     "81to100": {
+      "households": 4181,
+      "owner_share": 0.6905,
+      "records": 323
+     },
+     "lte30": {
+      "households": 6909,
+      "owner_share": 0.4999,
+      "records": 488
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 3199,
+      "owner_share": 0.5689,
+      "records": 203
+     },
+     "31to50": {
+      "households": 679,
+      "owner_share": 0.0869,
+      "records": 45
+     },
+     "51to80": {
+      "households": 1234,
+      "owner_share": 0.2374,
+      "records": 82
+     },
+     "81to100": {
+      "households": 903,
+      "owner_share": 0.196,
+      "records": 50
+     },
+     "lte30": {
+      "households": 1773,
+      "owner_share": 0.1839,
+      "records": 89
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 6804,
+      "owner_share": 0.6208,
+      "records": 457
+     },
+     "31to50": {
+      "households": 1455,
+      "owner_share": 0.1869,
+      "records": 108
+     },
+     "51to80": {
+      "households": 2560,
+      "owner_share": 0.3914,
+      "records": 189
+     },
+     "81to100": {
+      "households": 1586,
+      "owner_share": 0.3569,
+      "records": 91
+     },
+     "lte30": {
+      "households": 3017,
+      "owner_share": 0.2466,
+      "records": 180
+     }
+    }
+   },
+   "median_family_income_2024": 73932,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.5689
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.0869
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.2374
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.196
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.1839
+    }
+   },
+   "pumas": [
+    "01900"
+   ]
+  },
+  "08107": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 20520,
+      "owner_share": 0.8269,
+      "records": 1066
+     },
+     "31to50": {
+      "households": 4798,
+      "owner_share": 0.5857,
+      "records": 206
+     },
+     "51to80": {
+      "households": 7674,
+      "owner_share": 0.6328,
+      "records": 345
+     },
+     "81to100": {
+      "households": 4774,
+      "owner_share": 0.7202,
+      "records": 221
+     },
+     "lte30": {
+      "households": 5115,
+      "owner_share": 0.5873,
+      "records": 237
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 4045,
+      "owner_share": 0.5837,
+      "records": 185
+     },
+     "31to50": {
+      "households": 1495,
+      "owner_share": 0.3117,
+      "records": 46
+     },
+     "51to80": {
+      "households": 1308,
+      "owner_share": 0.4358,
+      "records": 61
+     },
+     "81to100": {
+      "households": 1036,
+      "owner_share": 0.2741,
+      "records": 47
+     },
+     "lte30": {
+      "households": 1264,
+      "owner_share": 0.2555,
+      "records": 39
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 8823,
+      "owner_share": 0.6992,
+      "records": 428
+     },
+     "31to50": {
+      "households": 2312,
+      "owner_share": 0.4139,
+      "records": 84
+     },
+     "51to80": {
+      "households": 3508,
+      "owner_share": 0.5006,
+      "records": 146
+     },
+     "81to100": {
+      "households": 2327,
+      "owner_share": 0.5208,
+      "records": 94
+     },
+     "lte30": {
+      "households": 2597,
+      "owner_share": 0.3801,
+      "records": 90
+     }
+    }
+   },
+   "median_family_income_2024": 109982,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.5837
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.3117
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.4358
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.2741
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.2555
+    }
+   },
+   "pumas": [
+    "00100"
+   ]
+  },
+  "08109": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 19734,
+      "owner_share": 0.7976,
+      "records": 1613
+     },
+     "31to50": {
+      "households": 5001,
+      "owner_share": 0.5637,
+      "records": 411
+     },
+     "51to80": {
+      "households": 6914,
+      "owner_share": 0.6644,
+      "records": 590
+     },
+     "81to100": {
+      "households": 4181,
+      "owner_share": 0.6905,
+      "records": 323
+     },
+     "lte30": {
+      "households": 6909,
+      "owner_share": 0.4999,
+      "records": 488
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 3199,
+      "owner_share": 0.5689,
+      "records": 203
+     },
+     "31to50": {
+      "households": 679,
+      "owner_share": 0.0869,
+      "records": 45
+     },
+     "51to80": {
+      "households": 1234,
+      "owner_share": 0.2374,
+      "records": 82
+     },
+     "81to100": {
+      "households": 903,
+      "owner_share": 0.196,
+      "records": 50
+     },
+     "lte30": {
+      "households": 1773,
+      "owner_share": 0.1839,
+      "records": 89
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 6804,
+      "owner_share": 0.6208,
+      "records": 457
+     },
+     "31to50": {
+      "households": 1455,
+      "owner_share": 0.1869,
+      "records": 108
+     },
+     "51to80": {
+      "households": 2560,
+      "owner_share": 0.3914,
+      "records": 189
+     },
+     "81to100": {
+      "households": 1586,
+      "owner_share": 0.3569,
+      "records": 91
+     },
+     "lte30": {
+      "households": 3017,
+      "owner_share": 0.2466,
+      "records": 180
+     }
+    }
+   },
+   "median_family_income_2024": 73932,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.5689
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.0869
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.2374
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.196
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.1839
+    }
+   },
+   "pumas": [
+    "01900"
+   ]
+  },
+  "08111": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 25057,
+      "owner_share": 0.8405,
+      "records": 1564
+     },
+     "31to50": {
+      "households": 6923,
+      "owner_share": 0.569,
+      "records": 337
+     },
+     "51to80": {
+      "households": 8870,
+      "owner_share": 0.6952,
+      "records": 522
+     },
+     "81to100": {
+      "households": 5377,
+      "owner_share": 0.7192,
+      "records": 317
+     },
+     "lte30": {
+      "households": 5998,
+      "owner_share": 0.5463,
+      "records": 354
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 5032,
+      "owner_share": 0.6347,
+      "records": 271
+     },
+     "31to50": {
+      "households": 1849,
+      "owner_share": 0.3386,
+      "records": 59
+     },
+     "51to80": {
+      "households": 1824,
+      "owner_share": 0.3662,
+      "records": 90
+     },
+     "81to100": {
+      "households": 1432,
+      "owner_share": 0.4951,
+      "records": 53
+     },
+     "lte30": {
+      "households": 1735,
+      "owner_share": 0.2559,
+      "records": 69
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 10828,
+      "owner_share": 0.7152,
+      "records": 617
+     },
+     "31to50": {
+      "households": 2907,
+      "owner_share": 0.4699,
+      "records": 114
+     },
+     "51to80": {
+      "households": 3638,
+      "owner_share": 0.4761,
+      "records": 191
+     },
+     "81to100": {
+      "households": 2536,
+      "owner_share": 0.5402,
+      "records": 107
+     },
+     "lte30": {
+      "households": 2693,
+      "owner_share": 0.3156,
+      "records": 128
+     }
+    }
+   },
+   "median_family_income_2024": 97754,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.6347
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.3386
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.3662
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.4951
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.2559
+    }
+   },
+   "pumas": [
+    "02200"
+   ]
+  },
+  "08113": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 21380,
+      "owner_share": 0.8582,
+      "records": 1232
+     },
+     "31to50": {
+      "households": 6210,
+      "owner_share": 0.6934,
+      "records": 335
+     },
+     "51to80": {
+      "households": 7435,
+      "owner_share": 0.7037,
+      "records": 456
+     },
+     "81to100": {
+      "households": 4535,
+      "owner_share": 0.7484,
+      "records": 272
+     },
+     "lte30": {
+      "households": 5200,
+      "owner_share": 0.5788,
+      "records": 285
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 3081,
+      "owner_share": 0.6365,
+      "records": 175
+     },
+     "31to50": {
+      "households": 753,
+      "owner_share": 0.4728,
+      "records": 45
+     },
+     "51to80": {
+      "households": 1606,
+      "owner_share": 0.3294,
+      "records": 83
+     },
+     "81to100": {
+      "households": 873,
+      "owner_share": 0.504,
+      "records": 42
+     },
+     "lte30": {
+      "households": 1024,
+      "owner_share": 0.4023,
+      "records": 55
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 7984,
+      "owner_share": 0.7146,
+      "records": 453
+     },
+     "31to50": {
+      "households": 1940,
+      "owner_share": 0.3912,
+      "records": 106
+     },
+     "51to80": {
+      "households": 3196,
+      "owner_share": 0.5194,
+      "records": 182
+     },
+     "81to100": {
+      "households": 1841,
+      "owner_share": 0.6013,
+      "records": 104
+     },
+     "lte30": {
+      "households": 2102,
+      "owner_share": 0.3944,
+      "records": 112
+     }
+    }
+   },
+   "median_family_income_2024": 89375,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.6365
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.4728
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.3294
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.504
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.4023
+    }
+   },
+   "pumas": [
+    "02401"
+   ]
+  },
+  "08115": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 21742,
+      "owner_share": 0.8628,
+      "records": 1902
+     },
+     "31to50": {
+      "households": 5158,
+      "owner_share": 0.6008,
+      "records": 498
+     },
+     "51to80": {
+      "households": 8512,
+      "owner_share": 0.6794,
+      "records": 814
+     },
+     "81to100": {
+      "households": 4581,
+      "owner_share": 0.7723,
+      "records": 452
+     },
+     "lte30": {
+      "households": 5979,
+      "owner_share": 0.5093,
+      "records": 597
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 3545,
+      "owner_share": 0.6776,
+      "records": 260
+     },
+     "31to50": {
+      "households": 1077,
+      "owner_share": 0.1634,
+      "records": 54
+     },
+     "51to80": {
+      "households": 1521,
+      "owner_share": 0.4188,
+      "records": 145
+     },
+     "81to100": {
+      "households": 864,
+      "owner_share": 0.588,
+      "records": 66
+     },
+     "lte30": {
+      "households": 1160,
+      "owner_share": 0.2241,
+      "records": 87
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 8188,
+      "owner_share": 0.7325,
+      "records": 588
+     },
+     "31to50": {
+      "households": 2139,
+      "owner_share": 0.2454,
+      "records": 134
+     },
+     "51to80": {
+      "households": 3199,
+      "owner_share": 0.4948,
+      "records": 286
+     },
+     "81to100": {
+      "households": 1765,
+      "owner_share": 0.6278,
+      "records": 149
+     },
+     "lte30": {
+      "households": 2491,
+      "owner_share": 0.2401,
+      "records": 184
+     }
+    }
+   },
+   "median_family_income_2024": 95459,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.6776
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.1634
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.4188
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.588
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.2241
+    }
+   },
+   "pumas": [
+    "01800"
+   ]
+  },
+  "08117": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 25318,
+      "owner_share": 0.8159,
+      "records": 899
+     },
+     "31to50": {
+      "households": 5205,
+      "owner_share": 0.4768,
+      "records": 165
+     },
+     "51to80": {
+      "households": 9336,
+      "owner_share": 0.5385,
+      "records": 271
+     },
+     "81to100": {
+      "households": 6013,
+      "owner_share": 0.6552,
+      "records": 189
+     },
+     "lte30": {
+      "households": 6078,
+      "owner_share": 0.5023,
+      "records": 184
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 4509,
+      "owner_share": 0.5602,
+      "records": 151
+     },
+     "31to50": {
+      "households": 1324,
+      "owner_share": 0.256,
+      "records": 39
+     },
+     "51to80": {
+      "households": 2246,
+      "owner_share": 0.1732,
+      "records": 51
+     },
+     "81to100": {
+      "households": 988,
+      "owner_share": 0.4555,
+      "records": 35
+     },
+     "lte30": {
+      "households": 1313,
+      "owner_share": 0.1995,
+      "records": 34
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 10099,
+      "owner_share": 0.6538,
+      "records": 354
+     },
+     "31to50": {
+      "households": 2492,
+      "owner_share": 0.3254,
+      "records": 73
+     },
+     "51to80": {
+      "households": 4247,
+      "owner_share": 0.2498,
+      "records": 105
+     },
+     "81to100": {
+      "households": 2545,
+      "owner_share": 0.4035,
+      "records": 73
+     },
+     "lte30": {
+      "households": 3021,
+      "owner_share": 0.3062,
+      "records": 73
+     }
+    }
+   },
+   "median_family_income_2024": 122845,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.5602
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.256
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.1732
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.4555
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.1995
+    }
+   },
+   "pumas": [
+    "00200"
+   ]
+  },
+  "08119": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 20772,
+      "owner_share": 0.8312,
+      "records": 1082
+     },
+     "31to50": {
+      "households": 4412,
+      "owner_share": 0.6106,
+      "records": 199
+     },
+     "51to80": {
+      "households": 6678,
+      "owner_share": 0.6542,
+      "records": 325
+     },
+     "81to100": {
+      "households": 4054,
+      "owner_share": 0.7321,
+      "records": 221
+     },
+     "lte30": {
+      "households": 3519,
+      "owner_share": 0.601,
+      "records": 189
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 5785,
+      "owner_share": 0.6337,
+      "records": 251
+     },
+     "31to50": {
+      "households": 1448,
+      "owner_share": 0.3791,
+      "records": 51
+     },
+     "51to80": {
+      "households": 2002,
+      "owner_share": 0.3676,
+      "records": 83
+     },
+     "81to100": {
+      "households": 1053,
+      "owner_share": 0.2982,
+      "records": 40
+     },
+     "lte30": {
+      "households": 970,
+      "owner_share": 0.3165,
+      "records": 43
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 10893,
+      "owner_share": 0.7343,
+      "records": 511
+     },
+     "31to50": {
+      "households": 2243,
+      "owner_share": 0.4021,
+      "records": 93
+     },
+     "51to80": {
+      "households": 3796,
+      "owner_share": 0.446,
+      "records": 161
+     },
+     "81to100": {
+      "households": 1909,
+      "owner_share": 0.4814,
+      "records": 93
+     },
+     "lte30": {
+      "households": 1835,
+      "owner_share": 0.3984,
+      "records": 85
+     }
+    }
+   },
+   "median_family_income_2024": 103340,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.6337
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.3791
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.3676
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.2982
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.3165
+    }
+   },
+   "pumas": [
+    "02001"
+   ]
+  },
+  "08121": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 21742,
+      "owner_share": 0.8628,
+      "records": 1902
+     },
+     "31to50": {
+      "households": 5158,
+      "owner_share": 0.6008,
+      "records": 498
+     },
+     "51to80": {
+      "households": 8512,
+      "owner_share": 0.6794,
+      "records": 814
+     },
+     "81to100": {
+      "households": 4581,
+      "owner_share": 0.7723,
+      "records": 452
+     },
+     "lte30": {
+      "households": 5979,
+      "owner_share": 0.5093,
+      "records": 597
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 3545,
+      "owner_share": 0.6776,
+      "records": 260
+     },
+     "31to50": {
+      "households": 1077,
+      "owner_share": 0.1634,
+      "records": 54
+     },
+     "51to80": {
+      "households": 1521,
+      "owner_share": 0.4188,
+      "records": 145
+     },
+     "81to100": {
+      "households": 864,
+      "owner_share": 0.588,
+      "records": 66
+     },
+     "lte30": {
+      "households": 1160,
+      "owner_share": 0.2241,
+      "records": 87
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 8188,
+      "owner_share": 0.7325,
+      "records": 588
+     },
+     "31to50": {
+      "households": 2139,
+      "owner_share": 0.2454,
+      "records": 134
+     },
+     "51to80": {
+      "households": 3199,
+      "owner_share": 0.4948,
+      "records": 286
+     },
+     "81to100": {
+      "households": 1765,
+      "owner_share": 0.6278,
+      "records": 149
+     },
+     "lte30": {
+      "households": 2491,
+      "owner_share": 0.2401,
+      "records": 184
+     }
+    }
+   },
+   "median_family_income_2024": 95459,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.6776
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.1634
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.4188
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.588
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.2241
+    }
+   },
+   "pumas": [
+    "01800"
+   ]
+  },
+  "08123": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 60788,
+      "owner_share": 0.8865,
+      "records": 2979
+     },
+     "31to50": {
+      "households": 12956,
+      "owner_share": 0.5719,
+      "records": 598
+     },
+     "51to80": {
+      "households": 22412,
+      "owner_share": 0.7048,
+      "records": 1092
+     },
+     "81to100": {
+      "households": 14065,
+      "owner_share": 0.7481,
+      "records": 700
+     },
+     "lte30": {
+      "households": 14065,
+      "owner_share": 0.4905,
+      "records": 665
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 12436,
+      "owner_share": 0.7652,
+      "records": 566
+     },
+     "31to50": {
+      "households": 3207,
+      "owner_share": 0.2142,
+      "records": 125
+     },
+     "51to80": {
+      "households": 5047,
+      "owner_share": 0.4625,
+      "records": 224
+     },
+     "81to100": {
+      "households": 3427,
+      "owner_share": 0.4406,
+      "records": 134
+     },
+     "lte30": {
+      "households": 3341,
+      "owner_share": 0.2191,
+      "records": 147
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 27430,
+      "owner_share": 0.814,
+      "records": 1270
+     },
+     "31to50": {
+      "households": 6510,
+      "owner_share": 0.3914,
+      "records": 257
+     },
+     "51to80": {
+      "households": 10368,
+      "owner_share": 0.5253,
+      "records": 434
+     },
+     "81to100": {
+      "households": 7064,
+      "owner_share": 0.5906,
+      "records": 307
+     },
+     "lte30": {
+      "households": 6613,
+      "owner_share": 0.3162,
+      "records": 281
+     }
+    }
+   },
+   "median_family_income_2024": 116043,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.7652
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.2142
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.4625
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.4406
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.2191
+    }
+   },
+   "pumas": [
+    "01001",
+    "01002",
+    "01003"
+   ]
+  },
+  "08125": {
+   "groups": {
+    "all": {
+     "100plus": {
+      "households": 21742,
+      "owner_share": 0.8628,
+      "records": 1902
+     },
+     "31to50": {
+      "households": 5158,
+      "owner_share": 0.6008,
+      "records": 498
+     },
+     "51to80": {
+      "households": 8512,
+      "owner_share": 0.6794,
+      "records": 814
+     },
+     "81to100": {
+      "households": 4581,
+      "owner_share": 0.7723,
+      "records": 452
+     },
+     "lte30": {
+      "households": 5979,
+      "owner_share": 0.5093,
+      "records": 597
+     }
+    },
+    "movers_2y": {
+     "100plus": {
+      "households": 3545,
+      "owner_share": 0.6776,
+      "records": 260
+     },
+     "31to50": {
+      "households": 1077,
+      "owner_share": 0.1634,
+      "records": 54
+     },
+     "51to80": {
+      "households": 1521,
+      "owner_share": 0.4188,
+      "records": 145
+     },
+     "81to100": {
+      "households": 864,
+      "owner_share": 0.588,
+      "records": 66
+     },
+     "lte30": {
+      "households": 1160,
+      "owner_share": 0.2241,
+      "records": 87
+     }
+    },
+    "movers_4y": {
+     "100plus": {
+      "households": 8188,
+      "owner_share": 0.7325,
+      "records": 588
+     },
+     "31to50": {
+      "households": 2139,
+      "owner_share": 0.2454,
+      "records": 134
+     },
+     "51to80": {
+      "households": 3199,
+      "owner_share": 0.4948,
+      "records": 286
+     },
+     "81to100": {
+      "households": 1765,
+      "owner_share": 0.6278,
+      "records": 149
+     },
+     "lte30": {
+      "households": 2491,
+      "owner_share": 0.2401,
+      "records": 184
+     }
+    }
+   },
+   "median_family_income_2024": 95459,
+   "owner_share_used": {
+    "100plus": {
+     "basis": "movers_2y",
+     "owner_share": 0.6776
+    },
+    "31to50": {
+     "basis": "movers_2y",
+     "owner_share": 0.1634
+    },
+    "51to80": {
+     "basis": "movers_2y",
+     "owner_share": 0.4188
+    },
+    "81to100": {
+     "basis": "movers_2y",
+     "owner_share": 0.588
+    },
+    "lte30": {
+     "basis": "movers_2y",
+     "owner_share": 0.2241
+    }
+   },
+   "pumas": [
+    "01800"
+   ]
+  }
+ },
+ "meta": {
+  "about": "Of households that moved into their home recently, the share that own it, by income band (share of area median income), for each Colorado county. Used to split new households into renters and owners.",
+  "built_by": "scripts/hna/build_recent_mover_tenure.py",
+  "guide_url": "https://drive.google.com/file/d/1Q9-tcf1Yey6GGzvbwMROtrNYLjVG9-QY/view",
+  "limits": "Movers lean toward renters, because renters move more often than owners, so these shares read as an upper bound on the renter share of new households. Rates are for the county's PUMA area, not a town's own; a rural PUMA covers several counties.",
+  "method": "Households (TYPEHUGQ 1) weighted by WGTP; HINCP and FINCP in 2024 dollars (ADJINC). Area median income = weighted median family income of the same PUMAs; HUD household-size factors 70%-132%. Bands as HUD CHAS: <=30, 31-50, 51-80, 81-100, >100% of area median income. movers_2y = MV 1-2 (moved in within 23 months); movers_4y = MV 1-3. A county uses every PUMA with at least half its tracts in the county, else the PUMA holding most of its tracts.",
+  "relationship_url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/2020_Census_Tract_to_2020_PUMA.txt",
+  "rule": "owner_share_used: the two-year movers' share where the band has at least 30 sample records, else the four-year movers', else Colorado's two-year rate; basis names which.",
+  "source": "U.S. Census Bureau, American Community Survey 2020-2024 5-year Public Use Microdata Sample, Colorado housing records; 2020 Census tract to 2020 PUMA relationship file",
+  "source_url": "https://www2.census.gov/programs-surveys/acs/data/pums/2024/5-Year/csv_hco.zip",
+  "vintage": "2020-2024",
+  "why": "DOLA leaves the tenure split to the analyst: \"There is no firm formula or definitive data for determining how projected units should be allocated by tenure; assumptions are required\" (Housing Needs Assessment Guide for Colorado Communities, December 2024, p. 46)."
+ }
+}

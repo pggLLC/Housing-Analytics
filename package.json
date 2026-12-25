@@ -459,6 +459,7 @@
     "test:discover-local-resources-cdp": "node test/discover-local-resources-cdp.test.js",
     "test:local-resources-entry-completeness": "node test/local-resources-entry-completeness.test.js",
     "test:local-studies": "node test/local-studies.test.mjs",
+    "test:recent-mover-tenure": "node test/recent-mover-tenure.test.mjs",
     "test:housing-scorecard-evidence": "node test/housing-scorecard-evidence.test.mjs",
     "test:url-health-rolling": "node test/url-health-rolling.test.mjs",
     "test:input-provenance": "node test/input-provenance.test.js",
