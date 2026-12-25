@@ -3,29 +3,29 @@
   "groups": {
    "all": {
     "100plus": {
-     "households": 1141484,
+     "households": 1141264,
      "owner_share": 0.7947,
-     "records": 58347
+     "records": 58333
     },
     "31to50": {
-     "households": 255676,
+     "households": 255787,
      "owner_share": 0.5121,
-     "records": 12311
+     "records": 12316
     },
     "51to80": {
-     "households": 422082,
-     "owner_share": 0.5759,
-     "records": 19981
+     "households": 422201,
+     "owner_share": 0.576,
+     "records": 19987
     },
     "81to100": {
-     "households": 260163,
-     "owner_share": 0.6416,
-     "records": 12465
+     "households": 260121,
+     "owner_share": 0.642,
+     "records": 12467
     },
     "lte30": {
-     "households": 294802,
-     "owner_share": 0.4241,
-     "records": 13867
+     "households": 294834,
+     "owner_share": 0.424,
+     "records": 13868
     }
    },
    "movers_2y": {
@@ -35,19 +35,19 @@
      "records": 12316
     },
     "31to50": {
-     "households": 70682,
+     "households": 70687,
      "owner_share": 0.1923,
-     "records": 2722
+     "records": 2723
     },
     "51to80": {
-     "households": 120835,
-     "owner_share": 0.2571,
-     "records": 4691
+     "households": 120891,
+     "owner_share": 0.2572,
+     "records": 4693
     },
     "81to100": {
-     "households": 71010,
-     "owner_share": 0.3216,
-     "records": 2821
+     "households": 70949,
+     "owner_share": 0.3215,
+     "records": 2818
     },
     "lte30": {
      "households": 87204,
@@ -57,29 +57,29 @@
    },
    "movers_4y": {
     "100plus": {
-     "households": 541050,
-     "owner_share": 0.64,
-     "records": 25003
+     "households": 540914,
+     "owner_share": 0.6399,
+     "records": 24995
     },
     "31to50": {
-     "households": 124442,
+     "households": 124439,
      "owner_share": 0.276,
-     "records": 5041
+     "records": 5042
     },
     "51to80": {
-     "households": 211580,
-     "owner_share": 0.347,
-     "records": 8524
+     "households": 211699,
+     "owner_share": 0.3472,
+     "records": 8529
     },
     "81to100": {
-     "households": 130359,
-     "owner_share": 0.4244,
-     "records": 5365
+     "households": 130347,
+     "owner_share": 0.4248,
+     "records": 5366
     },
     "lte30": {
-     "households": 147986,
+     "households": 148018,
      "owner_share": 0.2133,
-     "records": 5844
+     "records": 5845
     }
    }
   },
@@ -90,9 +90,9 @@
    "groups": {
     "all": {
      "100plus": {
-      "households": 89508,
-      "owner_share": 0.8184,
-      "records": 3841
+      "households": 89478,
+      "owner_share": 0.8185,
+      "records": 3839
      },
      "31to50": {
       "households": 18508,
@@ -105,9 +105,9 @@
       "records": 1180
      },
      "81to100": {
-      "households": 21264,
-      "owner_share": 0.6552,
-      "records": 872
+      "households": 21294,
+      "owner_share": 0.6549,
+      "records": 874
      },
      "lte30": {
       "households": 16938,
@@ -203,9 +203,9 @@
    "groups": {
     "all": {
      "100plus": {
-      "households": 19734,
-      "owner_share": 0.7976,
-      "records": 1613
+      "households": 19672,
+      "owner_share": 0.7969,
+      "records": 1611
      },
      "31to50": {
       "households": 5001,
@@ -213,14 +213,14 @@
       "records": 411
      },
      "51to80": {
-      "households": 6914,
-      "owner_share": 0.6644,
-      "records": 590
+      "households": 6954,
+      "owner_share": 0.6664,
+      "records": 591
      },
      "81to100": {
-      "households": 4181,
-      "owner_share": 0.6905,
-      "records": 323
+      "households": 4203,
+      "owner_share": 0.6921,
+      "records": 324
      },
      "lte30": {
       "households": 6909,
@@ -230,9 +230,9 @@
     },
     "movers_2y": {
      "100plus": {
-      "households": 3199,
-      "owner_share": 0.5689,
-      "records": 203
+      "households": 3184,
+      "owner_share": 0.5669,
+      "records": 202
      },
      "31to50": {
       "households": 679,
@@ -245,9 +245,9 @@
       "records": 82
      },
      "81to100": {
-      "households": 903,
-      "owner_share": 0.196,
-      "records": 50
+      "households": 918,
+      "owner_share": 0.2092,
+      "records": 51
      },
      "lte30": {
       "households": 1773,
@@ -257,9 +257,9 @@
     },
     "movers_4y": {
      "100plus": {
-      "households": 6804,
-      "owner_share": 0.6208,
-      "records": 457
+      "households": 6789,
+      "owner_share": 0.62,
+      "records": 456
      },
      "31to50": {
       "households": 1455,
@@ -272,9 +272,9 @@
       "records": 189
      },
      "81to100": {
-      "households": 1586,
-      "owner_share": 0.3569,
-      "records": 91
+      "households": 1601,
+      "owner_share": 0.3629,
+      "records": 92
      },
      "lte30": {
       "households": 3017,
@@ -287,7 +287,7 @@
    "owner_share_used": {
     "100plus": {
      "basis": "movers_2y",
-     "owner_share": 0.5689
+     "owner_share": 0.5669
     },
     "31to50": {
      "basis": "movers_2y",
@@ -299,7 +299,7 @@
     },
     "81to100": {
      "basis": "movers_2y",
-     "owner_share": 0.196
+     "owner_share": 0.2092
     },
     "lte30": {
      "basis": "movers_2y",
@@ -314,23 +314,23 @@
    "groups": {
     "all": {
      "100plus": {
-      "households": 133457,
-      "owner_share": 0.8211,
-      "records": 7587
+      "households": 133421,
+      "owner_share": 0.821,
+      "records": 7585
      },
      "31to50": {
-      "households": 27873,
-      "owner_share": 0.4911,
-      "records": 1293
+      "households": 27909,
+      "owner_share": 0.4905,
+      "records": 1294
      },
      "51to80": {
-      "households": 52717,
-      "owner_share": 0.5455,
-      "records": 2466
+      "households": 52734,
+      "owner_share": 0.5463,
+      "records": 2467
      },
      "81to100": {
-      "households": 31127,
-      "owner_share": 0.6411,
+      "households": 31110,
+      "owner_share": 0.6409,
       "records": 1530
      },
      "lte30": {
@@ -351,14 +351,14 @@
       "records": 279
      },
      "51to80": {
-      "households": 15814,
-      "owner_share": 0.2326,
-      "records": 626
+      "households": 15820,
+      "owner_share": 0.2329,
+      "records": 627
      },
      "81to100": {
-      "households": 8411,
-      "owner_share": 0.3489,
-      "records": 344
+      "households": 8405,
+      "owner_share": 0.3485,
+      "records": 343
      },
      "lte30": {
       "households": 8585,
@@ -378,14 +378,14 @@
       "records": 531
      },
      "51to80": {
-      "households": 27513,
-      "owner_share": 0.3212,
-      "records": 1113
+      "households": 27566,
+      "owner_share": 0.3225,
+      "records": 1115
      },
      "81to100": {
-      "households": 15401,
-      "owner_share": 0.4111,
-      "records": 634
+      "households": 15348,
+      "owner_share": 0.4091,
+      "records": 632
      },
      "lte30": {
       "households": 14872,
@@ -406,11 +406,11 @@
     },
     "51to80": {
      "basis": "movers_2y",
-     "owner_share": 0.2326
+     "owner_share": 0.2329
     },
     "81to100": {
      "basis": "movers_2y",
-     "owner_share": 0.3489
+     "owner_share": 0.3485
     },
     "lte30": {
      "basis": "movers_2y",
@@ -541,9 +541,9 @@
    "groups": {
     "all": {
      "100plus": {
-      "households": 19734,
-      "owner_share": 0.7976,
-      "records": 1613
+      "households": 19672,
+      "owner_share": 0.7969,
+      "records": 1611
      },
      "31to50": {
       "households": 5001,
@@ -551,14 +551,14 @@
       "records": 411
      },
      "51to80": {
-      "households": 6914,
-      "owner_share": 0.6644,
-      "records": 590
+      "households": 6954,
+      "owner_share": 0.6664,
+      "records": 591
      },
      "81to100": {
-      "households": 4181,
-      "owner_share": 0.6905,
-      "records": 323
+      "households": 4203,
+      "owner_share": 0.6921,
+      "records": 324
      },
      "lte30": {
       "households": 6909,
@@ -568,9 +568,9 @@
     },
     "movers_2y": {
      "100plus": {
-      "households": 3199,
-      "owner_share": 0.5689,
-      "records": 203
+      "households": 3184,
+      "owner_share": 0.5669,
+      "records": 202
      },
      "31to50": {
       "households": 679,
@@ -583,9 +583,9 @@
       "records": 82
      },
      "81to100": {
-      "households": 903,
-      "owner_share": 0.196,
-      "records": 50
+      "households": 918,
+      "owner_share": 0.2092,
+      "records": 51
      },
      "lte30": {
       "households": 1773,
@@ -595,9 +595,9 @@
     },
     "movers_4y": {
      "100plus": {
-      "households": 6804,
-      "owner_share": 0.6208,
-      "records": 457
+      "households": 6789,
+      "owner_share": 0.62,
+      "records": 456
      },
      "31to50": {
       "households": 1455,
@@ -610,9 +610,9 @@
       "records": 189
      },
      "81to100": {
-      "households": 1586,
-      "owner_share": 0.3569,
-      "records": 91
+      "households": 1601,
+      "owner_share": 0.3629,
+      "records": 92
      },
      "lte30": {
       "households": 3017,
@@ -625,7 +625,7 @@
    "owner_share_used": {
     "100plus": {
      "basis": "movers_2y",
-     "owner_share": 0.5689
+     "owner_share": 0.5669
     },
     "31to50": {
      "basis": "movers_2y",
@@ -637,7 +637,7 @@
     },
     "81to100": {
      "basis": "movers_2y",
-     "owner_share": 0.196
+     "owner_share": 0.2092
     },
     "lte30": {
      "basis": "movers_2y",
@@ -652,9 +652,9 @@
    "groups": {
     "all": {
      "100plus": {
-      "households": 19734,
-      "owner_share": 0.7976,
-      "records": 1613
+      "households": 19672,
+      "owner_share": 0.7969,
+      "records": 1611
      },
      "31to50": {
       "households": 5001,
@@ -662,14 +662,14 @@
       "records": 411
      },
      "51to80": {
-      "households": 6914,
-      "owner_share": 0.6644,
-      "records": 590
+      "households": 6954,
+      "owner_share": 0.6664,
+      "records": 591
      },
      "81to100": {
-      "households": 4181,
-      "owner_share": 0.6905,
-      "records": 323
+      "households": 4203,
+      "owner_share": 0.6921,
+      "records": 324
      },
      "lte30": {
       "households": 6909,
@@ -679,9 +679,9 @@
     },
     "movers_2y": {
      "100plus": {
-      "households": 3199,
-      "owner_share": 0.5689,
-      "records": 203
+      "households": 3184,
+      "owner_share": 0.5669,
+      "records": 202
      },
      "31to50": {
       "households": 679,
@@ -694,9 +694,9 @@
       "records": 82
      },
      "81to100": {
-      "households": 903,
-      "owner_share": 0.196,
-      "records": 50
+      "households": 918,
+      "owner_share": 0.2092,
+      "records": 51
      },
      "lte30": {
       "households": 1773,
@@ -706,9 +706,9 @@
     },
     "movers_4y": {
      "100plus": {
-      "households": 6804,
-      "owner_share": 0.6208,
-      "records": 457
+      "households": 6789,
+      "owner_share": 0.62,
+      "records": 456
      },
      "31to50": {
       "households": 1455,
@@ -721,9 +721,9 @@
       "records": 189
      },
      "81to100": {
-      "households": 1586,
-      "owner_share": 0.3569,
-      "records": 91
+      "households": 1601,
+      "owner_share": 0.3629,
+      "records": 92
      },
      "lte30": {
       "households": 3017,
@@ -736,7 +736,7 @@
    "owner_share_used": {
     "100plus": {
      "basis": "movers_2y",
-     "owner_share": 0.5689
+     "owner_share": 0.5669
     },
     "31to50": {
      "basis": "movers_2y",
@@ -748,7 +748,7 @@
     },
     "81to100": {
      "basis": "movers_2y",
-     "owner_share": 0.196
+     "owner_share": 0.2092
     },
     "lte30": {
      "basis": "movers_2y",
@@ -768,9 +768,9 @@
       "records": 2466
      },
      "31to50": {
-      "households": 11999,
-      "owner_share": 0.4059,
-      "records": 588
+      "households": 11974,
+      "owner_share": 0.4067,
+      "records": 587
      },
      "51to80": {
       "households": 18627,
@@ -783,9 +783,9 @@
       "records": 534
      },
      "lte30": {
-      "households": 18787,
-      "owner_share": 0.3382,
-      "records": 790
+      "households": 18812,
+      "owner_share": 0.3377,
+      "records": 791
      }
     },
     "movers_2y": {
@@ -795,9 +795,9 @@
       "records": 519
      },
      "31to50": {
-      "households": 4571,
-      "owner_share": 0.126,
-      "records": 197
+      "households": 4546,
+      "owner_share": 0.1267,
+      "records": 196
      },
      "51to80": {
       "households": 5692,
@@ -810,9 +810,9 @@
       "records": 132
      },
      "lte30": {
-      "households": 8874,
-      "owner_share": 0.0778,
-      "records": 328
+      "households": 8899,
+      "owner_share": 0.0775,
+      "records": 329
      }
     },
     "movers_4y": {
@@ -822,9 +822,9 @@
       "records": 1038
      },
      "31to50": {
-      "households": 6638,
-      "owner_share": 0.177,
-      "records": 301
+      "households": 6613,
+      "owner_share": 0.1777,
+      "records": 300
      },
      "51to80": {
       "households": 9690,
@@ -837,9 +837,9 @@
       "records": 247
      },
      "lte30": {
-      "households": 11920,
-      "owner_share": 0.1455,
-      "records": 449
+      "households": 11945,
+      "owner_share": 0.1452,
+      "records": 450
      }
     }
    },
@@ -851,7 +851,7 @@
     },
     "31to50": {
      "basis": "movers_2y",
-     "owner_share": 0.126
+     "owner_share": 0.1267
     },
     "51to80": {
      "basis": "movers_2y",
@@ -863,7 +863,7 @@
     },
     "lte30": {
      "basis": "movers_2y",
-     "owner_share": 0.0778
+     "owner_share": 0.0775
     }
    },
    "pumas": [
@@ -1319,9 +1319,9 @@
    "groups": {
     "all": {
      "100plus": {
-      "households": 19734,
-      "owner_share": 0.7976,
-      "records": 1613
+      "households": 19672,
+      "owner_share": 0.7969,
+      "records": 1611
      },
      "31to50": {
       "households": 5001,
@@ -1329,14 +1329,14 @@
       "records": 411
      },
      "51to80": {
-      "households": 6914,
-      "owner_share": 0.6644,
-      "records": 590
+      "households": 6954,
+      "owner_share": 0.6664,
+      "records": 591
      },
      "81to100": {
-      "households": 4181,
-      "owner_share": 0.6905,
-      "records": 323
+      "households": 4203,
+      "owner_share": 0.6921,
+      "records": 324
      },
      "lte30": {
       "households": 6909,
@@ -1346,9 +1346,9 @@
     },
     "movers_2y": {
      "100plus": {
-      "households": 3199,
-      "owner_share": 0.5689,
-      "records": 203
+      "households": 3184,
+      "owner_share": 0.5669,
+      "records": 202
      },
      "31to50": {
       "households": 679,
@@ -1361,9 +1361,9 @@
       "records": 82
      },
      "81to100": {
-      "households": 903,
-      "owner_share": 0.196,
-      "records": 50
+      "households": 918,
+      "owner_share": 0.2092,
+      "records": 51
      },
      "lte30": {
       "households": 1773,
@@ -1373,9 +1373,9 @@
     },
     "movers_4y": {
      "100plus": {
-      "households": 6804,
-      "owner_share": 0.6208,
-      "records": 457
+      "households": 6789,
+      "owner_share": 0.62,
+      "records": 456
      },
      "31to50": {
       "households": 1455,
@@ -1388,9 +1388,9 @@
       "records": 189
      },
      "81to100": {
-      "households": 1586,
-      "owner_share": 0.3569,
-      "records": 91
+      "households": 1601,
+      "owner_share": 0.3629,
+      "records": 92
      },
      "lte30": {
       "households": 3017,
@@ -1403,7 +1403,7 @@
    "owner_share_used": {
     "100plus": {
      "basis": "movers_2y",
-     "owner_share": 0.5689
+     "owner_share": 0.5669
     },
     "31to50": {
      "basis": "movers_2y",
@@ -1415,7 +1415,7 @@
     },
     "81to100": {
      "basis": "movers_2y",
-     "owner_share": 0.196
+     "owner_share": 0.2092
     },
     "lte30": {
      "basis": "movers_2y",
@@ -1430,9 +1430,9 @@
    "groups": {
     "all": {
      "100plus": {
-      "households": 19734,
-      "owner_share": 0.7976,
-      "records": 1613
+      "households": 19672,
+      "owner_share": 0.7969,
+      "records": 1611
      },
      "31to50": {
       "households": 5001,
@@ -1440,14 +1440,14 @@
       "records": 411
      },
      "51to80": {
-      "households": 6914,
-      "owner_share": 0.6644,
-      "records": 590
+      "households": 6954,
+      "owner_share": 0.6664,
+      "records": 591
      },
      "81to100": {
-      "households": 4181,
-      "owner_share": 0.6905,
-      "records": 323
+      "households": 4203,
+      "owner_share": 0.6921,
+      "records": 324
      },
      "lte30": {
       "households": 6909,
@@ -1457,9 +1457,9 @@
     },
     "movers_2y": {
      "100plus": {
-      "households": 3199,
-      "owner_share": 0.5689,
-      "records": 203
+      "households": 3184,
+      "owner_share": 0.5669,
+      "records": 202
      },
      "31to50": {
       "households": 679,
@@ -1472,9 +1472,9 @@
       "records": 82
      },
      "81to100": {
-      "households": 903,
-      "owner_share": 0.196,
-      "records": 50
+      "households": 918,
+      "owner_share": 0.2092,
+      "records": 51
      },
      "lte30": {
       "households": 1773,
@@ -1484,9 +1484,9 @@
     },
     "movers_4y": {
      "100plus": {
-      "households": 6804,
-      "owner_share": 0.6208,
-      "records": 457
+      "households": 6789,
+      "owner_share": 0.62,
+      "records": 456
      },
      "31to50": {
       "households": 1455,
@@ -1499,9 +1499,9 @@
       "records": 189
      },
      "81to100": {
-      "households": 1586,
-      "owner_share": 0.3569,
-      "records": 91
+      "households": 1601,
+      "owner_share": 0.3629,
+      "records": 92
      },
      "lte30": {
       "households": 3017,
@@ -1514,7 +1514,7 @@
    "owner_share_used": {
     "100plus": {
      "basis": "movers_2y",
-     "owner_share": 0.5689
+     "owner_share": 0.5669
     },
     "31to50": {
      "basis": "movers_2y",
@@ -1526,7 +1526,7 @@
     },
     "81to100": {
      "basis": "movers_2y",
-     "owner_share": 0.196
+     "owner_share": 0.2092
     },
     "lte30": {
      "basis": "movers_2y",
@@ -1874,9 +1874,9 @@
    "groups": {
     "all": {
      "100plus": {
-      "households": 165042,
-      "owner_share": 0.6151,
-      "records": 7489
+      "households": 165008,
+      "owner_share": 0.615,
+      "records": 7488
      },
      "31to50": {
       "households": 36795,
@@ -1884,13 +1884,13 @@
       "records": 1416
      },
      "51to80": {
-      "households": 60293,
-      "owner_share": 0.3864,
-      "records": 2369
+      "households": 60331,
+      "owner_share": 0.3861,
+      "records": 2370
      },
      "81to100": {
-      "households": 36211,
-      "owner_share": 0.4205,
+      "households": 36207,
+      "owner_share": 0.4214,
       "records": 1421
      },
      "lte30": {
@@ -1911,14 +1911,14 @@
       "records": 425
      },
      "51to80": {
-      "households": 23877,
-      "owner_share": 0.1421,
-      "records": 826
+      "households": 23915,
+      "owner_share": 0.1418,
+      "records": 827
      },
      "81to100": {
-      "households": 13221,
-      "owner_share": 0.1688,
-      "records": 468
+      "households": 13183,
+      "owner_share": 0.1693,
+      "records": 467
      },
      "lte30": {
       "households": 16827,
@@ -1928,9 +1928,9 @@
     },
     "movers_4y": {
      "100plus": {
-      "households": 99671,
-      "owner_share": 0.438,
-      "records": 4237
+      "households": 99637,
+      "owner_share": 0.4378,
+      "records": 4236
      },
      "31to50": {
       "households": 21221,
@@ -1938,13 +1938,13 @@
       "records": 699
      },
      "51to80": {
-      "households": 35968,
-      "owner_share": 0.183,
-      "records": 1295
+      "households": 36006,
+      "owner_share": 0.1828,
+      "records": 1296
      },
      "81to100": {
-      "households": 22795,
-      "owner_share": 0.2314,
+      "households": 22791,
+      "owner_share": 0.2329,
       "records": 784
      },
      "lte30": {
@@ -1966,11 +1966,11 @@
     },
     "51to80": {
      "basis": "movers_2y",
-     "owner_share": 0.1421
+     "owner_share": 0.1418
     },
     "81to100": {
      "basis": "movers_2y",
-     "owner_share": 0.1688
+     "owner_share": 0.1693
     },
     "lte30": {
      "basis": "movers_2y",
@@ -2100,24 +2100,24 @@
    "groups": {
     "all": {
      "100plus": {
-      "households": 76891,
-      "owner_share": 0.8931,
-      "records": 3958
+      "households": 76826,
+      "owner_share": 0.8934,
+      "records": 3956
      },
      "31to50": {
-      "households": 15226,
-      "owner_share": 0.5977,
-      "records": 734
+      "households": 15266,
+      "owner_share": 0.5988,
+      "records": 735
      },
      "51to80": {
-      "households": 27653,
-      "owner_share": 0.7003,
-      "records": 1291
+      "households": 27613,
+      "owner_share": 0.6999,
+      "records": 1290
      },
      "81to100": {
-      "households": 19405,
-      "owner_share": 0.7525,
-      "records": 917
+      "households": 19470,
+      "owner_share": 0.7521,
+      "records": 919
      },
      "lte30": {
       "households": 13310,
@@ -2127,9 +2127,9 @@
     },
     "movers_2y": {
      "100plus": {
-      "households": 17292,
-      "owner_share": 0.722,
-      "records": 758
+      "households": 17267,
+      "owner_share": 0.7231,
+      "records": 757
      },
      "31to50": {
       "households": 4181,
@@ -2142,9 +2142,9 @@
       "records": 288
      },
      "81to100": {
-      "households": 4785,
-      "owner_share": 0.4395,
-      "records": 203
+      "households": 4810,
+      "owner_share": 0.4372,
+      "records": 204
      },
      "lte30": {
       "households": 4347,
@@ -2154,9 +2154,9 @@
     },
     "movers_4y": {
      "100plus": {
-      "households": 35054,
-      "owner_share": 0.7974,
-      "records": 1671
+      "households": 35029,
+      "owner_share": 0.7979,
+      "records": 1670
      },
      "31to50": {
       "households": 7550,
@@ -2169,9 +2169,9 @@
       "records": 563
      },
      "81to100": {
-      "households": 9894,
-      "owner_share": 0.5931,
-      "records": 419
+      "households": 9919,
+      "owner_share": 0.5916,
+      "records": 420
      },
      "lte30": {
       "households": 6373,
@@ -2184,7 +2184,7 @@
    "owner_share_used": {
     "100plus": {
      "basis": "movers_2y",
-     "owner_share": 0.722
+     "owner_share": 0.7231
     },
     "31to50": {
      "basis": "movers_2y",
@@ -2196,7 +2196,7 @@
     },
     "81to100": {
      "basis": "movers_2y",
-     "owner_share": 0.4395
+     "owner_share": 0.4372
     },
     "lte30": {
      "basis": "movers_2y",
@@ -2435,23 +2435,23 @@
    "groups": {
     "all": {
      "100plus": {
-      "households": 150921,
-      "owner_share": 0.802,
-      "records": 7073
+      "households": 150835,
+      "owner_share": 0.8019,
+      "records": 7071
      },
      "31to50": {
-      "households": 30373,
+      "households": 30376,
       "owner_share": 0.4942,
-      "records": 1339
+      "records": 1340
      },
      "51to80": {
-      "households": 56216,
-      "owner_share": 0.5546,
-      "records": 2388
+      "households": 56256,
+      "owner_share": 0.555,
+      "records": 2389
      },
      "81to100": {
-      "households": 34543,
-      "owner_share": 0.6251,
+      "households": 34586,
+      "owner_share": 0.6256,
       "records": 1549
      },
      "lte30": {
@@ -2467,14 +2467,14 @@
       "records": 1498
      },
      "31to50": {
-      "households": 8680,
-      "owner_share": 0.2135,
-      "records": 299
+      "households": 8683,
+      "owner_share": 0.2134,
+      "records": 300
      },
      "51to80": {
-      "households": 19472,
-      "owner_share": 0.2894,
-      "records": 676
+      "households": 19469,
+      "owner_share": 0.2895,
+      "records": 675
      },
      "81to100": {
       "households": 11696,
@@ -2489,24 +2489,24 @@
     },
     "movers_4y": {
      "100plus": {
-      "households": 74115,
-      "owner_share": 0.6663,
-      "records": 3063
+      "households": 74029,
+      "owner_share": 0.6659,
+      "records": 3061
      },
      "31to50": {
-      "households": 16056,
+      "households": 16059,
       "owner_share": 0.2902,
-      "records": 608
+      "records": 609
      },
      "51to80": {
-      "households": 32641,
-      "owner_share": 0.3691,
-      "records": 1160
+      "households": 32638,
+      "owner_share": 0.3692,
+      "records": 1159
      },
      "81to100": {
-      "households": 19398,
-      "owner_share": 0.4455,
-      "records": 730
+      "households": 19484,
+      "owner_share": 0.448,
+      "records": 732
      },
      "lte30": {
       "households": 15202,
@@ -2523,11 +2523,11 @@
     },
     "31to50": {
      "basis": "movers_2y",
-     "owner_share": 0.2135
+     "owner_share": 0.2134
     },
     "51to80": {
      "basis": "movers_2y",
-     "owner_share": 0.2894
+     "owner_share": 0.2895
     },
     "81to100": {
      "basis": "movers_2y",
@@ -3444,19 +3444,19 @@
       "records": 5670
      },
      "31to50": {
-      "households": 23131,
-      "owner_share": 0.5252,
-      "records": 1187
+      "households": 23142,
+      "owner_share": 0.5254,
+      "records": 1188
      },
      "51to80": {
-      "households": 40539,
-      "owner_share": 0.5938,
+      "households": 40542,
+      "owner_share": 0.5935,
       "records": 2049
      },
      "81to100": {
-      "households": 24710,
-      "owner_share": 0.6896,
-      "records": 1318
+      "households": 24696,
+      "owner_share": 0.6899,
+      "records": 1317
      },
      "lte30": {
       "households": 25220,
@@ -3503,14 +3503,14 @@
       "records": 430
      },
      "51to80": {
-      "households": 17915,
-      "owner_share": 0.2901,
-      "records": 762
+      "households": 17929,
+      "owner_share": 0.2899,
+      "records": 763
      },
      "81to100": {
-      "households": 10425,
-      "owner_share": 0.4154,
-      "records": 487
+      "households": 10411,
+      "owner_share": 0.416,
+      "records": 486
      },
      "lte30": {
       "households": 11424,
@@ -3997,9 +3997,9 @@
    "groups": {
     "all": {
      "100plus": {
-      "households": 71269,
+      "households": 71262,
       "owner_share": 0.7995,
-      "records": 3497
+      "records": 3496
      },
      "31to50": {
       "households": 18248,
@@ -4012,9 +4012,9 @@
       "records": 1295
      },
      "81to100": {
-      "households": 17074,
-      "owner_share": 0.6346,
-      "records": 766
+      "households": 17081,
+      "owner_share": 0.6347,
+      "records": 767
      },
      "lte30": {
       "households": 19982,
@@ -4051,9 +4051,9 @@
     },
     "movers_4y": {
      "100plus": {
-      "households": 33881,
+      "households": 33874,
       "owner_share": 0.6486,
-      "records": 1432
+      "records": 1431
      },
      "31to50": {
       "households": 10214,
@@ -4066,9 +4066,9 @@
       "records": 585
      },
      "81to100": {
-      "households": 8692,
-      "owner_share": 0.4283,
-      "records": 341
+      "households": 8699,
+      "owner_share": 0.4288,
+      "records": 342
      },
      "lte30": {
       "households": 11929,
@@ -4110,9 +4110,9 @@
    "groups": {
     "all": {
      "100plus": {
-      "households": 19734,
-      "owner_share": 0.7976,
-      "records": 1613
+      "households": 19672,
+      "owner_share": 0.7969,
+      "records": 1611
      },
      "31to50": {
       "households": 5001,
@@ -4120,14 +4120,14 @@
       "records": 411
      },
      "51to80": {
-      "households": 6914,
-      "owner_share": 0.6644,
-      "records": 590
+      "households": 6954,
+      "owner_share": 0.6664,
+      "records": 591
      },
      "81to100": {
-      "households": 4181,
-      "owner_share": 0.6905,
-      "records": 323
+      "households": 4203,
+      "owner_share": 0.6921,
+      "records": 324
      },
      "lte30": {
       "households": 6909,
@@ -4137,9 +4137,9 @@
     },
     "movers_2y": {
      "100plus": {
-      "households": 3199,
-      "owner_share": 0.5689,
-      "records": 203
+      "households": 3184,
+      "owner_share": 0.5669,
+      "records": 202
      },
      "31to50": {
       "households": 679,
@@ -4152,9 +4152,9 @@
       "records": 82
      },
      "81to100": {
-      "households": 903,
-      "owner_share": 0.196,
-      "records": 50
+      "households": 918,
+      "owner_share": 0.2092,
+      "records": 51
      },
      "lte30": {
       "households": 1773,
@@ -4164,9 +4164,9 @@
     },
     "movers_4y": {
      "100plus": {
-      "households": 6804,
-      "owner_share": 0.6208,
-      "records": 457
+      "households": 6789,
+      "owner_share": 0.62,
+      "records": 456
      },
      "31to50": {
       "households": 1455,
@@ -4179,9 +4179,9 @@
       "records": 189
      },
      "81to100": {
-      "households": 1586,
-      "owner_share": 0.3569,
-      "records": 91
+      "households": 1601,
+      "owner_share": 0.3629,
+      "records": 92
      },
      "lte30": {
       "households": 3017,
@@ -4194,7 +4194,7 @@
    "owner_share_used": {
     "100plus": {
      "basis": "movers_2y",
-     "owner_share": 0.5689
+     "owner_share": 0.5669
     },
     "31to50": {
      "basis": "movers_2y",
@@ -4206,7 +4206,7 @@
     },
     "81to100": {
      "basis": "movers_2y",
-     "owner_share": 0.196
+     "owner_share": 0.2092
     },
     "lte30": {
      "basis": "movers_2y",
@@ -4554,9 +4554,9 @@
    "groups": {
     "all": {
      "100plus": {
-      "households": 19734,
-      "owner_share": 0.7976,
-      "records": 1613
+      "households": 19672,
+      "owner_share": 0.7969,
+      "records": 1611
      },
      "31to50": {
       "households": 5001,
@@ -4564,14 +4564,14 @@
       "records": 411
      },
      "51to80": {
-      "households": 6914,
-      "owner_share": 0.6644,
-      "records": 590
+      "households": 6954,
+      "owner_share": 0.6664,
+      "records": 591
      },
      "81to100": {
-      "households": 4181,
-      "owner_share": 0.6905,
-      "records": 323
+      "households": 4203,
+      "owner_share": 0.6921,
+      "records": 324
      },
      "lte30": {
       "households": 6909,
@@ -4581,9 +4581,9 @@
     },
     "movers_2y": {
      "100plus": {
-      "households": 3199,
-      "owner_share": 0.5689,
-      "records": 203
+      "households": 3184,
+      "owner_share": 0.5669,
+      "records": 202
      },
      "31to50": {
       "households": 679,
@@ -4596,9 +4596,9 @@
       "records": 82
      },
      "81to100": {
-      "households": 903,
-      "owner_share": 0.196,
-      "records": 50
+      "households": 918,
+      "owner_share": 0.2092,
+      "records": 51
      },
      "lte30": {
       "households": 1773,
@@ -4608,9 +4608,9 @@
     },
     "movers_4y": {
      "100plus": {
-      "households": 6804,
-      "owner_share": 0.6208,
-      "records": 457
+      "households": 6789,
+      "owner_share": 0.62,
+      "records": 456
      },
      "31to50": {
       "households": 1455,
@@ -4623,9 +4623,9 @@
       "records": 189
      },
      "81to100": {
-      "households": 1586,
-      "owner_share": 0.3569,
-      "records": 91
+      "households": 1601,
+      "owner_share": 0.3629,
+      "records": 92
      },
      "lte30": {
       "households": 3017,
@@ -4638,7 +4638,7 @@
    "owner_share_used": {
     "100plus": {
      "basis": "movers_2y",
-     "owner_share": 0.5689
+     "owner_share": 0.5669
     },
     "31to50": {
      "basis": "movers_2y",
@@ -4650,7 +4650,7 @@
     },
     "81to100": {
      "basis": "movers_2y",
-     "owner_share": 0.196
+     "owner_share": 0.2092
     },
     "lte30": {
      "basis": "movers_2y",
@@ -5109,9 +5109,9 @@
    "groups": {
     "all": {
      "100plus": {
-      "households": 19734,
-      "owner_share": 0.7976,
-      "records": 1613
+      "households": 19672,
+      "owner_share": 0.7969,
+      "records": 1611
      },
      "31to50": {
       "households": 5001,
@@ -5119,14 +5119,14 @@
       "records": 411
      },
      "51to80": {
-      "households": 6914,
-      "owner_share": 0.6644,
-      "records": 590
+      "households": 6954,
+      "owner_share": 0.6664,
+      "records": 591
      },
      "81to100": {
-      "households": 4181,
-      "owner_share": 0.6905,
-      "records": 323
+      "households": 4203,
+      "owner_share": 0.6921,
+      "records": 324
      },
      "lte30": {
       "households": 6909,
@@ -5136,9 +5136,9 @@
     },
     "movers_2y": {
      "100plus": {
-      "households": 3199,
-      "owner_share": 0.5689,
-      "records": 203
+      "households": 3184,
+      "owner_share": 0.5669,
+      "records": 202
      },
      "31to50": {
       "households": 679,
@@ -5151,9 +5151,9 @@
       "records": 82
      },
      "81to100": {
-      "households": 903,
-      "owner_share": 0.196,
-      "records": 50
+      "households": 918,
+      "owner_share": 0.2092,
+      "records": 51
      },
      "lte30": {
       "households": 1773,
@@ -5163,9 +5163,9 @@
     },
     "movers_4y": {
      "100plus": {
-      "households": 6804,
-      "owner_share": 0.6208,
-      "records": 457
+      "households": 6789,
+      "owner_share": 0.62,
+      "records": 456
      },
      "31to50": {
       "households": 1455,
@@ -5178,9 +5178,9 @@
       "records": 189
      },
      "81to100": {
-      "households": 1586,
-      "owner_share": 0.3569,
-      "records": 91
+      "households": 1601,
+      "owner_share": 0.3629,
+      "records": 92
      },
      "lte30": {
       "households": 3017,
@@ -5193,7 +5193,7 @@
    "owner_share_used": {
     "100plus": {
      "basis": "movers_2y",
-     "owner_share": 0.5689
+     "owner_share": 0.5669
     },
     "31to50": {
      "basis": "movers_2y",
@@ -5205,7 +5205,7 @@
     },
     "81to100": {
      "basis": "movers_2y",
-     "owner_share": 0.196
+     "owner_share": 0.2092
     },
     "lte30": {
      "basis": "movers_2y",
@@ -5664,9 +5664,9 @@
    "groups": {
     "all": {
      "100plus": {
-      "households": 19734,
-      "owner_share": 0.7976,
-      "records": 1613
+      "households": 19672,
+      "owner_share": 0.7969,
+      "records": 1611
      },
      "31to50": {
       "households": 5001,
@@ -5674,14 +5674,14 @@
       "records": 411
      },
      "51to80": {
-      "households": 6914,
-      "owner_share": 0.6644,
-      "records": 590
+      "households": 6954,
+      "owner_share": 0.6664,
+      "records": 591
      },
      "81to100": {
-      "households": 4181,
-      "owner_share": 0.6905,
-      "records": 323
+      "households": 4203,
+      "owner_share": 0.6921,
+      "records": 324
      },
      "lte30": {
       "households": 6909,
@@ -5691,9 +5691,9 @@
     },
     "movers_2y": {
      "100plus": {
-      "households": 3199,
-      "owner_share": 0.5689,
-      "records": 203
+      "households": 3184,
+      "owner_share": 0.5669,
+      "records": 202
      },
      "31to50": {
       "households": 679,
@@ -5706,9 +5706,9 @@
       "records": 82
      },
      "81to100": {
-      "households": 903,
-      "owner_share": 0.196,
-      "records": 50
+      "households": 918,
+      "owner_share": 0.2092,
+      "records": 51
      },
      "lte30": {
       "households": 1773,
@@ -5718,9 +5718,9 @@
     },
     "movers_4y": {
      "100plus": {
-      "households": 6804,
-      "owner_share": 0.6208,
-      "records": 457
+      "households": 6789,
+      "owner_share": 0.62,
+      "records": 456
      },
      "31to50": {
       "households": 1455,
@@ -5733,9 +5733,9 @@
       "records": 189
      },
      "81to100": {
-      "households": 1586,
-      "owner_share": 0.3569,
-      "records": 91
+      "households": 1601,
+      "owner_share": 0.3629,
+      "records": 92
      },
      "lte30": {
       "households": 3017,
@@ -5748,7 +5748,7 @@
    "owner_share_used": {
     "100plus": {
      "basis": "movers_2y",
-     "owner_share": 0.5689
+     "owner_share": 0.5669
     },
     "31to50": {
      "basis": "movers_2y",
@@ -5760,7 +5760,7 @@
     },
     "81to100": {
      "basis": "movers_2y",
-     "owner_share": 0.196
+     "owner_share": 0.2092
     },
     "lte30": {
      "basis": "movers_2y",
@@ -5780,14 +5780,14 @@
       "records": 1724
      },
      "31to50": {
-      "households": 6729,
-      "owner_share": 0.5167,
-      "records": 368
+      "households": 6764,
+      "owner_share": 0.5192,
+      "records": 369
      },
      "51to80": {
-      "households": 11078,
-      "owner_share": 0.6044,
-      "records": 590
+      "households": 11043,
+      "owner_share": 0.6032,
+      "records": 589
      },
      "81to100": {
       "households": 6877,
@@ -5997,9 +5997,9 @@
    "groups": {
     "all": {
      "100plus": {
-      "households": 19734,
-      "owner_share": 0.7976,
-      "records": 1613
+      "households": 19672,
+      "owner_share": 0.7969,
+      "records": 1611
      },
      "31to50": {
       "households": 5001,
@@ -6007,14 +6007,14 @@
       "records": 411
      },
      "51to80": {
-      "households": 6914,
-      "owner_share": 0.6644,
-      "records": 590
+      "households": 6954,
+      "owner_share": 0.6664,
+      "records": 591
      },
      "81to100": {
-      "households": 4181,
-      "owner_share": 0.6905,
-      "records": 323
+      "households": 4203,
+      "owner_share": 0.6921,
+      "records": 324
      },
      "lte30": {
       "households": 6909,
@@ -6024,9 +6024,9 @@
     },
     "movers_2y": {
      "100plus": {
-      "households": 3199,
-      "owner_share": 0.5689,
-      "records": 203
+      "households": 3184,
+      "owner_share": 0.5669,
+      "records": 202
      },
      "31to50": {
       "households": 679,
@@ -6039,9 +6039,9 @@
       "records": 82
      },
      "81to100": {
-      "households": 903,
-      "owner_share": 0.196,
-      "records": 50
+      "households": 918,
+      "owner_share": 0.2092,
+      "records": 51
      },
      "lte30": {
       "households": 1773,
@@ -6051,9 +6051,9 @@
     },
     "movers_4y": {
      "100plus": {
-      "households": 6804,
-      "owner_share": 0.6208,
-      "records": 457
+      "households": 6789,
+      "owner_share": 0.62,
+      "records": 456
      },
      "31to50": {
       "households": 1455,
@@ -6066,9 +6066,9 @@
       "records": 189
      },
      "81to100": {
-      "households": 1586,
-      "owner_share": 0.3569,
-      "records": 91
+      "households": 1601,
+      "owner_share": 0.3629,
+      "records": 92
      },
      "lte30": {
       "households": 3017,
@@ -6081,7 +6081,7 @@
    "owner_share_used": {
     "100plus": {
      "basis": "movers_2y",
-     "owner_share": 0.5689
+     "owner_share": 0.5669
     },
     "31to50": {
      "basis": "movers_2y",
@@ -6093,7 +6093,7 @@
     },
     "81to100": {
      "basis": "movers_2y",
-     "owner_share": 0.196
+     "owner_share": 0.2092
     },
     "lte30": {
      "basis": "movers_2y",
@@ -6219,9 +6219,9 @@
    "groups": {
     "all": {
      "100plus": {
-      "households": 19734,
-      "owner_share": 0.7976,
-      "records": 1613
+      "households": 19672,
+      "owner_share": 0.7969,
+      "records": 1611
      },
      "31to50": {
       "households": 5001,
@@ -6229,14 +6229,14 @@
       "records": 411
      },
      "51to80": {
-      "households": 6914,
-      "owner_share": 0.6644,
-      "records": 590
+      "households": 6954,
+      "owner_share": 0.6664,
+      "records": 591
      },
      "81to100": {
-      "households": 4181,
-      "owner_share": 0.6905,
-      "records": 323
+      "households": 4203,
+      "owner_share": 0.6921,
+      "records": 324
      },
      "lte30": {
       "households": 6909,
@@ -6246,9 +6246,9 @@
     },
     "movers_2y": {
      "100plus": {
-      "households": 3199,
-      "owner_share": 0.5689,
-      "records": 203
+      "households": 3184,
+      "owner_share": 0.5669,
+      "records": 202
      },
      "31to50": {
       "households": 679,
@@ -6261,9 +6261,9 @@
       "records": 82
      },
      "81to100": {
-      "households": 903,
-      "owner_share": 0.196,
-      "records": 50
+      "households": 918,
+      "owner_share": 0.2092,
+      "records": 51
      },
      "lte30": {
       "households": 1773,
@@ -6273,9 +6273,9 @@
     },
     "movers_4y": {
      "100plus": {
-      "households": 6804,
-      "owner_share": 0.6208,
-      "records": 457
+      "households": 6789,
+      "owner_share": 0.62,
+      "records": 456
      },
      "31to50": {
       "households": 1455,
@@ -6288,9 +6288,9 @@
       "records": 189
      },
      "81to100": {
-      "households": 1586,
-      "owner_share": 0.3569,
-      "records": 91
+      "households": 1601,
+      "owner_share": 0.3629,
+      "records": 92
      },
      "lte30": {
       "households": 3017,
@@ -6303,7 +6303,7 @@
    "owner_share_used": {
     "100plus": {
      "basis": "movers_2y",
-     "owner_share": 0.5689
+     "owner_share": 0.5669
     },
     "31to50": {
      "basis": "movers_2y",
@@ -6315,7 +6315,7 @@
     },
     "81to100": {
      "basis": "movers_2y",
-     "owner_share": 0.196
+     "owner_share": 0.2092
     },
     "lte30": {
      "basis": "movers_2y",
@@ -6784,14 +6784,14 @@
       "records": 199
      },
      "51to80": {
-      "households": 6678,
-      "owner_share": 0.6542,
-      "records": 325
+      "households": 6703,
+      "owner_share": 0.6555,
+      "records": 326
      },
      "81to100": {
-      "households": 4054,
-      "owner_share": 0.7321,
-      "records": 221
+      "households": 4029,
+      "owner_share": 0.7305,
+      "records": 220
      },
      "lte30": {
       "households": 3519,
@@ -6996,29 +6996,29 @@
    "groups": {
     "all": {
      "100plus": {
-      "households": 60788,
+      "households": 60784,
       "owner_share": 0.8865,
-      "records": 2979
+      "records": 2978
      },
      "31to50": {
-      "households": 12956,
-      "owner_share": 0.5719,
-      "records": 598
+      "households": 12951,
+      "owner_share": 0.5722,
+      "records": 597
      },
      "51to80": {
-      "households": 22412,
-      "owner_share": 0.7048,
-      "records": 1092
+      "households": 22431,
+      "owner_share": 0.705,
+      "records": 1094
      },
      "81to100": {
-      "households": 14065,
-      "owner_share": 0.7481,
-      "records": 700
+      "households": 14050,
+      "owner_share": 0.7478,
+      "records": 699
      },
      "lte30": {
-      "households": 14065,
-      "owner_share": 0.4905,
-      "records": 665
+      "households": 14070,
+      "owner_share": 0.4903,
+      "records": 666
      }
     },
     "movers_2y": {
@@ -7050,9 +7050,9 @@
     },
     "movers_4y": {
      "100plus": {
-      "households": 27430,
+      "households": 27426,
       "owner_share": 0.814,
-      "records": 1270
+      "records": 1269
      },
      "31to50": {
       "households": 6510,
@@ -7060,13 +7060,13 @@
       "records": 257
      },
      "51to80": {
-      "households": 10368,
-      "owner_share": 0.5253,
-      "records": 434
+      "households": 10385,
+      "owner_share": 0.526,
+      "records": 435
      },
      "81to100": {
-      "households": 7064,
-      "owner_share": 0.5906,
+      "households": 7051,
+      "owner_share": 0.5898,
       "records": 307
      },
      "lte30": {

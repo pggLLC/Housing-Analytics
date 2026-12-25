@@ -60,6 +60,11 @@ REL_URL = 'https://www2.census.gov/geo/docs/maps-data/data/rel2020/2020_Census_T
 STATE = '08'
 MIN_RECORDS = 30
 SIZE_FACTOR = {1: 0.70, 2: 0.80, 3: 0.90, 4: 1.00, 5: 1.08, 6: 1.16, 7: 1.24, 8: 1.32}
+
+
+def size_factor(n):
+    """HUD income-limit size factor; past eight people add 8 points a person (FY26 methodology, p. 6)."""
+    return SIZE_FACTOR[n] if n <= 8 else 1.32 + 0.08 * (n - 8)
 BANDS = ['lte30', '31to50', '51to80', '81to100', '100plus']
 GUIDE = 'https://drive.google.com/file/d/1Q9-tcf1Yey6GGzvbwMROtrNYLjVG9-QY/view'
 
@@ -142,7 +147,7 @@ def rates(rows, mfi):
     """Owner share by band for three groups, with sample records and weighted households."""
     acc = {g: {b: [0, 0, 0] for b in BANDS} for g in ('movers_2y', 'movers_4y', 'all')}
     for _, owner, mv, inc, np_, w, _ in rows:
-        b = band(inc / (mfi * SIZE_FACTOR[min(np_, 8)]))
+        b = band(inc / (mfi * size_factor(np_)))
         groups = ['all'] + (['movers_4y'] if mv in (1, 2, 3) else []) + (['movers_2y'] if mv in (1, 2) else [])
         for g in groups:
             a = acc[g][b]
