@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generated_at": "2026-12-24T23:46:16.843Z",
+    "generated_at": "2026-12-25T00:34:44.466Z",
     "root": "data/",
-    "file_count": 2036,
-    "total_size_bytes": 253245404,
+    "file_count": 2037,
+    "total_size_bytes": 253596652,
     "kinds": {
-      "json": 1987,
+      "json": 1988,
       "geojson": 35,
       "csv": 14
     }
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-24T23:46:12.381Z",
+      "mtime": "2026-12-25T00:34:39.195Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -39437,6 +39437,21 @@
       "primary_array_first_keys": null
     },
     {
+      "path": "market/tract_outdoors_co.json",
+      "kind": "json",
+      "size_bytes": 351248,
+      "mtime": "2026-12-25T00:32:19.541Z",
+      "shape": "object",
+      "keys": [
+        "meta",
+        "tracts"
+      ],
+      "key_count": 2,
+      "primary_array_key": null,
+      "primary_array_length": null,
+      "primary_array_first_keys": null
+    },
+    {
       "path": "market/tract_school_districts_co.json",
       "kind": "json",
       "size_bytes": 47739,
@@ -39815,7 +39830,7 @@
       "path": "paper/figures.json",
       "kind": "json",
       "size_bytes": 16275,
-      "mtime": "2026-12-24T23:46:14.701Z",
+      "mtime": "2026-12-25T00:34:41.848Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39839,7 +39854,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-24T23:46:14.137Z",
+      "mtime": "2026-12-25T00:34:41.234Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",

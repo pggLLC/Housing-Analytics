@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-24T23:45:30.393Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-25T00:33:52.338Z. Do not edit by hand.
 
 ---
 
@@ -99,7 +99,7 @@
 
 ## Data Files (`data/**/*.json`)
 
-1988 JSON files found.
+1989 JSON files found.
 
 | File | Size | Valid JSON | Notes |
 |------|------|-----------|-------|
@@ -1912,6 +1912,7 @@
 | `data/market/tract_centroids_co.json` | 344.9 KB | ✅ | — |
 | `data/market/tract_drive_bands_co.json` | 2.54 MB | ✅ | — |
 | `data/market/tract_drive_times_co.json` | 3.60 MB | ✅ | — |
+| `data/market/tract_outdoors_co.json` | 343.0 KB | ✅ | — |
 | `data/market/tract_school_districts_co.json` | 46.6 KB | ✅ | — |
 | `data/market/transit_stops_coverage_co.json` | 230.9 KB | ✅ | — |
 | `data/market/travel_time_matrix_co.json` | 4.23 MB | ✅ | — |
@@ -2096,7 +2097,7 @@
 
 ## Test Files
 
-828 test files found.
+829 test files found.
 
 | File | Size |
 |------|------|
@@ -2782,6 +2783,7 @@
 | `test/tract-drive-times.test.js` | 3.5 KB |
 | `test/tract-geometry-integrity.test.js` | 18.0 KB |
 | `test/tract-market-reasons.test.js` | 6.0 KB |
+| `test/tract-outdoors.test.js` | 4.2 KB |
 | `test/tract-point-placement.test.js` | 2.2 KB |
 | `test/transit-stops-consumers.test.js` | 10.8 KB |
 | `test/transit-zone-absence.test.mjs` | 38.4 KB |

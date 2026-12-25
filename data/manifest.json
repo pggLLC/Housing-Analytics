@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-24T23:46:20.826075Z",
+  "generated": "2026-12-25T00:34:49.480434Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 1028585
+      "bytes": 1028951
     },
     "data/_qa-status.json": {
       "featureCount": 0,
@@ -9190,6 +9190,11 @@
       "featureCount": 0,
       "placeholder": false,
       "bytes": 3777980
+    },
+    "data/market/tract_outdoors_co.json": {
+      "featureCount": 0,
+      "placeholder": false,
+      "bytes": 351248
     },
     "data/market/tract_school_districts_co.json": {
       "featureCount": 0,
