@@ -388,11 +388,13 @@
         '<li><span class="tc-sw tc-sw-in"></span>In the market area</li>' +
         '<li><span class="tc-sw tc-sw-out"></span>Out</li>' +
         '<li><span class="tc-sw tc-sw-across"></span>Suggested out: across a river or interstate, or a long drive</li>' +
+        '<li><span class="tc-sw tc-sw-sma"></span>Secondary market area</li>' +
         '<li><span class="tc-sw tc-sw-pin"></span>The site</li></ul>' +
-      '<p class="note">Darker green tracts hold more renters who qualify for the project. Streets: OpenStreetMap. Satellite: Esri.</p></div>' +
+      '<p class="note">Darker green tracts hold more renters who qualify for the project. Streets: OpenStreetMap. Satellite: Esri.</p><p class="note tc-sma-note"></p></div>' +
       '<div class="tc-panel" aria-live="polite"><p class="note">Tap a tract on the map, or pick one in the table below, to see what it adds.</p></div>' +
       '<div class="actions tc-actions"><button type="button" class="button-link secondary" data-tc-reset>Back to the suggestion</button>' +
       '<a class="button-link" href="#mk-use" data-tc-use>Use these tracts in a project</a></div>' +
+      '<div class="tc-pull"></div>' +
       '<figure class="viz tc-curve"><figcaption><strong>Capture as tracts are added</strong></figcaption><div class="tc-curve-body"><p class="note">Working out the curve…</p></div>' +
         '<p class="metric-source">Counted by the site’s capture engine from <a href="https://www.huduser.gov/portal/datasets/cp.html" rel="noopener">HUD CHAS 2019–2023</a>, <a href="https://www.census.gov/programs-surveys/acs" rel="noopener">Census ACS 2020–2024</a>, CHFA 2026 rent limits and the <a href="https://www.chfainfo.com/rental-housing/housing-credit" rel="noopener">CHFA Housing Tax Credit property list</a>.</p></figure>' +
       '<section class="tc-compare" aria-labelledby="tc-compare-h"><h3 id="tc-compare-h">Compare market areas, then pick one</h3><div class="tc-compare-body"><p class="note">Working out the comparison\u2026</p></div></section>' +
@@ -1661,7 +1663,42 @@
     drawTable(b);
     drawHow(b);
     paint(b);
+    drawPull(b);
     curve(b);
+  }
+  // The market around the site (paul, 24 Dec 2026, "Build all four"; site/market-pull.js): the secondary market area on
+  // the map, and what draws people here, homes the rental market does not get, and older rentals at risk, for the
+  // tracts the head counts. None of it changes CHFA's rate or a test.
+  function drawPull(b) {
+    var P = global.LabMarketPull, host = b.el.querySelector('.tc-pull'), note = b.el.querySelector('.tc-sma-note');
+    if (!P || !host) return;
+    var pa = headArea(b), list = pa ? pa.list.slice() : chosen(b), key = list.join('.');
+    var acsT = (b.ctx.s.x && b.ctx.s.x.acs && b.ctx.s.x.acs.tracts) || [], rby = {};
+    acsT.forEach(function (t) { rby[String(t.geoid)] = +t.renter_hh || 0; });
+    b.sma = list.length ? P.secondary(b.od, list, function (g) { return rby[g] || 0; }) : [];
+    b.smaKey = key;
+    smaLayer(b);
+    if (!list.length) { host.innerHTML = ''; if (note) note.textContent = ''; return; }
+    P.load(get).then(function (data) {
+      if (b.smaKey !== key) return;
+      var town = siteTown(b), jt = coreJobs(b), held = 0, sv = reportsOf(b.reports, list).survey;
+      if (jt) list.forEach(function (g) { held += jt.byHome[g] || 0; });
+      var m = P.measure({ list: list, sma: b.sma, acs: acsT, data: data, town: town,
+        county: String(list[0]).slice(0, 5), survey: sv && sv[0], jobs: jt && jt.total > 0 ? { share: held / jt.total, total: jt.total, miles: b.sug.coreMiles } : null });
+      if (note) note.textContent = P.mapNote(m, outOfState(b, list));
+      host.innerHTML = P.html(m, b.key, { preservation: '#/opportunity/preservation' });
+    }).catch(function () { host.innerHTML = '<p class="note">The files for what draws people here did not load.</p>'; });
+  }
+  function smaLayer(b) {
+    if (!b.map || !global.L) return;
+    if (b.smaGroup) { b.map.removeLayer(b.smaGroup); b.smaGroup = null; }
+    var L = global.L, g = L.featureGroup();
+    (b.sma || []).forEach(function (s) {
+      var f = b.data.shapes[s.geoid]; if (!f) return;
+      L.geoJSON(f, { interactive: false, style: function () { return { color: css('--c-blue') || css('--slate'), weight: 2, dashArray: '6 4', fillColor: css('--c-blue') || css('--slate'), fillOpacity: 0.1 }; } }).addTo(g);
+    });
+    g.addTo(b.map); g.bringToBack();
+    b.smaGroup = g;
   }
   // The CHFA rate's 2026 range, said under the meter: the likely low and high renter counts, and the ACS 2020-2024 rate.
   function rangeWords(b, list, tier) {
@@ -1847,6 +1884,7 @@
       chosen(b).forEach(function (g) { if (b.layers[g]) inB.extend(b.layers[g].getBounds()); });
       map.fitBounds(inB.isValid() ? inB.pad(0.25) : group.getBounds(), { maxZoom: 13 });
       paint(b);
+      smaLayer(b);
     }).catch(function () {
       host.innerHTML = '<p class="note">The map did not load. The table below lists every tract, and the ticks there work the same way.</p>';
     });
