@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-25T12:42:03.264Z",
+    "generated_at": "2026-12-25T13:39:31.613Z",
     "root": "data/",
     "file_count": 2037,
-    "total_size_bytes": 253648535,
+    "total_size_bytes": 253584017,
     "kinds": {
       "json": 1988,
       "geojson": 35,
@@ -43947,8 +43947,8 @@
     {
       "path": "url-health.json",
       "kind": "json",
-      "size_bytes": 1296383,
-      "mtime": "2026-12-18T12:37:53.038Z",
+      "size_bytes": 1231865,
+      "mtime": "2026-12-25T13:39:28.288Z",
       "shape": "object",
       "keys": [
         "lastSweepAt",
