@@ -1701,6 +1701,26 @@
       apiEndpoint: null
     },
     {
+      id: 'tract-outdoors-co',
+      name: 'Trails, public land open to the public, and parks, by tract (COTREX, USGS PAD-US 4.1, OpenStreetMap)',
+      category: 'Market',
+      format: 'JSON',
+      provider: 'Colorado Parks and Wildlife and partners (COTREX, state basemap service); U.S. Geological Survey (PAD-US 4.1); OpenStreetMap contributors',
+      url: 'https://gis.colorado.gov/public/rest/services/OIT/Colorado_State_Basemap/MapServer/40',
+      localFile: 'data/market/tract_outdoors_co.json',
+      lastUpdated: '2026-12-24',
+      maintenance: 'curated',
+      maintenanceNote: 'Built by scripts/market/build_tract_outdoors_co.py (needs shapely and pyproj); rebuild by hand when COTREX or PAD-US publishes a new version.',
+      updateFrequency: 'Rebuilt by hand when COTREX or PAD-US publishes a new version',
+      maxAgeDays: null,
+      geoUnit: 'Census tract',
+      coverage: 'Colorado',
+      features: 1447,
+      description: 'Trail miles (COTREX trails only, roads left out) clipped to each tract, acres of open-access public land (PAD-US 4.1, overlaps merged), and OpenStreetMap park points. The Market check sums them over a market area as context for what draws people; never a score input.',
+      tags: ['trails', 'open-space', 'parks', 'amenities', 'market-check'],
+      apiEndpoint: null
+    },
+    {
       id: 'acs-tract-renter-income-co',
       name: 'Renter households by household income, by tract (ACS B25118)',
       category: 'Market',
