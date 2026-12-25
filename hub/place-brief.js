@@ -153,7 +153,7 @@
       var st = T && T.parts.shortToday ? T.parts.shortToday.total : null;
       if (!wfInc || !(wfInc.homes > 0) || st == null || wfInc.homes <= st) return '';
       var times = st >= 1 ? wfInc.homes / st : null;
-      return '<p><strong>Beside this count, not in it: workers who commute in.</strong> About ' + about(wfInc.homes) + ' homes if a quarter of the ' + about(wfInc.people) + ' people who commute in to work moved closer' +
+      return '<p><strong>Beside this count, not in it: workers who commute in.</strong> About ' + about(wfInc.homes) + ' homes if a quarter of in-commuter households at or below 120% AMI moved closer (' + about(wfInc.people) + ' people commute in; their jobs are counted as households)' +
         (times != null && times >= 1.5 ? ', ' + (times >= 10 ? 'more than 10' : Math.round(times)) + ' times today’s shortage' : '') + ' (<a href="' + LODES_URL + '">Census LEHD LODES, 2024</a>). They are in the 20-year figure.</p>';
     };
     var wfInc = c.wf && c.wf.present_incommuter_need && typeof c.wf.present_incommuter_need.move_closer_25 === 'number' ? { homes: c.wf.present_incommuter_need.move_closer_25, people: c.wf.incommuters } : null;

@@ -675,7 +675,7 @@
       var ic = t.incommuters, st = P.shortToday ? P.shortToday.total : null;
       if (!ic || !(ic.homes > 0) || st == null || ic.homes <= st) return ' In-commuters are in the 20-year figure, not here.';
       var times = st >= 1 ? ic.homes / st : null;
-      return ' Beside this count, not in it: about ' + num(round10(ic.homes)) + ' homes if a quarter of the ' + num(round10(ic.people)) + ' people who commute in to work moved closer' +
+      return ' Beside this count, not in it: about ' + num(round10(ic.homes)) + ' homes if a quarter of in-commuter households at or below 120% AMI moved closer (' + num(round10(ic.people)) + ' people commute in)' +
         (times != null && times >= 1.5 ? ', ' + (times >= 10 ? 'more than 10' : Math.round(times)) + ' times today\u2019s shortage' : '') + ' (Census LODES 2024; in the 20-year figure).';
     }
     // What if workers who commute in moved closer: a quarter of them (Census LODES 2024, households at or below 120% AMI).
@@ -683,7 +683,11 @@
     function whatIfText(t) {
       var ic = t.incommuters;
       if (!ic || !(ic.homes > 0) || !(ic.people > 0)) return '';
-      return 'What if: about ' + num(round10(ic.homes)) + ' more homes if a quarter of the ' + num(round10(ic.people)) + ' people who commute in to work moved closer. Not in this count; the quarter is an assumption, not a measured figure (Census LODES 2024). ';
+      // The homes are households, not people (Codex #3482): jobs held by in-commuters are turned into households, only
+      // households at or below 120% AMI are kept, and a quarter of those is the what-if (workforce-need.json move_closer_25).
+      return 'What if: about ' + num(round10(ic.homes)) + ' more homes if a quarter of in-commuter households at or below 120% AMI moved closer. ' +
+        num(round10(ic.people)) + ' people commute in to work here; their jobs are counted as households, and only those at or below 120% AMI are kept. ' +
+        'Not in this count; the quarter is an assumption, not a measured figure (Census LODES 2024). ';
     }
     // Owner growth at or below 80% AMI counted as rentals where the typical home is out of reach (site/hna-dola.js tenYear).
     function ownerToRentText(g) {
