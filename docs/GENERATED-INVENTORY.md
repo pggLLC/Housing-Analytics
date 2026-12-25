@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-25T12:41:23.819Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-25T21:37:56.212Z. Do not edit by hand.
 
 ---
 
@@ -99,7 +99,7 @@
 
 ## Data Files (`data/**/*.json`)
 
-1989 JSON files found.
+1990 JSON files found.
 
 | File | Size | Valid JSON | Notes |
 |------|------|-----------|-------|
@@ -328,7 +328,7 @@
 | `data/derived/market-analysis/neighborhood_access.json` | 3.87 MB | ✅ | — |
 | `data/derived/market-analysis/site_opportunities.json` | 9.3 KB | ✅ | — |
 | `data/derived/market-analysis/subsidy_layers.json` | 1.8 KB | ✅ | — |
-| `data/discovery-reports/latest.json` | 305.5 KB | ✅ | — |
+| `data/discovery-reports/latest.json` | 305.6 KB | ✅ | — |
 | `data/entitled-land/findings.json` | 2.1 KB | ✅ | — |
 | `data/environmental/epa-superfund-co.json` | 333.4 KB | ✅ | — |
 | `data/fixtures/example-for-sale-broad-income.scenario.json` | 7.0 KB | ✅ | — |
@@ -1107,8 +1107,8 @@
 | `data/hna/local-notes.json` | 751 B | ✅ | — |
 | `data/hna/local-resources-candidates.json` | 6.5 KB | ✅ | — |
 | `data/hna/local-resources.json` | 146.1 KB | ✅ | — |
-| `data/hna/local-studies-additions.json` | 4.8 KB | ✅ | — |
-| `data/hna/local-studies.json` | 73.0 KB | ✅ | — |
+| `data/hna/local-studies-additions.json` | 7.1 KB | ✅ | — |
+| `data/hna/local-studies.json` | 74.8 KB | ✅ | — |
 | `data/hna/ownership-need.json` | 807.5 KB | ✅ | — |
 | `data/hna/permits.json` | 289.6 KB | ✅ | — |
 | `data/hna/place-chas-coverage-stats.json` | 11.7 KB | ✅ | — |
@@ -1191,6 +1191,7 @@
 | `data/hna/ranking-scenarios/large-gap.json` | 48.8 KB | ✅ | — |
 | `data/hna/ranking-scenarios/rate-sensitive.json` | 48.8 KB | ✅ | — |
 | `data/hna/ranking-scenarios/rural-lens.json` | 48.8 KB | ✅ | — |
+| `data/hna/recent-mover-tenure.json` | 135.7 KB | ✅ | — |
 | `data/hna/scenario-baseline/08001.json` | 40.7 KB | ✅ | — |
 | `data/hna/scenario-baseline/08003.json` | 36.3 KB | ✅ | — |
 | `data/hna/scenario-baseline/08005.json` | 42.2 KB | ✅ | — |
@@ -2082,7 +2083,7 @@
 | `data/qct-colorado.json` | 436.2 KB | ✅ | 224 features |
 | `data/reports/a11y-baseline.json` | 15.4 KB | ✅ | — |
 | `data/reports/data-source-health.json` | 7.6 KB | ✅ | — |
-| `data/reports/developer-url-health.json` | 27.6 KB | ✅ | — |
+| `data/reports/developer-url-health.json` | 19.5 KB | ✅ | — |
 | `data/reports/repo-link-audit.json` | 1.92 MB | ✅ | — |
 | `data/research-journal.json` | 86.8 KB | ✅ | — |
 | `data/resort-workforce-housing-programs.json` | 158.8 KB | ✅ | — |
@@ -2091,13 +2092,13 @@
 | `data/states-10m.json` | 111.9 KB | ✅ | — |
 | `data/table-header-tips.json` | 15.3 KB | ✅ | — |
 | `data/tax-abatement-inventory.json` | 23.8 KB | ✅ | — |
-| `data/url-health.json` | 1.24 MB | ✅ | — |
+| `data/url-health.json` | 1.17 MB | ✅ | — |
 
 ---
 
 ## Test Files
 
-829 test files found.
+830 test files found.
 
 | File | Size |
 |------|------|
@@ -2176,7 +2177,7 @@
 | `test/chfa-rent-limits.test.js` | 11.4 KB |
 | `test/chfa-round-two-brief.test.mjs` | 7.4 KB |
 | `test/chrome-working-place.test.mjs` | 5.3 KB |
-| `test/ci-suite.txt` | 14.5 KB |
+| `test/ci-suite.txt` | 14.6 KB |
 | `test/ci-tools-are-declared.test.mjs` | 9.3 KB |
 | `test/ci-verifies-bot-commits.test.js` | 5.8 KB |
 | `test/co-construction-labor-cost.test.js` | 16.2 KB |
@@ -2685,6 +2686,7 @@
 | `test/ranking-index-no-coerced-zeros.test.js` | 10.1 KB |
 | `test/ranking-scenarios.test.js` | 3.1 KB |
 | `test/rebuild-derived-chain.test.mjs` | 8.9 KB |
+| `test/recent-mover-tenure.test.mjs` | 2.3 KB |
 | `test/recommendation-burden-vintages.test.js` | 2.0 KB |
 | `test/recommendation-leads-with-the-conclusion.test.mjs` | 37.3 KB |
 | `test/recommendation-transit-zone.test.mjs` | 13.6 KB |

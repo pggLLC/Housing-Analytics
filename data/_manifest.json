@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generated_at": "2026-12-25T13:57:32.910Z",
+    "generated_at": "2026-12-25T21:38:24.856Z",
     "root": "data/",
-    "file_count": 2037,
-    "total_size_bytes": 253584017,
+    "file_count": 2038,
+    "total_size_bytes": 253718985,
     "kinds": {
-      "json": 1988,
+      "json": 1989,
       "geojson": 35,
       "csv": 14
     }
@@ -15,7 +15,7 @@
       "path": "_qa-status.json",
       "kind": "json",
       "size_bytes": 7517,
-      "mtime": "2026-12-24T15:40:59.539Z",
+      "mtime": "2026-12-25T21:37:00.051Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-25T12:41:59.030Z",
+      "mtime": "2026-12-25T21:38:21.604Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -6690,8 +6690,8 @@
     {
       "path": "discovery-reports/latest.json",
       "kind": "json",
-      "size_bytes": 312816,
-      "mtime": "2026-12-24T15:40:59.638Z",
+      "size_bytes": 312969,
+      "mtime": "2026-12-25T21:37:00.147Z",
       "shape": "object",
       "keys": [
         "scanTimestamp",
@@ -6706,7 +6706,7 @@
       ],
       "key_count": 9,
       "primary_array_key": "newSources",
-      "primary_array_length": 2009,
+      "primary_array_length": 2010,
       "primary_array_first_keys": [
         "path",
         "sizeBytes",
@@ -22605,7 +22605,7 @@
       "path": "hna/local-resources-candidates.json",
       "kind": "json",
       "size_bytes": 6703,
-      "mtime": "2026-12-18T14:04:47.571Z",
+      "mtime": "2026-12-25T21:37:00.219Z",
       "shape": "object",
       "keys": [
         "generatedAt",
@@ -22655,8 +22655,8 @@
     {
       "path": "hna/local-studies-additions.json",
       "kind": "json",
-      "size_bytes": 4913,
-      "mtime": "2026-12-20T02:30:49.185Z",
+      "size_bytes": 7232,
+      "mtime": "2026-12-25T21:37:00.220Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -22664,7 +22664,7 @@
       ],
       "key_count": 2,
       "primary_array_key": "documents",
-      "primary_array_length": 6,
+      "primary_array_length": 7,
       "primary_array_first_keys": [
         "id",
         "kind",
@@ -22683,8 +22683,8 @@
     {
       "path": "hna/local-studies.json",
       "kind": "json",
-      "size_bytes": 74729,
-      "mtime": "2026-12-20T02:30:49.186Z",
+      "size_bytes": 76544,
+      "mtime": "2026-12-25T21:37:00.220Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -24630,6 +24630,22 @@
         "rank",
         "overall_need_score"
       ]
+    },
+    {
+      "path": "hna/recent-mover-tenure.json",
+      "kind": "json",
+      "size_bytes": 138930,
+      "mtime": "2026-12-25T21:37:00.241Z",
+      "shape": "object",
+      "keys": [
+        "colorado",
+        "counties",
+        "meta"
+      ],
+      "key_count": 3,
+      "primary_array_key": null,
+      "primary_array_length": null,
+      "primary_array_first_keys": null
     },
     {
       "path": "hna/scenario-baseline/08001.json",
@@ -37511,7 +37527,7 @@
       "path": "manifest.json",
       "kind": "json",
       "size_bytes": 258857,
-      "mtime": "2026-12-25T10:48:38.376Z",
+      "mtime": "2026-12-25T21:37:55.956Z",
       "shape": "object",
       "keys": [
         "generated",
@@ -39830,7 +39846,7 @@
       "path": "paper/figures.json",
       "kind": "json",
       "size_bytes": 16275,
-      "mtime": "2026-12-25T12:42:01.027Z",
+      "mtime": "2026-12-25T21:38:23.149Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39854,7 +39870,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-25T12:42:00.529Z",
+      "mtime": "2026-12-25T21:38:22.774Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
@@ -43740,8 +43756,8 @@
     {
       "path": "reports/developer-url-health.json",
       "kind": "json",
-      "size_bytes": 28241,
-      "mtime": "2026-12-18T13:17:34.987Z",
+      "size_bytes": 19992,
+      "mtime": "2026-12-25T21:37:00.682Z",
       "shape": "object",
       "keys": [
         "meta",
