@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-25T12:31:58.460Z",
+    "generated_at": "2026-12-25T12:34:01.045Z",
     "root": "data/",
     "file_count": 2037,
-    "total_size_bytes": 253650882,
+    "total_size_bytes": 253648535,
     "kinds": {
       "json": 1988,
       "geojson": 35,
@@ -685,8 +685,8 @@
     {
       "path": "audit/funding-watch.json",
       "kind": "json",
-      "size_bytes": 735304,
-      "mtime": "2026-12-24T12:45:52.422Z",
+      "size_bytes": 732957,
+      "mtime": "2026-12-25T12:33:54.911Z",
       "shape": "object",
       "keys": [
         "schema",
