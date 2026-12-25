@@ -736,6 +736,8 @@
         "pages": "Tables 3.2-3.4, pp. 16-19"
       },
       "method_note": "Grows the city's own population on a trend fit (Census population estimates with DOLA migration, CDC fertility and NVSS survival; p. 14), divides by a fixed 2.62 people per household (ACS 2023; p. 15) from a modeled 5,310 households in 2024, and adds no vacancy allowance. Renters and owners split by today's tenure rate in each income band, with no owners at or below 30% AMI (p. 19).",
+      "vs_coho": "It runs lower than this count: it holds household size at 2.62 for ten years (the State Demography Office counts 2.50 in 2025, and falling), starts from a modeled 5,310 households (the State Demography Office counts 5,460 in 2024) and adds no room for homes to stand empty.",
+      "vs_coho_checked": "2026-12-25",
       "id": "at-home-in-fruita-housing-needs-assessment-housing-action-plan-2025"
     },
     {
