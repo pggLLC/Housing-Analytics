@@ -1,15 +1,51 @@
 {
   "meta": {
-    "generated": "2026-12-24T10:47:52Z",
+    "generated": "2026-12-25T10:55:11Z",
     "method": "Housing News publishers not in data/alerts/outlet-register.json. Their stories show with an \"Unverified outlet\" tag until the outlet is ticked in the \"Outlets to review\" issue.",
     "week": {
-      "since": "2026-12-18",
-      "checked": 27,
-      "unverified": 1,
+      "since": "2026-12-19",
+      "checked": 26,
+      "unverified": 3,
       "weak": 2
     }
   },
   "outlets": [
+    {
+      "id": "55b97c2945",
+      "name": "London Daily News",
+      "domains": [
+        "londondaily.news"
+      ],
+      "stories": 1,
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-24",
+      "headlines": [
+        {
+          "title": "Colorado housing reforms open or simplify backyard-home options on 424,000 lots",
+          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQcklOdjZacVRBajJLSDZ5WWUwMnlBS25sYW1VSEJFWnlhWVRLbGY0bnlVbmJvdE5vZVlKcTl3WHI4Rm5JSVE0QzNvX2oxVWpBS1A2T2NSbDIzQXBFZ2luOThselV3aW1ONXhwOHNMSG1WRFptbnVmdDVJc1hrUWJxUWhyb21NSl9ONDlaeHlqcXJSM0NwQzVFdXh2NXhqMVNqb2RXSm1TNmJKTml6?oc=5",
+          "date": "2026-12-24"
+        }
+      ],
+      "first_listed": "2026-12-25"
+    },
+    {
+      "id": "e35e670262",
+      "name": "The Hill",
+      "domains": [
+        "thehill.com"
+      ],
+      "stories": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "headlines": [
+        {
+          "title": "Congress sends bill to build Colorado water pipeline to Trump’s desk after past veto",
+          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQb0YtbHNTU1NENXlFbktza3NzLXNYakRQMFZRbEI5MVctVENtbjFQcktycE9WemZ5UnZCY1ZOUjhWbVZpVkFVOXlFbTRrQzgxNGNIZUpNTDNTZE4xdFVBb0kwNmhrazVmSmxLN010VGV1STBmNW9TVWJXSFQwcDBxWWgwRndZNGZmcTR3SDRxQ0hoYTJLOGE1dkxYQTdLaUVSZC1SSzJ4cWRMTUxLVjl2eml2QnFSSGtWRVVCTtIBwgFBVV95cUxOdWRLRjRmTTRYaHZseXhLc1NnMW16aExESFFuTGxXNGlvQkJKRUIwOXY2UXJId1BYcThlQmVhTTJ1VVBsYTVVeDhEZ01LYXpsZVFyMTNxQVlwd091OWg4dld6dWw1eGRSS0c2aE9FbV9mY19NSEhiUjZIVC1VWHFDR1ZLLVRlSnRLbDdvQTVXT2UwVDNhNmJaZXpXdkt2RGRZakoySG52amxhQmliQjRKaU8wT3M5YUlGQ2MzSGEtRFFTUQ?oc=5",
+          "date": "2026-12-21"
+        }
+      ],
+      "first_listed": "2026-12-25"
+    },
     {
       "id": "220a89d588",
       "name": "Yahoo Finance",
