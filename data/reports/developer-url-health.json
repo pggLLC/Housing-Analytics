@@ -1,20 +1,13 @@
 {
   "meta": {
-    "generated_at_utc": "2026-12-18T13:15:43Z",
-    "total_urls": 436,
-    "broken_count": 52,
+    "generated_at_utc": "2026-12-25T14:13:17Z",
+    "total_urls": 409,
+    "broken_count": 14,
     "warning_count": 66,
-    "ok_count": 318,
+    "ok_count": 329,
     "notes": "WAF-protected city portals often return 403/406 to bare HEAD scrapers but load normally in real browsers \u2014 those are surfaced as 'warning' not 'broken'. True 404 / 5xx / DNS-dead URLs are reported as 'broken' and need a real fix."
   },
   "broken": [
-    {
-      "url": "https://chaffeeedc.org/",
-      "status": 0,
-      "found_in": [
-        "local-resources / county:08015/_employers_source"
-      ]
-    },
     {
       "url": "https://coloradospringshousing.com/",
       "status": 0,
@@ -38,103 +31,10 @@
       ]
     },
     {
-      "url": "https://mwhsolutions.org/",
+      "url": "https://stvrainhabitat.org/",
       "status": 0,
       "found_in": [
-        "local-resources / place:0843000/housingAuthority[0]"
-      ]
-    },
-    {
-      "url": "https://slvrmc.org/",
-      "status": 0,
-      "found_in": [
-        "local-resources / county:08003/majorEmployers[0]",
-        "local-resources / place:0801090/hospital",
-        "local-resources / place:0801090/majorEmployers[0]"
-      ]
-    },
-    {
-      "url": "https://stvincentgrants.org/",
-      "status": 0,
-      "found_in": [
-        "local-resources / county:08065/majorEmployers[1]",
-        "local-resources / place:0844320/hospital",
-        "local-resources / place:0844320/majorEmployers[1]"
-      ]
-    },
-    {
-      "url": "https://www.adamscounty.us/Dept/CSS/Pages/Housing.aspx",
-      "status": 0,
-      "found_in": [
-        "local-resources / county:08001/housingAuthority[0]",
-        "local-resources / county:08001/housingLead"
-      ]
-    },
-    {
-      "url": "https://www.adamscountyedc.org/",
-      "status": 0,
-      "found_in": [
-        "local-resources / county:08001/_employers_source"
-      ]
-    },
-    {
-      "url": "https://www.adcogov.org/comprehensive-plan",
-      "status": 404,
-      "found_in": [
-        "local-resources / county:08001/housingPlans[1]"
-      ]
-    },
-    {
-      "url": "https://www.adcogov.org/housing-needs-assessment",
-      "status": 404,
-      "found_in": [
-        "local-resources / county:08001/housingPlans[0]"
-      ]
-    },
-    {
-      "url": "https://www.aspensnowmass.com/about-aspen-snowmass/jobs",
-      "status": 404,
-      "found_in": [
-        "local-resources / county:08097/majorEmployers[0]",
-        "local-resources / place:0803620/majorEmployers[0]"
-      ]
-    },
-    {
-      "url": "https://www.aurora-housing.com/",
-      "status": 0,
-      "found_in": [
-        "local-resources / county:08001/housingAuthority[1]",
-        "local-resources / county:08005/housingAuthority[0]",
-        "local-resources / place:0804000/housingAuthority[0]",
-        "local-resources / place:0804000/housingLead"
-      ]
-    },
-    {
-      "url": "https://www.boulderlabs.org/",
-      "status": 0,
-      "found_in": [
-        "local-resources / county:08013/majorEmployers[7]"
-      ]
-    },
-    {
-      "url": "https://www.buildageneration.org/",
-      "status": 0,
-      "found_in": [
-        "local-resources / county:08065/advocacy[0]"
-      ]
-    },
-    {
-      "url": "https://www.centura.org/locations/st-anthony-north-hospital",
-      "status": 404,
-      "found_in": [
-        "local-resources / place:0883835/hospital"
-      ]
-    },
-    {
-      "url": "https://www.co.montezuma.co.us/",
-      "status": 0,
-      "found_in": [
-        "local-resources / county:08083/majorEmployers[3]"
+        "local-resources / county:08013/advocacy[3]"
       ]
     },
     {
@@ -155,62 +55,11 @@
       ]
     },
     {
-      "url": "https://www.douglas.co.us/departments/community-development/housing-services/",
-      "status": 404,
-      "found_in": [
-        "local-resources / county:08035/housingLead"
-      ]
-    },
-    {
-      "url": "https://www.durangoco.gov/DocumentCenter/View/36785/Fair-Share-Admin-Procedures-Manual---December-2025",
-      "status": 404,
-      "found_in": [
-        "policy-progress / Durango / tap_fee_reduction"
-      ]
-    },
-    {
-      "url": "https://www.eastotero.k12.co.us/",
-      "status": 0,
-      "found_in": [
-        "local-resources / place:0842110/majorEmployers[1]",
-        "local-resources / place:0842110/schoolDistrict"
-      ]
-    },
-    {
       "url": "https://www.englewoodco.gov/government/city-departments/community-development/housing/affordable-housing-task-force",
       "status": 404,
       "found_in": [
         "policy-progress / Englewood / dedicated_income",
         "policy-progress / Englewood / land_banking"
-      ]
-    },
-    {
-      "url": "https://www.evrazna.com/",
-      "status": 404,
-      "found_in": [
-        "local-resources / county:08101/majorEmployers[0]",
-        "local-resources / place:0862000/majorEmployers[0]"
-      ]
-    },
-    {
-      "url": "https://www.gilpincounty.org/planning-zoning",
-      "status": 0,
-      "found_in": [
-        "local-resources / county:08047/contacts[0]"
-      ]
-    },
-    {
-      "url": "https://www.gilpincounty.org/planning-zoning/comprehensive-plan",
-      "status": 0,
-      "found_in": [
-        "local-resources / county:08047/housingPlans[0]"
-      ]
-    },
-    {
-      "url": "https://www.gsa.gov/property/property-and-real-estate-policy/federal-property-disposal/buildings-and-real-estate/federal-buildings/denver-federal-center",
-      "status": 404,
-      "found_in": [
-        "local-resources / place:0843000/majorEmployers[2]"
       ]
     },
     {
@@ -222,21 +71,6 @@
       ]
     },
     {
-      "url": "https://www.memorialregionalhealth.com/",
-      "status": 526,
-      "found_in": [
-        "local-resources / place:0817760/hospital",
-        "local-resources / place:0817760/majorEmployers[0]"
-      ]
-    },
-    {
-      "url": "https://www.moffatcounty.net/departments/housing/",
-      "status": 0,
-      "found_in": [
-        "local-resources / county:08081/housingLead"
-      ]
-    },
-    {
       "url": "https://www.moffatsd.org/",
       "status": 0,
       "found_in": [
@@ -245,89 +79,10 @@
       ]
     },
     {
-      "url": "https://www.morgancounty.com/housing-authority",
+      "url": "https://www.pagosachamber.com/",
       "status": 0,
       "found_in": [
-        "local-resources / county:08087/housingLead"
-      ]
-    },
-    {
-      "url": "https://www.nocorea.com/",
-      "status": 0,
-      "found_in": [
-        "local-resources / county:08069/_employers_source"
-      ]
-    },
-    {
-      "url": "https://www.nrel.gov/",
-      "status": 0,
-      "found_in": [
-        "local-resources / county:08059/majorEmployers[3]",
-        "local-resources / place:0830835/majorEmployers[2]"
-      ]
-    },
-    {
-      "url": "https://www.otterproducts.com/",
-      "status": 0,
-      "found_in": [
-        "local-resources / county:08069/majorEmployers[4]",
-        "local-resources / place:0827425/majorEmployers[2]"
-      ]
-    },
-    {
-      "url": "https://www.parkviewmc.com/",
-      "status": 0,
-      "found_in": [
-        "local-resources / county:08101/majorEmployers[1]",
-        "local-resources / place:0862000/hospital",
-        "local-resources / place:0862000/majorEmployers[1]"
-      ]
-    },
-    {
-      "url": "https://www.peterson-schriever.spaceforce.mil/",
-      "status": 0,
-      "found_in": [
-        "local-resources / county:08041/majorEmployers[2]",
-        "local-resources / place:0816000/majorEmployers[2]"
-      ]
-    },
-    {
-      "url": "https://www.pueblocounty.us/departments/planning-and-zoning",
-      "status": 0,
-      "found_in": [
-        "local-resources / county:08101/contacts[0]"
-      ]
-    },
-    {
-      "url": "https://www.pueblocounty.us/departments/planning-and-zoning/comprehensive-development-plan",
-      "status": 0,
-      "found_in": [
-        "local-resources / county:08101/housingPlans[0]"
-      ]
-    },
-    {
-      "url": "https://www.riograndecounty.org/departments/housing-authority",
-      "status": 404,
-      "found_in": [
-        "local-resources / county:08105/housingLead"
-      ]
-    },
-    {
-      "url": "https://www.salidaschools.org/",
-      "status": 0,
-      "found_in": [
-        "local-resources / county:08015/majorEmployers[1]",
-        "local-resources / place:0867280/majorEmployers[1]",
-        "local-resources / place:0867280/schoolDistrict"
-      ]
-    },
-    {
-      "url": "https://www.ssrsd.org/",
-      "status": 0,
-      "found_in": [
-        "local-resources / county:08107/majorEmployers[2]",
-        "local-resources / place:0873825/majorEmployers[2]",
-        "local-resources / place:0873825/schoolDistrict"
+        "local-resources / county:08007/_employers_source"
       ]
     },
     {
@@ -335,38 +90,6 @@
       "status": 0,
       "found_in": [
         "local-resources / place:0807850/advocacy[1]"
-      ]
-    },
-    {
-      "url": "https://www.telluride-co.gov/",
-      "status": 0,
-      "found_in": [
-        "local-resources / county:08113/majorEmployers[1]",
-        "local-resources / place:0876795/majorEmployers[1]"
-      ]
-    },
-    {
-      "url": "https://www.telluride.k12.co.us/",
-      "status": 0,
-      "found_in": [
-        "local-resources / place:0852550/schoolDistrict",
-        "local-resources / place:0876795/majorEmployers[2]",
-        "local-resources / place:0876795/schoolDistrict"
-      ]
-    },
-    {
-      "url": "https://www.trinidad1.org/",
-      "status": 0,
-      "found_in": [
-        "local-resources / place:0878610/majorEmployers[2]",
-        "local-resources / place:0878610/schoolDistrict"
-      ]
-    },
-    {
-      "url": "https://www.trinidadco.com/community-development",
-      "status": 404,
-      "found_in": [
-        "local-resources / county:08071/housingLead"
       ]
     },
     {
@@ -385,26 +108,11 @@
       ]
     },
     {
-      "url": "https://www.whitewave.com/",
-      "status": 0,
-      "found_in": [
-        "local-resources / place:0809280/majorEmployers[1]"
-      ]
-    },
-    {
-      "url": "https://www.yampavalley.info/",
-      "status": 0,
-      "found_in": [
-        "local-resources / county:08107/_employers_source"
-      ]
-    },
-    {
       "url": "https://yvha.org/",
       "status": 0,
       "found_in": [
         "local-resources / county:08107/housingAuthority[0]",
-        "local-resources / place:0874090/housingAuthority[0]",
-        "local-resources / place:0874090/housingLead",
+        "local-resources / place:0873825/housingAuthority[0]",
         "policy-progress / Steamboat Springs / land_banking"
       ]
     }
@@ -724,13 +432,6 @@
       ]
     },
     {
-      "url": "https://www.lakewood.org/Government/Departments/Community-Resources",
-      "status": 403,
-      "found_in": [
-        "local-resources / place:0843000/housingLead"
-      ]
-    },
-    {
       "url": "https://www.larimer.org/",
       "status": 403,
       "found_in": [
@@ -741,7 +442,7 @@
       "url": "https://www.larimer.org/housing",
       "status": 403,
       "found_in": [
-        "local-resources / county:08069/advocacy[2]"
+        "local-resources / county:08069/advocacy[1]"
       ]
     },
     {
@@ -755,7 +456,7 @@
       "url": "https://www.larimer.org/planning/community-development/housing",
       "status": 403,
       "found_in": [
-        "local-resources / county:08069/housingPlans[1]"
+        "local-resources / county:08069/housingPlans[0]"
       ]
     },
     {
@@ -826,6 +527,15 @@
         "local-resources / county:08101/majorEmployers[3]",
         "local-resources / place:0862000/majorEmployers[3]",
         "local-resources / place:0862000/schoolDistrict"
+      ]
+    },
+    {
+      "url": "https://www.sanluisvalleyhealth.org/",
+      "status": 403,
+      "found_in": [
+        "local-resources / county:08003/majorEmployers[0]",
+        "local-resources / place:0801090/hospital",
+        "local-resources / place:0801090/majorEmployers[0]"
       ]
     },
     {
@@ -917,7 +627,7 @@
       "url": "https://www.weldfoodbank.org/",
       "status": 403,
       "found_in": [
-        "local-resources / county:08123/advocacy[1]"
+        "local-resources / county:08123/advocacy[0]"
       ]
     },
     {
@@ -957,5 +667,5 @@
       ]
     }
   ],
-  "ok_count": 318
+  "ok_count": 329
 }
