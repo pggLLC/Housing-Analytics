@@ -26,7 +26,13 @@ for (const rule of js.match(/a\.map-reset-btn\{[^}]*\}/g) || []) {
     if (Number(px) < 44) fails.push('hub/map-reset.js: ' + prop + ' ' + px + 'px is under the 44px tap size');
   }
 }
-if (!/a\.map-reset-btn\{[^}]*height:44px/.test(js)) fails.push('hub/map-reset.js: the Reset button must be 44px tall');
+// A real height declaration (not line-height) in both the plain and the touch rule: Leaflet sets .leaflet-bar a
+// to 26px and .leaflet-touch .leaflet-bar a to 30px, and line-height alone does not make the box taller.
+const tall = (sel) => new RegExp(sel + 'a\\.map-reset-btn\\{(?:[^}]*;)?height:(\\d+)px').exec(js);
+for (const [name, sel] of [['plain', "'\\.leaflet-control\\.map-reset "], ['touch', '\\.leaflet-touch \\.leaflet-control\\.map-reset ']]) {
+  const m = tall(sel);
+  if (!m || Number(m[1]) < 44) fails.push('hub/map-reset.js: the ' + name + ' Reset rule must set height to 44px or more');
+}
 if (pages === 0) fails.push('scanned no page with a street map: the Leaflet matcher no longer matches the site');
 if (fails.length) { console.error('map reset: FAIL\n  ' + fails.join('\n  ')); process.exit(1); }
 console.log('map reset: PASS (' + pages + ' pages with a street map)');
