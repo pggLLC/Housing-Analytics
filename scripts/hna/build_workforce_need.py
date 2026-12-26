@@ -192,6 +192,10 @@ def fetch_aux():
     # home is outside the workplace county (or place), from main, plus every
     # aux worker, whose home is in another state.
     tier_cty, tier_plc, tier_out = {}, {}, {}
+    # Of a place's in-commuters, those whose home is elsewhere in the same
+    # county (paul 26 Dec 2026, "do the plan", step 5): their move closer is a
+    # shift between towns, not a home the county needs on top of its count.
+    tier_plc_same = {}
 
     def add_tiers(book, key, row):
         t = book.setdefault(key, [0, 0, 0])
@@ -223,6 +227,8 @@ def fetch_aux():
             wp = block_place.get(w)
             if wp and block_place.get(h) != wp:
                 add_tiers(tier_plc, wp, row)
+                if w[:5] == h[:5]:
+                    add_tiers(tier_plc_same, wp, row)
     # Primary low/middle-wage jobs and all jobs by workplace, for counties
     # and (through the crosswalk) places, so a place that spans counties
     # gets the wage mix of the jobs inside its own boundary.
@@ -264,6 +270,7 @@ def fetch_aux():
             'fields': ['SE01 primary jobs earning $1,250 a month or less', 'SE02 $1,251 to $3,333', 'SE03 more'],
             'counties': dict(sorted(tier_cty.items())),
             'places': dict(sorted(tier_plc.items())),
+            'places_same_county': dict(sorted(tier_plc_same.items())),
             'out_of_state_counties': dict(sorted(tier_out.items())),
         },
     }
@@ -363,6 +370,15 @@ def need_from_tiers(by_tier, crosswalk):
         'present_incommuter_need_moe90': int(round(low * Z90 * se)),
         'incommuter_households_le60': int(round(sum(n * x['le60'][0] for n, x in zip(by_tier, tiers)))),
     }
+
+
+def households_by_band(by_tier, crosswalk):
+    """In-commuter households at each income band (at or below 120% AMI), every one of them:
+    no move-closer share applied. None when either input is missing."""
+    if not by_tier or not crosswalk or not crosswalk.get('tiers'):
+        return None
+    tiers = [crosswalk['tiers'][t] for t in TIERS]
+    return {b: int(round(sum(n * x[b][0] for n, x in zip(by_tier, tiers)))) for b in CUT_BANDS}
 
 
 def older_workers(wac):
@@ -474,6 +490,17 @@ def build():
             # A place in the block flows with no in-commuter row has none: a
             # count of zero, not a missing one.
             by_tier = (tiers.get('places') or {}).get(gid) or ([0, 0, 0] if flows else None)
+            # Where in-commuters live (step 5): elsewhere in the same county, or outside it (another
+            # county or state). Only the second can add to the county's need; the place pages show
+            # both, each at 100%, with no move-closer share applied (the base is 0%).
+            same = None
+            if by_tier is not None and 'places_same_county' in tiers:
+                same = (tiers.get('places_same_county') or {}).get(gid) or [0, 0, 0]
+                outside = [a - b for a, b in zip(by_tier, same)]
+                hs, ho = households_by_band(same, xw.get(county)), households_by_band(outside, xw.get(county))
+                rec['incommuters_same_county'] = sum(same)
+                rec['incommuters_outside_county'] = sum(outside)
+                rec['incommuter_households_by_ami'] = {'same_county': hs, 'outside_county': ho} if hs and ho else None
             if with_need(rec, by_tier, county) is None:
                 rec['unavailableReason'] = ('No block-level LODES in-commuter record for this place.'
                                             if by_tier is None
@@ -511,6 +538,12 @@ def build():
                 'dola_jobs_vintage': vintage,
                 'lodes_wac_all': aux.get('wac_all_source'),
             },
+            'where_they_live_note': ('Places only. incommuters_same_county = in-commuters (JT01 main OD) whose home block is '
+                                     'in the workplace block\'s county but outside the place; incommuters_outside_county '
+                                     '= the rest, out-of-state included. incommuter_households_by_ami = each group '
+                                     'through the county crosswalk at 100% (every household at or below 120% AMI, by '
+                                     'band; no move-closer share). A same-county move closer is a shift between towns, '
+                                     'not added county need.'),
             'older_workers_note': ('jobs_here = LODES WAC all jobs (JT00 C000) located here; jobs_here_age55plus = those '
                                    'held by workers aged 55 or older (CA03), LODES %s. Shown beside the 10-year need as '
                                    'jobs retirements may open; never added to it.' % aux.get('year')),

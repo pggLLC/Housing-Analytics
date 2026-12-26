@@ -499,6 +499,7 @@ test:county-lihtc
 test:need-severity-place-level
 test:hna-scorecard-small-place
 test:workforce-gap
+test:incommuter-where-they-live
 test:housing-need-face-validity
 test:deal-calc-absence
 test:deal-calc-permit-cost-context
