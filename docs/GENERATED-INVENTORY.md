@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-26T17:45:50.744Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-26T22:24:05.548Z. Do not edit by hand.
 
 ---
 
@@ -99,7 +99,7 @@
 
 ## Data Files (`data/**/*.json`)
 
-1990 JSON files found.
+1991 JSON files found.
 
 | File | Size | Valid JSON | Notes |
 |------|------|-----------|-------|
@@ -1192,6 +1192,7 @@
 | `data/hna/ranking-scenarios/rate-sensitive.json` | 48.8 KB | ✅ | — |
 | `data/hna/ranking-scenarios/rural-lens.json` | 48.8 KB | ✅ | — |
 | `data/hna/recent-mover-tenure.json` | 135.7 KB | ✅ | — |
+| `data/hna/rental-strain.json` | 288.6 KB | ✅ | — |
 | `data/hna/scenario-baseline/08001.json` | 40.7 KB | ✅ | — |
 | `data/hna/scenario-baseline/08003.json` | 36.3 KB | ✅ | — |
 | `data/hna/scenario-baseline/08005.json` | 42.2 KB | ✅ | — |
@@ -1265,7 +1266,7 @@
 | `data/hna/source/census2020_tenure.json` | 55.0 KB | ✅ | — |
 | `data/hna/source/census_age_2010_2020.json` | 170.9 KB | ✅ | — |
 | `data/hna/source/colorado_vital_rates.json` | 4.6 KB | ✅ | — |
-| `data/hna/source/lodes_primary_jobs.json` | 120.5 KB | ✅ | — |
+| `data/hna/source/lodes_primary_jobs.json` | 140.1 KB | ✅ | — |
 | `data/hna/source/sdo_muni_households.json` | 123.2 KB | ✅ | — |
 | `data/hna/source/sdo_sources.json` | 504 B | ✅ | — |
 | `data/hna/summary/08.json` | 3.6 KB | ✅ | — |
@@ -1820,7 +1821,7 @@
 | `data/hna/transit-zone-map.json` | 439.9 KB | ✅ | — |
 | `data/hna/vacancy-status.json` | 458.0 KB | ✅ | — |
 | `data/hna/workforce-ami-crosswalk.json` | 59.6 KB | ✅ | — |
-| `data/hna/workforce-need.json` | 401.3 KB | ✅ | — |
+| `data/hna/workforce-need.json` | 580.7 KB | ✅ | — |
 | `data/hna/zhvi-place-crosswalk.json` | 48.0 KB | ✅ | — |
 | `data/home-snapshot.json` | 2.1 KB | ✅ | — |
 | `data/hud-fmr-income-limits.json` | 100.3 KB | ✅ | — |
@@ -2098,7 +2099,7 @@
 
 ## Test Files
 
-830 test files found.
+832 test files found.
 
 | File | Size |
 |------|------|
@@ -2509,6 +2510,7 @@
 | `test/hud-subsidized-history.test.mjs` | 2.1 KB |
 | `test/hud-vintage-labels-sync.test.mjs` | 7.1 KB |
 | `test/hud-zip-tract-crosswalk.test.js` | 3.2 KB |
+| `test/incommuter-where-they-live.test.mjs` | 3.7 KB |
 | `test/input-provenance.test.js` | 6.6 KB |
 | `test/insights-agreement.test.mjs` | 5.3 KB |
 | `test/insights-market-pulse.test.mjs` | 7.5 KB |
@@ -2702,6 +2704,7 @@
 | `test/rent-limit-programs.test.js` | 11.1 KB |
 | `test/rent-schedule.test.js` | 26.5 KB |
 | `test/rent-vs-buy-breakeven.test.js` | 4.1 KB |
+| `test/rental-strain.test.mjs` | 6.6 KB |
 | `test/renter-household-size.test.js` | 2.1 KB |
 | `test/repo-private-data.test.mjs` | 13.5 KB |
 | `test/report-text-cleanup.test.js` | 3.4 KB |

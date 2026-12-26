@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generated_at": "2026-12-26T17:46:36.296Z",
+    "generated_at": "2026-12-26T22:24:44.714Z",
     "root": "data/",
-    "file_count": 2038,
-    "total_size_bytes": 253086119,
+    "file_count": 2039,
+    "total_size_bytes": 253585490,
     "kinds": {
-      "json": 1989,
+      "json": 1990,
       "geojson": 35,
       "csv": 14
     }
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-26T17:46:31.721Z",
+      "mtime": "2026-12-26T22:24:40.807Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -24648,6 +24648,22 @@
       "primary_array_first_keys": null
     },
     {
+      "path": "hna/rental-strain.json",
+      "kind": "json",
+      "size_bytes": 295488,
+      "mtime": "2026-12-26T22:22:56.157Z",
+      "shape": "object",
+      "keys": [
+        "counties",
+        "meta",
+        "places"
+      ],
+      "key_count": 3,
+      "primary_array_key": null,
+      "primary_array_length": null,
+      "primary_array_first_keys": null
+    },
+    {
       "path": "hna/scenario-baseline/08001.json",
       "kind": "json",
       "size_bytes": 41664,
@@ -26757,8 +26773,8 @@
     {
       "path": "hna/source/lodes_primary_jobs.json",
       "kind": "json",
-      "size_bytes": 123391,
-      "mtime": "2026-12-16T02:02:06.750Z",
+      "size_bytes": 143476,
+      "mtime": "2026-12-26T22:22:56.278Z",
       "shape": "object",
       "keys": [
         "counties",
@@ -37287,8 +37303,8 @@
     {
       "path": "hna/workforce-need.json",
       "kind": "json",
-      "size_bytes": 410885,
-      "mtime": "2026-12-26T14:46:59.644Z",
+      "size_bytes": 594681,
+      "mtime": "2026-12-26T22:22:56.307Z",
       "shape": "object",
       "keys": [
         "counties",
@@ -39845,8 +39861,8 @@
     {
       "path": "paper/figures.json",
       "kind": "json",
-      "size_bytes": 16273,
-      "mtime": "2026-12-26T17:46:34.016Z",
+      "size_bytes": 16275,
+      "mtime": "2026-12-26T22:24:42.768Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39870,7 +39886,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-26T17:46:33.463Z",
+      "mtime": "2026-12-26T22:24:42.305Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
