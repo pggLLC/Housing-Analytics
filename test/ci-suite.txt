@@ -191,6 +191,7 @@ test:glossary-sync
 [part-4]
 test:local-studies
 test:recent-mover-tenure
+test:rental-strain
 test:url-health-rolling
 test:housing-scorecard-evidence
 test:acs-tract-renter-income
