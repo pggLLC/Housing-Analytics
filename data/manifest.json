@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26T13:18:30.780437Z",
+  "generated": "2026-12-26T13:42:41.804200Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -304,7 +304,7 @@
     "data/co-county-demographics.json": {
       "featureCount": 64,
       "placeholder": false,
-      "bytes": 49065
+      "bytes": 49088
     },
     "data/co-county-economic-indicators.json": {
       "featureCount": 64,
