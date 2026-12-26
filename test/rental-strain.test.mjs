@@ -34,6 +34,15 @@ for (const g of Object.keys(cross)) { const t = d.places[g] && d.places[g].town_
   assert.ok(t.household_share_2020 === null && t.blend === null && /more than one county/.test(t.unavailable), g + ' spans counties: town split withheld'); }
 assert.ok(crossSeen >= 10, 'non-vacuous: ' + crossSeen + ' cross-county towns checked');
 
+// Coterminous city-counties take all of their county's growth (Codex P2 on #3491: matching SDO vintages).
+for (const g of ['0820000', '0809280']) assert.deepEqual([d.places[g].town_split.household_share_2020, d.places[g].town_split.growth_share_2010_2024], [1, 1], g + ' is its county');
+// Renamed places join their 2010 code (Codex P2 on #3491): Castle Pines city was Castle Pines North city in 2010.
+assert.ok(d.places['0812387'].households_2010 >= 2000 && d.places['0812387'].strain, 'Castle Pines city joins its 2010 code and is in the universe');
+// A withheld cell never becomes a zero: year-built and crowding sums are whole or null, with a reason.
+for (const [g, p] of Object.entries(d.places)) {
+  if (p.renter_homes_built_2010_on == null || p.owner_homes_built_2010_on == null) assert.ok(p.new_rental_share == null && /withheld/.test((p.unavailable || {}).homes_built_2010_on || ''), g + ' withheld year built');
+}
+
 let tested = 0, flagged = [];
 for (const [g, p] of Object.entries(d.places)) {
   assert.match(g, /^08\d{5}$/);

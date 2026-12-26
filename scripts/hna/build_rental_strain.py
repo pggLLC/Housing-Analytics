@@ -43,7 +43,7 @@ Sources, fetched from data.census.gov on each run (no key needed):
   ACS 5-year 2006-2010 B25003; 2010-2014 and 2020-2024 B25003, B25004, B25014,
   B25064, B25119; 2020-2024 B25036 (year built by tenure); Census 2010 SF1 H4;
   Census 2020 DHC H4. Also data/hna/source/sdo_muni_households.json and
-  data/hna/source/dola_profiles_county.csv (SDO, already in the repo).
+  data/hna/source/dola_household_county.csv (SDO Vintage 2025, already in the repo).
 
 Usage:
   python3 scripts/hna/build_rental_strain.py [--cache DIR]   # rewrite the file
@@ -61,7 +61,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 OUT = os.path.join(ROOT, 'data', 'hna', 'rental-strain.json')
 SDO_MUNI = os.path.join(ROOT, 'data', 'hna', 'source', 'sdo_muni_households.json')
 CROSS = os.path.join(ROOT, 'data', 'hna', 'cross-county-places.json')
-SDO_COUNTY = os.path.join(ROOT, 'data', 'hna', 'source', 'dola_profiles_county.csv')
+# V2025, the same vintage as the municipal file (Codex P2 on #3491: the V2024 profiles mixed revisions).
+SDO_COUNTY = os.path.join(ROOT, 'data', 'hna', 'source', 'dola_household_county.csv')
 API = 'https://data.census.gov/api/access/data/table?id={tid}&g={geo}'
 GEO = {'county': '040XX00US08$0500000', 'place': '040XX00US08$1600000', 'state': '0400000US08'}
 MIN_HH = 2000
@@ -125,6 +126,26 @@ def rnd(x, d=4):
     return None if x is None else round(x, d)
 
 
+# The Census Bureau gave these places new codes in 2020 (scripts/hna/build_place_hamilton_perry.py CODE_2010);
+# 2010-era tables (ACS 2006-2010 and 2010-2014, Census 2010) carry the old code (Codex P2 on #3491).
+CODE_2010 = {
+    '0812387': '0812390',  # Castle Pines city <- Castle Pines North city
+    '0812393': '0812387',  # Castle Pines Village CDP <- Castle Pines CDP
+    '0858785': '0858758',  # Phippsburg CDP
+    '0882900': '0882905',  # Watkins CDP
+}
+
+
+def old(g):
+    return CODE_2010.get(g, g)
+
+
+def total(rec, keys):
+    # A sum of Census cells is withheld when any cell is (Codex P2 on #3491): never a partial sum.
+    vals = [num(rec, k) for k in keys] if rec else [None]
+    return None if None in vals else sum(vals)
+
+
 def measures(geo, cache):
     t = {}
     for y, tabs in ((2010, ('B25003',)), (2014, ('B25003', 'B25004', 'B25014', 'B25064', 'B25119')),
@@ -133,6 +154,7 @@ def measures(geo, cache):
             t[(y, tb)] = table(f'ACSDT5Y{y}.{tb}', geo, cache)
 
     def vac(y, g):
+        g = old(g) if y < 2020 else g
         v, h = t[(y, 'B25004')].get(g), t[(y, 'B25003')].get(g)
         if not v or not h:
             return None
@@ -140,26 +162,26 @@ def measures(geo, cache):
         return fr / (fr + rn + rr) if None not in (fr, rn, rr) and fr + rn + rr else None
 
     def crowd(y, g):
-        c = t[(y, 'B25014')].get(g)
+        c = t[(y, 'B25014')].get(old(g) if y < 2020 else g)
         if not c:
             return None
         tot = num(c, 'B25014_008E')
-        over = sum(num(c, k) or 0 for k in ('B25014_011E', 'B25014_012E', 'B25014_013E'))
-        return over / tot if tot else None
+        over = total(c, ('B25014_011E', 'B25014_012E', 'B25014_013E'))
+        return over / tot if tot and over is not None else None
 
     out = {}
     for g, h24 in t[(2024, 'B25003')].items():
-        h10 = t[(2010, 'B25003')].get(g)
+        h10 = t[(2010, 'B25003')].get(old(g))
         if not h10:
             continue
         o10, r10 = num(h10, 'B25003_002E'), num(h10, 'B25003_003E')
         if None in (o10, r10):
             continue
         b = t[(2024, 'B25036')].get(g, {})
-        new_r = (num(b, 'B25036_014E') or 0) + (num(b, 'B25036_015E') or 0)
-        new_o = (num(b, 'B25036_003E') or 0) + (num(b, 'B25036_004E') or 0)
-        rent14, rent24 = num(t[(2014, 'B25064')].get(g, {}), 'B25064_001E'), num(t[(2024, 'B25064')].get(g, {}), 'B25064_001E')
-        inc14, inc24 = num(t[(2014, 'B25119')].get(g, {}), 'B25119_003E'), num(t[(2024, 'B25119')].get(g, {}), 'B25119_003E')
+        new_r = total(b, ('B25036_014E', 'B25036_015E'))
+        new_o = total(b, ('B25036_003E', 'B25036_004E'))
+        rent14, rent24 = num(t[(2014, 'B25064')].get(old(g), {}), 'B25064_001E'), num(t[(2024, 'B25064')].get(g, {}), 'B25064_001E')
+        inc14, inc24 = num(t[(2014, 'B25119')].get(old(g), {}), 'B25119_003E'), num(t[(2024, 'B25119')].get(g, {}), 'B25119_003E')
         ok_gap = all(x is not None and x > 0 for x in (rent14, rent24, inc14, inc24))
         gap = rent24 / rent14 - inc24 / inc14 if ok_gap else None
         vac24, c14, c24 = vac(2024, g), crowd(2014, g), crowd(2024, g)
@@ -170,14 +192,17 @@ def measures(geo, cache):
             why['rental_vacancy_2024'] = 'Census withheld vacant-for-rent or renter-occupied counts for 2020-2024'
         if c14 is None or c24 is None:
             why['crowding'] = 'Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024'
+        if new_r is None or new_o is None:
+            why['homes_built_2010_on'] = 'Census withheld a year-built-by-tenure count for 2020-2024 (B25036)'
+        built = new_r is not None and new_o is not None
         out[g] = {
             'name': h24['NAME'].split(',')[0],
             'households_2010': int(o10 + r10),
             'renters_2010': int(r10),
-            'renter_homes_built_2010_on': int(new_r),
-            'owner_homes_built_2010_on': int(new_o),
-            'new_rental_share': rnd(new_r / (new_r + new_o)) if new_r + new_o else None,
-            'rental_building': rnd(new_r / r10) if r10 else None,
+            'renter_homes_built_2010_on': int(new_r) if new_r is not None else None,
+            'owner_homes_built_2010_on': int(new_o) if new_o is not None else None,
+            'new_rental_share': rnd(new_r / (new_r + new_o)) if built and new_r + new_o else None,
+            'rental_building': rnd(new_r / r10) if new_r is not None and r10 else None,
             'rent_vs_income_2014_2024': rnd(gap),
             'rental_vacancy_2024': rnd(vac24),
             'crowding_2014': rnd(c14),
@@ -200,9 +225,16 @@ def census_households(geo, cache):
 def sdo_county_2024():
     out = {}
     with open(SDO_COUNTY) as f:
-        for r in csv.reader(f):
-            if len(r) > 8 and r[1].isdigit() and r[2] == '2024' and r[8] and int(r[1]) > 0:
-                out['08%03d' % int(r[1])] = float(r[8])
+        rows = csv.reader(f)
+        next(rows)
+        head = next(rows)
+        for r in rows:
+            rec = dict(zip(head, r))
+            if (rec.get('year') == '2024' and rec.get('household_type_id') == '0' and rec.get('age_group_id') == '0'
+                    and rec.get('datatype') == 'Estimate' and rec.get('area_code', '0').isdigit() and int(rec['area_code']) > 0):
+                out['08%03d' % int(rec['area_code'])] = float(rec['total_households'])
+    if len(out) != 64:
+        raise SystemExit(f'{SDO_COUNTY}: expected 64 counties for 2024, found {len(out)}')
     return out
 
 
@@ -234,6 +266,8 @@ def build(cache=None):
     places = measures('place', cache)
     state = measures('state', cache)['08']
     rural = [v for c, v in counties.items() if c not in METRO]
+    if any(v['renter_homes_built_2010_on'] is None or v['owner_homes_built_2010_on'] is None for v in rural):
+        raise SystemExit('a rural county has a withheld year-built-by-tenure count; the rural reference share needs all of them')
     r_new = sum(v['renter_homes_built_2010_on'] for v in rural)
     o_new = sum(v['owner_homes_built_2010_on'] for v in rural)
     rural_share = rnd(r_new / (r_new + o_new))
@@ -258,11 +292,11 @@ def build(cache=None):
             # county-part counts for both endpoints are in the repo.
             row['town_split'] = {'household_share_2020': None, 'growth_share_2010_2024': None, 'blend': None,
                                  'unavailable': 'town spans more than one county (data/hna/cross-county-places.json)'}
-        elif cty and s24 and p10.get(g) and p20.get(g) and k10.get(cty) and k20.get(cty) and c24.get(cty):
+        elif cty and s24 and p10.get(old(g)) and p20.get(g) and k10.get(cty) and k20.get(cty) and c24.get(cty):
             grow = c24[cty] - k10[cty]
             share = p20[g] / k20[cty]
             ok = grow >= MIN_COUNTY_GROWTH and grow >= MIN_COUNTY_GROWTH_RATE * k10[cty]
-            gshare = max(0.0, (s24 - p10[g]) / grow) if ok else None
+            gshare = max(0.0, (s24 - p10[old(g)]) / grow) if ok else None
             row['town_split'] = {'household_share_2020': rnd(share), 'growth_share_2010_2024': rnd(gshare),
                                  'blend': rnd((share + gshare) / 2) if gshare is not None else None}
         out_places[g] = row
@@ -274,7 +308,7 @@ def build(cache=None):
             'sources': [
                 'U.S. Census Bureau, ACS 5-year 2006-2010, 2010-2014 and 2020-2024: B25003, B25004, B25014, B25036, B25064, B25119 (data.census.gov)',
                 'U.S. Census Bureau, Census 2010 SF1 H4 and Census 2020 DHC H4 (data.census.gov)',
-                'Colorado State Demography Office, municipal households July 2024 (data/hna/source/sdo_muni_households.json) and county households 2024 (data/hna/source/dola_profiles_county.csv)',
+                'Colorado State Demography Office, Vintage 2025: municipal households July 2024 (data/hna/source/sdo_muni_households.json) and county households 2024 (data/hna/source/dola_household_county.csv)',
             ],
             'rule': {
                 'universe': f'towns with {MIN_HH}+ households in ACS 2006-2010',
