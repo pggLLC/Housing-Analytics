@@ -548,6 +548,8 @@ output[id$="-v"], .stress-slider output { font-variant-numeric: tabular-nums; fo
 .tc-sw { display: inline-block; width: 1.1rem; height: .8rem; border-radius: 2px; border: 2px solid var(--pine-deep); background: var(--pine); opacity: .7; }
 .tc-sw-out { background: transparent; border: 1px dashed var(--grey); opacity: 1; }
 .tc-sw-across { background: transparent; border: 2px dashed var(--rust); opacity: 1; }
+.tc-sw-sma { background: var(--tint-blue); border: 2px dashed var(--c-blue); opacity: 1; }
+.tc-pull-box h3 { font-size: 1rem; }
 .tc-sw-pin { width: .9rem; height: .9rem; border-radius: 50%; background: var(--pine); border: 2px solid var(--on-dark); box-shadow: 0 0 0 1px var(--shade); opacity: 1; }
 .tc-sw-cap { height: 3px; border: 0; background: var(--pine); opacity: 1; }
 .tc-sw-pen { height: 0; border: 0; border-top: 3px dashed var(--rust); background: transparent; opacity: 1; }
