@@ -443,7 +443,10 @@ def build():
         }
         rec.update(older_workers((aux.get('wac_primary_counties') or {}).get(fips)))
         # A county's in-commuters all live outside it (step 5), so all are the group that can add to its need.
-        hb = households_by_band((tiers.get('counties') or {}).get(fips), xw.get(fips))
+        ct = (tiers.get('counties') or {}).get(fips)
+        rec['incommuters_same_county'] = None
+        rec['incommuters_outside_county'] = int(sum(ct)) if ct else None
+        hb = households_by_band(ct, xw.get(fips))
         rec['incommuter_households_by_ami'] = {'same_county': None, 'outside_county': hb} if hb else None
         if with_need(rec, (tiers.get('counties') or {}).get(fips), fips) is None:
             rec['unavailableReason'] = 'Missing LODES in-commuters by pay tier or the households-per-job crosswalk for this county.'

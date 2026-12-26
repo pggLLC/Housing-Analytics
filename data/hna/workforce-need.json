@@ -19,6 +19,8 @@
     117522
    ],
    "incommuters_out_of_state": 3028,
+   "incommuters_outside_county": 164797,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 300391,
    "jobs_here": 252478,
@@ -60,6 +62,8 @@
     1505
    ],
    "incommuters_out_of_state": 335,
+   "incommuters_outside_county": 3072,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 10092,
    "jobs_here": 6640,
@@ -101,6 +105,8 @@
     159145
    ],
    "incommuters_out_of_state": 3028,
+   "incommuters_outside_county": 217483,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 416948,
    "jobs_here": 338717,
@@ -142,6 +148,8 @@
     715
    ],
    "incommuters_out_of_state": 280,
+   "incommuters_outside_county": 1344,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 7664,
    "jobs_here": 4540,
@@ -183,6 +191,8 @@
     120
    ],
    "incommuters_out_of_state": 97,
+   "incommuters_outside_county": 240,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 2209,
    "jobs_here": 1228,
@@ -224,6 +234,8 @@
     323
    ],
    "incommuters_out_of_state": 22,
+   "incommuters_outside_county": 499,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 1894,
    "jobs_here": 1037,
@@ -265,6 +277,8 @@
     81654
    ],
    "incommuters_out_of_state": 1625,
+   "incommuters_outside_county": 107869,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 236654,
    "jobs_here": 185049,
@@ -306,6 +320,8 @@
     23035
    ],
    "incommuters_out_of_state": 512,
+   "incommuters_outside_county": 32098,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 49298,
    "jobs_here": 38349,
@@ -347,6 +363,8 @@
     1552
    ],
    "incommuters_out_of_state": 131,
+   "incommuters_outside_county": 2657,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 12769,
    "jobs_here": 8270,
@@ -388,6 +406,8 @@
     160
    ],
    "incommuters_out_of_state": 40,
+   "incommuters_outside_county": 277,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 1480,
    "jobs_here": 631,
@@ -429,6 +449,8 @@
     1320
    ],
    "incommuters_out_of_state": 36,
+   "incommuters_outside_county": 2070,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 4431,
    "jobs_here": 3394,
@@ -470,6 +492,8 @@
     275
    ],
    "incommuters_out_of_state": 53,
+   "incommuters_outside_county": 502,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 2883,
    "jobs_here": 1430,
@@ -511,6 +535,8 @@
     198
    ],
    "incommuters_out_of_state": 57,
+   "incommuters_outside_county": 345,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 1600,
    "jobs_here": 949,
@@ -552,6 +578,8 @@
     299
    ],
    "incommuters_out_of_state": 8,
+   "incommuters_outside_county": 468,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 1633,
    "jobs_here": 803,
@@ -593,6 +621,8 @@
     175
    ],
    "incommuters_out_of_state": 12,
+   "incommuters_outside_county": 389,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 2147,
    "jobs_here": 981,
@@ -634,6 +664,8 @@
     1465
    ],
    "incommuters_out_of_state": 203,
+   "incommuters_outside_county": 2676,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 14143,
    "jobs_here": 7842,
@@ -675,6 +707,8 @@
     284297
    ],
    "incommuters_out_of_state": 8319,
+   "incommuters_outside_county": 374865,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 651715,
    "jobs_here": 573014,
@@ -716,6 +750,8 @@
     94
    ],
    "incommuters_out_of_state": 33,
+   "incommuters_outside_county": 196,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 1079,
    "jobs_here": 449,
@@ -757,6 +793,8 @@
     59946
    ],
    "incommuters_out_of_state": 1124,
+   "incommuters_outside_county": 85678,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 189401,
    "jobs_here": 140689,
@@ -798,6 +836,8 @@
     8482
    ],
    "incommuters_out_of_state": 2453,
+   "incommuters_outside_county": 14867,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 43795,
    "jobs_here": 35281,
@@ -839,6 +879,8 @@
     1784
    ],
    "incommuters_out_of_state": 63,
+   "incommuters_outside_county": 2630,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 9623,
    "jobs_here": 4780,
@@ -880,6 +922,8 @@
     46021
    ],
    "incommuters_out_of_state": 3386,
+   "incommuters_outside_county": 69868,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 378003,
    "jobs_here": 282790,
@@ -921,6 +965,8 @@
     2229
    ],
    "incommuters_out_of_state": 88,
+   "incommuters_outside_county": 3810,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 18682,
    "jobs_here": 10646,
@@ -962,6 +1008,8 @@
     4885
    ],
    "incommuters_out_of_state": 669,
+   "incommuters_outside_county": 7594,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 35970,
    "jobs_here": 24220,
@@ -1003,6 +1051,8 @@
     2625
    ],
    "incommuters_out_of_state": 12,
+   "incommuters_outside_county": 3412,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 5443,
    "jobs_here": 4536,
@@ -1044,6 +1094,8 @@
     1607
    ],
    "incommuters_out_of_state": 465,
+   "incommuters_outside_county": 3307,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 10605,
    "jobs_here": 7678,
@@ -1085,6 +1137,8 @@
     1401
    ],
    "incommuters_out_of_state": 281,
+   "incommuters_outside_county": 2773,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 12973,
    "jobs_here": 8955,
@@ -1126,6 +1180,8 @@
     32
    ],
    "incommuters_out_of_state": 10,
+   "incommuters_outside_county": 74,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 516,
    "jobs_here": 260,
@@ -1167,6 +1223,8 @@
     265
    ],
    "incommuters_out_of_state": 53,
+   "incommuters_outside_county": 541,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 2761,
    "jobs_here": 1484,
@@ -1208,6 +1266,8 @@
     87
    ],
    "incommuters_out_of_state": 30,
+   "incommuters_outside_county": 126,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 931,
    "jobs_here": 464,
@@ -1249,6 +1309,8 @@
     104173
    ],
    "incommuters_out_of_state": 1587,
+   "incommuters_outside_county": 151094,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 310236,
    "jobs_here": 256204,
@@ -1290,6 +1352,8 @@
     48
    ],
    "incommuters_out_of_state": 24,
+   "incommuters_outside_county": 116,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 1121,
    "jobs_here": 432,
@@ -1331,6 +1395,8 @@
     454
    ],
    "incommuters_out_of_state": 226,
+   "incommuters_outside_county": 890,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 4922,
    "jobs_here": 2788,
@@ -1372,6 +1438,8 @@
     453
    ],
    "incommuters_out_of_state": 47,
+   "incommuters_outside_county": 753,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 3787,
    "jobs_here": 2313,
@@ -1413,6 +1481,8 @@
     4450
    ],
    "incommuters_out_of_state": 3197,
+   "incommuters_outside_county": 7473,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 35672,
    "jobs_here": 26180,
@@ -1454,6 +1524,8 @@
     38870
    ],
    "incommuters_out_of_state": 2906,
+   "incommuters_outside_county": 60244,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 215979,
    "jobs_here": 158199,
@@ -1495,6 +1567,8 @@
     513
    ],
    "incommuters_out_of_state": 328,
+   "incommuters_outside_county": 1082,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 6347,
    "jobs_here": 4041,
@@ -1536,6 +1610,8 @@
     364
    ],
    "incommuters_out_of_state": 33,
+   "incommuters_outside_county": 660,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 3195,
    "jobs_here": 1616,
@@ -1577,6 +1653,8 @@
     1100
    ],
    "incommuters_out_of_state": 414,
+   "incommuters_outside_county": 2093,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 10414,
    "jobs_here": 6358,
@@ -1618,6 +1696,8 @@
     7588
    ],
    "incommuters_out_of_state": 1890,
+   "incommuters_outside_county": 13557,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 83629,
    "jobs_here": 62998,
@@ -1659,6 +1739,8 @@
     133
    ],
    "incommuters_out_of_state": 19,
+   "incommuters_outside_county": 548,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 843,
    "jobs_here": 877,
@@ -1700,6 +1782,8 @@
     534
    ],
    "incommuters_out_of_state": 188,
+   "incommuters_outside_county": 983,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 6287,
    "jobs_here": 3846,
@@ -1741,6 +1825,8 @@
     1052
    ],
    "incommuters_out_of_state": 751,
+   "incommuters_outside_county": 2186,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 13241,
    "jobs_here": 8860,
@@ -1782,6 +1868,8 @@
     2832
    ],
    "incommuters_out_of_state": 418,
+   "incommuters_outside_county": 5265,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 22923,
    "jobs_here": 15924,
@@ -1823,6 +1911,8 @@
     2799
    ],
    "incommuters_out_of_state": 343,
+   "incommuters_outside_county": 4171,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 16811,
    "jobs_here": 12612,
@@ -1864,6 +1954,8 @@
     831
    ],
    "incommuters_out_of_state": 135,
+   "incommuters_outside_county": 1806,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 7849,
    "jobs_here": 5305,
@@ -1905,6 +1997,8 @@
     576
    ],
    "incommuters_out_of_state": 64,
+   "incommuters_outside_county": 969,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 3352,
    "jobs_here": 2077,
@@ -1946,6 +2040,8 @@
     949
    ],
    "incommuters_out_of_state": 15,
+   "incommuters_outside_county": 1449,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 5462,
    "jobs_here": 2808,
@@ -1987,6 +2083,8 @@
     416
    ],
    "incommuters_out_of_state": 115,
+   "incommuters_outside_county": 609,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 2917,
    "jobs_here": 1870,
@@ -2028,6 +2126,8 @@
     6053
    ],
    "incommuters_out_of_state": 1069,
+   "incommuters_outside_county": 10263,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 22210,
    "jobs_here": 19315,
@@ -2069,6 +2169,8 @@
     578
    ],
    "incommuters_out_of_state": 202,
+   "incommuters_outside_county": 1243,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 6481,
    "jobs_here": 4180,
@@ -2110,6 +2212,8 @@
     8674
    ],
    "incommuters_out_of_state": 586,
+   "incommuters_outside_county": 15397,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 74863,
    "jobs_here": 56074,
@@ -2151,6 +2255,8 @@
     628
    ],
    "incommuters_out_of_state": 254,
+   "incommuters_outside_county": 892,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 3829,
    "jobs_here": 2768,
@@ -2192,6 +2298,8 @@
     696
    ],
    "incommuters_out_of_state": 126,
+   "incommuters_outside_county": 1542,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 6359,
    "jobs_here": 3778,
@@ -2233,6 +2341,8 @@
     2809
    ],
    "incommuters_out_of_state": 794,
+   "incommuters_outside_county": 5066,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 21976,
    "jobs_here": 15131,
@@ -2274,6 +2384,8 @@
     420
    ],
    "incommuters_out_of_state": 53,
+   "incommuters_outside_county": 770,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 3055,
    "jobs_here": 1595,
@@ -2315,6 +2427,8 @@
     60
    ],
    "incommuters_out_of_state": 24,
+   "incommuters_outside_county": 156,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 630,
    "jobs_here": 424,
@@ -2356,6 +2470,8 @@
     1414
    ],
    "incommuters_out_of_state": 436,
+   "incommuters_outside_county": 2757,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 7945,
    "jobs_here": 6431,
@@ -2397,6 +2513,8 @@
     83
    ],
    "incommuters_out_of_state": 77,
+   "incommuters_outside_county": 202,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 1302,
    "jobs_here": 560,
@@ -2438,6 +2556,8 @@
     5780
    ],
    "incommuters_out_of_state": 1616,
+   "incommuters_outside_county": 11768,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 27859,
    "jobs_here": 23727,
@@ -2479,6 +2599,8 @@
     1927
    ],
    "incommuters_out_of_state": 111,
+   "incommuters_outside_county": 3421,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 11541,
    "jobs_here": 7443,
@@ -2520,6 +2642,8 @@
     195
    ],
    "incommuters_out_of_state": 43,
+   "incommuters_outside_county": 338,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 2586,
    "jobs_here": 1093,
@@ -2561,6 +2685,8 @@
     33452
    ],
    "incommuters_out_of_state": 2151,
+   "incommuters_outside_county": 47248,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 157400,
    "jobs_here": 115147,
@@ -2602,6 +2728,8 @@
     734
    ],
    "incommuters_out_of_state": 232,
+   "incommuters_outside_county": 1163,
+   "incommuters_same_county": null,
    "job_growth_note": "Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.",
    "jobs_base": 6769,
    "jobs_here": 3653,
@@ -2627,7 +2755,7 @@
  },
  "meta": {
   "baseYear": 2024,
-  "generated_at": "2026-12-26T16:46:30Z",
+  "generated_at": "2026-12-26T17:52:22Z",
   "generated_by": "scripts/hna/build_workforce_need.py",
   "horizonYear": 2044,
   "income_cut": "le120",
