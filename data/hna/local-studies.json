@@ -713,16 +713,36 @@
     {
       "kind": "hna",
       "status": "final",
-      "title": "At Home in Fruita Housing Needs Assessment & Housing Action Plan_December 2025",
-      "date": "2026-03-11",
-      "url": "https://www.fruita.org/DocumentCenter/View/4185/",
+      "title": "At Home in Fruita Housing Needs Assessment & Housing Action Plan",
+      "client": "City of Fruita",
+      "author": "Points Consulting",
+      "date": "2025-11-10",
+      "date_note": "Final draft dated 10 November 2025; DOLA's approved list shows it approved 11 March 2026.",
       "dola_approved": "2026-03-11",
-      "source": "dola",
-      "checked": "2026-12-02",
+      "url": "https://www.fruita.org/DocumentCenter/View/4185/",
       "covers": [
         "0828745"
       ],
-      "id": "at-home-in-fruita-housing-needs-assessment-housing-action-plan-decembe"
+      "source": "town_page",
+      "checked": "2026-12-25",
+      "ten_year_need": {
+        "from": 2024,
+        "to": 2034,
+        "low": 192,
+        "high": 390,
+        "high_rentals": 228,
+        "high_owner": 162,
+        "high_split": "Needs-Driven: income bands first moved toward the CHAS cost-burden target, then renters and owners split within each band (Table 3.4, p. 19)",
+        "high_market_driven_rentals": 106,
+        "high_market_driven_owner": 284,
+        "high_market_driven_pages": "Table A.1, p. 180",
+        "scenarios": "Expected (low) and Potential (high) growth",
+        "pages": "Tables 3.2-3.4, pp. 16-19"
+      },
+      "method_note": "Grows the city's own population on a trend fit (Census population estimates with DOLA migration, CDC fertility and NVSS survival; p. 14), divides by a fixed 2.62 people per household (ACS 2023; p. 15) from a modeled 5,310 households in 2024, and adds no vacancy allowance. Its rental and owner counts are its Needs-Driven forecast: income bands are first moved toward a target built from HUD CHAS cost-burden counts, weighted for private building, then renters and owners split by today's tenure rate within each band, with no owners at or below 30% AMI (pp. 17-19, 176-177). Its Market-Driven forecast keeps today's income mix and gives the same 390 homes with 106 rentals (Table A.1, p. 180).",
+      "vs_coho": "It runs lower than this count: it holds household size at 2.62 for ten years (the State Demography Office counts 2.50 in 2025, and falling), starts from a modeled 5,310 households (the State Demography Office counts 5,460 in 2024) and adds no room for homes to stand empty.",
+      "vs_coho_checked": "2026-12-25",
+      "id": "at-home-in-fruita-housing-needs-assessment-housing-action-plan-2025"
     },
     {
       "kind": "hna",
