@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-26T16:00:20.157561Z",
+  "generated": "2026-12-26T22:24:48.366682Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 1029325
+      "bytes": 1029704
     },
     "data/_qa-status.json": {
       "featureCount": 0,
@@ -1184,7 +1184,7 @@
     "data/environmental/epa-superfund-co.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 341447
+      "bytes": 341882
     },
     "data/environmental/fema-flood-co.geojson": {
       "featureCount": 4,
@@ -5496,6 +5496,11 @@
       "placeholder": false,
       "bytes": 138930
     },
+    "data/hna/rental-strain.json": {
+      "featureCount": 64,
+      "placeholder": false,
+      "bytes": 295488
+    },
     "data/hna/scenario-baseline/08001.json": {
       "featureCount": 0,
       "placeholder": false,
@@ -5864,7 +5869,7 @@
     "data/hna/source/lodes_primary_jobs.json": {
       "featureCount": 64,
       "placeholder": false,
-      "bytes": 123391
+      "bytes": 143476
     },
     "data/hna/source/sdo_muni_households.json": {
       "featureCount": 0,
@@ -8639,7 +8644,7 @@
     "data/hna/workforce-need.json": {
       "featureCount": 64,
       "placeholder": false,
-      "bytes": 410885
+      "bytes": 594681
     },
     "data/hna/zhvi-place-crosswalk.json": {
       "featureCount": 0,
@@ -8999,7 +9004,7 @@
     "data/market/hud_lihtc_co.geojson": {
       "featureCount": 926,
       "placeholder": false,
-      "bytes": 1815872
+      "bytes": 1149843
     },
     "data/market/hud_s8_contracts_co.json": {
       "featureCount": 0,

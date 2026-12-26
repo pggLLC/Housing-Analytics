@@ -2,9 +2,9 @@
 
 js/county-measures.js
 
-County measures shared by the home page map (js/components/home-need-map.js)
-and the data map (data-map-browser.html), so both draw the same figures and
-grey out the same counties.
+County measures shared by the county need map on Home and the Places hub
+(hub/county-need.js) and the data map (data-map-browser.html), so both draw
+the same figures and grey out the same counties.
 
   CountyMeasures.loadField(field, fetchJson) → Promise<{ values, unreliable, names, boundaries }>
     values[field][geoid]     number
@@ -16,7 +16,7 @@ Sources:
   ACS 5-year figures: data/co-county-demographics.json (scripts/build_co_demographics.py)
   Permits: Census Building Permits Survey counts in data/hna/permits.json
   Ratios: the same ACS five-year medians (rent and value against income)
-  Lowest-income shortfall: HUD CHAS 2018–2022 (data/hna/chas_affordable_available.json)
+  Lowest-income shortfall: HUD CHAS 2019–2023 (data/hna/chas_affordable_available.json)
   Projections: State Demography Office county forecast (data/hna/projections/<fips>.json)
   Margins: data/hna/acs-reliability.json
 

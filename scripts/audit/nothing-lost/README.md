@@ -14,6 +14,8 @@ column heading, chart and map (size and number of marks: SVG shapes, map markers
 canvas cells), image, frame, map pop-up (first marker of each map),
 message (status, alert and live regions, errors, empty states), and whether each is shown (laid out and not hidden
 by visibility or opacity on it or an ancestor).
+Names are read with the site glossary's definition pop-ups (`.gl-tooltip-popup`) set aside: which use of a term
+gets one depends on load timing, and a hidden element's text would include it (HA #3493, `#dq-need-county`).
 Extra states, each recording what it pressed or typed: full calculator open, open in for-sale mode, open after a
 recalculation; quick deal in for-sale mode and after a recalculation; market check with pick on the map and with an
 unknown address; site search and town search with no match; phone menu open.
