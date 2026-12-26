@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-26T12:00:59.374Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-26T15:59:44.972Z. Do not edit by hand.
 
 ---
 
@@ -328,7 +328,7 @@
 | `data/derived/market-analysis/neighborhood_access.json` | 3.87 MB | ✅ | — |
 | `data/derived/market-analysis/site_opportunities.json` | 9.3 KB | ✅ | — |
 | `data/derived/market-analysis/subsidy_layers.json` | 1.8 KB | ✅ | — |
-| `data/discovery-reports/latest.json` | 305.6 KB | ✅ | — |
+| `data/discovery-reports/latest.json` | 305.8 KB | ✅ | — |
 | `data/entitled-land/findings.json` | 2.1 KB | ✅ | — |
 | `data/environmental/epa-superfund-co.json` | 333.4 KB | ✅ | — |
 | `data/fixtures/example-for-sale-broad-income.scenario.json` | 7.0 KB | ✅ | — |
@@ -677,7 +677,7 @@
 | `data/hna/jurisdiction-metrics-digest/0830350.json` | 44.3 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0830420.json` | 44.3 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0830780.json` | 45.6 KB | ✅ | — |
-| `data/hna/jurisdiction-metrics-digest/0830835.json` | 45.5 KB | ✅ | — |
+| `data/hna/jurisdiction-metrics-digest/0830835.json` | 45.6 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0830890.json` | 44.3 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0830945.json` | 44.3 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0831550.json` | 45.4 KB | ✅ | — |
@@ -1113,7 +1113,7 @@
 | `data/hna/permits.json` | 289.6 KB | ✅ | — |
 | `data/hna/place-chas-coverage-stats.json` | 11.7 KB | ✅ | — |
 | `data/hna/place-chas.json` | 1.28 MB | ✅ | — |
-| `data/hna/place-decade-trends.json` | 154.7 KB | ✅ | — |
+| `data/hna/place-decade-trends.json` | 154.5 KB | ✅ | — |
 | `data/hna/place-hamilton-perry.json` | 87.4 KB | ✅ | — |
 | `data/hna/place-lehd.json` | 1.86 MB | ✅ | — |
 | `data/hna/place-od-flows.json` | 80.6 KB | ✅ | — |
