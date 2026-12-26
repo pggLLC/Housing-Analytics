@@ -49,6 +49,8 @@ assert.equal(P.record.spans, n, 'spans in the record');
 assert.deepEqual(Array.from(P.record.middle_half), [Math.round(q(0.25) * 100) / 100, Math.round(q(0.75) * 100) / 100], 'middle half of the record');
 assert.equal(P.record.outside_half_to_one_and_a_half, Math.round(outside * 10) / 10, 'share outside 0.5-1.5x');
 assert.match(P.record.line, new RegExp((Math.round(outside * 10)) + ' times in 10'), 'the line says the share');
+assert.match(P.record.line, /its pace over the ten years before/, 'the line names what it compares with (Codex P1 on #3492): the decade before, not a forecast');
+assert.ok(!/the forecast/.test(P.record.line), 'the record is not a forecast error');
 assert.equal(P.byKey.low_growth.params.migration_pct, Math.round(q(0.25) * 10) * 10, 'low preset is the low end of the middle half, rounded');
 assert.equal(P.byKey.high_growth.params.migration_pct, Math.round(q(0.75) * 10) * 10, 'high preset is the high end of the middle half, rounded');
 assert.ok(n > 500, 'non-vacuous: ' + n + ' spans');

@@ -37,7 +37,7 @@
       key: 'low_growth',
       label: 'Low migration',
       short: 'Moving in at 30%',
-      description: 'SDO’s forecast with 30% of its net arrivals each year. In a quarter of past decades, migration came in this low or lower. Births and deaths follow SDO’s forecast.',
+      description: 'SDO’s forecast with 30% of its net arrivals each year. In a quarter of past decades, a county’s migration came in this low or lower against the decade before. Births and deaths follow SDO’s forecast.',
       color: '#e07b39',
       params: { births_pct: 100, deaths_pct: 100, migration_pct: 30 },
     },
@@ -45,7 +45,7 @@
       key: 'high_growth',
       label: 'High migration',
       short: 'Moving in at 140%',
-      description: 'SDO’s forecast with 1.4 times its net arrivals each year. In a quarter of past decades, migration came in this high or higher. Births and deaths follow SDO’s forecast.',
+      description: 'SDO’s forecast with 1.4 times its net arrivals each year. In a quarter of past decades, a county’s migration came in this high or higher against the decade before. Births and deaths follow SDO’s forecast.',
       color: '#4caf50',
       params: { births_pct: 100, deaths_pct: 100, migration_pct: 140 },
     },
@@ -66,8 +66,8 @@
 
   // The record behind the low and high presets, for the line pages show beside them.
   const RECORD = {
-    line: 'In past decades, migration landed outside half to one and a half times the forecast 6 times in 10.',
-    detail: 'Across 551 ten-year spans for Colorado counties of 20,000+ people, launched 1980 to 2015, net migration came in at 0.30 to 1.42 times the ten years before in the middle half of cases. The low and high presets are that middle half, rounded.',
+    line: 'In past decades, a county’s migration over ten years landed outside half to one and a half times its pace over the ten years before, 6 times in 10.',
+    detail: 'Across 551 ten-year spans for Colorado counties of 20,000+ people, launched 1980 to 2015, net migration came in at 0.30 to 1.42 times the ten years before in the middle half of cases. The low and high presets are that middle half, rounded. It measures how much migration swings from one decade to the next, not how far a State Demography Office forecast missed: no record of past SDO forecasts is published.',
     source: 'Colorado State Demography Office, county components of change, Vintage 2025 (October 2026)',
     middle_half: [0.30, 1.42],
     outside_half_to_one_and_a_half: 0.60,
