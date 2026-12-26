@@ -116,6 +116,16 @@
     var shared = Object.keys(moved).filter(function (p) { return moved[p] === to; }).length > 1;
     return (!shared || e.path === 'select-jurisdiction.html' ? menuName(to) : null) || e.label;
   }
+  // Dead-end fix (paul 26 Dec "finish the small tasks"): the article's 8 county map files are bare pages, with no
+  // header, title or way back. Each Guides link opens the same map inside Housing costs by county instead.
+  var MAP_VIEW = { co_county_construction_wages: '?m=wages&at=cc-map', co_county_fhfa_hpi_change_10y: '?m=hpi10&at=cc-map',
+    co_county_median_rent_latest: '?m=rent&at=cc-map', co_county_permits_per_capita: '?m=permits&at=cc-map', co_county_rent_burden_30_latest: '?m=burden&at=cc-map',
+    co_county_vacancy_latest: '?m=vacancy&at=cc-map', co_county_rent_change_10y_win: '?at=cc-win10', co_county_rent_change_15y_win: '?at=cc-win15' };
+  function inCountyView(e) {
+    var k = String(e.path || '').replace(/^.*\//, '').replace(/\.html$/, '');
+    return MAP_VIEW[k] == null ? e : Object.assign({}, e, { href: '#/places/county-costs' + MAP_VIEW[k] });
+  }
+
   function item(e) {
     var shown = shownName(e);
     var link = e.href
@@ -231,7 +241,7 @@
     guides: function () {
       return hubHead('guides') +
         list(inHub('guides', function (e) { return e.role !== 'embedded-map'; })) +
-        '<h2>Maps from the Colorado housing costs article</h2>' + list(inHub('guides', function (e) { return e.role === 'embedded-map'; }));
+        '<h2>Maps from the Colorado housing costs article</h2>' + list(inHub('guides', function (e) { return e.role === 'embedded-map'; }).map(inCountyView));
     },
     data: function () { return hubHead('data') + list(inHub('data')); },
     assistance: function () { return hubHead('assistance') + list(inHub('assistance')); },
