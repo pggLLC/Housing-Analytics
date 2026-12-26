@@ -66,7 +66,7 @@ Record a named event locally and optionally forward to remote backend.
 
 Record a workflow page visit.
 
-@param {number} stepNum  1–5 workflow step number
+@param {number} stepNum  1–5 workflow step number (five steps since 4 Dec 2026)
 @param {string} label    Human-readable step name, e.g. 'market_analysis'
 
 ### `getSummary()`
