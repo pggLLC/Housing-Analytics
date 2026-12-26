@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26T16:06:13.282450Z",
+  "generated": "2026-12-26T17:46:40.238565Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -1184,7 +1184,7 @@
     "data/environmental/epa-superfund-co.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 341447
+      "bytes": 341882
     },
     "data/environmental/fema-flood-co.geojson": {
       "featureCount": 4,
@@ -8999,7 +8999,7 @@
     "data/market/hud_lihtc_co.geojson": {
       "featureCount": 926,
       "placeholder": false,
-      "bytes": 1815872
+      "bytes": 1149843
     },
     "data/market/hud_s8_contracts_co.json": {
       "featureCount": 0,
@@ -9294,7 +9294,7 @@
     "data/paper/figures.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 16275
+      "bytes": 16273
     },
     "data/paper/model-parameters.json": {
       "featureCount": 0,

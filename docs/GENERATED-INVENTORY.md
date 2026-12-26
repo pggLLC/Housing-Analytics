@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-26T16:13:33.847Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-26T17:45:50.744Z. Do not edit by hand.
 
 ---
 
@@ -33,7 +33,7 @@
 | `dashboard-data-sources-ui.html` | Data Sources Dashboard | COHO Analytics | 38.6 KB |
 | `dashboard.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
 | `data-explorer.html` | Data Explorer | COHO Analytics | 18.3 KB |
-| `data-hub.html` | Data and methods · COHO Analytics | 12.1 KB |
+| `data-hub.html` | Data and methods · COHO Analytics | 12.2 KB |
 | `data-map-browser.html` | Data Map · Geographic Datasets · COHO Analytics | 85.4 KB |
 | `data-review-hub.html` | Data Trust Center | COHO Analytics | 39.8 KB |
 | `data-status.html` | Data Status | COHO Analytics | 25.3 KB |
@@ -74,9 +74,9 @@
 | `member-sign-in.html` | Member sign in | COHO Analytics | 9.9 KB |
 | `methods.html` | Computational Methods | COHO Analytics | 54.3 KB |
 | `og-card.html` | Share card — COHO Analytics | 2.1 KB |
-| `opportunities-hub.html` | Opportunities · COHO Analytics | 12.2 KB |
+| `opportunities-hub.html` | Opportunities · COHO Analytics | 12.3 KB |
 | `pipeline.html` | How Affordable Housing Gets Built in Colorado | COHO Analytics | 2.2 KB |
-| `places-hub.html` | Places and need · COHO Analytics | 14.8 KB |
+| `places-hub.html` | Places and need · COHO Analytics | 14.9 KB |
 | `policy-briefs.html` | Housing News | COHO Analytics | 54.1 KB |
 | `policy-hub.html` | Policy and research · COHO Analytics | 18.3 KB |
 | `preservation-guide.html` | Preservation in Colorado | COHO Analytics | 12.5 KB |
@@ -330,7 +330,7 @@
 | `data/derived/market-analysis/subsidy_layers.json` | 1.8 KB | ✅ | — |
 | `data/discovery-reports/latest.json` | 305.8 KB | ✅ | — |
 | `data/entitled-land/findings.json` | 2.1 KB | ✅ | — |
-| `data/environmental/epa-superfund-co.json` | 333.4 KB | ✅ | — |
+| `data/environmental/epa-superfund-co.json` | 333.9 KB | ✅ | — |
 | `data/fixtures/example-for-sale-broad-income.scenario.json` | 7.0 KB | ✅ | — |
 | `data/fixtures/example-for-sale-compact.scenario.json` | 6.6 KB | ✅ | — |
 | `data/fixtures/example-for-sale-family.scenario.json` | 6.6 KB | ✅ | — |
