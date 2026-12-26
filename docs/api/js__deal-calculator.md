@@ -47,10 +47,6 @@ Populate every tier/bedroom from the selected shared rent-limit regime.
 Populate the county selector dropdown from HudFmr data.
 @param {HTMLSelectElement} sel
 
-### `collectBedroomMix()`
-
-Units by bedroom type across every checked AMI tier (split rows win over the tier dropdown).
-
 ### `renderAddedCredit(result, fmt)`
 
 #2161: the added credit's gross and net new equity, and the gap with it counted in the sources.

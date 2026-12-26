@@ -15,7 +15,7 @@ data/hna/ranking-index.json.
 
 ### `chasVintageLabel(vintage)`
 
-"HUD CHAS 2018-2022" from a CHAS file's vintage field.
+"HUD CHAS 2019-2023" from a CHAS file's vintage field.
 
 ### `acsAsOf(summary)`
 

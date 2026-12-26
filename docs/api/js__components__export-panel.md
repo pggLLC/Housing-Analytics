@@ -14,6 +14,10 @@ Requires: workflow-state.js (optional, used by exportFull)
 
 ## Symbols
 
+### `_settleCharts(node)`
+
+Stop each Chart.js chart inside node and draw it at once (no animation frame needed).
+
 ### `_toCsv(data)`
 
 Convert a plain object or array of objects to a CSV string.
