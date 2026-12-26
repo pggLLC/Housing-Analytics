@@ -422,7 +422,7 @@
     b.el.addEventListener('change', function (ev) {
       var t = ev.target;
       if (t && t.name === 'tc-in') { b.focus = t.value; toggle(b, t.value); }
-      if (t && t.name === 'tc-area') { b.pickId = t.value; b.pickWhy = ''; save(b); drawHead(b); drawCompare(b); }
+      if (t && t.name === 'tc-area') { b.pickId = t.value; b.pickWhy = ''; save(b); drawHead(b); drawCompare(b); drawPull(b); }
       if (t && t.name === 'tc-pop') setPop(b, { pop: t.value === 'older' ? 'older' : null, im: t.value === 'older' ? (b.ctx.mig || null) : null });
       if (t && t.name === 'tc-mig') { var v = Math.round(+t.value); setPop(b, { pop: 'older', im: v > 0 ? Math.min(MIG_MAX, v) : null }); }
     });
