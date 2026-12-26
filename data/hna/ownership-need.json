@@ -1,7 +1,7 @@
 {
   "schema": "hna-ownership-need/v1",
   "generated_from": {
-    "ranking_index_generated_at": "2026-12-24T17:48:47Z",
+    "ranking_index_generated_at": "2026-12-26T14:42:47Z",
     "engine": "js/hna/hna-ownership-need.js",
     "builder": "scripts/hna/build_jurisdiction_metrics_digest.mjs"
   },
@@ -531,7 +531,7 @@
       "name": "Summit County",
       "type": "county",
       "recommendation": "Subsidized ownership strategy",
-      "recommendation_detail": "Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs 1.91 times what a 100% AMI household can buy. Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.",
+      "recommendation_detail": "Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs 1.92 times what a 100% AMI household can buy. Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.",
       "data_quality": "High",
       "renter_cost_burdened": 1559,
       "owner_cost_burdened": 2394,
@@ -651,8 +651,8 @@
       "affordability_classification": "stretch",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 494031,
-        "pct": -2.3,
+        "linePrice": 491567,
+        "pct": -1.8,
         "becomes": "priced-out"
       },
       "caveats": [
@@ -744,7 +744,7 @@
       "name": "Lone Tree (city)",
       "type": "place",
       "recommendation": "Subsidized ownership strategy",
-      "recommendation_detail": "Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs 1.76 times what a 100% AMI household can buy. Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.",
+      "recommendation_detail": "Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs 1.77 times what a 100% AMI household can buy. Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.",
       "data_quality": "High",
       "renter_cost_burdened": 965,
       "owner_cost_burdened": 761,
@@ -890,8 +890,8 @@
       "affordability_classification": "stretch",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 494031,
-        "pct": -1.8,
+        "linePrice": 491567,
+        "pct": -1.3,
         "becomes": "priced-out"
       },
       "caveats": [
@@ -1061,7 +1061,7 @@
       "name": "Cherry Creek (CDP)",
       "type": "cdp",
       "recommendation": "Subsidized ownership strategy",
-      "recommendation_detail": "Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs 1.71 times what a 100% AMI household can buy. Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.",
+      "recommendation_detail": "Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs 1.72 times what a 100% AMI household can buy. Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.",
       "data_quality": "High",
       "renter_cost_burdened": 454,
       "owner_cost_burdened": 707,
@@ -1155,8 +1155,8 @@
       "affordability_classification": "stretch",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 494031,
-        "pct": -0.9,
+        "linePrice": 491567,
+        "pct": -0.4,
         "becomes": "priced-out"
       },
       "caveats": [
@@ -1288,7 +1288,12 @@
       "ownership_pressure_tier": "Very High",
       "ownership_fit_tier": "Very High",
       "affordability_classification": "stretch",
-      "affordability_near_line": null,
+      "affordability_near_line": {
+        "amiPct": 100,
+        "linePrice": 491567,
+        "pct": -2.5,
+        "becomes": "priced-out"
+      },
       "caveats": [
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
         "Modeled home value falls between the 80% and 100% AMI purchase thresholds; verify current listings and carrying costs locally.",
@@ -1524,8 +1529,8 @@
       "affordability_classification": "market-attainable",
       "affordability_near_line": {
         "amiPct": 80,
-        "linePrice": 395225,
-        "pct": -2.6,
+        "linePrice": 393253,
+        "pct": -2.1,
         "becomes": "stretch"
       },
       "caveats": [
@@ -1870,8 +1875,8 @@
       "affordability_classification": "priced-out",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 494031,
-        "pct": 0.1,
+        "linePrice": 491567,
+        "pct": 0.6,
         "becomes": "stretch"
       },
       "caveats": [
@@ -2461,7 +2466,7 @@
       "name": "Cherry Hills Village (city)",
       "type": "place",
       "recommendation": "Subsidized ownership strategy",
-      "recommendation_detail": "Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs 6.47 times what a 100% AMI household can buy. Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.",
+      "recommendation_detail": "Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs 6.50 times what a 100% AMI household can buy. Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.",
       "data_quality": "High",
       "renter_cost_burdened": 20,
       "owner_cost_burdened": 516,
@@ -2579,12 +2584,7 @@
       "ownership_pressure_tier": "Very High",
       "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
-      "affordability_near_line": {
-        "amiPct": 100,
-        "linePrice": 447372,
-        "pct": 2.9,
-        "becomes": "stretch"
-      },
+      "affordability_near_line": null,
       "caveats": [
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
         "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
@@ -2691,8 +2691,8 @@
       "affordability_classification": "stretch",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 494031,
-        "pct": -1.7,
+        "linePrice": 491567,
+        "pct": -1.2,
         "becomes": "priced-out"
       },
       "caveats": [
@@ -2828,8 +2828,8 @@
       "affordability_classification": "stretch",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 494031,
-        "pct": -1.9,
+        "linePrice": 491567,
+        "pct": -1.5,
         "becomes": "priced-out"
       },
       "caveats": [
@@ -3314,7 +3314,7 @@
       "name": "New Castle (town)",
       "type": "place",
       "recommendation": "Subsidized ownership strategy",
-      "recommendation_detail": "Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs 1.64 times what a 100% AMI household can buy. Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.",
+      "recommendation_detail": "Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs 1.65 times what a 100% AMI household can buy. Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.",
       "data_quality": "High",
       "renter_cost_burdened": 109,
       "owner_cost_burdened": 475,
@@ -3803,8 +3803,8 @@
       "affordability_classification": "priced-out",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 334157,
-        "pct": 1,
+        "linePrice": 332490,
+        "pct": 1.5,
         "becomes": "stretch"
       },
       "caveats": [
@@ -3897,7 +3897,7 @@
       "name": "Fruita (city)",
       "type": "place",
       "recommendation": "Subsidized ownership strategy",
-      "recommendation_detail": "Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs 1.38 times what a 100% AMI household can buy. Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.",
+      "recommendation_detail": "Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs 1.39 times what a 100% AMI household can buy. Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.",
       "data_quality": "High",
       "renter_cost_burdened": 360,
       "owner_cost_burdened": 1235,
@@ -3949,7 +3949,7 @@
       "name": "Snowmass Village (town)",
       "type": "place",
       "recommendation": "Subsidized ownership strategy",
-      "recommendation_detail": "Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs 5.23 times what a 100% AMI household can buy. Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.",
+      "recommendation_detail": "Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs 5.25 times what a 100% AMI household can buy. Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.",
       "data_quality": "High",
       "renter_cost_burdened": 190,
       "owner_cost_burdened": 315,
@@ -4053,7 +4053,7 @@
       "name": "Black Forest (CDP)",
       "type": "cdp",
       "recommendation": "Subsidized ownership strategy",
-      "recommendation_detail": "Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs 2.14 times what a 100% AMI household can buy. Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.",
+      "recommendation_detail": "Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs 2.15 times what a 100% AMI household can buy. Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.",
       "data_quality": "High",
       "renter_cost_burdened": 95,
       "owner_cost_burdened": 1150,
@@ -4356,8 +4356,8 @@
       "affordability_classification": "stretch",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 514615,
-        "pct": -2.8,
+        "linePrice": 512049,
+        "pct": -2.4,
         "becomes": "priced-out"
       },
       "caveats": [
@@ -4423,7 +4423,7 @@
       "name": "Mountain Village (town)",
       "type": "place",
       "recommendation": "Subsidized ownership strategy",
-      "recommendation_detail": "Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs 4.55 times what a 100% AMI household can buy. Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.",
+      "recommendation_detail": "Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs 4.57 times what a 100% AMI household can buy. Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.",
       "data_quality": "High",
       "renter_cost_burdened": 229,
       "owner_cost_burdened": 85,
@@ -4648,8 +4648,8 @@
       "affordability_classification": "market-attainable",
       "affordability_near_line": {
         "amiPct": 80,
-        "linePrice": 267326,
-        "pct": -1.6,
+        "linePrice": 265992,
+        "pct": -1.1,
         "becomes": "stretch"
       },
       "caveats": [
@@ -4742,7 +4742,7 @@
       "name": "Chaffee County",
       "type": "county",
       "recommendation": "Subsidized ownership strategy",
-      "recommendation_detail": "Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs 1.82 times what a 100% AMI household can buy. Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.",
+      "recommendation_detail": "Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs 1.83 times what a 100% AMI household can buy. Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.",
       "data_quality": "High",
       "renter_cost_burdened": 1167,
       "owner_cost_burdened": 1787,
@@ -4915,8 +4915,8 @@
       "affordability_classification": "priced-out",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 334157,
-        "pct": 2.1,
+        "linePrice": 332490,
+        "pct": 2.6,
         "becomes": "stretch"
       },
       "caveats": [
@@ -5104,8 +5104,8 @@
       "affordability_classification": "market-attainable",
       "affordability_near_line": {
         "amiPct": 80,
-        "linePrice": 267326,
-        "pct": -1.1,
+        "linePrice": 265992,
+        "pct": -0.6,
         "becomes": "stretch"
       },
       "caveats": [
@@ -5133,12 +5133,7 @@
       "ownership_pressure_tier": "Very High",
       "ownership_fit_tier": "Low",
       "affordability_classification": "stretch",
-      "affordability_near_line": {
-        "amiPct": 80,
-        "linePrice": 309044,
-        "pct": 2.6,
-        "becomes": "market-attainable"
-      },
+      "affordability_near_line": null,
       "caveats": [
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
         "Modeled home value falls between the 80% and 100% AMI purchase thresholds; verify current listings and carrying costs locally.",
@@ -5166,8 +5161,8 @@
       "affordability_classification": "market-attainable",
       "affordability_near_line": {
         "amiPct": 80,
-        "linePrice": 267326,
-        "pct": -2.6,
+        "linePrice": 265992,
+        "pct": -2.1,
         "becomes": "stretch"
       },
       "caveats": [
@@ -5223,8 +5218,8 @@
       "affordability_classification": "market-attainable",
       "affordability_near_line": {
         "amiPct": 80,
-        "linePrice": 319473,
-        "pct": -1.5,
+        "linePrice": 317880,
+        "pct": -1.1,
         "becomes": "stretch"
       },
       "caveats": [
@@ -5568,16 +5563,16 @@
       "overcrowding_rate": 0.0029,
       "ownership_pressure_tier": "Moderate",
       "ownership_fit_tier": "Moderate",
-      "affordability_classification": "stretch",
+      "affordability_classification": "priced-out",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 428503,
-        "pct": -0.2,
-        "becomes": "priced-out"
+        "linePrice": 426366,
+        "pct": 0.3,
+        "becomes": "stretch"
       },
       "caveats": [
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Modeled home value falls between the 80% and 100% AMI purchase thresholds; verify current listings and carrying costs locally.",
+        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
@@ -5797,7 +5792,7 @@
       "name": "Winter Park (town)",
       "type": "place",
       "recommendation": "Subsidized ownership strategy",
-      "recommendation_detail": "Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs 1.81 times what a 100% AMI household can buy. Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.",
+      "recommendation_detail": "Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs 1.82 times what a 100% AMI household can buy. Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.",
       "data_quality": "High",
       "renter_cost_burdened": 39,
       "owner_cost_burdened": 124,
@@ -6182,8 +6177,8 @@
       "affordability_classification": "priced-out",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 449774,
-        "pct": 1.5,
+        "linePrice": 447531,
+        "pct": 2,
         "becomes": "stretch"
       },
       "caveats": [
@@ -6211,7 +6206,12 @@
       "ownership_pressure_tier": "Very High",
       "ownership_fit_tier": "Very High",
       "affordability_classification": "stretch",
-      "affordability_near_line": null,
+      "affordability_near_line": {
+        "amiPct": 100,
+        "linePrice": 332490,
+        "pct": -2.5,
+        "becomes": "priced-out"
+      },
       "caveats": [
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
         "Modeled home value falls between the 80% and 100% AMI purchase thresholds; verify current listings and carrying costs locally.",
@@ -6372,8 +6372,8 @@
       "affordability_classification": "priced-out",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 428503,
-        "pct": 0.2,
+        "linePrice": 426366,
+        "pct": 0.7,
         "becomes": "stretch"
       },
       "caveats": [
@@ -6399,17 +6399,17 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0678,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "Moderate",
-      "affordability_classification": "market-attainable",
+      "ownership_fit_tier": "High",
+      "affordability_classification": "stretch",
       "affordability_near_line": {
         "amiPct": 80,
-        "linePrice": 313161,
-        "pct": -0.1,
-        "becomes": "stretch"
+        "linePrice": 311599,
+        "pct": 0.4,
+        "becomes": "market-attainable"
       },
       "caveats": [
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.",
+        "Modeled home value falls between the 80% and 100% AMI purchase thresholds; verify current listings and carrying costs locally.",
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
@@ -6511,12 +6511,7 @@
       "ownership_pressure_tier": "Very High",
       "ownership_fit_tier": "High",
       "affordability_classification": "priced-out",
-      "affordability_near_line": {
-        "amiPct": 100,
-        "linePrice": 428503,
-        "pct": 3,
-        "becomes": "stretch"
-      },
+      "affordability_near_line": null,
       "caveats": [
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
         "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
@@ -6542,7 +6537,12 @@
       "ownership_pressure_tier": "High",
       "ownership_fit_tier": "Moderate",
       "affordability_classification": "market-attainable",
-      "affordability_near_line": null,
+      "affordability_near_line": {
+        "amiPct": 80,
+        "linePrice": 393253,
+        "pct": -2.7,
+        "becomes": "stretch"
+      },
       "caveats": [
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
         "Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.",
@@ -6821,7 +6821,7 @@
       "name": "Keenesburg (town)",
       "type": "place",
       "recommendation": "Subsidized ownership strategy",
-      "recommendation_detail": "Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs 1.17 times what a 100% AMI household can buy. Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.",
+      "recommendation_detail": "Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs 1.18 times what a 100% AMI household can buy. Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.",
       "data_quality": "High",
       "renter_cost_burdened": 42,
       "owner_cost_burdened": 144,
@@ -7023,8 +7023,8 @@
       "affordability_classification": "priced-out",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 514615,
-        "pct": 1.4,
+        "linePrice": 512049,
+        "pct": 2,
         "becomes": "stretch"
       },
       "caveats": [
@@ -7081,8 +7081,8 @@
       "affordability_classification": "stretch",
       "affordability_near_line": {
         "amiPct": 80,
-        "linePrice": 395225,
-        "pct": 1.7,
+        "linePrice": 393253,
+        "pct": 2.2,
         "becomes": "market-attainable"
       },
       "caveats": [
@@ -7165,8 +7165,8 @@
       "affordability_classification": "priced-out",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 334157,
-        "pct": 1.2,
+        "linePrice": 332490,
+        "pct": 1.7,
         "becomes": "stretch"
       },
       "caveats": [
@@ -7301,8 +7301,8 @@
       "affordability_classification": "stretch",
       "affordability_near_line": {
         "amiPct": 80,
-        "linePrice": 267326,
-        "pct": 0.6,
+        "linePrice": 265992,
+        "pct": 1.1,
         "becomes": "market-attainable"
       },
       "caveats": [
@@ -7359,8 +7359,8 @@
       "affordability_classification": "stretch",
       "affordability_near_line": {
         "amiPct": 80,
-        "linePrice": 267326,
-        "pct": 1.8,
+        "linePrice": 265992,
+        "pct": 2.3,
         "becomes": "market-attainable"
       },
       "caveats": [
@@ -7417,8 +7417,8 @@
       "affordability_classification": "market-attainable",
       "affordability_near_line": {
         "amiPct": 80,
-        "linePrice": 267326,
-        "pct": -3,
+        "linePrice": 265992,
+        "pct": -2.5,
         "becomes": "stretch"
       },
       "caveats": [
@@ -7525,12 +7525,7 @@
       "ownership_pressure_tier": "Moderate",
       "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
-      "affordability_near_line": {
-        "amiPct": 100,
-        "linePrice": 494031,
-        "pct": 2.7,
-        "becomes": "stretch"
-      },
+      "affordability_near_line": null,
       "caveats": [
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
         "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
@@ -7555,16 +7550,16 @@
       "overcrowding_rate": 0.0215,
       "ownership_pressure_tier": "Low",
       "ownership_fit_tier": "Moderate",
-      "affordability_classification": "stretch",
+      "affordability_classification": "priced-out",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 334157,
-        "pct": -0.2,
-        "becomes": "priced-out"
+        "linePrice": 332490,
+        "pct": 0.3,
+        "becomes": "stretch"
       },
       "caveats": [
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Modeled home value falls between the 80% and 100% AMI purchase thresholds; verify current listings and carrying costs locally.",
+        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
@@ -7626,7 +7621,7 @@
       "name": "Mead (town)",
       "type": "place",
       "recommendation": "Subsidized ownership strategy",
-      "recommendation_detail": "Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs 1.27 times what a 100% AMI household can buy. Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.",
+      "recommendation_detail": "Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs 1.28 times what a 100% AMI household can buy. Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.",
       "data_quality": "High",
       "renter_cost_burdened": 55,
       "owner_cost_burdened": 535,
@@ -7889,7 +7884,7 @@
       "name": "Dacono (city)",
       "type": "place",
       "recommendation": "Subsidized ownership strategy",
-      "recommendation_detail": "Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs 1.14 times what a 100% AMI household can buy. Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.",
+      "recommendation_detail": "Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs 1.15 times what a 100% AMI household can buy. Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.",
       "data_quality": "High",
       "renter_cost_burdened": 195,
       "owner_cost_burdened": 659,
@@ -7958,8 +7953,8 @@
       "affordability_classification": "priced-out",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 475848,
-        "pct": 1.2,
+        "linePrice": 473474,
+        "pct": 1.7,
         "becomes": "stretch"
       },
       "caveats": [
@@ -8015,8 +8010,8 @@
       "affordability_classification": "stretch",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 428503,
-        "pct": -2.6,
+        "linePrice": 426366,
+        "pct": -2.1,
         "becomes": "priced-out"
       },
       "caveats": [
@@ -8099,8 +8094,8 @@
       "affordability_classification": "priced-out",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 337245,
-        "pct": 2,
+        "linePrice": 335563,
+        "pct": 2.5,
         "becomes": "stretch"
       },
       "caveats": [
@@ -8131,8 +8126,8 @@
       "affordability_classification": "market-attainable",
       "affordability_near_line": {
         "amiPct": 80,
-        "linePrice": 395225,
-        "pct": -0.9,
+        "linePrice": 393253,
+        "pct": -0.4,
         "becomes": "stretch"
       },
       "caveats": [
@@ -8214,8 +8209,8 @@
       "affordability_classification": "priced-out",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 494031,
-        "pct": 1.8,
+        "linePrice": 491567,
+        "pct": 2.3,
         "becomes": "stretch"
       },
       "caveats": [
@@ -8325,8 +8320,8 @@
       "affordability_classification": "priced-out",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 334157,
-        "pct": 1.7,
+        "linePrice": 332490,
+        "pct": 2.2,
         "becomes": "stretch"
       },
       "caveats": [
@@ -8383,8 +8378,8 @@
       "affordability_classification": "stretch",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 334157,
-        "pct": -1.2,
+        "linePrice": 332490,
+        "pct": -0.7,
         "becomes": "priced-out"
       },
       "caveats": [
@@ -8734,8 +8729,8 @@
       "affordability_classification": "stretch",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 334157,
-        "pct": -1.9,
+        "linePrice": 332490,
+        "pct": -1.4,
         "becomes": "priced-out"
       },
       "caveats": [
@@ -8949,8 +8944,8 @@
       "affordability_classification": "priced-out",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 334157,
-        "pct": 1.7,
+        "linePrice": 332490,
+        "pct": 2.2,
         "becomes": "stretch"
       },
       "caveats": [
@@ -9060,8 +9055,8 @@
       "affordability_classification": "stretch",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 334157,
-        "pct": -0.8,
+        "linePrice": 332490,
+        "pct": -0.3,
         "becomes": "priced-out"
       },
       "caveats": [
@@ -9568,8 +9563,8 @@
       "affordability_classification": "priced-out",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 399342,
-        "pct": 1.2,
+        "linePrice": 397350,
+        "pct": 1.8,
         "becomes": "stretch"
       },
       "caveats": [
@@ -9863,8 +9858,8 @@
       "affordability_classification": "market-attainable",
       "affordability_near_line": {
         "amiPct": 80,
-        "linePrice": 267326,
-        "pct": -1.5,
+        "linePrice": 265992,
+        "pct": -1,
         "becomes": "stretch"
       },
       "caveats": [
@@ -9878,7 +9873,7 @@
       "name": "Granby (town)",
       "type": "place",
       "recommendation": "Subsidized ownership strategy",
-      "recommendation_detail": "Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs 1.80 times what a 100% AMI household can buy. Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.",
+      "recommendation_detail": "Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs 1.81 times what a 100% AMI household can buy. Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.",
       "data_quality": "High",
       "renter_cost_burdened": 44,
       "owner_cost_burdened": 184,
@@ -10052,8 +10047,8 @@
       "affordability_classification": "priced-out",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 494031,
-        "pct": 0.4,
+        "linePrice": 491567,
+        "pct": 0.9,
         "becomes": "stretch"
       },
       "caveats": [
@@ -10581,7 +10576,12 @@
       "ownership_pressure_tier": "Moderate",
       "ownership_fit_tier": "Low",
       "affordability_classification": "stretch",
-      "affordability_near_line": null,
+      "affordability_near_line": {
+        "amiPct": 100,
+        "linePrice": 332490,
+        "pct": -2.7,
+        "becomes": "priced-out"
+      },
       "caveats": [
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
         "Modeled home value falls between the 80% and 100% AMI purchase thresholds; verify current listings and carrying costs locally.",
@@ -10635,8 +10635,8 @@
       "affordability_classification": "stretch",
       "affordability_near_line": {
         "amiPct": 80,
-        "linePrice": 267326,
-        "pct": 1.2,
+        "linePrice": 265992,
+        "pct": 1.7,
         "becomes": "market-attainable"
       },
       "caveats": [
@@ -11009,16 +11009,16 @@
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Moderate",
       "ownership_fit_tier": "Low",
-      "affordability_classification": "stretch",
+      "affordability_classification": "priced-out",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 334157,
-        "pct": 0,
-        "becomes": "priced-out"
+        "linePrice": 332490,
+        "pct": 0.5,
+        "becomes": "stretch"
       },
       "caveats": [
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Modeled home value falls between the 80% and 100% AMI purchase thresholds; verify current listings and carrying costs locally.",
+        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
         "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
       ]
@@ -11373,7 +11373,7 @@
       "name": "Hot Sulphur Springs (town)",
       "type": "place",
       "recommendation": "Subsidized ownership strategy",
-      "recommendation_detail": "Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs 1.26 times what a 100% AMI household can buy. Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.",
+      "recommendation_detail": "Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs 1.27 times what a 100% AMI household can buy. Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.",
       "data_quality": "High",
       "renter_cost_burdened": 22,
       "owner_cost_burdened": 108,
@@ -12023,8 +12023,8 @@
       "affordability_classification": "stretch",
       "affordability_near_line": {
         "amiPct": 80,
-        "linePrice": 267326,
-        "pct": 0.9,
+        "linePrice": 265992,
+        "pct": 1.4,
         "becomes": "market-attainable"
       },
       "caveats": [
@@ -12118,7 +12118,7 @@
       "name": "Towaoc (CDP)",
       "type": "cdp",
       "recommendation": "Subsidized ownership strategy",
-      "recommendation_detail": "Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs 1.27 times what a 100% AMI household can buy. Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.",
+      "recommendation_detail": "Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs 1.28 times what a 100% AMI household can buy. Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.",
       "data_quality": "High",
       "renter_cost_burdened": 50,
       "owner_cost_burdened": 50,
@@ -12503,8 +12503,8 @@
       "affordability_classification": "market-attainable",
       "affordability_near_line": {
         "amiPct": 80,
-        "linePrice": 314807,
-        "pct": -1.7,
+        "linePrice": 313237,
+        "pct": -1.2,
         "becomes": "stretch"
       },
       "caveats": [
@@ -12561,8 +12561,8 @@
       "affordability_classification": "stretch",
       "affordability_near_line": {
         "amiPct": 80,
-        "linePrice": 267326,
-        "pct": 2,
+        "linePrice": 265992,
+        "pct": 2.5,
         "becomes": "market-attainable"
       },
       "caveats": [
@@ -12832,8 +12832,8 @@
       "affordability_classification": "market-attainable",
       "affordability_near_line": {
         "amiPct": 80,
-        "linePrice": 267326,
-        "pct": -2.4,
+        "linePrice": 265992,
+        "pct": -1.9,
         "becomes": "stretch"
       },
       "caveats": [
@@ -13423,8 +13423,8 @@
       "affordability_classification": "market-attainable",
       "affordability_near_line": {
         "amiPct": 80,
-        "linePrice": 395225,
-        "pct": -3,
+        "linePrice": 393253,
+        "pct": -2.5,
         "becomes": "stretch"
       },
       "caveats": [
@@ -14054,7 +14054,7 @@
       "name": "Howard (CDP)",
       "type": "cdp",
       "recommendation": "Subsidized ownership strategy",
-      "recommendation_detail": "Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs 1.48 times what a 100% AMI household can buy. Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.",
+      "recommendation_detail": "Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs 1.49 times what a 100% AMI household can buy. Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.",
       "data_quality": "High",
       "renter_cost_burdened": 10,
       "owner_cost_burdened": 123,
@@ -14587,7 +14587,7 @@
       "name": "Hinsdale County",
       "type": "county",
       "recommendation": "Subsidized ownership strategy",
-      "recommendation_detail": "Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs 1.31 times what a 100% AMI household can buy. Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.",
+      "recommendation_detail": "Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs 1.32 times what a 100% AMI household can buy. Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.",
       "data_quality": "High",
       "renter_cost_burdened": 18,
       "owner_cost_burdened": 95,
