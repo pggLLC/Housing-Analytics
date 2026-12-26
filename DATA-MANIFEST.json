@@ -1,6 +1,6 @@
 {
   "manifest_version": "1.0",
-  "generated": "2026-12-26T17:08:30Z",
+  "generated": "2026-12-26T17:37:50Z",
   "description": "Comprehensive inventory of all data sources used in Housing Analytics. Each entry documents the file location, origin, refresh method, and fallback behavior.",
   "sources": [
     {
@@ -30,7 +30,7 @@
       "update_method": "manual",
       "status": "cached",
       "fallback_rule": "Show statewide ACS summary only; disable per-tract choropleth layer",
-      "last_update": "2026-11-08T14:59:39Z",
+      "last_update": "2026-12-26T16:03:23Z",
       "description": "Census tract-level housing and economic indicators for Colorado, including renter/owner household counts, median gross rent, median household income, cost burden rate, and vacancy rate (15 tracts)."
     },
     {
