@@ -109,8 +109,10 @@ Each slider is a percentage of SDO's forecast for the place loaded, so a setting
 | Preset | Births | Deaths | Migration |
 |--------|--------|--------|-----------|
 | SDO forecast | 100% | 100% | 100% |
-| Half the migration | 100% | 100% | 50% |
-| 1.5× the migration | 100% | 100% | 150% |
+| Low migration | 100% | 100% | 30% |
+| High migration | 100% | 100% | 140% |
+
+The low and high presets come from the record (26 Dec 2026). Across 551 ten-year spans for Colorado counties of 20,000+ people, launched 1980 to 2015, net migration in the next ten years came in at 0.30 to 1.42 times the ten years before in the middle half of cases, and outside half to one and a half times in 6 of 10 (SDO county components of change, Vintage 2025; `test/migration-record.test.mjs` re-derives them). Before then the presets were 50% and 150%, with no written source.
 
 Migration scales SDO's net migration at every age. Where the people SDO has arriving form fewer households than those leaving (a college town's students and graduates), less migration means more homes; the page says so when it happens.
 

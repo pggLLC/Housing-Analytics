@@ -237,19 +237,19 @@ const mesaData = { baselines: { '08077': baselines['08077'] }, projections: proj
   assert.match($('sbMigrationBasis').textContent, /^100% = SDO's forecast/);
 
   // Saved, it loads with the past, and the HNA page's saved line runs it.
-  // The slider keeps the preset's 50%, now of the past.
+  // The slider keeps the low preset's 30%, now of the past.
   choose('past');
-  assert(Math.abs(avgMigration(SB.getResults().custom) - past / 2) < 1e-6, 'the percentage carries over to the past');
+  assert(Math.abs(avgMigration(SB.getResults().custom) - past * 0.3) < 1e-6, 'the percentage carries over to the past');
   $('sbScenarioName').value = 'Past decade';
   $('sbSaveScenario').dispatchEvent(new w.Event('click'));
   const rec = w.ScenarioStorage.list().find((s) => s.name === 'Past decade');
   assert(rec, 'saved');
   assert.equal(rec.parameters.migration_from, 'past', 'the record keeps the choice');
-  assert.match($('sbSavedScenarios').textContent, /Moving in \(net\) 50% of the years before SDO's forecast/, 'and the list names it');
+  assert.match($('sbSavedScenarios').textContent, /Moving in \(net\) 30% of the years before SDO's forecast/, 'and the list names it');
   choose('sdo');
   w.document.querySelector(`.sb-load-btn[data-id="${rec.id}"]`).dispatchEvent(new w.Event('click'));
   assert.equal(pastRadio().checked, true, 'loading it chooses the past again');
-  assert(Math.abs(avgMigration(SB.getResults().custom) - past / 2) < 1e-6, 'and runs it');
+  assert(Math.abs(avgMigration(SB.getResults().custom) - past * 0.3) < 1e-6, 'and runs it');
   const params = M.paramsFromSaved(rec.parameters, sdo);
   const change = M.changeFromSdo(baselines['08077'], params);
   assert(Math.abs(change[20].population - (M.project(baselines['08077'], params)[20].population - M.project(baselines['08077'], {})[20].population)) < 1e-6 &&
