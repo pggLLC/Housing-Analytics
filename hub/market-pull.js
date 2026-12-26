@@ -69,7 +69,7 @@
       .sort(function (a, b) { return b.share - a.share || (a.geoid < b.geoid ? -1 : 1); });
     if (typeof renterOf !== 'function') return all;
     var cap = list.reduce(function (s, g) { return s + (renterOf(g) || 0); }, 0), held = 0, out = [];
-    all.some(function (t) { if (out.length && held + (renterOf(t.geoid) || 0) > cap) { all.capped = true; return true; } out.push(t); held += renterOf(t.geoid) || 0; return false; });
+    all.some(function (t) { if (held + (renterOf(t.geoid) || 0) > cap) { all.capped = true; return true; } out.push(t); held += renterOf(t.geoid) || 0; return false; });
     out.capped = !!all.capped; out.candidates = all.length;
     return out;
   }
@@ -89,7 +89,9 @@
   function measure(inp) {
     var d = inp.data || {}, list = inp.list || [], by = acsBy(inp.acs), smaList = (inp.sma || []).map(function (s) { return s.geoid; });
     var all = Object.keys(by);
-    var out = { tracts: list.length, renters: renters(by, list), sma: smaList.length ? { capped: !!(inp.sma && inp.sma.capped), candidates: (inp.sma && inp.sma.candidates) || smaList.length, tracts: smaList.length, renters: renters(by, smaList), seasonal: seasonal(by, smaList), workers: (inp.sma || []).reduce(function (s, x) { return s + x.workers; }, 0) } : null,
+    // smaOver: tracts met the share rule but the most tied already holds more renters than the market area, so none is
+    // drawn (Codex, HA #3483); the map note says so instead of saying no tract qualified.
+    var out = { smaOver: !smaList.length && inp.sma && inp.sma.candidates ? inp.sma.candidates : 0, tracts: list.length, renters: renters(by, list), sma: smaList.length ? { capped: !!(inp.sma && inp.sma.capped), candidates: (inp.sma && inp.sma.candidates) || smaList.length, tracts: smaList.length, renters: renters(by, smaList), seasonal: seasonal(by, smaList), workers: (inp.sma || []).reduce(function (s, x) { return s + x.workers; }, 0) } : null,
       seasonal: seasonal(by, list), seasonalState: seasonal(by, all) };
     if (d.fhfa && d.fhfa.by) {
       var ch = list.map(function (g) { var t = d.fhfa.by[g]; return t && typeof t.change_5y === 'number' ? t.change_5y : null; }).filter(function (v) { return v != null; });
@@ -161,7 +163,7 @@
   // The line under the map's key: what the secondary area is, and how many renters it holds.
   function mapNote(m, oos) {
     var s = m.sma;
-    return 'Secondary market area: ' + (s ? s.tracts + (s.tracts === 1 ? ' tract' : ' tracts') + ' outside the market area where at least 1 in 10 working residents has a job in it (' + num(s.workers) + ' workers; ' + num(s.renters) + ' renter households)' + (s.capped ? '; the ' + s.tracts + ' most tied of ' + num(s.candidates) + ', up to as many renter households as the market area holds' : '') : 'no tract outside the market area sends 1 in 10 of its working residents to jobs in it') +
+    return 'Secondary market area: ' + (s ? s.tracts + (s.tracts === 1 ? ' tract' : ' tracts') + ' outside the market area where at least 1 in 10 working residents has a job in it (' + num(s.workers) + ' workers; ' + num(s.renters) + ' renter households)' + (s.capped ? '; the ' + s.tracts + ' most tied of ' + num(s.candidates) + ', up to as many renter households as the market area holds' : '') : m.smaOver ? num(m.smaOver) + (m.smaOver === 1 ? ' tract outside the market area sends' : ' tracts outside the market area send') + ' 1 in 10 of its working residents to jobs in it, but the most tied one alone holds more renter households than the market area, so none is shown' : 'no tract outside the market area sends 1 in 10 of its working residents to jobs in it') +
       ', LODES 2024. It is not in CHFA’s rate, which CHFA tests on the market area alone.' + (oos > 0 ? ' Another ' + num(oos) + ' jobs here are held by people who live in another state; LODES gives only their state, so they are not mapped.' : '');
   }
 
