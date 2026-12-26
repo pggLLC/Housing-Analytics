@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-26T12:01:31.717Z",
+    "generated_at": "2026-12-26T13:18:27.094Z",
     "root": "data/",
     "file_count": 2038,
     "total_size_bytes": 253751636,
@@ -1204,7 +1204,7 @@
       "path": "census-multifamily-co.json",
       "kind": "json",
       "size_bytes": 118702,
-      "mtime": "2026-12-25T13:57:29.929Z",
+      "mtime": "2026-12-26T13:18:24.293Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -1320,7 +1320,7 @@
       "path": "co-county-demographics.json",
       "kind": "json",
       "size_bytes": 49065,
-      "mtime": "2026-12-25T13:57:27.490Z",
+      "mtime": "2026-12-26T13:18:22.107Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -39686,15 +39686,15 @@
       "path": "market/zillow_co_metros.json",
       "kind": "json",
       "size_bytes": 110335,
-      "mtime": "2026-12-19T12:22:30.348Z",
+      "mtime": "2026-12-26T13:18:15.087Z",
       "shape": "object",
       "keys": [
-        "median_list_price_metro",
+        "zhvi_metro",
         "zori_metro",
-        "zhvi_metro"
+        "median_list_price_metro"
       ],
       "key_count": 3,
-      "primary_array_key": "median_list_price_metro",
+      "primary_array_key": "zhvi_metro",
       "primary_array_length": 6,
       "primary_array_first_keys": [
         "RegionID",
@@ -39702,13 +39702,13 @@
         "RegionName",
         "RegionType",
         "StateName",
-        "2018-03-31",
-        "2018-04-30",
-        "2018-05-31",
-        "2018-06-30",
-        "2018-07-31",
-        "2018-08-31",
-        "2018-09-30"
+        "2000-03-31",
+        "2000-04-30",
+        "2000-05-31",
+        "2000-06-30",
+        "2000-07-31",
+        "2000-08-31",
+        "2000-09-30"
       ]
     },
     {
@@ -39788,7 +39788,7 @@
       "path": "multifamily-inventory-co.json",
       "kind": "json",
       "size_bytes": 102932,
-      "mtime": "2026-12-25T13:57:30.002Z",
+      "mtime": "2026-12-26T13:18:24.365Z",
       "shape": "object",
       "keys": [
         "meta",
