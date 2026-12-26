@@ -524,6 +524,7 @@
     "test:hna-assumption-defaults": "node test/hna-assumption-defaults.test.js",
     "test:need-severity-place-level": "node --test test/need-severity-is-place-level.test.mjs",
     "test:workforce-gap": "node --test test/workforce-gap-is-job-based.test.mjs",
+    "test:incommuter-where-they-live": "node test/incommuter-where-they-live.test.mjs",
     "test:housing-need-face-validity": "node test/housing-need-face-validity.test.mjs",
     "test:no-coerced-zeros": "node test/ranking-index-no-coerced-zeros.test.js",
     "test:deal-calc-absence": "node test/deal-calc-absence-semantics.test.js",
