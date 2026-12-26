@@ -127,6 +127,9 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
       <button id="brief-pdf" class="brief-download" type="button" hidden data-page-pdf="#brief-content" data-kind="Research brief">Download PDF</button>
       <button id="brief-print" type="button" hidden>Print</button>
       <span class="page-pdf-status brief-meta" role="status" aria-live="polite"></span>
+      <!-- Dead-end fix (paul 26 Dec 2026): 17 of 19 briefs ended with only a link back. A forward step leads now. -->
+      <a class="brief-next" href="places-hub.html#/places">Use it for a town or county →</a>
+      <a href="opportunities-hub.html#/finder">Opportunity finder</a>
       <a href="policy-hub.html#/research">← Research library</a>
     </footer>
   </main>
