@@ -120,7 +120,9 @@
       '<section class="tool-section"><h2>What the engine reads</h2><p class="note">Every figure the engine uses comes from one of these files or from what you enter.</p>' + dataTable() + '</section>' +
       '<section class="tool-section"><h2>What to read before you underwrite</h2><p>The guides below go deeper than the calculator can: how credits are priced, what counts in basis, the 9% competition, the structural gap, 30 years or more of compliance, services budgets, CRA lenders, soft funding, and the partnership and Colorado checklists to work through before predevelopment money goes in.</p>' +
       '<div class="actions"><a class="button-link secondary" href="#/guide/deal-reading' + (place() ? '?g=' + place() : '') + '">Before you underwrite</a></div></section>' +
-      T.next('Before you start', [{ href: '#/guide/lihtc-basics', label: 'LIHTC basics' }, { href: '#/opportunity/preservation', label: 'Preservation inventory', secondary: true }]);
+      // The page ends on the next step, not on reading from before it (dead-end paths review, 25 Dec 2026); the two
+      // guides it used to end on stay, after it.
+      T.next('Next', [{ href: '#/recommendation' + (place() ? '?g=' + place() : ''), label: 'Recommendation →' }, { href: '#/guide/lihtc-basics', label: 'LIHTC basics', secondary: true }, { href: '#/opportunity/preservation', label: 'Preservation inventory', secondary: true }]);
   }
 
   Shell.views['deal-calculator'] = view;

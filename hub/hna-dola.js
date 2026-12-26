@@ -306,6 +306,53 @@
       residentShare: share, seam: seam, lost: lost == null ? null : Math.round(lost), net: Math.round(net) };
   }
 
+  // DOLA asks that a study's own forecast be set beside the State Demography Office's, and any gap explained ("comparisons
+  // to SDO projections should be shown and deviations should be documented", guide p. 45; paul 25 Dec 2026, "Do both").
+  // This is the plainest comparison: the place's own household gain over SDO's estimate years, at the same pace for ten
+  // years, with the same 5% rental and 2% owner room the forecast series carries. rec = { 'YYYY': households, ... }
+  // (SDO occupied housing units, July 1); from, to = the estimate years to measure. Null when either year is missing or
+  // the span is under three years.
+  function paceCheck(rec, from, to, ownerShare) {
+    var a = rec ? n(rec[String(from)]) : null, b = rec ? n(rec[String(to)]) : null, os = n(ownerShare);
+    if (a == null || b == null || os == null || to - from < 3) return null;
+    var perYear = (b - a) / (to - from), room = os / (1 - OWN_VAC) + (1 - os) / (1 - RENT_VAC);
+    return { from: from, to: to, start: a, end: b, perYear: perYear, tenYear: Math.max(0, perYear * YEARS * room) };
+  }
+
+  // Growth split by income tier and tenure from recent movers. total = the window's homes (with the 5%/2% allowance);
+  // chas = the place's CHAS households by tier and tenure (renters and owners together give its income mix); movers =
+  // owner_share_used of the county in data/hna/recent-mover-tenure.json ({ lte30: { owner_share, basis }, ... }). Each
+  // tier's households take the movers' owner share, and each tenure its own vacancy room, as keepUp does. Null when a
+  // tier's count or rate is missing: then the caller keeps today's split, never a guessed one.
+  function moverSplit(total, chas, movers) {
+    var oT = tierCounts(chas, 'owner'), rT = tierCounts(chas, 'renter');
+    if (n(total) == null || !oT || !rT || !movers) return null;
+    var s = TIERS.map(function (r) { var m = movers[r[0]]; return m ? n(m.owner_share) : null; });
+    if (s.some(function (x) { return x == null || x < 0 || x > 1; })) return null;
+    var hh = oT.map(function (x, i) { return x + rT[i]; });
+    var a = hh.map(function (h, i) { return h * s[i] / (1 - OWN_VAC); }), b = hh.map(function (h, i) { return h * (1 - s[i]) / (1 - RENT_VAC); });
+    var W = sum(a) + sum(b);
+    if (!(W > 0)) return null;
+    return table(a.map(function (x) { return total * x / W; }), b.map(function (x) { return total * x / W; }),
+      { total: total, shares: s, bases: TIERS.map(function (r) { return movers[r[0]].basis || null; }) });
+  }
+
+  // Lift growth's renter share to the strain rule's reference share (see tenYear). ku = keepUp's table; strain = a
+  // town's strain record in data/hna/rental-strain.json. Null when the town is not flagged, the share is missing, or
+  // today's split already reaches it.
+  var GROWTH_RANGE = [0.07, 1.38];
+  function strainLift(ku, strain) {
+    var ref = strain && strain.flagged ? n(strain.reference_share) : null;
+    if (ref == null || ref <= 0 || ref > 1 || !(ku.total > 0)) return null;
+    var want = Math.round(ref * ku.total), moved = Math.min(ku.owner, want - ku.renter);
+    if (!(moved > 0)) return null;
+    var own = ku.rows.map(function (r) { return r.owner; }), ownAll = sum(own);
+    if (!(ownAll > 0)) return null;
+    var take = roundTo(own.map(function (x) { return moved * x / ownAll; }));
+    var split = table(own.map(function (x, i) { return x - take[i]; }), ku.rows.map(function (r, i) { return r.renter + take[i]; }), ku.parts);
+    return { split: split, moved: moved, share: ref, basis: strain.reference_basis || null, signs: strain.signs || [] };
+  }
+
   function tenYear(o) {
     o = o || {};
     var from = o.from || 2026, to = o.to || from + YEARS, base = n(o.baseYear), s = o.series;
@@ -315,14 +362,35 @@
     var win = [0];
     for (var i = 1; i <= YEARS; i++) win.push(n(s[k + i]) == null ? null : s[k + i] - s[k]);
     var ku = keepUp(win, os, o.chas);
-    // Where the typical home costs more than a household at 100% AMI can buy (o.pricedOut: the ownership screen's
-    // "priced-out" class, data/hna/ownership-need.json), new owner households at or below 80% AMI cannot buy, so their
-    // homes are counted as rentals (paul 24 Dec 2026, Fruita, "Build all three"). Only growth moves: today's shortage and
-    // homes that wear out keep their own split. DOLA's Table 2 (keepUp) is left as DOLA builds it.
-    var moved = 0;
-    if (ku && o.pricedOut && !(ku.parts && ku.parts.decline)) {
-      ku.rows.forEach(function (r) { if (LOW_TIERS.indexOf(r.tier) !== -1) moved += r.owner; });
-    }
+    // Growth's renters and owners (paul 26 Dec 2026, "do the plan", step 2; backtest of 26 Dec, sections 1 and 9):
+    // - The count keeps today's split by income tier (keepUp, DOLA's example). The backtest found it the closest of the
+    //   splits it could test; the recent-mover split overstated renters in every window (statewide 63% against 43%
+    //   in 2010-2020), because renters move about four times as often as owners.
+    // - Strain rule: where a town built few rentals and renters show strain (o.strain, data/hna/rental-strain.json),
+    //   today's split is a floor, so growth's renter share is lifted to the reference share (the county's renter share
+    //   of homes built since 2010, or rural Colorado's). Owners move to rentals in proportion to each tier's owners;
+    //   the total is unchanged. It never lowers rentals.
+    // - The recent-mover split (o.movers, data/hna/recent-mover-tenure.json) is kept beside the count as its high end,
+    //   never as the count. A falling forecast: no lift and no high end.
+    var grow = ku && !(ku.parts && ku.parts.decline);
+    var lift = grow ? strainLift(ku, o.strain) : null;
+    var ms = grow && o.movers ? moverSplit(ku.total, o.chas, o.movers) : null;
+    // - Priced out (paul 24 Dec 2026, Fruita; kept beside the strain rule, paul 26 Dec 2026, "keep the priced-out rule"):
+    //   where the typical home costs more than a household at 100% AMI can buy (o.pricedOut: the ownership screen's
+    //   "priced-out" class, data/hna/ownership-need.json), new owner households at or below 80% AMI cannot buy, so the
+    //   owners left in those tiers after the strain rule are counted as rentals. The high end gets the same move.
+    //   Only growth moves; the total is unchanged.
+    var priced = function (t) {
+      if (!t || !o.pricedOut) return { t: t, moved: 0 };
+      var m = 0, own = t.rows.map(function (r) { if (LOW_TIERS.indexOf(r.tier) !== -1) { m += r.owner; return 0; } return r.owner; });
+      if (!(m > 0)) return { t: t, moved: 0 };
+      var nt = table(own, t.rows.map(function (r) { return LOW_TIERS.indexOf(r.tier) !== -1 ? r.renter + r.owner : r.renter; }), t.parts);
+      return { t: nt, moved: m };
+    };
+    var po = grow ? priced(lift ? lift.split : ku) : { t: ku, moved: 0 };
+    if (ms && grow && o.pricedOut) { var pm = priced(ms); ms = { renter: pm.t.renter, owner: pm.t.owner, rows: pm.t.rows, parts: ms.parts }; }
+    var gs = po.t;
+    var low = function (t) { return t.rows.filter(function (r) { return LOW_TIERS.indexOf(r.tier) !== -1; }).reduce(function (a, r) { return a + r.renter; }, 0); };
     var cu = catchUp(o.profile, o.vac, o.chas);
     var carry = carryShort(cu, ku, s, base, from, o.surveyYear, o.permits, o.replacement, o.check);
     var rp = o.replacement, lost = rp && n(rp[k]) != null && n(rp[k + YEARS]) != null ? Math.round(rp[k + YEARS] - rp[k]) : null;
@@ -330,7 +398,13 @@
     var lostOwn = lost != null && os != null ? Math.round(lost * os) : null;
     var ex = o.credits ? o.credits.units : null;
     var parts = {
-      growth: ku ? { total: ku.total, owner: ku.owner - moved, renter: ku.renter + moved, decline: ku.parts.decline || 0, ownerToRent: moved } : null,
+      growth: ku ? { total: ku.total, owner: gs.owner, renter: gs.renter, decline: ku.parts.decline || 0, rows: gs.rows,
+        lowRenter: low(gs), todayRenter: ku.renter, todayLowRenter: low(ku), ownerToRent: po.moved,
+        strain: lift ? { moved: lift.moved, share: lift.share, basis: lift.basis, signs: lift.signs, todayShare: ku.total > 0 ? ku.renter / ku.total : null } : null,
+        movers: ms ? { renter: ms.renter, owner: ms.owner, rows: ms.rows, lowRenter: low(ms), bases: ms.parts.bases } : null,
+        // Growth's range from the record (backtest section 3): across 1,177 county trend forecasts launched 1980-2015,
+        // actual 10-year growth came in at 0.07 to 1.38 times the forecast in two of three cases.
+        range: ku.total > 0 ? { low: Math.round(ku.total * GROWTH_RANGE[0]), high: Math.round(ku.total * GROWTH_RANGE[1]) } : null } : null,
       shortToday: cu ? { total: carry ? carry.total : cu.total, owner: carry ? carry.owner : cu.owner, renter: carry ? carry.renter : cu.renter,
         crowded: Math.round(cu.parts.crowdUnits), rentVacancy: Math.round(cu.parts.addRent), ownVacancy: Math.round(cu.parts.addOwn),
         ownVacancyRange: cu.parts.addOwnRange ? cu.parts.addOwnRange.map(Math.round) : null,
@@ -856,7 +930,7 @@
     return e == null ? null : { pct: e, yearsOut: yearsOut, share: fe.percentile != null ? fe.percentile : 2 / 3 };
   }
 
-  var api = { forecastPath: forecastPath, forecastMiss: forecastMiss, studiesFor: studiesFor, studiesHtml: studiesHtml, underWay: underWay, AS_OF: AS_OF, statusText: statusText, TIERS: TIERS, REGIONAL: REGIONAL, status: status, catchUp: catchUp, keepUp: keepUp, tenYear: tenYear, carryShort: carryShort, jobsBeside: jobsBeside, JOLTS_CO: JOLTS_CO, rentLimitsEnding: rentLimitsEnding, accessible: accessible, checklist: checklist, chapter: chapter, roundTo: roundTo, DISP: DISP, displacement: displacement, displacementCategory: displacementCategory, KIT_PARTS: KIT_PARTS, kitBody: kitBody, kitProblem: kitProblem };
+  var api = { forecastPath: forecastPath, forecastMiss: forecastMiss, studiesFor: studiesFor, studiesHtml: studiesHtml, underWay: underWay, AS_OF: AS_OF, statusText: statusText, TIERS: TIERS, REGIONAL: REGIONAL, status: status, catchUp: catchUp, keepUp: keepUp, tenYear: tenYear, strainLift: strainLift, GROWTH_RANGE: GROWTH_RANGE, moverSplit: moverSplit, paceCheck: paceCheck, carryShort: carryShort, jobsBeside: jobsBeside, JOLTS_CO: JOLTS_CO, rentLimitsEnding: rentLimitsEnding, accessible: accessible, checklist: checklist, chapter: chapter, roundTo: roundTo, DISP: DISP, displacement: displacement, displacementCategory: displacementCategory, KIT_PARTS: KIT_PARTS, kitBody: kitBody, kitProblem: kitProblem };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   global.LabHnaDola = api;
 })(typeof window !== 'undefined' ? window : this);

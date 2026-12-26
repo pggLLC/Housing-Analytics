@@ -24,6 +24,7 @@
 (function () {
   'use strict';
 
+  // methods-spec:begin growth-presets
   const PRESETS = [
     {
       key: 'baseline',
@@ -73,6 +74,7 @@
     outside_half_to_one_and_a_half: 0.60,
     spans: 551,
   };
+  // methods-spec:end growth-presets
 
   window.ScenarioPresets = {
     record: RECORD,

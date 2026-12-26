@@ -262,7 +262,9 @@
       var label = '<span class="sp-n" aria-hidden="true">' + (isDone ? '✓' : i + 1) + '</span><span class="sp-title">' + esc(s[0]) + (isDone ? '<span class="sp-sr"> (done)</span>' : here ? '' : '<span class="sp-sr"> (not done)</span>') + (live && !global.LAB_PORT ? ' <span class="live-tag" aria-hidden="true">↗</span><span class="sp-sr"> (opens the live site)</span>' : '') + '</span>' +
         '<span class="sp-text">' + esc(s[1]) + '</span>' + (here ? '<span class="sp-here">You are here</span>' : '');
       return '<li class="' + [here ? 'sp-current' : '', isDone ? 'sp-done' : ''].filter(Boolean).join(' ') + '"' + (here ? ' aria-current="step"' : '') + '>' +
-        (here ? '<span class="sp-box">' + label + '</span>' : '<a class="sp-box" href="' + esc(live ? LIVE() + withPlace(s[3], g) : go(s[2])) + '">' + label + '</a>') + '</li>';
+        // With no place picked, a step that can only open Places takes the cursor to this page's town search instead
+        // (dead-end paths review, 25 Dec 2026: on Places it linked to the page it was on and did nothing).
+        (here ? '<span class="sp-box">' + label + '</span>' : '<a class="sp-box" href="' + esc(live ? LIVE() + withPlace(s[3], g) : go(s[2])) + '"' + (!w && !live && s[2] === '#/places' ? ' data-sp-pick="1"' : '') + '>' + label + '</a>') + '</li>';
     });
     // Rental and for-sale homes: the ownership tools, listed under the bar.
     // For-sale homes alone: who can buy and the land value, which have no step of their own since the bar has five.
@@ -283,7 +285,11 @@
     // The next step as a button on a phone (UX review, 6 Dec 2026): the step after this one, or the first step not
     // done when no step is marked here.
     var ni = hereAt > -1 ? hereAt + 1 : PATH.map(function (x, i) { return i; }).filter(function (i) { return done.indexOf(i) < 0; })[0];
-    var nextBtn = ni != null && ni < PATH.length && hrefs[ni] ? '<p class="sp-next"><a class="sp-next-link" href="' + esc(hrefs[ni]) + '">Next: ' + esc(names[ni]) + ' →</a></p>' :
+    // No place yet and the next step needs one: the button says so and takes the cursor to the town search (data-sp-need),
+    // never a link back to the page it is on. (data-sp-pick works as data-sp-need but keeps its own words.)
+    var needFirst = !w && ni != null && hrefs[ni] === go('#/places');
+    var nextBtn = needFirst ? '<p class="sp-next"><a class="sp-next-link" data-sp-pick="1" href="' + esc(hrefs[ni]) + '">Next: pick a town or county first</a></p>' :
+      ni != null && ni < PATH.length && hrefs[ni] ? '<p class="sp-next"><a class="sp-next-link" href="' + esc(hrefs[ni]) + '">Next: ' + esc(names[ni]) + ' →</a></p>' :
       // On the last step the same row goes back one step, so the bar keeps its height from step to step.
       hereAt > 0 && hrefs[hereAt - 1] ? '<p class="sp-next"><a class="sp-next-link sp-back" href="' + esc(hrefs[hereAt - 1]) + '">← Back: ' + esc(names[hereAt - 1]) + '</a></p>' : '';
     return '<nav class="step-path' + (hereAt > -1 ? ' sp-has-here' : '') + '" aria-label="From a town to a deal, ' + PATH.length + ' steps"><p class="sp-where">' + top +
@@ -298,7 +304,7 @@
     if (bindStepBar.done || !global.document) return;
     bindStepBar.done = true;
     document.addEventListener('click', function (ev) {
-      var t = ev.target.closest && ev.target.closest('[data-sp-clear], [data-sp-all], [data-sp-up], [data-sp-fold], [data-sp-need], [data-sp-keep]');
+      var t = ev.target.closest && ev.target.closest('[data-sp-clear], [data-sp-all], [data-sp-up], [data-sp-fold], [data-sp-need], [data-sp-pick], [data-sp-keep]');
       if (!t) return;
       if (t.hasAttribute('data-sp-keep')) {
         // The member's own choice: this place becomes the working place and, on the member site, the site.
@@ -306,7 +312,7 @@
         if (global.LabShell && global.LabShell.render) global.LabShell.render(); else if (mount.el) mount(mount.el, mount.at);
         headerPlace(); return;
       }
-      if (t.hasAttribute('data-sp-need')) {
+      if (t.hasAttribute('data-sp-need') || t.hasAttribute('data-sp-pick')) {
         var p = pagePicker();
         if (p) { ev.preventDefault(); toPicker(p); return; }
         // Off to Places: its search box takes the cursor once it is drawn there.
