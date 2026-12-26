@@ -384,11 +384,14 @@
    "name": "Jackson County",
    "new_rental_share": 0.6047,
    "owner_homes_built_2010_on": 34,
-   "rent_vs_income_2014_2024": 16245.9254,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.2723,
    "rental_vacancy_2024": 0.181,
    "renter_homes_built_2010_on": 52,
-   "renters_2010": 191
+   "renters_2010": 191,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "08059": {
    "crowding_2014": 0.0336,
@@ -862,7 +865,6 @@
    "0836410",
    "0842110",
    "0848445",
-   "0866197",
    "0868847",
    "0869645",
    "0869810",
@@ -876,9 +878,10 @@
    "low_rental_building": "renter homes built since 2010 per 2010 renter household at most 0.5 x the county's",
    "reference_share": "county renter share of homes built since 2010; Colorado outside the Front Range metro counties where the county's is under 15%",
    "signs": "rents outran renter incomes by 10+ points (2014-2024); rental vacancy under 3% (2024); renter crowding up 1+ point (2014-2024)",
-   "town_split": "growth share left out where the county gained under 100 households or 3% from 2010 to 2024; a town that lost households counts 0",
+   "town_split": "left out for towns in more than one county (data/hna/cross-county-places.json); growth share left out where the county gained under 100 households or 3% from 2010 to 2024; a town that lost households counts 0",
    "universe": "towns with 2000+ households in ACS 2006-2010",
-   "use": "growth counted at the higher of today's renter share and the reference share; never lowers rentals"
+   "use": "growth counted at the higher of today's renter share and the reference share; never lowers rentals",
+   "withheld": "a Census sentinel (any negative value) counts as withheld, not measured; each place lists what was withheld under unavailable"
   },
   "sources": [
    "U.S. Census Bureau, ACS 5-year 2006-2010, 2010-2014 and 2020-2024: B25003, B25004, B25014, B25036, B25064, B25119 (data.census.gov)",
@@ -910,11 +913,14 @@
    "name": "Aetna Estates CDP",
    "new_rental_share": 1.0,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 27888.9465,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.2857,
    "rental_vacancy_2024": 0.0822,
    "renter_homes_built_2010_on": 2,
-   "renters_2010": 7
+   "renters_2010": 7,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0800760": {
    "county": "08071",
@@ -924,7 +930,7 @@
    "name": "Aguilar town",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": -1087548.3721,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
@@ -933,6 +939,9 @@
     "blend": null,
     "growth_share_2010_2024": null,
     "household_share_2020": 0.0336
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0800870": {
@@ -1051,11 +1060,16 @@
    "name": "Alpine CDP",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 18,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0801740": {
    "county": "08013",
@@ -1079,11 +1093,14 @@
    "name": "Amherst CDP",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 20,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0802355": {
    "county": "08021",
@@ -1093,7 +1110,7 @@
    "name": "Antonito town",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 45779.4468,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.1075,
    "renter_homes_built_2010_on": 0,
@@ -1102,6 +1119,9 @@
     "blend": null,
     "growth_share_2010_2024": null,
     "household_share_2020": 0.1029
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0802575": {
@@ -1135,11 +1155,14 @@
    "name": "Arboles CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": -832199.5457,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 6
+   "renters_2010": 6,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0803015": {
    "county": "08123",
@@ -1149,11 +1172,14 @@
    "name": "Aristocrat Ranchettes CDP",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 108,
-   "rent_vs_income_2014_2024": 15477.5682,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 99
+   "renters_2010": 99,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0803235": {
    "county": "08073",
@@ -1163,7 +1189,7 @@
    "name": "Arriba town",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 28829.9658,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
@@ -1172,6 +1198,9 @@
     "blend": null,
     "growth_share_2010_2024": null,
     "household_share_2020": 0.047
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0803455": {
@@ -1195,9 +1224,10 @@
     "signs": []
    },
    "town_split": {
-    "blend": 0.2262,
-    "growth_share_2010_2024": 0.244,
-    "household_share_2020": 0.2085
+    "blend": null,
+    "growth_share_2010_2024": null,
+    "household_share_2020": null,
+    "unavailable": "town spans more than one county (data/hna/cross-county-places.json)"
    }
   },
   "0803620": {
@@ -1236,11 +1266,14 @@
    "name": "Aspen Park CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": -314370.2352,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 63
+   "renters_2010": 63,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0803840": {
    "county": "08075",
@@ -1250,11 +1283,16 @@
    "name": "Atwood CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 15
+   "renters_2010": 15,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0803950": {
    "county": "08123",
@@ -1264,7 +1302,7 @@
    "name": "Ault town",
    "new_rental_share": 0.0431,
    "owner_homes_built_2010_on": 355,
-   "rent_vs_income_2014_2024": -1068336.744,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.1404,
    "rental_vacancy_2024": 0.0672,
    "renter_homes_built_2010_on": 16,
@@ -1273,6 +1311,9 @@
     "blend": 0.0087,
     "growth_share_2010_2024": 0.0112,
     "household_share_2020": 0.0062
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0804000": {
@@ -1298,9 +1339,10 @@
     ]
    },
    "town_split": {
-    "blend": 0.6493,
-    "growth_share_2010_2024": 0.7366,
-    "household_share_2020": 0.5619
+    "blend": null,
+    "growth_share_2010_2024": null,
+    "household_share_2020": null,
+    "unavailable": "town spans more than one county (data/hna/cross-county-places.json)"
    }
   },
   "0804110": {
@@ -1340,11 +1382,14 @@
    "name": "Avondale CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 65
+   "renters_2010": 65,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0804620": {
    "county": "08013",
@@ -1354,11 +1399,16 @@
    "name": "Bark Ranch CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 13
+   "renters_2010": 13,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0804935": {
    "county": "08037",
@@ -1374,9 +1424,10 @@
    "renter_homes_built_2010_on": 247,
    "renters_2010": 389,
    "town_split": {
-    "blend": 0.0868,
-    "growth_share_2010_2024": 0.0889,
-    "household_share_2020": 0.0847
+    "blend": null,
+    "growth_share_2010_2024": null,
+    "household_share_2020": null,
+    "unavailable": "town spans more than one county (data/hna/cross-county-places.json)"
    }
   },
   "0805120": {
@@ -1426,9 +1477,10 @@
    "renter_homes_built_2010_on": 24,
    "renters_2010": 158,
    "town_split": {
-    "blend": 0.0101,
-    "growth_share_2010_2024": 0.0146,
-    "household_share_2020": 0.0055
+    "blend": null,
+    "growth_share_2010_2024": null,
+    "household_share_2020": null,
+    "unavailable": "town spans more than one county (data/hna/cross-county-places.json)"
    }
   },
   "0806172": {
@@ -1468,9 +1520,10 @@
    "renter_homes_built_2010_on": 272,
    "renters_2010": 329,
    "town_split": {
-    "blend": 0.0588,
-    "growth_share_2010_2024": 0.0906,
-    "household_share_2020": 0.0269
+    "blend": null,
+    "growth_share_2010_2024": null,
+    "household_share_2020": null,
+    "unavailable": "town spans more than one county (data/hna/cross-county-places.json)"
    }
   },
   "0806530": {
@@ -1481,7 +1534,7 @@
    "name": "Bethune town",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 4,
-   "rent_vs_income_2014_2024": -1014193.1137,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
@@ -1490,6 +1543,9 @@
     "blend": null,
     "growth_share_2010_2024": null,
     "household_share_2020": 0.0239
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0806602": {
@@ -1500,11 +1556,14 @@
    "name": "Beulah Valley CDP",
    "new_rental_share": 1.0,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": -602151.7569,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 1.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 8,
-   "renters_2010": 8
+   "renters_2010": 8,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0806970": {
    "county": "08041",
@@ -1514,7 +1573,7 @@
    "name": "Black Forest CDP",
    "new_rental_share": 0.0891,
    "owner_homes_built_2010_on": 1012,
-   "rent_vs_income_2014_2024": -448934.8858,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.3367,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 99,
@@ -1528,6 +1587,9 @@
      "low_rental_vacancy",
      "more_crowding"
     ]
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0807025": {
@@ -1538,7 +1600,7 @@
    "name": "Black Hawk city",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": -625624.0272,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
@@ -1547,6 +1609,9 @@
     "blend": 0.0266,
     "growth_share_2010_2024": 0.0314,
     "household_share_2020": 0.0219
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0807190": {
@@ -1557,7 +1622,7 @@
    "name": "Blanca town",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 2,
-   "rent_vs_income_2014_2024": 31789.77,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
@@ -1566,6 +1631,9 @@
     "blend": null,
     "growth_share_2010_2024": null,
     "household_share_2020": 0.074
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0807245": {
@@ -1609,11 +1677,16 @@
    "name": "Blue Sky CDP",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 12,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0807571": {
    "county": "08109",
@@ -1623,7 +1696,7 @@
    "name": "Bonanza town",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
@@ -1632,6 +1705,11 @@
     "blend": 0.0112,
     "growth_share_2010_2024": 0.0174,
     "household_share_2020": 0.0049
+   },
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
    }
   },
   "0807580": {
@@ -1642,11 +1720,16 @@
    "name": "Bonanza Mountain Estates CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0807795": {
    "county": "08101",
@@ -1656,7 +1739,7 @@
    "name": "Boone town",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 21819.9478,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
@@ -1665,6 +1748,9 @@
     "blend": 0.0009,
     "growth_share_2010_2024": 0.0,
     "household_share_2020": 0.0017
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0807850": {
@@ -1703,15 +1789,19 @@
    "name": "Bow Mar town",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 8,
-   "rent_vs_income_2014_2024": 7731.2512,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
    "renters_2010": 16,
    "town_split": {
-    "blend": 0.0006,
-    "growth_share_2010_2024": 0.0,
-    "household_share_2020": 0.0012
+    "blend": null,
+    "growth_share_2010_2024": null,
+    "household_share_2020": null,
+    "unavailable": "town spans more than one county (data/hna/cross-county-places.json)"
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0808290": {
@@ -1722,11 +1812,16 @@
    "name": "Brandon CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0808345": {
    "county": "08071",
@@ -1736,7 +1831,7 @@
    "name": "Branson town",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 20916.0327,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
@@ -1745,6 +1840,9 @@
     "blend": null,
     "growth_share_2010_2024": null,
     "household_share_2020": 0.0036
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0808400": {
@@ -1774,11 +1872,16 @@
    "name": "Brick Center CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0808675": {
    "county": "08001",
@@ -1801,9 +1904,10 @@
     "signs": []
    },
    "town_split": {
-    "blend": 0.0859,
-    "growth_share_2010_2024": 0.0976,
-    "household_share_2020": 0.0742
+    "blend": null,
+    "growth_share_2010_2024": null,
+    "household_share_2020": null,
+    "unavailable": "town spans more than one county (data/hna/cross-county-places.json)"
    }
   },
   "0809115": {
@@ -1814,7 +1918,7 @@
    "name": "Brookside town",
    "new_rental_share": 0.1429,
    "owner_homes_built_2010_on": 6,
-   "rent_vs_income_2014_2024": 24858.9256,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.125,
    "rental_vacancy_2024": 0.1515,
    "renter_homes_built_2010_on": 1,
@@ -1823,6 +1927,9 @@
     "blend": 0.0032,
     "growth_share_2010_2024": 0.0011,
     "household_share_2020": 0.0053
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0809280": {
@@ -1859,7 +1966,7 @@
    "name": "Brush city",
    "new_rental_share": 0.4815,
    "owner_homes_built_2010_on": 14,
-   "rent_vs_income_2014_2024": 23639.8959,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0251,
    "rental_vacancy_2024": 0.0583,
    "renter_homes_built_2010_on": 13,
@@ -1869,14 +1976,15 @@
     "low_rental_building": false,
     "reference_basis": null,
     "reference_share": null,
-    "signs": [
-     "rents_outran_incomes"
-    ]
+    "signs": []
    },
    "town_split": {
     "blend": 0.0928,
     "growth_share_2010_2024": 0.0,
     "household_share_2020": 0.1856
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0810105": {
@@ -1958,7 +2066,7 @@
    "name": "Campo town",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 36158.2115,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
@@ -1967,6 +2075,9 @@
     "blend": null,
     "growth_share_2010_2024": null,
     "household_share_2020": 0.0267
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0811810": {
@@ -2005,11 +2116,16 @@
    "name": "Capulin CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 23
+   "renters_2010": 23,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0812045": {
    "county": "08045",
@@ -2047,11 +2163,14 @@
    "name": "Cascade-Chipita Park CDP",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 23,
-   "rent_vs_income_2014_2024": 11862.5637,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 69
+   "renters_2010": 69,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0812387": {
    "county": "08035",
@@ -2109,11 +2228,16 @@
    "name": "Cathedral CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0812460": {
    "county": "08045",
@@ -2123,11 +2247,14 @@
    "name": "Catherine CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 72
+   "renters_2010": 72,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0812470": {
    "county": "08045",
@@ -2137,11 +2264,15 @@
    "name": "Cattle Creek CDP",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 24,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 103
+   "renters_2010": 103,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0812635": {
    "county": "08029",
@@ -2196,15 +2327,19 @@
    "name": "Center town",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 60218.765,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0744,
    "renter_homes_built_2010_on": 0,
    "renters_2010": 304,
    "town_split": {
-    "blend": 0.13,
-    "growth_share_2010_2024": 0.0,
-    "household_share_2020": 0.26
+    "blend": null,
+    "growth_share_2010_2024": null,
+    "household_share_2020": null,
+    "unavailable": "town spans more than one county (data/hna/cross-county-places.json)"
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0812945": {
@@ -2215,11 +2350,14 @@
    "name": "Chacra CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": -325968.4139,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 31
+   "renters_2010": 31,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0813460": {
    "county": "08089",
@@ -2271,7 +2409,7 @@
    "name": "Cherry Hills Village city",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 135,
-   "rent_vs_income_2014_2024": -333167.2736,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
@@ -2280,6 +2418,9 @@
     "blend": 0.0052,
     "growth_share_2010_2024": 0.0022,
     "household_share_2020": 0.0083
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0814175": {
@@ -2333,7 +2474,7 @@
    "name": "City of Creede town",
    "new_rental_share": 0.2609,
    "owner_homes_built_2010_on": 17,
-   "rent_vs_income_2014_2024": 34189.2109,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 1.5,
    "rental_vacancy_2024": 0.0901,
    "renter_homes_built_2010_on": 6,
@@ -2342,6 +2483,9 @@
     "blend": 0.171,
     "growth_share_2010_2024": 0.0,
     "household_share_2020": 0.342
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0815165": {
@@ -2380,7 +2524,13 @@
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.1545,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 139
+   "renters_2010": 139,
+   "town_split": {
+    "blend": null,
+    "growth_share_2010_2024": null,
+    "household_share_2020": null,
+    "unavailable": "town spans more than one county (data/hna/cross-county-places.json)"
+   }
   },
   "0815330": {
    "county": "08043",
@@ -2390,7 +2540,7 @@
    "name": "Coal Creek town",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 6,
-   "rent_vs_income_2014_2024": -0.3657,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
@@ -2399,6 +2549,9 @@
     "blend": 0.0094,
     "growth_share_2010_2024": 0.0102,
     "household_share_2020": 0.0086
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0815440": {
@@ -2409,11 +2562,16 @@
    "name": "Coaldale CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 17375.6851,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0815550": {
    "county": "08071",
@@ -2442,7 +2600,7 @@
    "name": "Collbran town",
    "new_rental_share": 0.3333,
    "owner_homes_built_2010_on": 4,
-   "rent_vs_income_2014_2024": -812162.114,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0526,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 2,
@@ -2451,6 +2609,9 @@
     "blend": 0.0015,
     "growth_share_2010_2024": 0.0,
     "household_share_2020": 0.0029
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0815825": {
@@ -2461,11 +2622,16 @@
    "name": "Colona CDP",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 15,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 15
+   "renters_2010": 15,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0815935": {
    "county": "08101",
@@ -2475,11 +2641,14 @@
    "name": "Colorado City CDP",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 73,
-   "rent_vs_income_2014_2024": 13293.1747,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 144
+   "renters_2010": 144,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0816000": {
    "county": "08041",
@@ -2531,6 +2700,12 @@
      "rents_outran_incomes",
      "more_crowding"
     ]
+   },
+   "town_split": {
+    "blend": null,
+    "growth_share_2010_2024": null,
+    "household_share_2020": null,
+    "unavailable": "town spans more than one county (data/hna/cross-county-places.json)"
    }
   },
   "0816385": {
@@ -2541,7 +2716,7 @@
    "name": "Columbine Valley town",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 141,
-   "rent_vs_income_2014_2024": -399921.3975,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
@@ -2550,6 +2725,9 @@
     "blend": 0.0027,
     "growth_share_2010_2024": 0.0032,
     "household_share_2020": 0.0022
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0816465": {
@@ -2560,11 +2738,16 @@
    "name": "Comanche Creek CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0816495": {
    "county": "08001",
@@ -2603,11 +2786,16 @@
    "name": "Conejos CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0817150": {
    "county": "08117",
@@ -2617,11 +2805,15 @@
    "name": "Copper Mountain CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.9675,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 29
+   "renters_2010": 29,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0817375": {
    "county": "08083",
@@ -2660,11 +2852,15 @@
    "name": "Cotopaxi CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0817760": {
    "county": "08081",
@@ -2700,7 +2896,7 @@
    "name": "Crawford town",
    "new_rental_share": 0.5,
    "owner_homes_built_2010_on": 11,
-   "rent_vs_income_2014_2024": 50003.2059,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0866,
    "rental_vacancy_2024": 0.0345,
    "renter_homes_built_2010_on": 11,
@@ -2709,6 +2905,9 @@
     "blend": 0.0143,
     "growth_share_2010_2024": 0.0145,
     "household_share_2020": 0.0141
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0818310": {
@@ -2719,7 +2918,7 @@
    "name": "Crested Butte town",
    "new_rental_share": 0.4839,
    "owner_homes_built_2010_on": 16,
-   "rent_vs_income_2014_2024": 18495.7422,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0424,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 15,
@@ -2728,6 +2927,9 @@
     "blend": 0.0771,
     "growth_share_2010_2024": 0.0461,
     "household_share_2020": 0.1081
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0818420": {
@@ -2738,7 +2940,7 @@
    "name": "Crestone town",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 16,
-   "rent_vs_income_2014_2024": 31373.549,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
@@ -2747,6 +2949,9 @@
     "blend": 0.0278,
     "growth_share_2010_2024": 0.0298,
     "household_share_2020": 0.0257
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0818530": {
@@ -2757,7 +2962,7 @@
    "name": "Cripple Creek city",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 3,
-   "rent_vs_income_2014_2024": 21499.5854,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0643,
    "renter_homes_built_2010_on": 0,
@@ -2766,6 +2971,9 @@
     "blend": 0.025,
     "growth_share_2010_2024": 0.0,
     "household_share_2020": 0.0499
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0818585": {
@@ -2776,11 +2984,14 @@
    "name": "Crisman CDP",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 10,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0818640": {
    "county": "08075",
@@ -3021,7 +3232,7 @@
    "name": "Dinosaur town",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 3,
-   "rent_vs_income_2014_2024": 33940.2453,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.2353,
    "renter_homes_built_2010_on": 0,
@@ -3030,6 +3241,9 @@
     "blend": null,
     "growth_share_2010_2024": null,
     "household_share_2020": 0.0189
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0820605": {
@@ -3040,11 +3254,16 @@
    "name": "Divide CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0820770": {
    "county": "08083",
@@ -3073,11 +3292,14 @@
    "name": "Dotsero CDP",
    "new_rental_share": 0.1079,
    "owner_homes_built_2010_on": 124,
-   "rent_vs_income_2014_2024": -699546.8317,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.4167,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 15,
-   "renters_2010": 36
+   "renters_2010": 36,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0821265": {
    "county": "08033",
@@ -3087,7 +3309,7 @@
    "name": "Dove Creek town",
    "new_rental_share": 1.0,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": -1085777.7761,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.4747,
    "rental_vacancy_2024": 0.044,
    "renter_homes_built_2010_on": 47,
@@ -3096,6 +3318,9 @@
     "blend": null,
     "growth_share_2010_2024": null,
     "household_share_2020": 0.2994
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0821330": {
@@ -3130,11 +3355,14 @@
    "name": "Downieville-Lawson-Dumont CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0822035": {
    "county": "08067",
@@ -3211,11 +3439,14 @@
    "name": "East Pleasant View CDP",
    "new_rental_share": 1.0,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 1.5333,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 23,
-   "renters_2010": 15
+   "renters_2010": 15,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0822860": {
    "county": "08123",
@@ -3328,11 +3559,14 @@
    "name": "Eldora CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 142207.0533,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 27
+   "renters_2010": 27,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0823630": {
    "county": "08013",
@@ -3342,11 +3576,16 @@
    "name": "Eldorado Springs CDP",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 9,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 112
+   "renters_2010": 112,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0823740": {
    "county": "08039",
@@ -3389,11 +3628,14 @@
    "name": "Ellicott CDP",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 26,
-   "rent_vs_income_2014_2024": 14005.0977,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 60
+   "renters_2010": 60,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0824290": {
    "county": "08071",
@@ -3403,11 +3645,14 @@
    "name": "El Moro CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": -835273.1291,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 21
+   "renters_2010": 21,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0824620": {
    "county": "08019",
@@ -3481,9 +3726,10 @@
     ]
    },
    "town_split": {
-    "blend": 0.1267,
-    "growth_share_2010_2024": 0.1653,
-    "household_share_2020": 0.0881
+    "blend": null,
+    "growth_share_2010_2024": null,
+    "household_share_2020": null,
+    "unavailable": "town spans more than one county (data/hna/cross-county-places.json)"
    }
   },
   "0825115": {
@@ -3736,11 +3982,14 @@
    "name": "Florissant CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 17
+   "renters_2010": 17,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0827175": {
    "county": "08019",
@@ -3750,11 +3999,15 @@
    "name": "Floyd Hill CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 14
+   "renters_2010": 14,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0827370": {
    "county": "08041",
@@ -3813,11 +4066,14 @@
    "name": "Fort Garland CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 74514.5351,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 41
+   "renters_2010": 41,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0827700": {
    "county": "08123",
@@ -3932,7 +4188,7 @@
    "name": "Foxfield town",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 10,
-   "rent_vs_income_2014_2024": -349605.3293,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
@@ -3941,6 +4197,9 @@
     "blend": 0.0008,
     "growth_share_2010_2024": 0.0006,
     "household_share_2020": 0.001
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0828250": {
@@ -3951,11 +4210,16 @@
    "name": "Franktown CDP",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 29,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 69
+   "renters_2010": 69,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0828305": {
    "county": "08049",
@@ -4082,11 +4346,16 @@
    "name": "Fulford CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0829185": {
    "county": "08123",
@@ -4115,11 +4384,15 @@
    "name": "Garfield CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": 1.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0829625": {
    "county": "08059",
@@ -4129,11 +4402,14 @@
    "name": "Genesee CDP",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 43,
-   "rent_vs_income_2014_2024": 5831.3608,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.1397,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 78
+   "renters_2010": 78,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0829680": {
    "county": "08073",
@@ -4143,7 +4419,7 @@
    "name": "Genoa town",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
@@ -4152,6 +4428,9 @@
     "blend": null,
     "growth_share_2010_2024": null,
     "household_share_2020": 0.0338
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0829735": {
@@ -4181,11 +4460,14 @@
    "name": "Gerrard CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 6
+   "renters_2010": 6,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0829955": {
    "county": "08123",
@@ -4195,7 +4477,7 @@
    "name": "Gilcrest town",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 20999.1762,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
@@ -4204,6 +4486,9 @@
     "blend": 0.0015,
     "growth_share_2010_2024": 0.0002,
     "household_share_2020": 0.0029
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0830340": {
@@ -4243,11 +4528,16 @@
    "name": "Glendale CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0830420": {
    "county": "08041",
@@ -4335,11 +4625,14 @@
    "name": "Goldfield CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0830945": {
    "county": "08013",
@@ -4349,11 +4642,14 @@
    "name": "Gold Hill CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 15
+   "renters_2010": 15,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0831550": {
    "county": "08099",
@@ -4363,7 +4659,7 @@
    "name": "Granada town",
    "new_rental_share": 1.0,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 29825.8198,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0222,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 1,
@@ -4372,6 +4668,9 @@
     "blend": null,
     "growth_share_2010_2024": null,
     "household_share_2020": 0.0349
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0831605": {
@@ -4427,7 +4726,7 @@
    "name": "Grand Lake town",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": -819266.1681,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.2245,
    "renter_homes_built_2010_on": 0,
@@ -4436,6 +4735,9 @@
     "blend": 0.0161,
     "growth_share_2010_2024": 0.0,
     "household_share_2020": 0.0321
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0831935": {
@@ -4446,11 +4748,16 @@
    "name": "Grand View Estates CDP",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 22,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 13
+   "renters_2010": 13,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0832155": {
    "county": "08123",
@@ -4494,9 +4801,10 @@
    "renter_homes_built_2010_on": 0,
    "renters_2010": 118,
    "town_split": {
-    "blend": 0.0007,
-    "growth_share_2010_2024": 0.0002,
-    "household_share_2020": 0.0012
+    "blend": null,
+    "growth_share_2010_2024": null,
+    "household_share_2020": null,
+    "unavailable": "town spans more than one county (data/hna/cross-county-places.json)"
    }
   },
   "0833035": {
@@ -4535,7 +4843,7 @@
    "name": "Grover town",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 52288.8864,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
@@ -4544,6 +4852,9 @@
     "blend": 0.0004,
     "growth_share_2010_2024": 0.0002,
     "household_share_2020": 0.0006
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0833420": {
@@ -4554,11 +4865,16 @@
    "name": "Guffey CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0833502": {
    "county": "08013",
@@ -4638,7 +4954,7 @@
    "name": "Hartman town",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 70443.3781,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
@@ -4647,6 +4963,9 @@
     "blend": null,
     "growth_share_2010_2024": null,
     "household_share_2020": 0.0049
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0834685": {
@@ -4657,11 +4976,14 @@
    "name": "Hasty CDP",
    "new_rental_share": 1.0,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": -1.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 9.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 9,
-   "renters_2010": 1
+   "renters_2010": 1,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0834740": {
    "county": "08061",
@@ -4671,7 +4993,7 @@
    "name": "Haswell town",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": -1.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": 0.1875,
    "renter_homes_built_2010_on": 0,
@@ -4680,6 +5002,9 @@
     "blend": null,
     "growth_share_2010_2024": null,
     "household_share_2020": 0.0465
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0834960": {
@@ -4728,11 +5053,15 @@
    "name": "Heeney CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0835860": {
    "county": "08013",
@@ -4742,11 +5071,16 @@
    "name": "Hidden Lake CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0836410": {
    "county": "08035",
@@ -4799,11 +5133,14 @@
    "name": "Hoehne CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 6
+   "renters_2010": 6,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0837215": {
    "county": "08099",
@@ -4832,11 +5169,14 @@
    "name": "Holly Hills CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": -380953.3243,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 65
+   "renters_2010": 65,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0837270": {
    "county": "08095",
@@ -4865,7 +5205,7 @@
    "name": "Hooper town",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 62016.5038,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
@@ -4874,6 +5214,9 @@
     "blend": 0.003,
     "growth_share_2010_2024": 0.0,
     "household_share_2020": 0.006
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0837545": {
@@ -4922,11 +5265,14 @@
    "name": "Howard CDP",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 10,
-   "rent_vs_income_2014_2024": -1080498.8252,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 77
+   "renters_2010": 77,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0837820": {
    "county": "08123",
@@ -4936,7 +5282,7 @@
    "name": "Hudson town",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 193,
-   "rent_vs_income_2014_2024": 18108.4473,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
@@ -4945,6 +5291,9 @@
     "blend": 0.0037,
     "growth_share_2010_2024": 0.0022,
     "household_share_2020": 0.0053
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0837875": {
@@ -5007,11 +5356,14 @@
    "name": "Idledale CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 29
+   "renters_2010": 29,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0838535": {
    "county": "08067",
@@ -5059,11 +5411,14 @@
    "name": "Indian Hills CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": -551324.2975,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 68
+   "renters_2010": 68,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0838910": {
    "county": "08005",
@@ -5087,11 +5442,14 @@
    "name": "Jackson Lake CDP",
    "new_rental_share": 0.2727,
    "owner_homes_built_2010_on": 24,
-   "rent_vs_income_2014_2024": 20024.0265,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 3.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 9,
-   "renters_2010": 3
+   "renters_2010": 3,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0839195": {
    "county": "08013",
@@ -5101,7 +5459,7 @@
    "name": "Jamestown town",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 5,
-   "rent_vs_income_2014_2024": 14415.4718,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
@@ -5110,6 +5468,9 @@
     "blend": 0.0004,
     "growth_share_2010_2024": 0.0,
     "household_share_2020": 0.0009
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0839250": {
@@ -5120,11 +5481,16 @@
    "name": "Jansen CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 7
+   "renters_2010": 7,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0839745": {
    "county": "08125",
@@ -5134,11 +5500,14 @@
    "name": "Joes CDP",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 2,
-   "rent_vs_income_2014_2024": 11679.9003,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 15
+   "renters_2010": 15,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0839800": {
    "county": "08015",
@@ -5148,11 +5517,16 @@
    "name": "Johnson Village CDP",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 41,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 59
+   "renters_2010": 59,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0839855": {
    "county": "08123",
@@ -5175,9 +5549,10 @@
     "signs": []
    },
    "town_split": {
-    "blend": 0.0753,
-    "growth_share_2010_2024": 0.0964,
-    "household_share_2020": 0.0543
+    "blend": null,
+    "growth_share_2010_2024": null,
+    "household_share_2020": null,
+    "unavailable": "town spans more than one county (data/hna/cross-county-places.json)"
    }
   },
   "0839965": {
@@ -5282,7 +5657,7 @@
    "name": "Kim town",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 1,
-   "rent_vs_income_2014_2024": -512821.803,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
@@ -5291,6 +5666,9 @@
     "blend": null,
     "growth_share_2010_2024": null,
     "household_share_2020": 0.0053
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0840790": {
@@ -5320,11 +5698,14 @@
    "name": "Kirk CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": -2326650.5481,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0841010": {
    "county": "08017",
@@ -5353,11 +5734,14 @@
    "name": "Kittredge CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": -604600.8526,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 91
+   "renters_2010": 91,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0841560": {
    "county": "08049",
@@ -5414,11 +5798,15 @@
    "name": "Laird CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0842055": {
    "county": "08021",
@@ -5428,7 +5816,7 @@
    "name": "La Jara town",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 21,
-   "rent_vs_income_2014_2024": -1201202.4118,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.1127,
    "renter_homes_built_2010_on": 0,
@@ -5437,6 +5825,9 @@
     "blend": null,
     "growth_share_2010_2024": null,
     "household_share_2020": 0.0967
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0842110": {
@@ -5475,11 +5866,16 @@
    "name": "La Junta Gardens CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0842330": {
    "county": "08053",
@@ -5508,7 +5904,7 @@
    "name": "Lakeside town",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": -1051992.0236,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
@@ -5517,6 +5913,9 @@
     "blend": 0.0001,
     "growth_share_2010_2024": 0.0001,
     "household_share_2020": 0.0
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0843000": {
@@ -5596,7 +5995,7 @@
    "name": "Larkspur town",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 7,
-   "rent_vs_income_2014_2024": -772505.5369,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
@@ -5605,6 +6004,9 @@
     "blend": 0.0006,
     "growth_share_2010_2024": 0.0005,
     "household_share_2020": 0.0007
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0843605": {
@@ -5672,11 +6074,16 @@
    "name": "Lazy Acres CDP",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 13,
-   "rent_vs_income_2014_2024": -463786.0976,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 43
+   "renters_2010": 43,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0844320": {
    "county": "08065",
@@ -5719,11 +6126,16 @@
    "name": "Lewis CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 11
+   "renters_2010": 11,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0844695": {
    "county": "08013",
@@ -5733,11 +6145,16 @@
    "name": "Leyner CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0844980": {
    "county": "08073",
@@ -5747,7 +6164,7 @@
    "name": "Limon town",
    "new_rental_share": 0.1364,
    "owner_homes_built_2010_on": 38,
-   "rent_vs_income_2014_2024": 21918.7979,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0218,
    "rental_vacancy_2024": 0.0734,
    "renter_homes_built_2010_on": 6,
@@ -5756,6 +6173,9 @@
     "blend": null,
     "growth_share_2010_2024": null,
     "household_share_2020": 0.4273
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0845145": {
@@ -5795,9 +6215,10 @@
     ]
    },
    "town_split": {
-    "blend": 0.0721,
-    "growth_share_2010_2024": 0.0635,
-    "household_share_2020": 0.0807
+    "blend": null,
+    "growth_share_2010_2024": null,
+    "household_share_2020": null,
+    "unavailable": "town spans more than one county (data/hna/cross-county-places.json)"
    }
   },
   "0845530": {
@@ -5814,9 +6235,10 @@
    "renter_homes_built_2010_on": 0,
    "renters_2010": 185,
    "town_split": {
-    "blend": 0.0253,
-    "growth_share_2010_2024": 0.0284,
-    "household_share_2020": 0.0221
+    "blend": null,
+    "growth_share_2010_2024": null,
+    "household_share_2020": null,
+    "unavailable": "town spans more than one county (data/hna/cross-county-places.json)"
    }
   },
   "0845680": {
@@ -5827,11 +6249,16 @@
    "name": "Loghill Village CDP",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 44,
-   "rent_vs_income_2014_2024": -410890.3962,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 58
+   "renters_2010": 58,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0845695": {
    "county": "08087",
@@ -5860,11 +6287,14 @@
    "name": "Loma CDP",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 56,
-   "rent_vs_income_2014_2024": -730774.8717,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 110
+   "renters_2010": 110,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0845955": {
    "county": "08035",
@@ -5916,9 +6346,10 @@
     "signs": []
    },
    "town_split": {
-    "blend": 0.3453,
-    "growth_share_2010_2024": 0.3912,
-    "household_share_2020": 0.2994
+    "blend": null,
+    "growth_share_2010_2024": null,
+    "household_share_2020": null,
+    "unavailable": "town spans more than one county (data/hna/cross-county-places.json)"
    }
   },
   "0846355": {
@@ -5957,11 +6388,15 @@
    "name": "Louviers CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0846465": {
    "county": "08069",
@@ -5999,11 +6434,16 @@
    "name": "Lynn CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 6
+   "renters_2010": 6,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0847070": {
    "county": "08013",
@@ -6032,11 +6472,16 @@
    "name": "McCoy CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0848060": {
    "county": "08021",
@@ -6132,7 +6577,7 @@
    "name": "Marble town",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": -561191.4049,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
@@ -6141,6 +6586,9 @@
     "blend": 0.0115,
     "growth_share_2010_2024": 0.0136,
     "household_share_2020": 0.0095
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0849325": {
@@ -6151,11 +6599,14 @@
    "name": "Maybell CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 9
+   "renters_2010": 9,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0849490": {
    "county": "08015",
@@ -6165,11 +6616,15 @@
    "name": "Maysville CDP",
    "new_rental_share": 1.0,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": 0.1698,
    "renter_homes_built_2010_on": 88,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0849600": {
    "county": "08123",
@@ -6250,11 +6705,14 @@
    "name": "Midland CDP",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 44,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 13
+   "renters_2010": 13,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0850480": {
    "county": "08123",
@@ -6302,7 +6760,7 @@
    "name": "Moffat town",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 71795.3824,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
@@ -6311,6 +6769,9 @@
     "blend": 0.0088,
     "growth_share_2010_2024": 0.0,
     "household_share_2020": 0.0176
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0851635": {
@@ -6404,11 +6865,16 @@
    "name": "Morgan Heights CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0852075": {
    "county": "08059",
@@ -6418,7 +6884,7 @@
    "name": "Morrison town",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 1,
-   "rent_vs_income_2014_2024": 15970.0067,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
@@ -6427,6 +6893,9 @@
     "blend": 0.0003,
     "growth_share_2010_2024": 0.0,
     "household_share_2020": 0.0005
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0852210": {
@@ -6437,11 +6906,16 @@
    "name": "Mountain Meadows CDP",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 12,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0852350": {
    "county": "08059",
@@ -6489,7 +6963,7 @@
    "name": "Mount Crested Butte town",
    "new_rental_share": 1.0,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 25399.5444,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.1622,
    "rental_vacancy_2024": 0.6455,
    "renter_homes_built_2010_on": 18,
@@ -6498,6 +6972,9 @@
     "blend": 0.0643,
     "growth_share_2010_2024": 0.0642,
     "household_share_2020": 0.0645
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0852820": {
@@ -6508,11 +6985,14 @@
    "name": "Mulford CDP",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 15,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0853120": {
    "county": "08085",
@@ -6522,7 +7002,7 @@
    "name": "Naturita town",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 28,
-   "rent_vs_income_2014_2024": 27655.9245,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.1081,
    "renter_homes_built_2010_on": 0,
@@ -6531,6 +7011,9 @@
     "blend": 0.0065,
     "growth_share_2010_2024": 0.0,
     "household_share_2020": 0.013
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0853175": {
@@ -6593,11 +7076,14 @@
    "name": "No Name CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": -1.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 12
+   "renters_2010": 12,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0853945": {
    "county": "08097",
@@ -6607,11 +7093,16 @@
    "name": "Norrie CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 15
+   "renters_2010": 15,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0854330": {
    "county": "08001",
@@ -6638,9 +7129,10 @@
     ]
    },
    "town_split": {
-    "blend": 0.0463,
-    "growth_share_2010_2024": 0.0145,
-    "household_share_2020": 0.0782
+    "blend": null,
+    "growth_share_2010_2024": null,
+    "household_share_2020": null,
+    "unavailable": "town spans more than one county (data/hna/cross-county-places.json)"
    }
   },
   "0854495": {
@@ -6665,11 +7157,14 @@
    "name": "North Washington CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": -867875.6125,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 57
+   "renters_2010": 57,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0854880": {
    "county": "08113",
@@ -6679,7 +7174,7 @@
    "name": "Norwood town",
    "new_rental_share": 0.25,
    "owner_homes_built_2010_on": 6,
-   "rent_vs_income_2014_2024": 25398.8632,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0222,
    "rental_vacancy_2024": 0.0465,
    "renter_homes_built_2010_on": 2,
@@ -6688,6 +7183,9 @@
     "blend": 0.0799,
     "growth_share_2010_2024": 0.0978,
     "household_share_2020": 0.062
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0854935": {
@@ -6698,7 +7196,7 @@
    "name": "Nucla town",
    "new_rental_share": 0.35,
    "owner_homes_built_2010_on": 13,
-   "rent_vs_income_2014_2024": 26191.4377,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0897,
    "rental_vacancy_2024": 0.0811,
    "renter_homes_built_2010_on": 7,
@@ -6707,6 +7205,9 @@
     "blend": 0.0081,
     "growth_share_2010_2024": 0.0,
     "household_share_2020": 0.0161
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0855045": {
@@ -6717,7 +7218,7 @@
    "name": "Nunn town",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 35,
-   "rent_vs_income_2014_2024": -579416.2222,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
@@ -6726,6 +7227,9 @@
     "blend": 0.0013,
     "growth_share_2010_2024": 0.001,
     "household_share_2020": 0.0017
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0855155": {
@@ -6774,7 +7278,7 @@
    "name": "Olney Springs town",
    "new_rental_share": 0.3333,
    "owner_homes_built_2010_on": 2,
-   "rent_vs_income_2014_2024": 20916.5675,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0455,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 1,
@@ -6783,6 +7287,9 @@
     "blend": null,
     "growth_share_2010_2024": null,
     "household_share_2020": 0.0979
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0855870": {
@@ -6793,7 +7300,7 @@
    "name": "Ophir town",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 9,
-   "rent_vs_income_2014_2024": -502908.0654,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
@@ -6802,6 +7309,9 @@
     "blend": 0.0361,
     "growth_share_2010_2024": 0.0507,
     "household_share_2020": 0.0214
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0855925": {
@@ -6812,11 +7322,14 @@
    "name": "Orchard CDP",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 2,
-   "rent_vs_income_2014_2024": -718068.1839,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 13
+   "renters_2010": 13,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0855980": {
    "county": "08029",
@@ -6826,7 +7339,7 @@
    "name": "Orchard City town",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 152,
-   "rent_vs_income_2014_2024": 22979.7938,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.027,
    "renter_homes_built_2010_on": 0,
@@ -6835,6 +7348,9 @@
     "blend": 0.1288,
     "growth_share_2010_2024": 0.1551,
     "household_share_2020": 0.1026
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0856035": {
@@ -6887,7 +7403,7 @@
    "name": "Otis town",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 2,
-   "rent_vs_income_2014_2024": 18606.174,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
@@ -6896,6 +7412,9 @@
     "blend": null,
     "growth_share_2010_2024": null,
     "household_share_2020": 0.1019
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0856420": {
@@ -6944,11 +7463,16 @@
    "name": "Padroni CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0856860": {
    "county": "08007",
@@ -7015,7 +7539,7 @@
    "name": "Paoli town",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 1,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
@@ -7024,6 +7548,10 @@
     "blend": null,
     "growth_share_2010_2024": null,
     "household_share_2020": 0.011
+   },
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0857300": {
@@ -7034,7 +7562,7 @@
    "name": "Paonia town",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 50,
-   "rent_vs_income_2014_2024": 17451.7133,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0523,
    "renter_homes_built_2010_on": 0,
@@ -7043,6 +7571,9 @@
     "blend": 0.0339,
     "growth_share_2010_2024": 0.0178,
     "household_share_2020": 0.0501
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0857400": {
@@ -7053,7 +7584,7 @@
    "name": "Parachute town",
    "new_rental_share": 0.2609,
    "owner_homes_built_2010_on": 17,
-   "rent_vs_income_2014_2024": 23995.7487,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0319,
    "rental_vacancy_2024": 0.0629,
    "renter_homes_built_2010_on": 6,
@@ -7062,6 +7593,9 @@
     "blend": 0.0337,
     "growth_share_2010_2024": 0.0449,
     "household_share_2020": 0.0225
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0857445": {
@@ -7072,11 +7606,16 @@
    "name": "Paragon Estates CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0857630": {
    "county": "08035",
@@ -7114,11 +7653,15 @@
    "name": "Parshall CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 13
+   "renters_2010": 13,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0858235": {
    "county": "08075",
@@ -7128,7 +7671,7 @@
    "name": "Peetz town",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 2,
-   "rent_vs_income_2014_2024": 19220.5495,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.3182,
    "renter_homes_built_2010_on": 0,
@@ -7137,6 +7680,9 @@
     "blend": null,
     "growth_share_2010_2024": null,
     "household_share_2020": 0.0116
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0858400": {
@@ -7161,11 +7707,15 @@
    "name": "Peoria CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0858592": {
    "county": "08035",
@@ -7175,11 +7725,14 @@
    "name": "Perry Park CDP",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 101,
-   "rent_vs_income_2014_2024": -324544.6849,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 12
+   "renters_2010": 12,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0858675": {
    "county": "08041",
@@ -7189,11 +7742,15 @@
    "name": "Peyton CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0858960": {
    "county": "08053",
@@ -7203,11 +7760,16 @@
    "name": "Piedra CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0859005": {
    "county": "08123",
@@ -7236,11 +7798,14 @@
    "name": "Pine Brook Hill CDP",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 10,
-   "rent_vs_income_2014_2024": -329705.7217,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.7857,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 32
+   "renters_2010": 32,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0859830": {
    "county": "08051",
@@ -7250,7 +7815,7 @@
    "name": "Pitkin town",
    "new_rental_share": 1.0,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 3,
@@ -7259,6 +7824,10 @@
     "blend": 0.0021,
     "growth_share_2010_2024": 0.0,
     "household_share_2020": 0.0042
+   },
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0860160": {
@@ -7307,11 +7876,14 @@
    "name": "Ponderosa Park CDP",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 58,
-   "rent_vs_income_2014_2024": -414089.8581,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0860765": {
    "county": "08091",
@@ -7321,11 +7893,16 @@
    "name": "Portland CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 18
+   "renters_2010": 18,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0861315": {
    "county": "08009",
@@ -7335,7 +7912,7 @@
    "name": "Pritchett town",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 11815.0256,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
@@ -7344,6 +7921,9 @@
     "blend": null,
     "growth_share_2010_2024": null,
     "household_share_2020": 0.0298
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0862000": {
@@ -7405,7 +7985,7 @@
    "name": "Ramah town",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 2,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
@@ -7414,6 +7994,9 @@
     "blend": 0.0001,
     "growth_share_2010_2024": 0.0,
     "household_share_2020": 0.0002
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0862880": {
@@ -7443,7 +8026,7 @@
    "name": "Raymer (New Raymer) town",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 2,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
@@ -7452,6 +8035,9 @@
     "blend": 0.0002,
     "growth_share_2010_2024": 0.0001,
     "household_share_2020": 0.0004
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0863265": {
@@ -7481,11 +8067,16 @@
    "name": "Red Feather Lakes CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 10
+   "renters_2010": 10,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0863375": {
    "county": "08077",
@@ -7518,11 +8109,16 @@
    "name": "Redstone CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 23
+   "renters_2010": 23,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0863705": {
    "county": "08085",
@@ -7532,11 +8128,14 @@
    "name": "Redvale CDP",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 8,
-   "rent_vs_income_2014_2024": 6585.3621,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 21
+   "renters_2010": 21,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0864090": {
    "county": "08033",
@@ -7546,7 +8145,7 @@
    "name": "Rico town",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 24890.1593,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0357,
    "renter_homes_built_2010_on": 0,
@@ -7555,6 +8154,9 @@
     "blend": null,
     "growth_share_2010_2024": null,
     "household_share_2020": 0.1545
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0864200": {
@@ -7565,7 +8167,7 @@
    "name": "Ridgway town",
    "new_rental_share": 0.1651,
    "owner_homes_built_2010_on": 91,
-   "rent_vs_income_2014_2024": 14770.6546,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.1304,
    "rental_vacancy_2024": 0.2222,
    "renter_homes_built_2010_on": 18,
@@ -7574,6 +8176,9 @@
     "blend": 0.3249,
     "growth_share_2010_2024": 0.4146,
     "household_share_2020": 0.2351
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0864255": {
@@ -7610,11 +8215,16 @@
    "name": "Rock Creek Park CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0864970": {
    "county": "08043",
@@ -7662,11 +8272,16 @@
    "name": "Rollinsville CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 28
+   "renters_2010": 28,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0865740": {
    "county": "08021",
@@ -7695,20 +8310,22 @@
    "name": "Roxborough Park CDP",
    "new_rental_share": 0.0414,
    "owner_homes_built_2010_on": 347,
-   "rent_vs_income_2014_2024": 11211.0864,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.2,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 15,
    "renters_2010": 75,
    "strain": {
-    "flagged": true,
+    "flagged": false,
     "low_rental_building": true,
-    "reference_basis": "county",
-    "reference_share": 0.3041,
+    "reference_basis": null,
+    "reference_share": null,
     "signs": [
-     "rents_outran_incomes",
      "low_rental_vacancy"
     ]
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0866895": {
@@ -7738,11 +8355,16 @@
    "name": "Saddle Ridge CDP",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 7,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0867005": {
    "county": "08109",
@@ -7752,7 +8374,7 @@
    "name": "Saguache town",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 45227.6558,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
@@ -7761,6 +8383,9 @@
     "blend": 0.0662,
     "growth_share_2010_2024": 0.0422,
     "household_share_2020": 0.0903
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0867040": {
@@ -7771,11 +8396,14 @@
    "name": "St. Ann Highlands CDP",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 11,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0867142": {
    "county": "08019",
@@ -7785,11 +8413,15 @@
    "name": "St. Mary's CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 19
+   "renters_2010": 19,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0867280": {
    "county": "08015",
@@ -7828,11 +8460,14 @@
    "name": "Salt Creek CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 13801.9857,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 109
+   "renters_2010": 109,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0867500": {
    "county": "08023",
@@ -7842,11 +8477,16 @@
    "name": "San Acacio CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0867830": {
    "county": "08021",
@@ -7894,7 +8534,7 @@
    "name": "Sawpit town",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
@@ -7903,6 +8543,11 @@
     "blend": 0.0022,
     "growth_share_2010_2024": 0.0,
     "household_share_2020": 0.0044
+   },
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
    }
   },
   "0868847": {
@@ -7936,11 +8581,16 @@
    "name": "Sedalia CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0868930": {
    "county": "08115",
@@ -7950,7 +8600,7 @@
    "name": "Sedgwick town",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 4,
-   "rent_vs_income_2014_2024": -965396.8244,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
@@ -7959,6 +8609,9 @@
     "blend": null,
     "growth_share_2010_2024": null,
     "household_share_2020": 0.0691
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0868985": {
@@ -7969,11 +8622,14 @@
    "name": "Segundo CDP",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 6,
-   "rent_vs_income_2014_2024": -687473.6464,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0869040": {
    "county": "08063",
@@ -8002,11 +8658,14 @@
    "name": "Seven Hills CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0869150": {
    "county": "08123",
@@ -8077,7 +8736,7 @@
    "name": "Sheridan Lake town",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": -2222223.7839,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
@@ -8086,6 +8745,9 @@
     "blend": null,
     "growth_share_2010_2024": null,
     "household_share_2020": 0.0396
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0869810": {
@@ -8233,11 +8895,14 @@
    "name": "Smeltertown CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0871755": {
    "county": "08097",
@@ -8266,11 +8931,16 @@
    "name": "Snyder CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0872320": {
    "county": "08067",
@@ -8280,11 +8950,14 @@
    "name": "Southern Ute CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 5
+   "renters_2010": 5,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0872395": {
    "county": "08105",
@@ -8332,7 +9005,7 @@
    "name": "Starkville town",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": -1.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
@@ -8341,6 +9014,9 @@
     "blend": null,
     "growth_share_2010_2024": null,
     "household_share_2020": 0.0063
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0873825": {
@@ -8431,11 +9107,15 @@
    "name": "Stonewall Gap CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0874375": {
    "county": "08001",
@@ -8445,11 +9125,20 @@
    "name": "Strasburg CDP",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 200,
-   "rent_vs_income_2014_2024": 24282.101,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 116
+   "renters_2010": 116,
+   "town_split": {
+    "blend": null,
+    "growth_share_2010_2024": null,
+    "household_share_2020": null,
+    "unavailable": "town spans more than one county (data/hna/cross-county-places.json)"
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0874430": {
    "county": "08041",
@@ -8521,11 +9210,15 @@
    "name": "Sugarloaf CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0875585": {
    "county": "08013",
@@ -8535,11 +9228,14 @@
    "name": "Sunshine CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 30
+   "renters_2010": 30,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0875640": {
    "county": "08013",
@@ -8564,9 +9260,10 @@
     ]
    },
    "town_split": {
-    "blend": 0.0264,
-    "growth_share_2010_2024": 0.0166,
-    "household_share_2020": 0.0363
+    "blend": null,
+    "growth_share_2010_2024": null,
+    "household_share_2020": null,
+    "unavailable": "town spans more than one county (data/hna/cross-county-places.json)"
    }
   },
   "0875970": {
@@ -8577,7 +9274,7 @@
    "name": "Swink town",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": -1240352.6004,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
@@ -8586,6 +9283,9 @@
     "blend": null,
     "growth_share_2010_2024": null,
     "household_share_2020": 0.0323
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0876190": {
@@ -8596,11 +9296,14 @@
    "name": "Tabernash CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 86
+   "renters_2010": 86,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0876325": {
    "county": "08013",
@@ -8610,11 +9313,16 @@
    "name": "Tall Timber CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 14
+   "renters_2010": 14,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0876795": {
    "county": "08113",
@@ -8682,9 +9390,10 @@
     ]
    },
    "town_split": {
-    "blend": 0.2686,
-    "growth_share_2010_2024": 0.2636,
-    "household_share_2020": 0.2736
+    "blend": null,
+    "growth_share_2010_2024": null,
+    "household_share_2020": null,
+    "unavailable": "town spans more than one county (data/hna/cross-county-places.json)"
    }
   },
   "0877510": {
@@ -8701,9 +9410,10 @@
    "renter_homes_built_2010_on": 483,
    "renters_2010": 24,
    "town_split": {
-    "blend": 0.0506,
-    "growth_share_2010_2024": 0.0873,
-    "household_share_2020": 0.0139
+    "blend": null,
+    "growth_share_2010_2024": null,
+    "household_share_2020": null,
+    "unavailable": "town spans more than one county (data/hna/cross-county-places.json)"
    }
   },
   "0877757": {
@@ -8714,11 +9424,14 @@
    "name": "Todd Creek CDP",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 461,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 10
+   "renters_2010": 10,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0878280": {
    "county": "08083",
@@ -8756,11 +9469,16 @@
    "name": "Trail Side CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0878610": {
    "county": "08071",
@@ -8822,11 +9540,16 @@
    "name": "Twin Lakes CDP (Lake County)",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 84,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0879270": {
    "county": "08009",
@@ -8836,7 +9559,7 @@
    "name": "Two Buttes town",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
@@ -8845,6 +9568,11 @@
     "blend": null,
     "growth_share_2010_2024": null,
     "household_share_2020": 0.0152
+   },
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
    }
   },
   "0879785": {
@@ -8855,11 +9583,14 @@
    "name": "Upper Bear Creek CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 1.0002,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 37
+   "renters_2010": 37,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0880040": {
    "county": "08037",
@@ -8895,11 +9626,16 @@
    "name": "Valdez CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 3
+   "renters_2010": 3,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0880370": {
    "county": "08013",
@@ -8909,11 +9645,16 @@
    "name": "Valmont CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0880755": {
    "county": "08125",
@@ -8923,11 +9664,16 @@
    "name": "Vernon CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0880865": {
    "county": "08119",
@@ -8937,7 +9683,7 @@
    "name": "Victor city",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 19513.2614,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
@@ -8946,6 +9692,9 @@
     "blend": 0.0089,
     "growth_share_2010_2024": 0.0,
     "household_share_2020": 0.0179
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0881030": {
@@ -8956,7 +9705,7 @@
    "name": "Vilas town",
    "new_rental_share": 1.0,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 32324.128,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 1.5,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 9,
@@ -8965,6 +9714,9 @@
     "blend": null,
     "growth_share_2010_2024": null,
     "household_share_2020": 0.0203
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0881305": {
@@ -8975,11 +9727,14 @@
    "name": "Vineland CDP",
    "new_rental_share": 0.4194,
    "owner_homes_built_2010_on": 18,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 13,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0881690": {
    "county": "08063",
@@ -8989,7 +9744,7 @@
    "name": "Vona town",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 1,
-   "rent_vs_income_2014_2024": -2.2792,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.1429,
    "renter_homes_built_2010_on": 0,
@@ -8998,6 +9753,9 @@
     "blend": null,
     "growth_share_2010_2024": null,
     "household_share_2020": 0.0135
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0882130": {
@@ -9008,7 +9766,7 @@
    "name": "Walden town",
    "new_rental_share": 1.0,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 28072.5254,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.2031,
    "rental_vacancy_2024": 0.0723,
    "renter_homes_built_2010_on": 13,
@@ -9017,6 +9775,9 @@
     "blend": null,
     "growth_share_2010_2024": null,
     "household_share_2020": 0.4375
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0882350": {
@@ -9065,7 +9826,7 @@
    "name": "Ward town",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 3,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": 0.5,
    "renter_homes_built_2010_on": 0,
@@ -9074,6 +9835,9 @@
     "blend": 0.0003,
     "growth_share_2010_2024": 0.0,
     "household_share_2020": 0.0005
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0883120": {
@@ -9109,11 +9873,14 @@
    "name": "Weldona CDP",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 6,
-   "rent_vs_income_2014_2024": -1015634.7707,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 16
+   "renters_2010": 16,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0883230": {
    "county": "08069",
@@ -9153,7 +9920,7 @@
    "name": "Westcliffe town",
    "new_rental_share": 0.2041,
    "owner_homes_built_2010_on": 39,
-   "rent_vs_income_2014_2024": 32775.8883,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0599,
    "rental_vacancy_2024": 0.086,
    "renter_homes_built_2010_on": 10,
@@ -9162,6 +9929,9 @@
     "blend": 0.1025,
     "growth_share_2010_2024": 0.1035,
     "household_share_2020": 0.1014
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0883500": {
@@ -9172,11 +9942,14 @@
    "name": "Westcreek CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0883835": {
    "county": "08001",
@@ -9201,9 +9974,10 @@
     ]
    },
    "town_split": {
-    "blend": 0.1998,
-    "growth_share_2010_2024": 0.1374,
-    "household_share_2020": 0.2621
+    "blend": null,
+    "growth_share_2010_2024": null,
+    "household_share_2020": null,
+    "unavailable": "town spans more than one county (data/hna/cross-county-places.json)"
    }
   },
   "0884000": {
@@ -9214,11 +9988,14 @@
    "name": "Weston CDP",
    "new_rental_share": 1.0,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.6667,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 4,
-   "renters_2010": 6
+   "renters_2010": 6,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0884042": {
    "county": "08059",
@@ -9228,11 +10005,14 @@
    "name": "West Pleasant View CDP",
    "new_rental_share": 0.269,
    "owner_homes_built_2010_on": 106,
-   "rent_vs_income_2014_2024": 16496.803,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0498,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 39,
-   "renters_2010": 783
+   "renters_2010": 783,
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
+   }
   },
   "0884440": {
    "county": "08059",
@@ -9341,9 +10121,10 @@
     "signs": []
    },
    "town_split": {
-    "blend": 0.1521,
-    "growth_share_2010_2024": 0.2007,
-    "household_share_2020": 0.1036
+    "blend": null,
+    "growth_share_2010_2024": null,
+    "household_share_2020": null,
+    "unavailable": "town spans more than one county (data/hna/cross-county-places.json)"
    }
   },
   "0885705": {
@@ -9373,11 +10154,16 @@
    "name": "Wolcott CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 0.0,
+   "rent_vs_income_2014_2024": null,
    "rental_building": null,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 0
+   "renters_2010": 0,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0886090": {
    "county": "08119",
@@ -9438,11 +10224,16 @@
    "name": "Woody Creek CDP",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": -735466.2107,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": null,
    "renter_homes_built_2010_on": 0,
-   "renters_2010": 42
+   "renters_2010": 42,
+   "unavailable": {
+    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024",
+    "rental_vacancy_2024": "Census withheld vacant-for-rent or renter-occupied counts for 2020-2024"
+   }
   },
   "0886310": {
    "county": "08125",
@@ -9471,7 +10262,7 @@
    "name": "Yampa town",
    "new_rental_share": 0.0,
    "owner_homes_built_2010_on": 4,
-   "rent_vs_income_2014_2024": 21054.2046,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
@@ -9480,6 +10271,9 @@
     "blend": 0.008,
     "growth_share_2010_2024": 0.0,
     "household_share_2020": 0.016
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0886750": {
@@ -9490,7 +10284,7 @@
    "name": "Yuma city",
    "new_rental_share": null,
    "owner_homes_built_2010_on": 0,
-   "rent_vs_income_2014_2024": 23959.2139,
+   "rent_vs_income_2014_2024": null,
    "rental_building": 0.0,
    "rental_vacancy_2024": 0.0,
    "renter_homes_built_2010_on": 0,
@@ -9499,6 +10293,9 @@
     "blend": null,
     "growth_share_2010_2024": null,
     "household_share_2020": 0.3497
+   },
+   "unavailable": {
+    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   }
  }

@@ -60,6 +60,7 @@ import urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, 'data', 'hna', 'rental-strain.json')
 SDO_MUNI = os.path.join(ROOT, 'data', 'hna', 'source', 'sdo_muni_households.json')
+CROSS = os.path.join(ROOT, 'data', 'hna', 'cross-county-places.json')
 SDO_COUNTY = os.path.join(ROOT, 'data', 'hna', 'source', 'dola_profiles_county.csv')
 API = 'https://data.census.gov/api/access/data/table?id={tid}&g={geo}'
 GEO = {'county': '040XX00US08$0500000', 'place': '040XX00US08$1600000', 'state': '0400000US08'}
@@ -111,10 +112,13 @@ def table(tid, geo, cache):
 
 
 def num(rec, key):
+    # Census marks a withheld estimate with a negative sentinel (-666666666, -222222222 and kin).
+    # Every figure read here is a count, a rent or an income, so any negative value is withheld, not measured.
     try:
-        return float(rec[key])
+        v = float(rec[key])
     except (KeyError, TypeError, ValueError):
         return None
+    return v if v >= 0 else None
 
 
 def rnd(x, d=4):
@@ -156,8 +160,16 @@ def measures(geo, cache):
         new_o = (num(b, 'B25036_003E') or 0) + (num(b, 'B25036_004E') or 0)
         rent14, rent24 = num(t[(2014, 'B25064')].get(g, {}), 'B25064_001E'), num(t[(2024, 'B25064')].get(g, {}), 'B25064_001E')
         inc14, inc24 = num(t[(2014, 'B25119')].get(g, {}), 'B25119_003E'), num(t[(2024, 'B25119')].get(g, {}), 'B25119_003E')
-        gap = rent24 / rent14 - inc24 / inc14 if None not in (rent14, rent24, inc14, inc24) and rent14 and inc14 else None
-        c14, c24 = crowd(2014, g), crowd(2024, g)
+        ok_gap = all(x is not None and x > 0 for x in (rent14, rent24, inc14, inc24))
+        gap = rent24 / rent14 - inc24 / inc14 if ok_gap else None
+        vac24, c14, c24 = vac(2024, g), crowd(2014, g), crowd(2024, g)
+        why = {}
+        if gap is None:
+            why['rent_vs_income_2014_2024'] = 'Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024'
+        if vac24 is None:
+            why['rental_vacancy_2024'] = 'Census withheld vacant-for-rent or renter-occupied counts for 2020-2024'
+        if c14 is None or c24 is None:
+            why['crowding'] = 'Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024'
         out[g] = {
             'name': h24['NAME'].split(',')[0],
             'households_2010': int(o10 + r10),
@@ -167,10 +179,12 @@ def measures(geo, cache):
             'new_rental_share': rnd(new_r / (new_r + new_o)) if new_r + new_o else None,
             'rental_building': rnd(new_r / r10) if r10 else None,
             'rent_vs_income_2014_2024': rnd(gap),
-            'rental_vacancy_2024': rnd(vac(2024, g)),
+            'rental_vacancy_2024': rnd(vac24),
             'crowding_2014': rnd(c14),
             'crowding_2024': rnd(c24),
         }
+        if why:
+            out[g]['unavailable'] = why
     return out
 
 
@@ -223,8 +237,12 @@ def build(cache=None):
     r_new = sum(v['renter_homes_built_2010_on'] for v in rural)
     o_new = sum(v['owner_homes_built_2010_on'] for v in rural)
     rural_share = rnd(r_new / (r_new + o_new))
-    lookup = json.load(open(os.path.join(ROOT, 'data', 'hna', 'derived', 'place_county_lookup.json')))['places']
-    sdo = json.load(open(SDO_MUNI))['towns']
+    with open(os.path.join(ROOT, 'data', 'hna', 'derived', 'place_county_lookup.json')) as f:
+        lookup = json.load(f)['places']
+    with open(SDO_MUNI) as f:
+        sdo = json.load(f)['towns']
+    with open(CROSS) as f:
+        cross = json.load(f)['places']
     c24 = sdo_county_2024()
     p10, p20 = census_households('place', cache)
     k10, k20 = census_households('county', cache)
@@ -235,7 +253,12 @@ def build(cache=None):
         if v['households_2010'] >= MIN_HH:
             row['strain'] = flag(v, counties.get(cty), rural_share)
         s24 = ((sdo.get(g) or {}).get('occupiedhousingunits') or {}).get('2024')
-        if cty and s24 and p10.get(g) and p20.get(g) and k10.get(cty) and k20.get(cty) and c24.get(cty):
+        if g in cross:
+            # Whole-town counts over one county's would mix geographies (Codex P2 on HA #3491); withheld until
+            # county-part counts for both endpoints are in the repo.
+            row['town_split'] = {'household_share_2020': None, 'growth_share_2010_2024': None, 'blend': None,
+                                 'unavailable': 'town spans more than one county (data/hna/cross-county-places.json)'}
+        elif cty and s24 and p10.get(g) and p20.get(g) and k10.get(cty) and k20.get(cty) and c24.get(cty):
             grow = c24[cty] - k10[cty]
             share = p20[g] / k20[cty]
             ok = grow >= MIN_COUNTY_GROWTH and grow >= MIN_COUNTY_GROWTH_RATE * k10[cty]
@@ -259,7 +282,8 @@ def build(cache=None):
                 'signs': f'rents outran renter incomes by {int(RENT_GAP * 100)}+ points (2014-2024); rental vacancy under {int(VACANCY * 100)}% (2024); renter crowding up {int(CROWD_UP * 100)}+ point (2014-2024)',
                 'flagged': f'low rental building and two signs, or crowding alone up {int(CROWD_ALONE * 100)}+ points',
                 'reference_share': f'county renter share of homes built since 2010; Colorado outside the Front Range metro counties where the county\'s is under {int(COUNTY_FLOOR * 100)}%',
-                'town_split': f'growth share left out where the county gained under {MIN_COUNTY_GROWTH} households or {int(MIN_COUNTY_GROWTH_RATE * 100)}% from 2010 to 2024; a town that lost households counts 0',
+                'withheld': 'a Census sentinel (any negative value) counts as withheld, not measured; each place lists what was withheld under unavailable',
+                'town_split': f'left out for towns in more than one county (data/hna/cross-county-places.json); growth share left out where the county gained under {MIN_COUNTY_GROWTH} households or {int(MIN_COUNTY_GROWTH_RATE * 100)}% from 2010 to 2024; a town that lost households counts 0',
                 'use': 'growth counted at the higher of today\'s renter share and the reference share; never lowers rentals',
             },
             'limits': 'ACS figures for towns carry survey noise; small towns are left out. Built-since-2010 counts are homes standing and occupied in 2020-2024. Growth shares include annexed homes.',
