@@ -2174,13 +2174,13 @@
   },
   "0812387": {
    "county": "08035",
-   "crowding_2014": null,
+   "crowding_2014": 0.0245,
    "crowding_2024": 0.0586,
    "households_2010": 3151,
    "name": "Castle Pines city",
    "new_rental_share": 0.2709,
    "owner_homes_built_2010_on": 985,
-   "rent_vs_income_2014_2024": null,
+   "rent_vs_income_2014_2024": 0.8498,
    "rental_building": 0.9082,
    "rental_vacancy_2024": 0.0182,
    "renter_homes_built_2010_on": 366,
@@ -2191,22 +2191,20 @@
     "reference_basis": null,
     "reference_share": null,
     "signs": [
-     "low_rental_vacancy"
+     "rents_outran_incomes",
+     "low_rental_vacancy",
+     "more_crowding"
     ]
    },
    "town_split": {
     "blend": 0.0365,
     "growth_share_2010_2024": 0.0434,
     "household_share_2020": 0.0296
-   },
-   "unavailable": {
-    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
-    "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
   "0812393": {
    "county": "08035",
-   "crowding_2014": 0.0245,
+   "crowding_2014": 0.0,
    "crowding_2024": null,
    "households_2010": 1366,
    "name": "Castle Pines Village CDP",
@@ -7785,7 +7783,7 @@
   },
   "0858785": {
    "county": "08107",
-   "crowding_2014": null,
+   "crowding_2014": 0.0,
    "crowding_2024": 0.0,
    "households_2010": 113,
    "name": "Phippsburg CDP",
@@ -7797,7 +7795,6 @@
    "renter_homes_built_2010_on": 0,
    "renters_2010": 0,
    "unavailable": {
-    "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
    }
   },
@@ -9891,7 +9888,7 @@
   },
   "0882900": {
    "county": "08005",
-   "crowding_2014": null,
+   "crowding_2014": 0.0,
    "crowding_2024": null,
    "households_2010": 168,
    "name": "Watkins CDP",

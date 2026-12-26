@@ -126,8 +126,9 @@ def rnd(x, d=4):
     return None if x is None else round(x, d)
 
 
-# The Census Bureau gave these places new codes in 2020 (scripts/hna/build_place_hamilton_perry.py CODE_2010);
-# 2010-era tables (ACS 2006-2010 and 2010-2014, Census 2010) carry the old code (Codex P2 on #3491).
+# These places got new codes in November 2010 (Census Bureau boundary change log, Colorado p. 7; the same
+# CODE_2010 as scripts/hna/build_place_hamilton_perry.py). ACS 2006-2010 and Census 2010 carry the old code;
+# ACS 2010-2014 already carries the new one (Codex P2s on #3491).
 CODE_2010 = {
     '0812387': '0812390',  # Castle Pines city <- Castle Pines North city
     '0812393': '0812387',  # Castle Pines Village CDP <- Castle Pines CDP
@@ -154,7 +155,7 @@ def measures(geo, cache):
             t[(y, tb)] = table(f'ACSDT5Y{y}.{tb}', geo, cache)
 
     def vac(y, g):
-        g = old(g) if y < 2020 else g
+        g = old(g) if y == 2010 else g
         v, h = t[(y, 'B25004')].get(g), t[(y, 'B25003')].get(g)
         if not v or not h:
             return None
@@ -162,7 +163,7 @@ def measures(geo, cache):
         return fr / (fr + rn + rr) if None not in (fr, rn, rr) and fr + rn + rr else None
 
     def crowd(y, g):
-        c = t[(y, 'B25014')].get(old(g) if y < 2020 else g)
+        c = t[(y, 'B25014')].get(old(g) if y == 2010 else g)
         if not c:
             return None
         tot = num(c, 'B25014_008E')
@@ -180,8 +181,8 @@ def measures(geo, cache):
         b = t[(2024, 'B25036')].get(g, {})
         new_r = total(b, ('B25036_014E', 'B25036_015E'))
         new_o = total(b, ('B25036_003E', 'B25036_004E'))
-        rent14, rent24 = num(t[(2014, 'B25064')].get(old(g), {}), 'B25064_001E'), num(t[(2024, 'B25064')].get(g, {}), 'B25064_001E')
-        inc14, inc24 = num(t[(2014, 'B25119')].get(old(g), {}), 'B25119_003E'), num(t[(2024, 'B25119')].get(g, {}), 'B25119_003E')
+        rent14, rent24 = num(t[(2014, 'B25064')].get(g, {}), 'B25064_001E'), num(t[(2024, 'B25064')].get(g, {}), 'B25064_001E')
+        inc14, inc24 = num(t[(2014, 'B25119')].get(g, {}), 'B25119_003E'), num(t[(2024, 'B25119')].get(g, {}), 'B25119_003E')
         ok_gap = all(x is not None and x > 0 for x in (rent14, rent24, inc14, inc24))
         gap = rent24 / rent14 - inc24 / inc14 if ok_gap else None
         vac24, c14, c24 = vac(2024, g), crowd(2014, g), crowd(2024, g)
