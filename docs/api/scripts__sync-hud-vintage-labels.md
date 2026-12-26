@@ -30,8 +30,3 @@ its descriptions and URLs are not. Docs and the working paper are not.
 ### `readVintages(root = ROOT)`
 
 The vintage each label must name, read from the data it describes.
-
-### `plan(vintages, read = (rel)`
-
-Every label that disagrees with its vintage, and each file's corrected text.
-Returns { matches, mismatches: [{file, rule, found, want}], rewrites: Map }.

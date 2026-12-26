@@ -54,6 +54,14 @@ const collect = () => {
       if (!cv.width || !cv.height) return 0; const g = document.createElement('canvas'); g.width = g.height = 32; const x = g.getContext('2d');
       x.drawImage(cv, 0, 0, 32, 32); const px = x.getImageData(0, 0, 32, 32).data; let n = 0; for (let i = 3; i < px.length; i += 4) if (px[i] > 0) n++; return n;
     } catch (e) { return 0; } };
+  // The site glossary (js/glossary.js) puts a definition after the first visible use of a term in each section, in a
+  // .gl-tooltip-popup kept display:none until hover. Which use gets it depends on what was showing when the glossary
+  // swept, and a hidden element's text falls back to textContent, which includes the popup. So one message was
+  // recorded as "CHFA's rent" on one load and "CHFAColorado Housing and Finance Authority..." on the next (HA #3493,
+  // #dq-need-county). Names are read with the popups set aside, and the popups are put back once the page is read.
+  const tips = [...document.querySelectorAll('.gl-tooltip-popup')].map(el => { const mark = document.createComment('gl-tip'); el.replaceWith(mark); return [mark, el]; });
+  try { return collectAll(); } finally { for (const [mark, el] of tips) mark.replaceWith(el); }
+  function collectAll() {
   const out = []; const push = (kind, el, name, extra) => { out.push(Object.assign({ kind, name: T(name).slice(0, 140), chrome: chrome(el), fold: inFold(el), shown: seen(el) }, extra || {})); };
   const isDl = (a, href) => a.hasAttribute('download') || /^data:|^blob:/.test(href) || /\.(csv|pdf|xlsx|json|md|zip|geojson)(\?|#|$)/i.test(href);
   for (const a of document.querySelectorAll('a[href]')) { const href = a.getAttribute('href') || ''; const nm = T(a.innerText || a.textContent) || a.getAttribute('aria-label') || a.title || '';
@@ -79,6 +87,7 @@ const collect = () => {
     push(s.classList && s.classList.contains('leaflet-container') ? 'map' : s.tagName === 'IMG' ? 'image' : s.tagName === 'IFRAME' ? 'frame' : 'chart', s,
       s.getAttribute('aria-label') || (s.querySelector && s.querySelector('title') && s.querySelector('title').textContent) || s.getAttribute('alt') || s.title || (s.tagName === 'IMG' ? 'img:' + (s.getAttribute('src') || '').split('?')[0].split('/').pop().slice(0, 60) : ''), { w: Math.round(r.width), h: Math.round(r.height), marks: s.tagName === 'svg' ? s.querySelectorAll('path,rect,circle,line,polyline,polygon,text').length : s.classList.contains('leaflet-container') ? s.querySelectorAll('.leaflet-interactive,.leaflet-marker-icon').length : s.tagName === 'CANVAS' ? canvasMarks(s) : 0 }); }
   return out;
+  }
 };
 async function openAll(p) {
   await p.evaluate(() => document.querySelectorAll('details').forEach(d => { if (d.open) d.setAttribute('data-was-open', '1'); d.open = true; })).catch(() => {});
