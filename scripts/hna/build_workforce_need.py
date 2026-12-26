@@ -442,6 +442,9 @@ def build():
             'job_growth_note': 'Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.',
         }
         rec.update(older_workers((aux.get('wac_primary_counties') or {}).get(fips)))
+        # A county's in-commuters all live outside it (step 5), so all are the group that can add to its need.
+        hb = households_by_band((tiers.get('counties') or {}).get(fips), xw.get(fips))
+        rec['incommuter_households_by_ami'] = {'same_county': None, 'outside_county': hb} if hb else None
         if with_need(rec, (tiers.get('counties') or {}).get(fips), fips) is None:
             rec['unavailableReason'] = 'Missing LODES in-commuters by pay tier or the households-per-job crosswalk for this county.'
         out_counties[fips] = rec
@@ -538,7 +541,8 @@ def build():
                 'dola_jobs_vintage': vintage,
                 'lodes_wac_all': aux.get('wac_all_source'),
             },
-            'where_they_live_note': ('Places only. incommuters_same_county = in-commuters (JT01 main OD) whose home block is '
+            'where_they_live_note': ('Counties: incommuter_households_by_ami.outside_county is every in-commuter household. '
+                                     'Places: incommuters_same_county = in-commuters (JT01 main OD) whose home block is '
                                      'in the workplace block\'s county but outside the place; incommuters_outside_county '
                                      '= the rest, out-of-state included. incommuter_households_by_ami = each group '
                                      'through the county crosswalk at 100% (every household at or below 120% AMI, by '

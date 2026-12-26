@@ -39,3 +39,9 @@ const as = d.places['0803620'];
 assert.ok(as.incommuters_outside_county > as.incommuters_same_county, 'Aspen in-commuters mostly from outside Pitkin County');
 assert.match(d.meta.where_they_live_note, /shift between towns/);
 console.log('incommuter-where-they-live: PASS (' + checked + ' places)');
+// Counties: every in-commuter lives outside, so the 100% households by band are four times the 25% scenario's, within rounding.
+for (const [f, c] of Object.entries(d.counties)) {
+  if (!c.incommuter_households_by_ami) continue;
+  assert.equal(c.incommuter_households_by_ami.same_county, null, f + ' has no same-county group');
+  for (const b of BANDS) assert.ok(Math.abs(c.incommuter_households_by_ami.outside_county[b] * 0.25 - c.present_incommuter_need_by_ami[b]) <= 1, f + ' ' + b + ' at 100% is four times the quarter');
+}

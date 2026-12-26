@@ -1,6 +1,16 @@
 {
  "counties": {
   "08001": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 9417,
+     "50_60": 5799,
+     "60_80": 13014,
+     "80_120": 23782,
+     "le30": 6690
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 21902,
    "incommuters": 172197.0,
    "incommuters_by_tier": [
@@ -32,6 +42,16 @@
    "working_households_cv": 0.011
   },
   "08003": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 262,
+     "50_60": 111,
+     "60_80": 317,
+     "80_120": 455,
+     "le30": 193
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 567,
    "incommuters": 2906.0,
    "incommuters_by_tier": [
@@ -63,6 +83,16 @@
    "working_households_cv": 0.063
   },
   "08005": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 12062,
+     "50_60": 7590,
+     "60_80": 17154,
+     "80_120": 31635,
+     "le30": 8366
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 28013,
    "incommuters": 229097.0,
    "incommuters_by_tier": [
@@ -94,6 +124,16 @@
    "working_households_cv": 0.009
   },
   "08007": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 115,
+     "50_60": 40,
+     "60_80": 97,
+     "80_120": 191,
+     "le30": 50
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 205,
    "incommuters": 1135.0,
    "incommuters_by_tier": [
@@ -125,6 +165,16 @@
    "working_households_cv": 0.068
   },
   "08009": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 20,
+     "50_60": 8,
+     "60_80": 25,
+     "80_120": 36,
+     "le30": 16
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 44,
    "incommuters": 160.0,
    "incommuters_by_tier": [
@@ -156,6 +206,16 @@
    "working_households_cv": 0.066
   },
   "08011": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 32,
+     "50_60": 15,
+     "60_80": 49,
+     "80_120": 79,
+     "le30": 20
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 67,
    "incommuters": 498.0,
    "incommuters_by_tier": [
@@ -187,6 +247,16 @@
    "working_households_cv": 0.094
   },
   "08013": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 6154,
+     "50_60": 3982,
+     "60_80": 8993,
+     "80_120": 16028,
+     "le30": 4135
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 14269,
    "incommuters": 111645.0,
    "incommuters_by_tier": [
@@ -218,6 +288,16 @@
    "working_households_cv": 0.012
   },
   "08014": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 1801,
+     "50_60": 1121,
+     "60_80": 2523,
+     "80_120": 4635,
+     "le30": 1317
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 4238,
    "incommuters": 33428.0,
    "incommuters_by_tier": [
@@ -249,6 +329,16 @@
    "working_households_cv": 0.02
   },
   "08015": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 199,
+     "50_60": 122,
+     "60_80": 250,
+     "80_120": 408,
+     "le30": 142
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 463,
    "incommuters": 2728.0,
    "incommuters_by_tier": [
@@ -280,6 +370,16 @@
    "working_households_cv": 0.057
   },
   "08017": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 17,
+     "50_60": 11,
+     "60_80": 20,
+     "80_120": 36,
+     "le30": 11
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 39,
    "incommuters": 253.0,
    "incommuters_by_tier": [
@@ -311,6 +411,16 @@
    "working_households_cv": 0.093
   },
   "08019": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 126,
+     "50_60": 73,
+     "60_80": 161,
+     "80_120": 287,
+     "le30": 112
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 311,
    "incommuters": 2262.0,
    "incommuters_by_tier": [
@@ -342,6 +452,16 @@
    "working_households_cv": 0.066
   },
   "08021": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 39,
+     "50_60": 17,
+     "60_80": 51,
+     "80_120": 76,
+     "le30": 27
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 83,
    "incommuters": 505.0,
    "incommuters_by_tier": [
@@ -373,6 +493,16 @@
    "working_households_cv": 0.064
   },
   "08023": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 25,
+     "50_60": 11,
+     "60_80": 34,
+     "80_120": 53,
+     "le30": 19
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 55,
    "incommuters": 317.0,
    "incommuters_by_tier": [
@@ -404,6 +534,16 @@
    "working_households_cv": 0.105
   },
   "08025": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 26,
+     "50_60": 18,
+     "60_80": 33,
+     "80_120": 62,
+     "le30": 14
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 58,
    "incommuters": 473.0,
    "incommuters_by_tier": [
@@ -435,6 +575,16 @@
    "working_households_cv": 0.094
   },
   "08027": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 29,
+     "50_60": 17,
+     "60_80": 33,
+     "80_120": 57,
+     "le30": 23
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 69,
    "incommuters": 415.0,
    "incommuters_by_tier": [
@@ -466,6 +616,16 @@
    "working_households_cv": 0.089
   },
   "08029": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 148,
+     "50_60": 96,
+     "60_80": 218,
+     "80_120": 430,
+     "le30": 103
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 347,
    "incommuters": 2689.0,
    "incommuters_by_tier": [
@@ -497,6 +657,16 @@
    "working_households_cv": 0.043
   },
   "08031": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 20061,
+     "50_60": 12983,
+     "60_80": 29608,
+     "80_120": 55195,
+     "le30": 13021
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 46056,
    "incommuters": 390870.0,
    "incommuters_by_tier": [
@@ -528,6 +698,16 @@
    "working_households_cv": 0.008
   },
   "08033": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 18,
+     "50_60": 6,
+     "60_80": 14,
+     "80_120": 27,
+     "le30": 9
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 33,
    "incommuters": 182.0,
    "incommuters_by_tier": [
@@ -559,6 +739,16 @@
    "working_households_cv": 0.111
   },
   "08035": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 4963,
+     "50_60": 3021,
+     "60_80": 6752,
+     "80_120": 12282,
+     "le30": 3666
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 11647,
    "incommuters": 90137.0,
    "incommuters_by_tier": [
@@ -590,6 +780,16 @@
    "working_households_cv": 0.011
   },
   "08037": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 1126,
+     "50_60": 805,
+     "60_80": 1311,
+     "80_120": 1874,
+     "le30": 881
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 2812,
    "incommuters": 14297.0,
    "incommuters_by_tier": [
@@ -621,6 +821,16 @@
    "working_households_cv": 0.043
   },
   "08039": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 258,
+     "50_60": 125,
+     "60_80": 260,
+     "80_120": 440,
+     "le30": 191
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 574,
    "incommuters": 2755.0,
    "incommuters_by_tier": [
@@ -652,6 +862,16 @@
    "working_households_cv": 0.038
   },
   "08041": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 3725,
+     "50_60": 2432,
+     "60_80": 5928,
+     "80_120": 10284,
+     "le30": 2608
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 8760,
    "incommuters": 70781.0,
    "incommuters_by_tier": [
@@ -683,6 +903,16 @@
    "working_households_cv": 0.009
   },
   "08043": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 233,
+     "50_60": 143,
+     "60_80": 328,
+     "80_120": 578,
+     "le30": 149
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 525,
    "incommuters": 3932.0,
    "incommuters_by_tier": [
@@ -714,6 +944,16 @@
    "working_households_cv": 0.048
   },
   "08045": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 468,
+     "50_60": 229,
+     "60_80": 547,
+     "80_120": 1115,
+     "le30": 231
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 927,
    "incommuters": 7496.0,
    "incommuters_by_tier": [
@@ -745,6 +985,16 @@
    "working_households_cv": 0.032
   },
   "08047": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 182,
+     "50_60": 118,
+     "60_80": 271,
+     "80_120": 505,
+     "le30": 111
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 411,
    "incommuters": 3586.0,
    "incommuters_by_tier": [
@@ -776,6 +1026,16 @@
    "working_households_cv": 0.1
   },
   "08049": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 224,
+     "50_60": 151,
+     "60_80": 262,
+     "80_120": 421,
+     "le30": 224
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 599,
    "incommuters": 3268.0,
    "incommuters_by_tier": [
@@ -807,6 +1067,16 @@
    "working_households_cv": 0.056
   },
   "08051": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 241,
+     "50_60": 140,
+     "60_80": 232,
+     "80_120": 366,
+     "le30": 230
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 610,
    "incommuters": 2888.0,
    "incommuters_by_tier": [
@@ -838,6 +1108,16 @@
    "working_households_cv": 0.059
   },
   "08053": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 7,
+     "50_60": 2,
+     "60_80": 5,
+     "80_120": 10,
+     "le30": 4
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 14,
    "incommuters": 70.0,
    "incommuters_by_tier": [
@@ -869,6 +1149,16 @@
    "working_households_cv": 0.171
   },
   "08055": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 39,
+     "50_60": 23,
+     "60_80": 47,
+     "80_120": 81,
+     "le30": 26
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 88,
    "incommuters": 524.0,
    "incommuters_by_tier": [
@@ -900,6 +1190,16 @@
    "working_households_cv": 0.088
   },
   "08057": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 4,
+     "50_60": 3,
+     "60_80": 8,
+     "80_120": 16,
+     "le30": 3
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 10,
    "incommuters": 104.0,
    "incommuters_by_tier": [
@@ -931,6 +1231,16 @@
    "working_households_cv": 0.153
   },
   "08059": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 8890,
+     "50_60": 5351,
+     "60_80": 11914,
+     "80_120": 21564,
+     "le30": 6645
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 20880,
    "incommuters": 159584.0,
    "incommuters_by_tier": [
@@ -962,6 +1272,16 @@
    "working_households_cv": 0.009
   },
   "08061": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 9,
+     "50_60": 6,
+     "60_80": 9,
+     "80_120": 15,
+     "le30": 6
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 20,
    "incommuters": 99.0,
    "incommuters_by_tier": [
@@ -993,6 +1313,16 @@
    "working_households_cv": 0.1
   },
   "08063": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 61,
+     "50_60": 37,
+     "60_80": 64,
+     "80_120": 114,
+     "le30": 44
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 143,
    "incommuters": 738.0,
    "incommuters_by_tier": [
@@ -1024,6 +1354,16 @@
    "working_households_cv": 0.058
   },
   "08065": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 61,
+     "50_60": 35,
+     "60_80": 74,
+     "80_120": 117,
+     "le30": 38
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 135,
    "incommuters": 794.0,
    "incommuters_by_tier": [
@@ -1055,6 +1395,16 @@
    "working_households_cv": 0.092
   },
   "08067": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 563,
+     "50_60": 313,
+     "60_80": 637,
+     "80_120": 1053,
+     "le30": 405
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 1282,
    "incommuters": 4654.0,
    "incommuters_by_tier": [
@@ -1086,6 +1436,16 @@
    "working_households_cv": 0.03
   },
   "08069": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 3579,
+     "50_60": 2356,
+     "60_80": 4552,
+     "80_120": 8759,
+     "le30": 2875
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 8811,
    "incommuters": 61124.0,
    "incommuters_by_tier": [
@@ -1117,6 +1477,16 @@
    "working_households_cv": 0.014
   },
   "08071": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 92,
+     "50_60": 39,
+     "60_80": 112,
+     "80_120": 158,
+     "le30": 75
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 206,
    "incommuters": 802.0,
    "incommuters_by_tier": [
@@ -1148,6 +1518,16 @@
    "working_households_cv": 0.044
   },
   "08073": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 42,
+     "50_60": 27,
+     "60_80": 47,
+     "80_120": 85,
+     "le30": 30
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 99,
    "incommuters": 680.0,
    "incommuters_by_tier": [
@@ -1179,6 +1559,16 @@
    "working_households_cv": 0.066
   },
   "08075": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 140,
+     "50_60": 86,
+     "60_80": 150,
+     "80_120": 267,
+     "le30": 104
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 330,
    "incommuters": 1823.0,
    "incommuters_by_tier": [
@@ -1210,6 +1600,16 @@
    "working_households_cv": 0.046
   },
   "08077": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 745,
+     "50_60": 534,
+     "60_80": 1176,
+     "80_120": 2171,
+     "le30": 573
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 1852,
    "incommuters": 12530.0,
    "incommuters_by_tier": [
@@ -1241,6 +1641,16 @@
    "working_households_cv": 0.019
   },
   "08079": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 46,
+     "50_60": 17,
+     "60_80": 59,
+     "80_120": 65,
+     "le30": 85
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 148,
    "incommuters": 617.0,
    "incommuters_by_tier": [
@@ -1272,6 +1682,16 @@
    "working_households_cv": 0.189
   },
   "08081": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 49,
+     "50_60": 34,
+     "60_80": 69,
+     "80_120": 117,
+     "le30": 30
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 113,
    "incommuters": 881.0,
    "incommuters_by_tier": [
@@ -1303,6 +1723,16 @@
    "working_households_cv": 0.06
   },
   "08083": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 211,
+     "50_60": 72,
+     "60_80": 153,
+     "80_120": 316,
+     "le30": 79
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 362,
    "incommuters": 1562.0,
    "incommuters_by_tier": [
@@ -1334,6 +1764,16 @@
    "working_households_cv": 0.053
   },
   "08085": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 294,
+     "50_60": 189,
+     "60_80": 427,
+     "80_120": 843,
+     "le30": 216
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 699,
    "incommuters": 5137.0,
    "incommuters_by_tier": [
@@ -1365,6 +1805,16 @@
    "working_households_cv": 0.036
   },
   "08087": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 213,
+     "50_60": 151,
+     "60_80": 291,
+     "80_120": 546,
+     "le30": 141
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 504,
    "incommuters": 4071.0,
    "incommuters_by_tier": [
@@ -1396,6 +1846,16 @@
    "working_households_cv": 0.041
   },
   "08089": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 158,
+     "50_60": 66,
+     "60_80": 188,
+     "80_120": 262,
+     "le30": 127
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 351,
    "incommuters": 1782.0,
    "incommuters_by_tier": [
@@ -1427,6 +1887,16 @@
    "working_households_cv": 0.052
   },
   "08091": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 61,
+     "50_60": 45,
+     "60_80": 93,
+     "80_120": 160,
+     "le30": 47
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 154,
    "incommuters": 989.0,
    "incommuters_by_tier": [
@@ -1458,6 +1928,16 @@
    "working_households_cv": 0.072
   },
   "08093": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 156,
+     "50_60": 93,
+     "60_80": 160,
+     "80_120": 229,
+     "le30": 100
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 350,
    "incommuters": 1526.0,
    "incommuters_by_tier": [
@@ -1489,6 +1969,16 @@
    "working_households_cv": 0.055
   },
   "08095": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 34,
+     "50_60": 24,
+     "60_80": 47,
+     "80_120": 84,
+     "le30": 20
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 78,
    "incommuters": 526.0,
    "incommuters_by_tier": [
@@ -1520,6 +2010,16 @@
    "working_households_cv": 0.087
   },
   "08097": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 913,
+     "50_60": 443,
+     "60_80": 968,
+     "80_120": 1315,
+     "le30": 606
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 1962,
    "incommuters": 10516.0,
    "incommuters_by_tier": [
@@ -1551,6 +2051,16 @@
    "working_households_cv": 0.061
   },
   "08099": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 109,
+     "50_60": 46,
+     "60_80": 129,
+     "80_120": 181,
+     "le30": 85
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 239,
    "incommuters": 1122.0,
    "incommuters_by_tier": [
@@ -1582,6 +2092,16 @@
    "working_households_cv": 0.063
   },
   "08101": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 980,
+     "50_60": 594,
+     "60_80": 1325,
+     "80_120": 2330,
+     "le30": 639
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 2213,
    "incommuters": 15877.0,
    "incommuters_by_tier": [
@@ -1613,6 +2133,16 @@
    "working_households_cv": 0.018
   },
   "08103": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 32,
+     "50_60": 24,
+     "60_80": 57,
+     "80_120": 106,
+     "le30": 18
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 74,
    "incommuters": 692.0,
    "incommuters_by_tier": [
@@ -1644,6 +2174,16 @@
    "working_households_cv": 0.073
   },
   "08105": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 141,
+     "50_60": 59,
+     "60_80": 161,
+     "80_120": 225,
+     "le30": 102
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 303,
    "incommuters": 1543.0,
    "incommuters_by_tier": [
@@ -1675,6 +2215,16 @@
    "working_households_cv": 0.073
   },
   "08107": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 456,
+     "50_60": 250,
+     "60_80": 446,
+     "80_120": 730,
+     "le30": 273
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 979,
    "incommuters": 4879.0,
    "incommuters_by_tier": [
@@ -1706,6 +2256,16 @@
    "working_households_cv": 0.038
   },
   "08109": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 59,
+     "50_60": 25,
+     "60_80": 78,
+     "80_120": 116,
+     "le30": 45
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 129,
    "incommuters": 767.0,
    "incommuters_by_tier": [
@@ -1737,6 +2297,16 @@
    "working_households_cv": 0.078
   },
   "08111": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 15,
+     "50_60": 4,
+     "60_80": 11,
+     "80_120": 20,
+     "le30": 11
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 31,
    "incommuters": 169.0,
    "incommuters_by_tier": [
@@ -1768,6 +2338,16 @@
    "working_households_cv": 0.166
   },
   "08113": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 267,
+     "50_60": 143,
+     "60_80": 313,
+     "80_120": 414,
+     "le30": 211
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 621,
    "incommuters": 2712.0,
    "incommuters_by_tier": [
@@ -1799,6 +2379,16 @@
    "working_households_cv": 0.073
   },
   "08115": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 16,
+     "50_60": 9,
+     "60_80": 15,
+     "80_120": 26,
+     "le30": 11
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 37,
    "incommuters": 134.0,
    "incommuters_by_tier": [
@@ -1830,6 +2420,16 @@
    "working_households_cv": 0.079
   },
   "08117": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 1167,
+     "50_60": 563,
+     "60_80": 1153,
+     "80_120": 1402,
+     "le30": 906
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 2636,
    "incommuters": 11899.0,
    "incommuters_by_tier": [
@@ -1861,6 +2461,16 @@
    "working_households_cv": 0.05
   },
   "08119": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 205,
+     "50_60": 121,
+     "60_80": 282,
+     "80_120": 483,
+     "le30": 147
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 473,
    "incommuters": 3491.0,
    "incommuters_by_tier": [
@@ -1892,6 +2502,16 @@
    "working_households_cv": 0.045
   },
   "08121": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 21,
+     "50_60": 14,
+     "60_80": 24,
+     "80_120": 45,
+     "le30": 12
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 47,
    "incommuters": 316.0,
    "incommuters_by_tier": [
@@ -1923,6 +2543,16 @@
    "working_households_cv": 0.053
   },
   "08123": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 2527,
+     "50_60": 1620,
+     "60_80": 3772,
+     "80_120": 6820,
+     "le30": 1675
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 5818,
    "incommuters": 47926.0,
    "incommuters_by_tier": [
@@ -1954,6 +2584,16 @@
    "working_households_cv": 0.013
   },
   "08125": {
+   "incommuter_households_by_ami": {
+    "outside_county": {
+     "30_50": 65,
+     "50_60": 44,
+     "60_80": 82,
+     "80_120": 153,
+     "le30": 41
+    },
+    "same_county": null
+   },
    "incommuter_households_le60": 150,
    "incommuters": 992.0,
    "incommuters_by_tier": [
@@ -1987,7 +2627,7 @@
  },
  "meta": {
   "baseYear": 2024,
-  "generated_at": "2026-12-26T16:45:02Z",
+  "generated_at": "2026-12-26T16:46:30Z",
   "generated_by": "scripts/hna/build_workforce_need.py",
   "horizonYear": 2044,
   "income_cut": "le120",
@@ -2017,7 +2657,7 @@
    "lodes_od_aux": "https://lehd.ces.census.gov/data/lodes/LODES8/co/od/co_od_aux_JT01_2024.csv.gz",
    "lodes_wac_all": "https://lehd.ces.census.gov/data/lodes/LODES8/co/wac/co_wac_S000_JT00_2024.csv.gz"
   },
-  "where_they_live_note": "Places only. incommuters_same_county = in-commuters (JT01 main OD) whose home block is in the workplace block's county but outside the place; incommuters_outside_county = the rest, out-of-state included. incommuter_households_by_ami = each group through the county crosswalk at 100% (every household at or below 120% AMI, by band; no move-closer share). A same-county move closer is a shift between towns, not added county need."
+  "where_they_live_note": "Counties: incommuter_households_by_ami.outside_county is every in-commuter household. Places: incommuters_same_county = in-commuters (JT01 main OD) whose home block is in the workplace block's county but outside the place; incommuters_outside_county = the rest, out-of-state included. incommuter_households_by_ami = each group through the county crosswalk at 100% (every household at or below 120% AMI, by band; no move-closer share). A same-county move closer is a shift between towns, not added county need."
  },
  "places": {
   "0800320": {
