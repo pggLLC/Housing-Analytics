@@ -1,14 +1,14 @@
 {
-  "scanTimestamp": "2026-12-25T14:43:36.709Z",
-  "totalScanned": 2042,
-  "newSourceCount": 2010,
+  "scanTimestamp": "2026-12-26T14:07:01.847Z",
+  "totalScanned": 2043,
+  "newSourceCount": 2011,
   "existingCount": 31,
   "staleCount": 0,
   "agingCount": 7,
   "newSources": [
     {
       "path": "data/_manifest.json",
-      "sizeBytes": 1028951,
+      "sizeBytes": 1029325,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -128,7 +128,7 @@
     },
     {
       "path": "data/alerts/alerts_archive.json",
-      "sizeBytes": 5203708,
+      "sizeBytes": 5238739,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -182,7 +182,7 @@
     },
     {
       "path": "data/audit/funding-watch.json",
-      "sizeBytes": 732957,
+      "sizeBytes": 734528,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -1310,7 +1310,7 @@
     },
     {
       "path": "data/discovery-reports/latest.json",
-      "sizeBytes": 312816,
+      "sizeBytes": 312969,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -5978,13 +5978,13 @@
     },
     {
       "path": "data/hna/local-studies-additions.json",
-      "sizeBytes": 4913,
+      "sizeBytes": 7232,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
       "path": "data/hna/local-studies.json",
-      "sizeBytes": 74729,
+      "sizeBytes": 76544,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -6477,6 +6477,12 @@
     {
       "path": "data/hna/ranking-scenarios/rural-lens.json",
       "sizeBytes": 49986,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
+      "path": "data/hna/recent-mover-tenure.json",
+      "sizeBytes": 138930,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11912,7 +11918,7 @@
     },
     {
       "path": "data/policy_briefs.json",
-      "sizeBytes": 1094308,
+      "sizeBytes": 1088152,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11936,7 +11942,7 @@
     },
     {
       "path": "data/polymarket-history.json",
-      "sizeBytes": 308134,
+      "sizeBytes": 310213,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -12072,37 +12078,37 @@
     {
       "path": "data/boundaries/counties_co.geojson",
       "name": "US Census Bureau TIGERweb — Colorado County Boundaries",
-      "daysSince": 293
+      "daysSince": 294
     },
     {
       "path": "data/co-county-boundaries.json",
       "name": "US Census Bureau TIGERweb — Colorado County Boundaries (Primary Cache)",
-      "daysSince": 293
+      "daysSince": 294
     },
     {
       "path": "data/car-market.json",
       "name": "Colorado Association of Realtors (CAR) — Statewide Market Summary",
-      "daysSince": 327
+      "daysSince": 328
     },
     {
       "path": "data/car-market-report-2026-02.json",
       "name": "Colorado Association of Realtors (CAR) — Monthly Market Report (Feb 2026)",
-      "daysSince": 301
+      "daysSince": 302
     },
     {
       "path": "data/car-market-report-2026-03.json",
       "name": "Colorado Association of Realtors (CAR) — Monthly Market Report (Mar 2026)",
-      "daysSince": 299
+      "daysSince": 300
     },
     {
       "path": "data/states-10m.json",
       "name": "Natural Earth / US Atlas — US State Boundaries (10m)",
-      "daysSince": 305
+      "daysSince": 306
     },
     {
       "path": "data/market/nhpd_co.geojson",
       "name": "National Housing Preservation Database (NHPD) — Colorado Assisted Housing",
-      "daysSince": 287
+      "daysSince": 288
     }
   ]
 }
