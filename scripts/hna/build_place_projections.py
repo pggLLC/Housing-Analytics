@@ -33,6 +33,8 @@ MAX_SHARE = 1.0
 # share is kept in the file but the page says the town is too small for a
 # reliable forecast and points to the county.
 SMALL_PLACE_HOUSEHOLDS = 250
+# Weight of the 2020-2024 permit share in the place share (0.5 until 24 Dec 2026).
+PERMIT_WEIGHT = 0.0
 
 
 def read_json(path: str) -> dict[str, Any]:
@@ -230,7 +232,11 @@ def main() -> int:
         if geoid not in places_permits or place_permits == 0:
             permit_share = None
 
-        blended_share = household_share if permit_share is None else (0.5 * household_share + 0.5 * permit_share)
+        # Household share only (paul 24 Dec 2026, Fruita, "Household share + what-if"): mixing in the 2020-2024 permit
+        # share carried a town's past under-building into its future need (Fruita: 8.0% of county households, 5.2% of
+        # permits, 6.6% blended). The permit share stays in the file for reference. PERMIT_WEIGHT = 0 keeps the blend's
+        # form, so a later change is one number.
+        blended_share = household_share if permit_share is None else ((1 - PERMIT_WEIGHT) * household_share + PERMIT_WEIGHT * permit_share)
         blended_share = min(MAX_SHARE, max(0.0, blended_share))
 
         for fips, split in population_split.items():
@@ -319,7 +325,7 @@ def main() -> int:
             },
             "household_inputs": rec["household_inputs"],
             "too_small": (num(rec["household_inputs"].get("place_households")) or 0) < SMALL_PLACE_HOUSEHOLDS,
-            "method": "county_projection_x_blended_share_v2",
+            "method": "county_projection_x_household_share_v3",
         }
 
     payload = {
@@ -331,7 +337,7 @@ def main() -> int:
                 "counties_in_ledger": len(post_ledger),
             },
             "formula": (
-                "blended_share = 0.5 * household_share + 0.5 * permit_share; "
+                "blended_share = household_share (permit_share kept for reference; PERMIT_WEIGHT 0 since 2026-12-24, was 0.5); "
                 "if permit_share is null, blended_share = household_share; clamped to [0, 1.0] (no floor since 2026-11-04). "
                 "Permit and household denominators use combined-region math for cross-county places. "
                 "household_share = place ACS 5-year households / county ACS 5-year households, same period "

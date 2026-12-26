@@ -217,14 +217,14 @@
     "production_vs_need": {
       "permits_avg_annual_5yr": 15.8,
       "permits_window": "2021-2025",
-      "annual_need_5yr_dola": 45.8,
-      "annual_need_10yr_dola": 37.8,
+      "annual_need_5yr_dola": 29.1,
+      "annual_need_10yr_dola": 24.0,
       "need_base_year": 2024,
-      "ratio_recent_production_to_10yr_need": 0.42,
+      "ratio_recent_production_to_10yr_need": 0.66,
       "need_method": "place_permit_blend",
       "need_county": "08083",
       "need_source": "data/hna/projections/places.json",
-      "blended_share_used": 0.519
+      "blended_share_used": 0.3297
     }
   },
   "permits_years": [
@@ -303,8 +303,8 @@
     "geoid": "0817375",
     "name": "Cortez (city)",
     "type": "place",
-    "recommendation": "Deep affordability priority",
-    "recommendation_detail": "Severe burden among the lowest-income renter households points first to deep rental affordability and supportive subsidy tools.",
+    "recommendation": "Rental priority",
+    "recommendation_detail": "Rental pressure is the clearest signal; ownership-oriented strategies should be secondary unless local verification shows a specific moderate-income path. Deep need too: 65.1% of renter households at or below 30% AMI (280 households) pay more than half their income on housing, so deep rental subsidy belongs in the mix.",
     "data_quality": "High",
     "renter_cost_burdened": 724,
     "owner_cost_burdened": 394,
@@ -316,12 +316,12 @@
     "rental_pressure_raised_by_crowding": false,
     "overcrowding_rate": 0.0153,
     "ownership_pressure_tier": "Low",
-    "ownership_fit_tier": "Moderate",
+    "ownership_fit_tier": "Low",
     "affordability_classification": "priced-out",
     "affordability_near_line": {
       "amiPct": 100,
-      "linePrice": 334157,
-      "pct": 1,
+      "linePrice": 332490,
+      "pct": 1.5,
       "becomes": "stretch"
     },
     "caveats": [
@@ -350,7 +350,7 @@
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../places-hub.html#/places">Town or county</a></li><li><a href="index.html">Place profiles</a></li><li><span aria-current="page">Cortez</span></li></ol></nav>
       <p class="profile-county">Colorado · Montezuma County</p>
       <h1>Cortez</h1>
-      <p class="place-sub">Cortez: about 3,605 households live here, and 50.4% of renters pay 30% or more of their income for housing (the U.S. Department of Housing and Urban Development’s count of households by income and housing cost, 2019 to 2023).</p>
+      <p class="place-sub">Cortez: about 3,605 households live here, and 55.9% of renters pay 30% or more of their income for housing (Census survey, 2020 to 2024; HUD’s count for 2019 to 2023, in the card below, puts it at 50.4%).</p>
       <p class="profile-open"><a class="button-link" href="../places-hub.html#/place/0817375">Housing needs assessment</a> <span class="note">Six chapters on Cortez, with charts and sources.</span></p>
     </header>
 
@@ -362,8 +362,8 @@
         <div class="place-stat"><span class="label">Renters paying 30%+ of income</span><span class="value" id="psRenterCb30">—</span></div>
         <div class="place-stat"><span class="label">Renters paying 50%+ of income</span><span class="value" id="psRenterCb50">—</span></div>
         <div class="place-stat"><span class="label">Owners paying 30%+ of income</span><span class="value" id="psOwnerCb30">—</span></div>
-        <div class="place-stat"><span class="label">Renter households</span><span class="value" id="psRenterTotal">—</span></div>
-        <div class="place-stat"><span class="label">Owner households</span><span class="value" id="psOwnerTotal">—</span></div>
+        <div class="place-stat"><span class="label">Renter households (HUD count)</span><span class="value" id="psRenterTotal">—</span></div>
+        <div class="place-stat"><span class="label">Owner households (HUD count)</span><span class="value" id="psOwnerTotal">—</span></div>
         <p class="place-src">Source: <a href="https://www.huduser.gov/portal/datasets/cp.html">HUD CHAS 2019-2023</a> (CHAS is the U.S. Department of Housing and Urban Development’s count of households by income and housing cost), HUD's own figures for this place (split from census tracts only where HUD publishes no place row) (<a href="../data/hna/place-chas.json">site copy</a>).</p>
       </div>
       <div class="place-card">
@@ -587,8 +587,8 @@
           setVc('psNeedRatio', (r > 99 ? '>99' : r.toFixed(2)) + '×', r >= 1 ? 'good' : r >= 0.5 ? 'warn' : 'bad');
           var closes = r >= 1 ? 'keeps pace with' : 'covers only ' + Math.round(r * 100) + '% of';
           var needExplain = pvn.need_method === 'place_permit_blend'
-            ? 'Need is this community\'s own projection — the county DOLA forecast downscaled by a 50/50 blend of its household share and its share of county building permits' +
-              (pvn.blended_share_used != null ? ' (blended share ' + Math.round(pvn.blended_share_used * 100) + '%)' : '') +
+            ? 'Need is this community\'s own projection — the county DOLA forecast downscaled by its share of county households' +
+              (pvn.blended_share_used != null ? ' (share ' + Math.round(pvn.blended_share_used * 100) + '%)' : '') +
               ''
             : 'Need is the county DOLA projection scaled to this community\'s share of county households (' +
               Math.round((pvn.county_share_used || 0) * 100) + '%)';

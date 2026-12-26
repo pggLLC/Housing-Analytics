@@ -661,6 +661,9 @@
     var listedHomes = rows.reduce(function (t, r) { return t + (r.homes || 0); }, 0);
     return T.head({
       kind: 'data', crumbs: T.trail('opportunities', 'Homes at risk'), title: 'Homes at risk',
+      // The page's answer under its name (redesign, as the reviewed mockup): the year-15 count, with its source.
+      lead: sum(y15) > 0 ? { html: '<em>' + num(sum(y15)) + '</em> tax credit homes reach year 15 by ' + (THIS_YEAR + 9) + '.',
+        src: 'Estimate: year placed in service plus 15, from ' + esc(LIHTC_SRC) + (f.fetched ? ', retrieved ' + esc(f.fetched) : '') + '. Most stay restricted under Colorado\u2019s extended use.' } : null,
       strip: colStrip(num(sum(y15)) + ' tax credit homes reach year 15 by ' + (THIS_YEAR + 9) + ', when the federal compliance period ends (estimate). Most stay restricted: Colorado\u2019s extended use runs 30 to 40 years, and only awards made before 2019 can use the qualified contract exit (CHFA 2027\u201328 QAP)', y15, 'Year placed in service plus 15, from ' + LIHTC_SRC + '. The extended-use agreement runs on after it. Fetched ' + f.fetched + '.', 'CHFA tax credit properties, fetched ' + f.fetched),
       answer: 'Which existing affordable homes have restrictions that end, when, and how Colorado keeps them. CHFA lists ' + num(f.pres.length) + ' properties with ' + num(f.presHomes) + ' homes in ' + num(nCounties) + ' counties; ' + esc(byCounty[0][0]) + ' County has the most, ' + num(byCounty[0][1]) + '.',
       meta: '<span class="scope-tag">Scope: Colorado, by property</span> CHFA’s preservation map, with HUD, USDA and tax credit records matched by address, and HUD’s rent subsidy contracts.',

@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-21T14:49:16.211Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-26T12:00:59.374Z. Do not edit by hand.
 
 ---
 
@@ -13,7 +13,7 @@
 | `404.html` | Page not found | COHO Analytics | 8.5 KB |
 | `LIHTC-dashboard.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
 | `about.html` | About | COHO Analytics | 15.3 KB |
-| `affordable-deal-team.html` | Who Does What in a Colorado Affordable Deal | COHO Analytics | 57.7 KB |
+| `affordable-deal-team.html` | Who Does What in a Colorado Affordable Deal | COHO Analytics | 57.9 KB |
 | `apa-white-paper.html` | Deciding About Housing With Public Data: A White Paper for Planners | COHO Analytics | 12.8 KB |
 | `article-co-housing-costs.html` | Colorado Housing Costs: County-Level Analysis | COHO Analytics | 44.7 KB |
 | `article-fair-housing-rollback.html` | Fair housing without the rulebook | COHO Analytics | 23.5 KB |
@@ -21,24 +21,24 @@
 | `article-pricing.html` | Tax Credit Equity Markets | COHO Analytics | 13.7 KB |
 | `census-dashboard.html` | Multifamily Lens | COHO Analytics | 17.5 KB |
 | `chfa-portfolio.html` | CHFA Multifamily Portfolio | COHO Analytics | 43.1 KB |
-| `colorado-deep-dive.html` | Colorado Deep Dive | COHO Analytics | 229.8 KB |
+| `colorado-deep-dive.html` | Colorado Deep Dive | COHO Analytics | 230.0 KB |
 | `colorado-elections.html` | Colorado Elections &amp; Housing Policy | COHO Analytics | 21.1 KB |
 | `colorado-market.html` | Colorado Deep Dive | COHO Analytics | 1000 B |
-| `commuting.html` | Commuting and Jobs | COHO Analytics | 10.3 KB |
+| `commuting.html` | Commuting and Jobs | COHO Analytics | 10.5 KB |
 | `compare.html` | Compare Jurisdictions | COHO Analytics | 17.7 KB |
 | `compliance-dashboard.html` | Data Trust Center | COHO Analytics | 1.0 KB |
 | `construction-commodities.html` | Construction Commodities Forecast | COHO Analytics | 16.1 KB |
 | `cra-expansion-analysis.html` | CRA Expansion Impact on LIHTC Pricing | COHO Analytics | 28.6 KB |
 | `dashboard-data-quality.html` | Data Quality Dashboard | COHO Analytics | 31.9 KB |
-| `dashboard-data-sources-ui.html` | Data Sources Dashboard | COHO Analytics | 38.5 KB |
+| `dashboard-data-sources-ui.html` | Data Sources Dashboard | COHO Analytics | 38.6 KB |
 | `dashboard.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
-| `data-explorer.html` | Data Explorer | COHO Analytics | 18.1 KB |
+| `data-explorer.html` | Data Explorer | COHO Analytics | 18.3 KB |
 | `data-hub.html` | Data and methods · COHO Analytics | 12.1 KB |
-| `data-map-browser.html` | Data Map · Geographic Datasets · COHO Analytics | 85.3 KB |
+| `data-map-browser.html` | Data Map · Geographic Datasets · COHO Analytics | 85.4 KB |
 | `data-review-hub.html` | Data Trust Center | COHO Analytics | 39.8 KB |
 | `data-status.html` | Data Status | COHO Analytics | 25.3 KB |
-| `deal-calculator.html` | Deal calculator | COHO Analytics | 85.4 KB |
-| `deal-hub.html` | Build a deal · COHO Analytics | 13.8 KB |
+| `deal-calculator.html` | Deal calculator | COHO Analytics | 86.4 KB |
+| `deal-hub.html` | Build a deal · COHO Analytics | 13.9 KB |
 | `deal-market-analysis.html` | Full market study | COHO Analytics | 9.5 KB |
 | `deal-reference.html` | Deal reference | COHO Analytics | 17.1 KB |
 | `deal-summary.html` | Deal Summaries | COHO Analytics | 2.5 KB |
@@ -50,19 +50,19 @@
 | `historical-trends.html` | Colorado Deep Dive | COHO Analytics | 1.1 KB |
 | `hna-comparative-analysis.html` | Compare places | COHO Analytics | 9.3 KB |
 | `hna-scenario-builder.html` | Scenario builder | COHO Analytics | 9.3 KB |
-| `hna-what-households-can-afford.html` | What households can afford — Housing Needs Assessment | COHO Analytics | 153.4 KB |
-| `hna-what-housing-exists.html` | What housing exists — Housing Needs Assessment | COHO Analytics | 154.0 KB |
-| `hna-what-to-do.html` | What to do about it — Housing Needs Assessment | COHO Analytics | 191.7 KB |
-| `hna-where-its-heading.html` | Where it&#x27;s heading — Housing Needs Assessment | COHO Analytics | 184.7 KB |
-| `hna-who-lives-here.html` | Who lives here — Housing Needs Assessment | COHO Analytics | 152.4 KB |
+| `hna-what-households-can-afford.html` | What households can afford — Housing Needs Assessment | COHO Analytics | 153.6 KB |
+| `hna-what-housing-exists.html` | What housing exists — Housing Needs Assessment | COHO Analytics | 154.2 KB |
+| `hna-what-to-do.html` | What to do about it — Housing Needs Assessment | COHO Analytics | 191.9 KB |
+| `hna-where-its-heading.html` | Where it&#x27;s heading — Housing Needs Assessment | COHO Analytics | 184.9 KB |
+| `hna-who-lives-here.html` | Who lives here — Housing Needs Assessment | COHO Analytics | 152.6 KB |
 | `housing-authority-guide.html` | Starting a Housing Authority | COHO Analytics | 53.4 KB |
 | `housing-help.html` | If you need housing now | COHO Analytics | 17.2 KB |
 | `housing-legislation-2026.html` | Policy &amp; legislation | COHO Analytics | 25.8 KB |
-| `housing-needs-assessment.html` | Housing Needs Assessment | COHO Analytics | 271.0 KB |
+| `housing-needs-assessment.html` | Housing Needs Assessment | COHO Analytics | 271.1 KB |
 | `ic-summary.html` | IC Summary — COHO Analytics | 18.5 KB |
-| `index.html` | COHO Analytics · Colorado affordable housing data | 12.8 KB |
+| `index.html` | COHO Analytics · Colorado affordable housing data | 12.9 KB |
 | `insights.html` | Research &amp; Analysis | COHO Analytics | 20.4 KB |
-| `land-banking-awards.html` | Prop 123 Land Banking Awards | COHO Analytics | 13.3 KB |
+| `land-banking-awards.html` | Prop 123 Land Banking Awards | COHO Analytics | 13.4 KB |
 | `land-value.html` | Land Value &amp; Negotiation | COHO Analytics | 20.4 KB |
 | `lihtc-allocations.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
 | `lihtc-enhancement-ahcia.html` | AHCIA LIHTC Enhancement — Status Update | COHO Analytics | 17.3 KB |
@@ -78,13 +78,13 @@
 | `pipeline.html` | How Affordable Housing Gets Built in Colorado | COHO Analytics | 2.2 KB |
 | `places-hub.html` | Places and need · COHO Analytics | 14.8 KB |
 | `policy-briefs.html` | Housing News | COHO Analytics | 54.1 KB |
-| `policy-hub.html` | Policy and research · COHO Analytics | 18.2 KB |
+| `policy-hub.html` | Policy and research · COHO Analytics | 18.3 KB |
 | `preservation-guide.html` | Preservation in Colorado | COHO Analytics | 12.5 KB |
 | `preservation.html` | Preservation Inventory | COHO Analytics | 16.8 KB |
 | `privacy-policy.html` | Privacy Policy | COHO Analytics | 14.3 KB |
 | `recommendation.html` | Recommendation | COHO Analytics | 15.0 KB |
 | `regional.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
-| `research-brief.html` | Research Brief | COHO Analytics | 35.9 KB |
+| `research-brief.html` | Research Brief | COHO Analytics | 36.1 KB |
 | `resident-services.html` | Services in affordable housing | COHO Analytics | 27.9 KB |
 | `search.html` | Search · COHO Analytics | 8.6 KB |
 | `select-jurisdiction.html` | Select Jurisdiction | COHO Analytics | 24.6 KB |
@@ -92,18 +92,18 @@
 | `state-allocation-map.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
 | `sunday-digest.html` | Sunday Digest | COHO Analytics | 4.2 KB |
 | `terms-of-use.html` | Terms of Use | COHO Analytics | 9.9 KB |
-| `where-housing-money-goes.html` | Where Colorado's Housing Money Goes | COHO Analytics | 3.4 KB |
+| `where-housing-money-goes.html` | Where Colorado's Housing Money Goes | COHO Analytics | 3.6 KB |
 | `working-paper.html` | Instrumenting Housing Need | COHO Analytics | 18.4 KB |
 
 ---
 
 ## Data Files (`data/**/*.json`)
 
-1987 JSON files found.
+1990 JSON files found.
 
 | File | Size | Valid JSON | Notes |
 |------|------|-----------|-------|
-| `data/_manifest.json` | 1003.9 KB | ✅ | — |
+| `data/_manifest.json` | 1005.2 KB | ✅ | — |
 | `data/_qa-status.json` | 7.3 KB | ✅ | — |
 | `data/affordable-housing/chfa-awards/2026-round-one.json` | 15.8 KB | ✅ | — |
 | `data/affordable-housing/chfa-awards/2026-round-two.json` | 29.2 KB | ✅ | — |
@@ -123,17 +123,18 @@
 | `data/affordable-housing/property-aliases.json` | 1.3 KB | ✅ | — |
 | `data/affordable-housing/property-websites.json` | 31.2 KB | ✅ | — |
 | `data/affordable-housing/regrid-parcels-by-place.json` | 957 B | ✅ | — |
-| `data/alerts/alerts_archive.json` | 4.73 MB | ✅ | — |
+| `data/alerts/alerts_archive.json` | 5.00 MB | ✅ | — |
 | `data/alerts/outlet-decisions.json` | 5.8 KB | ✅ | — |
 | `data/alerts/outlet-register.json` | 31.0 KB | ✅ | — |
-| `data/alerts/outlet-review.json` | 39.0 KB | ✅ | — |
+| `data/alerts/outlet-review.json` | 45.5 KB | ✅ | — |
 | `data/alerts/owner-news.json` | 324 B | ✅ | — |
 | `data/allocations.json` | 15.6 KB | ✅ | — |
 | `data/audit/chfa-qap-watch.json` | 3.41 MB | ✅ | — |
-| `data/audit/funding-watch.json` | 712.1 KB | ✅ | — |
+| `data/audit/funding-watch.json` | 717.3 KB | ✅ | — |
 | `data/audit/quarantine-candidates.json` | 483 B | ✅ | — |
 | `data/audit/upstream-vintage-watch.json` | 1.2 KB | ✅ | — |
 | `data/benchmarks/str-license-counts.json` | 5.8 KB | ✅ | — |
+| `data/boundaries/co_map_context.json` | 20.4 KB | ✅ | — |
 | `data/capital-partners.json` | 13.2 KB | ✅ | — |
 | `data/car-market-report-2026-02.json` | 3.0 KB | ✅ | — |
 | `data/car-market-report-2026-03.json` | 3.0 KB | ✅ | — |
@@ -327,7 +328,7 @@
 | `data/derived/market-analysis/neighborhood_access.json` | 3.87 MB | ✅ | — |
 | `data/derived/market-analysis/site_opportunities.json` | 9.3 KB | ✅ | — |
 | `data/derived/market-analysis/subsidy_layers.json` | 1.8 KB | ✅ | — |
-| `data/discovery-reports/latest.json` | 305.2 KB | ✅ | — |
+| `data/discovery-reports/latest.json` | 305.6 KB | ✅ | — |
 | `data/entitled-land/findings.json` | 2.1 KB | ✅ | — |
 | `data/environmental/epa-superfund-co.json` | 333.4 KB | ✅ | — |
 | `data/fixtures/example-for-sale-broad-income.scenario.json` | 7.0 KB | ✅ | — |
@@ -562,13 +563,13 @@
 | `data/hna/jurisdiction-metrics-digest/0812415.json` | 45.6 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0812450.json` | 44.3 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0812460.json` | 44.3 KB | ✅ | — |
-| `data/hna/jurisdiction-metrics-digest/0812470.json` | 44.3 KB | ✅ | — |
+| `data/hna/jurisdiction-metrics-digest/0812470.json` | 44.4 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/08125.json` | 44.0 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0812635.json` | 45.5 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0812815.json` | 45.6 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0812855.json` | 45.6 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0812900.json` | 45.8 KB | ✅ | — |
-| `data/hna/jurisdiction-metrics-digest/0812945.json` | 44.4 KB | ✅ | — |
+| `data/hna/jurisdiction-metrics-digest/0812945.json` | 44.3 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0813460.json` | 45.4 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0813590.json` | 44.1 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0813845.json` | 45.9 KB | ✅ | — |
@@ -617,7 +618,7 @@
 | `data/hna/jurisdiction-metrics-digest/0821265.json` | 45.6 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0821330.json` | 44.1 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0821390.json` | 44.3 KB | ✅ | — |
-| `data/hna/jurisdiction-metrics-digest/0822035.json` | 45.4 KB | ✅ | — |
+| `data/hna/jurisdiction-metrics-digest/0822035.json` | 45.5 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0822145.json` | 45.1 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0822200.json` | 45.7 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0822575.json` | 44.4 KB | ✅ | — |
@@ -637,7 +638,7 @@
 | `data/hna/jurisdiction-metrics-digest/0824785.json` | 45.6 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0824950.json` | 45.5 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0825115.json` | 45.6 KB | ✅ | — |
-| `data/hna/jurisdiction-metrics-digest/0825280.json` | 45.5 KB | ✅ | — |
+| `data/hna/jurisdiction-metrics-digest/0825280.json` | 45.6 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0825390.json` | 44.3 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0825550.json` | 44.3 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0825610.json` | 45.7 KB | ✅ | — |
@@ -676,7 +677,7 @@
 | `data/hna/jurisdiction-metrics-digest/0830350.json` | 44.3 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0830420.json` | 44.3 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0830780.json` | 45.6 KB | ✅ | — |
-| `data/hna/jurisdiction-metrics-digest/0830835.json` | 45.6 KB | ✅ | — |
+| `data/hna/jurisdiction-metrics-digest/0830835.json` | 45.5 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0830890.json` | 44.3 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0830945.json` | 44.3 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0831550.json` | 45.4 KB | ✅ | — |
@@ -712,7 +713,7 @@
 | `data/hna/jurisdiction-metrics-digest/0837655.json` | 44.4 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0837820.json` | 45.6 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0837875.json` | 45.6 KB | ✅ | — |
-| `data/hna/jurisdiction-metrics-digest/0838370.json` | 45.5 KB | ✅ | — |
+| `data/hna/jurisdiction-metrics-digest/0838370.json` | 45.6 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0838425.json` | 43.8 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0838480.json` | 44.3 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0838535.json` | 45.4 KB | ✅ | — |
@@ -726,7 +727,7 @@
 | `data/hna/jurisdiction-metrics-digest/0839800.json` | 44.4 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0839855.json` | 45.6 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0839965.json` | 44.9 KB | ✅ | — |
-| `data/hna/jurisdiction-metrics-digest/0840185.json` | 45.7 KB | ✅ | — |
+| `data/hna/jurisdiction-metrics-digest/0840185.json` | 45.8 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0840377.json` | 44.2 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0840515.json` | 45.6 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0840550.json` | 44.2 KB | ✅ | — |
@@ -754,7 +755,7 @@
 | `data/hna/jurisdiction-metrics-digest/0844270.json` | 44.5 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0844320.json` | 45.7 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0844375.json` | 44.0 KB | ✅ | — |
-| `data/hna/jurisdiction-metrics-digest/0844595.json` | 44.4 KB | ✅ | — |
+| `data/hna/jurisdiction-metrics-digest/0844595.json` | 44.3 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0844695.json` | 44.3 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0844980.json` | 45.6 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0845145.json` | 44.3 KB | ✅ | — |
@@ -830,7 +831,7 @@
 | `data/hna/jurisdiction-metrics-digest/0856970.json` | 45.6 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0857025.json` | 45.5 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0857245.json` | 45.2 KB | ✅ | — |
-| `data/hna/jurisdiction-metrics-digest/0857300.json` | 45.4 KB | ✅ | — |
+| `data/hna/jurisdiction-metrics-digest/0857300.json` | 45.3 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0857400.json` | 45.5 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0857445.json` | 44.4 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0857465.json` | 44.3 KB | ✅ | — |
@@ -858,13 +859,13 @@
 | `data/hna/jurisdiction-metrics-digest/0862660.json` | 45.2 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0862880.json` | 44.9 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0863045.json` | 45.8 KB | ✅ | — |
-| `data/hna/jurisdiction-metrics-digest/0863265.json` | 45.3 KB | ✅ | — |
+| `data/hna/jurisdiction-metrics-digest/0863265.json` | 45.4 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0863320.json` | 44.4 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0863375.json` | 44.3 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0863650.json` | 44.3 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0863705.json` | 44.3 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0864090.json` | 45.4 KB | ✅ | — |
-| `data/hna/jurisdiction-metrics-digest/0864200.json` | 45.5 KB | ✅ | — |
+| `data/hna/jurisdiction-metrics-digest/0864200.json` | 45.4 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0864255.json` | 45.5 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0864870.json` | 44.3 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0864970.json` | 45.5 KB | ✅ | — |
@@ -896,7 +897,7 @@
 | `data/hna/jurisdiction-metrics-digest/0869810.json` | 44.1 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0870112.json` | 44.3 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0870195.json` | 45.6 KB | ✅ | — |
-| `data/hna/jurisdiction-metrics-digest/0870250.json` | 45.5 KB | ✅ | — |
+| `data/hna/jurisdiction-metrics-digest/0870250.json` | 45.6 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0870360.json` | 45.4 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0870525.json` | 45.8 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0870580.json` | 45.5 KB | ✅ | — |
@@ -917,9 +918,9 @@
 | `data/hna/jurisdiction-metrics-digest/0874275.json` | 44.3 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0874375.json` | 44.1 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0874430.json` | 44.1 KB | ✅ | — |
-| `data/hna/jurisdiction-metrics-digest/0874485.json` | 45.2 KB | ✅ | — |
+| `data/hna/jurisdiction-metrics-digest/0874485.json` | 45.3 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0874815.json` | 45.2 KB | ✅ | — |
-| `data/hna/jurisdiction-metrics-digest/0874980.json` | 44.4 KB | ✅ | — |
+| `data/hna/jurisdiction-metrics-digest/0874980.json` | 44.3 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0875585.json` | 44.3 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0875640.json` | 45.6 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0875970.json` | 45.6 KB | ✅ | — |
@@ -948,7 +949,7 @@
 | `data/hna/jurisdiction-metrics-digest/0881305.json` | 44.3 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0881690.json` | 44.8 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0882130.json` | 45.1 KB | ✅ | — |
-| `data/hna/jurisdiction-metrics-digest/0882350.json` | 45.3 KB | ✅ | — |
+| `data/hna/jurisdiction-metrics-digest/0882350.json` | 45.4 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0882460.json` | 45.0 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0882735.json` | 45.8 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0882900.json` | 44.4 KB | ✅ | — |
@@ -1106,9 +1107,9 @@
 | `data/hna/local-notes.json` | 751 B | ✅ | — |
 | `data/hna/local-resources-candidates.json` | 6.5 KB | ✅ | — |
 | `data/hna/local-resources.json` | 146.1 KB | ✅ | — |
-| `data/hna/local-studies-additions.json` | 4.8 KB | ✅ | — |
-| `data/hna/local-studies.json` | 73.0 KB | ✅ | — |
-| `data/hna/ownership-need.json` | 804.5 KB | ✅ | — |
+| `data/hna/local-studies-additions.json` | 7.1 KB | ✅ | — |
+| `data/hna/local-studies.json` | 74.8 KB | ✅ | — |
+| `data/hna/ownership-need.json` | 807.5 KB | ✅ | — |
 | `data/hna/permits.json` | 289.6 KB | ✅ | — |
 | `data/hna/place-chas-coverage-stats.json` | 11.7 KB | ✅ | — |
 | `data/hna/place-chas.json` | 1.28 MB | ✅ | — |
@@ -1183,13 +1184,14 @@
 | `data/hna/projections/08121.json` | 5.4 KB | ✅ | — |
 | `data/hna/projections/08123.json` | 5.5 KB | ✅ | — |
 | `data/hna/projections/08125.json` | 5.4 KB | ✅ | — |
-| `data/hna/projections/places.json` | 947.0 KB | ✅ | — |
+| `data/hna/projections/places.json` | 947.8 KB | ✅ | — |
 | `data/hna/ranking-index.json` | 3.28 MB | ✅ | — |
 | `data/hna/ranking-scenarios/balanced.json` | 48.8 KB | ✅ | — |
 | `data/hna/ranking-scenarios/commuter-pressure.json` | 48.8 KB | ✅ | — |
 | `data/hna/ranking-scenarios/large-gap.json` | 48.8 KB | ✅ | — |
 | `data/hna/ranking-scenarios/rate-sensitive.json` | 48.8 KB | ✅ | — |
 | `data/hna/ranking-scenarios/rural-lens.json` | 48.8 KB | ✅ | — |
+| `data/hna/recent-mover-tenure.json` | 135.7 KB | ✅ | — |
 | `data/hna/scenario-baseline/08001.json` | 40.7 KB | ✅ | — |
 | `data/hna/scenario-baseline/08003.json` | 36.3 KB | ✅ | — |
 | `data/hna/scenario-baseline/08005.json` | 42.2 KB | ✅ | — |
@@ -1830,7 +1832,7 @@
 | `data/jurisdiction-briefs/_lihtc-applications.json` | 438.9 KB | ✅ | — |
 | `data/kalshi/prediction-market.json` | 11.3 KB | ✅ | — |
 | `data/lihtc-trends-by-county.json` | 13.9 KB | ✅ | — |
-| `data/manifest.json` | 252.5 KB | ✅ | — |
+| `data/manifest.json` | 252.9 KB | ✅ | — |
 | `data/market/aamd-denver-vacancy.json` | 2.2 KB | ✅ | — |
 | `data/market/acs_median_rent_co.json` | 133.0 KB | ✅ | — |
 | `data/market/acs_older_rentals_co.json` | 836.4 KB | ✅ | — |
@@ -1859,7 +1861,7 @@
 | `data/market/chfa_renter_demand_co.json` | 153.5 KB | ✅ | — |
 | `data/market/climate_hazards_co.json` | 2.6 KB | ✅ | — |
 | `data/market/co-adaptive-reuse-references.json` | 13.7 KB | ✅ | — |
-| `data/market/co-construction-labor-cost.json` | 153.1 KB | ✅ | — |
+| `data/market/co-construction-labor-cost.json` | 153.7 KB | ✅ | — |
 | `data/market/co-urban-renewal-authorities.json` | 12.6 KB | ✅ | — |
 | `data/market/colorado-equity-pricing-factors.json` | 5.3 KB | ✅ | — |
 | `data/market/colorado-foreclosure-performance.json` | 48.4 KB | ✅ | — |
@@ -1888,7 +1890,7 @@
 | `data/market/lodes_co.json` | 663.8 KB | ✅ | — |
 | `data/market/lodes_tract_od_co.json` | 14.20 MB | ✅ | — |
 | `data/market/market-direction.json` | 770.0 KB | ✅ | — |
-| `data/market/market-types.json` | 427.3 KB | ✅ | — |
+| `data/market/market-types.json` | 427.4 KB | ✅ | — |
 | `data/market/novogradac-equity-pricing.json` | 17.5 KB | ✅ | — |
 | `data/market/opportunity_insights_co.json` | 163.3 KB | ✅ | — |
 | `data/market/opportunity_zones_co_2027.json` | 24.1 KB | ✅ | — |
@@ -1911,6 +1913,7 @@
 | `data/market/tract_centroids_co.json` | 344.9 KB | ✅ | — |
 | `data/market/tract_drive_bands_co.json` | 2.54 MB | ✅ | — |
 | `data/market/tract_drive_times_co.json` | 3.60 MB | ✅ | — |
+| `data/market/tract_outdoors_co.json` | 343.0 KB | ✅ | — |
 | `data/market/tract_school_districts_co.json` | 46.6 KB | ✅ | — |
 | `data/market/transit_stops_coverage_co.json` | 230.9 KB | ✅ | — |
 | `data/market/travel_time_matrix_co.json` | 4.23 MB | ✅ | — |
@@ -2004,7 +2007,7 @@
 | `data/policy/chfa-awards-historical.json` | 10.7 KB | ✅ | — |
 | `data/policy/chfa-common-app-tables.json` | 14.1 KB | ✅ | — |
 | `data/policy/chfa-watchlist.json` | 9.5 KB | ✅ | — |
-| `data/policy/co-developer-funding-guide.json` | 432.4 KB | ✅ | — |
+| `data/policy/co-developer-funding-guide.json` | 436.4 KB | ✅ | — |
 | `data/policy/colorado-deal-rules.json` | 2.5 KB | ✅ | — |
 | `data/policy/county-ownership.json` | 8.0 KB | ✅ | — |
 | `data/policy/county-parcel-sources.json` | 22.5 KB | ✅ | — |
@@ -2060,18 +2063,18 @@
 | `data/policy/stewardship-providers.json` | 1.8 KB | ✅ | — |
 | `data/policy/tariffs-construction-costs.json` | 32.3 KB | ✅ | — |
 | `data/policy/tariffs-cost-note.json` | 2.0 KB | ✅ | — |
-| `data/policy/tax-credit-legislation.json` | 41.3 KB | ✅ | — |
+| `data/policy/tax-credit-legislation.json` | 41.5 KB | ✅ | — |
 | `data/policy/tax-exemption-routes.json` | 20.8 KB | ✅ | — |
 | `data/policy/thiz-map-status.json` | 4.7 KB | ✅ | — |
 | `data/policy/tool-watch.json` | 5.4 KB | ✅ | — |
 | `data/policy/unit-size-standards.json` | 4.9 KB | ✅ | — |
 | `data/policy/vacancy-tax.json` | 45.8 KB | ✅ | — |
 | `data/policy/where-to-build-context.json` | 34.0 KB | ✅ | — |
-| `data/policy_briefs.json` | 1.02 MB | ✅ | — |
+| `data/policy_briefs.json` | 1.04 MB | ✅ | — |
 | `data/policy_briefs_curated.json` | 458.1 KB | ✅ | — |
 | `data/polymarket-curated.json` | 6.1 KB | ✅ | — |
 | `data/polymarket-data.json` | 18.7 KB | ✅ | — |
-| `data/polymarket-history.json` | 294.8 KB | ✅ | — |
+| `data/polymarket-history.json` | 302.9 KB | ✅ | — |
 | `data/processed/rent_burden_crosscheck.json` | 648.2 KB | ✅ | — |
 | `data/provenance/deal-calculator.json` | 3.0 KB | ✅ | — |
 | `data/provenance/hna-scenario-builder.json` | 4.1 KB | ✅ | — |
@@ -2080,7 +2083,7 @@
 | `data/qct-colorado.json` | 436.2 KB | ✅ | 224 features |
 | `data/reports/a11y-baseline.json` | 15.4 KB | ✅ | — |
 | `data/reports/data-source-health.json` | 7.6 KB | ✅ | — |
-| `data/reports/developer-url-health.json` | 27.6 KB | ✅ | — |
+| `data/reports/developer-url-health.json` | 19.5 KB | ✅ | — |
 | `data/reports/repo-link-audit.json` | 1.92 MB | ✅ | — |
 | `data/research-journal.json` | 86.8 KB | ✅ | — |
 | `data/resort-workforce-housing-programs.json` | 158.8 KB | ✅ | — |
@@ -2089,13 +2092,13 @@
 | `data/states-10m.json` | 111.9 KB | ✅ | — |
 | `data/table-header-tips.json` | 15.3 KB | ✅ | — |
 | `data/tax-abatement-inventory.json` | 23.8 KB | ✅ | — |
-| `data/url-health.json` | 1.24 MB | ✅ | — |
+| `data/url-health.json` | 1.17 MB | ✅ | — |
 
 ---
 
 ## Test Files
 
-826 test files found.
+830 test files found.
 
 | File | Size |
 |------|------|
@@ -2170,11 +2173,11 @@
 | `test/chfa-pma-checklist.test.js` | 17.6 KB |
 | `test/chfa-portfolio-filters.test.js` | 6.3 KB |
 | `test/chfa-portfolio-location-link.test.js` | 6.1 KB |
-| `test/chfa-qap-calendar.test.js` | 14.3 KB |
+| `test/chfa-qap-calendar.test.js` | 15.0 KB |
 | `test/chfa-rent-limits.test.js` | 11.4 KB |
 | `test/chfa-round-two-brief.test.mjs` | 7.4 KB |
 | `test/chrome-working-place.test.mjs` | 5.3 KB |
-| `test/ci-suite.txt` | 14.5 KB |
+| `test/ci-suite.txt` | 14.6 KB |
 | `test/ci-tools-are-declared.test.mjs` | 9.3 KB |
 | `test/ci-verifies-bot-commits.test.js` | 5.8 KB |
 | `test/co-construction-labor-cost.test.js` | 16.2 KB |
@@ -2370,7 +2373,7 @@
 | `test/funding-eligibility-claims.test.js` | 13.8 KB |
 | `test/funding-fit.test.js` | 12.6 KB |
 | `test/funding-links-land-on-funding.test.js` | 2.0 KB |
-| `test/funding-rounds-clock.test.js` | 4.6 KB |
+| `test/funding-rounds-clock.test.js` | 9.6 KB |
 | `test/funding-vs-need.test.mjs` | 20.6 KB |
 | `test/generated-change-can-wait.test.mjs` | 9.7 KB |
 | `test/geo-config-county-consistency.test.js` | 2.7 KB |
@@ -2387,7 +2390,7 @@
 | `test/guided-path-a11y.test.js` | 3.5 KB |
 | `test/guided-path-enters-the-chapters.test.mjs` | 11.6 KB |
 | `test/guided-path-forward-and-doc.test.mjs` | 5.1 KB |
-| `test/guided-path-product-routes.test.js` | 19.4 KB |
+| `test/guided-path-product-routes.test.js` | 19.6 KB |
 | `test/guides-open-in-hub.test.mjs` | 22.6 KB |
 | `test/hamilton-perry-option.test.js` | 18.0 KB |
 | `test/headship-held-option.test.js` | 14.0 KB |
@@ -2447,13 +2450,13 @@
 | `test/hna-need-reconciliation.test.js` | 29.5 KB |
 | `test/hna-one-next-and-scope-words.test.js` | 10.4 KB |
 | `test/hna-orphan-charts-wired.test.js` | 5.4 KB |
-| `test/hna-ownership-need.test.js` | 36.6 KB |
+| `test/hna-ownership-need.test.js` | 38.0 KB |
 | `test/hna-ownership-strategy.test.js` | 14.5 KB |
 | `test/hna-pdf-charts-drawn.test.js` | 7.0 KB |
 | `test/hna-phase2-stubs-wired.test.js` | 8.0 KB |
 | `test/hna-phone-speed-f9.test.js` | 11.5 KB |
 | `test/hna-profile-fetch-batches.test.js` | 5.2 KB |
-| `test/hna-projection-integrity.test.js` | 61.8 KB |
+| `test/hna-projection-integrity.test.js` | 62.1 KB |
 | `test/hna-prop123-relationship.test.js` | 17.8 KB |
 | `test/hna-provenance-disclosure.test.js` | 4.0 KB |
 | `test/hna-qct-dda-unavailable.test.js` | 11.0 KB |
@@ -2546,6 +2549,7 @@
 | `test/local-studies.test.mjs` | 7.4 KB |
 | `test/lodes-tract-od.test.js` | 8.9 KB |
 | `test/map-container-resize.test.js` | 3.1 KB |
+| `test/map-reset.test.js` | 1.3 KB |
 | `test/market-construction.test.js` | 6.5 KB |
 | `test/market-direction-tab.test.mjs` | 25.6 KB |
 | `test/market-study-page.test.js` | 29.5 KB |
@@ -2565,7 +2569,7 @@
 | `test/mix-check.test.mjs` | 9.8 KB |
 | `test/mobile-overflow-css-rules-present.test.js` | 5.6 KB |
 | `test/money-input.test.js` | 12.4 KB |
-| `test/mortgage-rate-one-source.test.js` | 13.3 KB |
+| `test/mortgage-rate-one-source.test.js` | 13.4 KB |
 | `test/navigation-paths.test.js` | 555 B |
 | `test/navigation-pill-label.test.js` | 2.7 KB |
 | `test/navigation-reaches-every-page.test.mjs` | 6.7 KB |
@@ -2582,6 +2586,7 @@
 | `test/notify-cancelled-outcome.test.js` | 3.5 KB |
 | `test/old-pages-forward.test.mjs` | 25.0 KB |
 | `test/one-canonical-step-sequence.test.mjs` | 6.2 KB |
+| `test/one-step-bar.test.js` | 7.6 KB |
 | `test/orphan-nav-cleanup.test.js` | 3.7 KB |
 | `test/osm-buildings-not-zoning.test.js` | 2.7 KB |
 | `test/ownership-answer-leads.test.js` | 6.4 KB |
@@ -2616,7 +2621,7 @@
 | `test/place-deals-limits.test.js` | 11.5 KB |
 | `test/place-glossary-path.test.js` | 1.5 KB |
 | `test/place-lehd-apportionment.test.js` | 4.8 KB |
-| `test/place-pages.test.js` | 7.8 KB |
+| `test/place-pages.test.js` | 8.6 KB |
 | `test/place-profile-format.test.mjs` | 7.8 KB |
 | `test/place-profile-no-gold.test.js` | 5.5 KB |
 | `test/places-hub-port.test.js` | 9.5 KB |
@@ -2651,7 +2656,7 @@
 | `test/pro-forma.test.js` | 2.9 KB |
 | `test/production-figure-names-its-reading.test.js` | 11.9 KB |
 | `test/production-need-counts-the-workforce.test.mjs` | 8.8 KB |
-| `test/production-read-names-both-parts.test.js` | 3.9 KB |
+| `test/production-read-names-both-parts.test.js` | 4.4 KB |
 | `test/project-teams.test.mjs` | 5.6 KB |
 | `test/projection-snapshots/baseline.json` | 2.9 KB |
 | `test/prop123-administration.test.js` | 7.9 KB |
@@ -2662,7 +2667,7 @@
 | `test/property-websites.test.js` | 5.6 KB |
 | `test/provenance-label.test.js` | 2.2 KB |
 | `test/public-build-metadata.test.mjs` | 13.5 KB |
-| `test/public-chrome.test.mjs` | 5.3 KB |
+| `test/public-chrome.test.mjs` | 5.6 KB |
 | `test/public-config-no-secrets.test.js` | 4.8 KB |
 | `test/public-employers.test.mjs` | 3.2 KB |
 | `test/public-facing-numbers.test.js` | 12.5 KB |
@@ -2681,8 +2686,9 @@
 | `test/ranking-index-no-coerced-zeros.test.js` | 10.1 KB |
 | `test/ranking-scenarios.test.js` | 3.1 KB |
 | `test/rebuild-derived-chain.test.mjs` | 8.9 KB |
+| `test/recent-mover-tenure.test.mjs` | 2.3 KB |
 | `test/recommendation-burden-vintages.test.js` | 2.0 KB |
-| `test/recommendation-leads-with-the-conclusion.test.mjs` | 36.6 KB |
+| `test/recommendation-leads-with-the-conclusion.test.mjs` | 37.3 KB |
 | `test/recommendation-transit-zone.test.mjs` | 13.6 KB |
 | `test/redfin-place-market-tracker.test.js` | 4.8 KB |
 | `test/region-membership.test.js` | 4.0 KB |
@@ -2774,11 +2780,12 @@
 | `test/test_soft_funding_tracker.js` | 13.5 KB |
 | `test/through-commuters.test.mjs` | 6.2 KB |
 | `test/tigerweb-timeout.test.js` | 6.2 KB |
-| `test/tool-real-inputs.test.js` | 17.4 KB |
+| `test/tool-real-inputs.test.js` | 17.5 KB |
 | `test/tool-watch.test.js` | 4.6 KB |
 | `test/tract-drive-times.test.js` | 3.5 KB |
 | `test/tract-geometry-integrity.test.js` | 18.0 KB |
 | `test/tract-market-reasons.test.js` | 6.0 KB |
+| `test/tract-outdoors.test.js` | 4.2 KB |
 | `test/tract-point-placement.test.js` | 2.2 KB |
 | `test/transit-stops-consumers.test.js` | 10.8 KB |
 | `test/transit-zone-absence.test.mjs` | 38.4 KB |

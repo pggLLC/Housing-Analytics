@@ -175,8 +175,8 @@
     "geoid": "0842330",
     "name": "Lake City (town)",
     "type": "place",
-    "recommendation": "Ownership-supportive strategy",
-    "recommendation_detail": "Owner cost burden and a moderate-income renter base suggest ownership tools may complement rental strategies after local price and assistance checks.",
+    "recommendation": "Subsidized ownership strategy",
+    "recommendation_detail": "Owners here are cost-burdened and many renters earn 51\u2013100% AMI, but the typical home costs 1.43 times what a 100% AMI household can buy. Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.",
     "data_quality": "High",
     "renter_cost_burdened": 4,
     "owner_cost_burdened": 80,
@@ -188,7 +188,7 @@
     "rental_pressure_raised_by_crowding": false,
     "overcrowding_rate": 0.0382,
     "ownership_pressure_tier": "Very High",
-    "ownership_fit_tier": "High",
+    "ownership_fit_tier": "Moderate",
     "affordability_classification": "priced-out",
     "affordability_near_line": null,
     "caveats": [
@@ -217,7 +217,7 @@
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../places-hub.html#/places">Town or county</a></li><li><a href="index.html">Place profiles</a></li><li><span aria-current="page">Lake City</span></li></ol></nav>
       <p class="profile-county">Colorado · Hinsdale County</p>
       <h1>Lake City</h1>
-      <p class="place-sub">Lake City: about 248 households live here, and 7.4% of renters pay 30% or more of their income for housing (the U.S. Department of Housing and Urban Development’s count of households by income and housing cost, 2019 to 2023).</p>
+      <p class="place-sub">Lake City: about 248 households live here, and 1.9% of renters pay 30% or more of their income for housing (Census survey, 2020 to 2024; HUD’s count for 2019 to 2023, in the card below, puts it at 7.4%).</p>
       <p class="profile-open"><a class="button-link" href="../places-hub.html#/place/0842330">Housing needs assessment</a> <span class="note">Six chapters on Lake City, with charts and sources.</span></p>
     </header>
 
@@ -229,8 +229,8 @@
         <div class="place-stat"><span class="label">Renters paying 30%+ of income</span><span class="value" id="psRenterCb30">—</span></div>
         <div class="place-stat"><span class="label">Renters paying 50%+ of income</span><span class="value" id="psRenterCb50">—</span></div>
         <div class="place-stat"><span class="label">Owners paying 30%+ of income</span><span class="value" id="psOwnerCb30">—</span></div>
-        <div class="place-stat"><span class="label">Renter households</span><span class="value" id="psRenterTotal">—</span></div>
-        <div class="place-stat"><span class="label">Owner households</span><span class="value" id="psOwnerTotal">—</span></div>
+        <div class="place-stat"><span class="label">Renter households (HUD count)</span><span class="value" id="psRenterTotal">—</span></div>
+        <div class="place-stat"><span class="label">Owner households (HUD count)</span><span class="value" id="psOwnerTotal">—</span></div>
         <p class="place-src">Source: <a href="https://www.huduser.gov/portal/datasets/cp.html">HUD CHAS 2019-2023</a> (CHAS is the U.S. Department of Housing and Urban Development’s count of households by income and housing cost), HUD's own figures for this place (split from census tracts only where HUD publishes no place row) (<a href="../data/hna/place-chas.json">site copy</a>).</p>
       </div>
       <div class="place-card">
@@ -454,8 +454,8 @@
           setVc('psNeedRatio', (r > 99 ? '>99' : r.toFixed(2)) + '×', r >= 1 ? 'good' : r >= 0.5 ? 'warn' : 'bad');
           var closes = r >= 1 ? 'keeps pace with' : 'covers only ' + Math.round(r * 100) + '% of';
           var needExplain = pvn.need_method === 'place_permit_blend'
-            ? 'Need is this community\'s own projection — the county DOLA forecast downscaled by a 50/50 blend of its household share and its share of county building permits' +
-              (pvn.blended_share_used != null ? ' (blended share ' + Math.round(pvn.blended_share_used * 100) + '%)' : '') +
+            ? 'Need is this community\'s own projection — the county DOLA forecast downscaled by its share of county households' +
+              (pvn.blended_share_used != null ? ' (share ' + Math.round(pvn.blended_share_used * 100) + '%)' : '') +
               ''
             : 'Need is the county DOLA projection scaled to this community\'s share of county households (' +
               Math.round((pvn.county_share_used || 0) * 100) + '%)';

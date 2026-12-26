@@ -310,6 +310,8 @@
   }
 
   function view(params) {
+    // The gap a home as the page's first big line once the estimate runs (whole-site review 23 Dec 2026): the same figure
+    // as the result card, so the page top and the card never disagree. Every input redraws the page, top included.
     var head = T.head({ kind: 'tool', crumbs: T.trail('deal', 'Quick for-sale estimate', [{ label: 'Deal calculator', href: '#/deal-calculator' }]), title: 'Quick for-sale estimate', step: { at: '#/sale-deal', geoid: inAddress() || undefined },
       // The for-sale path's step 4 (Codex P2 on HA #3205): the shared step bar, so the path and its next step stay in view.
       // A place in the address becomes the working place, so the bar, its onward links and the County box name one place
@@ -323,6 +325,11 @@
     if (o) followed = pagePlace(); else follow(quick());
     var link = linkNote(o);
     var s = quick(), bad = Q().problem(s), r = s.county && !bad ? run(s, x, data) : null, ok = r && r.status === 'ok';
+    // The buyer's income comes from CHFA's published limit where there is one, else HUD's median times the target (Codex
+    // P2 on HA #3475): the line names the limit and its source the way the price tiles do.
+    var leadSrc = ok ? 'COHO Deal Engine, from the cost in the boxes below. ' + Q().incomeNote(build(s, x, data), s.target, data) : '';
+    if (ok && r.subsidyGapPerUnit > 0) head = (T.withLead || function (h) { return h; })(head, { html: '<em>' + esc(money(r.subsidyGapPerUnit)) + '</em> gap a home: what each costs to build, less what a buyer at the ' + esc(String(s.target)) + '% income limit can pay.', src: leadSrc });
+    else if (ok) head = (T.withLead || function (h) { return h; })(head, { html: 'The price a buyer at the ' + esc(String(s.target)) + '% income limit can pay covers the cost, with <em>' + esc(money(r.surplusPerUnit)) + '</em> room a home.', src: leadSrc });
     var counties = (data.hud.counties || []).slice().sort(function (a, b) { return String(a.county_name).localeCompare(String(b.county_name)); });
     var county = counties.filter(function (c) { return c.fips === s.county; })[0];
     var inputs = '<form class="homes sale-form" data-action="sale-full" novalidate>' +

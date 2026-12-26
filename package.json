@@ -166,6 +166,7 @@
     "test:hud-s8-contracts": "node test/hud-s8-contracts.test.js",
     "test:acs-older-rentals": "node test/acs-older-rentals.test.js",
     "test:acs-tract-renter-income": "node test/acs-tract-renter-income.test.js",
+    "test:tract-outdoors": "node test/tract-outdoors.test.js",
     "test:planned-tax-credit-homes": "node test/planned-tax-credit-homes.test.js",
     "test:property-websites": "node test/property-websites.test.js",
     "test:housing-help": "node test/housing-help.test.js",
@@ -243,6 +244,7 @@
     "build:acs-rent-by-bedrooms": "python3 scripts/market/build_acs_rent_by_bedrooms.py",
     "build:acs-renter-household-size": "python3 scripts/market/build_acs_renter_household_size.py",
     "build:acs-tract-renter-income": "python3 scripts/market/build_acs_tract_renter_income.py",
+    "build:tract-outdoors": "python3 scripts/market/build_tract_outdoors_co.py",
     "build:planned-tax-credit-homes": "python3 scripts/market/build_planned_tax_credit_homes.py",
     "build:market-construction": "npm run build:place-tract-housing && npm run build:acs-renter-bedrooms && python3 scripts/build_acs_rent_co.py && python3 scripts/market/build_redfin_place_market_tracker.py",
     "build:policy-layer": "python3 scripts/policy/build_policy_jurisdictions_geojson.py",
@@ -288,6 +290,8 @@
     "test:place-profile-no-gold": "node test/place-profile-no-gold.test.js",
     "test:sentence-case": "node test/sentence-case.test.js",
     "test:calc-page-names": "node test/calc-page-names.test.js",
+    "test:one-step-bar": "node test/one-step-bar.test.js",
+    "test:map-reset": "node test/map-reset.test.js",
     "test:chart-axes-legend-shapes": "node test/chart-axes-legend-shapes.test.js",
     "test:chas-range-label": "node test/chas-range-label.test.js",
     "test:hud-vintage-labels": "node --test test/hud-vintage-labels-sync.test.mjs",
@@ -455,6 +459,7 @@
     "test:discover-local-resources-cdp": "node test/discover-local-resources-cdp.test.js",
     "test:local-resources-entry-completeness": "node test/local-resources-entry-completeness.test.js",
     "test:local-studies": "node test/local-studies.test.mjs",
+    "test:recent-mover-tenure": "node test/recent-mover-tenure.test.mjs",
     "test:housing-scorecard-evidence": "node test/housing-scorecard-evidence.test.mjs",
     "test:url-health-rolling": "node test/url-health-rolling.test.mjs",
     "test:input-provenance": "node test/input-provenance.test.js",
@@ -671,7 +676,7 @@
     "test:capitol-money-ledger": "node test/capitol-money-ledger.test.mjs"
   },
   "dependencies": {
-    "jsdom": "^31.2.0"
+    "jsdom": "^31.3.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",

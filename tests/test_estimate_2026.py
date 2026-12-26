@@ -75,11 +75,11 @@ def test_sourced_chas_figures_are_carried_unchanged():
     chas = load(PLACE_CHAS)['places']
     for geoid, r in load(EST)['places'].items():
         src = chas[geoid]['summary']
-        if 'chas_2018_2022' not in r['renter']:
+        if 'chas_2019_2023' not in r['renter']:
             assert not src['total_renter_hh'], geoid
             continue
-        assert r['renter']['chas_2018_2022']['households'] == round(src['total_renter_hh']), geoid
-        assert r['renter']['chas_2018_2022']['cost_burdened_30pct'] == round(src['renter_cb30_count']), geoid
+        assert r['renter']['chas_2019_2023']['households'] == round(src['total_renter_hh']), geoid
+        assert r['renter']['chas_2019_2023']['cost_burdened_30pct'] == round(src['renter_cb30_count']), geoid
 
 
 def test_file_is_fresh(tmp_path):

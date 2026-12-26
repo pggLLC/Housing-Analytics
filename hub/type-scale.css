@@ -116,3 +116,19 @@ main .home-hero h1 { font-size: clamp(28px, 1.6vw + 16px, 34px); line-height: 1.
 :root:not(#_) main .lw-rl, :root:not(#_) main .lw-how, :root:not(#_) main .lw-how strong, :root:not(#_) main .gap-what, :root:not(#_) main .gap-who,
 :root:not(#_) main .gap-who strong, :root:not(#_) main .quick-help > summary, :root:not(#_) main .quick-help p { font-size: var(--fs-small); }
 :root:not(#_) main .lc-cap, :root:not(#_) main th, :root:not(#_) main .tier, :root:not(#_) main .quick-help-src, :root:not(#_) main .quick-help-src a { font-size: var(--fs-note); }
+
+/* One type scale on Place and Market check (whole-site review 23 Dec 2026: 24 sizes on Place at 390 and 17 on Market
+   check, against 8 to 13 elsewhere). Sizes set in em or rem that landed between the scale's steps go to the nearest
+   step: 12 (badges), 13 (notes and sources), 14 (keys), 16 (body), 22 (a big figure). The report cover picture and
+   the step bar keep theirs. */
+main .then-now .tn-yr, main .then-now .tn-credit, main .then-now .tn-src, main .then-now .tn-src a, main .tc-pass, main .tc-fail { font-size: 13px; }
+main .tc-flag, main .tc-badge { font-size: 12px; }
+main .tc-key { font-size: 14px; }
+main .then-now .tn-lead { font-size: 18px; }
+main .then-now .tn-lead strong { font-size: inherit; }
+main .cap-label strong, main .tc-v-num strong { font-size: 22px; }
+main sup, main .fn-mark { font-size: 11px; }
+@media (max-width: 640px) {
+  .page-head.has-lead .lead-src { font-size: 13px; }
+  .page-head.has-lead .page-who { font-size: 14px; }
+}

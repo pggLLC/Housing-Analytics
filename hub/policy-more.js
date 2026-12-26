@@ -74,8 +74,10 @@
   function foldOr(title, take, body, id) {
     return global.LabTpl && global.LabTpl.fold ? global.LabTpl.fold(esc(title), esc(take), body, { id: id }) : '<h2 id="' + id + '">' + esc(title) + '</h2>' + body;
   }
+  // The ballot section carries its own id (22 Dec 2026): its heading is filled in with the election date once the
+  // data loads, so an id built from the heading text changed with load timing and the jump link's address with it.
   var ELECTION_MARKUP = '<div id="election-data">' +
-    '<section aria-labelledby="ballot-heading"><h2 id="ballot-heading">On the ballot</h2>' +
+    '<section id="sec-on-the-ballot" aria-labelledby="ballot-heading"><h2 id="ballot-heading">On the ballot</h2>' +
     '<p id="ballot-coverage-summary" class="note"></p><div id="on-ballot-records" class="election-list"></div></section>' +
     '<section id="election-results" hidden aria-labelledby="results-heading">' + foldOr('Election results', 'Results for the housing measures and races tracked on this page.', '<div id="election-result-records" class="election-list"></div>', 'results-heading') + '</section>' +
     // Folded: the candidate cards run about seven phone screens. The title and its one-line answer show.

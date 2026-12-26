@@ -430,7 +430,7 @@ def load_place_blend_need() -> dict[str, dict[str, Any]]:
     """Annualized need per place from the blended place projections.
 
     data/hna/projections/places.json (PR #1040) downscales county DOLA
-    projections by a 50/50 household-share + BPS permit-share blend — the
+    projections by ACS household share (permit weight 0 since 24 Dec 2026) — the
     same source the HNA dashboard prefers for municipal selections. Using
     it here keeps the place-page card and the dashboard quoting one need
     number per place. Places not covered (or with a malformed record) fall
@@ -798,8 +798,8 @@ def main() -> int:
                 "base+N divided by N. Counties use "
                 "incremental_units_needed_dola from their own projection "
                 "file (need_method=dola_direct). Places covered by "
-                "data/hna/projections/places.json use their own blended "
-                "place projection (need_method=place_permit_blend) — the "
+                "data/hna/projections/places.json use their own "
+                "place projection, by household share (need_method=place_permit_blend) — the "
                 "same source the HNA dashboard prefers; the rest fall back "
                 "to the containing county's annual need scaled by household "
                 "share (need_method=county_share_scaled), clamped to "

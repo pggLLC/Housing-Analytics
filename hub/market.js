@@ -108,6 +108,12 @@
   });
 
   // Everything a page needs for one place, or a loading or error line.
+  // Figure check 21 Dec 2026, fix 1: the same two named counts the place page and the free report lead with, above
+  // the Census chart, so the market check never leads with a different shortfall. Nothing where HUD has no record.
+  function shortLeadP(s) {
+    var l = s.place && Pl.shortLead ? Pl.shortLead(s.place, s.d) : null;
+    return l ? '<p class="chapter-finding mk-short-lead">' + esc(l.text) + '</p>' : '';
+  }
   function gather(geoid, title, menu) {
     var entry = Pl.entryFor(geoid);
     var head = function (body) { return T.head({ kind: 'tool', crumbs: T.trail(menu || 'deal', title), title: title }) + body; };
@@ -189,7 +195,7 @@
     var p1 = function (x) { return (Math.round(x * 1000) / 10).toFixed(1).replace(/\.0$/, '') + '%'; };
     var form = noForm ? '' : '<form class="capture-form" data-capture="' + esc(s.entry.geoid) + '"><label>Homes in the project <input name="u" type="number" min="1" max="1000" step="1" value="' + units + '"></label>' +
       '<label>Rent and income level <select name="t">' + CAP_TIERS.map(function (t) { return '<option value="' + t + '"' + (t === tier ? ' selected' : '') + '>' + t + '% AMI</option>'; }).join('') + '</select></label></form>';
-    if (capture == null) return { html: form + '<p class="callout">No capture rate: ' + esc(q.reason || 'no renter household in ' + s.countyName + ' qualifies for a ' + tier + '% AMI home under CHFA\u2019s rules') + '.</p>', capture: null };
+    if (capture == null) return { html: form + '<p class="callout">No capture rate: ' + esc(q.reason || 'no renter household in ' + s.countyName + ' qualifies for a ' + tier + '% AMI home under CHFA\u2019s rules') + '.</p>', capture: null, reason: q.reason || null };
     var meter = function (label, v, note) {
       var w = Math.min(v / 1.2, 1) * 100, lw = line / 1.2 * 100;
       return '<div class="cap-row"><p class="cap-label">' + esc(label) + ' <strong>' + p1(v) + '</strong></p>' +
@@ -281,6 +287,9 @@
     var county = siteCounty(params, s);
     var head = lead ? T.head({
       kind: 'tool', crumbs: T.trail('deal', 'Rental market check', [{ label: 'Market check', href: '#/market' }]), title: 'Rental market check: ' + (centre ? s.entry.label : siteTitle(site)), step: freeStep('#/market', g),
+      // The page's answer in one line, from the same market-area count as the facts below (redesign, 22 Dec 2026):
+      // filled when the tracts are counted (fillSiteFacts), with the county's rate until then.
+      lead: { html: '<span data-mk-lead>' + countyLead(cap, units, tier, s) + '</span>', src: '<span data-mk-lead-src>' + esc(countyLeadSrc(s)) + '</span>' },
       // One plain line says what is checked and where (paul, 6 Dec 2026: "the market analysis can be related to a place or a town, its confusing").
       answer: (centre ? 'This checks the market around the center of ' + esc(s.entry.label) + ' (no site picked). Place your site below for an area round it. <a href="#/market?pick=1">Change area</a>' + '<br>' + esc(siteWhere(site, s, county)) + centreTag()
         : 'This checks the market around the site you picked, ' + esc(siteTitle(site)) + '. <a href="#/market?pick=1">Change area</a>' + '<br>' + esc(siteWhere(site, s, county)) + siteTag(params, site)),
@@ -291,12 +300,13 @@
         (popOf(params) === 'older' ? '<p class="note">The full market study counts family renters for now; the older-adult count is on this page.</p>' : '')
     }) + tractSection(params, s, g) : T.head({
       kind: 'tool', crumbs: T.trail('deal', 'Rental market check', [{ label: 'Market check', href: '#/market' }]), title: 'Rental market check: ' + s.entry.label, step: freeStep('#/market', g),
+      lead: { html: countyLead(cap, units, tier, s), src: esc(countyLeadSrc(s)) },
       answer: 'This checks the market around ' + esc(s.entry.label) + ', the place you are working on (no site picked). <a href="#/market?pick=1">Change area</a><br>Who rents here, what they can pay, how rents compare with what a tax credit home can charge, how much tax credit housing the county has, and the capture rate a project would need.',
       meta: '<span class="scope-tag">Free screen, not a market study</span> ' + (s.isCounty ? 'Figures are for ' + esc(s.entry.label) + ', the closest public stand-in for a market area.' : 'Town figures are for ' + esc(s.entry.label) + '. Supply and the tax credit rent limit are county-wide, the closest public stand-in for a market area.'),
       facts: facts
     });
     return head +
-      '<h2>Renters and the homes priced for them</h2>' + (s.place ? Pl.gapChart(s.place, null, s.d) : '<p class="note">The income gap file has no row for this place.</p>') +
+      '<h2>Renters and the homes priced for them</h2>' + shortLeadP(s) + (s.place ? Pl.gapChart(s.place, null, s.d) : '<p class="note">The income gap file has no row for this place.</p>') +
       '<h2>Rents</h2>' + rent.fig +
       '<h2>Tax credit supply in ' + esc(s.countyName) + '</h2>' + supply.html +
       '<h2>Capture rate</h2>' + cap.html +
@@ -345,12 +355,12 @@
     return { fig: reach, ami: ami, home: home, homeM: homeM, homeSrc: homeSrc, recorded: !!sold, at80: at80, bands: bands, short: short };
   }
 
-  // On the public site the free Market check is step 4 and, for for-sale homes, the free For-sale page is too, so they
-  // draw the step bar (3 Dec 2026). On the member site the full tools are those steps, so these pages draw none.
+  // The free Market check and, for for-sale homes, the free For-sale page are the Market check step, so they draw the
+  // step bar (3 Dec 2026). On the member site too, where the bar's step opens the full study and these pages are the
+  // same step (site/step-bar.js; paul, 24 Dec 2026: the member market check "doesn't have progress bar").
   // The step these pages are, for the shared page top (T.head draws the bar). The Buyer market check is step 3 on
   // the for-sale path whatever product was picked (paul, 6 Dec 2026: every step page has the same bar).
   function freeStep(route, g) {
-    if (!(Shell.memberOnly && Shell.memberOnly())) return undefined;
     return { at: route, geoid: /^08\d{3}(\d{2})?$/.test(String(g)) ? String(g) : undefined };
   }
   // How many local renter households could buy at a price (paul, 3 Dec 2026: a simple free version of each step). A
@@ -659,6 +669,11 @@
     var rec = val(s.c, 'ownership_need_recommendation');
     return T.head({
       kind: 'tool', crumbs: T.trail('deal', 'Buyer market check', [{ label: 'Market check', href: '#/for-sale' }]), title: 'Buyer market check: ' + s.entry.label, step: freeStep('#/for-sale', g),
+      // The answer as the page's first big line, the same sentence as the chart under it (whole-site review 23 Dec 2026).
+      lead: home == null ? null : { html: r.short.length === r.bands.length ? 'Even a household at 120% AMI falls <em>$' + num(home - r.bands[3][1]) + '</em> short of the typical home.'
+          : r.short.length ? 'Households up to ' + esc(r.short[r.short.length - 1][0]) + ' fall short of the typical home; at 80% AMI the gap is <em>$' + num(home - at80) + '</em>.'
+          : 'A household at 60% AMI can afford the typical home.',
+        src: esc('Typical home: ' + r.homeSrc[0] + '. What each income can pay: HUD FY2026 income limits, four-person household, through the site’s ownership engine.') },
       answer: 'Who can buy here, how far each income falls short of the typical home, and how deed-restricted resale formulas keep homes affordable.',
       meta: '<span class="scope-tag">Free screen, not a for-sale study</span>' + (rec ? ' The HNA reads this place as: ' + esc(rec) + '.' : ''),
       facts: facts.filter(Boolean)
@@ -814,7 +829,10 @@
   function siteFacts(site, units, tier, cap, county, older) {
     var key = global.LabTractCapture.keyOf(site);
     var li = function (k, label, source) {
-      return '<li><span class="fact-value" data-mk-area="' + k + '">…</span><span class="fact-label" data-mk-area-label="' + k + '">' + esc(label) + '</span><span class="fact-source" data-mk-area-src="' + k + '">' + esc(source) + '</span></li>';
+      // A rate tile carries a bar, 0 to 100%, with CHFA's 85% line on penetration (redesign, 22 Dec 2026): the phone's
+      // first picture on this page. Filled with the figure (fillSiteFacts).
+      var bar = k === 'capture' || k === 'pen' ? '<span class="fact-bar" aria-hidden="true" data-mk-bar="' + k + '"><i></i>' + (k === 'pen' ? '<u style="left:85%"></u>' : '') + '</span>' : '';
+      return '<li><span class="fact-value" data-mk-area="' + k + '">…</span>' + bar + '<span class="fact-label" data-mk-area-label="' + k + '">' + esc(label) + '</span><span class="fact-source" data-mk-area-src="' + k + '">' + esc(source) + '</span></li>';
     };
     return '<ul class="fact-strip mk-site-facts" data-mk-area-for="' + esc(key) + '" data-units="' + units + '" data-tier="' + tier + '"' +
       ' data-county-cap="' + esc(cap.capture != null ? shareCounty(cap.capture) : '') + '" data-county="' + esc(county.name) + '">' +
@@ -825,6 +843,12 @@
       // Need-vs-market audit F17 (paul card 20 Dec 2026): what the rate leaves out, and that it is not the place's need.
       '<p class="note mk-not-counted">Not in this rate: in-commuters (the readings below add a quarter), renters priced out of nearby towns, and growth after 2026; CHFA counts those only where comparable properties show them. This is demand for one project today, not the place\u2019s 10-year housing need.</p>';
   }
+  // The page top's answer: how much of the renters who qualify one project would need (the capture rate).
+  function countyLead(cap, units, tier, s) {
+    return cap && cap.capture != null ? esc(num(units)) + ' homes would need <em>' + esc(shareCounty(cap.capture)) + '</em> of the ' + esc(num(cap.qualified)) + ' renter households in ' + esc(s.countyName) + ' who qualify for a ' + esc(tier) + '% AMI home.'
+      : cap && cap.reason ? 'No capture rate yet: ' + esc(cap.reason) + '.' : 'No capture rate here: no renter household qualifies under CHFA’s rules.';
+  }
+  function countyLeadSrc(s) { return 'Capture rate across the whole county. COHO capture engine, Census ACS 2020–2024, CHFA rules.'; }
   function fillSiteFacts() {
     var TC = global.LabTractCapture, ul = document.querySelector && document.querySelector('[data-mk-area-for]');
     if (!TC || !ul) return;
@@ -852,7 +876,28 @@
       (cc ? ' (' + ul.getAttribute('data-county') + ': ' + cc + ')' : '') + (all ? '. ' + all : ''));
     set('existing', m ? num(m.existing) : '—', 'Tax credit homes in the market area' + (m ? ', ' + num(m.projects) + (m.projects === 1 ? ' property' : ' properties') : ''));
     set('pen', m && m.pen != null ? shareBox(m.pen) : '—');
+    [['capture', m && m.capture], ['pen', m && m.pen]].forEach(function (b) {
+      var e = ul.querySelector('[data-mk-bar="' + b[0] + '"] i');
+      if (e) e.style.width = b[1] != null && isFinite(b[1]) ? Math.max(0, Math.min(100, b[1] * 100)).toFixed(1) + '%' : '0';
+    });
     var sc = document.querySelector('[data-mk-area-scope]'); if (sc) sc.textContent = areaScope(now, !!site.centre);
+    var ld = document.querySelector('[data-mk-lead]'), ls = document.querySelector('[data-mk-lead-src]');
+    // The headline follows the market area as it is now, also when it has no rate (Codex on HA #3463: an area with no
+    // qualifying renters, or with every tract taken out, kept the last area's figure).
+    if (ld) {
+      var areaWords = (now.label || 'the market area') + ', ' + num(now.tracts || 0) + (now.tracts === 1 ? ' census tract' : ' census tracts');
+      if (m && m.capture != null) {
+        ld.innerHTML = esc(num(units)) + ' homes would need <em>' + esc(shareCounty(m.capture)) + '</em> of the ' + esc(num(m.qualified)) + ' renter households who qualify for a ' + esc(tier) + '% AMI home.';
+        if (ls) ls.textContent = 'Capture rate at ' + tier + '% AMI across ' + areaWords + '. COHO capture engine, Census ACS 2020–2024' + (now.est26 ? ' grown to 2026' : '') + ', CHFA rules.';
+      } else {
+        // An unmeasured count (the older-adult file still loading or failed) keeps its own reason, as the market area
+        // section does (site/tract-capture.js drawHead); "no household qualifies" is only for a measured zero (Codex on HA #3463).
+        var why = m && m.reason ? String(m.reason) : '';
+        ld.textContent = !now.tracts ? 'No capture rate yet: the market area has no census tracts in it.'
+          : why ? 'No capture rate yet: ' + why + '.' : 'No capture rate here: no renter household in the market area qualifies under CHFA’s rules.';
+        if (ls) ls.textContent = !now.tracts ? 'Put tracts back on the map below to see the rate.' : 'Across ' + areaWords + '. COHO capture engine, Census ACS 2020–2024, CHFA rules.';
+      }
+    }
   }
   document.addEventListener('tc:drawn', fillSiteFacts);
 

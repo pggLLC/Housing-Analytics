@@ -211,14 +211,14 @@
     "production_vs_need": {
       "permits_avg_annual_5yr": 108.6,
       "permits_window": "2021-2025",
-      "annual_need_5yr_dola": -4.4,
-      "annual_need_10yr_dola": 29.0,
+      "annual_need_5yr_dola": -4.0,
+      "annual_need_10yr_dola": 26.6,
       "need_base_year": 2024,
-      "ratio_recent_production_to_10yr_need": 3.74,
+      "ratio_recent_production_to_10yr_need": 4.08,
       "need_method": "place_permit_blend",
       "need_county": "08013",
       "need_source": "data/hna/projections/places.json",
-      "blended_share_used": 0.0645
+      "blended_share_used": 0.0592
     }
   },
   "permits_years": [
@@ -325,7 +325,7 @@
     "rental_pressure_raised_by_crowding": false,
     "overcrowding_rate": 0.0206,
     "ownership_pressure_tier": "Low",
-    "ownership_fit_tier": "Moderate",
+    "ownership_fit_tier": "Low",
     "affordability_classification": "priced-out",
     "affordability_near_line": null,
     "caveats": [
@@ -354,7 +354,7 @@
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../places-hub.html#/places">Town or county</a></li><li><a href="index.html">Place profiles</a></li><li><span aria-current="page">Louisville</span></li></ol></nav>
       <p class="profile-county">Colorado · Boulder County</p>
       <h1>Louisville</h1>
-      <p class="place-sub">Louisville: about 7,960 households live here, and 38.4% of renters pay 30% or more of their income for housing (the U.S. Department of Housing and Urban Development’s count of households by income and housing cost, 2019 to 2023).</p>
+      <p class="place-sub">Louisville: about 7,960 households live here, and 47.1% of renters pay 30% or more of their income for housing (Census survey, 2020 to 2024; HUD’s count for 2019 to 2023, in the card below, puts it at 38.4%).</p>
       <p class="profile-open"><a class="button-link" href="../places-hub.html#/place/0846355">Housing needs assessment</a> <span class="note">Six chapters on Louisville, with charts and sources.</span></p>
     </header>
 
@@ -366,8 +366,8 @@
         <div class="place-stat"><span class="label">Renters paying 30%+ of income</span><span class="value" id="psRenterCb30">—</span></div>
         <div class="place-stat"><span class="label">Renters paying 50%+ of income</span><span class="value" id="psRenterCb50">—</span></div>
         <div class="place-stat"><span class="label">Owners paying 30%+ of income</span><span class="value" id="psOwnerCb30">—</span></div>
-        <div class="place-stat"><span class="label">Renter households</span><span class="value" id="psRenterTotal">—</span></div>
-        <div class="place-stat"><span class="label">Owner households</span><span class="value" id="psOwnerTotal">—</span></div>
+        <div class="place-stat"><span class="label">Renter households (HUD count)</span><span class="value" id="psRenterTotal">—</span></div>
+        <div class="place-stat"><span class="label">Owner households (HUD count)</span><span class="value" id="psOwnerTotal">—</span></div>
         <p class="place-src">Source: <a href="https://www.huduser.gov/portal/datasets/cp.html">HUD CHAS 2019-2023</a> (CHAS is the U.S. Department of Housing and Urban Development’s count of households by income and housing cost), HUD's own figures for this place (split from census tracts only where HUD publishes no place row) (<a href="../data/hna/place-chas.json">site copy</a>).</p>
       </div>
       <div class="place-card">
@@ -591,8 +591,8 @@
           setVc('psNeedRatio', (r > 99 ? '>99' : r.toFixed(2)) + '×', r >= 1 ? 'good' : r >= 0.5 ? 'warn' : 'bad');
           var closes = r >= 1 ? 'keeps pace with' : 'covers only ' + Math.round(r * 100) + '% of';
           var needExplain = pvn.need_method === 'place_permit_blend'
-            ? 'Need is this community\'s own projection — the county DOLA forecast downscaled by a 50/50 blend of its household share and its share of county building permits' +
-              (pvn.blended_share_used != null ? ' (blended share ' + Math.round(pvn.blended_share_used * 100) + '%)' : '') +
+            ? 'Need is this community\'s own projection — the county DOLA forecast downscaled by its share of county households' +
+              (pvn.blended_share_used != null ? ' (share ' + Math.round(pvn.blended_share_used * 100) + '%)' : '') +
               ''
             : 'Need is the county DOLA projection scaled to this community\'s share of county households (' +
               Math.round((pvn.county_share_used || 0) * 100) + '%)';

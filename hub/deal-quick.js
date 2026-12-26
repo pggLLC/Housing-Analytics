@@ -856,7 +856,10 @@
   }
 
   var live = '';
+  // The last estimate's answer, for the page top (redesign, 22 Dec 2026): set each time the result is worked out.
+  var lastLead = null, NEXT_SLOT = '<!--quick-next-->';
   function results(units) {
+    lastLead = null;
     // Where the estimate will be, a card that says what it waits for and goes to the county box (paul, 26 Nov 2026).
     if (!q.county) return '<div class="quick-prompt sp-empty"><p class="sp-empty-t">Pick a county to see the estimate</p><p>The county sets the rent and income limits, so the tax credits, loan and gap wait for it. Your other entries are kept.</p><button type="button" class="button-link" data-to-picker="1">Pick a county \u2191</button></div>';
     if (!(units > 0)) return '<p class="note quick-prompt">Add homes at one or more income limits.</p>';
@@ -869,6 +872,7 @@
     var known = function (v) { return v != null && isFinite(v); };
     var soft = (r.totalLoanPrincipal || 0) + (r.totalGrant || 0);
     tdcNow = r.tdc;
+    if (known(r.gap) && units > 0) lastLead = { gap: r.gap, perHome: r.gap / units, units: units, county: countyName(q.county), credit: q.credit };
     var gapExtra = known(r.gap) ? (r.gap > 0 ? esc(money(r.gap / units)) + ' a home, ' + Math.round(r.gap / r.tdc * 100) + '% of the cost.' : r.gap < 0 ? 'Sources run ' + esc(money(-r.gap)) + ' above the cost.' : 'Sources cover the cost.') : '';
     var cards = card('annualCredits', 'Annual federal credit', r.annualCredits, why('annualCredits'), boostLine(r)) +
       card('equity', 'Federal credit equity', r.equity, why('equity'), 'At $' + Number(r.equityPrice).toFixed(2) + ' a credit dollar.') +
@@ -890,12 +894,18 @@
     live = '<p class="quick-live"><span class="quick-live-k">Result so far</span>' +
       [['Funding gap', r.gap], ['Federal credit equity', r.equity], ['First mortgage', r.mortgage]].map(function (x) {
         return '<span><b>' + x[0] + '</b> ' + (known(x[1]) ? esc(money(x[1])) : 'not available') + '</span>';
-      }).join('') + '<button type="button" class="linklike" data-quick-jump="result">Full result ↓</button>' +
+      }).join('') +
+      // How the cost is paid, small, so a phone sees the result's picture while it edits (review of #628); the labelled
+      // bar and its key are in the result card.
+      (bar ? '<span class="stack-bar quick-live-bar" aria-hidden="true">' + parts.map(function (x) { return '<span class="seg seg-' + x[2].split(' ')[0] + (x[2].indexOf('state') > -1 ? ' seg-state' : '') + '" style="width:' + (x[1] / whole * 100).toFixed(2) + '%"></span>'; }).join('') + '</span>' : '') +
+      '<button type="button" class="linklike" data-quick-jump="result">Full result ↓</button>' +
       // The way on stays in view while the reader edits (audit CP-J03: the full pro forma's Next sat 2,000 to 4,400px
       // down the page). The same link as the Next button under the result; none while the estimate cannot go on.
       nextLink('quick-live-next', 'Full pro forma →') + '</p>';
-    return DISCLAIMER + '<p class="quick-back"><button type="button" class="linklike" data-quick-jump="inputs">↑ Back to the inputs</button></p>' +
-      '<dl class="quick-out" id="quick-result" tabindex="-1" aria-live="polite">' + cards + '</dl>' + bar + proForma(r, units) + sourcesUses(r, soft) + assumptionsList(r, units) +
+    // The result card reads answer first (redesign, 22 Dec 2026): the figures and how the cost is paid, the way on, then
+    // what the estimate is and is not.
+    return '<dl class="quick-out" id="quick-result" tabindex="-1" aria-live="polite">' + cards + '</dl>' + bar + NEXT_SLOT + DISCLAIMER +
+      '<p class="quick-back"><button type="button" class="linklike" data-quick-jump="inputs">↑ Back to the inputs</button></p>' + proForma(r, units) + sourcesUses(r, soft) + assumptionsList(r, units) +
       (missing ? '<p class="note">An answer the quick estimate does not ask for, such as floor space when some homes are above the credit limits, goes in the <a href="' + esc(fullTool()) + '">full Deal Calculator ↗</a>.</p>' : '');
   }
 
@@ -1077,6 +1087,8 @@
     return c ? String(c.county_name || c.name) : '';
   }
 
+  // Numbered groups of inputs, so a long form reads as four steps (redesign, 22 Dec 2026). The number is drawn by CSS.
+  function grp(label, cls) { return '<h3 class="quick-grp' + (cls ? ' ' + cls : '') + '">' + esc(label) + '</h3>'; }
   function view() {
     load();
     unkeep();
@@ -1099,7 +1111,7 @@
     // far below the first inputs, and a change should not mean scrolling to see what it did.
     live = '';
     var out = results(units);
-    return head + '<div class="quick-cols"><form class="homes" data-action="quick" novalidate>' + live + '<div class="field-grid">' +
+    return head + '<div class="quick-cols"><form class="homes" data-action="quick" novalidate>' + live + grp('Where and how much') + '<div class="field-grid">' +
       '<div class="field-wrap"><label class="field">County<select name="quick:county" data-place-picker="Pick a county"><option value="">Pick a county</option>' + counties.map(function (c) {
         return '<option value="' + esc(c.fips) + '"' + (c.fips === q.county ? ' selected' : '') + '>' + esc(c.county_name || c.name) + '</option>';
       }).join('') + '</select></label>' +
@@ -1119,15 +1131,18 @@
         '<span class="hint">Sets CHFA’s federal and state credit limits per project (QAP 3.L). Starts at 2027, as the full calculator does.</span></label>' +
         help('credit', 'The 9% credit is larger and competitive: CHFA scores applications twice a year and caps each project. The 4% credit is smaller and comes with tax-exempt bonds, which must pay for at least a quarter of the building and land.',
           [rule('credit_cap_federal_9pct'), rule('bond_aggregate_basis_test')].filter(Boolean).map(function (x) { return x.html; }).join('; ')) + '</fieldset></div>' +
-      '<fieldset class="quick-tiers"><legend>Homes by income limit (% of area median income)</legend><div class="tier-grid">' + TIERS.map(function (t) {
+      grp('Homes by income') + '<fieldset class="quick-tiers"><legend>Homes by income limit (% of area median income)</legend><div class="tier-grid">' + TIERS.map(function (t) {
         return '<label class="field">' + t + '%<input name="quick:tier:' + t + '" type="number" min="0" step="1" inputmode="numeric" value="' + esc(String(q.tiers[t] || 0)) + '"></label>';
       }).join('') + '</div><p class="note">' + units + ' homes in all.' + (TIERS.every(function (t) { return (q.tiers[t] || 0) === START.tiers[t]; }) ? ' Starting mix, not yours: 15 homes at each of 30, 40, 50 and 60%.' : '') + '</p>' +
       (mk ? '<p class="callout quick-from-market" data-from-market="' + esc(mk.g) + '"><strong>From your market check:</strong> ' + esc(String(mk.u)) + ' homes at ' + mk.t + '% AMI, as you set them under Capture rate. <button type="button" class="linklike" data-quick-undo-market="1">Use the starting mix instead</button></p>' : '') +
       (TIERS.every(function (t) { return (q.tiers[t] || 0) === START.tiers[t]; }) ? '<details class="quick-help" data-quick-fold="tiers-why"' + (folds['tiers-why'] ? ' open' : '') + '><summary>Why this mix?</summary><p>An even example that meets the federal test every tax credit rental must pass: here every home is at 60% of area median income or less, more than the 40% the usual election requires. The 60 homes match the full Deal Calculator’s starting count. Replace the mix with your plan.</p><p class="quick-help-src">Source: <a href="' + IRC + '">26 U.S.C. 42(g)(1)</a>.</p></details>' : '') +
       help('tiers', 'How many homes rent at each income limit, as a percent of the area’s median income. A home at 60% can only go to a household earning 60% or less, and its rent, with utilities, is capped at 30% of that income. Under the usual election at least 40% of the homes must be at 60% or less.',
         '<a href="' + IRC + '">26 U.S.C. 42(g)(1) and 42(g)(2)(A)</a>.') + '</fieldset>' +
-      (q.county ? basicFields(units) + foldedExtras(units) + termsField() : '') + '</form>' +
-      '<div class="quick-res">' + (nextLink('button-link', 'Next: full pro forma, every line →') ? '<p class="quick-res-next">' + nextLink('button-link', 'Next: full pro forma, every line →') + '</p>' : '') + out + '</div></div>' +
+      (q.county ? grp('Size, rents and running costs') + basicFields(units) + grp('Fine-tune (optional)', 'quick-grp-opt') + foldedExtras(units) + termsField() : '') + '</form>' +
+      '<div class="quick-res"><p class="quick-res-head">Your result</p>' + (function () {
+        var nx = nextLink('button-link', 'Next: full pro forma, every line →') ? '<p class="quick-res-next">' + nextLink('button-link', 'Next: full pro forma, every line →') + '</p>' : '';
+        return out.indexOf(NEXT_SLOT) > -1 ? out.replace(NEXT_SLOT, nx) : nx + out;
+      })() + '</div></div>' +
       '<p class="note">Every assumption is listed under Assumptions used. Boost designations are HUD’s ' + esc(String(designations(data, q.county).year || '')) + ' lists.</p></section>';
   }
 
@@ -1187,7 +1202,7 @@
     Shell.render();
   });
 
-  global.LabDealQuick = { view: view, build: build, pilotCap: pilotCap, pilotAward: pilotAward, softCtx: softCtx, tranches: tranches, scaledLines: scaledLines, scaledOpex: scaledOpex, splitHomes: splitHomes, marketMix: marketMix, allowanceFor: allowanceFor, sizeTotals: sizeTotals, permRate: permRate, boostFor: boostFor, designations: designations, stateCap: stateCap, stateGone: stateGone, YEARS: YEARS, softCap: softCap, SOFT: SOFT, TIERS: TIERS, START: START,
+  global.LabDealQuick = { view: view, lead: function () { return kind === 'sale' ? null : lastLead; }, build: build, pilotCap: pilotCap, pilotAward: pilotAward, softCtx: softCtx, tranches: tranches, scaledLines: scaledLines, scaledOpex: scaledOpex, splitHomes: splitHomes, marketMix: marketMix, allowanceFor: allowanceFor, sizeTotals: sizeTotals, permRate: permRate, boostFor: boostFor, designations: designations, stateCap: stateCap, stateGone: stateGone, YEARS: YEARS, softCap: softCap, SOFT: SOFT, TIERS: TIERS, START: START,
     place: pagePlace, fullTool: fullTool, handoff: handoff, rentalParams: rentalParams, saleParams: saleParams, landProblem: landProblem, adopt: adopt,
     kind: function () { return kind; }, committedGapCard: committedGapCard,
     _inputs: function () { return data && q.county ? build(q, data, mods()) : null; },

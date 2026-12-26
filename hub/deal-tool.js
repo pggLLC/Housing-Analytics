@@ -91,12 +91,27 @@
       }).join('') + '</tbody></table></div>';
   }
 
+  // The quick estimate's answer leads the page top (redesign, 22 Dec 2026). Worked out first, so the head can carry it.
+  var ABOUT = 'Does a Colorado Low-Income Housing Tax Credit (LIHTC) deal pencil? Start with a quick estimate for a 9% or 4% rental deal, or homes for sale, then enter every line to see the sources and uses, tax credits, debt and the funding gap.';
+  function lead() {
+    var L = global.LabDealQuick && global.LabDealQuick.lead && global.LabDealQuick.lead();
+    if (!L) return null;
+    var m = function (x) { return '$' + Math.round(x).toLocaleString('en-US'); };
+    return {
+      html: L.gap > 0 ? 'This rental has a funding gap of <em>' + m(L.gap) + '</em>, about ' + m(L.perHome) + ' a home.'
+        : L.gap < 0 ? 'This rental’s sources run <em>' + m(-L.gap) + '</em> above its cost.' : 'This rental’s sources cover its cost.',
+      src: 'Quick estimate from the answers below: ' + L.units + (L.units === 1 ? ' home' : ' homes') + ' in ' + esc(L.county || 'the county') + ', ' + (L.credit === '4' ? '4%' : '9%') + ' credit. COHO deal engine.'
+    };
+  }
   function view() {
+    var quick = global.LabDealQuick ? global.LabDealQuick.view() : '', quickLead = lead();
     return T.head({
+      lead: quickLead,
       kind: 'tool', crumbs: T.trail('deal', 'Deal calculator'), title: 'Deal calculator', step: { at: '#/deal-calculator', geoid: inAddress() || undefined },
-      answer: 'Does a Colorado Low-Income Housing Tax Credit (LIHTC) deal pencil? Start with a quick estimate for a 9% or 4% rental deal, or homes for sale, then enter every line to see the sources and uses, tax credits, debt and the funding gap.'
+      // With an estimate on the page, its answer leads and this line follows the estimate (redesign, 22 Dec 2026).
+      answer: quickLead ? null : ABOUT
     }) +
-      (global.LabDealQuick ? global.LabDealQuick.view() : '') +
+      quick + (quickLead ? '<p class="deal-about">' + ABOUT + '</p>' : '') +
       // One quick estimate, here; the full page is the full pro forma (one-home proposal item 5, paul 18 Nov).
       next() +
       '<section class="tool-section"><h2>How it runs</h2>' + stepper() +

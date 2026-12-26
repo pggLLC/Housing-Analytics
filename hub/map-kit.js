@@ -52,6 +52,15 @@
     var w = svg.getBoundingClientRect().width, vb = svg.viewBox.baseVal;
     if (!w || !vb || !vb.width) return;
     svg.style.setProperty('--mk-k', (vb.width / w).toFixed(3));
+    // Each label's tag fits its own text, measured once drawn, not guessed from its letter count (review of HA #3473).
+    Array.prototype.forEach.call(svg.querySelectorAll('.mk-city'), function (g) {
+      var t = g.querySelector('.mk-city-name'), r = g.querySelector('.mk-city-bg');
+      if (!t || !r || r.getAttribute('data-fit') || !t.getComputedTextLength) return;
+      var tw = t.getComputedTextLength();
+      if (!tw) return;
+      var west = +r.getAttribute('x') < 0, wd = Math.round(tw + 6);
+      r.setAttribute('width', wd); r.setAttribute('x', west ? -8 - wd : 3); r.setAttribute('data-fit', '1');
+    });
   }
   function fitAll(root) {
     if (!doc) return;

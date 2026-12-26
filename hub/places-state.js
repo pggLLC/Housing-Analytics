@@ -111,6 +111,8 @@
     var step = { at: '#/places/scenario', geoid: asked && /^08\d{3}(\d{2})?$/.test(asked) ? asked : undefined };
     if (!s.data) return waiting(title, s, step);
     var SB = global.ScenarioBuilder, CCM = global.CohortComponentModel;
+    // o.lead: the twenty-year figure as the page's first big line once it is worked out (whole-site review 23 Dec 2026).
+    // A town rounds to tens and a county stays exact, the same rule as the free report's title, so the two agree.
     var head = T.head({
       kind: 'tool', crumbs: T.trail('places', title), title: title, step: step,
       answer: free ? 'How many homes a Colorado county, town or CDP would need on the state forecast, with half its migration, or with one and a half times its migration.'
@@ -161,6 +163,12 @@
       : ctx.counties.some(function (c) { return c.vacancy == null; }) ? null : ctx.counties.map(function (c) { return (Math.round(c.vacancy * 1000) / 10) + '%'; }).join(', ');
     var growLabel = 'Homes for new residents since ' + base0;
     var caseName = isDefault ? 'State forecast' : free ? (p.migration_pct === 50 ? 'Half the migration' : '1.5× the migration') : 'Your scenario';
+    if (fig && fig.total > 0) {
+      var allN = ctx.isCounty ? fig.total : Math.round(fig.total / 10) * 10;
+      head = (T.withLead || function (h) { return h; })(head, { html: (ctx.isCounty ? '' : 'About ') + '<em>' + num(allN) + ' more homes</em> would be needed in ' + esc(geo.name) + ' by ' + fig.year +
+        (isDefault ? ' on the state forecast' : free ? ' with ' + esc(caseName.toLowerCase()) : ' in your scenario') + (fig.inCommuters != null ? ', counting people who commute in today' : '') + '.',
+        src: 'Colorado State Demography Office forecast' + (ctx.isCounty ? '' : '; ' + esc(geo.name) + '’s share of the county') + (fig.inCommuters != null ? '; people who commute in: LEHD LODES 2024 and ACS PUMS 2020-2024 5-year' : '') + '.' + (ctx.isCounty ? '' : ' The exact count is under Result.') });
+    }
     var settingsTxt = isDefault ? 'State forecast (every setting at 100%)' : 'Migration ' + p.migration_pct + '%' + (p.migration_from ? ' of the ' + span + ' average' : '') + '; births ' + p.births_pct + '%; deaths ' + p.deaths_pct + '%' +
       (p.headship ? '; households per person held at ' + (ctx.counties[0].baseline.baseYear || 'today') : '') + (p.town_share ? '; town share by age' : '');
     var vintage = String(ctx.counties[0].baseline.vintage || '').replace(/["\u201c\u201d]/g, '').replace(/\s+Prepared\s+/i, ', prepared ').trim();
@@ -567,7 +575,7 @@
     var w = fvn.meta.window;
     var byYear = Viz.timeLines({
       title: 'Tax credit homes awarded each year, ' + w.first_year + ' to ' + w.last_year,
-      answer: num(sw.lihtc_units) + ' tax credit homes across ' + num(sw.tax_credit_awards) + ' round awards' + (typeof sw.bond_deals_outside_rounds === 'number' ? ' and ' + num(sw.bond_deals_outside_rounds) + ' 4% bond deals' : '') + '; Prop 123 added ' + money(sw.prop123_dollars) + ' across ' + num(sw.prop123_awards) + ' awards since 2023.',
+      answer: num(sw.lihtc_units) + ' tax credit homes across ' + num(sw.tax_credit_awards) + ' round awards' + (typeof sw.bond_deals_outside_rounds === 'number' ? ' and ' + num(sw.bond_deals_outside_rounds) + ' 4% bond deals' : '') + '; Prop 123 added ' + money(sw.prop123_dollars) + ' across ' + num(sw.prop123_awards) + ' awards since 2023 (not counting modular-finance loans; the amount requested where a list prints no award).',
       series: [{ label: 'Tax credit homes', color: C.homes, points: sw.by_year.map(function (y) { return [y.year, y.lihtc_units]; }) }], fmt: num,
       note: w.last_year + ' counts only the awards made so far this year.', source: '<a href="#/money">CHFA, OEDIT and DOLA award lists</a>'
     });

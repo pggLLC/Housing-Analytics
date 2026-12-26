@@ -56,7 +56,9 @@ const hubStepName = (n) => {
   const lines = read('hub/step-bar.js').split('\n');
   const at = lines.findIndex((l) => /var PATH = \[\s*$/.test(l));
   assert(at > -1, 'scan found the hub step list');
-  const m = /\['([^']+)'/.exec(lines[at + n]);
+  // Comment lines inside the list don't count as steps.
+  const steps = lines.slice(at + 1).filter((l) => !/^\s*\/\//.test(l));
+  const m = /\['([^']+)'/.exec(steps[n - 1]);
   assert(m, 'hub step ' + n + ' has a name');
   return m[1];
 };

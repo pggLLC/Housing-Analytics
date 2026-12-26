@@ -138,6 +138,8 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
        own copies and the cascade order is the same. -->
   <link rel="stylesheet" id="nav-injected-styles" href="css/navigation.css">
   <link rel="stylesheet" id="mobile-nav-styles-link" href="css/mobile-nav.css">
+  <!-- One Reset button on every map that zooms (hub/map-reset.js; paul, 24 Dec 2026). Before Leaflet, so every map gets it. -->
+  <script src="hub/map-reset.js"></script>
   <script src="js/path-resolver.js"></script>
   <script src="js/config.js"></script>
   <script id="data-request-memo">

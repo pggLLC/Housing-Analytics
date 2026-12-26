@@ -57,7 +57,10 @@ for (const f of PUBLIC_PAGES) {
 // Both are member pages since 8 Dec 2026 (short free pages here): the member build checks the full ones.
 for (const f of ['for-sale-market-study.html', 'lihtc-opportunity-finder.html'].filter((f) => fullHere(f))) {
   const html = read(f), b = blocks(hub, palette);
-  ok(html === build(html, b, f) && /\bmember-page\b/.test(html), `${f}: matches a fresh member-chrome build`);
+  // A member page, or a step page in the step-page top (body.tool-page with css/pages/market-analysis-hub.css, as the
+  // For-sale deal calculator; the For-sale market study since 24 Dec 2026).
+  const stepTop = /<body[^>]*\bclass="[^"]*\btool-page\b/.test(html) && /href="\/?css\/pages\/market-analysis-hub\.css"/.test(html);
+  ok(html === build(html, b, f) && (/\bmember-page\b/.test(html) || stepTop), `${f}: matches a fresh member-chrome build`);
   ok(!/src="\/?js\/(navigation|dark-mode-toggle|mobile-menu)\.js"/.test(html) && html.split('class="theme-toggle"').length === 2, `${f}: one theme button, the new header's`);
 }
 // 404.html is served at any depth, so every address it adds starts at the root.

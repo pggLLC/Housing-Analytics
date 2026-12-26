@@ -2129,7 +2129,8 @@
     if (T) {
       var P = T.parts, bits = [];
       if (!P.growth.decline) bits.push(num(P.growth.total) + ' for new households');
-      if (P.shortToday) bits.push(num(P.shortToday.total) + ' short today');
+      // Same words as the county Summary (lab #621, figure check fix 2): DOLA's crowding and vacancy count is not HUD's shortfall.
+      if (P.shortToday) bits.push(num(P.shortToday.total) + ' to ease crowding and low vacancy today');
       if (P.wearOut) bits.push(num(P.wearOut.total) + ' to replace homes that wear out');
       if (P.rentLimits && P.rentLimits.total > 0) bits.push(num(P.rentLimits.total) + ' tax credit rentals whose rent limits may end');
       var parts = bits.length > 1 ? bits.slice(0, -1).join(', ') + ' and ' + bits[bits.length - 1] : bits.join('');

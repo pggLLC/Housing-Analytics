@@ -520,7 +520,14 @@ test('the recommendation is the last step on every rail, and the component agree
   // Four railed pages are short pages here since 8 Dec 2026 (member code); they count toward the floor, not the scan.
   const shortRail = ['hna-comparative-analysis.html', 'hna-scenario-builder.html', 'lihtc-opportunity-finder.html', 'market-analysis.html']
     .filter((f) => fs.existsSync(path.join(ROOT, f)) && memberCode.isShortPage(read(f))).length;
-  assert.ok(railed.length + shortRail >= 12, `only ${railed.length} rails found`);
+  // Pages that draw the shared step bar (hub/step-bar.js) in place of the old rail count toward the floor too: the old
+  // rail is being retired page by page (one step bar on every page, 23 Dec 2026), and that bar ends on the recommendation.
+  const sharedPath = (read('hub/step-bar.js').match(/var PATH = \[([\s\S]*?)\]\];/) || [])[1] || '';
+  const lastShared = sharedPath.split('\n').map((l) => l.trim()).filter((l) => l.startsWith('[')).pop() || '';
+  assert.ok(lastShared.includes("'#/recommendation'"), 'the shared step bar\'s last step is not the recommendation');
+  const sharedBar = pages.filter((f) => !railed.includes(f) && read(f).includes('class="ma-step-bar"')).length;
+  assert.ok(railed.length + shortRail + sharedBar >= 12,
+    `only ${railed.length} rails and ${sharedBar} shared step bars found`);
   const missing = railed.filter((f) => !new RegExp('data-step="' + LAST.num + '"').test(read(f)));
   assert.deepStrictEqual(missing, [], `these rails stop before step ${LAST.num}: ${missing.join(', ')}`);
   const beyond = railed.filter((f) => new RegExp('data-step="' + (LAST.num + 1) + '"').test(read(f)));

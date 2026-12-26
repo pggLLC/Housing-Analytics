@@ -162,6 +162,8 @@ const NOT_A_COPY = [
   { files: [BRIEFS], pattern: /"title": "Rev\. Proc\. \d{4}-\d+, \d{4} inflation-adjusted items[^"]*",[^{}]*?"link": "[^"]+"/g },
   { files: [FUNDING], pattern: /LOI [A-Z][a-z]+ \d{1,2}, \d{4}[,;] application January 15, 2027/g },
   { files: [FUNDING], pattern: /"quote": "Letter of Intent Deadline: [^"]+",\s*"url": "https:\/\/doh\.colorado\.gov\//g },
+  // DOH's supportive housing RFA Round A is due the same day as CHFA's Round One application (1 Feb 2027): DOH's own date.
+  { files: [FUNDING], pattern: /Round A \([^)]*\) LOIs due December 21, 2026[^"]*?February 1, 2027/g },
 ];
 
 function readJson(root, rel) {

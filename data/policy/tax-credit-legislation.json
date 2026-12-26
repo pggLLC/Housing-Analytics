@@ -3,9 +3,9 @@
   "meta": {
     "title": "Tax Credit Legislation Watchlist",
     "as_of": "2026-10-10",
-    "last_updated": "2026-11-10",
+    "last_updated": "2026-12-21",
     "last_verified": "2026-10-10",
-    "review_by": "2026-12-01",
+    "review_by": "2026-12-15",
     "methodology": "Curated federal and state tax-credit policy entries. Legislative status source_url fields point to official federal or state legislative sources; market impact text is directional and should be re-reviewed quarterly."
   },
   "entries": [
@@ -354,9 +354,9 @@
         "https://www.irs.gov/credits-deductions/businesses/opportunity-zones",
         "https://govmarketnews.com/colorado-opportunity-zones-2027/"
       ],
-      "source_note": "Public Law 119-21, section 70421, permanent renewal and enhancement of Opportunity Zones (section text re-read 2026-10-10). CDFI Fund Opportunity Zones page re-read 2026-11-10: \"Update November 5, 2026: Treasury has designated the list of Qualified Opportunity Zones for 2026.\" Colorado tract count (91; 28 rural) counted from the linked Treasury spreadsheet, sheet final_oz2_designations, retrieved 2026-11-10.",
-      "last_verified": "2026-11-10",
-      "review_by": "2026-12-01"
+      "source_note": "Public Law 119-21, section 70421, permanent renewal and enhancement of Opportunity Zones (section text re-read 2026-10-10). CDFI Fund Opportunity Zones page re-read 2026-11-10 and again 2026-12-21, unchanged: \"Update November 5, 2026: Treasury has designated the list of Qualified Opportunity Zones for 2026.\" Colorado tract count (91; 28 rural) counted from the linked Treasury spreadsheet, sheet final_oz2_designations, retrieved 2026-11-10.",
+      "last_verified": "2026-12-21",
+      "review_by": "2027-03-21"
     },
     {
       "id": "obbba-25c-25d-termination",
@@ -397,9 +397,9 @@
       "sunset_date": null,
       "pricing_impact": "No final CRA rule. On 2026-08-12 the OCC and FDIC dropped the July 2025 rescission proposal and proposed new CRA rules (comments closed 2026-10-13); the Federal Reserve did not join. Treat bank demand for LIHTC, NMTC and HTC investments as policy-sensitive until a rule is final.",
       "source_url": "https://www.federalregister.gov/documents/2025/07/18/2025-13559/community-reinvestment-act-regulations",
-      "source_note": "Federal Register proposed rules: Community Reinvestment Act Regulations, 2025-07-18 (doc 2025-13559) and OCC/FDIC 2026-08-12 (91 FR 52114, doc 2026-16454, comments close 2026-10-13). Federal Register searched 2026-10-10: no final CRA rule since 2025-07-01.",
-      "last_verified": "2026-10-10",
-      "review_by": "2026-12-15",
+      "source_note": "Federal Register proposed rules: Community Reinvestment Act Regulations, 2025-07-18 (doc 2025-13559) and OCC/FDIC 2026-08-12 (91 FR 52114, doc 2026-16454, comments close 2026-10-13). Federal Register searched 2026-10-10: no final CRA rule since 2025-07-01. Re-searched 2026-12-21 (OCC final rules since 2026-11-20; \"community reinvestment act\" rules and proposed rules since 2026-11-20): still no final CRA rule.",
+      "last_verified": "2026-12-21",
+      "review_by": "2027-02-21",
       "related_source_urls": [
         "https://www.federalregister.gov/documents/2026/08/12/2026-16454/community-reinvestment-act-regulations"
       ]

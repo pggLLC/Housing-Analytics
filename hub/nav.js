@@ -200,6 +200,9 @@
   var ON_MEMBER_SITE = /\.workers\.dev$|^members\.cohoanalytics\.com$/.test(String((global.location && global.location.hostname) || ''));
   var SIGNED_IN = ON_MEMBER_SITE || global.LAB_SIGNED_IN === true;
   var MEMBER_SITE = 'https://members.cohoanalytics.com/';
+  // The Members tag says "this needs a sign-in", so it shows on the public site only: signed in, every menu item is
+  // open and none carries it (paul, 24 Dec 2026, one rule for both sites: "Tags on the public site only").
+  function tagFor() { return SIGNED_IN ? '' : MEMBERS_TAG; }
   function memberHref(file) { return (ON_MEMBER_SITE ? '/' : MEMBER_SITE) + file; }
   function href(it) { return it.mem ? memberHref(it.mem) : it.out ? it.out : it.lab ? (PORT ? PORT.href(it.lab) : it.lab) : LIVE + it.path; }
   function isLive(it) { return !PORT && !it.lab && !it.out && !it.mem; }
@@ -338,7 +341,7 @@
     var out = !!it.out;
     var w = it.placePage ? working() : null;
     return '<a href="' + esc(it.placePage ? stepHref(it, w) : href(it)) + '" data-item="' + FLAT.indexOf(it) + '"' + (isLive(it) || extra && extra.cls ? ' class="' + [extra && extra.cls, isLive(it) ? 'is-live' : ''].filter(Boolean).join(' ') + '"' : '') +
-      (out ? ' rel="noopener"' : '') + '><span class="mega-label">' + (extra && extra.num || '') + esc(it.label) + (it.members ? MEMBERS_TAG : '') +
+      (out ? ' rel="noopener"' : '') + '><span class="mega-label">' + (extra && extra.num || '') + esc(it.label) + (it.members ? tagFor() : '') +
       (it.placePage && !w ? '<span class="mega-pick">Pick a place</span>' : '') + (isLive(it) ? '<span class="live-tag" aria-label="opens the live site">live site ↗</span>' : '') + (out ? '<span class="out-tag" aria-label="opens another site"> ↗</span>' : '') + '</span>' +
       (it.desc ? '<span class="mega-desc">' + esc(it.desc) + '</span>' : '') + '</a>';
   }
@@ -349,7 +352,7 @@
     var xs = (it.also || []).filter(function (x) { return href(x) != null; });
     if (!xs.length) return '';
     return '<p class="mega-also"><span class="mega-also-k">Also:</span> ' + xs.map(function (x) {
-      return '<a href="' + esc(href(x)) + '"' + (x.desc ? ' title="' + esc(x.desc) + '" aria-label="' + esc(x.label + ': ' + x.desc) + '"' : '') + (x.out ? ' rel="noopener"' : '') + '>' + esc(x.label) + (x.members ? MEMBERS_TAG : '') + '</a>';
+      return '<a href="' + esc(href(x)) + '"' + (x.desc ? ' title="' + esc(x.desc) + '" aria-label="' + esc(x.label + ': ' + x.desc) + '"' : '') + (x.out ? ' rel="noopener"' : '') + '>' + esc(x.label) + (x.members ? tagFor() : '') + '</a>';
     }).join('<span aria-hidden="true"> · </span>') + '</p>';
   }
 

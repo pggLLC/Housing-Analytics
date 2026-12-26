@@ -25,7 +25,9 @@
   var PATH = [
     ['Pick a place', 'A town or county, or find one with the Opportunity Finder', '#/places', null, ['#/finder']],
     ['Housing needs', 'Need by income level, and growth scenarios', 'here', null, ['#/places/scenario']],
-    ['Market check', 'The full market study for a site (members)', null, 'deal-market-analysis.html'],
+    // On the member site this step opens the full study, and the free Rental market check (#/market) is the same step
+    // when a member opens it (paul, 24 Dec 2026: the member market check "doesn't have progress bar").
+    ['Market check', 'The full market study for a site (members)', null, 'deal-market-analysis.html', ['#/market']],
     ['Deal calculator', 'Sources, uses and the gap', '#/deal-calculator'],
     ['Recommendation', 'What the data says, and how sure', '#/recommendation']];
   // The product a developer chose on the live site (js/components/workflow-progress.js getProduct: the open
@@ -38,7 +40,8 @@
   // Five steps (4 Dec 2026): the market and deal steps swap to the ownership tools; who can afford to buy is in the
   // needs assessment's What to do chapter, and land value is listed under the bar.
   var OWN = {
-    2: ['Market check', 'Full for-sale market study (members): buyer demand, capture and resale', 'for-sale-market-study.html'],
+    // The free For-sale page (#/for-sale) is this step too when a member opens it (24 Dec 2026, as #/market above).
+    2: ['Market check', 'Full for-sale market study (members): buyer demand, capture and resale', 'for-sale-market-study.html', null, '#/for-sale'],
     // The for-sale deal calculator has its own live page (paul, 4 Dec 2026, rent-or-own paths; HA #3239). A fourth entry
     // would make the step a lab route; a fifth is a lab page that is also this step (the quick for-sale estimate).
     3: ['For-sale deal calculator', 'The subsidy gap per home', 'for-sale-calculator.html', null, '#/sale-deal']
@@ -217,7 +220,7 @@
     // bar walks the for-sale path (one page top, 6 Dec 2026). A mixed project keeps its rental path and "also" line.
     var chosen = product(), prod = chosen;
     // So is the For-sale deal calculator's own page (for-sale-calculator.html), which mounts the bar with its file.
-    if ((at === '#/for-sale' || at === '#/sale-deal' || at === OWN[3][2]) && prod !== 'mixed') prod = 'for-sale';
+    if ((at === '#/for-sale' || at === '#/sale-deal' || at === OWN[3][2] || at === OWN[2][2]) && prod !== 'mixed') prod = 'for-sale';
     // On the public site a step whose tool is for members opens its free version (paul, 3 Dec 2026, "now me 3, 4
     // and 5"): Market Analysis opens the free Market check, and for for-sale homes Ownership Need and the For-Sale
     // Market Study open the free For-sale and ownership page. Members keep the full tools.
@@ -233,7 +236,10 @@
       // Needs Assessment step is pointed elsewhere, so a page is never two steps at once. The free For-sale page is
       // the for-sale study's step (4), not Ownership Need's, which also links to it.
       // The quick for-sale estimate (#/sale-deal) is step 4 on the for-sale path, under the calculator's name.
-      var ownAt = !!at && !!OWN[i] && (OWN[i][3] === at || OWN[i][4] === at || (i === 3 && OWN[i][2] === at));
+      // A live-site page that is a for-sale step mounts the bar with its own file: the For-sale deal calculator (4) and,
+      // on the member site, the full For-sale market study (3; paul, 23 Dec 2026: its old rail is gone, so this bar must
+      // mark it as here).
+      var ownAt = !!at && !!OWN[i] && (OWN[i][3] === at || OWN[i][4] === at || ((i === 2 || i === 3) && OWN[i][2] === at));
       var isAt = !!at && (s[2] === at || (!s[2] && s[3] === at) || also.indexOf(at) > -1 || (i === 2 && !!ownFree && ownFree[2] === at) || ownAt);
       // #/sale-deal is the Quick for-sale estimate, one name per tool (new-visitor test, 6 Dec 2026): the full
       // For-sale deal calculator is for-sale-calculator.html only.

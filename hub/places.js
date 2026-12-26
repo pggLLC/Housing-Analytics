@@ -256,6 +256,12 @@
   // occupied rental at a band's rent as supply, so a band can show more homes than renters while every one of
   // those homes is rented, often by lower-income renters paying too much (paul 11-15, Fruita check). This line
   // says who is in them. Missing stays missing: no record, no line.
+  // HUD's affordable-and-available record for a place in the shape the ladder reads (hna.js hudRecord, without the
+  // burden line, which needs the place's CHAS file), for pages that have the shared data but not the HNA's own loader.
+  function hudFor(f, d) {
+    var r = aaRec(f, d);
+    return r && r.tiers ? { tiers: r.tiers, byRent: r.homes_by_rent || null, vintage: (d.aa.meta && d.aa.meta.vintage) || '', burden: null } : null;
+  }
   function aaRec(f, d) {
     var aa = d && d.aa, fips = f.rec && f.rec.fips ? String(f.rec.fips) : null;
     return aa && fips ? (fips.length === 5 ? (aa.counties || {})[fips] : (aa.places || {})[fips]) : null;
@@ -404,7 +410,15 @@
     // want 'head': the place page's own headline line and its HUD vintage, for the Home town card (new-visitor test,
     // 6 Dec 2026: the card showed rent and income but not how many homes the place is short).
     if (want === 'head') return who ? { text: who.head, st: who.st, vintage: hv } : null;
-    if (who) return '<figure class="ladder has-hud ladder-who" aria-label="' + esc((global.LabTpl && global.LabTpl.alt || function (f, s) { return f + '. Source: ' + s + '.'; })(who.head + ' ' + who.story, 'HUD CHAS, Census ACS')) + '">' +
+    // want 'pair': the two named counts' one-line title (HUD and Census for the story band), for pages that lead with
+    // the shortfall in words (free report, Rental market check, county Summary), so every page leads the same way
+    // (figure check 21 Dec 2026, fix 1; paul 22 Dec "go on the figure fixes").
+    if (want === 'pair') return who && who.pair ? { title: who.pair.title, st: who.st, vintage: hv } : null;
+    // want 'bands' (Recommendation, paul 21 Dec 2026 option B): keep the per-band strip (every band, the Census bar and,
+    // at 30, 50 and 80% AMI, HUD's thin bar), led by the two named counts for the story band and the range between them.
+    var pairFirst = want === 'bands' && who && who.pair ? who.pair : null;
+    if (pairFirst) finding = pairFirst.title + '.';
+    if (who && !pairFirst) return '<figure class="ladder has-hud ladder-who" aria-label="' + esc((global.LabTpl && global.LabTpl.alt || function (f, s) { return f + '. Source: ' + s + '.'; })(who.head + ' ' + who.story, 'HUD CHAS, Census ACS')) + '">' +
       // Plain words on first use (audit CP-11, 17 Dec 2026): the headline is the first thing a phone shows, so the
       // acronyms in it are spelled out under it, by the shared list every page head uses.
       '<figcaption><strong>' + esc(who.head) + '</strong>' + (global.LabTpl && global.LabTpl.firstTerms ? global.LabTpl.firstTerms(who.head) : '') + '</figcaption>' + who.body + '<p class="metric-source">HUD CHAS counts of renter households, of rentals by rent and who rents them, and of homes vacant for rent. ' +
@@ -415,7 +429,7 @@
     // band's raw count, so this strip on Recommendation and the county overview agrees with the HNA. The per-100 ratio stays raw.
     var w = function (v) { return Math.min(100, v / 1.5).toFixed(1); };
     return '<figure class="ladder' + (hudRows.length ? ' has-hud' : '') + '" aria-label="' + esc((global.LabTpl && global.LabTpl.alt || function (f, s) { return f + '. Source: ' + s + '.'; })(finding, hudRows.length ? 'Census ACS, HUD CHAS' : 'Census ACS, HUD')) + '">' +
-      '<figcaption><strong>' + esc(finding) + '</strong></figcaption>' +
+      '<figcaption><strong>' + esc(finding) + '</strong></figcaption>' + (pairFirst ? pairFirst.html : '') +
       // "Homes short" as dots (Gemini round 5, question 19; big visual pass 11-06): 100 renter households at or below
       // 30% AMI, filled where a home is priced for them. Desktop only; the bars carry the same figure on a phone.
       '<div class="ladder-dots" aria-hidden="true"><span class="ld-grid">' + (function () { var k = Math.min(100, per(first)), o = ''; for (var i = 0; i < 100; i++) o += '<i' + (i < k ? ' class="on"' : '') + '></i>'; return o; })() + '</span>' +
@@ -487,7 +501,9 @@
     // or "can't get" (most of these renters rent pricier homes). The story gives the counts, the burden line and a
     // likely range COHO works out from HUD's CHAS margins; where the range reaches 0 the headline says the sample is small.
     var upto = function (band) { return 'earning up to ' + (band === '50' ? 'half' : band + '%') + ' of the area\u2019s median income'; };
-    var who = (st.band === '80' ? 'lower' : 'lowest') + '-income renters';
+    // Figure check 21 Dec 2026 (paul "go on the figure fixes", fix 4): the headline names its income band. "Lowest-income"
+    // meant 30%, 50% or 80% AMI by place, and Home's statewide card uses it for 30% only.
+    var who = 'renters ' + upto(st.band);
     var r10 = function (v) { return Math.round(v / 10) * 10; };
     var lo = st.moe != null ? Math.max(0, r10(st.short - st.moe)) : null, hi = st.moe != null ? r10(st.short + st.moe) : null;
     var small = st.short > 0 && lo === 0;
@@ -549,8 +565,50 @@
     // Need-vs-market audit F1 (paul card 20 Dec 2026, "Fixes now, new parts in redesign"): three different "short"
     // counts sit on a place's pages (this HUD price gap, the 10-year count's DOLA crowding-and-vacancy test, the market
     // check's Census price-only gap). Say once, beside this one, that it is a price gap today, not homes to build.
-    var notCount = st.short > 0 ? '<p class="note lw-not">This is a gap in price today, for renters already here. It is not the number of homes to build: the 10-year count of homes needed answers that.</p>' : '';
-    return { st: st, head: head, story: story, body: bars + '<p class="lw-story">' + esc(story) + '</p>' + notCount + range + how + more }; // picture first, then the words (4 Dec 2026)
+    // paul 24 Dec 2026 (Fruita, "Build all three"): say what the leak to higher earners means for what closes the gap,
+    // and that the 10-year count does not include these renters, so the two are read apart, never added.
+    var leak = st.others > 0 && st.priced > 0 ? Math.round(st.others / st.priced * 10) : 0;
+    var notCount = st.short > 0 ? '<p class="note lw-not">This is a gap in price today, for renters already here. It is not the number of homes to build: the 10-year count of homes needed answers that, and it does not include these renters, so the two are read apart, not added.' +
+      (leak >= 1 ? ' Higher earners rent about ' + leak + ' in 10 of the homes priced for them, so new homes at these rents without income limits reach fewer of these renters than are built; homes with rents and incomes held to their level close the gap one for one.' : '') + '</p>' : '';
+    // paul 21 Dec 2026 (option B, "b"): both counts side by side, each named, with one line on why they differ, for
+    // the story band, open on the page; the per-band table and the long explanation stay in the fold under it. The
+    // Census line is the same price-only count the Recommendation strip draws, so the two pages now agree on their face.
+    var cb = (bands || []).filter(function (b) { return String(b.band) === String(st.band); })[0];
+    var pair = null;
+    if (cb && cb.households > 0 && cb.homes != null && st.census != null) {
+      var hp = Math.round(st.get / st.hh * 100), cp = Math.round(cb.homes / cb.households * 100);
+      var lo2 = Math.min(st.short, st.census), hi2 = Math.max(st.short, st.census);
+      var vint = String(hud.vintage || '2019-2023').replace('-', '\u2013');
+      var pw = function (v) { return Math.min(100, v / 1.5).toFixed(1); };
+      var line = function (cls, label, src, v, sh, extra) {
+        return '<li class="lw-p lw-p-' + cls + '"><span class="lw-pl"><strong>' + esc(label) + '</strong><span class="note">' + esc(src) + '</span></span>' +
+          '<span class="lw-pt" aria-hidden="true"><i style="width:' + pw(v) + '%"></i><span class="ladder-100"></span></span>' +
+          '<span class="lw-pv"><b>' + v + '</b> per 100 \u00b7 ' + (sh > 0 ? n(sh) + ' short' : 'none short') + esc(extra) + '</span></li>';
+      };
+      var why = 'Why they differ: ' + (st.others > 0 ? 'HUD finds higher earners rent ' + num(st.others) + ' of the ' + num(st.priced) + ' homes priced for these renters; ' : 'HUD counts only homes vacant or rented by these renters; ') +
+        'the Census count takes every home at that price, and counts ' + num(cb.households) + ' renter households in this band to HUD\u2019s ' + num(st.hh) + ', because it applies one four-person income limit to every household.';
+      var title = hi2 === lo2 ? name + ': ' + (lo2 > 0 ? 'about ' + num(lo2) + ' homes short' : 'no shortfall') + ' for renters up to ' + st.band + '% AMI, by both counts'
+        : name + ': ' + num(lo2) + ' to ' + num(hi2) + ' homes short for renters up to ' + st.band + '% AMI, depending on how they are counted';
+      pair = { title: title, html: '<div class="lw-pair"><p class="lw-pair-h"><strong>Two counts for renters up to ' + esc(st.band) + '% AMI</strong></p><ul class="lw-pairs">' +
+        line('hud', 'Homes these renters can get', 'HUD CHAS ' + vint + ', income limit sized to the household', hp, st.short, st.short > 0 && lo != null ? ' (' + num(lo) + ' to ' + num(hi) + ')' : '') +
+        line('cen', 'Homes priced for them, whoever rents', 'Census ACS 2020\u20132024, one four-person income limit', cp, st.census, (st.census > 0 && st.census > cb.households - cb.homes ? ', counting the gap at lower incomes' : '') + (st.census > 0 ? ' (no margin published)' : '')) +
+        '</ul><p class="note lw-pair-why">' + esc(why) + '</p></div>' };
+    }
+    return { st: st, head: head, story: story, pair: pair, body: bars + '<p class="lw-story">' + esc(story) + '</p>' + notCount + range + (pair ? pair.html : '') + how + more }; // picture first, then the words (4 Dec 2026)
+  }
+
+  // The one shortfall lead every page uses (figure check 21 Dec 2026, fix 1): HUD's count and the Census price-only
+  // count for the same renters, each named, as the place page's pair shows them. null where the place has no complete
+  // HUD record or Census band, and the page keeps its own Census line, labelled price alone.
+  function shortLead(f, d) {
+    var hud = f && hudFor(f, d), p = hud ? ladder(f, hud, 'pair') : null;
+    if (!p) return null;
+    var v = String(p.vintage || '2019-2023').replace('-', '\u2013');
+    // Codex on HA #3459 (P1): the title's range is sorted low to high, so each count is named with its own number here
+    // (Mesa reads HUD first, Denver Census first).
+    var sh = function (x) { return x > 0 ? num(x) + ' short' : 'none short'; };
+    return { text: p.title + '. HUD (CHAS ' + v + '): ' + sh(p.st.short) + ', counting only homes these renters can get, with income limits sized to each household. Census (ACS 2020\u20132024): ' + sh(p.st.census) + ', counting every home priced for them, with one four-person limit.',
+      st: p.st, title: p.title };
   }
 
   function useHref(entry) {
@@ -693,15 +751,21 @@
     var coTen = tf && tf.geos && tf.geos['08'];
     var coBuy = coAcs ? T.ownerGap(coAcs.median_home_value).buy : null;
     var buyShort = coBuy && coTen ? T.short(coBuy, coTen.renter) || null : null;
+    var working = global.LabHna && global.LabHna.working ? global.LabHna.working() : null;
+    // Clear sits with the picker, not on the step bar (one page top, 6 Dec 2026: the bar's Working-on line is the same
+    // on every step page). It forgets the place this browser is working on.
+    var pickClear = working ? '<p class="note pick-clear">Picked: ' + esc(working.label) + '. <button type="button" class="link-button" data-sp-clear="1">Clear it</button></p>' : '';
     var head = T.head({
       kind: 'hub', crumbs: [{ label: 'Home', href: '#/' }, { label: 'Town or county' }], title: 'Town or county',
       // Step 1's picker (UX re-test, 6 Dec 2026): the first line says what to do here.
-      answer: 'Pick your town or county to start: type its name below, or pick a county on the map. Each of the ' + num(profiles.length) + ' Colorado places shows its renters, homes and housing need.',
+      answer: 'Pick your town or county to start: type its name in the search box, or pick a county on the map. Each of the ' + num(profiles.length) + ' Colorado places shows its renters, homes and housing need.',
       meta: '<span class="scope-tag">Scope: Colorado, by county and place</span> Census ACS 2020\u20132024 with HUD FY2026 income limits.',
-      aside: T.terms(TERMS), step: { at: '#/places' }
+      step: { at: '#/places' },
+      // The search opens the page, in the page top (redesign, 22 Dec 2026: a narrow card under the top left blank space).
+      // The place picked sits with the search, as its state; Terms used on this page follow the county map, so the map
+      // reaches a phone's first screen (whole-site review 23 Dec 2026).
+      panel: Shell.searchBox('place-q', 'Find a town or county', q, 'For example Fruita or 0828745', 'Pick your town or county').replace('</form>', pickClear + '</form>')
     });
-    var search = Shell.searchBox('place-q', 'Find a town or county', q, 'For example Fruita or 0828745', 'Pick your town or county');
-    var working = global.LabHna && global.LabHna.working ? global.LabHna.working() : null;
     var means = T.means([
       { text: 'Each place has its own count of renters and the homes priced for them, so the need you see is that town\u2019s or county\u2019s, not the state\u2019s.' }
     ]);
@@ -713,6 +777,8 @@
         '<ul class="route-list">' + hits.slice(0, 25).map(function (e) { return placeRow(e, data); }).join('') + '</ul>';
     }
 
+    var recent = !q ? recentProjects() : null;
+    var side = !q ? (recent.has ? recent.html : notSure()) : '';
     var glance = '';
     if (!q && data) {
       var sign = data.gapCounty.meta.gap_sign;
@@ -734,8 +800,8 @@
             '<span class="bar-value">' + esc(num(x.s)) + '</span></li>';
         }).join('') + '</ol>';
       };
-      glance = '<h2>Housing need by county: renters and owners</h2>' + (global.LabCountyNeed ? global.LabCountyNeed.figure(data, params) : needMap(data)) +
-        means +
+      glance = '<h2>Housing need by county: renters and owners</h2>' + (global.LabCountyNeed ? global.LabCountyNeed.figure(data, params) : needMap(data)) + T.terms(TERMS) +
+        (side ? '<div class="start-side">' + side + '</div>' : '') + means +
         // Colorado as a whole lives on the Deep dive's Funding vs need tab (paul, 16 Nov 2026: statewide figures are not
         // much help on the page where a reader picks a place). One card links there; every figure and the "How this is
         // counted" note are in that section.
@@ -755,10 +821,12 @@
           return '<li><strong>' + esc(r[0]) + ':</strong> ' + esc(r[2]) + '</li>';
         }).join('') + '</ul></details>';
     } else if (!q && error) {
-      glance = '<p class="callout">' + esc(error) + '</p>';
+      glance = '<p class="callout">' + esc(error) + '</p>' + T.terms(TERMS) + (side ? '<div class="start-side">' + side + '</div>' : '');
     } else if (!q) {
-      glance = '<p role="status" class="note">Loading Colorado figures…</p>';
+      glance = '<p role="status" class="note">Loading Colorado figures…</p>' + T.terms(TERMS) + (side ? '<div class="start-side">' + side + '</div>' : '');
     }
+    // With a search typed there is no map; Terms used on this page follow the results instead.
+    if (q) glance = T.terms(TERMS);
 
     var groups = QUESTIONS.map(function (g) {
       var rows = g.paths.map(function (p) { named[p] = true; return byPath[p]; }).filter(Boolean);
@@ -772,12 +840,8 @@
     // On a wide screen the search and its neighbour share one row (paul, 26 Nov 2026: a narrow search card beside an
     // empty half of the screen). The neighbour is the saved projects, or with none yet the three ways in for a visitor
     // with no place in mind; the other of the two keeps its place lower down. Each stacks under the search on a phone.
-    var recent = !q ? recentProjects() : null;
-    var side = !q ? (recent.has ? recent.html : notSure()) : '';
-    var start = side ? '<div class="start-row">' + search + '<div class="start-side">' + side + '</div></div>' : search;
-    // Clear sits with the picker, not on the step bar (one page top, 6 Dec 2026: the bar's Working-on line is the same
-    // on every step page). It forgets the place this browser is working on.
-    if (working) start += '<p class="note pick-clear">Picked: ' + esc(working.label) + '. <button type="button" class="link-button" data-sp-clear="1">Clear it</button></p>';
+    // The search is in the page top; the three ways in for a visitor with no place in mind follow the county map.
+    var start = '';
     // Deadlines for towns and counties, moved here from Home's old "Due next" (paul, 5 Dec 2026; site/home.js dueSection).
     var due = !q && global.LabDue ? global.LabDue.section('towns') : '';
     return head + start + results + glance + groups + (rest.length ? '<h2>More tools</h2>' + Shell.list(rest) : '') + due +
@@ -808,7 +872,7 @@
     return back + '<h1>' + esc(entry.label) + '</h1>' +
       '<p class="lede">Renter housing need in ' + esc(entry.label) + ', in ' + esc(countyName) + '. Each figure names its source and year.</p>' + actions +
       '<h2>Who rents here, and what they can pay</h2><div class="metrics">' +
-      card('Renter households', num(f.rec.renter_households_total), null, 'Census ACS 2020–2024', SRC.acsGap, AT.place) +
+      card('Renter households (Census)', num(f.rec.renter_households_total), null, 'Census ACS 2020–2024', SRC.acsGap, AT.place) +
       card('Median gross rent', rentVal, rentVal ? null : 'The Census Bureau does not publish a median for this place.', 'Census ACS 2020–2024, B25064', SRC.acsRent, AT.place) +
       card('Area median income, family of four', money(f.rec.ami_4person), countyName + ' limit', 'HUD FY2026', SRC.hudIl, AT.countyLimit(countyName)) +
       card('Rent affordable at 60% AMI', money(b60.rent), '30% of the income limit, per month', 'HUD FY2026', SRC.hudIl, AT.countyLimit(countyName)) +
@@ -833,7 +897,7 @@
   Shell.views.places = placesView;
   Shell.views.place = placeView;
   global.LabPlaces = { entryFor: entryFor, entryPending: entryPending, retiredTo: retiredTo, countyEntries: countyEntries, TERMS: TERMS, bandsOwn: bandsOwn, needMap: needMap, per10: per10, MAP_BINS: MAP_BINS,
-    shortfall: shortfall, shortNested: shortNested, gapMetric: gapMetric, gapRecordFor: gapRecordFor, GAP_KEYS: GAP_KEYS, netGap: netGap, placeFacts: placeFacts, countyFacts: countyFacts, QUESTIONS: QUESTIONS, FILES: FILES, LIVE: LIVE,
+    shortfall: shortfall, shortNested: shortNested, gapMetric: gapMetric, gapRecordFor: gapRecordFor, GAP_KEYS: GAP_KEYS, netGap: netGap, placeFacts: placeFacts, hudFor: hudFor, shortLead: shortLead, countyFacts: countyFacts, QUESTIONS: QUESTIONS, FILES: FILES, LIVE: LIVE,
     // Shared with hna.js, which builds the place page's chapters.
     data: function () { load(); return { data: data, error: error }; }, card: card, scope: scope, AT: AT, srcLine: srcLine, SRC: SRC, gapCard: gapCard, gapChart: gapChart, ladder: ladder, useHref: useHref, num: num, money: money
   };

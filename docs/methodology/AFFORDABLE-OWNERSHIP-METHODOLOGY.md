@@ -125,6 +125,7 @@ Classification:
 - `market-attainable`: median home value is at or below the lower modeled threshold. Fit tier is capped at Moderate and the recommendation emphasizes down-payment assistance and owner stabilization.
 - `stretch`: median home value is between the two modeled thresholds. Fit tier stands on the renter-base term and the section asks for local verification.
 - `priced-out`: median home value is above the upper modeled threshold. Ownership fit depends on deed restriction, subsidy, shared equity, or similar affordability design.
+  Since 24 Dec 2026 a priced-out place that would otherwise read "Ownership-supportive strategy" reads "Subsidized ownership strategy": owner burden and a moderate-income renter base do not show that the market supports buying when the typical home costs more than a 100% AMI household can buy. The detail gives that multiple (Fruita: $476,267 against about $345,135, 1.38 times) and says rentals with income limits reach the same renters with no price gap.
 
 If home value is missing or flagged for review, the affordability term is omitted and data quality is capped at Medium. Missing or flagged home-value input does not silently cap the fit tier; it removes only the affordability-price term.
 
