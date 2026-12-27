@@ -30,6 +30,69 @@
     // opexMonth null keep the example budget's figures; util 'owner' means no utility allowance; terms are the lender and
     // investor fold, each blank until typed, so the live page's defaults stand.
     mix: 'market', land: null, opexMonth: null, util: 'owner', ua: {}, terms: {} };
+  // The starting total cost follows the homes and the credit year (paul, 27 Dec 2026: "more accurate ... almost bullet
+  // proof"), in place of a flat $20,000,000 whatever the size. It is the median all-in cost a home of the Colorado tax
+  // credit applications of the last two years whose cost is published, carried from the middle of those years to the
+  // credit year at the pace of multifamily construction input prices (BLS PPI WPUIP231120 in data/fred-data.json: the
+  // last 12 months against the same 12 months three years before). Sources, each record read by hand: the deal
+  // summaries (data/deals/<slug>.json key numbers) and CHFA's published application narratives
+  // (chfainfo.com Application Narratives Archive), where the narrative states an all-in total or per-unit cost;
+  // hard-cost-only, partial and middle-income credit figures are left out, and a project that applied twice keeps its
+  // latest. Tested on 52 applications from 2023 to 2026, each predicted from earlier years only (Statistics 27 Dec
+  // 2026): a typical miss of 14% with a 3% lean low, best of ten rules in all seven subsets tried; the flat figure
+  // missed by 30%, 27% too low. Add each year's records when published and drop the oldest year.
+  var COST_FROM = 2025.5; // the middle of the two years below
+  var COST_DEALS = [
+    // [deal summary slug or CHFA narrative name, year, cost a home, source]
+    ['4965-washington-street-denver', 2025, 776470, 'deal'], ['arapahoe-psh-aurora', 2025, 516667, 'deal'], ['atwood-commons-longmont', 2025, 442027, 'deal'],
+    ['barth-hotel-denver', 2026, 440000, 'deal'], ['blossom-commons-westminster', 2025, 520000, 'deal'], ['commons-at-mosaic-denver', 2026, 775862, 'deal'],
+    ['crawford-commons-clifton', 2026, 408739, 'deal'], ['dawson-square-denver', 2025, 628571, 'deal'], ['eagle-villas-eagle', 2025, 575000, 'deal'],
+    ['kite-route-crossing-superior', 2025, 527000, 'deal'], ['marq-trinidad', 2025, 462724, 'deal'], ['rita-bass-apartments-denver', 2025, 456477, 'deal'],
+    ['silver-key-apartments-colorado-springs', 2026, 445052, 'deal'], ['squire-village-northglenn', 2025, 458000, 'deal'], ['tapestry-denver', 2025, 523227, 'deal'],
+    ['university-building-lofts-denver', 2025, 608503, 'deal'], ['ute-mountain-homes-i-towaoc', 2026, 695110, 'deal'], ['village-on-eastbrook-fort-collins', 2025, 478500, 'deal'],
+    ['willoughby-corner-phase-2-lafayette', 2026, 654458, 'deal'], ['windtrail-park-fort-collins', 2025, 371475, 'deal'],
+    ['Federal Apartments', 2025, 501759, '2025 R1'], ['A Line Flats', 2025, 488267, '2025 R2'], ['Miner Street Apartments', 2025, 394790, '2025 R2'],
+    ['Evans Terrace', 2026, 509417, '2026 R1'], ['1218-1268 Dallas', 2026, 350000, '2026 R2'], ['Bristlecone Apartments', 2026, 479225, '2026 R2'],
+    ['Canopē', 2026, 488000, '2026 R2'], ['Apartments at Salt Flats', 2026, 492732, '2026 R2'], ['Park Village on 7th', 2026, 404707, '2026 R2'],
+    ['The Reserves at Green Valley Ranch Phase II', 2026, 420833, '2026 R2'], ['Vantage Pointe Residences', 2026, 298855, '2026 R2'], ['The Welby', 2026, 558120, '2026 R2']];
+  // Western Slope and rural applications in the list, shown beside the statewide figure (paul, 27 Dec 2026, "30.9 million
+  // seems rather high"). Over 2021-26 such places ran about 6% below the same year's statewide middle (13 applications,
+  // a 90% range of 8% lower to 3% higher), too few to prove a difference, so the starting value is not adjusted.
+  var COST_RURAL = [['Park Village on 7th', 'Cortez'], ['crawford-commons-clifton', 'Clifton'], ['Apartments at Salt Flats', 'Grand Junction']];
+  var COST_TRIBAL = ['ute-mountain-homes-i-towaoc', 'Towaoc'];
+  var COST_INDEX = 'WPUIP231120';
+  function quantile(a, p) {
+    var v = a.slice().sort(function (x, y) { return x - y; }), i = (v.length - 1) * p, lo = Math.floor(i);
+    return v[lo] + (v[Math.min(lo + 1, v.length - 1)] - v[lo]) * (i - lo);
+  }
+  // Multifamily construction input prices: growth a year, the latest 12 months against the 12 months three years
+  // before, or null without 48 months of the series.
+  function costGrowth(fred) {
+    var s = fred && fred.series && fred.series[COST_INDEX];
+    var o = ((s && s.observations) || []).filter(function (x) { return x && x.value !== '.' && x.value !== '' && Number(x.value) > 0; });
+    if (o.length < 48) return null;
+    var avg = function (a) { return a.reduce(function (t, x) { return t + Number(x.value); }, 0) / a.length; };
+    var now = o.slice(-12), then = o.slice(-48, -36);
+    return { rate: Math.pow(avg(now) / avg(then), 1 / 3) - 1, from: String(then[0].date).slice(0, 7), to: String(now[11].date).slice(0, 7) };
+  }
+  // The starting cost for this many homes and this credit year.
+  // Small deals: on the 70 applications of 2021-26, those of 40 homes or fewer ran 17.5% above the others of the same
+  // year, but that cutoff was found by looking. A smooth size curve chosen beforehand (cost a home ~ homes^b, b fit on
+  // earlier years only) did not hold: b -0.08 (t -1.75), and out of sample it missed more (15.3% vs 14.4%) and helped
+  // deals under 50 homes by 0.2 points (Statistics 27 Dec 2026). So the starting value has no size step;
+  // the fold names size as a reason a deal lands higher.
+  function startCost(units, year, fred) {
+    var per = COST_DEALS.map(function (d) { return d[2]; }), g = costGrowth(fred);
+    var yrs = Math.max(0, Number(year || START.year) - COST_FROM), k = g ? Math.pow(1 + g.rate, yrs) : 1;
+    var perHome = quantile(per, 0.5) * k, low = quantile(per, 0.25) * k, high = quantile(per, 0.75) * k;
+    var tot = function (v) { return units > 0 ? Math.round(units * v / 100000) * 100000 : null; };
+    return { perHome: perHome, total: tot(perHome), low: low, high: high, totalLow: tot(low), totalHigh: tot(high),
+      base: quantile(per, 0.5), baseLow: quantile(per, 0.25), baseHigh: quantile(per, 0.75), n: per.length, growth: g, years: yrs };
+  }
+  // While the reader has not typed a cost, the box follows the homes and the year.
+  function syncCost(units) {
+    if (q.tdcAuto && units > 0 && data) q.tdc = startCost(units, q.year, data.fred).total;
+  }
   var SIZES = ['1br', '2br', '3br'];
   var SIZE_LABEL = { '1br': '1-bedroom', '2br': '2-bedroom', '3br': '3-bedroom' };
 
@@ -507,7 +570,7 @@
       PMAMarketScoring: global.PMAMarketScoring };
   }
 
-  var q = JSON.parse(JSON.stringify(START));
+  var q = Object.assign(JSON.parse(JSON.stringify(START)), { tdcAuto: true });
   var kind = 'rental';
 
   // One place for the whole page (paul, 13 Nov: the "Working on" line, the county in this estimate and the link to
@@ -589,6 +652,7 @@
     var withPlace = function (ps) { if (p) ps.set('geoid', p); ps.set('from', 'quick'); return 'v=1&' + ps.toString(); };
     if (kind === 'sale' && S && S.state) return { kind: 'sale', hash: withPlace(saleParams(S.state())), blocked: null };
     var units = TIERS.reduce(function (n, t) { return n + (q.tiers[t] > 0 ? Math.round(q.tiers[t]) : 0); }, 0);
+    syncCost(units);
     var bad = landProblem(q.land, q.tdc);
     if (bad) return { kind: 'rental', hash: '', blocked: bad };
     if (!data || !q.county || !(units > 0) || !global.LabFinancials) return { kind: 'rental', hash: '', blocked: null };
@@ -632,6 +696,7 @@
       var o = JSON.parse(global.sessionStorage.getItem(KEEP) || 'null'), S = global.LabDealQuickSale;
       if (!o || o.v !== 1 || !o.q || typeof o.q !== 'object' || o.place !== (pagePlace() || '')) return;
       q = Object.assign(JSON.parse(JSON.stringify(START)), o.q);
+      if (typeof o.q.tdcAuto !== 'boolean') q.tdcAuto = Number(o.q.tdc) === START.tdc;
       if (q.land === null && o.q.land !== null) q.land = null;
       kind = o.kind === 'sale' ? 'sale' : 'rental';
       if (o.sale && S && S.state) Object.assign(S.state(), o.sale);
@@ -1107,6 +1172,8 @@
     var counties = (data.hud.counties || []).slice().sort(function (a, b) { return String(a.county_name || a.name).localeCompare(String(b.county_name || b.name)); });
     var rate = permRate(data.fred, data.assumptions);
     var units = TIERS.reduce(function (s, t) { return s + (q.tiers[t] || 0); }, 0);
+    syncCost(units);
+    var sc = startCost(units, q.year, data.fred);
     // The result is worked out first so the form can carry it: on a wide screen the cards sit
     // far below the first inputs, and a change should not mean scrolling to see what it did.
     live = '';
@@ -1120,9 +1187,24 @@
       (global.LabDealTown ? global.LabDealTown.field({ esc: esc, county: q.county, countyName: countyName(q.county), place: q.place, help: help, render: function () { Shell.render(); } }) : '') +
       '<div class="field-wrap"><label class="field">Total development cost ($)<input name="quick:tdc" type="number" data-money min="0" step="100000" inputmode="numeric" value="' + esc(String(q.tdc)) + '">' +
         // A starting value says it is one, with its reason (tool page pattern rule 4, Release 3, 6 Dec 2026).
-        (q.tdc === START.tdc ? '<span class="hint">Starting value, not yours: replace it with your budget.</span>' : '') +
-        (units > 0 ? '<span class="hint">That is ' + esc(money(q.tdc / units)) + ' a home, all costs.</span>' : '') + '</label>' +
-        (q.tdc === START.tdc ? '<details class="quick-help" data-quick-fold="tdc-why"' + (folds['tdc-why'] ? ' open' : '') + '><summary>Why $20,000,000?</summary><p>It is the full Deal Calculator’s own starting figure, about $333,000 a home for the 60 starting homes, so the two calculators open on the same deal. It is a round example, not a published Colorado cost. Compare with a similar project in Deal summaries.</p></details>' : '') +
+        (q.tdcAuto ? '<span class="hint">Starting value, not yours: ' + esc(String(Math.round(units))) + ' homes at ' + esc(money(Math.round(sc.perHome / 1000) * 1000)) + ', a typical Colorado tax credit deal’s cost for a ' + esc(String(q.year)) + ' credit year. Half of recent deals, scaled to this size, would cost ' + esc(money(sc.totalLow)) + ' to ' + esc(money(sc.totalHigh)) + '. It follows the homes and the year until you type your budget.</span>'
+          : units > 0 ? '<span class="hint">That is ' + esc(money(q.tdc / units)) + ' a home, all costs.</span>' : '') + '</label>' +
+        (q.tdcAuto ? '<details class="quick-help" data-quick-fold="tdc-why"' + (folds['tdc-why'] ? ' open' : '') + '><summary>Where does ' + esc(money(Math.round(sc.perHome / 1000) * 1000)) + ' a home come from?</summary>' +
+          '<p>It is the middle all-in cost of ' + sc.n + ' Colorado tax credit applications from 2025 and 2026 whose cost is published: ' + esc(money(Math.round(sc.base / 1000) * 1000)) + ' a home. Half of them cost between ' + esc(money(Math.round(sc.baseLow / 1000) * 1000)) + ' and ' + esc(money(Math.round(sc.baseHigh / 1000) * 1000)) + '.' +
+          (sc.growth ? ' It is carried to ' + esc(String(q.year)) + ' at the pace of multifamily building material prices, ' + (Math.round(sc.growth.rate * 1000) / 10) + '% a year over the three years to ' + esc(['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][Number(sc.growth.to.slice(5, 7)) - 1] + ' ' + sc.growth.to.slice(0, 4)) + ', so for ' + esc(String(q.year)) + ' half of them would fall between ' + esc(money(Math.round(sc.low / 1000) * 1000)) + ' and ' + esc(money(Math.round(sc.high / 1000) * 1000)) + ' a home.' : '') + '</p>' +
+          (function () {
+            var per = function (id) { return COST_DEALS.filter(function (d) { return d[0] === id; })[0][2]; };
+            var r = COST_RURAL.map(function (c) { return per(c[0]); }), lo = Math.min.apply(null, r), hi = Math.max.apply(null, r);
+            return '<p>Western Slope and rural applications in 2026 cost ' + esc(money(Math.round(lo / 1000) * 1000)) + ' to ' + esc(money(Math.round(hi / 1000) * 1000)) + ' a home (' +
+              COST_RURAL.map(function (c) { return esc(c[1]); }).join(', ') + '), and a 15-home tribal project at ' + esc(COST_TRIBAL[1]) + ' ' + esc(money(Math.round(per(COST_TRIBAL[0]) / 1000) * 1000)) +
+              '. Since 2021 such places have run about 6% below the statewide middle, too few deals to prove a difference, so the starting value is not lowered for them.</p>';
+          })() +
+          '<p>Why a real deal lands higher or lower:</p><ul>' +
+          '<li>Land: bought, donated or leased.</li><li>Size: very small deals have often cost more a home, though the data cannot yet prove by how much.</li><li>Bedrooms: more family homes cost more each.</li>' +
+          '<li>Building type: townhomes, walk-ups and elevator buildings differ.</li><li>Wages: some public money requires prevailing wages.</li>' +
+          '<li>Site work: soils, slopes, water and sewer taps.</li><li>Financing and reserves: loan interest, fees and reserves the lenders require.</li></ul>' +
+          '<p>Checked on 52 applications from 2023 to 2026, each predicted only from the years before it: this rule missed a typical deal by about 14%, a little low. The old flat $20,000,000 missed by 30%, almost always too low. 9% or 4%, rehab or new, and place made no clear difference. A real budget beats any estimate; compare with a similar project in Deal summaries.</p>' +
+          '<p class="quick-help-src">Sources: COHO deal summaries; <a href="https://www.chfainfo.com/rental-housing/housing-credit/application-narratives-archive">CHFA application narratives</a>, 2025 and 2026; <a href="https://fred.stlouisfed.org/series/WPUIP231120">BLS producer prices, inputs to multifamily construction (WPUIP231120)</a>.</p></details>' : '') +
         help('tdc', 'Everything it takes to build the homes and open the doors: land, construction, design and permits, financing, the developer fee and reserves. Compare with a similar project in Deal summaries. CHFA caps the developer fee inside this total; the cap is quoted below.',
           (rule('developer_fee_limit') ? rule('developer_fee_limit').html : '')) + '</div>' +
       '<fieldset class="field quick-credit"><legend>Credit</legend><label class="radio"><input type="radio" name="quick:credit" value="9"' + (q.credit === '9' ? ' checked' : '') + '> 9% competitive</label>' +
@@ -1152,7 +1234,7 @@
     keptAt = Date.now(); // the reader changed the estimate (see MARKET_KEY)
     if (n === 'quick:county') { setCounty(t.value); adopt(q.county, placeLabel()); }
     else if (n === 'quick:place') { q.place = /^08\d{5}$/.test(t.value) ? t.value : ''; adopt(q.place || q.county, placeLabel()); }
-    else if (n === 'quick:tdc') { var v = Number(t.value); if (v > 0) q.tdc = Math.round(v); }
+    else if (n === 'quick:tdc') { var v = Number(t.value); if (v > 0) { q.tdc = Math.round(v); q.tdcAuto = false; } }
     else if (n === 'quick:year') q.year = YEARS.some(function (y) { return y[0] === t.value; }) ? t.value : START.year;
     else if (n === 'quick:credit') { q.credit = t.value === '4' ? '4' : '9'; q.fedPrice = null; if (q.credit === '4' && q.boost === 'chfa') q.boost = 'auto'; }
     else if (n.indexOf('quick:tier:') === 0) { var k = Number(t.value); if (k >= 0 && isFinite(k)) q.tiers[n.slice(11)] = Math.round(k); }
@@ -1207,5 +1289,6 @@
     kind: function () { return kind; }, committedGapCard: committedGapCard,
     _inputs: function () { return data && q.county ? build(q, data, mods()) : null; },
     _state: function () { return q; }, _basicFields: function (units) { return basicFields(units); }, _follow: follow, _data: function (d) { data = d; asked = true; },
-    _set: function (o) { q = Object.assign(JSON.parse(JSON.stringify(START)), o); } };
+    startCost: startCost, costGrowth: costGrowth, COST_DEALS: COST_DEALS, COST_RURAL: COST_RURAL, COST_TRIBAL: COST_TRIBAL,
+    _set: function (o) { q = Object.assign(JSON.parse(JSON.stringify(START)), { tdcAuto: false }, o); } };
 })(window);
