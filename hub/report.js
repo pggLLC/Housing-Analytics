@@ -126,7 +126,12 @@
       '<article class="report" aria-label="Preliminary summary for ' + esc(s.entry.label) + '">' +
       sheet('sheet-cover', cover, 'COHO Analytics · cohoanalytics.com', 'Free edition') +
       [one, two, three, four, five].map(function (x, i) { return sheet('', x, foot, 'Section ' + (i + 1) + ' of 5'); }).join('') +
-      '</article>';
+      '</article>' +
+      // Dead-end fix (paul 26 Dec "finish the small tasks"): the report used to end with a member link only.
+      // Free next steps for the same place first; the member edition callout stays above.
+      '<div class="no-print">' + T.next('Next', [{ href: '#/market?g=' + encodeURIComponent(g), label: 'Market check →' },
+        { href: '#/deal-calculator?g=' + encodeURIComponent(g), label: 'Deal calculator', secondary: true },
+        { href: '#/places/plan/' + encodeURIComponent(g), label: 'Prop 123 and housing plan', secondary: true }]) + '</div>';
   }
 
   document.addEventListener('click', function (ev) {

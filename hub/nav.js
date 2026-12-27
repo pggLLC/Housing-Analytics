@@ -701,9 +701,27 @@
       var copy = linkTo(a.getAttribute('href'));
       if (copy) a.setAttribute('href', copy);
     });
+    tagMemberLinks(root);
+  }
+  // Dead-end fix (paul 26 Dec "finish the small tasks"): 56 of 95 links into member-only tools said nothing about
+  // members, so a visitor met a sign-in wall. A signed-out visitor now sees the menus' own "Members" tag on each such
+  // link in a page, unless the link or the short card around it already says members. Menus draw their own tag.
+  var MEMBER_ONLY = /(?:^|\/)(?:deal-market-analysis|for-sale-market-study|lihtc-opportunity-finder)\.html(?:[?#]|$)|#\/places\/(?:ranking|compare)(?:[?\/]|$)|^https:\/\/members\.cohoanalytics\.com(?:\/|$)/i;
+  function tagMemberLinks(root) {
+    if (SIGNED_IN || !root || !root.querySelectorAll) return;
+    Array.prototype.forEach.call(root.querySelectorAll('a[href]'), function (a) {
+      if (!MEMBER_ONLY.test(a.getAttribute('href') || '') || a.querySelector('.access-tag, .member-tag') || (a.nextElementSibling && a.nextElementSibling.classList.contains('access-tag'))) return;
+      if (a.closest('header, footer, nav, .mega, .step-path')) return;
+      var own = (a.textContent || '') + ' ' + (a.getAttribute('aria-label') || '') + ' ' + (a.getAttribute('title') || '');
+      var card = a.closest('li, p, td, .card, .callout, .next-box');
+      var near = card && (card.textContent || '').length < 400 ? card.textContent : '';
+      if (/\bmember/i.test(own + ' ' + near)) return;
+      // Beside the link, not in it, so the link keeps its own name (nothing lost reads names).
+      a.insertAdjacentHTML('afterend', ' ' + MEMBERS_TAG);
+    });
   }
 
-  global.LabNav = { MENUS: MENUS, PATH: PATH, pages: pages, menuFor: menuFor, href: href, stepHref: stepHref, hereItem: hereItem, refresh: refresh, LIVE: LIVE, MOVED: MOVED, movedHref: movedHref, linkTo: linkTo, retarget: retarget, MEMBER_GROUPS: MEMBER_GROUPS, SIGNED_IN: SIGNED_IN, membersMenu: membersMenu, adoptDeveloperNav: adoptAndRedraw };
+  global.LabNav = { MENUS: MENUS, PATH: PATH, pages: pages, menuFor: menuFor, href: href, stepHref: stepHref, hereItem: hereItem, refresh: refresh, LIVE: LIVE, MOVED: MOVED, movedHref: movedHref, linkTo: linkTo, retarget: retarget, tagMemberLinks: tagMemberLinks, MEMBER_GROUPS: MEMBER_GROUPS, SIGNED_IN: SIGNED_IN, membersMenu: membersMenu, adoptDeveloperNav: adoptAndRedraw };
 })(window);
 
 // Member sign in (paul, 26 Nov 2026). Every "Member sign in" link points at the member site, which

@@ -116,6 +116,17 @@
     var shared = Object.keys(moved).filter(function (p) { return moved[p] === to; }).length > 1;
     return (!shared || e.path === 'select-jurisdiction.html' ? menuName(to) : null) || e.label;
   }
+  // Dead-end fix (paul 26 Dec "finish the small tasks"): the article's 8 county map files are bare pages, with no
+  // header, title or way back. Each Guides entry also opens the same map inside Housing costs by county, which has the
+  // site's header and a way back; the map file's own link stays, as nothing may be lost (Codex, HA #3497).
+  var MAP_VIEW = { co_county_construction_wages: '?m=wages&at=cc-map', co_county_fhfa_hpi_change_10y: '?m=hpi10&at=cc-map',
+    co_county_median_rent_latest: '?m=rent&at=cc-map', co_county_permits_per_capita: '?m=permits&at=cc-map', co_county_rent_burden_30_latest: '?m=burden&at=cc-map',
+    co_county_vacancy_latest: '?m=vacancy&at=cc-map', co_county_rent_change_10y_win: '?at=cc-win10', co_county_rent_change_15y_win: '?at=cc-win15' };
+  function inCountyView(e) {
+    var k = String(e.path || '').replace(/^.*\//, '').replace(/\.html$/, '');
+    return MAP_VIEW[k] == null ? e : Object.assign({}, e, { viewHref: '#/places/county-costs' + MAP_VIEW[k] });
+  }
+
   function item(e) {
     var shown = shownName(e);
     var link = e.href
@@ -124,7 +135,7 @@
     var note = e.status === 'alias' ? 'Forwards to ' + e.target + '.' : (e.note && e.note.split(' ').length > 3 ? e.note : NOTE_FIX[e.path] || e.note);
     var use = e.role === 'generated-place'
       ? '<a class="use-link" href="#/use?' + esc(String(new URLSearchParams({ kind: 'place-reference', geoid: e.geoid, label: e.label, href: e.href, from: location.hash || '#/' }))) + '">Save to a project</a>'
-      : '';
+      : e.viewHref ? '<a class="use-link" href="' + esc(e.viewHref) + '">Open in Housing costs by county \u2192</a>' : '';
     return '<li>' + link + '<span class="status status-' + esc(e.status) + '">' + esc(STATUS[e.status]) + '</span>' +
       (note ? '<p class="note"' + (e.noteTerms ? ' data-no-source="' + esc(e.noteTerms) + '"' : '') + '>' + esc(note) +
         // A description that states a figure names the figure's dated source (scripts/build-route-catalog.js).
@@ -231,7 +242,7 @@
     guides: function () {
       return hubHead('guides') +
         list(inHub('guides', function (e) { return e.role !== 'embedded-map'; })) +
-        '<h2>Maps from the Colorado housing costs article</h2>' + list(inHub('guides', function (e) { return e.role === 'embedded-map'; }));
+        '<h2>Maps from the Colorado housing costs article</h2>' + list(inHub('guides', function (e) { return e.role === 'embedded-map'; }).map(inCountyView));
     },
     data: function () { return hubHead('data') + list(inHub('data')); },
     assistance: function () { return hubHead('assistance') + list(inHub('assistance')); },

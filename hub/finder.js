@@ -440,7 +440,9 @@
       var moved = live && global.LabNav && global.LabNav.movedHref && global.LabNav.movedHref(live);
       if (moved) { href = moved; live = null; }
       return '<li class="rec-step rec-step-not_run"' + (shown || hub ? ' data-step="' + esc(st.key) + '"' : '') + '><span class="rec-step-name">' + esc(st.label) + '</span>' +
-        '<span class="rec-step-state">Not run</span>' +
+        // With nothing saved for this place, a step a visitor has opened is not "not run": it is just not saved (dead-end
+        // paths review, 25 Dec 2026: after walking steps 2 to 4 the page said all five were not run).
+        '<span class="rec-step-state">' + (shown || hub ? 'Not run' : 'Not saved') + '</span>' +
         '<a href="' + esc(href || live) + '">Open this step' + (live && /^https?:/.test(live) ? ' ↗' : '') + '</a></li>';
     }).join('');
     var meta = shown && saved.project._meta || {};
@@ -466,8 +468,10 @@
       '<p>The steps a project records for this place. Each answer above covers only the steps that are recorded.</p>' + away + missNote(g, sel) + pickers +
       '<ol class="rec-steps">' + steps + '</ol>' + from +
       (sel.mine.length ? '<p>Projects saved in this browser for this place:</p><ul class="route-list">' + sel.mine.map(function (p) { return '<li><a href="#/project/' + esc(p.projectId) + '">' + esc(p.name) + '</a></li>'; }).join('') + '</ul>'
-        : shown ? '' : '<p class="note">No project is saved in this browser for this place, so every step reads as not run.</p>') + '</section>';
+        : shown ? '' : '<p class="note">' + NOTHING_SAVED + '</p>') + '</section>';
   }
+
+  var NOTHING_SAVED = 'Nothing is saved for this place yet. The answers above come from public data. A step shows here once you save its result to a project.';
 
   // Every source the conclusions drew on, with its date, named as the rest of the lab names it.
   function figureSources(r, g) {
@@ -548,7 +552,11 @@
       '<div class="rec-cards">' + cards + '</div>' +
       recorded(r, g, sel, saved) + figureSources(r, g) +
       '<p class="metric-source">Assembled by the site’s recommendation contract from the HNA digest' + (c.digest.generated_from && c.digest.generated_from.ranking_index_generated_at ? ', built ' + esc(String(c.digest.generated_from.ranking_index_generated_at).slice(0, 10)) : '') + '. Transit: CDOT and transit agency stops, OEDIT zone status.</p>' +
-      T.next('Next', [{ href: '#/report?g=' + encodeURIComponent(g), label: 'Free report for ' + shortName(entry.label) }, { href: '#/deal-calculator?g=' + encodeURIComponent(g), label: 'Deal Calculator', secondary: true }, { href: '#/market?g=' + encodeURIComponent(g), label: 'Rental market check', secondary: true }]);
+      // The path's last step looks forward, not back to the steps above (dead-end paths review, 25 Dec 2026): the report to
+      // hand a council or funder, the funding deadlines, and who has been funded. The steps stay linked in the list above.
+      T.next('What to do now', [{ href: '#/report?g=' + encodeURIComponent(g), label: 'Free report for ' + shortName(entry.label) }, { href: '#/projects?at=deadlines', label: 'Funding deadlines', secondary: true }, { href: '#/deals', label: 'Who got funded', secondary: true }]) +
+      // To change an answer, the two steps it rests on, as before (nothing lost, Codex on HA #3497).
+      '<p class="note">To change the answer: <a href="#/market?g=' + esc(encodeURIComponent(g)) + '">Rental market check</a> · <a href="#/deal-calculator?g=' + esc(encodeURIComponent(g)) + '">Deal Calculator</a></p>';
   }
 
   Shell.views.finder = finder;
