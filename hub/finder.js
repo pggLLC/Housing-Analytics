@@ -370,8 +370,12 @@
     var mx = sh.mix, one = sh.oneLevel, homes = sh.project && sh.project.homes, n = function (x) { return Math.round(x).toLocaleString('en-US'); };
     var range = function (r) { return r && r.length === 2 ? pctOf(r[0]) + ' to ' + pctOf(r[1]) : null; };
     // A range spans two income counts, so it is quoted over both (Codex on HA #3510): HUD's count, then the Census's.
+    // Who was counted (Codex on HA #3510): an older-adult check counts householders 62+ in one- or two-person
+    // households, with any in-migration factor the reader set on top, so the quote says so.
+    var pop = snap.population || {}, older = pop.kind === 'older-adult', mig = older && pop.inMigrationPct > 0 ? pop.inMigrationPct : 0;
+    var hh = older ? 'renter households with a householder 62 or older, one or two people,' : 'renter households';
     var over = function (hud, census, ranged, at) {
-      var base = n(hud) + ' renter households who qualify ' + at;
+      var base = n(hud) + ' ' + hh + ' who qualify ' + at + (mig ? ', counted with the ' + mig + '% in-migration factor the reader set (an analyst\u2019s factor; CHFA accepts one only when comparable projects show it)' : '');
       return ranged && census != null ? base + ' by HUD CHAS 2019-2023, or ' + n(census) + ' by Census ACS 2020-2024 renter incomes' : base;
     };
     var out = { completedAt: a.attachedAt, savedForGeoid: snap.savedForGeoid || null, savedForName: snap.savedForName || null,
