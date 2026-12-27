@@ -156,8 +156,9 @@
       return 'L' + x(hist.length + i) + ',' + y(f.point);
     }).join(' ');
 
-    // Recent pace line
-    var paceLine = pace && pace.length ? 'M' + x(hist.length - 1) + ',' + y(hist[hist.length - 1][key]) + ' ' + pace.map(function (f, i) {
+    // Recent pace line: starts where the fitted line stands this quarter, not at the observed price, so it stays straight
+    var pace0 = pace && pace.length ? _pace(history.map(function (d) { return d[key]; }), 0) : null;
+    var paceLine = pace && pace.length && pace0 != null ? 'M' + x(hist.length - 1) + ',' + y(pace0) + ' ' + pace.map(function (f, i) {
       return 'L' + x(hist.length + i) + ',' + y(f.point);
     }).join(' ') : '';
     var lastPace = pace && pace.length ? pace[pace.length - 1] : null;

@@ -38,6 +38,10 @@ setTimeout(() => {
   ok(/data-score/.test(h) && /recent pace missed by \d+\.\d cents/.test(h) && /the forecast by \d+\.\d cents/.test(h), 'the score line names both misses');
   ok(/(The recent pace|The forecast) has tested better\./.test(h), 'says which tested better');
   ok(/Pace \$0\.\d\d/.test(h) && /Forecast \$0\.\d\d/.test(h), 'each horizon shows both');
+  const d = (h.match(/<path[^>]*data-line="pace"[^>]*>/) || [''])[0].match(/ d="([^"]+)"/) || (h.match(/<path[^>]*d="([^"]+)"[^>]*data-line="pace"/) || []);
+  const pts = String(d[1] || '').match(/-?\d+(\.\d+)?,-?\d+(\.\d+)?/g).map(q => q.split(',').map(Number));
+  const sl = (a, b) => (b[1] - a[1]) / (b[0] - a[0]);
+  ok(pts.length > 2 && pts.slice(2).every((q, i) => Math.abs(sl(pts[i], pts[i + 1]) - sl(pts[i + 1], q)) < 1e-6), 'pace line is straight from its first point');
   ok(!/it is not a forecast/.test(h) && !/Trend Extension/.test(h), 'old wording gone');
   console.log('equity forecast + pace: PASS (' + n + ' checks)');
 }, 50);
