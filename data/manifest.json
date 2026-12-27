@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-27T01:03:00.685945Z",
+  "generated": "2026-12-27T02:57:53.701082Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 1029704
+      "bytes": 1030068
     },
     "data/_qa-status.json": {
       "featureCount": 0,
@@ -5841,6 +5841,11 @@
       "placeholder": false,
       "bytes": 34398
     },
+    "data/hna/sdo-muni-households.json": {
+      "featureCount": 0,
+      "placeholder": false,
+      "bytes": 126128
+    },
     "data/hna/second-homes-str.json": {
       "featureCount": 0,
       "placeholder": false,
@@ -10049,7 +10054,7 @@
     "data/provenance/hna-scenario-builder.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 4245
+      "bytes": 4528
     },
     "data/provenance/housing-needs-assessment.json": {
       "featureCount": 0,

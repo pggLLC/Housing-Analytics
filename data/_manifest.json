@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generated_at": "2026-12-27T01:02:57.912Z",
+    "generated_at": "2026-12-27T02:57:50.302Z",
     "root": "data/",
-    "file_count": 2039,
-    "total_size_bytes": 253585610,
+    "file_count": 2040,
+    "total_size_bytes": 253712021,
     "kinds": {
-      "json": 1990,
+      "json": 1991,
       "geojson": 35,
       "csv": 14
     }
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-27T01:02:54.479Z",
+      "mtime": "2026-12-27T02:57:46.758Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -26421,6 +26421,21 @@
       "primary_array_first_keys": null
     },
     {
+      "path": "hna/sdo-muni-households.json",
+      "kind": "json",
+      "size_bytes": 126128,
+      "mtime": "2026-12-27T02:56:14.378Z",
+      "shape": "object",
+      "keys": [
+        "meta",
+        "towns"
+      ],
+      "key_count": 2,
+      "primary_array_key": null,
+      "primary_array_length": null,
+      "primary_array_first_keys": null
+    },
+    {
       "path": "hna/second-homes-str.json",
       "kind": "json",
       "size_bytes": 264011,
@@ -39862,7 +39877,7 @@
       "path": "paper/figures.json",
       "kind": "json",
       "size_bytes": 16275,
-      "mtime": "2026-12-27T01:02:56.031Z",
+      "mtime": "2026-12-27T02:57:48.457Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39886,7 +39901,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-27T01:02:55.691Z",
+      "mtime": "2026-12-27T02:57:48.045Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
@@ -43626,8 +43641,8 @@
     {
       "path": "provenance/hna-scenario-builder.json",
       "kind": "json",
-      "size_bytes": 4245,
-      "mtime": "2026-10-20T22:40:06.816Z",
+      "size_bytes": 4528,
+      "mtime": "2026-12-27T02:56:14.859Z",
       "shape": "object",
       "keys": [
         "_comment",

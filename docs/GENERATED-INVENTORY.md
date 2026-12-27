@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-27T01:02:26.625Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-27T02:57:17.918Z. Do not edit by hand.
 
 ---
 
@@ -72,7 +72,7 @@
 | `market-analysis.html` | Full market study | COHO Analytics | 9.5 KB |
 | `market-intelligence.html` | Colorado Deep Dive | COHO Analytics | 1.1 KB |
 | `member-sign-in.html` | Member sign in | COHO Analytics | 9.9 KB |
-| `methods.html` | Computational Methods | COHO Analytics | 54.3 KB |
+| `methods.html` | Computational Methods | COHO Analytics | 56.3 KB |
 | `og-card.html` | Share card — COHO Analytics | 2.1 KB |
 | `opportunities-hub.html` | Opportunities · COHO Analytics | 12.3 KB |
 | `pipeline.html` | How Affordable Housing Gets Built in Colorado | COHO Analytics | 2.2 KB |
@@ -99,7 +99,7 @@
 
 ## Data Files (`data/**/*.json`)
 
-1991 JSON files found.
+1992 JSON files found.
 
 | File | Size | Valid JSON | Notes |
 |------|------|-----------|-------|
@@ -1261,6 +1261,7 @@
 | `data/hna/scenarios/high-growth.json` | 1.3 KB | ✅ | — |
 | `data/hna/scenarios/low-growth.json` | 1.3 KB | ✅ | — |
 | `data/hna/sdo-household-check.json` | 33.6 KB | ✅ | — |
+| `data/hna/sdo-muni-households.json` | 123.2 KB | ✅ | — |
 | `data/hna/second-homes-str.json` | 257.8 KB | ✅ | — |
 | `data/hna/source/acs_b08202.json` | 423.0 KB | ✅ | — |
 | `data/hna/source/census2020_tenure.json` | 55.0 KB | ✅ | — |
@@ -2078,7 +2079,7 @@
 | `data/polymarket-history.json` | 302.9 KB | ✅ | — |
 | `data/processed/rent_burden_crosscheck.json` | 648.2 KB | ✅ | — |
 | `data/provenance/deal-calculator.json` | 3.0 KB | ✅ | — |
-| `data/provenance/hna-scenario-builder.json` | 4.1 KB | ✅ | — |
+| `data/provenance/hna-scenario-builder.json` | 4.4 KB | ✅ | — |
 | `data/provenance/housing-needs-assessment.json` | 5.8 KB | ✅ | — |
 | `data/provenance/market-analysis.json` | 2.3 KB | ✅ | — |
 | `data/qct-colorado.json` | 436.2 KB | ✅ | 224 features |
@@ -2099,7 +2100,7 @@
 
 ## Test Files
 
-832 test files found.
+833 test files found.
 
 | File | Size |
 |------|------|
@@ -2500,7 +2501,7 @@
 | `test/housing-scorecard-evidence.test.mjs` | 4.3 KB |
 | `test/housing-type-need-family.test.js` | 4.0 KB |
 | `test/housing-type-need-middle-income.test.js` | 6.0 KB |
-| `test/hub-data-files-ship.test.mjs` | 5.1 KB |
+| `test/hub-data-files-ship.test.mjs` | 5.7 KB |
 | `test/hud-designation-year.test.js` | 5.7 KB |
 | `test/hud-egis.test.js` | 24.1 KB |
 | `test/hud-fetch-hardening.test.py` | 2.8 KB |
@@ -2566,6 +2567,7 @@
 | `test/metric-trust-map-metadata.test.js` | 1.7 KB |
 | `test/metric-truth-crosssurface.test.js` | 8.5 KB |
 | `test/mi-supply-co-vs-national.test.js` | 3.9 KB |
+| `test/migration-record.test.mjs` | 3.3 KB |
 | `test/minify-scripts.test.mjs` | 3.0 KB |
 | `test/mix-check-recommenders.test.mjs` | 16.4 KB |
 | `test/mix-check.test.mjs` | 9.8 KB |
@@ -2607,7 +2609,7 @@
 | `test/paper-names-its-author.test.mjs` | 6.2 KB |
 | `test/paper-typed-facts.test.mjs` | 12.6 KB |
 | `test/parcel-source-honesty.test.js` | 5.4 KB |
-| `test/past-migration-option.test.js` | 18.8 KB |
+| `test/past-migration-option.test.js` | 18.9 KB |
 | `test/pbv-by-pha.test.mjs` | 2.4 KB |
 | `test/perf-deep-dive-lazy-tract.test.js` | 1.1 KB |
 | `test/permit-declared-value.test.mjs` | 5.9 KB |
@@ -2718,7 +2720,7 @@
 | `test/run-ci-suite.test.mjs` | 6.2 KB |
 | `test/runtime-contrast-scanner-errors.test.mjs` | 7.7 KB |
 | `test/runtime-contrast-scanner-fixtures.test.mjs` | 8.1 KB |
-| `test/scenario-baseline-reproduces-sdo.test.js` | 12.8 KB |
+| `test/scenario-baseline-reproduces-sdo.test.js` | 13.0 KB |
 | `test/scenario-builder-loaded-geography.test.js` | 11.8 KB |
 | `test/scenario-presets-shared.test.js` | 6.0 KB |
 | `test/sdo-household-check.test.js` | 4.3 KB |
