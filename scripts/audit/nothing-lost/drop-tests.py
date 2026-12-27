@@ -30,7 +30,7 @@ def mutate(route, pred, how='del', widths=(390, 1280), nth=0):
         elif how == 'blank': its[i]['name'] = ''
         elif how == 'tag': its[i]['name'] = its[i]['name'] + ' (members)'
         elif how == 'tag-dest': its[i]['name'] = its[i]['name'] + ' (members)'; its[i]['dest'] = 'deal-hub.html#/somewhere-else'
-        elif how == 'long-rename': its[i]['name'] = its[i]['name'] + ' and three more words here'
+        elif how == 'long-rename': its[i]['name'] = 'see also the three more words here ' + its[i]['name']  # in front, so a name cut at 80 letters changes too
         elif how in ('fold-text', 'fold-gone'):  # the fold goes; with fold-text its words stay on the page as plain text
             body = its[i].get('body') or []; del its[i]
             if how == 'fold-text': C[k]['ph'] = list(C[k].get('ph') or []) + body
@@ -116,20 +116,25 @@ plant_body(PL)
 for name, how, pred, fail in FT:
     C, hit = mutate(PL, pred, how)
     if not hit: print('SKIP ', name, '(no target in this inventory)'); continue
+    if how == 'long-rename' and not any(score(B, C)[2]) and all(nm(x.get('name')) == nm(hit.get('name')) for k in views(PL) for x in C[k]['items'] if x.get('dest') == hit.get('dest') and x['kind'] == 'link'):
+        print('FAIL ', name, '(the rename did not change the name the score compares)'); res.append(False); continue
     res.append(run(name, C, hit, expect_fail=fail))
 # allow.tsv rules: a line needs a code, a reference and its PR; a retirement must cite a Methods section 16 row
 import tempfile
-def allow_case(name, line, expect_errors):
-    d = tempfile.mkdtemp(); a, m = os.path.join(d, 'allow.tsv'), os.path.join(d, 'methods.html')
+def allow_case(name, line, expect_errors, register=('m-retired-kept-2026-12',)):
+    d = tempfile.mkdtemp(); a, m, r = (os.path.join(d, x) for x in ('allow.tsv', 'methods.html', 'register.json'))
     with open(a, 'w') as f: f.write(line + '\n')
-    with open(m, 'w') as f: f.write('<section id="m-retired"><p id="m-retired-kept-2026-12">x</p></section>')
-    errs = check_allow(a, m, pr='77'); ok = bool(errs) == expect_errors
+    with open(m, 'w') as f: f.write('<section id="m-retired"><p id="m-retired-kept-2026-12">x</p><p id="m-retired-unlisted-2026-12">y</p></section>')
+    with open(r, 'w') as f: json.dump({'methods': [{'methods_anchor': '#' + x} for x in register]}, f)
+    errs = check_allow(a, m, pr='77', register=r); ok = bool(errs) == expect_errors
     print(f"{'PASS' if ok else 'FAIL'}  {name:40} -> {errs[0] if errs else 'accepted'}"); res.append(ok)
 allow_case('T45 allow line with no code', '*\tlink\tsome link', True)
 allow_case('T46 allow line with an unknown code', '*\tlink\tsome link\tcleanup\ttidier\t77', True)
 allow_case('T47 retirement not in Methods', '*\tlink\tsome link\tretired\t#m-retired-missing-2026-12\t77', True)
 allow_case('T48 retirement that cites no Methods row', '*\tlink\tsome link\tretired\tbacktest\t77', True)
 allow_case('T49 retirement with its Methods row', '*\tlink\tsome link\tretired\t#m-retired-kept-2026-12\t77', False)
+allow_case('T51 retirement in Methods, not in the register', '*\tlink\tsome link\tretired\t#m-retired-unlisted-2026-12\t77', True)
+allow_case('T52 retired line of an older PR', '*\tlink\tsome link\tretired\t#m-retired-gone-2026-11\t12', False)
 allow_case('T50 move with where it went', '*\tlink\tsome link\tmoved\tnow on the step page\t77', False)
 def state_drop(route, state):
     ks = [k for k in B if k.startswith(route + '|') and k.endswith('|' + state)]; C = shallow(ks)

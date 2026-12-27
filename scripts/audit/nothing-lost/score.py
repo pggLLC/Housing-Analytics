@@ -119,11 +119,15 @@ def lost_fold_kept_as_text(bv, cv, s, short):
     on the head view (as plain text, or inside another fold when the fold sat inside one) at least as often as on the
     base view. Moving the words keeps the count; dropping them lowers it, so a fold dropped with its words still fails."""
     extra = text_blocks(cv); extra.subtract(text_blocks(bv))
+    # Pair the folds that are still there first (same signature, same body), so a fold that stayed cannot excuse a
+    # different one that went: only the base folds left unpaired are judged.
+    kept = collections.Counter(tuple(it.get('body') or []) for it in cv['items'] if it['kind'] == 'fold' and sig('', it) == s)
     k = 0
     for it in bv['items']:
         if k >= short: break
         if it['kind'] != 'fold' or sig('', it) != s: continue
-        body = it.get('body') or []
+        body = tuple(it.get('body') or [])
+        if kept[body] > 0: kept[body] -= 1; continue
         if body and all(extra[h] >= 0 for h in body): k += 1
     return k
 def tagged(base, head):
@@ -132,10 +136,11 @@ def tagged(base, head):
     short = lambda t: 0 < len(t.strip()) <= 14 and len(t.split()) <= 2
     if head.startswith(base + ' ') and short(head[len(base):]): return True
     if head.endswith(' ' + base) and short(head[:-len(base)]): return True
-    if len(base) == 80:
+    # Only when both names were cut at 80 letters: then what follows the tag is exactly the start of the base name.
+    if len(base) == 80 and len(head) >= 79:
         for w in (1, 2):
             parts = head.split(' ', w)
-            if len(parts) > w and short(' '.join(parts[:w])) and len(parts[w]) >= 60 and base.startswith(parts[w].rsplit(' ', 1)[0]): return True
+            if len(parts) > w and short(' '.join(parts[:w])) and len(parts[w]) >= 60 and base.startswith(parts[w]): return True
     return False
 def score(B, C, allow=set(), forms=None):
     """forms, if a list, receives the items that passed as a change of form: a fold whose words now stand as plain text,
