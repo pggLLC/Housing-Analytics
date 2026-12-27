@@ -310,6 +310,7 @@
     "test:tax-credit-insights-data": "node test/tax-credit-insights-data.test.js",
     "test:tax-credit-equity-markets": "node test/tax-credit-equity-markets.test.js",
     "test:equity-pricing-drivers": "node test/equity-pricing-drivers.test.js",
+    "test:equity-forecast-pace": "node test/equity-forecast-pace.test.js",
     "test:colorado-equity-pricing-factors": "node test/colorado-equity-pricing-factors.test.js",
     "test:homeownership-programs": "node test/homeownership-programs.test.js",
     "test:legislative-tracker": "node test/test_legislative_tracker.js",

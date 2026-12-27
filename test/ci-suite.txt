@@ -169,6 +169,7 @@ test:tax-credit-insights-data
 test:colorado-equity-pricing-factors
 test:tax-credit-equity-markets
 test:equity-pricing-drivers
+test:equity-forecast-pace
 test:homeownership-programs
 test:legislative-tracker
 test:foreclosure-performance

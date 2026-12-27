@@ -1,0 +1,43 @@
+// The Deal Calculator's tax credit price panel shows the ARIMA forecast AND the recent pace (an 8-quarter straight
+// line), each with its score from a rolling backtest on the same quarterly series (paul, 27 Dec 2026). Checks the
+// pace arithmetic, that the score is the backtest it claims, and that the panel draws both lines with the score.
+const assert = require('assert'), fs = require('fs'), path = require('path'), vm = require('vm');
+const ROOT = path.resolve(__dirname, '..');
+const hist = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/market/lihtc-equity-pricing-history.json'), 'utf8')).quarterly;
+const { EconometricForecaster } = require(path.join(ROOT, 'js/forecasting.js'));
+const mount = { id: 'dcEquityForecast', innerHTML: '', clientWidth: 560 };
+const anchor = { parentNode: { insertBefore() {} }, nextSibling: null };
+const win = { EconometricForecaster: new EconometricForecaster(), fetch: () => Promise.resolve({ ok: true, json: () => Promise.resolve({ quarterly: hist }) }) };
+win.window = win;
+const doc = { readyState: 'complete', addEventListener() {}, createElement: () => mount,
+  getElementById: id => id === 'dcEquityForecast' ? mount : id === 'dc-su-table' ? { parentElement: anchor } : id === 'dc-rate-4' ? { checked: false } : null };
+vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'js/components/equity-forecast-panel.js'), 'utf8'),
+  Object.assign(win, { document: doc, setTimeout: () => 0, console, Math, Promise, isFinite }));
+const P = win.EquityForecastPanel;
+let n = 0; const ok = (c, m) => { assert.ok(c, m); n++; };
+
+const line = [0.9, 0.89, 0.88, 0.87, 0.86, 0.85, 0.84, 0.83];
+ok(Math.abs(P._pace(line, 4) - 0.79) < 1e-9, 'a straight line extends straight: ' + P._pace(line, 4));
+ok(Math.abs(P._pace([0.5, 0.5].concat(line), 1) - 0.82) < 1e-9, 'only the last 8 quarters count');
+
+for (const key of ['nine', 'four']) {
+  const s = P._score(hist, key), v = hist.map(d => d[key]);
+  let f = 0, p = 0, k = 0;
+  for (let t = 8; t <= v.length - 4; t++) {
+    const pre = v.slice(0, t), a = v[t + 3];
+    f += Math.abs(win.EconometricForecaster.forecastPricing(pre.map(x => ({ nine: x })), 8)[3].point - a);
+    p += Math.abs(P._pace(pre, 4) - a); k++;
+  }
+  ok(s && s.n === k && Math.abs(s.forecast - f / k * 100) < 1e-9 && Math.abs(s.pace - p / k * 100) < 1e-9, key + ' score is the backtest: ' + JSON.stringify(s));
+}
+
+P.render();
+setTimeout(() => {
+  const h = mount.innerHTML;
+  ok(/data-line="pace"/.test(h) && /data-line="forecast"/.test(h), 'both lines drawn');
+  ok(/data-score/.test(h) && /recent pace missed by \d+\.\d cents/.test(h) && /the forecast by \d+\.\d cents/.test(h), 'the score line names both misses');
+  ok(/(The recent pace|The forecast) has tested better\./.test(h), 'says which tested better');
+  ok(/Pace \$0\.\d\d/.test(h) && /Forecast \$0\.\d\d/.test(h), 'each horizon shows both');
+  ok(!/it is not a forecast/.test(h) && !/Trend Extension/.test(h), 'old wording gone');
+  console.log('equity forecast + pace: PASS (' + n + ' checks)');
+}, 50);
