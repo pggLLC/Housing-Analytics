@@ -134,6 +134,17 @@
     return opts.o;
   }
 
+  // The homes at each band from the saved market area's project (its shown block), or null when it has none, it is out
+  // of date, or a level falls outside 30-60% AMI.
+  function marketProject(p, s) {
+    var a = p.attachments.filter(function (x) { return x.scenarioId === s.scenarioId && x.kind === 'market-snapshot' && x.state !== 'replaced'; })[0];
+    var pj = a && a.state !== 'stale' && a.snapshot && a.snapshot.shown && a.snapshot.shown.project;
+    if (!pj || pj.population === 'older-adult') return null;
+    var bands = {}, n = 0, ok = true;
+    if (pj.mix) Object.keys(pj.mix).forEach(function (t) { var x = Math.round(+pj.mix[t]) || 0; if (x <= 0) return; if (BANDS.indexOf(+t) < 0) ok = false; bands[+t] = x; n += x; });
+    else if (BANDS.indexOf(+pj.tier) > -1) { bands[+pj.tier] = Math.round(+pj.homes) || 0; n = bands[+pj.tier]; } else ok = false;
+    return ok && n >= 1 && n <= 1000 ? { bands: bands, homes: n } : null;
+  }
   function savedArea(p, s) {
     var a = p.attachments.filter(function (x) { return x.scenarioId === s.scenarioId && x.kind === 'market-snapshot' && x.state !== 'replaced'; })[0];
     if (!a) return null;
@@ -362,6 +373,10 @@
     var custom = dr.bands && BANDS.some(function (b) { return dr.bands[b] !== '' && dr.bands[b] != null; });
     var setBands = {};
     if (custom) BANDS.forEach(function (b) { setBands[b] = Math.max(0, Math.round(Number(dr.bands[b]) || 0)); });
+    // Until the user types a size here, the homes and levels the saved market check ran on (paul, 27 Dec 2026, "build
+    // the handoff fixes"), when they fall in these bands; otherwise the typical size, as before.
+    var fromMk = !custom && !dr.homes ? marketProject(p, s) : null;
+    if (fromMk) { custom = true; BANDS.forEach(function (b) { setBands[b] = fromMk.bands[b] || 0; }); }
     var homes = custom ? sum(setBands) : Math.max(1, Math.min(1000, Math.round(Number(dr.homes)) || size.homes));
 
     // Market area: the user picks among the areas this page can count (a saved market check's area, the tracts
@@ -420,7 +435,7 @@
       // No renter in the area qualifies for any band (a small place whose tracts the CHFA count finds empty): there
       // is no mix to propose, so the panel says so and offers no button.
       noPool: !(poolAll > 0),
-      size: size, homes: homes, custom: custom, byBand: byBand, capture: capture, bySize: bySize, cells: cells, bedroomsFrom: br, brNote: brNote || '',
+      size: size, homes: homes, custom: custom, fromMarket: !!fromMk, byBand: byBand, capture: capture, bySize: bySize, cells: cells, bedroomsFrom: br, brNote: brNote || '',
       at: at, rent: rent, tooBig: tooBig, fit: fit, ua: ua, cost: cost, wantCost: !!dr.cost && !!cost,
       vacancy: vacRule && isFinite(vacRule.rate) ? vacRule.rate : 0.07, vacSrc: vacSrc, vacWhere: vacRule && vacRule.location,
       chfa: d.chfa.meta, hud: d.hud.meta, lihtcAt: d.lihtc.fetchedAt, bedroomsMeta: f.bedrooms.meta, ptMeta: f.placeTracts.meta
@@ -491,7 +506,7 @@
         '<td class="num"><input id="' + fid(at, 'b' + b) + '" name="b' + b + '" type="number" min="0" max="1000" step="1" inputmode="numeric" value="' + esc(String(v)) + '" aria-label="Homes at ' + b + '% of area median income"></td>' +
         '<td class="num">' + mark + '</td></tr>';
     }).join('');
-    var sizeWhy = r.size.where ? r.size.homes + ' is the middle size of the ' + r.size.count + ' new tax credit buildings awarded in ' + esc(r.size.where) + ' since ' + SINCE + ' (CHFA property list, read ' + esc(String(r.lihtcAt || '').slice(0, 10)) + ').' : '60 is a starting size; no list of local buildings was found.';
+    var sizeWhy = r.fromMarket ? r.homes + ' homes, at the levels your saved market check ran on.' : r.size.where ? r.size.homes + ' is the middle size of the ' + r.size.count + ' new tax credit buildings awarded in ' + esc(r.size.where) + ' since ' + SINCE + ' (CHFA property list, read ' + esc(String(r.lihtcAt || '').slice(0, 10)) + ').' : '60 is a starting size; no list of local buildings was found.';
 
     var rentRows = SIZES.filter(function (k) { return r.bySize[k] > 0; }).map(function (k) {
       return '<tr><th scope="row">' + esc(SHORT[k]) + ' (' + r.bySize[k] + ')</th>' + BANDS.map(function (b) {
@@ -530,7 +545,7 @@
       '<label class="field"><span>Homes in the project</span><input id="' + fid(at, 'homes') + '" name="homes" type="number" min="1" max="1000" step="1" inputmode="numeric" value="' + r.homes + '"></label>' +
       '<p class="note">' + sizeWhy + '</p>' +
       '<div class="table-scroll"><table class="start-table" data-no-sort><caption>Who the homes are for (share = homes \u00f7 renters who qualify; needed = the renters a ' + pct(GOOD) + ' share takes)</caption><thead><tr><th scope="col">Band</th><th scope="col" class="num">Renters who qualify</th><th scope="col" class="num">Needed</th><th scope="col" class="num">Homes</th><th scope="col" class="num">Share</th></tr></thead><tbody>' + bandRows + '</tbody></table></div>' +
-      '<p class="note">' + (r.custom ? 'You set the homes in each band. Change the total to spread them by renters again. ' : 'Homes are spread in proportion to the renters who qualify for each band, so each band takes about the same share of its renters. ') +
+      '<p class="note">' + (r.fromMarket ? 'The homes and levels your saved market check ran on. Change the total to spread them by renters instead. ' : r.custom ? 'You set the homes in each band. Change the total to spread them by renters again. ' : 'Homes are spread in proportion to the renters who qualify for each band, so each band takes about the same share of its renters. ') +
       'A household can qualify for more than one band, so the counts overlap. Counted the CHFA market-study way by the site’s own engine (HUD CHAS 2019–2023, Census ACS 2020–2024).</p>' +
       captureWarning(chk, r.area.label, r.at) +
       (r.tooBig.length ? '<p class="callout">Too many homes for this market area: no lower band has room for the ' + r.tooBig.map(function (b) { return b + '%'; }).join(' and ') + ' band’s homes. About ' + num(r.fit) + ' homes would keep every band at 10% or less of its renters.</p>' : '') +

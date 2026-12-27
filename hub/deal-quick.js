@@ -718,11 +718,23 @@
     try {
       var o = JSON.parse(global.sessionStorage.getItem(MARKET_KEY) || 'null');
       if (!o || o.v !== 1 || o.g !== g || o.undone) return null;
-      var u = Math.round(+o.u), t = +o.t;
-      return u >= 1 && u <= 1000 && TIERS.indexOf(t) > -1 ? { g: o.g, u: u, t: t, at: Number(o.at) || 0 } : null;
+      var u = Math.round(+o.u), t = +o.t, mx = null;
+      // A mix from the market check (homes at each of 30-60% AMI); a mix that is not whole numbers there is not used.
+      if (o.mx && typeof o.mx === 'object') {
+        mx = {}; var n = 0, top = 0;
+        [30, 40, 50, 60].forEach(function (k) { var x = Math.round(+o.mx[k]) || 0; if (x < 0) x = 0; mx[k] = x; n += x; if (x > 0) top = k; });
+        if (n < 1 || n > 1000) return null;
+        u = n; t = top;
+      }
+      return u >= 1 && u <= 1000 && TIERS.indexOf(t) > -1 ? { g: o.g, u: u, t: t, mx: mx, at: Number(o.at) || 0 } : null;
     } catch (e) { return null; }
   }
-  function mixOf(m) { var o = {}; TIERS.forEach(function (t) { o[t] = t === m.t ? m.u : 0; }); return o; }
+  function mixOf(m) { var o = {}; TIERS.forEach(function (t) { o[t] = m.mx ? (m.mx[t] || 0) : t === m.t ? m.u : 0; }); return o; }
+  function marketWords(m) {
+    if (!m.mx) return String(m.u) + ' homes at ' + m.t + '% AMI';
+    var on = [30, 40, 50, 60].filter(function (t) { return m.mx[t] > 0; });
+    return on.length === 1 ? String(m.u) + ' homes at ' + on[0] + '% AMI' : on.map(function (t) { return m.mx[t] + ' at ' + t + '%'; }).join(', ') + ' AMI (' + m.u + ' homes)';
+  }
   function sameMix(a) { return TIERS.every(function (t) { return (q.tiers[t] || 0) === (a[t] || 0); }); }
   function fromMarket() {
     var g = pagePlace();
@@ -922,9 +934,44 @@
 
   var live = '';
   // The last estimate's answer, for the page top (redesign, 22 Dec 2026): set each time the result is worked out.
-  var lastLead = null, NEXT_SLOT = '<!--quick-next-->';
+  var lastLead = null, lastRun = null, saved = null, NEXT_SLOT = '<!--quick-next-->';
+  // Save to a project (paul, 27 Dec 2026, "build the handoff fixes"): the estimate as shown goes to a project for this
+  // place, so the Recommendation can quote it as a quick estimate. A full Financials run, when a project has one, wins.
+  function saveBlock() {
+    var P = global.LabProjects, g = pagePlace();
+    if (!P || !g || !lastRun || kind === 'sale') return '';
+    // "Saved" only while the estimate on screen is the one stored: any change (a box, the undo, a price reset) shows the form again.
+    if (saved && saved.g === g && saved.sig === JSON.stringify(lastRun)) return '<div class="callout quick-saved" role="status"><p>' + (P.isTemporary && P.isTemporary(saved.pid)
+      // The store keeps it in memory when this browser stores nothing (Codex on HA #3510): say so, as the project page does.
+      ? '<strong>Kept in ' + esc(saved.name) + ' for this visit only</strong>, because this browser is not storing data. Download the deal file from the project to keep it.'
+      : '<strong>Saved to ' + esc(saved.name) + '.</strong>') + ' The Recommendation quotes it as a quick estimate.</p>' +
+      '<p><a href="#/project/' + esc(saved.pid) + '">Open the project</a> · <a href="#/recommendation?g=' + esc(g) + '&p=' + esc(saved.pid) + '&s=' + esc(saved.sid) + '">Recommendation</a></p></div>';
+    var mine = P.list().filter(function (x) { return x.jurisdiction && String(x.jurisdiction.geoid) === g; });
+    var Pl = global.LabPlaces, here = Pl && Pl.entryFor && Pl.entryFor(g) ? Pl.entryFor(g).label : g;
+    return '<form class="stack quick-save" data-quick-save="' + esc(g) + '"><fieldset><legend>Save this estimate to a project</legend>' +
+      mine.map(function (x, i) { return '<label><input type="radio" name="qs-target" value="' + esc(x.projectId) + '"' + (i === 0 ? ' checked' : '') + '> ' + esc(x.name) + '</label>'; }).join('') +
+      '<label><input type="radio" name="qs-target" value="new"' + (mine.length ? '' : ' checked') + '> A new project for ' + esc(here) + '</label>' +
+      '<label class="field">Name of a new project <input type="text" name="qs-name" maxlength="80" value="' + esc(here + ' estimate') + '"></label></fieldset>' +
+      '<p class="note">What is stored: the homes at each income limit, the county, the credit and its year, and the funding gap, credits and first mortgage as shown here.</p>' +
+      '<button type="submit">Save to a project</button></form>';
+  }
+  function saveRun(form) {
+    var P = global.LabProjects, g = form.getAttribute('data-quick-save'), fd = new FormData(form), t = String(fd.get('qs-target') || ''), r = lastRun;
+    if (!P || !r || !g) return;
+    var Pl = global.LabPlaces, here = Pl && Pl.entryFor && Pl.entryFor(g) ? Pl.entryFor(g).label : g, p;
+    if (t === 'new') p = P.create({ name: String(fd.get('qs-name') || '').trim() || here + ' estimate', kind: 'development', jurisdiction: { geoid: g, name: here } });
+    else p = P.get(t);
+    if (!p || !p.scenarios || !p.scenarios.length) return;
+    var sid = p.scenarios[0].scenarioId;
+    P.attach(p.projectId, sid, { kind: 'quick-estimate', label: 'Quick estimate: gap ' + money(r.gap) + ', ' + r.units + ' homes',
+      snapshot: { outputs: { gap: r.gap, annualCredits: r.annualCredits, firstMortgage: r.mortgage, equity: r.equity, tdc: r.tdc }, homes: r.units, tiers: r.tiers,
+        county: r.county, countyName: r.countyName, credit: r.credit, year: r.year, savedForGeoid: g, savedForName: here, fullCalculator: r.full,
+        engine: 'DealEngine.computeDeal, as the quick estimate runs it (site/deal-quick.js)' },
+      origin: { route: '#/deal-calculator?g=' + g } });
+    saved = { g: g, pid: p.projectId, sid: sid, name: p.name, sig: JSON.stringify(r) };
+  }
   function results(units) {
-    lastLead = null;
+    lastLead = null; lastRun = null; // an estimate that stops (no county, no homes, a land cost it cannot use) offers nothing to save
     // Where the estimate will be, a card that says what it waits for and goes to the county box (paul, 26 Nov 2026).
     if (!q.county) return '<div class="quick-prompt sp-empty"><p class="sp-empty-t">Pick a county to see the estimate</p><p>The county sets the rent and income limits, so the tax credits, loan and gap wait for it. Your other entries are kept.</p><button type="button" class="button-link" data-to-picker="1">Pick a county \u2191</button></div>';
     if (!(units > 0)) return '<p class="note quick-prompt">Add homes at one or more income limits.</p>';
@@ -938,6 +985,9 @@
     var soft = (r.totalLoanPrincipal || 0) + (r.totalGrant || 0);
     tdcNow = r.tdc;
     if (known(r.gap) && units > 0) lastLead = { gap: r.gap, perHome: r.gap / units, units: units, county: countyName(q.county), credit: q.credit };
+    // What "Save to a project" keeps: the engine's own figures as shown, never worked out again.
+    lastRun = known(r.gap) && units > 0 ? { gap: r.gap, annualCredits: r.annualCredits, mortgage: r.mortgage, equity: r.equity, tdc: r.tdc, units: units,
+      tiers: JSON.parse(JSON.stringify(q.tiers)), county: q.county, countyName: countyName(q.county), credit: q.credit, year: q.year, full: fullTool((global.LAB_LIVE != null ? global.LAB_LIVE : 'https://cohoanalytics.com/') + 'deal-calculator.html') } : null;
     var gapExtra = known(r.gap) ? (r.gap > 0 ? esc(money(r.gap / units)) + ' a home, ' + Math.round(r.gap / r.tdc * 100) + '% of the cost.' : r.gap < 0 ? 'Sources run ' + esc(money(-r.gap)) + ' above the cost.' : 'Sources cover the cost.') : '';
     var cards = card('annualCredits', 'Annual federal credit', r.annualCredits, why('annualCredits'), boostLine(r)) +
       card('equity', 'Federal credit equity', r.equity, why('equity'), 'At $' + Number(r.equityPrice).toFixed(2) + ' a credit dollar.') +
@@ -1220,20 +1270,27 @@
       grp('Homes by income') + '<fieldset class="quick-tiers"><legend>Homes by income limit (% of area median income)</legend><div class="tier-grid">' + TIERS.map(function (t) {
         return '<label class="field">' + t + '%<input name="quick:tier:' + t + '" type="number" min="0" step="1" inputmode="numeric" value="' + esc(String(q.tiers[t] || 0)) + '"></label>';
       }).join('') + '</div><p class="note">' + units + ' homes in all.' + (TIERS.every(function (t) { return (q.tiers[t] || 0) === START.tiers[t]; }) ? ' Starting mix, not yours: 15 homes at each of 30, 40, 50 and 60%.' : '') + '</p>' +
-      (mk ? '<p class="callout quick-from-market" data-from-market="' + esc(mk.g) + '"><strong>From your market check:</strong> ' + esc(String(mk.u)) + ' homes at ' + mk.t + '% AMI, as you set them under Capture rate. <button type="button" class="linklike" data-quick-undo-market="1">Use the starting mix instead</button></p>' : '') +
+      (mk ? '<p class="callout quick-from-market" data-from-market="' + esc(mk.g) + '"><strong>From your market check:</strong> ' + esc(marketWords(mk)) + ', as you set them under Capture rate. <button type="button" class="linklike" data-quick-undo-market="1">Use the starting mix instead</button></p>' : '') +
       (TIERS.every(function (t) { return (q.tiers[t] || 0) === START.tiers[t]; }) ? '<details class="quick-help" data-quick-fold="tiers-why"' + (folds['tiers-why'] ? ' open' : '') + '><summary>Why this mix?</summary><p>An even example that meets the federal test every tax credit rental must pass: here every home is at 60% of area median income or less, more than the 40% the usual election requires. The 60 homes match the full Deal Calculator’s starting count. Replace the mix with your plan.</p><p class="quick-help-src">Source: <a href="' + IRC + '">26 U.S.C. 42(g)(1)</a>.</p></details>' : '') +
       help('tiers', 'How many homes rent at each income limit, as a percent of the area’s median income. A home at 60% can only go to a household earning 60% or less, and its rent, with utilities, is capped at 30% of that income. Under the usual election at least 40% of the homes must be at 60% or less.',
         '<a href="' + IRC + '">26 U.S.C. 42(g)(1) and 42(g)(2)(A)</a>.') + '</fieldset>' +
       (q.county ? grp('Size, rents and running costs') + basicFields(units) + grp('Fine-tune (optional)', 'quick-grp-opt') + foldedExtras(units) + termsField() : '') + '</form>' +
       '<div class="quick-res"><p class="quick-res-head">Your result</p>' + (function () {
         var nx = nextLink('button-link', 'Next: full pro forma, every line →') ? '<p class="quick-res-next">' + nextLink('button-link', 'Next: full pro forma, every line →') + '</p>' : '';
+        nx += saveBlock();
         return out.indexOf(NEXT_SLOT) > -1 ? out.replace(NEXT_SLOT, nx) : nx + out;
       })() + '</div></div>' +
       '<p class="note">Every assumption is listed under Assumptions used. Boost designations are HUD’s ' + esc(String(designations(data, q.county).year || '')) + ' lists.</p></section>';
   }
 
+  document.addEventListener('submit', function (ev) {
+    var f = ev.target && ev.target.closest && ev.target.closest('[data-quick-save]');
+    if (!f) return;
+    ev.preventDefault(); saveRun(f); Shell.render();
+  });
   document.addEventListener('change', function (ev) {
     var t = ev.target, n = t && t.name;
+    if (n && n.indexOf('quick:') === 0) saved = null; // a changed estimate is not the one saved
     if (!n || n.indexOf('quick:') !== 0) return;
     keptAt = Date.now(); // the reader changed the estimate (see MARKET_KEY)
     if (n === 'quick:county') { setCounty(t.value); adopt(q.county, placeLabel()); }
