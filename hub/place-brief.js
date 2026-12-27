@@ -250,7 +250,11 @@
     var tenList = function () {
       var P = T.parts, li = [];
       if (!P.growth.decline) li.push(num(P.growth.total) + ' for ' + hhTxt + 'new households, with room for people to move: ' + num(P.growth.renter) + ' rentals and ' + num(P.growth.owner) + ' owner homes.' +
-        ' Split as households at each income here rent or own today (Census CHAS); about ' + num(Math.round(P.growth.lowRenter)) + ' of those rentals are for households at or below 80% AMI.' +
+        // Codex HA #3492 (P1): name both rules that move growth from owned to rented, as the place page does.
+        (P.growth.strain ? ' Growth is counted at ' + Math.round(P.growth.strain.share * 100) + '% rentals, not today\u2019s ' + Math.round((P.growth.strain.todayShare || 0) * 100) + '%, because few rentals were built here after 2010 and renters show strain (Census ACS); that moves about ' + num(Math.round(P.growth.strain.moved)) + ' homes from owned to rented.'
+          : ' Split as households at each income here rent or own today (Census CHAS).') +
+        (P.growth.ownerToRent >= 1 ? ' The typical home here costs more than a household at 100% AMI can buy, so about ' + num(Math.round(P.growth.ownerToRent)) + ' new households at or below 80% AMI who would otherwise be counted as owners are counted as renters (COHO ownership screen).' : '') +
+        ' About ' + num(Math.round(P.growth.lowRenter)) + ' of the growth rentals are for households at or below 80% AMI.' +
         // paul 26 Dec 2026, "do the plan": the recent-mover split is the high end, never the count; growth as a range.
         (P.growth.movers && P.growth.movers.renter > P.growth.renter ? ' High end, not the count: split like households that moved in within two years (Census ACS 2020–2024 microdata), about ' + num(Math.round(P.growth.movers.renter)) + ' rentals; renters move about four times as often as owners, so movers overstate new renters.' : '') +
         (P.growth.range ? ' If growth lands as past forecasts have (two in three 10-year county forecasts came in at 0.07 to 1.38 times the forecast), growth would be about ' + num(P.growth.range.low) + ' to ' + num(P.growth.range.high) + ' homes.' : ''));
