@@ -554,7 +554,9 @@
       '<p class="metric-source">Assembled by the site’s recommendation contract from the HNA digest' + (c.digest.generated_from && c.digest.generated_from.ranking_index_generated_at ? ', built ' + esc(String(c.digest.generated_from.ranking_index_generated_at).slice(0, 10)) : '') + '. Transit: CDOT and transit agency stops, OEDIT zone status.</p>' +
       // The path's last step looks forward, not back to the steps above (dead-end paths review, 25 Dec 2026): the report to
       // hand a council or funder, the funding deadlines, and who has been funded. The steps stay linked in the list above.
-      T.next('What to do now', [{ href: '#/report?g=' + encodeURIComponent(g), label: 'Free report for ' + shortName(entry.label) }, { href: '#/projects?at=deadlines', label: 'Funding deadlines', secondary: true }, { href: '#/deals', label: 'Who got funded', secondary: true }]);
+      T.next('What to do now', [{ href: '#/report?g=' + encodeURIComponent(g), label: 'Free report for ' + shortName(entry.label) }, { href: '#/projects?at=deadlines', label: 'Funding deadlines', secondary: true }, { href: '#/deals', label: 'Who got funded', secondary: true }]) +
+      // To change an answer, the two steps it rests on, as before (nothing lost, Codex on HA #3497).
+      '<p class="note">To change the answer: <a href="#/market?g=' + esc(encodeURIComponent(g)) + '">Rental market check</a> · <a href="#/deal-calculator?g=' + esc(encodeURIComponent(g)) + '">Deal Calculator</a></p>';
   }
 
   Shell.views.finder = finder;
