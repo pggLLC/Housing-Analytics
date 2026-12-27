@@ -30,6 +30,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 GEO_CONFIG = os.path.join(ROOT, 'data', 'hna', 'geo-config.json')
 OUT = os.path.join(ROOT, 'data', 'hna', 'source', 'sdo_muni_households.json')
+# The public build leaves out data/hna/source/, but the place pages' forecast check (hub/hna.js, DOLA guide p. 45)
+# reads each town's SDO household estimates, so the same file is also written where the site ships it.
+OUT_PUBLIC = os.path.join(ROOT, 'data', 'hna', 'sdo-muni-households.json')
 URL = 'https://gis.dola.colorado.gov/lookups/munipophousing'
 PAGE = 'https://demography.dola.colorado.gov/assets/html/population.html'
 STATS = ('occupiedhousingunits', 'householdpopulation', 'totalhousingunits')
@@ -125,10 +128,11 @@ def main() -> int:
         },
         'towns': out,
     }
-    with open(OUT, 'w') as fh:
-        json.dump(doc, fh, indent=1, ensure_ascii=False)
-        fh.write('\n')
-    print(f'{len(out)} towns, {years[0]}-{years[-1]}; wrote {os.path.relpath(OUT, ROOT)}')
+    for path in (OUT, OUT_PUBLIC):
+        with open(path, 'w') as fh:
+            json.dump(doc, fh, indent=1, ensure_ascii=False)
+            fh.write('\n')
+    print(f'{len(out)} towns, {years[0]}-{years[-1]}; wrote {os.path.relpath(OUT, ROOT)} and {os.path.relpath(OUT_PUBLIC, ROOT)}')
     return 0
 
 

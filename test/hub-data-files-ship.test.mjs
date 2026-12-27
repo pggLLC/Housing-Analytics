@@ -87,5 +87,13 @@ const heldOut = [...blocked.map((b) => ['the public build', b]), ...guarded.map(
 check(heldOut.length === 0, 'nothing beneath a folder a hub script reads at run time is held out of the build' +
   (heldOut.length ? ': ' + heldOut.join(', ') : ''));
 
+// The towns' SDO household estimates ship as data/hna/sdo-muni-households.json, a copy of the held-out source file
+// written by the same fetch (scripts/hna/fetch_sdo_muni_households.py); the two must not drift.
+{
+  const src = path.join(ROOT, 'data/hna/source/sdo_muni_households.json'), pub = path.join(ROOT, 'data/hna/sdo-muni-households.json');
+  check(fs.existsSync(pub) && (!fs.existsSync(src) || fs.readFileSync(src, 'utf8') === fs.readFileSync(pub, 'utf8')),
+    'data/hna/sdo-muni-households.json is the same as data/hna/source/sdo_muni_households.json');
+}
+
 if (failures) { console.error(failures + ' check(s) failed'); process.exit(1); }
 console.log('All hub data file checks passed');
