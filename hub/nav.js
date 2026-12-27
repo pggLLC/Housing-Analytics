@@ -710,13 +710,14 @@
   function tagMemberLinks(root) {
     if (SIGNED_IN || !root || !root.querySelectorAll) return;
     Array.prototype.forEach.call(root.querySelectorAll('a[href]'), function (a) {
-      if (!MEMBER_ONLY.test(a.getAttribute('href') || '') || a.querySelector('.access-tag, .member-tag')) return;
+      if (!MEMBER_ONLY.test(a.getAttribute('href') || '') || a.querySelector('.access-tag, .member-tag') || (a.nextElementSibling && a.nextElementSibling.classList.contains('access-tag'))) return;
       if (a.closest('header, footer, nav, .mega, .step-path')) return;
       var own = (a.textContent || '') + ' ' + (a.getAttribute('aria-label') || '') + ' ' + (a.getAttribute('title') || '');
       var card = a.closest('li, p, td, .card, .callout, .next-box');
       var near = card && (card.textContent || '').length < 400 ? card.textContent : '';
       if (/\bmember/i.test(own + ' ' + near)) return;
-      a.insertAdjacentHTML('beforeend', ' ' + MEMBERS_TAG);
+      // Beside the link, not in it, so the link keeps its own name (nothing lost reads names).
+      a.insertAdjacentHTML('afterend', ' ' + MEMBERS_TAG);
     });
   }
 

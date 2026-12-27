@@ -288,7 +288,7 @@
     // No place yet and the next step needs one: the button says so and takes the cursor to the town search (data-sp-need),
     // never a link back to the page it is on. (data-sp-pick works as data-sp-need but keeps its own words.)
     var needFirst = !w && ni != null && hrefs[ni] === go('#/places');
-    var nextBtn = needFirst ? '<p class="sp-next"><a class="sp-next-link" data-sp-pick="1" href="' + esc(hrefs[ni]) + '">Next: pick a town or county first</a></p>' :
+    var nextBtn = needFirst ? '<p class="sp-next"><a class="sp-next-link" data-sp-pick="1" href="' + esc(hrefs[ni]) + '">Next: ' + esc(names[ni]) + ' →</a></p>' :
       ni != null && ni < PATH.length && hrefs[ni] ? '<p class="sp-next"><a class="sp-next-link" href="' + esc(hrefs[ni]) + '">Next: ' + esc(names[ni]) + ' →</a></p>' :
       // On the last step the same row goes back one step, so the bar keeps its height from step to step.
       hereAt > 0 && hrefs[hereAt - 1] ? '<p class="sp-next"><a class="sp-next-link sp-back" href="' + esc(hrefs[hereAt - 1]) + '">← Back: ' + esc(names[hereAt - 1]) + '</a></p>' : '';
