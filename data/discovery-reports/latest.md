@@ -1,20 +1,20 @@
 # Data Source Discovery Report
 
-**Scan timestamp:** 2026-12-26T14:07:01.847Z
+**Scan timestamp:** 2026-12-27T14:28:41.218Z
 
 ## Summary
 
 | Metric | Count |
 |---|---|
-| Files scanned | 2043 |
-| New (unregistered) | 2011 |
+| Files scanned | 2045 |
+| New (unregistered) | 2013 |
 | Registered | 31 |
 | Stale (overdue) | 0 |
 | Aging (due soon) | 7 |
 
 ## 🆕 New Unregistered Sources
 
-- `data/_manifest.json` (1005 KB)
+- `data/_manifest.json` (1006 KB)
 - `data/_qa-status.json` (7 KB)
 - `data/affordable-housing/chfa-awards/2026-round-one.json` (16 KB)
 - `data/affordable-housing/chfa-awards/2026-round-two.json` (29 KB)
@@ -34,7 +34,7 @@
 - `data/affordable-housing/property-aliases.json` (1 KB)
 - `data/affordable-housing/property-websites.json` (31 KB)
 - `data/affordable-housing/regrid-parcels-by-place.json` (1 KB)
-- `data/alerts/alerts_archive.json` (5116 KB)
+- `data/alerts/alerts_archive.json` (5146 KB)
 - `data/alerts/outlet-decisions.json` (6 KB)
 - `data/alerts/outlet-register.json` (31 KB)
 - `data/alerts/outlet-review.json` (46 KB)
@@ -233,7 +233,7 @@
 - `data/derived/market-analysis/subsidy_layers.json` (2 KB)
 - `data/discovery-reports/latest.json` (306 KB)
 - `data/entitled-land/findings.json` (2 KB)
-- `data/environmental/epa-superfund-co.json` (333 KB)
+- `data/environmental/epa-superfund-co.json` (334 KB)
 - `data/environmental/fema-flood-co.geojson` (2 KB)
 - `data/fixtures/example-for-sale-broad-income.scenario.json` (7 KB)
 - `data/fixtures/example-for-sale-compact.scenario.json` (7 KB)
@@ -1011,7 +1011,7 @@
 - `data/hna/local-resources.json` (146 KB)
 - `data/hna/local-studies-additions.json` (7 KB)
 - `data/hna/local-studies.json` (75 KB)
-- `data/hna/ownership-need.json` (807 KB)
+- `data/hna/ownership-need.json` (808 KB)
 - `data/hna/permits.json` (290 KB)
 - `data/hna/place-chas-coverage-stats.json` (12 KB)
 - `data/hna/place-chas.json` (1314 KB)
@@ -1094,6 +1094,7 @@
 - `data/hna/ranking-scenarios/rate-sensitive.json` (49 KB)
 - `data/hna/ranking-scenarios/rural-lens.json` (49 KB)
 - `data/hna/recent-mover-tenure.json` (136 KB)
+- `data/hna/rental-strain.json` (289 KB)
 - `data/hna/scenario-baseline/08001.json` (41 KB)
 - `data/hna/scenario-baseline/08003.json` (36 KB)
 - `data/hna/scenario-baseline/08005.json` (42 KB)
@@ -1162,6 +1163,7 @@
 - `data/hna/scenarios/high-growth.json` (1 KB)
 - `data/hna/scenarios/low-growth.json` (1 KB)
 - `data/hna/sdo-household-check.json` (34 KB)
+- `data/hna/sdo-muni-households.json` (123 KB)
 - `data/hna/second-homes-str.json` (258 KB)
 - `data/hna/source/acs_b08202.json` (423 KB)
 - `data/hna/source/census2020_tenure.json` (55 KB)
@@ -1178,7 +1180,7 @@
 - `data/hna/source/dola_jobs_county.csv` (122 KB)
 - `data/hna/source/dola_profiles_county.csv` (218 KB)
 - `data/hna/source/dola_sya_county.csv` (19993 KB)
-- `data/hna/source/lodes_primary_jobs.json` (120 KB)
+- `data/hna/source/lodes_primary_jobs.json` (140 KB)
 - `data/hna/source/sdo_muni_households.json` (123 KB)
 - `data/hna/source/sdo_sources.json` (0 KB)
 - `data/hna/summary/08.json` (4 KB)
@@ -1733,7 +1735,7 @@
 - `data/hna/transit-zone-map.json` (440 KB)
 - `data/hna/vacancy-status.json` (458 KB)
 - `data/hna/workforce-ami-crosswalk.json` (60 KB)
-- `data/hna/workforce-need.json` (401 KB)
+- `data/hna/workforce-need.json` (581 KB)
 - `data/hna/zhvi-place-crosswalk.json` (48 KB)
 - `data/home-snapshot.json` (2 KB)
 - `data/hud-home-rent-limits-co-2026.json` (60 KB)
@@ -1742,7 +1744,7 @@
 - `data/insights-meta.json` (1 KB)
 - `data/jurisdiction-briefs/_lihtc-applications-excluded.json` (0 KB)
 - `data/jurisdiction-briefs/_lihtc-applications.json` (439 KB)
-- `data/kalshi/prediction-market.json` (11 KB)
+- `data/kalshi/prediction-market.json` (9 KB)
 - `data/market/aamd-denver-vacancy.json` (2 KB)
 - `data/market/acs_median_rent_co.json` (133 KB)
 - `data/market/acs_older_rentals_co.json` (836 KB)
@@ -1805,7 +1807,7 @@
 - `data/market/hud_s8_contracts_co.json` (188 KB)
 - `data/market/hud_zip_tract_crosswalk_co.json` (776 KB)
 - `data/market/inclusionary_zoning_co.json` (7 KB)
-- `data/market/landuse_zoning_proxy_co.geojson` (5111 KB)
+- `data/market/landuse_zoning_proxy_co.geojson` (5113 KB)
 - `data/market/lihtc-equity-pricing-history.json` (5 KB)
 - `data/market/local-players.json` (555 KB)
 - `data/market/lodes_co.json` (664 KB)
@@ -1999,11 +2001,11 @@
 - `data/policy/unit-size-standards.json` (5 KB)
 - `data/policy/vacancy-tax.json` (46 KB)
 - `data/policy/where-to-build-context.json` (34 KB)
-- `data/policy_briefs.json` (1063 KB)
+- `data/policy_briefs.json` (1056 KB)
 - `data/policy_briefs_curated.json` (458 KB)
 - `data/polymarket-curated.json` (6 KB)
 - `data/polymarket-data.json` (19 KB)
-- `data/polymarket-history.json` (303 KB)
+- `data/polymarket-history.json` (305 KB)
 - `data/processed/co_county_housing_indicators.geojson` (447 KB)
 - `data/processed/rent_burden_crosscheck.json` (648 KB)
 - `data/provenance/deal-calculator.json` (3 KB)
@@ -2028,10 +2030,10 @@
 
 ## ⏳ Aging Sources
 
-- undefined — 294 days since last update
-- undefined — 294 days since last update
-- undefined — 328 days since last update
-- undefined — 302 days since last update
-- undefined — 300 days since last update
-- undefined — 306 days since last update
-- undefined — 288 days since last update
+- undefined — 295 days since last update
+- undefined — 295 days since last update
+- undefined — 329 days since last update
+- undefined — 303 days since last update
+- undefined — 301 days since last update
+- undefined — 307 days since last update
+- undefined — 289 days since last update

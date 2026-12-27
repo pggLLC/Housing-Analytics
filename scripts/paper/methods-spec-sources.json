@@ -378,6 +378,40 @@
         }
       ],
       "reviewed": "2026-12-05"
+    },
+    {
+      "section": "m-quick-cost",
+      "title": "Quick estimate starting cost (Deal calculator)",
+      "sources": [
+        {
+          "file": "hub/deal-quick.js",
+          "function": "startCost",
+          "sha": "5f41e6ebae6fb743"
+        },
+        {
+          "file": "hub/deal-quick.js",
+          "function": "costGrowth",
+          "sha": "d4db13faece69990"
+        }
+      ],
+      "reviewed": "2026-12-27"
+    },
+    {
+      "section": "m-price-pace",
+      "title": "Tax credit price panel (Deal calculator)",
+      "sources": [
+        {
+          "file": "js/components/equity-forecast-panel.js",
+          "function": "_pace",
+          "sha": "7a15bb38a793ec04"
+        },
+        {
+          "file": "js/components/equity-forecast-panel.js",
+          "function": "_score",
+          "sha": "880f58d4fa91d6c5"
+        }
+      ],
+      "reviewed": "2026-12-27"
     }
   ]
 }

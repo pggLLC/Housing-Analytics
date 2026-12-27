@@ -1,15 +1,15 @@
 {
-  "generated": "2026-12-27T12:42:45.760380Z",
+  "generated": "2026-12-27T16:25:14.997432Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 1030067
+      "bytes": 1030048
     },
     "data/_qa-status.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 7513
+      "bytes": 7518
     },
     "data/affordable-housing/chfa-awards/2026-round-one.json": {
       "featureCount": 0,
@@ -104,7 +104,7 @@
     "data/alerts/alerts_archive.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5269495
+      "bytes": 3873085
     },
     "data/alerts/outlet-decisions.json": {
       "featureCount": 0,
@@ -304,7 +304,7 @@
     "data/co-county-demographics.json": {
       "featureCount": 64,
       "placeholder": false,
-      "bytes": 49088
+      "bytes": 49065
     },
     "data/co-county-economic-indicators.json": {
       "featureCount": 64,
@@ -1174,7 +1174,7 @@
     "data/discovery-reports/latest.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 313121
+      "bytes": 313418
     },
     "data/entitled-land/findings.json": {
       "featureCount": 0,
@@ -10014,7 +10014,7 @@
     "data/policy_briefs.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 1081507
+      "bytes": 1081663
     },
     "data/policy_briefs_curated.json": {
       "featureCount": 0,
