@@ -2062,7 +2062,7 @@
       oneLevel: { tier: ctx.tier, qualified: m.qualified, capture: m.capture, chfa: m.chfa, comparable: m.comparable },
       allLevels: b.nowAll ? { to: b.nowAll.top, rate: b.nowAll.rate, qualified: b.nowAll.qualified } : null,
       incomeRange: rg ? { chfa: [rg.lo, rg.hi], capture: [rg.capLo, rg.capHi], hudQualified: rg.hud.q, censusQualified: rg.census.q } : null,
-      mix: mx ? { homes: mx.homes, qualified: mx.q, capture: mx.capture, chfa: mx.chfa, comparable: mx.comparable, captureRange: mx.capRange || null, chfaRange: mx.range || null,
+      mix: mx ? { homes: mx.homes, qualified: mx.q, censusQualified: mx.census ? mx.census.q : null, capture: mx.capture, chfa: mx.chfa, comparable: mx.comparable, captureRange: mx.capRange || null, chfaRange: mx.range || null,
         levels: mx.rows.map(function (r) { return { tier: r.tier, homes: r.homes, qualified: r.q, capture: r.capture, chfa: r.chfa, censusQualified: r.census ? r.census.q : null, chfaRange: r.range || null }; }),
         tightest: mx.highest ? { tier: mx.highest.tier, chfa: mx.highest.chfa } : null,
         withInCommuters: mx.commuters ? { households: mx.commuters.households, capture: mx.commuters.capture } : null } : null,

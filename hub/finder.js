@@ -369,15 +369,20 @@
     if (!a || a.state === 'stale' || !sh || !a.attachedAt) return null;
     var mx = sh.mix, one = sh.oneLevel, homes = sh.project && sh.project.homes, n = function (x) { return Math.round(x).toLocaleString('en-US'); };
     var range = function (r) { return r && r.length === 2 ? pctOf(r[0]) + ' to ' + pctOf(r[1]) : null; };
+    // A range spans two income counts, so it is quoted over both (Codex on HA #3510): HUD's count, then the Census's.
+    var over = function (hud, census, ranged, at) {
+      var base = n(hud) + ' renter households who qualify ' + at;
+      return ranged && census != null ? base + ' by HUD CHAS 2019-2023, or ' + n(census) + ' by Census ACS 2020-2024 renter incomes' : base;
+    };
     var out = { completedAt: a.attachedAt, savedForGeoid: snap.savedForGeoid || null, savedForName: snap.savedForName || null,
       area: (snap.areaLabel || a.label) + ', ' + n(snap.tracts.length) + (snap.tracts.length === 1 ? ' tract' : ' tracts') };
     if (mx && mx.capture != null) {
       var levels = mx.levels.map(function (l) { return l.tier; });
-      out.captureRate = (range(mx.captureRange) || pctOf(mx.capture)) + ', ' + n(mx.homes) + ' homes over ' + n(mx.qualified) + ' renter households who qualify at any of ' + levels.join(', ') + '% AMI';
+      out.captureRate = (range(mx.captureRange) || pctOf(mx.capture)) + ', ' + n(mx.homes) + ' homes over ' + over(mx.qualified, mx.censusQualified, !!range(mx.captureRange), 'at any of ' + levels.join(', ') + '% AMI');
       out.chfaRate = range(mx.chfaRange) || pctOf(mx.chfa);
       if (mx.tightest) out.tightest = mx.tightest.tier + '% AMI, CHFA rate ' + pctOf(mx.tightest.chfa);
     } else if (one && one.capture != null) {
-      out.captureRate = (sh.incomeRange ? range(sh.incomeRange.capture) : pctOf(one.capture)) + ', ' + n(homes) + ' homes over ' + n(one.qualified) + ' renter households who qualify at ' + one.tier + '% AMI';
+      out.captureRate = (sh.incomeRange ? range(sh.incomeRange.capture) : pctOf(one.capture)) + ', ' + n(homes) + ' homes over ' + over(one.qualified, sh.incomeRange && sh.incomeRange.censusQualified, !!sh.incomeRange, 'at ' + one.tier + '% AMI');
       out.chfaRate = sh.incomeRange ? range(sh.incomeRange.chfa) : pctOf(one.chfa);
     } else return null;
     out.counts = sh.counts && sh.counts.tests ? sh.counts.tests + '; renters ' + (sh.rentersAsOf || 'ACS 2020-2024') : null;

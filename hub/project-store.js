@@ -216,7 +216,7 @@
   // Opening one makes a new project in this browser; it never changes a project already here. Reviews stay behind,
   // because a review is a person's own check: whoever opens the deal reviews the evidence again.
   var PACKAGE = 'coho-lab-deal';
-  var PACKAGE_KINDS = ['place-reference', 'site-reference', 'market-snapshot', 'rent-schedule', 'financials'];
+  var PACKAGE_KINDS = ['place-reference', 'site-reference', 'market-snapshot', 'rent-schedule', 'financials', 'quick-estimate'];
   function exportScenario(projectId, scenarioId) {
     var p = mustGet(projectId), s = mustScenario(p, scenarioId);
     var site = s.siteId ? p.sites.filter(function (x) { return x.siteId === s.siteId; })[0] || null : null;

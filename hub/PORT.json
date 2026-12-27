@@ -21,7 +21,7 @@
   "policy-hub.html"
  ],
  "lab": {
-  "commit": "de007754fb232e5dce23b91fc2b0f32c64a32773",
+  "commit": "d4bc56bcedd22f28016264822d6715e69970b70a",
   "dirty": false
  },
  "files": {
@@ -72,7 +72,7 @@
   "hub/fin-chapters.css": "5cd2a8f04c142efb00cabe50fa3fa1bd5680cc98fb94fd6048397c25ceb61d16",
   "hub/fin-chapters.js": "9374f2290ec16ff38ad46ccd11f2b49d86568fa12df2a0365326554115626386",
   "hub/financials.js": "0df432440421b01dd4f0cbf0c9c048b790b5d5e54faeeb72f568be03bb6940c9",
-  "hub/finder.js": "bac77252e40589c8173d40af09a232847a9ced315409c601a67bb0e5c156ae1a",
+  "hub/finder.js": "f3426728982a6c00db793167fb5a918bf2ca9775b047d2d95d83e6e6ea6453f7",
   "hub/geocode.js": "1430df14fecc8911dde2b493c3990942b4aa58b80ff293e7303b2e0d2f26f96f",
   "hub/guide-extract.js": "a32f06640c58f375eda96ac707162552ceabfe297aabad523e97c86cf6d1633d",
   "hub/guide.js": "3998f8c6d7adcaa4a1fc154ceebecc108617adc6909de6fc8e949b611c337377",
@@ -116,7 +116,7 @@
   "hub/policy-more.js": "d8eacb69cdfaaf315aab77e01877f3e978b1f2124bc0c9c5f66f9107a23704b8",
   "hub/policy.js": "87f25192e5ae29cb4a1dfa11353687c99ce1c8ab1a49e1411f140896b0c3ab39",
   "hub/profile.css": "9e85e344dcec384c243ec26a9ccea6ae128893c8f30c102434676ddea9f2a883",
-  "hub/project-store.js": "6681f6b0d3fe2248bb4c6062a0daff196f11be904dd53f2555c455e37d9f5094",
+  "hub/project-store.js": "f94e76abfd374f16a8e555dc6adc3435a62b1bfed131e4d1ba7859766b3857f0",
   "hub/redraw.js": "0aa306638ac0e4dd3ca9a88c54459bdf16d7f486ae4c3ed3472c23e532622c16",
   "hub/rent-income.css": "18df821d5b2db2727c1bd868e7193e4c01c70d3464555236d2152b659639112f",
   "hub/rent-income.js": "66c1152438f96da197f8d30713b466476849ccee4e467cb1db6d9b7de83e1222",
@@ -135,7 +135,7 @@
   "hub/terms.js": "382446088e246d4aec607fd9e8e4978c6e888f81811cab9b12a0d964ee04e74c",
   "hub/text-fit.css": "2f9a594ab90789848a6c65c024c9490b05d731b17cf57a31bc57a2a02a67455a",
   "hub/text-fit.js": "583c08d1ce2e9c0b7fd7cd3baca0bee436da9f3741625d9aa7eb683276ea78f8",
-  "hub/tract-capture.js": "1056dd7f8b38bdc45364abff03fd3b28f78dbf0cd1680897951f7f14a205598c",
+  "hub/tract-capture.js": "ab0fbfaf79c075c7f47026f6927c0af266404736cd5737c3756b8bdf59ca1ccb",
   "hub/type-scale.css": "9004c8a1bb6aad75309001d0b51685af5dda2b28e40178be8f20fb954350b7b2",
   "hub/visual-pass.css": "c4ead044c619d3b38e1dfad1a52198b3825a1c770c0c46e5a8f684d03778df45",
   "hub/viz-data.js": "c55acfc811a39c7b3a72bae91735231a120fd97610885808ea295baab1b61ae1",
