@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-27T11:45:07.292505Z",
+  "generated": "2026-12-27T12:10:15.110708Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -9027,9 +9027,9 @@
       "bytes": 6912
     },
     "data/market/landuse_zoning_proxy_co.geojson": {
-      "featureCount": 28513,
+      "featureCount": 28528,
       "placeholder": false,
-      "bytes": 5233278
+      "bytes": 5235952
     },
     "data/market/lihtc-equity-pricing-history.json": {
       "featureCount": 0,

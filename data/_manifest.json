@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-27T10:35:57.830Z",
+    "generated_at": "2026-12-27T12:10:05.766Z",
     "root": "data/",
     "file_count": 2040,
-    "total_size_bytes": 253733580,
+    "total_size_bytes": 253736254,
     "kinds": {
       "json": 1991,
       "geojson": 35,
@@ -631,7 +631,7 @@
       "path": "amenities/transit_stops_statewide_co.geojson",
       "kind": "geojson",
       "size_bytes": 3969983,
-      "mtime": "2026-12-20T11:08:30.789Z",
+      "mtime": "2026-12-27T12:06:56.107Z",
       "shape": "geojson",
       "feature_count": 14280,
       "property_keys": [
@@ -6907,7 +6907,7 @@
       "path": "fred-data.json",
       "kind": "json",
       "size_bytes": 1321498,
-      "mtime": "2026-12-25T12:31:52.736Z",
+      "mtime": "2026-12-27T11:56:12.281Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -37252,7 +37252,7 @@
       "path": "hna/transit-zone-by-geography.json",
       "kind": "json",
       "size_bytes": 399340,
-      "mtime": "2026-12-20T11:12:13.177Z",
+      "mtime": "2026-12-27T12:09:58.410Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -37267,7 +37267,7 @@
       "path": "hna/transit-zone-map.json",
       "kind": "json",
       "size_bytes": 450434,
-      "mtime": "2026-12-20T11:12:14.310Z",
+      "mtime": "2026-12-27T12:09:59.381Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -37558,7 +37558,7 @@
       "path": "manifest.json",
       "kind": "json",
       "size_bytes": 259227,
-      "mtime": "2026-12-27T10:15:59.373Z",
+      "mtime": "2026-12-27T11:56:12.542Z",
       "shape": "object",
       "keys": [
         "generated",
@@ -38810,10 +38810,10 @@
     {
       "path": "market/landuse_zoning_proxy_co.geojson",
       "kind": "geojson",
-      "size_bytes": 5233278,
-      "mtime": "2026-12-20T11:04:55.695Z",
+      "size_bytes": 5235952,
+      "mtime": "2026-12-27T12:03:24.672Z",
       "shape": "geojson",
-      "feature_count": 28513,
+      "feature_count": 28528,
       "property_keys": [
         "zone_proxy",
         "name",
@@ -39313,7 +39313,7 @@
       "path": "market/schools_co.geojson",
       "kind": "geojson",
       "size_bytes": 1243277,
-      "mtime": "2026-12-20T11:12:16.186Z",
+      "mtime": "2026-12-27T12:10:01.490Z",
       "shape": "geojson",
       "feature_count": 1941,
       "property_keys": [
@@ -39521,7 +39521,7 @@
       "path": "market/transit_routes_co.geojson",
       "kind": "geojson",
       "size_bytes": 4579102,
-      "mtime": "2026-12-20T11:12:18.614Z",
+      "mtime": "2026-12-27T12:10:03.686Z",
       "shape": "geojson",
       "feature_count": 1649,
       "property_keys": [
@@ -39535,7 +39535,7 @@
       "path": "market/transit_stops_coverage_co.json",
       "kind": "json",
       "size_bytes": 236456,
-      "mtime": "2026-12-20T11:08:30.800Z",
+      "mtime": "2026-12-27T12:06:56.116Z",
       "shape": "object",
       "keys": [
         "meta",
