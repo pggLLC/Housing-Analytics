@@ -2,7 +2,7 @@
 """Drop tests for score5: the baseline scored against itself must pass, and each deliberate drop must fail.
 Mirrors the audit thread's 19 drops (gate-drop-test.py) plus 3 more. Usage: drop5.py base.json"""
 import json, copy, sys, collections, re, os
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from score import score, nm
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from score import score, nm, check_allow
 with open(sys.argv[1]) as f: B = json.load(f)
 if not B or not any(v.get('items') for v in B.values()): sys.exit('drop tests: the inventory is empty')
 def keys(pfx): return [k for k in B if k.startswith(pfx)]
@@ -28,6 +28,12 @@ def mutate(route, pred, how='del', widths=(390, 1280), nth=0):
         elif how == 'rows': its[i]['rows'] = max(0, (its[i].get('rows') or 0) // 2)
         elif how == 'empty': its[i]['marks'] = 0
         elif how == 'blank': its[i]['name'] = ''
+        elif how == 'tag': its[i]['name'] = its[i]['name'] + ' (members)'
+        elif how == 'tag-dest': its[i]['name'] = its[i]['name'] + ' (members)'; its[i]['dest'] = 'deal-hub.html#/somewhere-else'
+        elif how == 'long-rename': its[i]['name'] = 'see also the three more words here ' + its[i]['name']  # in front, so a name cut at 80 letters changes too
+        elif how in ('fold-text', 'fold-gone'):  # the fold goes; with fold-text its words stay on the page as plain text
+            body = its[i].get('body') or []; del its[i]
+            if how == 'fold-text': C[k]['ph'] = list(C[k].get('ph') or []) + body
         elif how == 'table':
             t = its[i]; cap = nm(t.get('name')); del its[i]
             C[k]['items'] = [x for x in its if not (x['kind'] in ('colhead', 'caption') and (nm(x.get('of')) == cap or nm(x.get('name')) == cap))]
@@ -94,6 +100,42 @@ for name, route, pred, how, widths, nth in T:
         C, hit = mutate(route, pred, how, widths, nth)
     if not hit: print('SKIP ', name, '(no target in this inventory)'); continue
     res.append(run(name, C, hit))
+# Changes of form the score passes by itself (27 Dec rule), and their near misses that must still fail.
+def plant_body(route):  # inventories crawled before 27 Dec have no fold text: give one fold a body in the base
+    for k in views(route):
+        f = next((x for x in B[k]['items'] if x['kind'] == 'fold' and len(x['name']) > 3), None)
+        if f is not None and not f.get('body'): f['body'] = ['5eed0001', '5eed0002']
+isfold = lambda x: x['kind'] == 'fold' and len(x['name']) > 3 and x.get('body')
+islink = lambda x: x['kind'] == 'link' and len(x['name']) > 15 and not x['chrome'] and x.get('shown', True)
+FT = [('T40 fold shown as plain text (passes)', 'fold-text', isfold, False),
+      ('T41 fold dropped with its words', 'fold-gone', isfold, True),
+      ('T42 link given a short tag, same address (passes)', 'tag', islink, False),
+      ('T43 link given a tag and repointed', 'tag-dest', islink, True),
+      ('T44 link renamed beyond a short tag', 'long-rename', islink, True)]
+plant_body(PL)
+for name, how, pred, fail in FT:
+    C, hit = mutate(PL, pred, how)
+    if not hit: print('SKIP ', name, '(no target in this inventory)'); continue
+    if how == 'long-rename' and not any(score(B, C)[2]) and all(nm(x.get('name')) == nm(hit.get('name')) for k in views(PL) for x in C[k]['items'] if x.get('dest') == hit.get('dest') and x['kind'] == 'link'):
+        print('FAIL ', name, '(the rename did not change the name the score compares)'); res.append(False); continue
+    res.append(run(name, C, hit, expect_fail=fail))
+# allow.tsv rules: a line needs a code, a reference and its PR; a retirement must cite a Methods section 16 row
+import tempfile
+def allow_case(name, line, expect_errors, register=('m-retired-kept-2026-12',)):
+    d = tempfile.mkdtemp(); a, m, r = (os.path.join(d, x) for x in ('allow.tsv', 'methods.html', 'register.json'))
+    with open(a, 'w') as f: f.write(line + '\n')
+    with open(m, 'w') as f: f.write('<section id="m-retired"><p id="m-retired-kept-2026-12">x</p><p id="m-retired-unlisted-2026-12">y</p></section>')
+    with open(r, 'w') as f: json.dump({'methods': [{'methods_anchor': '#' + x} for x in register]}, f)
+    errs = check_allow(a, m, pr='77', register=r); ok = bool(errs) == expect_errors
+    print(f"{'PASS' if ok else 'FAIL'}  {name:40} -> {errs[0] if errs else 'accepted'}"); res.append(ok)
+allow_case('T45 allow line with no code', '*\tlink\tsome link', True)
+allow_case('T46 allow line with an unknown code', '*\tlink\tsome link\tcleanup\ttidier\t77', True)
+allow_case('T47 retirement not in Methods', '*\tlink\tsome link\tretired\t#m-retired-missing-2026-12\t77', True)
+allow_case('T48 retirement that cites no Methods row', '*\tlink\tsome link\tretired\tbacktest\t77', True)
+allow_case('T49 retirement with its Methods row', '*\tlink\tsome link\tretired\t#m-retired-kept-2026-12\t77', False)
+allow_case('T51 retirement in Methods, not in the register', '*\tlink\tsome link\tretired\t#m-retired-unlisted-2026-12\t77', True)
+allow_case('T52 retired line of an older PR', '*\tlink\tsome link\tretired\t#m-retired-gone-2026-11\t12', False)
+allow_case('T50 move with where it went', '*\tlink\tsome link\tmoved\tnow on the step page\t77', False)
 def state_drop(route, state):
     ks = [k for k in B if k.startswith(route + '|') and k.endswith('|' + state)]; C = shallow(ks)
     if not ks: return None, None

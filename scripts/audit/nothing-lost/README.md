@@ -29,8 +29,30 @@ the site is served from is ignored inside links (base and head run on different 
 something are crawled twice more and the most of each item seen is kept before the job fails, so a slow page
 cannot fail a PR but a real removal does.
 
-A loss the owner approves (a rename, a deliberate move) goes in `allow.tsv`: `view<TAB>kind<TAB>name`, with `*` for
-any view.
+Two changes of form pass by themselves and are listed under "Passed as a change of form" in `losses.md`: a fold
+taken away whose words are still on the same view (each fold records its text blocks as short hashes, and each view the
+text blocks outside any fold; lab #666 shows a one-line source as plain text), and a link that keeps its destination and
+gains a short tag of at most two words before or after its name (such as "members"). A link, button, field or download
+turned into plain text still fails: that loses what it does, not only its form.
+
+## Allowed losses and retirements (allow.tsv, retired-methods.json; rule of 27 Dec 2026)
+Nothing lost does not freeze the site's methods. The only reason anything is retired is a superior method, proven by an
+analysis (a backtest or statistical test against what happened), that replaces it; paul approves the change and the exact
+words of its Methods row before it goes in. Everything else stays, labelled if outdated, or moves with a link.
+
+`allow.tsv` has one line per approved item: `view, kind, name, code, ref, pr` (tab-separated, `*` for every view).
+`code` is `moved` (same function at a new place or name; `ref` says where), `form` (same words in a new form the gate
+cannot see itself) or `retired` (`ref` = the method's row in Methods section 16, an id starting `m-retired-`). `pr` is
+the PR the line belongs to: a line counts only in that PR, because once it merges main has the change and an old line
+would only hide a later loss of the same item. `losses.md` prints the line to paste for each loss. `score.py
+--check-allow` (run first in CI) fails a line with no code, reference or PR, and a retirement in this PR whose Methods
+row is missing from methods.html or whose method is missing from `retired-methods.json`.
+
+`retired-methods.json` is the register of retired methods: what each was, why it was retired, the analysis, what
+replaced it, when it might be right again, how to rerun its test, and its rechecks. Each is rechecked when the data it
+uses gets a new release, or after 12 months at most, by rerunning the same test on the retired and the current method.
+One comes back only if it wins clearly (a smaller miss in most test windows), and only on paul's approval, like a
+retirement. `retired-methods-due.py` checks the register and lists rechecks that are due (CI and the weekly stale sweep).
 
 ## Which routes (select.py, routes.txt)
 `routes.txt` is one route per distinct view of the 20 Dec 2026 inventory (1,543): Home, every sitemap page, every
@@ -41,7 +63,8 @@ checks that page's routes; data-only changes check none (figures go through the 
 
 ## Proofs
 `drop-tests.py` plants each kind of loss in a copy of an inventory and checks the score catches it (44 kinds on the full
-baseline of main, 21 Dec). CI runs it on each shard's base as a self-test; on a small shard most kinds have no target and are
+baseline of main, 21 Dec; 55 from 27 Dec, adding the two changes of form that must pass, three near misses that must
+still fail, and six allow-list cases). CI runs it on each shard's base as a self-test; on a small shard most kinds have no target and are
 skipped.
 A change to this gate's own files runs every route with base and head showing the same site, so a green run there
 is a repeat crawl of all 1,543 routes with 0 false alarms; each shard also keeps its `base.json` as an artifact,

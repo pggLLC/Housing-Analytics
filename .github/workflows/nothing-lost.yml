@@ -8,7 +8,9 @@ name: Nothing lost (redesign gate)
 # caption, table (with columns and rows), column heading, chart and map (with marks), pop-up and message
 # in the base must still be in the head, the same number of times, shown, at both widths.
 # Views that lost something are crawled twice more before the job fails, so a slow page cannot fail it.
-# A loss the owner approves goes in scripts/audit/nothing-lost/allow.tsv (view, kind, name).
+# A loss the owner approves goes in scripts/audit/nothing-lost/allow.tsv (view, kind, name, code, ref, pr), honoured only
+# in the PR it names. A fold whose words stay on the page and a link that only gains a short tag pass by themselves.
+# A retirement (a method replaced by a better one an analysis proved) must cite its row in Methods section 16.
 #
 # Shared parts (hub/, css/, js/, the place-profile template) check every route in routes.txt; a change to
 # one page checks that page's routes. Method and limits: scripts/audit/nothing-lost/README.md.
@@ -37,6 +39,11 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+      - name: Check the allow list and the retired-methods register
+        run: |
+          python3 scripts/audit/nothing-lost/score.py --check-allow scripts/audit/nothing-lost/allow.tsv \
+            --methods methods.html --register scripts/audit/nothing-lost/retired-methods.json --pr "${{ github.event.pull_request.number }}"
+          python3 scripts/audit/nothing-lost/retired-methods-due.py
       - name: Count the routes this PR can reach
         id: pick
         run: |
@@ -126,7 +133,8 @@ jobs:
         run: |
           allow=""
           [ -f scripts/audit/nothing-lost/allow.tsv ] && allow="--allow scripts/audit/nothing-lost/allow.tsv"
-          python3 scripts/audit/nothing-lost/confirm.py ../base.json ../head.json http://127.0.0.1:8082 $allow --report ../losses.md
+          # allow lines count only in the PR they name; a manual run (no PR) honours none
+          python3 scripts/audit/nothing-lost/confirm.py ../base.json ../head.json http://127.0.0.1:8082 $allow --pr "${{ github.event.pull_request.number || 'none' }}" --report ../losses.md
 
       - name: Upload report
         if: always()

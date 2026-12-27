@@ -1,0 +1,24 @@
+{
+  "about": "Register of retired methods (rule: AGENTS.md 'Nothing is lost', 27 Dec 2026). A method is retired only when a better one, proven by an analysis, replaces it, with paul's approval of the change and of its Methods row text. Each entry is rechecked when the data it uses gets a new release, or after 12 months at most: the same test is rerun on the retired and the current method. A retired method comes back only if it wins clearly (a smaller miss in most test windows), and only on paul's approval. retired-methods-due.py lists entries past their recheck date.",
+  "methods": [
+    {
+      "id": "growth-migration-presets",
+      "what": "Growth scenario what-if buttons at 0.5 and 1.5 times the State Demography Office migration forecast (old m=50 and m=150 links).",
+      "status": "retired",
+      "retired": "2026-12-27",
+      "pr": "HA #3492 (lab #669 keeps the old m=50 and m=150 links working under their old names)",
+      "why": "Backtest 26 Dec 2026: the 0.5x-1.5x pair had no written source and did not match the record; the middle half of 551 county ten-year spans ran 30% to 142% of the ten years before.",
+      "analysis": "Backtest of COHO predictions, 26 Dec 2026, and the 22 Dec migration-multiplier check (project records; the figures go into the Methods row once paul approves its text).",
+      "replaced_by": "One migration slider from 0% to 200% of the SDO forecast net migration (steps of 5, kept in the link as m=N), marked at 100% (the forecast) and at the record's middle half, 30% to 142% of the ten years before (551 county ten-year spans, SDO components of change, Vintage 2025); 30% and 140% stay as quick picks (lab #670, waiting on paul). No figure is counted differently.",
+      "might_return_if": "A later SDO vintage's record puts the middle half of outcomes back near 0.5x-1.5x.",
+      "rerun": "The backtest scripts move into scripts/backtest/ with the first recheck.",
+      "recheck_on": [
+        "next SDO county forecast vintage"
+      ],
+      "next_recheck": "2027-12-27",
+      "methods_anchor": "#m-retired-presets-2026-12",
+      "methods_text_approved": false,
+      "rechecks": []
+    }
+  ]
+}
