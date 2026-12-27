@@ -19,26 +19,6 @@
       "methods_anchor": "#m-retired-presets-2026-12",
       "methods_text_approved": false,
       "rechecks": []
-    },
-    {
-      "id": "quick-estimate-flat-20m",
-      "what": "Quick estimate starting total cost fixed at $20,000,000 whatever the number of homes or the credit year (about $333,000 a home at the 60 starting homes).",
-      "status": "retired",
-      "retired": "2026-12-27",
-      "pr": "HA #3502 (port of lab #672)",
-      "why": "Time-honest test 27 Dec 2026 on 52 Colorado tax credit applications from 2023 to 2026 (deal summaries and CHFA application narratives), each predicted from earlier years only: the flat figure missed a typical deal by 30% and ran 27% low; the replacement missed by 14% and ran 3% low, best of ten rules in all seven subsets.",
-      "analysis": "Quick-estimate cost test, 27 Dec 2026 (project records: combined_test.py, size_curve_test.py, region_test.py); the figures are in the lab #672 PR body.",
-      "replaced_by": "Homes x the median all-in cost a home of the last two years' Colorado applications with a published cost, carried to the credit year at BLS PPI WPUIP231120 (latest 12 months vs the same 12 months three years before); the middle half shown as a range (Methods #m-quick-cost). The full Deal calculator's own $20,000,000 example budget is not retired.",
-      "might_return_if": "A recheck on a new year's applications finds the flat figure missing less than the current rule in most test years.",
-      "rerun": "The test scripts move into scripts/backtest/ with the first recheck.",
-      "recheck_on": [
-        "next CHFA round's application narratives",
-        "new deal summaries with a stated cost"
-      ],
-      "next_recheck": "2027-12-27",
-      "methods_anchor": "#m-retired-quick-cost-2026-12",
-      "methods_text_approved": false,
-      "rechecks": []
     }
   ]
 }
