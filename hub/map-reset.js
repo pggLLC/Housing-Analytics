@@ -15,8 +15,8 @@
   global.__cohoMapReset = true;
 
   var LABEL = 'Reset: show the whole map';
-  var CSS = '.leaflet-control.map-reset a.map-reset-btn{width:auto;min-width:30px;padding:0 8px;font:600 12px/30px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none;color:#1e293b;cursor:pointer}' +
-    '.leaflet-touch .leaflet-control.map-reset a.map-reset-btn{line-height:30px}' +
+  var CSS = '.leaflet-control.map-reset a.map-reset-btn{width:auto;min-width:44px;height:44px;padding:0 10px;font:600 13px/44px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none;color:#1e293b;cursor:pointer}' +
+    '.leaflet-touch .leaflet-control.map-reset a.map-reset-btn{height:44px;line-height:44px}' +
     '.leaflet-control.map-reset a.map-reset-btn[aria-disabled="true"]{color:#94a3b8;cursor:default}' +
     ':root.dark-mode .leaflet-control.map-reset a.map-reset-btn{color:#1e293b}';
 
