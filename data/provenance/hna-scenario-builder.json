@@ -45,16 +45,16 @@
       "notes": "Reproduces SDO's forecast and the HNA page's 20-year figure."
     },
     "low_growth": {
-      "label": "Half the migration",
-      "params": { "births_pct": 100, "deaths_pct": 100, "migration_pct": 50 },
-      "attribution": "COHO preset on the SDO forecast",
-      "notes": "Half SDO's net migration at every age."
+      "label": "Low migration",
+      "params": { "births_pct": 100, "deaths_pct": 100, "migration_pct": 30 },
+      "attribution": "COHO preset on the SDO forecast, set from the record: SDO county components of change, Vintage 2025",
+      "notes": "30% of SDO's net migration at every age: the low end of the middle half of 551 ten-year spans, Colorado counties of 20,000+, 1980-2025 (0.30x)."
     },
     "high_growth": {
-      "label": "1.5× the migration",
-      "params": { "births_pct": 100, "deaths_pct": 100, "migration_pct": 150 },
-      "attribution": "COHO preset on the SDO forecast",
-      "notes": "One and a half times SDO's net migration at every age."
+      "label": "High migration",
+      "params": { "births_pct": 100, "deaths_pct": 100, "migration_pct": 140 },
+      "attribution": "COHO preset on the SDO forecast, set from the record: SDO county components of change, Vintage 2025",
+      "notes": "1.4 times SDO's net migration at every age: the high end of the middle half of the same 551 spans (1.42x)."
     }
   },
   "widgets": [

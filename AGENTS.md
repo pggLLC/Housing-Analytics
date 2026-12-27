@@ -68,6 +68,10 @@ in a night, five of them spawned by defects found while fixing the previous
 one. Every fix was real. The sequence was still divergent, because nothing in
 the repo said what finished looked like.
 
+## Methods moves with the method
+
+A PR that changes how a figure is counted updates its Methods text in the same PR: the public `methods.html` section, and the member Methods (coho-backend `gated/methods.html`) where it specifies that code. `scripts/paper/methods-spec-sources.json` names the code each section specifies, so a change to that code fails `npm run methods:spec` until the section is re-read and recorded (`node scripts/paper/methods-spec.mjs --record <section>`, with `COHO_MEMBER_TREE` set to the member tree). (paul, 26 Dec 2026, "do the plan", step 7.)
+
 ## Rebuilding generated data — run the chain, do not reconstruct it
 
 `npm run rebuild:derived` rebuilds everything that derives from

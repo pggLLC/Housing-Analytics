@@ -140,7 +140,14 @@
 
     var p = sbParams(params);
     // Free: only the three preset cases run; any other setting in the address falls back to the state forecast.
-    if (free) { var fm = [50, 150].indexOf(p.migration_pct) > -1 && p.births_pct === 100 && p.deaths_pct === 100 ? p.migration_pct : 100; p = { migration_pct: fm, births_pct: 100, deaths_pct: 100 }; }
+    // Preset names and percentages come from js/projections/scenario-presets.js, never copied here, so a change to the
+    // presets there (paul 26 Dec 2026, "do the plan", step 4: set from the migration record) reaches this page whole.
+    var PRE = (global.ScenarioPresets && global.ScenarioPresets.list) || [];
+    // Shared links made before the 26 Dec 2026 presets (m=50 and m=150) still open the case they named, under its old
+    // name, so no saved or sent address changes meaning (nothing-lost, HA #3492). The page offers only the new presets.
+    var OLD = { 50: 'Half the migration', 150: '1.5\u00d7 the migration' };
+    var preName = function (m) { var hit = PRE.filter(function (pr) { return pr.params.migration_pct === m && pr.params.births_pct === 100 && pr.params.deaths_pct === 100; })[0]; return m === 100 ? 'State forecast' : hit ? hit.label : OLD[m] || 'Migration at ' + m + '%'; };
+    if (free) { var fm = (PRE.some(function (pr) { return pr.params.migration_pct === p.migration_pct; }) || OLD[p.migration_pct]) && p.births_pct === 100 && p.deaths_pct === 100 ? p.migration_pct : 100; p = { migration_pct: fm, births_pct: 100, deaths_pct: 100 }; }
     var past = null, avg = 0, span = null;
     ctx.counties.forEach(function (c) {
       var a = CCM.averageAnnualMigration(c.baseline, SB.HORIZON_YEARS); avg += a == null ? 0 : a;
@@ -162,7 +169,7 @@
     var vacTxt = ctx.counties.length === 1 && ctx.counties[0].vacancy != null ? (Math.round(ctx.counties[0].vacancy * 1000) / 10) + '%'
       : ctx.counties.some(function (c) { return c.vacancy == null; }) ? null : ctx.counties.map(function (c) { return (Math.round(c.vacancy * 1000) / 10) + '%'; }).join(', ');
     var growLabel = 'Homes for new residents since ' + base0;
-    var caseName = isDefault ? 'State forecast' : free ? (p.migration_pct === 50 ? 'Half the migration' : '1.5× the migration') : 'Your scenario';
+    var caseName = isDefault ? 'State forecast' : free ? preName(p.migration_pct) : 'Your scenario';
     if (fig && fig.total > 0) {
       var allN = ctx.isCounty ? fig.total : Math.round(fig.total / 10) * 10;
       head = (T.withLead || function (h) { return h; })(head, { html: (ctx.isCounty ? '' : 'About ') + '<em>' + num(allN) + ' more homes</em> would be needed in ' + esc(geo.name) + ' by ' + fig.year +
@@ -202,7 +209,7 @@
         var pc = { migration_pct: pr.params.migration_pct, births_pct: 100, deaths_pct: 100 };
         var f = SB.twentyYearFigure(SB.homesSeries(ctx, pc), ctx);
         var x = new URLSearchParams(); x.set('g', g); if (pc.migration_pct !== 100) x.set('m', pc.migration_pct);
-        var name = pc.migration_pct === 100 ? 'State forecast' : pc.migration_pct === 50 ? 'Half the migration' : '1.5× the migration';
+        var name = preName(pc.migration_pct);
         var how = pc.migration_pct === 100 ? 'Migration, births and deaths as the state forecasts them' : 'Migration at ' + pc.migration_pct + '% of the state forecast; births and deaths as forecast';
         return { href: '#/places/scenario?' + x, name: name, how: how, f: f, on: pc.migration_pct === p.migration_pct };
       });
@@ -211,6 +218,7 @@
           '<span class="sc-case-v">' + esc(c.f ? num(c.f.total) + ' homes by ' + c.f.year : '—') + '</span><span class="note">' + esc(c.how) +
           (c.f && c.f.inCommuters != null ? '. ' + num(c.f.growth) + ' for new residents plus ' + num(c.f.inCommuters) + ' for in-commuters.' : '.') + '</span></a></li>';
       }).join('') + '</ul>' +
+      (global.ScenarioPresets && global.ScenarioPresets.record ? '<p class="note sc-record">' + esc(global.ScenarioPresets.record.line) + ' ' + esc(global.ScenarioPresets.record.detail) + ' <span class="sc-src">' + esc(global.ScenarioPresets.record.source) + '.</span></p>' : '') +
       '<p class="note sc-assume"><strong>Assumed in every case.</strong> The State Demography Office forecast for ' + esc(ctx.counties.map(function (c) { return c.name || c.fips; }).join(', ')) +
         ' (' + esc(String(ctx.counties[0].baseline.vintage || '').replace(/["\u201c\u201d]/g, '').replace(/\s+Prepared.*$/i, '').trim()) + '). Households per person change as that forecast expects. Target vacancy' + (vacTxt ? ' ' + esc(vacTxt) : '') +
         ', as on the needs assessment.' + (ctx.isCounty ? '' : ' ' + esc(geo.name) + ' keeps its share of the county.') + ' Homes for people who commute in today stay fixed.</p>' +

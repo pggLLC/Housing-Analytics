@@ -35,7 +35,7 @@
     Promise.all([hna, getJson('data/hna/projections/' + g + '.json'), getJson('data/co_ami_gap_by_county.json'),
       opt('data/hna/vacancy-status.json'), opt('data/hna/chas_affordability_gap.json'), opt('data/hna/lihtc/' + g + '.json'),
       opt('data/hna/workforce-need.json'), opt('data/market/co-construction-labor-cost.json'), opt('data/hna/permits.json'),
-      opt('data/hna/sdo-household-check.json'), opt('data/hna/forecast-error.json'), opt('data/hna/ownership-need.json')]).then(function (r) {
+      opt('data/hna/sdo-household-check.json'), opt('data/hna/forecast-error.json'), opt('data/hna/recent-mover-tenure.json'), opt('data/hna/ownership-need.json')]).then(function (r) {
       c.digest = r[0][0]; c.summary = r[0][1]; c.proj = r[1];
       c.vac = r[3] && r[3].geographies ? r[3].geographies[g] || null : null;
       c.chas = r[4] && r[4].counties ? r[4].counties[g] || null : null;
@@ -48,8 +48,10 @@
       // SDO's own counts: where new homes went and where its forecast starts; and how far past forecasts missed (paul 18 Dec 2026).
       c.sdo = r[9] && r[9].counties ? r[9].counties[g] || null : null;
       c.fe = r[10] || null;
+      // How households who moved in within two years rent or own at each income, the county’s own rates (paul 25 Dec 2026, "Do both").
+      c.movers = r[11] && r[11].counties && r[11].counties[g] ? r[11].counties[g].owner_share_used : null;
       // The ownership screen's price class: "priced-out" moves owner growth at or below 80% AMI to rentals (tenYear).
-      c.own = r[11] && r[11].records ? r[11].records[g] || null : null;
+      c.own = r[12] && r[12].records ? r[12].records[g] || null : null;
       var cs = r[2].counties; cs = Array.isArray(cs) ? cs : Object.keys(cs).map(function (k) { return cs[k]; });
       c.gap = cs.filter(function (x) { return x.fips === g; })[0] || null;
       c.ready = true; Shell.render();
@@ -136,7 +138,7 @@
       replacement: (hn.replacement || {}).cumulative_units, ownerShare: ts.owner_share, profile: a, vac: c.vac, chas: c.chas,
       credits: c.credits ? D.rentLimitsEnding(c.credits, null, 2026, 2036) : null, permits: c.permits,
       check: c.sdo ? { residentShare: c.sdo.new_homes ? c.sdo.new_homes.resident_share : null, lastEstimate: c.sdo.households ? c.sdo.households.last_estimate_year : null } : null, from: 2026, to: 2036,
-      pricedOut: !!c.own && c.own.affordability_classification === 'priced-out' }) : null;
+      movers: c.movers, pricedOut: !!c.own && c.own.affordability_classification === 'priced-out' }) : null;
     if (T && !T.parts.growth) T = null;
     var path = T && D.forecastPath && c.sdo ? D.forecastPath(c.sdo, 2026, 2036) : null;
     var miss = T && D.forecastMiss && c.proj.population_dola ? D.forecastMiss(c.fe, c.proj.population_dola[0], 10) : null;
@@ -146,16 +148,27 @@
       var out = '';
       if (T && T.parts.growth.decline && path) out += ' The State Demography Office counted ' + num(path.counted) + ' households here in ' + path.lastEstimateYear + '; its forecast starts at ' + num(path.first) + ' in 2026 and reaches ' + num(path.end) + ' by 2036' +
         (Math.abs(path.jump) >= 25 ? ', about ' + num(Math.abs(path.fromCount)) + (path.fromCount < 0 ? ' fewer' : ' more') + ' than it counted' : '') + ' (' + SDO_HH + ').';
-      if (miss) out += ' This is a forecast, not a count: two in three past trend forecasts for Colorado counties this size missed by up to ' + Math.round(miss.pct) + '% at ten years (<a href="' + SDO_URL + '">SDO estimates, 1970–2025</a>).';
+      // The growth range (backtest of 26 Dec 2026) says how far growth forecasts miss; this older line stays for a falling forecast.
+      if (miss && (!T || T.parts.growth.decline || !T.parts.growth.range)) out += ' This is a forecast, not a count: two in three past trend forecasts for Colorado counties this size missed by up to ' + Math.round(miss.pct) + '% at ten years (<a href="' + SDO_URL + '">SDO estimates, 1970–2025</a>).';
       return out;
     };
     var incLine = function () {
+      var w = wfWhere;
+      if (w) {
+        var sum = function (b) { return b ? ['le30', '30_50', '50_60', '60_80', '80_120'].reduce(function (a, k) { return a + (b[k] || 0); }, 0) : 0; };
+        var out = sum(w.outside_county), same = sum(w.same_county);
+        if (!(out > 0)) return '';
+        // paul 26 Dec 2026, "do the plan", step 5: the base is 0%; a same-county move closer is a shift between towns.
+        return '<p><strong>Beside this count, not in it: workers who commute in.</strong> About ' + about(out) + ' households at or below 120% AMI commute in from outside the county' +
+          (same > 0 ? '; ' + about(same) + ' more live elsewhere in the county, a shift between towns if they moved, not added need' : '') + '. Homes built and held for workers could draw from them (<a href="' + LODES_URL + '">Census LEHD LODES, 2024</a>).</p>';
+      }
       var st = T && T.parts.shortToday ? T.parts.shortToday.total : null;
       if (!wfInc || !(wfInc.homes > 0) || st == null || wfInc.homes <= st) return '';
       var times = st >= 1 ? wfInc.homes / st : null;
       return '<p><strong>Beside this count, not in it: workers who commute in.</strong> About ' + about(wfInc.homes) + ' homes if a quarter of in-commuter households at or below 120% AMI moved closer (' + about(wfInc.people) + ' people commute in; their jobs are counted as households)' +
         (times != null && times >= 1.5 ? ', ' + (times >= 10 ? 'more than 10' : Math.round(times)) + ' times today’s shortage' : '') + ' (<a href="' + LODES_URL + '">Census LEHD LODES, 2024</a>). They are in the 20-year figure.</p>';
     };
+    var wfWhere = c.wf && c.wf.incommuter_households_by_ami && c.wf.incommuter_households_by_ami.outside_county ? c.wf.incommuter_households_by_ami : null;
     var wfInc = c.wf && c.wf.present_incommuter_need && typeof c.wf.present_incommuter_need.move_closer_25 === 'number' ? { homes: c.wf.present_incommuter_need.move_closer_25, people: c.wf.incommuters } : null;
     S.dola = '<a href="' + DOLA_GUIDE + '">DOLA Housing Needs Assessment Guide, pp. 42–46</a>';
     S.chfa = '<a href="' + CHFA_URL + '">CHFA tax credit properties</a>';
@@ -237,7 +250,14 @@
     var tenList = function () {
       var P = T.parts, li = [];
       if (!P.growth.decline) li.push(num(P.growth.total) + ' for ' + hhTxt + 'new households, with room for people to move: ' + num(P.growth.renter) + ' rentals and ' + num(P.growth.owner) + ' owner homes.' +
-        (P.growth.ownerToRent >= 1 ? ' The rentals include ' + num(Math.round(P.growth.ownerToRent)) + ' homes for new households at or below 80% AMI who would otherwise be counted as owners: the typical home here costs more than a household at 100% AMI can buy, so they are counted as renters (COHO ownership screen).' : ''));
+        // Codex HA #3492 (P1): name both rules that move growth from owned to rented, as the place page does.
+        (P.growth.strain ? ' Growth is counted at ' + Math.round(P.growth.strain.share * 100) + '% rentals, not today\u2019s ' + Math.round((P.growth.strain.todayShare || 0) * 100) + '%, because few rentals were built here after 2010 and renters show strain (Census ACS); that moves about ' + num(Math.round(P.growth.strain.moved)) + ' homes from owned to rented.'
+          : ' Split as households at each income here rent or own today (Census CHAS).') +
+        (P.growth.ownerToRent >= 1 ? ' The typical home here costs more than a household at 100% AMI can buy, so about ' + num(Math.round(P.growth.ownerToRent)) + ' new households at or below 80% AMI who would otherwise be counted as owners are counted as renters (COHO ownership screen).' : '') +
+        ' About ' + num(Math.round(P.growth.lowRenter)) + ' of the growth rentals are for households at or below 80% AMI.' +
+        // paul 26 Dec 2026, "do the plan": the recent-mover split is the high end, never the count; growth as a range.
+        (P.growth.movers && P.growth.movers.renter > P.growth.renter ? ' High end, not the count: split like households that moved in within two years (Census ACS 2020–2024 microdata), about ' + num(Math.round(P.growth.movers.renter)) + ' rentals; renters move about four times as often as owners, so movers overstate new renters.' : '') +
+        (P.growth.range ? ' If growth lands as past forecasts have (two in three 10-year county forecasts came in at 0.07 to 1.38 times the forecast; <a href="' + SDO_URL + '">SDO estimates, 1970–2025</a>), growth would be about ' + num(P.growth.range.low) + ' to ' + num(P.growth.range.high) + ' homes.' : ''));
       if (P.shortToday) {
         var st = P.shortToday, cr = st.carried, vacN = st.survey.total - st.crowded;
         li.push(num(st.total) + ' to ease crowding and low vacancy today' + (cr ? ', carried to ' + cr.to : '') + ': the 2020–2024 survey finds ' + num(st.survey.total) + ', one home for every two overcrowded homes (' + num(st.crowded) + '), ' +

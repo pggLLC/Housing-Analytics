@@ -48,10 +48,10 @@ assert.deepEqual(
   Object.fromEntries(canonical.map(preset => [preset.key, preset.params])),
   {
     baseline: { births_pct: 100, deaths_pct: 100, migration_pct: 100 },
-    low_growth: { births_pct: 100, deaths_pct: 100, migration_pct: 50 },
-    high_growth: { births_pct: 100, deaths_pct: 100, migration_pct: 150 },
+    low_growth: { births_pct: 100, deaths_pct: 100, migration_pct: 30 },
+    high_growth: { births_pct: 100, deaths_pct: 100, migration_pct: 140 },
   },
-  'Scenario Builder presets are percentages of SDO\'s forecast: SDO, half and 1.5x its migration',
+  'Scenario Builder presets are percentages of SDO\'s forecast: SDO, and the middle half of the migration record (30% and 140%)',
 );
 
 for (const preset of canonical) {

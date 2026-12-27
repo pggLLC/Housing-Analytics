@@ -11,5 +11,54 @@
 *	heading	for chaffee county the public data points to an ownership supportive strategy
 *	heading	for lake city the public data points to an ownership supportive strategy
 *	heading	ownership supportive strategy provisional
+# paul 26 Dec 2026 card "Merge both and allow links": the scenario page's 50%/150% preset links become 30%/140% (HA #3492).
+*	link	half the migration # homes by # migration at # of the state forecast births and 
+*	link	# the migration # homes by # migration at # of the state forecast births and dea
 # paul 26 Dec 2026 ("finish the small tasks", dead-end fix): the full calculators' no-place Next opens the step itself, not select-jurisdiction.html. Same link, new address.
 *	link	next pick a place then step # recommendation
+# paul 27 Dec 2026 card "Merge 669 and allow folds": lab #666 shows a one-line source as plain text, not under a Source fold (HA #3492).
+#/?door=build&town=08015|1280	fold	source
+#/?door=build&town=0842330|1280	fold	source
+#/?door=build&town=0867280|1280	fold	source
+#/?door=build|1280	fold	source
+#/?door=council&town=08015|1280	fold	source
+#/?door=council&town=0842330|1280	fold	source
+#/?door=council&town=0867280|1280	fold	source
+#/?door=council|1280	fold	source
+#/?door=operate&town=08015|1280	fold	source
+#/?door=operate&town=0842330|1280	fold	source
+#/?door=operate&town=0867280|1280	fold	source
+#/?door=operate|1280	fold	source
+#/?town=08015&door=build|1280	fold	source
+#/?town=08015&door=council|1280	fold	source
+#/?town=08015&door=operate|1280	fold	source
+#/?town=08015|1280	fold	source
+#/?town=0842330&door=build|1280	fold	source
+#/?town=0842330&door=council|1280	fold	source
+#/?town=0842330&door=operate|1280	fold	source
+#/?town=0842330|1280	fold	source
+#/?town=0867280&door=build|1280	fold	source
+#/?town=0867280&door=council|1280	fold	source
+#/?town=0867280&door=operate|1280	fold	source
+#/?town=0867280|1280	fold	source
+#/|1280	fold	source
+colorado-deep-dive.html#/place/08015|390	fold	source
+colorado-deep-dive.html#/place/0842330|390	fold	source
+colorado-deep-dive.html#/places/deep-dive?tab=direction|390	fold	source
+colorado-deep-dive.html|390	fold	source
+construction-commodities.html|390	fold	source
+index.html|1280	fold	source
+places-hub.html#/places/costs|390	fold	source
+places-hub.html#/places/deep-dive?tab=funding|390	fold	source
+places-hub.html#/places/deep-dive?tab=history|390	fold	source
+places-hub.html#/places/deep-dive?tab=need&quad=aligned|390	fold	source
+places-hub.html#/places/deep-dive?tab=need&quad=funded-above-need|390	fold	source
+places-hub.html#/places/deep-dive?tab=need&quad=underserved|390	fold	source
+places-hub.html#/places/deep-dive?tab=need|390	fold	source
+places-hub.html#/places/deep-dive?tab=overview&map=08003|390	fold	source
+places-hub.html#/places/deep-dive?tab=overview&map=08013|390	fold	source
+places-hub.html#/places/deep-dive?tab=overview&map=08014|390	fold	source
+places-hub.html#/places/deep-dive?tab=patterns&mtp=0800760|390	fold	source
+places-hub.html#/places/deep-dive?tab=patterns&mtp=0800925|390	fold	source
+places-hub.html#/places/deep-dive?tab=patterns&mtp=0801090|390	fold	source
+places-hub.html#/places/deep-dive|390	fold	source
