@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-27T02:57:17.918Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-27T10:16:11.800Z. Do not edit by hand.
 
 ---
 
@@ -103,7 +103,7 @@
 
 | File | Size | Valid JSON | Notes |
 |------|------|-----------|-------|
-| `data/_manifest.json` | 1005.6 KB | ✅ | — |
+| `data/_manifest.json` | 1005.9 KB | ✅ | — |
 | `data/_qa-status.json` | 7.3 KB | ✅ | — |
 | `data/affordable-housing/chfa-awards/2026-round-one.json` | 15.8 KB | ✅ | — |
 | `data/affordable-housing/chfa-awards/2026-round-two.json` | 29.2 KB | ✅ | — |
@@ -1832,9 +1832,9 @@
 | `data/insights/catalog.json` | 14.0 KB | ✅ | — |
 | `data/jurisdiction-briefs/_lihtc-applications-excluded.json` | 465 B | ✅ | — |
 | `data/jurisdiction-briefs/_lihtc-applications.json` | 438.9 KB | ✅ | — |
-| `data/kalshi/prediction-market.json` | 11.3 KB | ✅ | — |
+| `data/kalshi/prediction-market.json` | 8.7 KB | ✅ | — |
 | `data/lihtc-trends-by-county.json` | 13.9 KB | ✅ | — |
-| `data/manifest.json` | 253.0 KB | ✅ | — |
+| `data/manifest.json` | 253.2 KB | ✅ | — |
 | `data/market/aamd-denver-vacancy.json` | 2.2 KB | ✅ | — |
 | `data/market/acs_median_rent_co.json` | 133.0 KB | ✅ | — |
 | `data/market/acs_older_rentals_co.json` | 836.4 KB | ✅ | — |
@@ -2552,7 +2552,7 @@
 | `test/local-studies.test.mjs` | 7.4 KB |
 | `test/lodes-tract-od.test.js` | 8.9 KB |
 | `test/map-container-resize.test.js` | 3.1 KB |
-| `test/map-reset.test.js` | 1.3 KB |
+| `test/map-reset.test.js` | 2.4 KB |
 | `test/market-construction.test.js` | 6.5 KB |
 | `test/market-direction-tab.test.mjs` | 25.6 KB |
 | `test/market-study-page.test.js` | 29.5 KB |
@@ -3005,7 +3005,7 @@
 | `.github/workflows/market_data_build.yml` | 22.4 KB |
 | `.github/workflows/merge-ref-gate.yml` | 3.6 KB |
 | `.github/workflows/nhgis-county-pull.yml` | 2.7 KB |
-| `.github/workflows/nothing-lost.yml` | 6.8 KB |
+| `.github/workflows/nothing-lost.yml` | 7.6 KB |
 | `.github/workflows/pab-allocations-annual.yml` | 4.0 KB |
 | `.github/workflows/pages-deploy-watchdog.yml` | 652 B |
 | `.github/workflows/policy-review-reminders.yml` | 2.1 KB |

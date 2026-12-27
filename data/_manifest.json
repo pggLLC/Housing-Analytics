@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-27T02:57:50.302Z",
+    "generated_at": "2026-12-27T10:16:42.276Z",
     "root": "data/",
     "file_count": 2040,
-    "total_size_bytes": 253712021,
+    "total_size_bytes": 253709469,
     "kinds": {
       "json": 1991,
       "geojson": 35,
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-27T02:57:46.758Z",
+      "mtime": "2026-12-27T10:16:38.880Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -37514,8 +37514,8 @@
     {
       "path": "kalshi/prediction-market.json",
       "kind": "json",
-      "size_bytes": 11586,
-      "mtime": "2026-12-20T09:33:59.286Z",
+      "size_bytes": 8910,
+      "mtime": "2026-12-27T10:15:59.373Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -37524,7 +37524,7 @@
       ],
       "key_count": 3,
       "primary_array_key": "items",
-      "primary_array_length": 7,
+      "primary_array_length": 6,
       "primary_array_first_keys": [
         "metric",
         "label",
@@ -37557,8 +37557,8 @@
     {
       "path": "manifest.json",
       "kind": "json",
-      "size_bytes": 259103,
-      "mtime": "2026-12-27T01:02:15.136Z",
+      "size_bytes": 259227,
+      "mtime": "2026-12-27T10:15:59.373Z",
       "shape": "object",
       "keys": [
         "generated",
@@ -39877,7 +39877,7 @@
       "path": "paper/figures.json",
       "kind": "json",
       "size_bytes": 16275,
-      "mtime": "2026-12-27T02:57:48.457Z",
+      "mtime": "2026-12-27T10:16:40.317Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39901,7 +39901,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-27T02:57:48.045Z",
+      "mtime": "2026-12-27T10:16:39.991Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
