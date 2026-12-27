@@ -959,9 +959,14 @@
       var areaWords = (now.label || 'the market area') + ', ' + num(now.tracts || 0) + (now.tracts === 1 ? ' census tract' : ' census tracts');
       if (mx) {
         // A mix leads with its own rate, then its tightest level, then every home at the top level as one scenario.
+        // A level whose count is a measured zero cannot fill its homes from this area: it is named first, as the tightest
+        // (Codex on HA #3504); a count that is missing (null) is left out, never read as zero.
         var tight = mx.rows.filter(function (r) { return r.capture != null; }).sort(function (x, y) { return y.capture - x.capture; })[0];
+        var none = mx.rows.filter(function (r) { return r.q === 0 && r.homes > 0; }), noneHomes = none.reduce(function (n, r) { return n + r.homes; }, 0);
+        var noneLv = none.map(function (r) { return r.tier + '%'; }), noneWords = noneLv.length > 1 ? noneLv.slice(0, -1).join(', ') + ' and ' + noneLv[noneLv.length - 1] : noneLv[0];
         ld.innerHTML = esc(num(units)) + ' homes spread over ' + esc(spread) + ' would need <em>' + esc(mx.capRange ? shareCounty(mx.capRange[0]) + ' to ' + shareCounty(mx.capRange[1]) : shareCounty(mx.capture)) + '</em> of the ' + esc(mq) + ' renter households who qualify at any of those levels' +
-          (tight && mx.rows.length > 1 ? '; the tightest level, ' + esc(tight.tier) + '% AMI, would need ' + esc(shareCounty(tight.capture)) : '') + '. All ' + esc(num(units)) + ' at ' + esc(tier) + '% AMI ' + (m && m.capture != null ? 'would need ' + esc(rg ? shareCounty(rg.capLo) + ' to ' + shareCounty(rg.capHi) : shareCounty(m.capture))
+          (none.length ? '; no renter household in the market area qualifies at ' + esc(noneWords) + ' AMI, so ' + esc(num(noneHomes)) + ' of the homes have no renters there to draw on'
+            : tight && mx.rows.length > 1 ? '; the tightest level, ' + esc(tight.tier) + '% AMI, would need ' + esc(shareCounty(tight.capture)) : '') + '. All ' + esc(num(units)) + ' at ' + esc(tier) + '% AMI ' + (m && m.capture != null ? 'would need ' + esc(rg ? shareCounty(rg.capLo) + ' to ' + shareCounty(rg.capHi) : shareCounty(m.capture))
             : 'would have no capture rate: no renter household in the market area qualifies at that level') + '.';
         if (ls) ls.textContent = 'Capture rate for the mix (' + mx.rows.map(function (r) { return num(r.homes) + ' at ' + r.tier + '%'; }).join(', ') + ' AMI) across ' + areaWords + '. COHO capture engine, HUD CHAS 2019–2023' + (mx.ranged || rg ? ' and Census renter incomes' : '') + ', Census ACS 2020–2024' + (now.est26 ? ' grown to 2026' : '') + ', CHFA rules.';
       } else if (m && m.capture != null) {

@@ -1836,7 +1836,7 @@
       : head + ' A ' + num(ctx.units) + '-home ' + (isOlder(b) ? 'older-adult ' : '') + 'project at ' + ctx.tier + '% AMI would need ' + p1(m.capture) + ' of the ' + num(m.qualified) + ' ' + who(b) + ' there who qualify' + migWords(b) + '; with the ' + num(m.comparable) + ' comparable ' + kind(b) + ' tax credit homes' + m.there + ', CHFA’s rate is ' + p1(m.chfa) + '.';
     // A project's own mix leads; "all at one level" follows as a scenario (paul, 27 Dec 2026).
     if (mx) {
-      var rr = function (r) { return r.range ? p1(r.range[0]) + ' to ' + p1(r.range[1]) : p1(r.chfa); };
+      var rr = function (r) { return r.q === 0 ? 'none (no renter household here qualifies)' : r.range ? p1(r.range[0]) + ' to ' + p1(r.range[1]) : p1(r.chfa); };
       ans = head + ' Spread as ' + mixHomes(mx) + ' AMI, the ' + num(mx.homes) + ' homes would need ' + (mx.capRange ? p1(mx.capRange[0]) + ' to ' + p1(mx.capRange[1]) : p1(mx.capture)) + ' of the ' + num(mx.q) + ' renter households there who qualify at any of those levels' +
         '; with the ' + num(mx.comparable) + ' comparable tax credit homes at those levels, CHFA’s rate is ' + rr(mx) + '. Level by level, CHFA’s rate is ' + mx.rows.map(function (r) { return rr(r) + ' at ' + r.tier + '%'; }).join(', ') + '.' +
         ' If all ' + num(ctx.units) + ' homes were at ' + ctx.tier + '% AMI instead: ' + (m.capture == null ? 'no capture rate, since no renter household here qualifies at ' + ctx.tier + '% AMI, so that scenario fails its tests'
