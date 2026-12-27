@@ -311,9 +311,29 @@
           "file": "js/market-analysis-scoring.js",
           "function": "chfaQualifiedRenters",
           "sha": "48a933a180fdd8e7"
+        },
+        {
+          "file": "hub/tract-capture.js",
+          "function": "mixRate",
+          "sha": "d5950f8e4c5fc3d1"
+        },
+        {
+          "file": "hub/tract-capture.js",
+          "function": "mixOn",
+          "sha": "f1005e6c717046e5"
+        },
+        {
+          "file": "hub/tract-capture.js",
+          "function": "incomeRange",
+          "sha": "abeb785a4729dc96"
+        },
+        {
+          "file": "hub/market.js",
+          "function": "projectOf",
+          "sha": "1ce56d6b4f82bfcd"
         }
       ],
-      "reviewed": "2026-11-24"
+      "reviewed": "2026-12-27"
     },
     {
       "section": "m-need-demand",
