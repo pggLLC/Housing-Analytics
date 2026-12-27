@@ -21,7 +21,7 @@
   "policy-hub.html"
  ],
  "lab": {
-  "commit": "2132aa215ac2ef50fbce13d96b52e712c132df25",
+  "commit": "de007754fb232e5dce23b91fc2b0f32c64a32773",
   "dirty": false
  },
  "files": {
@@ -56,7 +56,7 @@
   "hub/deal-extras.js": "53f48fcdd0f7d82e6780f340f35ab9518ca4260d8bf78641b39bc6db317dc8ee",
   "hub/deal-file.js": "2586f325eca9b2d12e5947d1e49d6a259e663fe6d981309a933c2a5363987358",
   "hub/deal-quick-sale.js": "fe3f2254e56b7cc983b417fb320208027bd71d8ea0b230aefb8dc8b23d9bbf30",
-  "hub/deal-quick.js": "b8bca83169e6d23d18e18b45bbd876788b50c3943a317737dfbd25c98bdf0e65",
+  "hub/deal-quick.js": "1487aa96a8ec32eb9e263386ef31e21283efa328d1024753ff43f10274066369",
   "hub/deal-tool.js": "931b251ba6cad6b42fefb2c7d97d86a174375888f957ce5e9f5822b77095fd39",
   "hub/deal-town.js": "6f8933bb7d77b97a9b96c027b6277e783b3a0e492f4f024a5e3be611ba19205b",
   "hub/deals.js": "636f1d4c6b024ac32b62ab5c80f170993c81479086af30031cf8b1633232e14b",
@@ -179,7 +179,7 @@
   "js/hna/hna-ownership-need.js": "d3413b27369fcf710566fc78b7857dfd41a812e5c95088a9640613952e2b8a74",
   "js/hna/ownership-resale.js": "cc92b329b502d004c28449772649f21d39aa673efdfb4378ca8e9c0b7e5b2f93",
   "js/market-analysis-scoring.js": "edcf804f9fbed09e3e2fd65a63b2bd94d031d4cde6fe67ece3782703cdbdacae",
-  "js/workflow/recommendation-contract.js": "0dfa0459f31852e09dd2ba66f65f73743e0b0a846cfaf2a6b4490a0414fb7e3f",
+  "js/workflow/recommendation-contract.js": "813839222cee55b832a29415a92f913df19f72c5f687e99db614bfc6571f51a6",
   "js/transit-zone.js": "e625afb1746b576a159cb5167cf2432c627635e6dcd88205c990190b549282b6",
   "js/data-quality-check.js": "1922da9fa9e90c2422409cc9e902bc3b68b9cb7c939ddfc720bf78d632595578",
   "js/agency-funding-model.js": "84b49273471bfe302f485841b6f58e0df07ad497586f0858b6b8d85f05319796",

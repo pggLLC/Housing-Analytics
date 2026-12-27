@@ -940,7 +940,8 @@
   function saveBlock() {
     var P = global.LabProjects, g = pagePlace();
     if (!P || !g || !lastRun || kind === 'sale') return '';
-    if (saved && saved.g === g) return '<div class="callout quick-saved" role="status"><p><strong>Saved to ' + esc(saved.name) + '.</strong> The Recommendation quotes it as a quick estimate.</p>' +
+    // "Saved" only while the estimate on screen is the one stored: any change (a box, the undo, a price reset) shows the form again.
+    if (saved && saved.g === g && saved.sig === JSON.stringify(lastRun)) return '<div class="callout quick-saved" role="status"><p><strong>Saved to ' + esc(saved.name) + '.</strong> The Recommendation quotes it as a quick estimate.</p>' +
       '<p><a href="#/project/' + esc(saved.pid) + '">Open the project</a> · <a href="#/recommendation?g=' + esc(g) + '&p=' + esc(saved.pid) + '">Recommendation</a></p></div>';
     var mine = P.list().filter(function (x) { return x.jurisdiction && String(x.jurisdiction.geoid) === g; });
     var Pl = global.LabPlaces, here = Pl && Pl.entryFor && Pl.entryFor(g) ? Pl.entryFor(g).label : g;
@@ -964,10 +965,10 @@
         county: r.county, countyName: r.countyName, credit: r.credit, year: r.year, savedForGeoid: g, savedForName: here, fullCalculator: r.full,
         engine: 'DealEngine.computeDeal, as the quick estimate runs it (site/deal-quick.js)' },
       origin: { route: '#/deal-calculator?g=' + g } });
-    saved = { g: g, pid: p.projectId, name: p.name };
+    saved = { g: g, pid: p.projectId, name: p.name, sig: JSON.stringify(r) };
   }
   function results(units) {
-    lastLead = null;
+    lastLead = null; lastRun = null; // an estimate that stops (no county, no homes, a land cost it cannot use) offers nothing to save
     // Where the estimate will be, a card that says what it waits for and goes to the county box (paul, 26 Nov 2026).
     if (!q.county) return '<div class="quick-prompt sp-empty"><p class="sp-empty-t">Pick a county to see the estimate</p><p>The county sets the rent and income limits, so the tax credits, loan and gap wait for it. Your other entries are kept.</p><button type="button" class="button-link" data-to-picker="1">Pick a county \u2191</button></div>';
     if (!(units > 0)) return '<p class="note quick-prompt">Add homes at one or more income limits.</p>';
