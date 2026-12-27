@@ -257,7 +257,7 @@
         ' About ' + num(Math.round(P.growth.lowRenter)) + ' of the growth rentals are for households at or below 80% AMI.' +
         // paul 26 Dec 2026, "do the plan": the recent-mover split is the high end, never the count; growth as a range.
         (P.growth.movers && P.growth.movers.renter > P.growth.renter ? ' High end, not the count: split like households that moved in within two years (Census ACS 2020–2024 microdata), about ' + num(Math.round(P.growth.movers.renter)) + ' rentals; renters move about four times as often as owners, so movers overstate new renters.' : '') +
-        (P.growth.range ? ' If growth lands as past forecasts have (two in three 10-year county forecasts came in at 0.07 to 1.38 times the forecast), growth would be about ' + num(P.growth.range.low) + ' to ' + num(P.growth.range.high) + ' homes.' : ''));
+        (P.growth.range ? ' If growth lands as past forecasts have (two in three 10-year county forecasts came in at 0.07 to 1.38 times the forecast; <a href="' + SDO_URL + '">SDO estimates, 1970–2025</a>), growth would be about ' + num(P.growth.range.low) + ' to ' + num(P.growth.range.high) + ' homes.' : ''));
       if (P.shortToday) {
         var st = P.shortToday, cr = st.carried, vacN = st.survey.total - st.crowded;
         li.push(num(st.total) + ' to ease crowding and low vacancy today' + (cr ? ', carried to ' + cr.to : '') + ': the 2020–2024 survey finds ' + num(st.survey.total) + ', one home for every two overcrowded homes (' + num(st.crowded) + '), ' +

@@ -143,8 +143,11 @@
     // Preset names and percentages come from js/projections/scenario-presets.js, never copied here, so a change to the
     // presets there (paul 26 Dec 2026, "do the plan", step 4: set from the migration record) reaches this page whole.
     var PRE = (global.ScenarioPresets && global.ScenarioPresets.list) || [];
-    var preName = function (m) { var hit = PRE.filter(function (pr) { return pr.params.migration_pct === m && pr.params.births_pct === 100 && pr.params.deaths_pct === 100; })[0]; return m === 100 ? 'State forecast' : hit ? hit.label : 'Migration at ' + m + '%'; };
-    if (free) { var fm = PRE.some(function (pr) { return pr.params.migration_pct === p.migration_pct; }) && p.births_pct === 100 && p.deaths_pct === 100 ? p.migration_pct : 100; p = { migration_pct: fm, births_pct: 100, deaths_pct: 100 }; }
+    // Shared links made before the 26 Dec 2026 presets (m=50 and m=150) still open the case they named, under its old
+    // name, so no saved or sent address changes meaning (nothing-lost, HA #3492). The page offers only the new presets.
+    var OLD = { 50: 'Half the migration', 150: '1.5\u00d7 the migration' };
+    var preName = function (m) { var hit = PRE.filter(function (pr) { return pr.params.migration_pct === m && pr.params.births_pct === 100 && pr.params.deaths_pct === 100; })[0]; return m === 100 ? 'State forecast' : hit ? hit.label : OLD[m] || 'Migration at ' + m + '%'; };
+    if (free) { var fm = (PRE.some(function (pr) { return pr.params.migration_pct === p.migration_pct; }) || OLD[p.migration_pct]) && p.births_pct === 100 && p.deaths_pct === 100 ? p.migration_pct : 100; p = { migration_pct: fm, births_pct: 100, deaths_pct: 100 }; }
     var past = null, avg = 0, span = null;
     ctx.counties.forEach(function (c) {
       var a = CCM.averageAnnualMigration(c.baseline, SB.HORIZON_YEARS); avg += a == null ? 0 : a;

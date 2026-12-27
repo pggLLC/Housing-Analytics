@@ -56,7 +56,8 @@ def load_allow(path):
     if not path: return A
     with open(path) as f: lines = f.read().splitlines()
     for line in lines:
-        if not line or line.startswith('#'): continue
+        # A comment starts with '#' and has no tab; Home's views ('#/?town=...') start with '#' too, so a line with tabs is an entry.
+        if not line or (line.startswith('#') and '\t' not in line): continue
         A.add(tuple(line.split('\t')))  # view-key \t kind \t name  (any destination)
     return A
 def size_losses(bv, cv):
