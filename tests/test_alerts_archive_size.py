@@ -2,8 +2,8 @@
 
 On 27 Dec 2026 data/alerts/alerts_archive.json reached 5.03 MiB at 90 days and
 the guard (scripts/check-data-file-sizes.mjs) turned main red. The writer now
-drops a feed summary only when it repeats the headline, writes one compact
-alert per line, and trims the oldest alerts only past ALERTS_MAX_BYTES.
+drops a feed summary only when it repeats the headline and writes one compact
+alert per line. It never drops an alert for size; past ALERTS_WARN_BYTES it warns.
 """
 
 import importlib.util
@@ -46,11 +46,21 @@ def test_serialized_archive_reads_back_unchanged():
     assert json.loads(fga.serialize_archive(meta, [])) == {'meta': meta, 'alerts': []}
 
 
-def test_committed_archive_fits_the_budget():
+def test_no_alert_is_dropped_for_size():
+    alerts = [{**GOOGLE_NEWS, 'url': f'https://example.org/{i}'} for i in range(5)]
+    meta = {'alert_count': 5}
+    body, warning = fga.archive_body(meta, [dict(a) for a in alerts], warn_bytes=10)
+    kept = json.loads(body)['alerts']
+    assert [a['url'] for a in kept] == [a['url'] for a in alerts]
+    assert all('summary' not in a for a in kept)
+    assert warning.startswith('::warning::') and 'every alert is kept' in warning
+    assert fga.archive_body(meta, [dict(a) for a in alerts])[1] == ''
+
+
+def test_committed_archive_rewrites_under_the_warning_mark():
     archive = ROOT / 'data' / 'alerts' / 'alerts_archive.json'
     data = json.loads(archive.read_text(encoding='utf-8'))
-    alerts = [{k: v for k, v in a.items() if not (k == 'summary' and fga.summary_repeats_title(a))}
-              for a in data['alerts']]
-    rewritten = fga.serialize_archive(data['meta'], alerts).encode('utf-8')
-    assert len(rewritten) <= fga.MAX_BYTES, f'{len(rewritten)} bytes once rewritten, budget {fga.MAX_BYTES}'
-    assert fga.MAX_BYTES < 5 * 1024 * 1024, 'the budget must stay under the 5 MiB size guard'
+    body, warning = fga.archive_body(data['meta'], data['alerts'])
+    assert len(json.loads(body)['alerts']) == len(data['alerts'])
+    assert not warning, warning
+    assert fga.WARN_BYTES < 5 * 1024 * 1024, 'the warning must come before the 5 MiB size guard fails'

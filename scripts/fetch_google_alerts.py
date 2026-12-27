@@ -14,8 +14,8 @@ Environment variables:
     ALERT_FEEDS_FILE  — path to newline-delimited file of RSS feed URLs
                         (default: scripts/alert_feeds.txt)
     ALERTS_MAX_AGE_DAYS — maximum age of alerts to keep in archive (default: 90)
-    ALERTS_MAX_BYTES  — size budget for the archive file (default: 4.5 MiB; the
-                        oldest alerts go only if the window holds more than fits)
+    ALERTS_WARN_BYTES — archive size that prints a workflow warning (default: 4.5 MiB;
+                        nothing is dropped, the 5 MiB data size guard is the limit)
 
 Output:
     data/alerts/alerts_archive.json
@@ -40,9 +40,9 @@ TIMEOUT = 20
 MAX_AGE_DAYS = int(os.environ.get('ALERTS_MAX_AGE_DAYS', '90'))
 # The data size guard (scripts/check-data-file-sizes.mjs) fails CI on any data file over
 # 5 MiB, and on 27 Dec 2026 this archive reached 5.03 MiB at 90 days. The writer below
-# keeps every story and sheds only repeated text; this budget is the last resort, so a
-# busy news quarter can never turn main red again.
-MAX_BYTES = int(os.environ.get('ALERTS_MAX_BYTES', str(int(4.5 * 1024 * 1024))))
+# keeps every alert and sheds only repeated text. Nothing is ever dropped for size
+# (AGENTS.md "Nothing is lost"): past this mark the run warns, well before the guard fails.
+WARN_BYTES = int(os.environ.get('ALERTS_WARN_BYTES', str(int(4.5 * 1024 * 1024))))
 
 # Default topic keyword map — used to auto-tag items
 # First match wins. Infrastructure comes first: "water and sewer grant for
@@ -208,6 +208,26 @@ def serialize_archive(meta: dict, alerts: list[dict]) -> str:
     return '{"meta":' + head + ',"alerts":[\n' + rows + ('\n' if rows else '') + ']}\n'
 
 
+def archive_body(meta: dict, alerts: list[dict], warn_bytes: int | None = None) -> tuple[str, str]:
+    """The archive file's text, with every alert, and a warning when it is getting large.
+
+    Repeated summaries are dropped in place; no alert is ever dropped here.
+    """
+    for a in alerts:
+        if summary_repeats_title(a):
+            a.pop('summary', None)
+    body = serialize_archive(meta, alerts)
+    json.loads(body)  # load_archive() reads a broken file as empty, so never write one
+    limit = WARN_BYTES if warn_bytes is None else warn_bytes
+    size = len(body.encode('utf-8'))
+    warning = ''
+    if size > limit:
+        warning = (f'::warning::alerts archive is {size} bytes, over {limit}: every alert is kept, '
+                   f'but the 5 MiB data size guard will fail soon; split the archive or shorten '
+                   f'ALERTS_MAX_AGE_DAYS with paul\'s OK')
+    return body, warning
+
+
 def load_archive() -> list[dict]:
     if OUT_FILE.exists():
         try:
@@ -261,31 +281,15 @@ def main() -> int:
     # Sort by date descending
     all_alerts.sort(key=lambda a: a.get('date') or '', reverse=True)
 
-    for a in all_alerts:
-        if summary_repeats_title(a):
-            a.pop('summary', None)
-
     meta = {
         'generated': utc_now(),
         'feed_count': len(feeds),
         'alert_count': len(all_alerts),
         'max_age_days': MAX_AGE_DAYS,
     }
-    body = serialize_archive(meta, all_alerts)
-    dropped = 0
-    while len(body.encode('utf-8')) > MAX_BYTES and all_alerts:
-        # Oldest first. Logged loudly: it means the age window holds more news than fits.
-        cut = max(1, len(all_alerts) // 100)
-        del all_alerts[-cut:]
-        dropped += cut
-        meta['alert_count'] = len(all_alerts)
-        body = serialize_archive(meta, all_alerts)
-    if dropped:
-        meta['dropped_for_size'] = dropped
-        body = serialize_archive(meta, all_alerts)
-        print(f'::warning::alerts archive over {MAX_BYTES} bytes: dropped the {dropped} oldest alert(s); '
-              f'oldest kept is {all_alerts[-1].get("date") if all_alerts else "none"}', file=sys.stderr)
-    json.loads(body)  # load_archive() reads a broken file as empty, so never write one
+    body, warning = archive_body(meta, all_alerts)
+    if warning:
+        print(warning, file=sys.stderr)
 
     OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     with open(OUT_FILE, 'w', encoding='utf-8') as f:
