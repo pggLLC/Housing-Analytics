@@ -797,11 +797,15 @@
     // through commuters?"): the regional view's rule (VIEW) on this area's jobs, a quarter of the workers whose job is in
     // these tracts and who live more than 15 miles away or in another state, as households at the town's rate per
     // in-commuter in each pay band the mix's levels fall in. Workers' households, tenure unknown: never in the tests.
-    var wf = workforce(b, siteTown(b)), fw = wf && farWorkers(b, list), MIXBAND = { 30: 'le30', 40: '30_50', 50: '30_50', 60: '50_60', 70: '60_80', 80: '60_80' };
-    if (fw && wf.incommuters > 0 && hud.q != null) {
-      var bands = {}; mx.levels.forEach(function (t) { bands[MIXBAND[t]] = true; });
+    // A level's pay band counts only when the mix's top level reaches the band's upper edge (Codex on HA #3504): the
+    // workforce data cannot split 30-50% or 60-80% AMI, so as bandOf() does, a mix topping out at 40% AMI leaves out the
+    // 30-50% band (its 30% homes' band still counts), and a mix of 40% homes alone has no in-commuter figure.
+    var wf = workforce(b, siteTown(b)), fw = wf && farWorkers(b, list), topL = mx.levels[mx.levels.length - 1];
+    var MIXBAND = { 30: ['le30', 30], 40: ['30_50', 50], 50: ['30_50', 50], 60: ['50_60', 60], 70: ['60_80', 80], 80: ['60_80', 80] }, bands = {}, edge = 0, cut = false;
+    mx.levels.forEach(function (t) { var x = MIXBAND[t]; if (x[1] <= topL) { bands[x[0]] = true; edge = Math.max(edge, x[1]); } else cut = true; });
+    if (fw && wf.incommuters > 0 && hud.q != null && edge) {
       var ic = fw.far * Object.keys(bands).reduce(function (n, k) { return n + (wf.by[k] || 0) / wf.incommuters; }, 0), qc = hud.q + ic;
-      hud.commuters = { households: ic, far: fw, bands: Object.keys(bands), q: qc, capture: qc > 0 ? mx.homes / qc : null, chfa: qc > 0 ? (mx.homes + hud.comparable) / qc : null };
+      hud.commuters = { households: ic, far: fw, bands: Object.keys(bands), edge: edge, partial: cut, q: qc, capture: qc > 0 ? mx.homes / qc : null, chfa: qc > 0 ? (mx.homes + hud.comparable) / qc : null };
     } else hud.commuters = null;
     var top = hud.rows.slice().sort(function (x, y) { return (y.chfa || 0) - (x.chfa || 0); })[0];
     hud.highest = top && top.chfa != null ? top : null;
@@ -1744,7 +1748,7 @@
       '<div class="tc-mix-levels">' + mx.rows.map(function (r) {
         return meter(r.tier + '% AMI, ' + num(r.homes) + (r.homes === 1 ? ' home' : ' homes'), r.chfa, '(' + num(r.homes) + ' + ' + num(r.comparable) + ' comparable) ÷ ' + num(r.q) + ' who qualify' + (r.range ? ' by HUD’s count (' + num(r.census.q) + ' by the Census’s)' : '') + '.', line, sp(r));
       }).join('') + '</div>' +
-      (mx.commuters && mx.commuters.chfa != null ? meter('With in-commuters who could move in, all ' + num(mx.homes) + ' homes', mx.commuters.chfa, '(' + num(mx.homes) + ' + ' + num(mx.comparable) + ' comparable) ÷ (' + num(mx.q) + ' renter households + ' + num(mx.commuters.households) + ' workers’ households): a quarter of the ' + num(mx.commuters.far.far) + ' people who work in these tracts and live ' + farWords(mx.commuters.far).replace(/^from /, '') + ', as households at these pay levels (LEHD LODES 2024). Their tenure is not known, and CHFA counts them only where comparable properties show them, so the tests leave them out.', line) : '') +
+      (mx.commuters && mx.commuters.chfa != null ? meter('With in-commuters who could move in, all ' + num(mx.homes) + ' homes', mx.commuters.chfa, '(' + num(mx.homes) + ' + ' + num(mx.comparable) + ' comparable) ÷ (' + num(mx.q) + ' renter households + ' + num(mx.commuters.households) + ' workers’ households): a quarter of the ' + num(mx.commuters.far.far) + ' people who work in these tracts and live ' + farWords(mx.commuters.far).replace(/^from /, '') + ', as households at these pay levels (LEHD LODES 2024)' + (mx.commuters.partial ? ', counted only to ' + mx.commuters.edge + '% AMI, since the pay data cannot split the band above it' : '') + '. Their tenure is not known, and CHFA counts them only where comparable properties show them, so the tests leave them out.', line) : '') +
       (mx.ranged ? '<p class="note">' + esc(mixWhy(mx)) + '</p>' : '') +
       '<h3 class="tc-mix-h">Scenario: all ' + num(ctx.units) + ' homes at ' + ctx.tier + '% AMI</h3><p class="note">The pass or fail tests below still read this scenario, as before: every home at the mix’s top level.</p>';
   }
