@@ -14,6 +14,8 @@ Environment variables:
     ALERT_FEEDS_FILE  — path to newline-delimited file of RSS feed URLs
                         (default: scripts/alert_feeds.txt)
     ALERTS_MAX_AGE_DAYS — maximum age of alerts to keep in archive (default: 90)
+    ALERTS_WARN_BYTES — archive size that prints a workflow warning (default: 4.5 MiB;
+                        nothing is dropped, the 5 MiB data size guard is the limit)
 
 Output:
     data/alerts/alerts_archive.json
@@ -36,6 +38,11 @@ OUT_FILE = REPO_ROOT / 'data' / 'alerts' / 'alerts_archive.json'
 DEFAULT_FEEDS_FILE = Path(__file__).parent / 'alert_feeds.txt'
 TIMEOUT = 20
 MAX_AGE_DAYS = int(os.environ.get('ALERTS_MAX_AGE_DAYS', '90'))
+# The data size guard (scripts/check-data-file-sizes.mjs) fails CI on any data file over
+# 5 MiB, and on 27 Dec 2026 this archive reached 5.03 MiB at 90 days. The writer below
+# keeps every alert and sheds only repeated text. Nothing is ever dropped for size
+# (AGENTS.md "Nothing is lost"): past this mark the run warns, well before the guard fails.
+WARN_BYTES = int(os.environ.get('ALERTS_WARN_BYTES', str(int(4.5 * 1024 * 1024))))
 
 # Default topic keyword map — used to auto-tag items
 # First match wins. Infrastructure comes first: "water and sewer grant for
@@ -175,6 +182,52 @@ def parse_feed(url: str) -> list[dict]:
     return items
 
 
+def _bare(text: str) -> str:
+    return re.sub(r'[\W_]+', '', html.unescape(text or '')).lower()
+
+
+def summary_repeats_title(alert: dict) -> bool:
+    """True when the feed's summary only repeats the headline and publisher.
+
+    Google News items carry "<headline> - <publisher>" as the title and
+    "<headline>  <publisher>" as the summary, which was about 0.75 MB of the
+    archive (27 Dec 2026). Nothing reads an alert's summary (generate_policy_briefs
+    builds stories from the title), and a summary that says more is kept.
+    """
+    summary = _bare(alert.get('summary', ''))
+    if not summary:
+        return False
+    title, source = _bare(alert.get('title', '')), _bare(alert.get('source', ''))
+    return summary in (title, title + source)
+
+
+def serialize_archive(meta: dict, alerts: list[dict]) -> str:
+    """One alert per line, no padding: a readable line diff at a fraction of indent=2's size."""
+    rows = ',\n'.join(json.dumps(a, ensure_ascii=False, separators=(',', ':')) for a in alerts)
+    head = json.dumps(meta, ensure_ascii=False, separators=(',', ':'))
+    return '{"meta":' + head + ',"alerts":[\n' + rows + ('\n' if rows else '') + ']}\n'
+
+
+def archive_body(meta: dict, alerts: list[dict], warn_bytes: int | None = None) -> tuple[str, str]:
+    """The archive file's text, with every alert, and a warning when it is getting large.
+
+    Repeated summaries are dropped in place; no alert is ever dropped here.
+    """
+    for a in alerts:
+        if summary_repeats_title(a):
+            a.pop('summary', None)
+    body = serialize_archive(meta, alerts)
+    json.loads(body)  # load_archive() reads a broken file as empty, so never write one
+    limit = WARN_BYTES if warn_bytes is None else warn_bytes
+    size = len(body.encode('utf-8'))
+    warning = ''
+    if size > limit:
+        warning = (f'::warning::alerts archive is {size} bytes, over {limit}: every alert is kept, '
+                   f'but the 5 MiB data size guard will fail soon; split the archive or shorten '
+                   f'ALERTS_MAX_AGE_DAYS with paul\'s OK')
+    return body, warning
+
+
 def load_archive() -> list[dict]:
     if OUT_FILE.exists():
         try:
@@ -228,19 +281,19 @@ def main() -> int:
     # Sort by date descending
     all_alerts.sort(key=lambda a: a.get('date') or '', reverse=True)
 
-    output = {
-        'meta': {
-            'generated': utc_now(),
-            'feed_count': len(feeds),
-            'alert_count': len(all_alerts),
-            'max_age_days': MAX_AGE_DAYS,
-        },
-        'alerts': all_alerts,
+    meta = {
+        'generated': utc_now(),
+        'feed_count': len(feeds),
+        'alert_count': len(all_alerts),
+        'max_age_days': MAX_AGE_DAYS,
     }
+    body, warning = archive_body(meta, all_alerts)
+    if warning:
+        print(warning, file=sys.stderr)
 
     OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     with open(OUT_FILE, 'w', encoding='utf-8') as f:
-        json.dump(output, f, indent=2)
+        f.write(body)
 
     print(f'✓ Archive has {len(all_alerts)} alerts → {OUT_FILE}')
     return 0

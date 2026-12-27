@@ -1,23 +1,23 @@
 {
   "meta": {
-    "generated": "2026-12-27T10:35:48Z",
+    "generated": "2026-12-27T16:25:01Z",
     "brief_count": 10,
-    "source_alerts": 7868,
+    "source_alerts": 7892,
     "methodology": "Policy briefs generated using GPT-4o-mini (LLM-assisted mode)."
   },
   "briefs": [
     {
-      "title": "Colorado's Housing Reforms: Expanding Backyard Homes Amidst Challenges",
+      "title": "Colorado Housing Reforms Expand Backyard Home Options Amidst Ongoing Challenges",
       "policy_topic": "General",
-      "summary": "Recent reforms in Colorado have opened up opportunities for backyard-home development on 424,000 lots, signaling progress in addressing housing shortages. However, the state is grappling with the aftermath of a historic flood that destroyed homes and resulted in fatalities, highlighting the need for resilient housing solutions. Additionally, ongoing debates about pricing software and land development underscore the complexities of the housing market in the region.",
-      "implications": "Policymakers should prioritize the integration of flood resilience measures in new housing developments, particularly in areas affected by recent disasters. Furthermore, addressing concerns about pricing software in the housing market is crucial to ensure fair access to housing. Finally, leveraging underutilized Postal Service land for housing development could provide additional solutions to the housing crisis.",
+      "summary": "Recent reforms in Colorado have opened up opportunities for backyard homes on 424,000 lots, signaling progress in addressing housing shortages. However, the state faces significant challenges, including the aftermath of a historic flood that destroyed homes and resulted in fatalities, highlighting the need for resilient housing solutions. Additionally, ongoing legislative efforts aim to further develop housing options on underutilized land, such as Postal Service properties.",
+      "implications": "To capitalize on the new backyard home options, local governments should streamline permitting processes and provide incentives for homeowners to develop these properties. Furthermore, as the state grapples with the impact of natural disasters on housing, it is crucial to integrate disaster resilience into housing policies. Policymakers should also prioritize collaboration with federal initiatives to maximize the development of underutilized land for affordable housing.",
       "related_data": "data/market/acs_tract_metrics_co.json",
       "sources": [
-        "London Daily News",
         "Colorado Politics",
-        "Hoodline",
+        "SteamboatToday.com",
+        "Denver Gazette",
         "Post Independent",
-        "SteamboatToday.com"
+        "London Daily News"
       ],
       "articles": [
         {
@@ -2723,23 +2723,23 @@
       ],
       "alert_count": 450,
       "regions": [
-        "Statewide",
-        "Denver"
+        "Denver",
+        "Statewide"
       ],
-      "generated": "2026-12-27T10:30:54Z"
+      "generated": "2026-12-27T16:24:29Z"
     },
     {
-      "title": "Addressing Colorado's Affordable Housing Crisis: Innovative Solutions and Urgent Needs",
+      "title": "Addressing Colorado's Affordable Housing Crisis: Strategies and Opportunities",
       "policy_topic": "Affordable Housing",
-      "summary": "Colorado faces a significant affordable housing crisis, with Denver alone requiring an estimated 40,000 new homes by 2036. Recent initiatives, such as cooperative living models and expanded inventory in Boulder, highlight potential pathways to alleviate housing shortages. However, challenges remain in financing and construction to meet the growing demand across the state.",
-      "implications": "Policymakers should prioritize the development of cooperative living arrangements as a viable solution to enhance affordability in urban areas. Additionally, leveraging new funding mechanisms, such as HUD\u2019s LIHTC Express Lane, can expedite the construction of affordable units. Collaborative efforts among local governments, developers, and community organizations are essential to effectively address the housing shortage and ensure sustainable growth.",
+      "summary": "Colorado faces a significant affordable housing challenge, with a projected need for 40,000 new homes by 2036. Recent initiatives, including cooperative living models and expanded housing inventories in cities like Boulder, highlight innovative approaches to tackle this issue. Additionally, funding opportunities such as the $71.1 million loan for refinancing and new programs launched in various municipalities indicate a growing commitment to affordable housing solutions.",
+      "implications": "To effectively address the housing shortage, policymakers should prioritize the development of cooperative living arrangements as a sustainable model for affordability. Expanding funding mechanisms, such as the LIHTC Express Lane, can expedite construction and renovation of affordable units. Local governments must also collaborate to share best practices and resources, ensuring a comprehensive approach to meet the housing needs of Colorado residents.",
       "related_data": "data/market/hud_lihtc_co.geojson",
       "sources": [
-        "Denverite",
-        "MultiState",
-        "9News",
+        "WesternSlopeNow.com",
+        "Tax Credit Advisor",
+        "Multifamily & Affordable Housing Business",
         "KOAA News 5",
-        "Daily Camera"
+        "MultiState"
       ],
       "articles": [
         {
@@ -3327,27 +3327,27 @@
       ],
       "alert_count": 97,
       "regions": [
-        "Boulder",
         "Colorado Springs",
-        "Statewide",
+        "Boulder",
+        "Grand Junction",
         "Colorado",
-        "Denver",
-        "Grand Junction"
+        "Statewide",
+        "Denver"
       ],
-      "generated": "2026-12-27T10:30:57Z"
+      "generated": "2026-12-27T16:24:32Z"
     },
     {
-      "title": "Colorado's Housing Market Faces Decline: A 2027 Outlook",
+      "title": "Colorado Springs Housing Market Faces Decline Heading into 2027",
       "policy_topic": "Housing Market",
-      "summary": "Recent reports indicate a cooling housing market in Colorado Springs, with a notable decline in home sales and an increase in inventory as we approach 2027. Home prices have fallen by 7.1%, positioning Colorado Springs among the bottom ten housing markets for the upcoming year. This trend raises concerns about affordability and market stability in the region.",
-      "implications": "Policymakers should consider implementing measures to support first-time homebuyers and stabilize the market, such as increasing access to affordable housing and incentivizing new construction. Additionally, monitoring mortgage rates and their impact on buyer behavior will be crucial in crafting responsive housing policies. Engaging with local stakeholders to address the rising inventory and declining sales can help mitigate potential long-term economic impacts.",
+      "summary": "Recent forecasts indicate that the Colorado Springs housing market is cooling, with a notable decline in home sales and a rise in inventory. Home prices have fallen by 7.1%, positioning Colorado Springs among the bottom ten housing markets for 2027. This trend suggests a significant shift in market dynamics as demand wanes and supply increases.",
+      "implications": "Policymakers should consider implementing measures to stimulate demand, such as incentives for first-time homebuyers or tax breaks for developers focusing on affordable housing. Additionally, addressing the rising inventory through zoning reforms could help stabilize the market. Monitoring mortgage rates and their impact on buyer behavior will be crucial in shaping future housing policies.",
       "related_data": "data/market/acs_tract_metrics_co.json",
       "sources": [
-        "Milwaukee Journal Sentinel",
-        "Detroit Free Press",
+        "The Detroit News",
         "NewsBreak: Local News & Alerts",
-        "KOAA News 5",
-        "Yahoo Finance"
+        "Norada Real Estate Investments",
+        "Axios",
+        "Yahoo"
       ],
       "articles": [
         {
@@ -3636,23 +3636,23 @@
       "alert_count": 47,
       "regions": [
         "Statewide",
-        "Colorado Springs",
-        "Colorado"
+        "Colorado",
+        "Colorado Springs"
       ],
-      "generated": "2026-12-27T10:31:00Z"
+      "generated": "2026-12-27T16:24:34Z"
     },
     {
-      "title": "Addressing Colorado's Rental Market Dynamics: Opportunities and Challenges Ahead",
+      "title": "Navigating Colorado's Housing Landscape: Addressing Rental Market Dynamics and Short-Term Rentals",
       "policy_topic": "Rent & Tenants",
-      "summary": "Recent trends indicate a significant drop in rental prices in the Denver metro area, reaching their lowest levels in four years. Concurrently, local governments are exploring measures to regulate short-term rentals and promote workforce housing, highlighting the need for balanced policies that support both tenants and property owners. As Colorado grapples with budget gaps, potential tax hikes and regulatory changes could reshape the housing landscape.",
-      "implications": "Policymakers should consider implementing targeted tax incentives for long-term rental properties to encourage stability in the rental market. Additionally, expanding deed-restricted housing initiatives, like those in Mt. Crested Butte, could provide affordable options for the workforce. Lastly, establishing a rental registration task force in Aurora could help streamline regulations and improve tenant protections across the state.",
+      "summary": "Recent trends in Colorado's rental market indicate a significant drop in rents to their lowest levels in four years, while local governments are exploring measures to regulate short-term rentals. The Town of Mt. Crested Butte is actively promoting deed-restricted workforce housing to support local residents. These developments highlight the ongoing challenges and opportunities in balancing housing affordability and community needs.",
+      "implications": "Policymakers should consider implementing targeted tax incentives for long-term rental properties to encourage landlords to maintain affordability amidst decreasing rents. Additionally, establishing clear regulations for short-term rentals can help mitigate their impact on local housing markets while ensuring that workforce housing initiatives are prioritized. Engaging community stakeholders in the rental registration task force can foster collaborative solutions to address housing shortages.",
       "related_data": "data/market/acs_tract_metrics_co.json",
       "sources": [
-        "Shopping Center Business",
-        "Gunnison Country Times",
         "Colorado Politics",
-        "AspenTimes.com",
-        "Rolling Out"
+        "The Journal",
+        "Nevada Current",
+        "Post Independent",
+        "Westword"
       ],
       "articles": [
         {
@@ -3832,25 +3832,25 @@
       ],
       "alert_count": 29,
       "regions": [
-        "Statewide",
+        "Denver",
         "Colorado Springs",
         "Colorado",
-        "Denver"
+        "Statewide"
       ],
-      "generated": "2026-12-27T10:31:03Z"
+      "generated": "2026-12-27T16:24:37Z"
     },
     {
       "title": "Addressing the Growing Homelessness Crisis in Colorado: A Call for Comprehensive Policy Reform",
       "policy_topic": "Homelessness",
-      "summary": "Recent developments in Colorado highlight the urgent need for effective homelessness policies, as shelters face closures and protests over inadequate conditions. Local support initiatives have shown promise, yet systemic issues such as funding and resource allocation remain critical challenges. The situation calls for a coordinated response among government entities, non-profits, and community organizations to ensure sustainable solutions.",
-      "implications": "Policymakers should prioritize increased funding for homelessness services, focusing on improving shelter conditions and expanding access to stable housing. Additionally, fostering collaboration among local organizations, as demonstrated by the Fruita Hope Initiative, can enhance resource sharing and support networks. Immediate action is necessary to address the high occupancy rates in shelters and prevent further displacement of vulnerable populations.",
+      "summary": "Recent headlines highlight the escalating homelessness crisis in Colorado, with concerns over shelter closures, inadequate funding, and poor living conditions in existing facilities. The situation is exacerbated by the high occupancy rates in shelters, indicating a pressing need for more sustainable housing solutions. Community initiatives are emerging, but systemic issues remain unaddressed, threatening the dignity and stability of vulnerable populations.",
+      "implications": "Policymakers must prioritize increased funding for homelessness services and ensure that shelters meet health and safety standards. Collaborative efforts among local organizations should be supported to create a comprehensive approach that includes affordable housing development and wraparound services. Additionally, engaging with affected communities and veterans can provide valuable insights into effective solutions and foster a sense of ownership in addressing homelessness.",
       "related_data": "data/market/acs_tract_metrics_co.json",
       "sources": [
+        "KJCT",
         "Wisevoter",
+        "KJCT News 8",
         "Denver7",
-        "The Grand Junction Daily Sentinel",
-        "9NEWS",
-        "KJCT"
+        "The Grand Junction Daily Sentinel"
       ],
       "articles": [
         {
@@ -3965,25 +3965,25 @@
       "alert_count": 18,
       "regions": [
         "Colorado Springs",
-        "Statewide",
+        "Grand Junction",
         "Colorado",
-        "Denver",
-        "Grand Junction"
+        "Statewide",
+        "Denver"
       ],
-      "generated": "2026-12-27T10:31:07Z"
+      "generated": "2026-12-27T16:24:40Z"
     },
     {
-      "title": "Colorado's Easing of Development Restrictions and Emerging Water Concerns Impact Housing Landscape",
+      "title": "Colorado's Easing of Housing Development Restrictions Amid Water Concerns and Economic Challenges",
       "policy_topic": "Construction & Permitting",
-      "summary": "Recent legislative changes in Colorado have eased development restrictions on over 424,000 lots, aiming to stimulate housing construction amid ongoing challenges. However, a petition to impose water restrictions on large-scale developments in Colorado Springs raises concerns about sustainability and resource management. As state funding supports new projects, the balance between development and environmental stewardship becomes increasingly critical.",
-      "implications": "Policymakers should prioritize sustainable water management practices in conjunction with housing development to ensure long-term viability. Engaging stakeholders in discussions about resource allocation and environmental impacts will be essential to address community concerns. Additionally, monitoring the effects of eased restrictions on housing supply and affordability will be crucial for future legislative adjustments.",
+      "summary": "Recent legislative changes in Colorado have eased development restrictions on approximately 424,000 lots, aiming to stimulate housing construction in response to ongoing shortages. However, water resource management remains a critical issue, as evidenced by a petition for water restrictions on large-scale developments in Colorado Springs, highlighting the tension between growth and sustainability. Additionally, the state faces economic challenges, including a significant decline in single-family building permits and rising import prices impacting housing starts.",
+      "implications": "Policymakers should prioritize the integration of sustainable water management practices in housing development plans to balance growth with environmental stewardship. Furthermore, targeted incentives for affordable housing projects, like the recent development in northwest Denver, should be expanded to address the urgent need for diverse housing options. Finally, monitoring and adjusting permitting processes will be essential to respond to market fluctuations and ensure that housing goals are met despite economic uncertainties.",
       "related_data": "data/market/hud_lihtc_co.geojson",
       "sources": [
-        "ColoradoBiz",
-        "Colorado Public Radio",
-        "TheMountainMail.com",
+        "Rocky Mountain Voice -",
+        "WSJ",
+        "Denver Gazette",
         "The Business Journals",
-        "Rocky Mountain Voice -"
+        "ColoradoBiz"
       ],
       "articles": [
         {
@@ -4091,25 +4091,25 @@
       ],
       "alert_count": 17,
       "regions": [
-        "Statewide",
+        "Denver",
         "Colorado Springs",
         "Colorado",
-        "Denver"
+        "Statewide"
       ],
-      "generated": "2026-12-27T10:31:09Z"
+      "generated": "2026-12-27T16:24:42Z"
     },
     {
       "title": "Navigating Zoning Reforms in Colorado: Balancing Density and Community Concerns",
       "policy_topic": "Zoning & Land Use",
-      "summary": "Recent zoning changes in Colorado, particularly in Jefferson and Arapahoe Counties, reflect a growing push for increased housing density amid ongoing debates about local land use. While Jefferson County has adopted measures to allow more housing options, it has also faced significant pushback from residents concerned about the implications of such changes. The situation underscores the tension between state mandates for increased housing and local community preferences.",
-      "implications": "Policymakers should prioritize inclusive community engagement to address resident concerns while advancing housing density goals. Additionally, local governments must develop clear guidelines that balance the need for affordable housing with the preservation of community character. Implementing educational programs about the benefits of density and alternative housing options, such as ADUs, could also help mitigate resistance and foster a more collaborative approach to zoning reforms.",
+      "summary": "Recent zoning changes across Colorado, particularly in Jefferson and Arapahoe Counties, aim to increase housing density in response to state mandates. However, these reforms have sparked significant community pushback, particularly regarding the removal of duplex provisions and concerns over the impact on local character. The ongoing debate highlights the tension between the need for more housing and the desire to maintain community integrity.",
+      "implications": "Local governments must engage in transparent community consultations to address concerns about zoning changes and ensure that reforms reflect the needs of residents. Policymakers should consider phased implementation of density increases, allowing for adjustments based on community feedback. Additionally, collaboration with state authorities is essential to align local zoning practices with broader housing goals while mitigating legal challenges.",
       "related_data": "data/policy/prop123_jurisdictions.json",
       "sources": [
-        "Colorado Springs Gazette",
-        "The Korea Daily",
-        "The Denver Post",
         "Colorado Politics",
-        "Arvada Press"
+        "Colorado Springs Gazette",
+        "Arvada Press",
+        "CBS News",
+        "The Denver Post"
       ],
       "articles": [
         {
@@ -4187,12 +4187,12 @@
       ],
       "alert_count": 12,
       "regions": [
-        "Statewide",
         "Colorado Springs",
+        "Statewide",
         "Colorado",
         "Denver"
       ],
-      "generated": "2026-12-27T10:31:12Z"
+      "generated": "2026-12-27T16:24:45Z"
     },
     {
       "title": "Affordable Housing Tool Evaluations \u2014 December 2026",
@@ -4241,18 +4241,18 @@
       "regions": [
         "National tool evaluation"
       ],
-      "generated": "2026-12-27T10:31:12Z"
+      "generated": "2026-12-27T16:24:45Z"
     },
     {
-      "title": "Strengthening Colorado's Infrastructure: Recent Funding Initiatives and Their Impact",
+      "title": "Colorado's Infrastructure Funding: Addressing Critical Needs and Future Investments",
       "policy_topic": "Infrastructure & Funding",
-      "summary": "Recent approvals for infrastructure funding in Colorado highlight a growing commitment to address critical needs in various communities. Steamboat Springs has allocated $3.19 million to improve infrastructure at Whitehaven Mobile Home Park, while La Junta has secured nearly $30 million in federal funds to tackle contamination issues in wastewater. Additionally, Denver's mayor is exploring infrastructure funding options, signaling a shift in priorities away from taxpayer-funded stadium projects.",
-      "implications": "These funding initiatives present an opportunity for local governments to prioritize essential infrastructure improvements that enhance community health and safety. Policymakers should consider leveraging federal funds to address environmental concerns, such as the filtration of 'forever chemicals,' while also ensuring that mobile home parks receive necessary upgrades. A strategic approach to infrastructure investment can foster sustainable community development and improve quality of life for residents across Colorado.",
+      "summary": "Recent approvals for infrastructure funding in Colorado highlight the state's commitment to addressing urgent needs, such as the $3.19 million allocated for repairs at Whitehaven Mobile Home Park and nearly $30 million in federal funds for La Junta to combat wastewater contamination. Additionally, Denver's mayor emphasizes the importance of infrastructure investments while ruling out taxpayer funding for a new Broncos stadium. These developments underscore the necessity for strategic allocation of resources to enhance community resilience and public health.",
+      "implications": "Policymakers should prioritize infrastructure funding that directly benefits vulnerable communities, ensuring equitable access to essential services. Future funding initiatives must incorporate community input to identify critical infrastructure needs and enhance public trust. Additionally, exploring public-private partnerships could leverage additional resources for infrastructure projects without burdening taxpayers.",
       "related_data": "data/policy/funding-watch-sources.json",
       "sources": [
         "Colorado Public Radio",
-        "SteamboatToday.com",
-        "CBS News"
+        "CBS News",
+        "SteamboatToday.com"
       ],
       "articles": [
         {
@@ -4280,13 +4280,13 @@
         "Colorado",
         "Denver"
       ],
-      "generated": "2026-12-27T10:31:15Z"
+      "generated": "2026-12-27T16:24:48Z"
     },
     {
-      "title": "Advancements in Affordable Housing Initiatives in Colorado: Proposition 123 Progress",
+      "title": "Advancements in Affordable Housing Initiatives in Colorado: Proposition 123 Impact",
       "policy_topic": "Housing Policy",
-      "summary": "Recent developments in Colorado's housing policy highlight the opening of a 76-unit housing project in Fort Collins under Proposition 123, aimed at addressing the state's affordable housing crisis. Additionally, the Salida City Council is actively seeking housing credits from Buena Vista to fulfill its commitments under the same proposition, indicating a collaborative approach to meet housing needs across municipalities.",
-      "implications": "These initiatives suggest a growing momentum towards increasing affordable housing stock in Colorado, which could alleviate housing shortages in urban areas. Policymakers should consider expanding funding and support for similar projects and encourage inter-city collaborations to maximize the impact of Proposition 123. Continued monitoring and evaluation of these projects will be essential to ensure they meet the needs of the communities effectively.",
+      "summary": "Recent developments in Colorado's housing policy, highlighted by the opening of a 76-unit housing project in Fort Collins and Salida City Council's efforts to secure housing credits from Buena Vista, underscore the state's commitment to addressing affordable housing shortages. Proposition 123 is facilitating these initiatives, aiming to enhance housing accessibility for residents across various communities.",
+      "implications": "To build on the momentum of Proposition 123, local governments should prioritize collaboration and resource-sharing to maximize housing project outcomes. Additionally, stakeholders must advocate for sustained funding and policy support to ensure the long-term viability of affordable housing initiatives throughout Colorado.",
       "related_data": "data/policy/prop123_jurisdictions.json",
       "sources": [
         "ColoradoBiz",
@@ -4308,10 +4308,10 @@
       ],
       "alert_count": 2,
       "regions": [
-        "Colorado",
-        "Fort Collins"
+        "Fort Collins",
+        "Colorado"
       ],
-      "generated": "2026-12-27T10:31:17Z"
+      "generated": "2026-12-27T16:24:50Z"
     }
   ],
   "stories": [
@@ -18454,15 +18454,15 @@
     }
   ],
   "stories_meta": {
-    "generated": "2026-12-27T10:35:48Z",
-    "source_alerts": 7863,
-    "out_of_scope": 6947,
+    "generated": "2026-12-27T16:25:01Z",
+    "source_alerts": 7887,
+    "out_of_scope": 6971,
     "merged_duplicates": 117,
     "blocked_outlets": 2,
     "method": "One story per headline, newest first. Other-state news is left out. Places are matched against the 546 geographies in data/hna/geo-config.json; regions follow the county map in scripts/hna/build_ranking_index.py. Each publisher is looked up in data/alerts/outlet-register.json: checked outlets carry no tag, others are tagged \"Unverified outlet\" or \"Weak sourcing\", and documented imposter sites are left out."
   },
   "today": {
-    "as_of": "2026-12-27T03:31:21-0700",
+    "as_of": "2026-12-27T09:24:53-0700",
     "date": "2026-12-27",
     "since": "2026-12-26",
     "counts": {
@@ -18483,7 +18483,7 @@
     }
   },
   "agency": {
-    "checked": "2026-12-27T10:31:21Z",
+    "checked": "2026-12-27T16:24:53Z",
     "sources": [
       {
         "id": "chfa-news",

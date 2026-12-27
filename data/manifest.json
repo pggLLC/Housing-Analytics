@@ -1,15 +1,15 @@
 {
-  "generated": "2026-12-27T10:36:03.615343Z",
+  "generated": "2026-12-27T16:25:14.997432Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 1030067
+      "bytes": 1030048
     },
     "data/_qa-status.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 7513
+      "bytes": 7518
     },
     "data/affordable-housing/chfa-awards/2026-round-one.json": {
       "featureCount": 0,
@@ -104,7 +104,7 @@
     "data/alerts/alerts_archive.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5269495
+      "bytes": 3873085
     },
     "data/alerts/outlet-decisions.json": {
       "featureCount": 0,
@@ -304,7 +304,7 @@
     "data/co-county-demographics.json": {
       "featureCount": 64,
       "placeholder": false,
-      "bytes": 49088
+      "bytes": 49065
     },
     "data/co-county-economic-indicators.json": {
       "featureCount": 64,
@@ -1174,7 +1174,7 @@
     "data/discovery-reports/latest.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 313121
+      "bytes": 313418
     },
     "data/entitled-land/findings.json": {
       "featureCount": 0,
@@ -8904,7 +8904,7 @@
     "data/market/development-activity.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 1378907
+      "bytes": 1378911
     },
     "data/market/displacement-baseline-tracts.json": {
       "featureCount": 0,
@@ -9009,7 +9009,7 @@
     "data/market/hud_lihtc_co.geojson": {
       "featureCount": 926,
       "placeholder": false,
-      "bytes": 1149843
+      "bytes": 1815872
     },
     "data/market/hud_s8_contracts_co.json": {
       "featureCount": 0,
@@ -9027,9 +9027,9 @@
       "bytes": 6912
     },
     "data/market/landuse_zoning_proxy_co.geojson": {
-      "featureCount": 28513,
+      "featureCount": 28528,
       "placeholder": false,
-      "bytes": 5233278
+      "bytes": 5235952
     },
     "data/market/lihtc-equity-pricing-history.json": {
       "featureCount": 0,
@@ -9059,12 +9059,12 @@
     "data/market/market-direction.json": {
       "featureCount": 64,
       "placeholder": false,
-      "bytes": 788459
+      "bytes": 788463
     },
     "data/market/market-types.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 437668
+      "bytes": 437672
     },
     "data/market/natural_barriers_co.geojson": {
       "featureCount": 43599,
@@ -9834,7 +9834,7 @@
     "data/policy/incentive-peer-profiles.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 41047
+      "bytes": 41051
     },
     "data/policy/jchs-state-of-nations-housing.json": {
       "featureCount": 0,
@@ -9914,7 +9914,7 @@
     "data/policy/prop123-land-banking-status.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 36902
+      "bytes": 36906
     },
     "data/policy/prop123-money-ledger.json": {
       "featureCount": 0,
@@ -10014,7 +10014,7 @@
     "data/policy_briefs.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 1081507
+      "bytes": 1081663
     },
     "data/policy_briefs_curated.json": {
       "featureCount": 0,
@@ -10029,12 +10029,12 @@
     "data/polymarket-data.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 19134
+      "bytes": 19146
     },
     "data/polymarket-history.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 310213
+      "bytes": 312295
     },
     "data/processed/co_county_housing_indicators.geojson": {
       "featureCount": 64,
