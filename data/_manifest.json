@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-27T10:16:42.276Z",
+    "generated_at": "2026-12-27T10:35:57.830Z",
     "root": "data/",
     "file_count": 2040,
-    "total_size_bytes": 253709469,
+    "total_size_bytes": 253733580,
     "kinds": {
       "json": 1991,
       "geojson": 35,
@@ -400,8 +400,8 @@
     {
       "path": "alerts/alerts_archive.json",
       "kind": "json",
-      "size_bytes": 5238739,
-      "mtime": "2026-12-26T10:19:03.165Z",
+      "size_bytes": 5269495,
+      "mtime": "2026-12-27T10:30:48.015Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -409,7 +409,7 @@
       ],
       "key_count": 2,
       "primary_array_key": "alerts",
-      "primary_array_length": 7816,
+      "primary_array_length": 7863,
       "primary_array_first_keys": [
         "title",
         "date",
@@ -425,7 +425,7 @@
       "path": "alerts/outlet-decisions.json",
       "kind": "json",
       "size_bytes": 5909,
-      "mtime": "2026-12-26T10:19:04.804Z",
+      "mtime": "2026-12-27T10:30:49.833Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -468,7 +468,7 @@
       "path": "alerts/outlet-review.json",
       "kind": "json",
       "size_bytes": 46627,
-      "mtime": "2026-12-26T10:24:16.816Z",
+      "mtime": "2026-12-27T10:35:54.722Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -492,7 +492,7 @@
       "path": "alerts/owner-news.json",
       "kind": "json",
       "size_bytes": 324,
-      "mtime": "2026-12-26T10:19:04.347Z",
+      "mtime": "2026-12-27T10:30:49.179Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -42419,7 +42419,7 @@
       "path": "policy/housing-events.json",
       "kind": "json",
       "size_bytes": 147047,
-      "mtime": "2026-12-26T10:24:16.734Z",
+      "mtime": "2026-12-27T10:35:54.643Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -43455,8 +43455,8 @@
     {
       "path": "policy_briefs.json",
       "kind": "json",
-      "size_bytes": 1088152,
-      "mtime": "2026-12-26T10:24:03.979Z",
+      "size_bytes": 1081507,
+      "mtime": "2026-12-27T10:35:48.723Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -43468,7 +43468,7 @@
       ],
       "key_count": 6,
       "primary_array_key": "stories",
-      "primary_array_length": 802,
+      "primary_array_length": 800,
       "primary_array_first_keys": [
         "title",
         "source",
