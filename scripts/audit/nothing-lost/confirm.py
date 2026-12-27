@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Confirm losses before failing: re-crawl each view that lost items (twice), keep the most of each item seen in any run,
 and score again. A timing hiccup on the new site then cannot fail the gate; a real removal still does.
-Usage: confirm.py base.json head.json head_url [--allow f] [--report out.md]"""
+Usage: confirm.py base.json head.json head_url [--allow f] [--pr N] [--report out.md]"""
 import subprocess, sys, collections, tempfile, os
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from score import score, sig, load_allow, load_json, nm
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from score import score, sig, load_allow, load_json, nm, report
 B, H = load_json(sys.argv[1]), load_json(sys.argv[2]); url = sys.argv[3]
 a = sys.argv[4:]; opt = lambda k: a[a.index(k) + 1] if k in a else None
-allow = load_allow(opt('--allow'))
+allow = load_allow(opt('--allow'), opt('--pr'))
 def raise_sizes(hv, rv):
     """Rows and marks are not in the signature, so pair same-named tables, charts and maps (largest first) and keep the larger size."""
     for kinds, f in ((('table',), 'rows'), (('chart', 'map'), 'marks')):
@@ -18,7 +18,8 @@ def raise_sizes(hv, rv):
             hs.sort(key=lambda i: i.get(f) or 0, reverse=True); rs = sorted((i.get(f) or 0 for i in rs), reverse=True)
             for it, x in zip(hs, rs):
                 if x > (it.get(f) or 0): it[f] = x
-checked, missing, lost = score(B, H, allow)
+forms = []
+checked, missing, lost = score(B, H, allow, forms)
 routes = sorted({k.split('|')[0] for k in list(lost) + list(missing)})
 if routes:
     d = tempfile.mkdtemp(); rf = os.path.join(d, 'r.txt')
@@ -35,12 +36,12 @@ if routes:
                 s = sig(r, it)
                 if s and extra[s] > have[s]: H[k]['items'].append(dict(it)); have[s] += 1
             raise_sizes(H[k], v)  # a table or chart seen fuller on a re-crawl keeps its fuller size
-    checked, missing, lost = score(B, H, allow)
+            ph = collections.Counter(H[k].get('ph') or []); ph |= collections.Counter(v.get('ph') or []); H[k]['ph'] = list(ph.elements())  # the most of each text block seen
+    forms = []
+    checked, missing, lost = score(B, H, allow, forms)
 n = sum(m for c in lost.values() for _, m in c)
 print(f'confirmed after re-crawl of {len(routes)} routes: {len(missing)} views missing, {n} items lost on {len(lost)} views')
+if forms: print(f'passed as a change of form: {sum(f[2] for f in forms)} items (listed in the report)')
 if opt('--report'):
-    with open(opt('--report'), 'w') as f:
-        for k in missing: f.write(f'MISSING VIEW {k}\n')
-        for k, c in lost.items():
-            f.write(f'## {k}\n'); [f.write(f'- {m} x {s}\n') for s, m in c]
+    with open(opt('--report'), 'w') as f: f.write(report(B, checked, missing, lost, forms))
 sys.exit(1 if (missing or lost) else 0)

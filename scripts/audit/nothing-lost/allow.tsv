@@ -1,64 +1,71 @@
-# Losses the owner approved by name. One line each: view<TAB>kind<TAB>name (use * as the view for every view).
-# Add a line only in the PR that makes the change, after the owner approves that item in writing. Empty = nothing may be lost.
-*	link	on the november # # ballot
-*	heading	about # more homes are needed here from # to #
-*	link	see a place s needs salida # of renters pay # or more census acs # # # year star
-*	link	see a place s needs lake city # of renters pay # or more census acs # # # year s
-*	link	see a place s needs chaffee county # of renters pay # or more census acs # # # y
-*	link	see a place s needs pueblo # of renters pay # or more census acs # # # year star
-*	link	test whether a project works # round two # projects # homes funded chfa november
-*	link	find where to build # towns and communities side by side sorted your way census 
-*	heading	for chaffee county the public data points to an ownership supportive strategy
-*	heading	for lake city the public data points to an ownership supportive strategy
-*	heading	ownership supportive strategy provisional
+# Losses the owner approved by name. One line each, tab-separated: view, kind, name, code, ref, pr.
+#   view: the view key (route|width[|state]), or * for every view.  kind, name: as losses.md prints them.
+#   code: moved (same function, new place or name; ref says where), form (same words, new form; the gate passes most
+#   of these itself), or retired (only a method replaced by a better one an analysis proved; ref = its Methods row
+#   #m-retired-..., which must be in methods.html section 16 and in retired-methods.json).
+#   pr: the PR the line belongs to. The gate honours a line only in that PR: once it merges, main has the change, and an
+#   old line would only hide a later, unapproved loss of the same item. Old lines stay here as the record.
+# Add a line only in the PR that makes the change, after the owner approves that item in writing (rule: AGENTS.md "Nothing is lost").
+*	link	on the november # # ballot	moved	legacy line from before 27 Dec: reworded name (card or heading text changed)	legacy
+*	heading	about # more homes are needed here from # to #	moved	legacy line from before 27 Dec: reworded name (card or heading text changed)	legacy
+*	link	see a place s needs salida # of renters pay # or more census acs # # # year star	moved	legacy line from before 27 Dec: reworded name (card or heading text changed)	legacy
+*	link	see a place s needs lake city # of renters pay # or more census acs # # # year s	moved	legacy line from before 27 Dec: reworded name (card or heading text changed)	legacy
+*	link	see a place s needs chaffee county # of renters pay # or more census acs # # # y	moved	legacy line from before 27 Dec: reworded name (card or heading text changed)	legacy
+*	link	see a place s needs pueblo # of renters pay # or more census acs # # # year star	moved	legacy line from before 27 Dec: reworded name (card or heading text changed)	legacy
+*	link	test whether a project works # round two # projects # homes funded chfa november	moved	legacy line from before 27 Dec: reworded name (card or heading text changed)	legacy
+*	link	find where to build # towns and communities side by side sorted your way census 	moved	legacy line from before 27 Dec: reworded name (card or heading text changed)	legacy
+*	heading	for chaffee county the public data points to an ownership supportive strategy	moved	legacy line from before 27 Dec: reworded name (card or heading text changed)	legacy
+*	heading	for lake city the public data points to an ownership supportive strategy	moved	legacy line from before 27 Dec: reworded name (card or heading text changed)	legacy
+*	heading	ownership supportive strategy provisional	moved	legacy line from before 27 Dec: reworded name (card or heading text changed)	legacy
 # paul 26 Dec 2026 card "Merge both and allow links": the scenario page's 50%/150% preset links become 30%/140% (HA #3492).
-*	link	half the migration # homes by # migration at # of the state forecast births and 
-*	link	# the migration # homes by # migration at # of the state forecast births and dea
+# The Methods row for this retirement waits on paul approving its exact text (27 Dec rule).
+*	link	half the migration # homes by # migration at # of the state forecast births and 	retired	#m-retired-presets-2026-12	3492
+*	link	# the migration # homes by # migration at # of the state forecast births and dea	retired	#m-retired-presets-2026-12	3492
 # paul 26 Dec 2026 ("finish the small tasks", dead-end fix): the full calculators' no-place Next opens the step itself, not select-jurisdiction.html. Same link, new address.
-*	link	next pick a place then step # recommendation
+*	link	next pick a place then step # recommendation	moved	same link, new address: the full calculators no-place Next opens the step page	3493
 # paul 27 Dec 2026 card "Merge 669 and allow folds": lab #666 shows a one-line source as plain text, not under a Source fold (HA #3492).
-#/?door=build&town=08015|1280	fold	source
-#/?door=build&town=0842330|1280	fold	source
-#/?door=build&town=0867280|1280	fold	source
-#/?door=build|1280	fold	source
-#/?door=council&town=08015|1280	fold	source
-#/?door=council&town=0842330|1280	fold	source
-#/?door=council&town=0867280|1280	fold	source
-#/?door=council|1280	fold	source
-#/?door=operate&town=08015|1280	fold	source
-#/?door=operate&town=0842330|1280	fold	source
-#/?door=operate&town=0867280|1280	fold	source
-#/?door=operate|1280	fold	source
-#/?town=08015&door=build|1280	fold	source
-#/?town=08015&door=council|1280	fold	source
-#/?town=08015&door=operate|1280	fold	source
-#/?town=08015|1280	fold	source
-#/?town=0842330&door=build|1280	fold	source
-#/?town=0842330&door=council|1280	fold	source
-#/?town=0842330&door=operate|1280	fold	source
-#/?town=0842330|1280	fold	source
-#/?town=0867280&door=build|1280	fold	source
-#/?town=0867280&door=council|1280	fold	source
-#/?town=0867280&door=operate|1280	fold	source
-#/?town=0867280|1280	fold	source
-#/|1280	fold	source
-colorado-deep-dive.html#/place/08015|390	fold	source
-colorado-deep-dive.html#/place/0842330|390	fold	source
-colorado-deep-dive.html#/places/deep-dive?tab=direction|390	fold	source
-colorado-deep-dive.html|390	fold	source
-construction-commodities.html|390	fold	source
-index.html|1280	fold	source
-places-hub.html#/places/costs|390	fold	source
-places-hub.html#/places/deep-dive?tab=funding|390	fold	source
-places-hub.html#/places/deep-dive?tab=history|390	fold	source
-places-hub.html#/places/deep-dive?tab=need&quad=aligned|390	fold	source
-places-hub.html#/places/deep-dive?tab=need&quad=funded-above-need|390	fold	source
-places-hub.html#/places/deep-dive?tab=need&quad=underserved|390	fold	source
-places-hub.html#/places/deep-dive?tab=need|390	fold	source
-places-hub.html#/places/deep-dive?tab=overview&map=08003|390	fold	source
-places-hub.html#/places/deep-dive?tab=overview&map=08013|390	fold	source
-places-hub.html#/places/deep-dive?tab=overview&map=08014|390	fold	source
-places-hub.html#/places/deep-dive?tab=patterns&mtp=0800760|390	fold	source
-places-hub.html#/places/deep-dive?tab=patterns&mtp=0800925|390	fold	source
-places-hub.html#/places/deep-dive?tab=patterns&mtp=0801090|390	fold	source
-places-hub.html#/places/deep-dive|390	fold	source
+#/?door=build&town=08015|1280	fold	source	form	lab #666: a one-line source shows as plain text, not under a Source fold	3492
+#/?door=build&town=0842330|1280	fold	source	form	lab #666: a one-line source shows as plain text, not under a Source fold	3492
+#/?door=build&town=0867280|1280	fold	source	form	lab #666: a one-line source shows as plain text, not under a Source fold	3492
+#/?door=build|1280	fold	source	form	lab #666: a one-line source shows as plain text, not under a Source fold	3492
+#/?door=council&town=08015|1280	fold	source	form	lab #666: a one-line source shows as plain text, not under a Source fold	3492
+#/?door=council&town=0842330|1280	fold	source	form	lab #666: a one-line source shows as plain text, not under a Source fold	3492
+#/?door=council&town=0867280|1280	fold	source	form	lab #666: a one-line source shows as plain text, not under a Source fold	3492
+#/?door=council|1280	fold	source	form	lab #666: a one-line source shows as plain text, not under a Source fold	3492
+#/?door=operate&town=08015|1280	fold	source	form	lab #666: a one-line source shows as plain text, not under a Source fold	3492
+#/?door=operate&town=0842330|1280	fold	source	form	lab #666: a one-line source shows as plain text, not under a Source fold	3492
+#/?door=operate&town=0867280|1280	fold	source	form	lab #666: a one-line source shows as plain text, not under a Source fold	3492
+#/?door=operate|1280	fold	source	form	lab #666: a one-line source shows as plain text, not under a Source fold	3492
+#/?town=08015&door=build|1280	fold	source	form	lab #666: a one-line source shows as plain text, not under a Source fold	3492
+#/?town=08015&door=council|1280	fold	source	form	lab #666: a one-line source shows as plain text, not under a Source fold	3492
+#/?town=08015&door=operate|1280	fold	source	form	lab #666: a one-line source shows as plain text, not under a Source fold	3492
+#/?town=08015|1280	fold	source	form	lab #666: a one-line source shows as plain text, not under a Source fold	3492
+#/?town=0842330&door=build|1280	fold	source	form	lab #666: a one-line source shows as plain text, not under a Source fold	3492
+#/?town=0842330&door=council|1280	fold	source	form	lab #666: a one-line source shows as plain text, not under a Source fold	3492
+#/?town=0842330&door=operate|1280	fold	source	form	lab #666: a one-line source shows as plain text, not under a Source fold	3492
+#/?town=0842330|1280	fold	source	form	lab #666: a one-line source shows as plain text, not under a Source fold	3492
+#/?town=0867280&door=build|1280	fold	source	form	lab #666: a one-line source shows as plain text, not under a Source fold	3492
+#/?town=0867280&door=council|1280	fold	source	form	lab #666: a one-line source shows as plain text, not under a Source fold	3492
+#/?town=0867280&door=operate|1280	fold	source	form	lab #666: a one-line source shows as plain text, not under a Source fold	3492
+#/?town=0867280|1280	fold	source	form	lab #666: a one-line source shows as plain text, not under a Source fold	3492
+#/|1280	fold	source	form	lab #666: a one-line source shows as plain text, not under a Source fold	3492
+colorado-deep-dive.html#/place/08015|390	fold	source	form	lab #666: a one-line source shows as plain text, not under a Source fold	3492
+colorado-deep-dive.html#/place/0842330|390	fold	source	form	lab #666: a one-line source shows as plain text, not under a Source fold	3492
+colorado-deep-dive.html#/places/deep-dive?tab=direction|390	fold	source	form	lab #666: a one-line source shows as plain text, not under a Source fold	3492
+colorado-deep-dive.html|390	fold	source	form	lab #666: a one-line source shows as plain text, not under a Source fold	3492
+construction-commodities.html|390	fold	source	form	lab #666: a one-line source shows as plain text, not under a Source fold	3492
+index.html|1280	fold	source	form	lab #666: a one-line source shows as plain text, not under a Source fold	3492
+places-hub.html#/places/costs|390	fold	source	form	lab #666: a one-line source shows as plain text, not under a Source fold	3492
+places-hub.html#/places/deep-dive?tab=funding|390	fold	source	form	lab #666: a one-line source shows as plain text, not under a Source fold	3492
+places-hub.html#/places/deep-dive?tab=history|390	fold	source	form	lab #666: a one-line source shows as plain text, not under a Source fold	3492
+places-hub.html#/places/deep-dive?tab=need&quad=aligned|390	fold	source	form	lab #666: a one-line source shows as plain text, not under a Source fold	3492
+places-hub.html#/places/deep-dive?tab=need&quad=funded-above-need|390	fold	source	form	lab #666: a one-line source shows as plain text, not under a Source fold	3492
+places-hub.html#/places/deep-dive?tab=need&quad=underserved|390	fold	source	form	lab #666: a one-line source shows as plain text, not under a Source fold	3492
+places-hub.html#/places/deep-dive?tab=need|390	fold	source	form	lab #666: a one-line source shows as plain text, not under a Source fold	3492
+places-hub.html#/places/deep-dive?tab=overview&map=08003|390	fold	source	form	lab #666: a one-line source shows as plain text, not under a Source fold	3492
+places-hub.html#/places/deep-dive?tab=overview&map=08013|390	fold	source	form	lab #666: a one-line source shows as plain text, not under a Source fold	3492
+places-hub.html#/places/deep-dive?tab=overview&map=08014|390	fold	source	form	lab #666: a one-line source shows as plain text, not under a Source fold	3492
+places-hub.html#/places/deep-dive?tab=patterns&mtp=0800760|390	fold	source	form	lab #666: a one-line source shows as plain text, not under a Source fold	3492
+places-hub.html#/places/deep-dive?tab=patterns&mtp=0800925|390	fold	source	form	lab #666: a one-line source shows as plain text, not under a Source fold	3492
+places-hub.html#/places/deep-dive?tab=patterns&mtp=0801090|390	fold	source	form	lab #666: a one-line source shows as plain text, not under a Source fold	3492
+places-hub.html#/places/deep-dive|390	fold	source	form	lab #666: a one-line source shows as plain text, not under a Source fold	3492

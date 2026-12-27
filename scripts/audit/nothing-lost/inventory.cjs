@@ -75,7 +75,17 @@ const collect = () => {
     if (e.tagName === 'SELECT') for (const o of e.options) push('option', o, o.textContent, { of: lab.slice(0, 50) });
     if (e.list && e.list.options) for (const o of e.list.options) if (e.list.options.length <= 60) push('option', o, o.value || o.textContent, { of: lab.slice(0, 50) }); }
   for (const h of document.querySelectorAll('h1,h2,h3,h4,h5,h6,[role=heading]')) push('heading', h, h.textContent, { tag: h.tagName });
-  for (const s of document.querySelectorAll('summary')) push('fold', s, s.textContent);
+  // A fold records the text blocks inside it (as short hashes), and each view records the text blocks that sit outside
+  // any fold. When a fold is taken away but its words now stand on the page as plain text (lab #666 shows a one-line
+  // source without its "Source" fold), the score can see the words were kept and pass it as a change of form.
+  const BLOCKS = 'p,li,dd,blockquote,figcaption,div.source-line,div.source-note';
+  const H = t => { t = T(t).toLowerCase().replace(/\d[\d,.]*%?/g, '#').replace(/[^a-z#]+/g, ' ').trim().slice(0, 200); if (t.length < 4) return null;
+    let h = 0x811c9dc5; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return ('0000000' + h.toString(16)).slice(-8); };
+  const leaf = (root) => [...root.querySelectorAll(BLOCKS)].filter(b => !b.closest('summary') && !b.querySelector(BLOCKS));
+  for (const s of document.querySelectorAll('summary')) { const d = s.parentElement; let body = [];
+    if (d && d.tagName === 'DETAILS') { body = leaf(d).filter(b => b.closest('details') === d).map(b => H(b.textContent)).filter(Boolean);
+      if (!body.length) { const c = d.cloneNode(true); const cs = c.querySelector('summary'); if (cs) cs.remove(); const h = H(c.textContent); if (h) body = [h]; } }
+    push('fold', s, s.textContent, { body: body.slice(0, 40) }); }
   for (const m of document.querySelectorAll('[role=status],[role=alert],[aria-live]:not([aria-live=off]),.error,.empty-state,.notice,.warning')) { const t = (m.innerText || '').replace(/\s+/g, ' ').trim(); if (t) push('message', m, t.slice(0, 200)); }
   for (const g of document.querySelectorAll('legend,[role=group][aria-label],[role=radiogroup][aria-label]')) push('group', g, g.textContent || g.getAttribute('aria-label'));
   for (const c of document.querySelectorAll('caption')) push('caption', c, c.textContent);
@@ -86,6 +96,7 @@ const collect = () => {
     const r = s.getBoundingClientRect(); if (r.width < 120 || r.height < 80) continue;
     push(s.classList && s.classList.contains('leaflet-container') ? 'map' : s.tagName === 'IMG' ? 'image' : s.tagName === 'IFRAME' ? 'frame' : 'chart', s,
       s.getAttribute('aria-label') || (s.querySelector && s.querySelector('title') && s.querySelector('title').textContent) || s.getAttribute('alt') || s.title || (s.tagName === 'IMG' ? 'img:' + (s.getAttribute('src') || '').split('?')[0].split('/').pop().slice(0, 60) : ''), { w: Math.round(r.width), h: Math.round(r.height), marks: s.tagName === 'svg' ? s.querySelectorAll('path,rect,circle,line,polyline,polygon,text').length : s.classList.contains('leaflet-container') ? s.querySelectorAll('.leaflet-interactive,.leaflet-marker-icon').length : s.tagName === 'CANVAS' ? canvasMarks(s) : 0 }); }
+  out.push({ kind: '_text', name: '', chrome: false, fold: 0, shown: true, h: leaf(document.body).filter(b => !b.closest('details')).map(b => H(b.textContent)).filter(Boolean).slice(0, 5000) });
   return out;
   }
 };
@@ -163,7 +174,8 @@ async function clickText(p, re) {
             return out; }).catch(() => []);
           items.push(...pops);
         }
-        res[key] = { url: p.url(), title: await p.title().catch(() => ''), state: state || 'on load, folds opened', steps: did, items };
+        const tx = items.findIndex(it => it.kind === '_text'); const ph = tx >= 0 ? items.splice(tx, 1)[0].h : [];
+        res[key] = { url: p.url(), title: await p.title().catch(() => ''), state: state || 'on load, folds opened', steps: did, items, ph };
         for (const it of items) if (it.kind === 'link') disc.add(it.dest);
         await c.close();
       }
