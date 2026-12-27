@@ -1817,7 +1817,10 @@
     var rg = incomeRange(b, list, m, cAll);
     b.now = m; b.nowAll = cAll && cAll.rateAll != null ? { rate: cAll.rateAll, top: cAll.top, homes: b.ctx.units + cAll.existingAll, existing: cAll.existingAll, qualified: cAll.qAll } : null; b.count = list.length; b.nowLabel = pa ? (pa.best ? 'the best fit for CHFA (' + pa.label + ')' : 'the picked area (' + pa.label + ')') : null;
     b.nowRange = rg ? Object.assign({ why: incomeWhy(rg, ctx.tier) }, rg) : null;
-    var mx = m && m.capture != null ? mixRate(b, list) : null;
+    // The mix is counted on its own levels, also when its top level has no renter who qualifies (Codex on HA #3504):
+    // the one-level scenario then shows no rate and fails its tests, apart from the mix.
+    var mx = m ? mixRate(b, list) : null;
+    if (mx && mx.capture == null) mx = null;
     b.nowMix = mx ? Object.assign({ why: mixWhy(mx) }, mx) : null;
     var nSug = b.sug.tracts.filter(function (t) { return t.suggested; }).length;
     var head = pa ? (pa.best ? 'Best fit for CHFA: ' : 'Picked area: ') + pa.label + ', ' + list.length + (list.length === 1 ? ' whole census tract' : ' whole census tracts') + '. The map shows ' + (b.picked ? 'your edited tracts' : 'the local market area (' + nSug + (nSug === 1 ? ' tract' : ' tracts') + ')') + '; the comparison below has every area.'
@@ -1832,15 +1835,16 @@
       var rr = function (r) { return r.range ? p1(r.range[0]) + ' to ' + p1(r.range[1]) : p1(r.chfa); };
       ans = head + ' Spread as ' + mixHomes(mx) + ' AMI, the ' + num(mx.homes) + ' homes would need ' + (mx.capRange ? p1(mx.capRange[0]) + ' to ' + p1(mx.capRange[1]) : p1(mx.capture)) + ' of the ' + num(mx.q) + ' renter households there who qualify at any of those levels' +
         '; with the ' + num(mx.comparable) + ' comparable tax credit homes at those levels, CHFA’s rate is ' + rr(mx) + '. Level by level, CHFA’s rate is ' + mx.rows.map(function (r) { return rr(r) + ' at ' + r.tier + '%'; }).join(', ') + '.' +
-        ' If all ' + num(ctx.units) + ' homes were at ' + ctx.tier + '% AMI instead: ' + (rg ? p1(rg.lo) + ' to ' + p1(rg.hi) : p1(m.chfa)) + ' (shown below as one scenario).';
+        ' If all ' + num(ctx.units) + ' homes were at ' + ctx.tier + '% AMI instead: ' + (m.capture == null ? 'no capture rate, since no renter household here qualifies at ' + ctx.tier + '% AMI, so that scenario fails its tests'
+          : (rg ? p1(rg.lo) + ' to ' + p1(rg.hi) : p1(m.chfa)) + ' (shown below as one scenario)') + '.';
     }
     b.el.querySelector('.tc-answer').textContent = ans;
-    b.el.querySelector('.tc-meters').innerHTML = m && m.capture != null
-      ? mixMeters(b, mx, line) + meter('CHFA rate, ' + ctx.tier + '% AMI', m.chfa, '(' + num(ctx.units) + ' new homes + ' + num(m.comparable) + ' comparable ' + kind(b) + ' tax credit homes' + (m.there === ' already there' ? ' already' : m.there) + ' at ' + ctx.tier + '% AMI) ÷ ' + num(m.qualified) + ' ' + who(b) + ' in these tracts who qualify' + migWords(b) + (rg ? ' by HUD’s count (' + num(rg.census.q) + ' by the Census’s)' : '') + ', as CHFA’s Market Study Guide counts it.' + rangeWords(b, list, ctx.tier, rg) + oneTractWords(m.largest, ctx.tier) + (m.compNotes.length ? ' Note: ' + m.compNotes.join(' ') : ''), line, rg ? [rg.lo, rg.hi] : null) +
+    b.el.querySelector('.tc-meters').innerHTML = mixMeters(b, mx, line) + (m && m.capture != null
+      ? meter('CHFA rate, ' + ctx.tier + '% AMI', m.chfa, '(' + num(ctx.units) + ' new homes + ' + num(m.comparable) + ' comparable ' + kind(b) + ' tax credit homes' + (m.there === ' already there' ? ' already' : m.there) + ' at ' + ctx.tier + '% AMI) ÷ ' + num(m.qualified) + ' ' + who(b) + ' in these tracts who qualify' + migWords(b) + (rg ? ' by HUD’s count (' + num(rg.census.q) + ' by the Census’s)' : '') + ', as CHFA’s Market Study Guide counts it.' + rangeWords(b, list, ctx.tier, rg) + oneTractWords(m.largest, ctx.tier) + (m.compNotes.length ? ' Note: ' + m.compNotes.join(' ') : ''), line, rg ? [rg.lo, rg.hi] : null) +
         meter('Capture rate, the new homes alone', m.capture, num(ctx.units) + ' homes ÷ ' + (rg ? num(rg.census.q) + ' ' + who(b) + ' in these tracts by the Census’s count, or ' + num(rg.hud.q) + ' by HUD’s,' : num(m.qualified) + ' ' + who(b) + ' in these tracts') + ' who qualify for a ' + ctx.tier + '% AMI home' + migWords(b) + '.', line, rg ? [rg.capLo, rg.capHi] : null) +
         (m.pen != null ? meter('Penetration, all tax credit homes', m.pen, '(' + num(m.existing) + ' existing in ' + num(m.projects) + (m.projects === 1 ? ' property' : ' properties') + ' + ' + num(ctx.units) + ' proposed) ÷ ' + num(m.pool) + ' renter households who qualify at 20 to 80% AMI.' + (m.supplyNotes.length ? ' Supply note: ' + m.supplyNotes.join(' ') : ''), line) : '') +
         leaseHtml(m, ctx, b)
-      : '';
+      : mx ? '<p class="note">No capture rate for this scenario: no renter household in these tracts qualifies at ' + ctx.tier + '% AMI, so its pass or fail tests fail.</p>' : '');
     b.el.querySelector('.tc-vacancy').innerHTML = m && m.capture != null ? vacancyHtml(b, list) : '';
     b.el.querySelector('[data-tc-reset]').hidden = !b.picked;
     // The Market check's head shows these same counts (site/market.js, siteFacts): tell it they changed.

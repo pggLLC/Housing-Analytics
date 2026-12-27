@@ -196,10 +196,12 @@
     var units = Math.max(1, Math.min(1000, Math.round(+params.get('u')) || 60)), tier = CAP_TIERS.indexOf(+params.get('t')) > -1 ? +params.get('t') : 60;
     if (spreadOf(params) !== 'mix' || params.get('pop') === 'older') return { units: units, tier: tier, mix: null };
     var raw = String(params.get('mx') || '').split('.').map(function (n) { return Math.max(0, Math.min(1000, Math.round(+n) || 0)); }), mix = {}, n = 0, start = false;
-    if (raw.length === 4 && raw.some(function (x) { return x > 0; })) MIX_TIERS.forEach(function (t, i) { mix[t] = raw[i]; n += raw[i]; });
+    // Capped at 1,000 homes in all, level by level from 30% AMI, so the mix and the one-level scenario count the same
+    // homes (Codex on HA #3504: 400.400.400.400 kept 1,600 in the mix beside 1,000 in the scenario).
+    if (raw.length === 4 && raw.some(function (x) { return x > 0; })) MIX_TIERS.forEach(function (t, i) { mix[t] = Math.min(raw[i], 1000 - n); n += mix[t]; });
     else { var each = Math.floor(units / 4); MIX_TIERS.forEach(function (t) { mix[t] = each; }); mix[60] += units - each * 4; n = units; start = true; }
     var top = 30; MIX_TIERS.forEach(function (t) { if (mix[t] > 0) top = t; });
-    return { units: Math.max(1, Math.min(1000, n)), tier: top, mix: mix, start: start };
+    return { units: Math.max(1, n), tier: top, mix: mix, start: start };
   }
   function mixLevels(mix) { return MIX_TIERS.filter(function (t) { return mix[t] > 0; }); }
   function mixSpreadWords(mix) { var l = mixLevels(mix); return l.length > 1 ? l[0] + '–' + l[l.length - 1] + '% AMI' : l[0] + '% AMI'; }
@@ -264,7 +266,7 @@
     keep.set('g', form.dataset.capture); keep.set('sp', sp);
     if (sp === 'mix' && form.m30) {
       // A mix as typed; the homes in all follow it, and the one-level scenario sits at its top level.
-      var mx = MIX_TIERS.map(function (t) { return Math.max(0, Math.min(1000, Math.round(+form['m' + t].value) || 0)); });
+      var left = 1000, mx = MIX_TIERS.map(function (t) { var n = Math.min(left, Math.max(0, Math.round(+form['m' + t].value) || 0)); left -= n; return n; });
       if (mx.some(function (x) { return x > 0; })) { keep.set('mx', mx.join('.')); keep.set('u', Math.max(1, Math.min(1000, mx.reduce(function (a, x) { return a + x; }, 0)))); }
       else keep.delete('mx');
     } else if (sp === 'mix') {
@@ -903,7 +905,7 @@
     if (!site || TC.keyOf(site) !== ul.getAttribute('data-mk-area-for')) return;
     var now = TC.now(site);
     if (!now) return;
-    var m = now.m, rg = m && m.capture != null ? now.range : null, mx = m && m.capture != null && ul.getAttribute('data-mix') ? now.mix : null, set = function (k, v, label) {
+    var m = now.m, rg = m && m.capture != null ? now.range : null, mx = ul.getAttribute('data-mix') ? now.mix : null, set = function (k, v, label) {
       var e = ul.querySelector('[data-mk-area="' + k + '"]'); if (e) e.textContent = v;
       var l = label && ul.querySelector('[data-mk-area-label="' + k + '"]'); if (l) l.textContent = label;
     };
@@ -920,7 +922,7 @@
     // rate for the same renters.
     var all = now.all ? 'CHFA’s all-levels rate: ' + shareBox(now.all.rate) + ', ' + num(now.all.homes) + ' homes (this project plus ' +
       num(now.all.existing) + ' comparable) over ' + num(now.all.qualified) + ' renters who qualify at any level to ' + now.all.top + '% AMI' : null;
-    var spread = ul.getAttribute('data-mix'), one = rg ? shareBox(rg.capLo) + '–' + shareBox(rg.capHi) : m && m.capture != null ? shareBox(m.capture) : '';
+    var spread = ul.getAttribute('data-mix'), one = rg ? shareBox(rg.capLo) + '–' + shareBox(rg.capHi) : m && m.capture != null ? shareBox(m.capture) : 'no capture rate (no renter household qualifies at that level)';
     if (mx) set('capture', mx.capRange ? shareBox(mx.capRange[0]) + '–' + shareBox(mx.capRange[1]) : shareBox(mx.capture), 'Capture rate, ' + num(units) + ' homes over renters who qualify at any of ' + spread +
       (mx.capRange ? ', by HUD’s and the Census’s income counts' : '') + '. If all ' + num(units) + ' were at ' + tier + '% AMI: ' + one);
     else set('capture', m && m.capture != null ? (rg ? shareBox(rg.capLo) + '–' + shareBox(rg.capHi) : shareBox(m.capture)) : '—', 'Capture rate, ' + num(units) + ' homes over renters who qualify at ' + tier + '% AMI' + (rg ? ', by the Census’s and HUD’s income counts' : '') +
@@ -959,7 +961,8 @@
         // A mix leads with its own rate, then its tightest level, then every home at the top level as one scenario.
         var tight = mx.rows.filter(function (r) { return r.capture != null; }).sort(function (x, y) { return y.capture - x.capture; })[0];
         ld.innerHTML = esc(num(units)) + ' homes spread over ' + esc(spread) + ' would need <em>' + esc(mx.capRange ? shareCounty(mx.capRange[0]) + ' to ' + shareCounty(mx.capRange[1]) : shareCounty(mx.capture)) + '</em> of the ' + esc(mq) + ' renter households who qualify at any of those levels' +
-          (tight && mx.rows.length > 1 ? '; the tightest level, ' + esc(tight.tier) + '% AMI, would need ' + esc(shareCounty(tight.capture)) : '') + '. All ' + esc(num(units)) + ' at ' + esc(tier) + '% AMI would need ' + esc(rg ? shareCounty(rg.capLo) + ' to ' + shareCounty(rg.capHi) : shareCounty(m.capture)) + '.';
+          (tight && mx.rows.length > 1 ? '; the tightest level, ' + esc(tight.tier) + '% AMI, would need ' + esc(shareCounty(tight.capture)) : '') + '. All ' + esc(num(units)) + ' at ' + esc(tier) + '% AMI ' + (m && m.capture != null ? 'would need ' + esc(rg ? shareCounty(rg.capLo) + ' to ' + shareCounty(rg.capHi) : shareCounty(m.capture))
+            : 'would have no capture rate: no renter household in the market area qualifies at that level') + '.';
         if (ls) ls.textContent = 'Capture rate for the mix (' + mx.rows.map(function (r) { return num(r.homes) + ' at ' + r.tier + '%'; }).join(', ') + ' AMI) across ' + areaWords + '. COHO capture engine, HUD CHAS 2019–2023' + (mx.ranged || rg ? ' and Census renter incomes' : '') + ', Census ACS 2020–2024' + (now.est26 ? ' grown to 2026' : '') + ', CHFA rules.';
       } else if (m && m.capture != null) {
         // Two income counts that disagree by more than 10 points: the headline is the range, with each count named.
