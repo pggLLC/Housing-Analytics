@@ -100,8 +100,9 @@
     return f;
   }
   // Free mode (paul, 3 Dec 2026, "now me 3, 4 and 5": every step has a simple free version): the public site shows the
-  // State Demography Office forecast and its two presets (half and one and a half times the migration) as three fixed
-  // cases, view only. Members keep the sliders, the other settings and saved scenarios.
+  // State Demography Office forecast with migration on a slider (paul 27 Dec 2026: "migration presets, should be a slider
+  // for manual modification"), the past record's middle half marked on it, and the shared presets as quick picks.
+  // Births and deaths stay at the forecast. Members keep every slider, the other settings and saved scenarios.
   function scenario(params, free) {
     var s = UI.load({ ranking: 'data/hna/ranking-index.json', fe: 'data/hna/forecast-error.json' });
     var title = free ? 'Growth scenarios' : 'Scenario builder';
@@ -115,9 +116,9 @@
     // A town rounds to tens and a county stays exact, the same rule as the free report's title, so the two agree.
     var head = T.head({
       kind: 'tool', crumbs: T.trail('places', title), title: title, step: step,
-      answer: free ? 'How many homes a Colorado county, town or CDP would need on the state forecast, with half its migration, or with one and a half times its migration.'
+      answer: free ? 'How many homes a Colorado county, town or CDP would need on the state forecast, or with more or less migration than it expects.'
         : 'Change the State Demography Office forecast for any Colorado county, town or CDP and see how many homes it would need.',
-      meta: free ? 'Three fixed cases from the State Demography Office’s cohort model. The state forecast case matches the needs assessment.'
+      meta: free ? 'The State Demography Office’s cohort model, with migration on a slider. At 100% the figures match the needs assessment.'
         : 'The State Demography Office’s cohort model. At 100% on every setting the figures match the needs assessment.'
     });
     if (!SB || !CCM) return head + '<p class="callout">The forecast model did not load.</p>';
@@ -147,7 +148,9 @@
     // name, so no saved or sent address changes meaning (nothing-lost, HA #3492). The page offers only the new presets.
     var OLD = { 50: 'Half the migration', 150: '1.5\u00d7 the migration' };
     var preName = function (m) { var hit = PRE.filter(function (pr) { return pr.params.migration_pct === m && pr.params.births_pct === 100 && pr.params.deaths_pct === 100; })[0]; return m === 100 ? 'State forecast' : hit ? hit.label : OLD[m] || 'Migration at ' + m + '%'; };
-    if (free) { var fm = (PRE.some(function (pr) { return pr.params.migration_pct === p.migration_pct; }) || OLD[p.migration_pct]) && p.births_pct === 100 && p.deaths_pct === 100 ? p.migration_pct : 100; p = { migration_pct: fm, births_pct: 100, deaths_pct: 100 }; }
+    // Free: migration is the visitor's to set (any slider value, so old m=50 and m=150 links still open); births and deaths
+    // stay at the forecast, and an address that changes them falls back to the state forecast.
+    if (free) { var fm = p.births_pct === 100 && p.deaths_pct === 100 ? p.migration_pct : 100; p = { migration_pct: fm, births_pct: 100, deaths_pct: 100 }; }
     var past = null, avg = 0, span = null;
     ctx.counties.forEach(function (c) {
       var a = CCM.averageAnnualMigration(c.baseline, SB.HORIZON_YEARS); avg += a == null ? 0 : a;
@@ -213,7 +216,15 @@
         var how = pc.migration_pct === 100 ? 'Migration, births and deaths as the state forecasts them' : 'Migration at ' + pc.migration_pct + '% of the state forecast; births and deaths as forecast';
         return { href: '#/places/scenario?' + x, name: name, how: how, f: f, on: pc.migration_pct === p.migration_pct };
       });
-      return '<div class="lv-form sc-form sc-free">' + strip + '<h2 class="sc-free-h">Three cases</h2><ul class="sc-cases">' + cases.map(function (c) {
+      var R = global.ScenarioPresets && global.ScenarioPresets.record, MS = SLIDE[0], mid = R && R.middle_half ? [Math.round(R.middle_half[0] * 100), Math.round(R.middle_half[1] * 100)] : null;
+      var slider = '<form class="sc-free-slider" data-sc-form="1" onsubmit="return false"><input type="hidden" data-sc="g" value="' + esc(g) + '">' +
+        '<label class="sc-slider"><span>' + esc(MS.label) + ' <output id="sc-m-v">' + p.migration_pct + '%</output></span>' +
+        '<input type="range" min="' + MS.min + '" max="' + MS.max + '" step="' + MS.step + '" value="' + p.migration_pct + '" data-sc="m" aria-label="' + esc(MS.label) + '" aria-describedby="sc-m-help">' +
+        (global.LabSlider ? global.LabSlider.scale({ id: 'sc-m', min: MS.min, max: MS.max, value: p.migration_pct, band: mid, mark: 100,
+          text: mid ? 'Middle half of past decades: ' + mid[0] + '% to ' + mid[1] + '% of the ten years before (the record below).' : '',
+          markText: '100%: the State Demography Office forecast.' }) : '') + '</label>' +
+        '<p class="note" id="sc-m-help">' + esc('100% is the state forecast: ' + count(avg) + '.' + (past != null ? ' In ' + span + ', ' + count(past, true) + '.' : '') + ' Births and deaths stay as forecast.') + '</p></form>';
+      return '<div class="lv-form sc-form sc-free">' + strip + slider + '<h2 class="sc-free-h">Three cases</h2><ul class="sc-cases">' + cases.map(function (c) {
         return '<li><a href="' + esc(c.href) + '"' + (c.on ? ' class="is-on" aria-current="true"' : '') + '><b>' + esc(c.name) + '</b>' +
           '<span class="sc-case-v">' + esc(c.f ? num(c.f.total) + ' homes by ' + c.f.year : '—') + '</span><span class="note">' + esc(c.how) +
           (c.f && c.f.inCommuters != null ? '. ' + num(c.f.growth) + ' for new residents plus ' + num(c.f.inCommuters) + ' for in-commuters.' : '.') + '</span></a></li>';
@@ -254,7 +265,7 @@
     var example = !asked && !(work && work.geoid) ? '<p class="sp-example"><strong>Showing ' + esc(geo.name) + ' as an example.</strong> Pick your own place above to change it.</p>' : '';
     return head + placeSelect('sc-g', s.data.ranking, g) + example +
       '<p class="note">' + esc(SB.describeContext(ctx)) + '</p>' +
-      UI.intro(free ? 'How many homes would ' + geo.name + ' need if migration ran at half or one and a half times the forecast?' : 'How many homes would ' + geo.name + ' need if growth ran faster or slower?',
+      UI.intro(free ? 'How many homes would ' + geo.name + ' need if migration ran higher or lower than the forecast?' : 'How many homes would ' + geo.name + ' need if growth ran faster or slower?',
         fig ? (isDefault ? 'On the state forecast, ' : free ? 'With ' + caseName.toLowerCase() + ', ' : 'In your scenario, ') + num(fig.growth) + ' homes for new residents by ' + fig.year +
           (fig.inCommuters != null ? ', plus ' + num(fig.inCommuters) + ' for people who commute in today: ' + num(fig.total) + ' in all' + (fig.total < 0 ? ', a net forecast decline' : '') + '.' : '.') : '') +
       '<div class="lv-layout sc-layout">' + form + '<section class="lv-out" aria-live="polite"><h2>Result</h2>' +
