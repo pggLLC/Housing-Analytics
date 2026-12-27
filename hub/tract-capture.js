@@ -790,8 +790,11 @@
     var span = function (x, y, k) {
       return x && y && x[k] != null && y[k] != null && Math.abs(x[k] - y[k]) > INCOME_GAP ? [Math.min(x[k], y[k]), Math.max(x[k], y[k])] : null;
     };
-    hud.rows.forEach(function (r, i) { var c = census && census.rows[i]; r.census = c || null; r.range = span(r, c, 'chfa'); r.capRange = span(r, c, 'capture'); });
-    hud.census = census; hud.range = span(hud, census, 'chfa'); hud.capRange = span(hud, census, 'capture');
+    // The capture rate shows its range wherever CHFA's rate does (Codex on HA #3504), as incomeRange does for one level:
+    // the 10-point test is on CHFA's rate only, so a mix never shows one count's capture beside a CHFA range.
+    var both = function (x, y, rg) { return rg && x.capture != null && y.capture != null ? [Math.min(x.capture, y.capture), Math.max(x.capture, y.capture)] : null; };
+    hud.rows.forEach(function (r, i) { var c = census && census.rows[i]; r.census = c || null; r.range = span(r, c, 'chfa'); r.capRange = both(r, c, r.range); });
+    hud.census = census; hud.range = span(hud, census, 'chfa'); hud.capRange = both(hud, census, hud.range);
     hud.levels = mx.levels; hud.ranged = !!hud.range || hud.rows.some(function (r) { return r.range; });
     // In-commuters as their own layer (paul, 27 Dec 2026: "shouldn't the total number of renters be larger with in
     // through commuters?"): the regional view's rule (VIEW) on this area's jobs, a quarter of the workers whose job is in
