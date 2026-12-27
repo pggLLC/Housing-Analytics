@@ -702,9 +702,17 @@
       tabCue();
       if (clipQueued) return;
       clipQueued = true;
-      (global.requestAnimationFrame || setTimeout)(function () { clipQueued = false; clipLists(); openAt(); });
+      (global.requestAnimationFrame || setTimeout)(function () { clipQueued = false; clipLists(); openAt(); relookShort(); });
     }).observe(document.getElementById('main') || document.body, { childList: true, subtree: true });
   }
+  // A one-line source measured before its view was laid out (no height yet) was folded to "Source" by foldSources, and
+  // only a fold opened around it ever looked again, so a source outside any fold stayed folded on some loads and not on
+  // others (the nothing-lost gate saw 61 then 62 "Source" folds on the same deep-dive view, HA #3493). Once the page is
+  // laid out, look again at every shut one-line fold that now shows; unfoldShort skips any still hidden, and they are
+  // looked at on the next redraw or when a fold around them opens.
+  function relookShort() { var main = document.getElementById('main'); if (main) unfoldShort(main); }
+  if (typeof global.addEventListener === 'function') global.addEventListener('load', function () { (global.requestAnimationFrame || setTimeout)(relookShort); });
+  if (typeof document !== 'undefined' && document.fonts && document.fonts.ready) document.fonts.ready.then(function () { (global.requestAnimationFrame || setTimeout)(relookShort); });
 
   // Print or save as PDF (the browser's print dialog, with the print rules in templates.css), and Word, the way the
   // live working paper offers it (js/components/working-paper-download.js): the page's own HTML handed to Word as .doc.
