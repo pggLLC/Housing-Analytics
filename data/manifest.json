@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-27T16:25:14.997432Z",
+  "generated": "2026-12-27T19:00:23.714514Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -10079,7 +10079,7 @@
     "data/reports/data-source-health.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 7833
+      "bytes": 7820
     },
     "data/reports/developer-url-health.json": {
       "featureCount": 0,
