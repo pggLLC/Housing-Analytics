@@ -21,7 +21,7 @@
   "policy-hub.html"
  ],
  "lab": {
-  "commit": "fad6425857b0200b7ca626ffc0a2564ff6ce8203",
+  "commit": "366109d41ff9e9e8fde24c3d42369ea3f21b9f51",
   "dirty": false
  },
  "files": {
@@ -77,7 +77,7 @@
   "hub/guide-extract.js": "a32f06640c58f375eda96ac707162552ceabfe297aabad523e97c86cf6d1633d",
   "hub/guide.js": "3998f8c6d7adcaa4a1fc154ceebecc108617adc6909de6fc8e949b611c337377",
   "hub/hna-dola.js": "00a10956d5334ab9d6d4580334eb98cf4c2313e183ee561b2292325850fee632",
-  "hub/hna.js": "6d588ce571d9543d4ece6cd09c936948f720273935ba605cc63fe01f676a9d5d",
+  "hub/hna.js": "da478d1642f89aa0df4ee11b17108ac801591cd278077bcb3bc0db14043840c4",
   "hub/home.css": "784850b3133605e29fde265ce7b1ac907d236c0bc6ac512b0cf72b2ea1f31a82",
   "hub/home.js": "35dc19d25cad0ffb8b209ec6da05bdf739b8bb42fa81425aa7d4940d9f8bde7b",
   "hub/homes.js": "048cc62e0cfd9789252368d9aecf8e951c96500f207d94bb41f54dc7e6684d2b",
@@ -131,7 +131,7 @@
   "hub/step-bar.js": "e74af41857115a78c3cdff6110b89d93bc22698d6998100de6b0acaf1a58ca99",
   "hub/strength.js": "7562c2118fb0ca732567a92e49c755b72159e46a549a1eafefb90b4f7b31a7e0",
   "hub/templates.css": "ac2a2c48f8b7c27f57912f256421563cfc9f38ba8f35ccd9e17a1ebe1693219c",
-  "hub/templates.js": "6897de35215a89109aed31c026b3d907c6c7030e9a3d16ac9e89390002cdce05",
+  "hub/templates.js": "8daccda1284c2c99087b7cbbacc8ae94d84e0a8eccb239d075468e3592378a38",
   "hub/terms.js": "382446088e246d4aec607fd9e8e4978c6e888f81811cab9b12a0d964ee04e74c",
   "hub/text-fit.css": "2f9a594ab90789848a6c65c024c9490b05d731b17cf57a31bc57a2a02a67455a",
   "hub/text-fit.js": "583c08d1ce2e9c0b7fd7cd3baca0bee436da9f3741625d9aa7eb683276ea78f8",

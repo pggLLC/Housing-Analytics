@@ -595,7 +595,8 @@
     var TEN_FROM = 2026, TEN_TO = 2036;
     // How households who moved in within two years rent or own at each income, by county (paul 25 Dec 2026, "Do both"),
     // and SDO's own household estimates by town, for the forecast check beside the growth figure.
-    var MOVERS = 'data/hna/recent-mover-tenure.json', SDO_MUNI = 'data/hna/source/sdo_muni_households.json';
+    // The towns' SDO household estimates ship as data/hna/sdo-muni-households.json: the public build leaves out data/hna/source/.
+    var MOVERS = 'data/hna/recent-mover-tenure.json', SDO_MUNI = 'data/hna/sdo-muni-households.json';
     // Where few rentals were built and renters show strain, and each town's share of county growth (paul 26 Dec 2026,
     // "do the plan", steps 2 and 6; data/hna/rental-strain.json).
     var STRAIN = 'data/hna/rental-strain.json';
@@ -637,7 +638,11 @@
         movers: mrec ? mrec.owner_share_used : null, strain: srec ? srec.strain : null,
         pricedOut: !!onRec && onRec.affordability_classification === 'priced-out' });
       if (!t || !t.parts.growth) return null;
-      t.townSplit = srec && srec.town_split && srec.town_split.blend != null && srec.town_split.household_share_2020 > 0 ? srec.town_split : null;
+      // The second town figure starts from the share the count actually used (projections/places.json shares.blended,
+      // ACS 2024 households) and blends it half and half with where county growth landed, 2010-2024 (Codex, HA #3492).
+      var used = rec && rec.shares ? rec.shares.blended : null;
+      t.townSplit = srec && srec.town_split && srec.town_split.growth_share_2010_2024 != null && used > 0 ?
+        { used: used, growth: srec.town_split.growth_share_2010_2024, blend: 0.5 * used + 0.5 * srec.town_split.growth_share_2010_2024, period: (rec.household_inputs || {}).period || null } : null;
       t.moverArea = mrec ? { pumas: mrec.pumas, county: countyName } : null;
       // The forecast check DOLA asks for (guide p. 45): this place's own 2020-2025 household gain at the same pace.
       var hs = isCounty ? (scr && scr.households ? scr.households : null) : null, hrec = null;
@@ -792,7 +797,7 @@
       var g = t.parts.growth, pc = t.pace, d = t.study, q = d && d.ten_year_need, nm = isCounty ? (entry.label || 'This county') : placeShort;
       var r10 = function (x) { return isCounty ? Math.round(x) : round10(x); };
       var mo = function (iso) { var m = /^(\d{4})-(\d{2})/.exec(iso || ''); return m ? MONTHS[+m[2] - 1] + ' ' + m[1] : ''; };
-      var ts = t.townSplit, blend = !isCounty && ts && ts.blend != null && ts.household_share_2020 > 0 ? g.total * ts.blend / ts.household_share_2020 : null;
+      var ts = t.townSplit, blend = !isCounty && ts ? g.total * ts.blend / ts.used : null;
       var rows = [['State forecast, 2026\u20132036 (used)', r10(g.total)]];
       if (g.range) { rows.push(['High end of past forecasts (1.38\u00d7)', r10(g.range.high)]); rows.push(['Low end of past forecasts (0.07\u00d7)', r10(g.range.low)]); }
       if (blend != null && Math.abs(blend - g.total) >= 10) rows.push(['By where county growth landed since 2010', r10(blend)]);
@@ -802,11 +807,11 @@
         (g.range ? ' Two in three past 10-year forecasts for Colorado counties landed between ' + num(r10(g.range.low)) + ' and ' + num(r10(g.range.high)) + ' on that scale.' : '') +
         (pc ? ' At ' + nm + '\u2019s own pace since ' + pc.from + ' (about ' + num(Math.round(pc.perYear)) + ' households a year) it would be about ' + num(r10(pc.tenYear)) + '.' : '');
       var note = (g.range ? 'Range: across 1,177 county trend forecasts launched 1980\u20132015, actual 10-year growth came in at 0.07 to 1.38 times the forecast in two of three cases, more often over than under (COHO backtest, 26 Dec 2026, State Demography Office estimates 1970\u20132025). ' : '') +
-        (blend != null && Math.abs(blend - g.total) >= 10 ? nm + ' holds ' + (ts.household_share_2020 * 100).toFixed(1) + '% of ' + countyName + '\u2019s households (Census 2020) and took ' + (ts.growth_share_2010_2024 * 100).toFixed(1) + '% of its household growth from 2010 to 2024 (Census 2010, State Demography Office 2024). The count gives it county growth by its household share; split half by that and half by where growth landed, it would get the figure shown. Where growth lands follows where homes get built, so the count keeps the household share. ' : '') +
+        (blend != null && Math.abs(blend - g.total) >= 10 ? nm + ' holds ' + (ts.used * 100).toFixed(1) + '% of ' + countyName + '\u2019s households (Census ACS 2020\u20132024), the share the count uses, and took ' + (ts.growth * 100).toFixed(1) + '% of its household growth from 2010 to 2024 (Census 2010, State Demography Office 2024). The count gives it county growth by its household share; split half by that and half by where growth landed, it would get the figure shown. Where growth lands follows where homes get built, so the count keeps the household share. ' : '') +
         (pc ? 'Pace: State Demography Office household estimates, ' + pc.from + ' and ' + pc.to + ', carried ten years with the same 5% rental and 2% owner room for homes to stand empty. DOLA asks that any other count be set beside the state forecast and the difference explained (guide p. 45). ' : '') +
         (q ? nm + '\u2019s own study' + (d.author ? ' (' + d.author + ', ' + mo(d.date) + (d.dola_approved ? '; approved by DOLA ' + mo(d.dola_approved) : '') + ')' : '') + ' gives its whole count, ' + q.from + '\u2013' + q.to + ', ' + (q.scenarios ? q.scenarios.toLowerCase() : 'two scenarios') + ' (' + q.pages + ').' + (d.vs_coho ? ' ' + d.vs_coho : '') : '');
       var src = [['State Demography Office', LINKS.dola], ['DOLA Housing Needs Assessment Guide, p. 45', DOLA_GUIDE]];
-      if (ts) src.push(['Census 2010 and 2020 household counts', 'https://data.census.gov/']);
+      if (ts) src.push(['Census 2010 households and ACS 2020\u20132024 households', 'https://data.census.gov/']);
       if (q) src.push([d.title || 'Local study', d.url]);
       return Viz.orderedBars({ title: 'Homes for growth over ten years, counted several ways', label: 'Homes for growth over ten years: state forecast, its range, recent pace and local study', scope: Pl.scope({ level: 'estimate', metric: 'Homes for growth over ten years', from: 'the State Demography Office forecast and household estimates' + (q ? ', and the local study' : '') }),
         rows: rows, noShare: true, unit: 'homes', answer: answer, note: note, source: Pl.srcLine(src),
