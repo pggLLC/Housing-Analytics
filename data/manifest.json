@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-27T14:28:46.120522Z",
+  "generated": "2026-12-27T14:47:29.057725Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -9,7 +9,7 @@
     "data/_qa-status.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 7513
+      "bytes": 7518
     },
     "data/affordable-housing/chfa-awards/2026-round-one.json": {
       "featureCount": 0,
