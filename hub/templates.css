@@ -950,6 +950,9 @@ th[aria-sort="descending"] > button.th-sort::after { content: "\2193"; color: va
 .cap-track { position: relative; height: 18px; margin-bottom: 1.5rem; background: var(--diagram-fill); border: 1px solid var(--line); border-radius: 4px; }
 .cap-fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--series-homes); border-radius: 3px 0 0 3px; }
 .cap-fill.cap-over { background: var(--rust); }
+/* The range when two income counts disagree (paul, 27 Dec 2026): a lighter band from the low end to the high end. */
+.cap-span { position: absolute; top: 0; bottom: 0; background: var(--series-homes); opacity: .35; }
+.cap-span.cap-over { background: var(--rust); }
 .cap-line { position: absolute; top: -6px; bottom: -6px; width: 2px; background: var(--ink); }
 .cap-line::after { content: "85% line"; white-space: nowrap; position: absolute; top: calc(100% + 2px); left: -.9rem; font-size: 13px; font-weight: 700; color: var(--ink); }
 .cap-row .note { margin: .35rem 0 0; }
@@ -2616,14 +2619,30 @@ nav.step-path ol > li.sp-current > .sp-box::before { margin: 0 0 8px; height: 6p
 /* A rate tile's bar, 0 to 100%, with a line where a rule sits (Market check, redesign 22 Dec 2026). */
 .fact-bar { position: relative; display: block; height: 10px; margin: .5rem 0 .35rem; background: var(--grey-line); border-radius: 5px; }
 .fact-bar i { display: block; height: 100%; width: 0; background: var(--gold-text); border-radius: 5px; }
+.fact-bar b { position: absolute; top: 0; bottom: 0; background: var(--gold-text); opacity: .35; border-radius: 0 5px 5px 0; }
 .fact-bar u { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--ink); text-decoration: none; }
+/* A mix's capture rate at each level, under the fact strip (Market check, paul 27 Dec 2026). */
+.mk-mix { margin: .25rem 0 .75rem; max-width: 46rem; }
+.mk-mix-h { font-weight: 600; margin: 0 0 .35rem; }
+.mk-mix-rows { list-style: none; margin: 0; padding: 0; }
+.mk-mix-rows li { display: grid; grid-template-columns: 8.5rem minmax(5rem, 1fr) 4.5rem; grid-template-areas: "lv bar v" ". n n"; column-gap: .75rem; align-items: center; padding: .2rem 0; }
+.mk-mix-lv { grid-area: lv; font-weight: 600; }
+.mk-mix-rows .fact-bar { grid-area: bar; margin: 0; }
+.mk-mix-v { grid-area: v; font-variant-numeric: tabular-nums; text-align: right; font-weight: 600; }
+.mk-mix-n { grid-area: n; font-size: .875rem; color: var(--ink-soft, var(--ink)); }
+@media (min-width: 641px) { .mk-mix-rows li { grid-template-columns: 9rem minmax(8rem, 22rem) 4.5rem auto; grid-template-areas: "lv bar v n"; } .mk-mix-n { text-align: left; } }
+.mk-mix-rows li.mk-mix-ic { margin-top: .35rem; padding-top: .45rem; border-top: 1px solid var(--grey-line); }
+.mk-mix-ic .mk-mix-lv { font-weight: 400; }
+.mk-mix-ic .fact-bar i { opacity: .55; }
+.tc-mix-h { font-size: 1rem; margin: 1rem 0 .4rem; }
+.tc-mix-levels { padding-left: .75rem; border-left: 3px solid var(--grey-line); }
 /* Phone: a page that leads with an answer shows its figures next; what the page checks and where follows them. */
 @media (max-width: 640px) {
   .page-head.has-lead:not(.has-side) { display: flex; flex-direction: column; }
   .page-head.has-lead:not(.has-side) > * { order: 3; }
   .page-head.has-lead:not(.has-side) > :is(.crumbs, .page-kind, h1, .page-lead) { order: 0; }
   .page-head.has-lead:not(.has-side) > :is(.fact-strip, .first-strip) { order: 1; }
-  .page-head.has-lead:not(.has-side) > .mk-not-counted { order: 2; }
+  .page-head.has-lead:not(.has-side) > :is(.mk-mix, .mk-range-why, .mk-not-counted) { order: 2; }
 }
 /* Deal calculator quick estimate (redesign, 22 Dec 2026): numbered input groups, the result in one card with the gap
    first, kept in view beside the inputs on a wide screen. */

@@ -1197,10 +1197,14 @@
             var r = COST_RURAL.map(function (c) { return per(c[0]); }), lo = Math.min.apply(null, r), hi = Math.max.apply(null, r);
             return '<p>Western Slope and rural applications in 2026 cost ' + esc(money(Math.round(lo / 1000) * 1000)) + ' to ' + esc(money(Math.round(hi / 1000) * 1000)) + ' a home (' +
               COST_RURAL.map(function (c) { return esc(c[1]); }).join(', ') + '), and a 15-home tribal project at ' + esc(COST_TRIBAL[1]) + ' ' + esc(money(Math.round(per(COST_TRIBAL[0]) / 1000) * 1000)) +
-              '. Since 2021 such places have run about 6% below the statewide middle, too few deals to prove a difference, so the starting value is not lowered for them.</p>';
+              '. Since 2021 such places have run about 6% below the statewide middle, too few deals to prove a difference, so the starting value is not lowered for them.</p>' +
+              // Bedrooms do not move the cost: 40 hand-checked Colorado deal files 2022-26 (HA data/deals bedroom_mix), median a home by
+              // average bedrooms; predicting each year 2023-26 from earlier years, per home missed 19%, per bedroom 38%, per room 29%
+              // (bedroom_test.py, paul 27 Dec 2026). So the start stays per home whatever the sizes.
+              '<p>Smaller homes cost about the same: deals of mostly studios and 1-bedrooms ran $476,000 a home, those of mostly 2-bedrooms or more $463,000. Kitchens, baths, site work and fees cost about the same per home.</p>';
           })() +
           '<p>Why a real deal lands higher or lower:</p><ul>' +
-          '<li>Land: bought, donated or leased.</li><li>Size: very small deals have often cost more a home, though the data cannot yet prove by how much.</li><li>Bedrooms: more family homes cost more each.</li>' +
+          '<li>Land: bought, donated or leased.</li><li>Size: very small deals have often cost more a home, though the data cannot yet prove by how much.</li><li>Bedrooms: in Colorado deals so far, more bedrooms have not cost clearly more a home (above).</li>' +
           '<li>Building type: townhomes, walk-ups and elevator buildings differ.</li><li>Wages: some public money requires prevailing wages.</li>' +
           '<li>Site work: soils, slopes, water and sewer taps.</li><li>Financing and reserves: loan interest, fees and reserves the lenders require.</li></ul>' +
           '<p>Checked on 52 applications from 2023 to 2026, each predicted only from the years before it: this rule missed a typical deal by about 14%, a little low. The old flat $20,000,000 missed by 30%, almost always too low. 9% or 4%, rehab or new, and place made no clear difference. A real budget beats any estimate; compare with a similar project in Deal summaries.</p>' +
