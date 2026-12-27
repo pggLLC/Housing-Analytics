@@ -357,7 +357,38 @@
   }
   // The project in the shape the site's recommendation contract reads. Jurisdiction is the project's place.
   // Deal test is the saved Financials run: the Deal Engine's own result as saved, never worked out again.
-  // These pages save nothing for the housing needs assessment, market analysis or scenarios, so they stay unset.
+  // Market check is the saved market area's figures as the page showed them (its shown block, paul 27 Dec 2026, "build
+  // the handoff fixes"); with no Financials run, Deal test is a saved quick estimate, quoted as one. Nothing is worked
+  // out again. These pages save nothing for the housing needs assessment or scenarios, so they stay unset.
+  function pctOf(x) { return x == null || !isFinite(x) ? null : (Math.round(x * 1000) / 10).toFixed(1).replace(/\.0$/, '') + '%'; }
+  function latest(p, sid, kind) {
+    return (p.attachments || []).filter(function (a) { return a && a.scenarioId === sid && a.kind === kind && a.state !== 'replaced'; })[0] || null;
+  }
+  function marketRecord(p, sid) {
+    var a = sid ? latest(p, sid, 'market-snapshot') : null, snap = a && a.snapshot, sh = snap && snap.shown;
+    if (!a || a.state === 'stale' || !sh || !a.attachedAt) return null;
+    var mx = sh.mix, one = sh.oneLevel, homes = sh.project && sh.project.homes, n = function (x) { return Math.round(x).toLocaleString('en-US'); };
+    var range = function (r) { return r && r.length === 2 ? pctOf(r[0]) + ' to ' + pctOf(r[1]) : null; };
+    var out = { completedAt: a.attachedAt, savedForGeoid: snap.savedForGeoid || null, savedForName: snap.savedForName || null,
+      area: (snap.areaLabel || a.label) + ', ' + n(snap.tracts.length) + (snap.tracts.length === 1 ? ' tract' : ' tracts') };
+    if (mx && mx.capture != null) {
+      var levels = mx.levels.map(function (l) { return l.tier; });
+      out.captureRate = (range(mx.captureRange) || pctOf(mx.capture)) + ', ' + n(mx.homes) + ' homes over ' + n(mx.qualified) + ' renter households who qualify at any of ' + levels.join(', ') + '% AMI';
+      out.chfaRate = range(mx.chfaRange) || pctOf(mx.chfa);
+      if (mx.tightest) out.tightest = mx.tightest.tier + '% AMI, CHFA rate ' + pctOf(mx.tightest.chfa);
+    } else if (one && one.capture != null) {
+      out.captureRate = (sh.incomeRange ? range(sh.incomeRange.capture) : pctOf(one.capture)) + ', ' + n(homes) + ' homes over ' + n(one.qualified) + ' renter households who qualify at ' + one.tier + '% AMI';
+      out.chfaRate = sh.incomeRange ? range(sh.incomeRange.chfa) : pctOf(one.chfa);
+    } else return null;
+    out.counts = sh.counts && sh.counts.tests ? sh.counts.tests + '; renters ' + (sh.rentersAsOf || 'ACS 2020-2024') : null;
+    return out;
+  }
+  function quickRecord(p, sid) {
+    var a = sid ? latest(p, sid, 'quick-estimate') : null, snap = a && a.snapshot, o = snap && snap.outputs;
+    if (!a || a.state === 'stale' || !o || !a.attachedAt) return null;
+    return { completedAt: a.attachedAt, dealMode: 'rental', quick: true, savedForGeoid: snap.savedForGeoid || null, savedForName: snap.savedForName || null,
+      outputs: { gap: money(o.gap), annualCredits: money(o.annualCredits), firstMortgage: money(o.firstMortgage) } };
+  }
   function hubRecord(p, sid) {
     var run = sid ? runOf(p, sid) : null, why = run ? runProblem(p, run) : null;
     var res = run && !why && run.snapshot && run.snapshot.result;
@@ -366,7 +397,11 @@
       completedAt: run.attachedAt, dealMode: 'rental', savedForGeoid: p.jurisdiction.geoid, savedForName: p.jurisdiction.name,
       outputs: { gap: money(res.gap), annualCredits: money(res.annualCredits), firstMortgage: money(res.mortgage) }
     };
-    return { record: rec, run: run, why: why };
+    var qk = !rec.deal ? quickRecord(p, sid) : null;
+    if (qk) rec.deal = qk;
+    var mk = marketRecord(p, sid);
+    if (mk) rec.market = mk;
+    return { record: rec, run: run, why: why, quick: !!qk };
   }
   // A project opens on the scenario whose Financials run was saved last, or its first scenario when none has one.
   function defaultScenario(p) {
@@ -452,8 +487,8 @@
       '. Each figure is quoted as its tool saved it. Nothing is worked out again.</p>'
       : hub ? '<p class="note" id="rec-saved-from">Read from the project <a href="' + esc(projHref) + '">' + esc(hub.name) + '</a>' + (sel.scn ? ', ' + esc(sel.scn.name) : '') +
         ', built on these pages and ' + (temp ? 'kept for this visit only, because this browser is not storing data' : 'saved in this browser' + (hub.savedAt ? ' ' + esc(when(hub.savedAt)) : '')) +
-        '. ' + (sel.hub.record.deal ? 'The Deal test is quoted as Financials saved it. Nothing is worked out again. ' : '') +
-        'This page reads only what was saved. These pages save a project’s place and its Financials run, and nothing yet for the housing needs assessment, the market check or scenarios, so those three read as not run.</p>'
+        '. ' + (sel.hub.record.deal ? (sel.hub.quick ? 'The Deal test is the quick estimate as it was saved, not a full pro forma. ' : 'The Deal test is quoted as Financials saved it. ') + 'Nothing is worked out again. ' : '') +
+        'This page reads only what was saved. These pages save a project’s place, its market area with the Market check’s capture rates as shown, and a quick estimate or Financials run, and nothing yet for the housing needs assessment or scenarios, so those read as not run.</p>'
       : '';
     var other = saved && saved.elsewhere, there = other && other.geoid ? Pl.entryFor(other.geoid) : null;
     var otherName = there ? shortName(there.label) : other && other.name;

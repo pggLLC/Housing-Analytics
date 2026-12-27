@@ -285,11 +285,24 @@
   // reads it, starts its mix from it and says so, with a way back to its own starting mix. The record is rewritten only
   // when the homes or the level change, so a mix set aside in the calculator stays set aside.
   var MARKET_KEY = 'coho-market-scenario-v1';
-  function keepScenario(g, u, t) {
+  // A mix goes across too (paul, 27 Dec 2026, "build the handoff fixes"): mx holds the homes at each of 30-60% AMI,
+  // u their total and t the top level, so a calculator that reads only u and t still gets the same homes.
+  // The starting spread on show: an earlier one-level scenario for this place no longer stands, so the calculator
+  // opens on its own start, which is the same spread.
+  function dropScenario(g) {
     try {
       var o = JSON.parse(global.sessionStorage.getItem(MARKET_KEY) || 'null');
-      if (o && o.g === g && +o.u === u && +o.t === t) return;
-      global.sessionStorage.setItem(MARKET_KEY, JSON.stringify({ v: 1, g: g, u: u, t: t, at: Date.now() }));
+      if (o && o.g === g) global.sessionStorage.removeItem(MARKET_KEY);
+    } catch (e) { /* storage off */ }
+  }
+  function keepScenario(g, u, t, mix) {
+    try {
+      var mx = mix ? JSON.stringify(mix) : null;
+      var o = JSON.parse(global.sessionStorage.getItem(MARKET_KEY) || 'null');
+      if (o && o.g === g && +o.u === u && +o.t === t && (o.mx ? JSON.stringify(o.mx) : null) === mx) return;
+      var keep = { v: 1, g: g, u: u, t: t, at: Date.now() };
+      if (mix) keep.mx = mix;
+      global.sessionStorage.setItem(MARKET_KEY, JSON.stringify(keep));
     } catch (e) { /* storage off: the calculator opens on its starting mix, as before */ }
   }
   function market(params) {
@@ -314,8 +327,11 @@
     var rent = rentPart(s), supply = supplyPart(s);
     var pj = projectOf(params), units = pj.units, tier = pj.tier, mix = pj.mix;
     var cap = capturePart(s, units, tier, false, mix, pj.start);
-    // The Deal calculator takes one level for now; a mix leaves it on its own starting spread (the same even split).
-    if (!mix && (params.get('u') || params.get('t'))) keepScenario(g, units, tier);
+    // The Deal calculator takes what the visitor set: one level (u, t) or a mix (mx). The starting spread is not kept,
+    // since the calculator starts on the same even split.
+    if (!mix && (params.get('u') || params.get('t'))) keepScenario(g, units, tier, null);
+    else if (mix && (!pj.start || units !== 60)) keepScenario(g, units, tier, mix);
+    else if (mix) dropScenario(g);
     // With a site, the page answers for the site's market area first: the census tracts suggested round it (or as
     // set on the map), counted by the same engine in site/tract-capture.js. Town and county figures follow.
     var site = shownSite(params), lead = !!(site && global.LabTractCapture), centre = !!(site && site.centre);
@@ -775,8 +791,13 @@
   function shownSite(params) { return siteOf(params) || centreOf(params.get('g')); }
   // The market area a project saves: the tracts round the shown site (the town center included, Codex on HA #3344:
   // "Use these tracts" saved the whole county), a radius only round a real site. The saved site stays siteOf().
+  // With no choice in the address, the area the page's capture rate is on (the suggested tracts, or the ones picked
+  // or drawn), with or without a site (paul, 27 Dec 2026, "build the handoff fixes": the county and a 5-mile circle
+  // were the defaults, so a project saved other tracts than the page had counted). The circles and the county stay.
   function areaRadius(params, site, areaSite) {
-    return params.get('r') === 't' && areaSite ? radiusOf(params, areaSite) : radiusOf(params, site);
+    var r = params.get('r');
+    if ((r === 't' || r == null || r === '') && areaSite && global.LabTractCapture) return 't';
+    return r === 't' && areaSite ? radiusOf(params, areaSite) : radiusOf(params, site);
   }
   // The site's own county ({ fips, name }), or the page's county when there is no site or the address names none.
   function siteCounty(params, s) {
@@ -1067,7 +1088,7 @@
       '<label><input type="radio" name="target" required value="new"' + (picked ? '' : ' checked') + '> <span>A new project' +
       ' <span class="note" style="display:block">Place: ' + esc(here) + '</span></span></label>' +
       '<label class="mk-new-name" style="flex-direction:column;align-items:stretch;gap:.25rem">Name of the new project <input type="text" name="newName" maxlength="80" value="' + esc(suggest) + '"></label></fieldset>' +
-      '<p class="note">What is stored: ' + (site ? 'the site’s address and coordinates, and ' : '') + 'the list of census tracts in the market area. No figures are copied. A new project, or one with no place yet, takes ' + esc(here) + ' as its place.</p>' +
+      '<p class="note">What is stored: ' + (site ? 'the site’s address and coordinates, and ' : '') + 'the list of census tracts in the market area, and for the area picked above, the homes and AMI levels you set and the capture rates as shown here. A new project, or one with no place yet, takes ' + esc(here) + ' as its place.</p>' +
       '<button type="submit"' + (area && (area.tracts.length || area.pending) ? '' : ' disabled') + '>Save to a project</button></form>';
     return head + '<p>Place the site and pick the market area, then add both to a project. Its Site and market area steps then show them.</p>' + siteForm + '<form data-mk-radius="' + esc(g) + '">' + radios + '</form>' + areaNote + choose;
   }
@@ -1188,6 +1209,9 @@
         boundary: /^(suggested|compared|best-fit)/.test(area.method) ? 'tract-picker' : 'buffer', screeningOnly: !/^(suggested|compared|best-fit)/.test(area.method),
         screeningNote: /^(suggested|compared)/.test(area.method) ? 'Whole census tracts, each with a reason. COHO screening rules, not a CHFA market area until an analyst draws it.' : 'Screening only, not a CHFA market area',
         tractReasons: rec ? rec.tracts : null, rules: rec ? rec.rules : null, comparison: rec ? rec.comparison : null,
+        // The project the check ran on and its capture figures as the page showed them (null for a circle or the county,
+        // or when the figures on show are for other tracts), with the place they were saved for.
+        shown: rec ? rec.shown : null, savedForGeoid: String(g), savedForName: s.entry.label,
         // Who the homes are for and any in-migration factor, inside the snapshot the project keeps (Codex, HA #2948).
         population: rec ? rec.population : null,
         tractSource: area.method === 'county' ? 'data/market/chfa_renter_demand_co.json' : /^(suggested|compared|best-fit)/.test(area.method) ? [TCF.cent, TCF.geom, TCF.od, TCF.barriers, TCF.drive, TCF.bands, TCF.schools, TCF.movers].filter(Boolean) : CENTROIDS.cent },

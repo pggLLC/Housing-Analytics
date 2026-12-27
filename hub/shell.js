@@ -269,7 +269,8 @@
     { kind: 'market-snapshot', title: 'Need and market: market area', step: 4 },
     { kind: 'site-reference', title: 'Site', step: null },
     { kind: 'rent-schedule', title: 'Homes and affordability', step: null },
-    { kind: 'financials', title: 'Financials', step: null }
+    { kind: 'financials', title: 'Financials', step: null },
+    { kind: 'quick-estimate', title: 'Deal calculator: quick estimate', step: null }
   ];
   var STATE = { 'not attached': 'Not added', attached: 'Added, not reviewed', reviewed: 'Reviewed', stale: 'Out of date' };
 

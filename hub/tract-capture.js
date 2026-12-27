@@ -1829,6 +1829,7 @@
     var mx = m ? mixRate(b, list) : null;
     if (mx && mx.capture == null) mx = null;
     b.nowMix = mx ? Object.assign({ why: mixWhy(mx) }, mx) : null;
+    b.nowList = list.slice();
     var nSug = b.sug.tracts.filter(function (t) { return t.suggested; }).length;
     var head = pa ? (pa.best ? 'Best fit for CHFA: ' : 'Picked area: ') + pa.label + ', ' + list.length + (list.length === 1 ? ' whole census tract' : ' whole census tracts') + '. The map shows ' + (b.picked ? 'your edited tracts' : 'the local market area (' + nSug + (nSug === 1 ? ' tract' : ' tracts') + ')') + '; the comparison below has every area.'
       : b.picked ? 'Your market area: ' + list.length + (list.length === 1 ? ' tract' : ' tracts') + ' (the suggestion had ' + nSug + ').'
@@ -2049,11 +2050,33 @@
   }
   // What a saved market area keeps, so a later page can read it without working anything out again: every tract
   // looked at, whether it is in the area, and the reason; the rules; and the dates of the files used.
+  // What the page showed for the saved tracts (paul, 27 Dec 2026, "build the handoff fixes"): the project it was run on
+  // and its capture figures as drawn, so the Recommendation can quote them without working anything out again. null
+  // when the figures on show are for other tracts than the ones saved.
+  function shownOf(b, saved) {
+    var m = b.now, mx = b.nowMix, rg = b.nowRange, ctx = b.ctx;
+    if (!m || !b.nowList || b.nowList.slice().sort().join() !== saved.slice().sort().join()) return null;
+    var mix = null; if (ctx.mix) { mix = {}; CAP_TIERS.forEach(function (t) { if (+ctx.mix[t] > 0) mix[t] = Math.round(+ctx.mix[t]); }); }
+    return {
+      project: { homes: ctx.units, tier: ctx.tier, mix: mix, population: kind(b) },
+      oneLevel: { tier: ctx.tier, qualified: m.qualified, capture: m.capture, chfa: m.chfa, comparable: m.comparable },
+      allLevels: b.nowAll ? { to: b.nowAll.top, rate: b.nowAll.rate, qualified: b.nowAll.qualified } : null,
+      incomeRange: rg ? { chfa: [rg.lo, rg.hi], capture: [rg.capLo, rg.capHi], hudQualified: rg.hud.q, censusQualified: rg.census.q } : null,
+      mix: mx ? { homes: mx.homes, qualified: mx.q, capture: mx.capture, chfa: mx.chfa, comparable: mx.comparable, captureRange: mx.capRange || null, chfaRange: mx.range || null,
+        levels: mx.rows.map(function (r) { return { tier: r.tier, homes: r.homes, qualified: r.q, capture: r.capture, chfa: r.chfa, censusQualified: r.census ? r.census.q : null, chfaRange: r.range || null }; }),
+        tightest: mx.highest ? { tier: mx.highest.tier, chfa: mx.highest.chfa } : null,
+        withInCommuters: mx.commuters ? { households: mx.commuters.households, capture: mx.commuters.capture } : null } : null,
+      counts: { tests: 'HUD CHAS 2019-2023', second: 'Census ACS 2020-2024 renter incomes (B25118) at CHFA 2026 limits' },
+      rentersAsOf: ctx.s && ctx.s.x && ctx.s.x._est26 ? 'ACS 2020-2024 grown to 2026 (estimate)' : 'ACS 2020-2024',
+      engine: 'site/tract-capture.js'
+    };
+  }
   function record(site, edited) {
     var b = site && boxes[keyOf(site)];
     if (!b || !b.sug) return null;
-    var pa = pickedArea(site), inSet = set(current(site, edited) || []), src = b.data.sources, areas = areasFor(b);
+    var pa = pickedArea(site), saved = current(site, edited) || [], inSet = set(saved), src = b.data.sources, areas = areasFor(b);
     return {
+      shown: shownOf(b, saved),
       tracts: b.sug.order.map(function (g) {
         var t = b.byId[g];
         return { geoid: g, name: t.name, county: t.county, miles: Math.round(t.miles * 10) / 10, inArea: !!inSet[g], suggested: t.suggested, why: t.why, reason: t.reason,

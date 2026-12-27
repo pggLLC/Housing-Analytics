@@ -15,8 +15,8 @@
 
   // What each kind of change makes stale. Written out so it can be reviewed and tested.
   var DEPENDENCIES = {
-    jurisdiction: ['place-reference', 'market-snapshot', 'rent-schedule', 'financials'],
-    site: ['market-snapshot', 'rent-schedule', 'financials'],
+    jurisdiction: ['place-reference', 'market-snapshot', 'rent-schedule', 'financials', 'quick-estimate'],
+    site: ['market-snapshot', 'rent-schedule', 'financials', 'quick-estimate'],
     schedule: ['financials']
   };
 
