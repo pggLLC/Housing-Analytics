@@ -1236,7 +1236,7 @@
       provider: 'Kalshi',
       url: 'https://kalshi.com/',
       localFile: 'data/kalshi/prediction-market.json',
-      lastUpdated: '2026-12-20',
+      lastUpdated: '2026-12-27',
       // Not a feed. fetch-kalshi.yml runs weekly but exits early with
       // "Kalshi credentials not configured", preserving this committed seed —
       // so it reported success while changing nothing for 183 days. Declaring
@@ -1253,7 +1253,7 @@
       maxAgeDays: 14,
       geoUnit: 'National / Metro',
       coverage: 'National',
-      features: 7,
+      features: 6,
       description: 'Four illustrative seed prediction-market items for housing indicators. This committed file is not a live Kalshi market feed.',
       tags: ['kalshi', 'prediction-markets', 'housing'],
       apiEndpoint: 'https://api.kalshi.com/trade-api/v2/markets'

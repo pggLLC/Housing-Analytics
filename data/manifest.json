@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-27T02:57:53.701082Z",
+  "generated": "2026-12-27T10:07:53.826170Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -8699,7 +8699,7 @@
     "data/kalshi/prediction-market.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 11586
+      "bytes": 8910
     },
     "data/lihtc-trends-by-county.json": {
       "featureCount": 64,

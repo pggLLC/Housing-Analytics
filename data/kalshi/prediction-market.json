@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T09:15:30Z",
+  "updated": "2026-12-27T10:07:42Z",
   "source": "kalshi",
   "items": [
     {
@@ -16,9 +16,9 @@
       "outcomes": [
         {
           "name": "Above 679.21",
-          "prob": 0.53,
-          "bid": 0.48,
-          "ask": 0.58,
+          "prob": 0.54,
+          "bid": 0.53,
+          "ask": 0.55,
           "thin": false
         }
       ]
@@ -36,38 +36,38 @@
       "outcomes": [
         {
           "name": "Above 24,000",
+          "prob": null,
+          "bid": 0.99,
+          "ask": 1,
+          "thin": true
+        },
+        {
+          "name": "Above 26,000",
           "prob": 0.99,
           "bid": 0.98,
           "ask": 0.99,
           "thin": false
         },
         {
-          "name": "Above 26,000",
-          "prob": 0.98,
-          "bid": 0.97,
-          "ask": 0.98,
-          "thin": false
-        },
-        {
           "name": "Above 28,000",
-          "prob": 0.92,
-          "bid": 0.91,
-          "ask": 0.92,
+          "prob": 0.71,
+          "bid": 0.7,
+          "ask": 0.71,
           "thin": false
         },
         {
           "name": "Above 38,000",
-          "prob": 0.02,
-          "bid": 0.01,
-          "ask": 0.02,
-          "thin": false
+          "prob": null,
+          "bid": 0,
+          "ask": 0.01,
+          "thin": true
         },
         {
           "name": "Above 36,000",
-          "prob": 0.02,
-          "bid": 0.01,
-          "ask": 0.02,
-          "thin": false
+          "prob": null,
+          "bid": 0,
+          "ask": 0.01,
+          "thin": true
         },
         {
           "name": "Above 34,000",
@@ -78,16 +78,16 @@
         },
         {
           "name": "Above 32,000",
-          "prob": 0.06,
-          "bid": 0.05,
-          "ask": 0.06,
+          "prob": 0.03,
+          "bid": 0.02,
+          "ask": 0.03,
           "thin": false
         },
         {
           "name": "Above 30,000",
-          "prob": 0.24,
-          "bid": 0.22,
-          "ask": 0.26,
+          "prob": 0.03,
+          "bid": 0.02,
+          "ask": 0.03,
           "thin": false
         }
       ]
@@ -126,30 +126,30 @@
         },
         {
           "name": "Above 7.7%",
-          "prob": 0.02,
-          "bid": 0.01,
-          "ask": 0.02,
-          "thin": false
+          "prob": null,
+          "bid": 0,
+          "ask": 0.01,
+          "thin": true
         },
         {
           "name": "Above 7.6%",
-          "prob": 0.02,
-          "bid": 0.01,
-          "ask": 0.02,
-          "thin": false
+          "prob": null,
+          "bid": 0,
+          "ask": 0.01,
+          "thin": true
         },
         {
           "name": "Above 7.5%",
-          "prob": 0.02,
-          "bid": 0.01,
-          "ask": 0.02,
-          "thin": false
+          "prob": null,
+          "bid": 0,
+          "ask": 0.01,
+          "thin": true
         },
         {
           "name": "Above 7.4%",
-          "prob": 0.05,
-          "bid": 0.03,
-          "ask": 0.06,
+          "prob": 0.02,
+          "bid": 0.01,
+          "ask": 0.02,
           "thin": false
         }
       ]
@@ -168,56 +168,56 @@
         {
           "name": "Above 1.350M",
           "prob": 0.06,
-          "bid": 0.01,
-          "ask": 0.11,
+          "bid": 0.02,
+          "ask": 0.1,
           "thin": false
         },
         {
           "name": "Above 1.300M",
-          "prob": 0.09,
-          "bid": 0.06,
+          "prob": 0.08,
+          "bid": 0.03,
           "ask": 0.12,
           "thin": false
         },
         {
           "name": "Above 1.250M",
-          "prob": 0.2,
-          "bid": 0.15,
-          "ask": 0.24,
+          "prob": 0.26,
+          "bid": 0.22,
+          "ask": 0.3,
           "thin": false
         },
         {
           "name": "Above 1.200M",
-          "prob": 0.39,
-          "bid": 0.35,
-          "ask": 0.42,
+          "prob": 0.54,
+          "bid": 0.52,
+          "ask": 0.57,
           "thin": false
         },
         {
           "name": "Above 1.150M",
-          "prob": 0.65,
-          "bid": 0.6,
-          "ask": 0.69,
+          "prob": 0.75,
+          "bid": 0.71,
+          "ask": 0.79,
           "thin": false
         },
         {
           "name": "Above 1.100M",
           "prob": 0.92,
           "bid": 0.87,
-          "ask": 0.97,
+          "ask": 0.96,
           "thin": false
         },
         {
           "name": "Above 1.050M",
-          "prob": 0.94,
-          "bid": 0.89,
+          "prob": 0.95,
+          "bid": 0.9,
           "ask": 0.99,
           "thin": false
         },
         {
           "name": "Above 1.000M",
-          "prob": 0.95,
-          "bid": 0.91,
+          "prob": 0.96,
+          "bid": 0.92,
           "ask": 0.99,
           "thin": false
         }
@@ -236,36 +236,36 @@
       "outcomes": [
         {
           "name": "Above 1.300M",
-          "prob": 0.09,
-          "bid": 0.04,
-          "ask": 0.14,
+          "prob": 0.04,
+          "bid": 0.03,
+          "ask": 0.05,
           "thin": false
         },
         {
           "name": "Above 1.250M",
-          "prob": 0.19,
-          "bid": 0.14,
-          "ask": 0.24,
+          "prob": 0.31,
+          "bid": 0.26,
+          "ask": 0.36,
           "thin": false
         },
         {
           "name": "Above 1.200M",
-          "prob": 0.5,
-          "bid": 0.46,
-          "ask": 0.54,
+          "prob": 0.66,
+          "bid": 0.62,
+          "ask": 0.7,
           "thin": false
         },
         {
           "name": "Above 1.150M",
-          "prob": 0.79,
-          "bid": 0.74,
-          "ask": 0.84,
+          "prob": 0.85,
+          "bid": 0.81,
+          "ask": 0.89,
           "thin": false
         },
         {
           "name": "Above 1.100M",
-          "prob": 0.93,
-          "bid": 0.88,
+          "prob": 0.94,
+          "bid": 0.9,
           "ask": 0.98,
           "thin": false
         },
@@ -278,8 +278,8 @@
         },
         {
           "name": "Above 1.000M",
-          "prob": 0.95,
-          "bid": 0.91,
+          "prob": 0.96,
+          "bid": 0.92,
           "ask": 0.99,
           "thin": false
         }
@@ -298,182 +298,64 @@
       "outcomes": [
         {
           "name": "Above $425,000",
-          "prob": null,
+          "prob": 0.05,
           "bid": 0.01,
-          "ask": 0.1,
-          "thin": true
+          "ask": 0.09,
+          "thin": false
         },
         {
           "name": "Above $420,000",
-          "prob": null,
+          "prob": 0.06,
           "bid": 0.01,
-          "ask": 0.09,
-          "thin": true
+          "ask": 0.1,
+          "thin": false
         },
         {
           "name": "Above $415,000",
-          "prob": null,
+          "prob": 0.06,
           "bid": 0.01,
           "ask": 0.1,
-          "thin": true
+          "thin": false
         },
         {
           "name": "Above $410,000",
-          "prob": null,
+          "prob": 0.09,
           "bid": 0.04,
           "ask": 0.14,
-          "thin": true
+          "thin": false
         },
         {
           "name": "Above $405,000",
-          "prob": null,
-          "bid": 0.37,
-          "ask": 0.47,
-          "thin": true
+          "prob": 0.37,
+          "bid": 0.32,
+          "ask": 0.41,
+          "thin": false
         },
         {
           "name": "Above $400,000",
-          "prob": null,
-          "bid": 0.8,
-          "ask": 0.9,
-          "thin": true
+          "prob": 0.89,
+          "bid": 0.84,
+          "ask": 0.93,
+          "thin": false
         },
         {
           "name": "Above $395,000",
-          "prob": null,
+          "prob": 0.94,
           "bid": 0.89,
           "ask": 0.99,
-          "thin": true
+          "thin": false
         },
         {
           "name": "Above $390,000",
-          "prob": null,
+          "prob": 0.95,
           "bid": 0.9,
           "ask": 0.99,
-          "thin": true
+          "thin": false
         },
         {
           "name": "Above $385,000",
-          "prob": null,
+          "prob": 0.95,
           "bid": 0.9,
-          "ask": 0.99,
-          "thin": true
-        }
-      ]
-    },
-    {
-      "metric": "owners_equivalent_rent",
-      "label": "US rent index, monthly (BLS owners' equivalent rent)",
-      "horizon": "month",
-      "market": {
-        "id": "KXOER-27JAN13-T450.1",
-        "title": "Will CPI-U for Owners' equivalent rent for December 2026 be above 450.1?",
-        "url": "https://kalshi.com/markets/KXOER-27JAN13-T450.1",
-        "closes": "2027-01-13T13:29:00Z"
-      },
-      "outcomes": [
-        {
-          "name": "Above 450.1",
-          "prob": 0.06,
-          "bid": 0.01,
-          "ask": 0.11,
-          "thin": false
-        },
-        {
-          "name": "Above 450.0",
-          "prob": 0.06,
-          "bid": 0.01,
-          "ask": 0.11,
-          "thin": false
-        },
-        {
-          "name": "Above 449.9",
-          "prob": 0.07,
-          "bid": 0.02,
-          "ask": 0.12,
-          "thin": false
-        },
-        {
-          "name": "Above 449.8",
-          "prob": 0.1,
-          "bid": 0.05,
-          "ask": 0.15,
-          "thin": false
-        },
-        {
-          "name": "Above 449.7",
-          "prob": 0.14,
-          "bid": 0.09,
-          "ask": 0.19,
-          "thin": false
-        },
-        {
-          "name": "Above 449.6",
-          "prob": 0.21,
-          "bid": 0.16,
-          "ask": 0.26,
-          "thin": false
-        },
-        {
-          "name": "Above 449.5",
-          "prob": 0.32,
-          "bid": 0.27,
-          "ask": 0.37,
-          "thin": false
-        },
-        {
-          "name": "Above 449.4",
-          "prob": 0.45,
-          "bid": 0.4,
-          "ask": 0.5,
-          "thin": false
-        },
-        {
-          "name": "Above 449.3",
-          "prob": 0.58,
-          "bid": 0.53,
-          "ask": 0.63,
-          "thin": false
-        },
-        {
-          "name": "Above 449.2",
-          "prob": 0.71,
-          "bid": 0.66,
-          "ask": 0.76,
-          "thin": false
-        },
-        {
-          "name": "Above 449.1",
-          "prob": 0.8,
-          "bid": 0.75,
-          "ask": 0.85,
-          "thin": false
-        },
-        {
-          "name": "Above 449.0",
-          "prob": 0.87,
-          "bid": 0.82,
-          "ask": 0.92,
-          "thin": false
-        },
-        {
-          "name": "Above 448.9",
-          "prob": 0.91,
-          "bid": 0.86,
-          "ask": 0.96,
-          "thin": false
-        },
-        {
-          "name": "Above 448.8",
-          "prob": 0.93,
-          "bid": 0.88,
-          "ask": 0.98,
-          "thin": false
-        },
-        {
-          "name": "Above 448.7",
-          "prob": 0.94,
-          "bid": 0.89,
           "ask": 0.99,
           "thin": false
         }
