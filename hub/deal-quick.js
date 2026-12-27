@@ -941,7 +941,10 @@
     var P = global.LabProjects, g = pagePlace();
     if (!P || !g || !lastRun || kind === 'sale') return '';
     // "Saved" only while the estimate on screen is the one stored: any change (a box, the undo, a price reset) shows the form again.
-    if (saved && saved.g === g && saved.sig === JSON.stringify(lastRun)) return '<div class="callout quick-saved" role="status"><p><strong>Saved to ' + esc(saved.name) + '.</strong> The Recommendation quotes it as a quick estimate.</p>' +
+    if (saved && saved.g === g && saved.sig === JSON.stringify(lastRun)) return '<div class="callout quick-saved" role="status"><p>' + (P.isTemporary && P.isTemporary(saved.pid)
+      // The store keeps it in memory when this browser stores nothing (Codex on HA #3510): say so, as the project page does.
+      ? '<strong>Kept in ' + esc(saved.name) + ' for this visit only</strong>, because this browser is not storing data. Download the deal file from the project to keep it.'
+      : '<strong>Saved to ' + esc(saved.name) + '.</strong>') + ' The Recommendation quotes it as a quick estimate.</p>' +
       '<p><a href="#/project/' + esc(saved.pid) + '">Open the project</a> · <a href="#/recommendation?g=' + esc(g) + '&p=' + esc(saved.pid) + '&s=' + esc(saved.sid) + '">Recommendation</a></p></div>';
     var mine = P.list().filter(function (x) { return x.jurisdiction && String(x.jurisdiction.geoid) === g; });
     var Pl = global.LabPlaces, here = Pl && Pl.entryFor && Pl.entryFor(g) ? Pl.entryFor(g).label : g;

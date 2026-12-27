@@ -384,7 +384,13 @@
       var levels = mx.levels.map(function (l) { return l.tier; });
       out.captureRate = (range(mx.captureRange) || pctOf(mx.capture)) + ', ' + n(mx.homes) + ' homes over ' + over(mx.qualified, mx.censusQualified, !!range(mx.captureRange), 'at any of ' + levels.join(', ') + '% AMI');
       out.chfaRate = range(mx.chfaRange) || pctOf(mx.chfa);
-      if (mx.tightest) out.tightest = mx.tightest.tier + '% AMI, CHFA rate ' + pctOf(mx.tightest.chfa);
+      // A level with a measured zero (never a missing count) cannot fill its homes from this area: it is the tightest,
+      // as the Market check says (Codex on HA #3510).
+      var none = mx.levels.filter(function (l) { return l.qualified === 0 && l.homes > 0; }), noneHomes = none.reduce(function (t, l) { return t + l.homes; }, 0);
+      if (none.length) out.tightest = 'No renter household in the market area qualifies at ' + none.map(function (l) { return l.tier; }).join(', ') + '% AMI, so ' + n(noneHomes) + ' of the homes have no renters there to draw on';
+      else if (mx.tightest) out.tightest = mx.tightest.tier + '% AMI, CHFA rate ' + pctOf(mx.tightest.chfa);
+    } else if (one && one.qualified === 0 && homes > 0) {
+      out.captureRate = 'None: no ' + hh + ' in the market area qualify at ' + one.tier + '% AMI, so the ' + n(homes) + ' homes have no renters there to draw on';
     } else if (one && one.capture != null) {
       out.captureRate = (sh.incomeRange ? range(sh.incomeRange.capture) : pctOf(one.capture)) + ', ' + n(homes) + ' homes over ' + over(one.qualified, sh.incomeRange && sh.incomeRange.censusQualified, !!sh.incomeRange, 'at ' + one.tier + '% AMI');
       out.chfaRate = sh.incomeRange ? range(sh.incomeRange.chfa) : pctOf(one.chfa);
