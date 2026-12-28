@@ -149,10 +149,108 @@
     return window.DealCostBasis || (typeof require === 'function' ? require('./deal-cost-basis.js') : null);
   }
   var COST_BASIS_CHOICES = [['eligible', 'In basis'], ['partial', 'Partly in basis'], ['ineligible', 'Not in basis']];
+
+  // Deal calculator deep dive stage 1 (paul, 28 Dec 2026: "build stage 1"): the total development cost starts where
+  // the quick estimate's does (js/deal-start-cost.js, the same rule as hub/deal-quick.js; Methods #m-quick-cost), not
+  // at an invented $20,000,000. Until the price index loads, the page shows the rule without growth (the 2025-26
+  // median a home); applyStartCost then grows it to the credit year. The cost lines keep the invented example's split,
+  // scaled to that total. A link, a deal file or a cost you typed is never replaced.
+  function startCostModule() {
+    return window.DealStartCost || (typeof require === 'function' ? require('./deal-start-cost.js') : null);
+  }
+  var START_UNITS = 60;
+  function startCostAt(fred) {
+    var S = startCostModule();
+    var c = S ? S.startCost(START_UNITS, S.DEFAULT_YEAR, fred || null) : null;
+    return c && c.total > 0 ? c : null;
+  }
+  // Tests whose figures were recorded on the old start set window.__DealCalcStartTdc (20000000) before the page loads,
+  // as test/deal-engine-golden.test.js types in a recorded coverage: the page then starts there and keeps it.
+  function recordedStartTdc() { var v = typeof window !== 'undefined' ? Number(window.__DealCalcStartTdc) : NaN; return v > 0 ? v : null; }
+  // The for-sale page (data-dc-lock="ownership") keeps $20,000,000: the rule is from rental tax credit applications.
+  function forSalePage() { return typeof document !== 'undefined' && document.documentElement.getAttribute('data-dc-lock') === 'ownership'; }
+  function startTdc() { if (recordedStartTdc()) return recordedStartTdc(); var c = forSalePage() ? null : startCostAt(null); return c ? c.total : 20000000; }
+  // The start cost's source on the total, grown to the credit year once data/fred-data.json loads. Applied only while
+  // the page still holds its own start: no link carrying a cost, nothing typed, no deal file opened.
+  function startCostPristine() {
+    var tdcEl = document.getElementById('dc-tdc');
+    if (!tdcEl || String(tdcEl.value) !== String(tdcEl.defaultValue)) return false;
+    var lp = linkParams();
+    if (lp.has('tdc') || Array.from(lp.keys()).some(function (k) { return /^cost-/.test(k); })) return false;
+    var rec = window.InputProvenance ? window.InputProvenance.get(tdcEl) : null;
+    if (rec && (rec.status === 'yours' || rec.sharedUnverified)) return false;
+    var host = document.getElementById('dc-cost-lines');
+    return !host || Array.prototype.every.call(host.querySelectorAll('input'), function (el) { return String(el.value) === String(el.defaultValue); });
+  }
+  function markStartCost(tdcEl, c) {
+    var prov = window.InputProvenance;
+    if (!prov || !tdcEl || !c) return;
+    var grown = c.growth && c.years > 0;
+    prov.markData(tdcEl, {
+      source: 'Median cost a home of ' + c.n + ' Colorado tax credit applications, 2025-26' + (grown ? ', grown by FRED WPUIP231120 (multifamily construction input prices)' : ', not yet grown to the credit year'),
+      sourceUrl: 'methods.html#m-quick-cost', vintage: grown ? String(c.growth.to) : '2025-26', geography: 'Colorado',
+      why: '$' + Math.round(c.perHome).toLocaleString('en-US') + ' a home; the middle half of those applications runs $' + Math.round(c.low).toLocaleString('en-US') + ' to $'
+        + Math.round(c.high).toLocaleString('en-US') + '. The same start as the quick estimate. Enter your project figure.'
+    });
+  }
+  // The start follows the project (paul, 28 Dec 2026: "whatever works for the project"): its homes and its credit
+  // year, as the quick estimate's does, until a cost is typed, a link or deal file sets one, or a line is edited.
+  function startCostFor(doc) {
+    var S = startCostModule();
+    var unitsEl = document.getElementById('dc-units'), yearEl = document.getElementById('dc-qap-year');
+    var units = unitsEl && Number(unitsEl.value) >= 1 ? Math.round(Number(unitsEl.value)) : START_UNITS;
+    var c = S && S.startCost(units, (yearEl && yearEl.value) || S.DEFAULT_YEAR, doc || null);
+    return c && c.total > 0 ? c : null;
+  }
+  var _startCostFollows = false;
+  // Sets the untouched starting budget to the rule's total for the homes and
+  // credit year now on the page. Returns the start cost, or null when the
+  // budget is not the page's own start (typed, linked, loaded or for sale).
+  function setStartCostValues(onlyIfChanged) {
+    var tdcEl = document.getElementById('dc-tdc'), cb = costBasisModule();
+    if (!tdcEl || !cb || recordedStartTdc() || forSalePage() || !startCostPristine()) return null;
+    var c = startCostFor(_fredForBuilder);
+    if (!c) return null;
+    var changed = String(c.total) !== String(tdcEl.value);
+    if (!changed && onlyIfChanged) return null;
+    if (changed) {
+      cb.exampleLines(c.total).forEach(function (l) {
+        [['', 'amount'], ['-eligible', 'eligibleAmount'], ['-used', 'used']].forEach(function (f) {
+          var el = document.getElementById('dc-cost-' + l.id + f[0]);
+          if (el && l[f[1]] != null) { el.value = String(l[f[1]]); el.defaultValue = el.value; }
+        });
+      });
+      tdcEl.value = String(c.total); tdcEl.defaultValue = tdcEl.value;
+    }
+    markStartCost(tdcEl, c);
+    return c;
+  }
+  function announceStartCost(c) {
+    try { document.dispatchEvent(new CustomEvent('deal-calc:start-cost', { detail: c })); } catch (_) {}
+  }
+  function refreshStartCost() {
+    var c = setStartCostValues(false);
+    if (!c) return;
+    recalculate();
+    announceStartCost(c);
+  }
+  function applyStartCost() {
+    var tdcEl = document.getElementById('dc-tdc');
+    if (!tdcEl || recordedStartTdc() || forSalePage() || !startCostPristine()) return;
+    markStartCost(tdcEl, startCostAt(null));
+    _startCostFollows = true;
+    ['dc-units', 'dc-qap-year'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) { el.addEventListener('input', refreshStartCost); el.addEventListener('change', refreshStartCost); }
+    });
+    if (_fredForBuilder) refreshStartCost();
+    else if (typeof fetch === 'function') fetch('data/fred-data.json').then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (doc) { if (doc) { _fredForBuilder = doc; refreshStartCost(); } }).catch(function () {});
+  }
   function costTableHtml() {
     var cb = costBasisModule();
     if (!cb) return '<p>Cost lines are unavailable: js/deal-cost-basis.js did not load.</p>';
-    var lines = cb.exampleLines();
+    var lines = cb.exampleLines(startTdc());
     var field = 'width:100%;min-height:44px;padding:0.3rem 0.4rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);font-size:var(--small);';
     return cb.GROUPS.map(function (g) {
       var rows = lines.filter(function (l) { return l.group === g.id; }).map(function (l) {
@@ -2280,7 +2378,7 @@
 
         <label style="display:block;margin-bottom:var(--sp2);">
           <span style="font-size:var(--small);color:var(--muted);">Total Development Cost ($)</span>
-          <input id="dc-tdc" type="number" data-money min="0" step="100000" value="20000000"
+          <input id="dc-tdc" type="number" data-money min="0" step="100000" value="${startTdc()}"
             style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);color:var(--text);">
           <span id="dc-tdc-permit-context" role="note" hidden style="display:block;margin-top:.3rem;font-size:var(--tiny);color:var(--muted);line-height:1.45;"></span>
         </label>
@@ -5114,6 +5212,9 @@
     observeSubjectProject();
     _resolvedDealMix = resolveDealMix();
     renderDealMixContext(_resolvedDealMix);
+    // A saved rent schedule or a loaded mix can set the homes without an
+    // input event; keep the untouched starting budget sized to them.
+    var _startMoved = _startCostFollows ? setStartCostValues(true) : null;
     updateGrossSfEstimate();
     renderPermitContext(_countyFips);
     _utilityAllowance = resolveUtilityAllowance();
@@ -5124,6 +5225,7 @@
     // After the panels that wrap recalculate() have rendered too.
     setTimeout(quietPreCountyAbsence, 0);
     saveManualMix();
+    if (_startMoved) announceStartCost(_startMoved);
     try { document.dispatchEvent(new CustomEvent('deal-calc:updated', { detail: { result: getResult() } })); } catch(_) {}
   }
 
@@ -7425,12 +7527,14 @@
 
     // Mark which figures are the user's and which are the tool's starting
     // assumptions. 109 of the 133 visible fields arrive pre-filled — Total
-    // Development Cost at $20,000,000, Total Units at 60 — and without this
+    // Development Cost at the quick estimate's start, Total Units at 60 — and without this
     // they are indistinguishable from a value the user entered. Additive and
     // read-only with respect to values, so it cannot alter a calculation.
     if (window.InputProvenance && typeof window.InputProvenance.apply === 'function') {
       try { window.InputProvenance.apply(mount); } catch (_) { /* never break render */ }
     }
+
+    applyStartCost();
 
     // Eagerly trigger the HUD LIHTC dataset load so the Peer Deals panel
     // has data ready when the user picks a county. Non-blocking; fails
@@ -8386,14 +8490,16 @@
         '<div style="margin-top:.8rem;padding:.5rem .65rem;background:var(--bg2);border-radius:6px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px, 100%),1fr));gap:8px 16px;font-size:.82rem;">' +
         '<div><strong style="color:var(--muted);">LP cash received:</strong> <span style="font-weight:700;">' + _fmtMoney(wf.lpTotal) + '</span></div>' +
         '<div><strong style="color:var(--muted);">LP cash multiple:</strong> <span style="font-weight:700;">' + (!MoneyFormatter.isAbsent(wf.lpMultiple) ? Number(wf.lpMultiple).toFixed(2) + 'x' : 'Unavailable — ' + _escHtml(unavailable['waterfall.lpMultiple'])) + '</span></div>' +
+        // The cash-only figure stays (nothing lost, Codex P1 on #3513); the return with the credits and their timing is
+        // counted in the member investor tool (deal calculator deep dive stage 1, 28 Dec 2026).
         '<div><strong style="color:var(--muted);">LP cash IRR (excl. credits):</strong> <span style="font-weight:700;">' + (!MoneyFormatter.isAbsent(wf.lpCashIrr) ? _fmtPct(wf.lpCashIrr) : 'Unavailable — ' + _escHtml(unavailable['waterfall.lpCashIrr'])) + '</span></div>' +
+        '<div><strong style="color:var(--muted);">Investor return with the credits:</strong> <a href="https://members.cohoanalytics.com/developer-investor-returns.html" target="_blank" rel="noopener">member investor tool</a></div>' +
         '<div><strong style="color:var(--muted);">GP cash received:</strong> <span style="font-weight:700;">' + _fmtMoney(wf.gpTotal) + '</span></div>' +
         '</div>' +
         '<p style="margin:.5rem 0 0;font-size:.8125rem;color:var(--faint);line-height:1.4;">' +
-        '<strong>LP IRR caveat:</strong> the LP\'s primary return on a LIHTC deal is the tax credits ($' +
+        '<strong>Investor return:</strong> the investor\'s main return on a LIHTC deal is the tax credits ($' +
         (wf.annualCredits != null ? wf.annualCredits.toLocaleString('en-US') : 'unavailable') +
-        '/yr × 10 yrs, undiscounted), not cash. This panel models ONLY the cash side of the deal at exit. ' +
-        'A full LP IRR calculation should add the present value of annual tax credit deliveries (years 1-10 typical).' +
+        '/yr × 10 yrs, undiscounted), not cash. The LP cash IRR above counts only the cash; the member investor tool counts the credits.' +
         '</p>';
     }
     function _renderAnnualTable(wf) {

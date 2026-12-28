@@ -131,6 +131,7 @@
     "test:rent-ceiling-regime": "node test/rent-ceiling-regime.test.js",
     "test:deal-calc-rent-programs": "node test/deal-calc-rent-programs.test.js",
     "test:deal-cost-basis": "node test/deal-cost-basis.test.js",
+    "test:deal-start-cost": "node test/deal-start-cost.test.js",
     "test:deal-mihtc": "node test/deal-mihtc.test.js && node test/deal-calc-mihtc-page.test.js",
     "test:deal-review-checks": "node test/deal-review-checks.test.js",
     "test:deal-operating-budget": "node test/deal-operating-budget.test.js",

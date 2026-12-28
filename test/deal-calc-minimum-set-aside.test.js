@@ -14,6 +14,7 @@ function makeDom() {
   });
   global.document = dom.window.document;
   global.window = dom.window;
+  window.__DealCalcStartTdc = 20000000; // recorded on the old start (js/deal-calculator.js recordedStartTdc)
   global.HTMLElement = dom.window.HTMLElement;
   global.Event = dom.window.Event;
   global.CustomEvent = dom.window.CustomEvent;

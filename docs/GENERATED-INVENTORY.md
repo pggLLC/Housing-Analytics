@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-28T05:12:47.636Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-28T13:42:59.764Z. Do not edit by hand.
 
 ---
 
@@ -37,13 +37,13 @@
 | `data-map-browser.html` | Data Map · Geographic Datasets · COHO Analytics | 85.4 KB |
 | `data-review-hub.html` | Data Trust Center | COHO Analytics | 39.8 KB |
 | `data-status.html` | Data Status | COHO Analytics | 25.3 KB |
-| `deal-calculator.html` | Deal calculator | COHO Analytics | 86.5 KB |
+| `deal-calculator.html` | Deal calculator | COHO Analytics | 87.2 KB |
 | `deal-hub.html` | Build a deal · COHO Analytics | 14.0 KB |
 | `deal-market-analysis.html` | Full market study | COHO Analytics | 9.5 KB |
 | `deal-reference.html` | Deal reference | COHO Analytics | 17.1 KB |
 | `deal-summary.html` | Deal Summaries | COHO Analytics | 2.5 KB |
 | `economic-dashboard.html` | Economic Dashboard | COHO Analytics | 96.7 KB |
-| `for-sale-calculator.html` | For-sale deal calculator | COHO Analytics | 85.4 KB |
+| `for-sale-calculator.html` | For-sale deal calculator | COHO Analytics | 85.5 KB |
 | `for-sale-market-study.html` | Full for-sale market study | COHO Analytics | 9.4 KB |
 | `green-building-guide.html` | Green Building in a Colorado Deal | COHO Analytics | 16.9 KB |
 | `help-for-homebuyers.html` | Help for homebuyers | COHO Analytics | 6.0 KB |
@@ -72,7 +72,7 @@
 | `market-analysis.html` | Full market study | COHO Analytics | 9.5 KB |
 | `market-intelligence.html` | Colorado Deep Dive | COHO Analytics | 1.1 KB |
 | `member-sign-in.html` | Member sign in | COHO Analytics | 9.9 KB |
-| `methods.html` | Computational Methods | COHO Analytics | 65.5 KB |
+| `methods.html` | Computational Methods | COHO Analytics | 67.9 KB |
 | `og-card.html` | Share card — COHO Analytics | 2.1 KB |
 | `opportunities-hub.html` | Opportunities · COHO Analytics | 12.3 KB |
 | `pipeline.html` | How Affordable Housing Gets Built in Colorado | COHO Analytics | 2.2 KB |
@@ -2030,7 +2030,7 @@
 | `data/policy/green-building.json` | 58.5 KB | ✅ | — |
 | `data/policy/homeownership-programs.json` | 33.2 KB | ✅ | — |
 | `data/policy/housing-events-curated.json` | 2.9 KB | ✅ | — |
-| `data/policy/housing-events.json` | 143.6 KB | ✅ | — |
+| `data/policy/housing-events.json` | 144.0 KB | ✅ | — |
 | `data/policy/housing-policy-scorecard.json` | 178.8 KB | ✅ | — |
 | `data/policy/housing-roll-calls.json` | 5.7 KB | ✅ | — |
 | `data/policy/hud-state-median-family-income.json` | 1.0 KB | ✅ | — |
@@ -2072,7 +2072,7 @@
 | `data/policy/unit-size-standards.json` | 4.9 KB | ✅ | — |
 | `data/policy/vacancy-tax.json` | 45.8 KB | ✅ | — |
 | `data/policy/where-to-build-context.json` | 34.0 KB | ✅ | — |
-| `data/policy_briefs.json` | 1.03 MB | ✅ | — |
+| `data/policy_briefs.json` | 1.02 MB | ✅ | — |
 | `data/policy_briefs_curated.json` | 458.1 KB | ✅ | — |
 | `data/polymarket-curated.json` | 6.1 KB | ✅ | — |
 | `data/polymarket-data.json` | 18.7 KB | ✅ | — |
@@ -2100,7 +2100,7 @@
 
 ## Test Files
 
-836 test files found.
+839 test files found.
 
 | File | Size |
 |------|------|
@@ -2228,7 +2228,7 @@
 | `test/dc-constants.test.js` | 6.9 KB |
 | `test/dc-dscr-stress.test.js` | 6.5 KB |
 | `test/dc-market-test.test.js` | 16.1 KB |
-| `test/dc-mix-options.test.mjs` | 23.7 KB |
+| `test/dc-mix-options.test.mjs` | 23.9 KB |
 | `test/dc-peer-deals.test.js` | 9.3 KB |
 | `test/dc-rent-achievability.test.js` | 6.0 KB |
 | `test/deal-calc-absence-semantics.test.js` | 13.6 KB |
@@ -2243,12 +2243,12 @@
 | `test/deal-calc-lender-schedules-page.test.js` | 4.5 KB |
 | `test/deal-calc-manual-market-rent.test.js` | 17.6 KB |
 | `test/deal-calc-mihtc-page.test.js` | 3.7 KB |
-| `test/deal-calc-minimum-set-aside.test.js` | 7.4 KB |
+| `test/deal-calc-minimum-set-aside.test.js` | 7.5 KB |
 | `test/deal-calc-mortgage-math.test.js` | 1.4 KB |
 | `test/deal-calc-net-rent.test.js` | 26.4 KB |
 | `test/deal-calc-operating-page.test.js` | 8.9 KB |
 | `test/deal-calc-ownership-actor-labels.test.js` | 6.2 KB |
-| `test/deal-calc-partnership-terms.test.js` | 12.2 KB |
+| `test/deal-calc-partnership-terms.test.js` | 13.4 KB |
 | `test/deal-calc-perm-rate-hint.test.js` | 6.7 KB |
 | `test/deal-calc-permanent-financing-page.test.js` | 11.7 KB |
 | `test/deal-calc-permit-cost-context.test.js` | 4.2 KB |
@@ -2260,7 +2260,7 @@
 | `test/deal-calc-sale-sizing.test.js` | 9.1 KB |
 | `test/deal-calc-schedule.test.js` | 25.7 KB |
 | `test/deal-calc-screening-apply.test.js` | 7.3 KB |
-| `test/deal-calc-share-roundtrip.test.js` | 25.6 KB |
+| `test/deal-calc-share-roundtrip.test.js` | 25.7 KB |
 | `test/deal-calc-soft-funding-links-wrap.test.js` | 2.8 KB |
 | `test/deal-calc-studio-units.test.js` | 3.2 KB |
 | `test/deal-calc-unit-size-derivation.test.js` | 10.2 KB |
@@ -2276,11 +2276,11 @@
 | `test/deal-calculator-rent-link.test.js` | 5.8 KB |
 | `test/deal-calculator-shell.test.mjs` | 13.4 KB |
 | `test/deal-calculator-working-place.test.mjs` | 19.6 KB |
-| `test/deal-cost-basis.test.js` | 60.5 KB |
+| `test/deal-cost-basis.test.js` | 61.3 KB |
 | `test/deal-credit-stack.test.js` | 8.5 KB |
 | `test/deal-deferred-fee-order.test.js` | 6.8 KB |
 | `test/deal-doh-schedules.test.js` | 28.5 KB |
-| `test/deal-engine-golden.test.js` | 10.5 KB |
+| `test/deal-engine-golden.test.js` | 10.6 KB |
 | `test/deal-engine-rent-cut-floor.test.js` | 3.2 KB |
 | `test/deal-engine-signed-rent-growth.test.js` | 3.5 KB |
 | `test/deal-engine-surfaces.test.js` | 16.2 KB |
@@ -2296,11 +2296,12 @@
 | `test/deal-operating-budget.test.js` | 12.4 KB |
 | `test/deal-perm-tax-exempt.test.js` | 2.5 KB |
 | `test/deal-permanent-financing.test.js` | 14.0 KB |
-| `test/deal-quick-estimate.test.mjs` | 31.3 KB |
+| `test/deal-quick-estimate.test.mjs` | 31.5 KB |
 | `test/deal-recommenders-mix-check.test.mjs` | 14.7 KB |
 | `test/deal-report-pdf-last-page.test.js` | 4.9 KB |
 | `test/deal-review-checks.test.js` | 7.7 KB |
 | `test/deal-slider-extremes.test.js` | 6.0 KB |
+| `test/deal-start-cost.test.js` | 7.5 KB |
 | `test/deal-surface-dom-guard.test.mjs` | 4.5 KB |
 | `test/deal-tracker-wording.test.js` | 5.4 KB |
 | `test/deal-workbook-checks.test.js` | 4.3 KB |
@@ -2378,6 +2379,7 @@
 | `test/funding-links-land-on-funding.test.js` | 2.0 KB |
 | `test/funding-rounds-clock.test.js` | 9.6 KB |
 | `test/funding-vs-need.test.mjs` | 20.6 KB |
+| `test/gap-fillers-downloads.test.js` | 7.1 KB |
 | `test/gap-fillers.test.js` | 9.8 KB |
 | `test/generated-change-can-wait.test.mjs` | 9.7 KB |
 | `test/geo-config-county-consistency.test.js` | 2.7 KB |
@@ -2399,7 +2401,7 @@
 | `test/hamilton-perry-option.test.js` | 18.0 KB |
 | `test/headship-held-option.test.js` | 14.0 KB |
 | `test/helpers/ci-wiring.js` | 2.5 KB |
-| `test/helpers/deal-calculator-page.cjs` | 5.1 KB |
+| `test/helpers/deal-calculator-page.cjs` | 5.4 KB |
 | `test/helpers/deal-engine-b1-expected.cjs` | 3.7 KB |
 | `test/helpers/deal-engine-g-expected.cjs` | 1.7 KB |
 | `test/helpers/deal-engine-gc-expected.cjs` | 2.3 KB |
@@ -2407,7 +2409,8 @@
 | `test/helpers/deal-engine-l1-expected.cjs` | 1.2 KB |
 | `test/helpers/deal-engine-mihtc-expected.cjs` | 932 B |
 | `test/helpers/deal-engine-p-expected.cjs` | 2.6 KB |
-| `test/helpers/deal-engine-page.cjs` | 1.9 KB |
+| `test/helpers/deal-engine-page.cjs` | 2.1 KB |
+| `test/helpers/deal-engine-w-expected.cjs` | 1.2 KB |
 | `test/helpers/jsdom-page.cjs` | 2.0 KB |
 | `test/helpers/jspdf-mock.cjs` | 3.1 KB |
 | `test/helpers/member-code.js` | 2.8 KB |
