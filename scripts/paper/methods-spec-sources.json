@@ -419,6 +419,11 @@
           "sha": "c297051d3f6002ee"
         },
         {
+          "file": "js/deal-calculator.js",
+          "function": "applyMarketHomes",
+          "sha": "db6ffa03712bf837"
+        },
+        {
           "file": "js/deal-cost-basis.js",
           "function": "exampleLines",
           "sha": "bffdc286a9e71d85"

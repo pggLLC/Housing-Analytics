@@ -49,6 +49,11 @@ async function openPage(search, savedSubject, options = {}) {
   // same origin, and the recipient of a share link has none of the sender's.
   try { w.localStorage.clear(); w.sessionStorage.clear(); } catch (_) { /* storage unavailable */ }
   if (savedSubject) w.localStorage.setItem('coho.subjectProject.v1', JSON.stringify(savedSubject));
+  // options.storage: { local: {key: value}, session: {key: value} } set before the page runs (the Market check's
+  // working place and kept scenario, test/deal-start-cost.test.js).
+  const st = options.storage || {};
+  Object.entries(st.local || {}).forEach(([k, v]) => w.localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v)));
+  Object.entries(st.session || {}).forEach(([k, v]) => w.sessionStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v)));
   // The page opens as the quick estimate at every width (1 Dec 2026). These tests drive the full calculator, so the
   // visit starts with it open, as after a press of "Open the full calculator" (the choice the page keeps for the visit).
   if (!options.quick) w.sessionStorage.setItem('dc-phone-full', '1');
