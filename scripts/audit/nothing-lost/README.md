@@ -18,7 +18,9 @@ Names are read with the site glossary's definition pop-ups (`.gl-tooltip-popup`)
 gets one depends on load timing, and a hidden element's text would include it (HA #3493, `#dq-need-county`).
 Extra states, each recording what it pressed or typed: full calculator open, open in for-sale mode, open after a
 recalculation; quick deal in for-sale mode and after a recalculation; market check with pick on the map and with an
-unknown address; site search and town search with no match; phone menu open.
+unknown address; site search and town search with no match; phone menu open. A step never presses the step bar's Rentals | Homes for
+sale switch (`[data-sp-tenure]`): it opens the other kind's page, and the for-sale states mean the page's own switch
+(HA #3514).
 
 ## What fails (score.py, confirm.py)
 Per view (route, width, state), every item in the base must be in the head the same number of times, as the same
