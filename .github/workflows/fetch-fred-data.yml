@@ -137,6 +137,9 @@ jobs:
           # Same reasoning, and the same line, as fetch-kalshi.yml: the workflow
           # that changes the count is the one that should reconcile it.
           node scripts/audit/refresh-inventory-mtimes.mjs || true
+          # Feed self-check (self-updating plan, stop 2): fail before committing
+          # when the fetch got nothing or lost series (scripts/audit/feed-guard.json).
+          node scripts/audit/feed-guard.mjs -- data/fred-data.json
           git add data/fred-data.json data/manifest.json js/data-source-inventory.js
           if git diff --cached --quiet; then
             echo "No FRED data changes to commit."
