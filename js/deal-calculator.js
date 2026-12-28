@@ -5237,7 +5237,16 @@
     if (btn) { btn.hidden = !add.length; btn.textContent = add.length > 1 ? 'Enter the ' + add.length + ' that fit' : 'Enter the one that fits'; }
     var srcEl = document.getElementById('dc-fill-source');
     if (srcEl) srcEl.textContent = 'Rules: CHFA 2027-2028 QAP 3.L, 3.M.1 and 3.B.9; CHFA program records in data/policy/soft-funding-status.json' +
-      (j123 && j123.asOf ? '; Prop 123 commitments from DOLA\u2019s status sheet as of ' + j123.asOf : '') + '. The AMI midpoint counts every income-restricted home (QAP 3.B.9).';
+      (j123 && j123.asOf ? '; Prop 123 commitments from DOLA\u2019s status sheet as of ' + j123.asOf : '') + '. The AMI midpoint counts every income-restricted home (QAP 3.B.9).' +
+      // Assumptions check F55 (28 Dec 2026): QAP 3.B.9 divides by "the total units" and gives a market-rate home no AMI,
+      // so with market homes the QAP can be read two ways. Both are shown until CHFA says which it means.
+      (function () {
+        var total = numeric(result && result.units), mkt = isFinite(total) && mp.units > 0 ? Math.round(total - mp.units) : 0;
+        if (!(mkt > 0) || mp.midpoint == null) return '';
+        var allUnits = Math.round(mp.midpoint * mp.units / total * 10) / 10;
+        return ' This deal also has ' + mkt + ' market-rate home' + (mkt === 1 ? '' : 's') + '. The QAP divides by \u201cthe total units\u201d but gives a market-rate home no AMI, so it can be read two ways: ' +
+          (Math.round(mp.midpoint * 10) / 10) + '% over the ' + mp.units + ' income-restricted homes (used here), or ' + allUnits + '% if the market-rate homes count in the total at no AMI. Ask CHFA which it means before relying on the DOH line.';
+      })();
     _gapFillPlan = { add: add, rows: newRows };
     renderIfAwardedGap(add.length && after != null && isFinite(after) ? { gap: after, tdc: numeric(result.tdc), names: add.map(function (x) { return x.label; }) } : null);
     _gapFillExport = {
@@ -6791,12 +6800,23 @@
         var vacLoNoi = numeric(tornado.vacLoNoi);
         var vacHiNoi = numeric(tornado.vacHiNoi);
 
+        var priceWords = '$' + Math.max(0.70, eqP - 0.03).toFixed(2) + ' to $' + Math.min(1.05, eqP + 0.03).toFixed(2) + '/credit';
+        // When CHFA's gap calculation sets the credit, the price changes the credit needed, not the equity
+        // (engine tornado.creditByGap). The bar is the 10-year credit, so it sits on the same dollar scale as the rest.
+        var priceFactor = tornado.creditByGap
+          ? { label: 'Credit needed (price)', low: numeric(tornado.creditHi) * 10, high: numeric(tornado.creditLo) * 10,
+              base: numeric(tornado.credit) * 10,
+              lowLabel: fmt(numeric(tornado.creditHi)) + '/yr', highLabel: fmt(numeric(tornado.creditLo)) + '/yr',
+              note: '$' + Math.min(1.05, eqP + 0.03).toFixed(2) + ' to $' + Math.max(0.70, eqP - 0.03).toFixed(2) + '/credit (a higher price needs less credit). CHFA\'s gap calculation sets this credit, so the price changes the credit needed, not the equity (' +
+                fmt(equity) + ' either way).',
+              color: 'var(--accent)' }
+          : { label: 'Equity Price', low: eqLo, high: eqHi, base: equity,
+              lowLabel: fmt(eqLo), highLabel: fmt(eqHi),
+              note: priceWords,
+              color: 'var(--accent)' };
         window.TornadoSensitivity.render({
           factors: [
-            { label: 'Equity Price', low: eqLo, high: eqHi, base: equity,
-              lowLabel: fmt(eqLo), highLabel: fmt(eqHi),
-              note: '$' + Math.max(0.70, eqP - 0.03).toFixed(2) + ' to $' + Math.min(1.05, eqP + 0.03).toFixed(2) + '/credit',
-              color: 'var(--accent)' },
+            priceFactor,
             { label: 'First Mortgage', low: mortLo, high: mortHi, base: mortgage,
               lowLabel: fmt(mortLo), highLabel: fmt(mortHi),
               note: 'Rate ' + Math.max(3, ir - 1).toFixed(1) + '% to ' + Math.min(12, ir + 1).toFixed(1) + '%',

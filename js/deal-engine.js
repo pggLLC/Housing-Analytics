@@ -1832,8 +1832,29 @@
         var acr = annualCredits;
 
         // Equity pricing: ±$0.03
-        var eqLo  = acr * CREDIT_YEARS * Math.max(0.70, eqP - 0.03);
-        var eqHi  = acr * CREDIT_YEARS * Math.min(1.05, eqP + 0.03);
+        var pLo = Math.max(0.70, eqP - 0.03), pHi = Math.min(1.05, eqP + 0.03);
+        var eqLo  = acr * CREDIT_YEARS * pLo;
+        var eqHi  = acr * CREDIT_YEARS * pHi;
+        // When CHFA's gap calculation (Method Two, QAP 3.M.1) sets the federal credit, the price moves the credit
+        // needed, not the equity: the credit is re-sized to the same gap at each price, up to the other methods'
+        // limits (Method One's capacity, and Method Three's when it is planned to). Assumptions check F57, 28 Dec
+        // 2026: the bar showed about $421,000 of equity that would not happen on the test deal.
+        var creditLo = null, creditHi = null, creditByGap = false;
+        var gmB = basis && basis.gapMethod;
+        if (gmB && gmB.binding && basis.creditForEquityBasis === 'capacity' && known(gmB.capacityBefore) && cbm.gapCredit) {
+          var limitOther = gmB.capacityBefore;
+          var clm = basis.costLimitMethod;
+          if (basis.costLimitPlan && basis.costLimitPlan.on && clm && clm.checked && known(clm.credit)) limitOther = Math.min(limitOther, clm.credit);
+          var gLo = cbm.gapCredit({ tdc: tdc, otherSources: otherSources, price: pLo, rules: costRules });
+          var gHi = cbm.gapCredit({ tdc: tdc, otherSources: otherSources, price: pHi, rules: costRules });
+          if (known(gLo.credit) && known(gHi.credit)) {
+            creditByGap = true;
+            creditLo = Math.min(limitOther, gLo.credit);   // at the lower price more credit is needed
+            creditHi = Math.min(limitOther, gHi.credit);
+            eqLo = creditLo * CREDIT_YEARS * pLo;
+            eqHi = creditHi * CREDIT_YEARS * pHi;
+          }
+        }
 
         // Interest rate: ±1% (lower rate = higher mortgage, higher rate = lower)
         // Stressed rates stay inside the 3%-12% range the rate input accepts.
@@ -1860,6 +1881,7 @@
         var vacHiNoi = noi + (vacHiEgi - _egi);
 
         return { eqP: eqP, ir: ir, vu: vu, ou: ou, eqLo: eqLo, eqHi: eqHi,
+          creditByGap: creditByGap, creditLo: creditLo, creditHi: creditHi, credit: acr, pLo: pLo, pHi: pHi,
           mortLo: mortLo, mortHi: mortHi, noiLo: noiLo, noiHi: noiHi,
           vacLoEgi: vacLoEgi, vacHiEgi: vacHiEgi, vacLoNoi: vacLoNoi, vacHiNoi: vacHiNoi };
     })();
@@ -2271,6 +2293,23 @@
     if (result.creditType !== '4' && capB && capB.applied && Number.isFinite(capB.amount) && cb.basis.creditForEquityBasis === 'awarded'
         && Number.isFinite(cb.basis.creditForEquity) && cb.basis.creditForEquity > capB.amount + 0.5) {
       add('federal_cap', 'Awarded 9% credit within CHFA\'s per-project limit', 'fail', 'The award entered, ' + money(cb.basis.creditForEquity) + ' a year, is above CHFA\'s limit of ' + money(capB.amount) + ' a year for one project. Check the award letter.', capB.citation || 'QAP 3.L');
+    }
+    // Prop 123 LIHTC gap loan (OEDIT, CHFA administering): sized to the least of 1.05 coverage on all must-pay
+    // debt, 10% of total project cost and $6,000,000 (Concessionary Debt LIHTC Gap Finance Guidelines, 18 Oct
+    // 2026). A sized senior loan leaves room under 1.05; a typed one may not, and the page said nothing
+    // (assumptions check F49, 28 Dec 2026). This only flags; no figure changes.
+    var p123 = (result.trancheBreakdown || []).filter(function (t) { return t.program === 'prop123' && t.mode === 'loan' && t.amount > 0; });
+    if (p123.length) {
+      var p123Amt = p123.reduce(function (s, t) { return s + t.amount; }, 0);
+      var p123Cite = 'Prop 123 LIHTC Gap Finance Guidelines, 18 Oct 2026';
+      var mpDscr = result.allMustPayDSCR;
+      if (!Number.isFinite(mpDscr)) add('p123_coverage', 'Prop 123 gap loan within 1.05 coverage on all must-pay debt', 'na', (result.unavailable && result.unavailable.allMustPayDSCR) || 'Coverage on all must-pay debt is not available yet.', p123Cite);
+      else add('p123_coverage', 'Prop 123 gap loan within 1.05 coverage on all must-pay debt', mpDscr >= 1.05 - 0.00005 ? 'pass' : 'fail',
+        'All must-pay debt, the gap loan included, is covered ' + mpDscr.toFixed(2) + ' times' + (mpDscr >= 1.05 - 0.00005 ? '.' : '; the program lends no more than 1.05 coverage allows, so this loan would be cut.') +
+        (result.seniorMode === 'entered' ? ' The first mortgage here is typed, not sized.' : ''), p123Cite);
+      var p123Max = Number.isFinite(result.tdc) && result.tdc > 0 ? Math.min(0.10 * result.tdc, 6000000) : null;
+      if (p123Max !== null) add('p123_size', 'Prop 123 gap loan within 10% of cost and $6,000,000', p123Amt <= p123Max + 0.5 ? 'pass' : 'fail',
+        money(p123Amt) + ' against a limit of ' + money(p123Max) + ' (the lesser of 10% of ' + money(result.tdc) + ' and $6,000,000).', p123Cite);
     }
     if (Number.isFinite(result.mortgage) && Number.isFinite(result.tdc) && result.tdc > 0 && result.mortgage > result.tdc + 0.5) {
       add('mortgage_over_cost', 'First mortgage smaller than the whole cost', 'look', 'The first mortgage, ' + money(result.mortgage) + ', is more than the whole cost of ' + money(result.tdc) + '. Rents or operating costs are likely off for this cost.');

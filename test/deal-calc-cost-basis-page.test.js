@@ -245,13 +245,14 @@ async function test(name, fn) {
     const p = await openPage('');
     setField(p, 'dc-county-select', '08001');
     const mount = p.d.getElementById('tornadoChartMount');
-    assert.match(mount.textContent, /Equity Price\$[1-9]/, 'non-vacuous: known credits draw equity bars');
+    // The price bar reads "Credit needed (price)" when CHFA's gap calculation sets the credit (F57, 28 Dec 2026).
+    assert.match(mount.textContent, /(Equity Price|Credit needed \(price\))\$[1-9]/, 'non-vacuous: known credits draw the price bar');
     p.w.__DealCalc.setCostRules(null);
     const r = p.w.__DealCalc.getResult();
     assert(r.noi > 0, 'NOI is still known');
     assert.equal(r.annualCredits, null);
     assert.equal(r.tornado, null);
-    assert(!/Equity Price\$/.test(mount.textContent), 'no $0 equity bars');
+    assert(!/(Equity Price|Credit needed \(price\))\$/.test(mount.textContent), 'no $0 price bars');
     assert(mount.textContent.includes('Sensitivity needs a known credit amount. ' + r.basisUnknownReason), mount.textContent);
     assert.deepEqual(p.errors, []);
   });
