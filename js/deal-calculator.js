@@ -4159,7 +4159,7 @@
       var el = document.getElementById(id);
       if (el) el.addEventListener('input', recalculate);
     });
-    ['dc-ioi', 'dc-special-pop', 'dc-acq-42d2', 'dc-state-awarded', 'dc-state-qb-increase', 'dc-state-path', 'dc-add-kind', 'dc-add-mode', 'dc-add-displaces', 'dc-bond-post2025', 'dc-qap-year', 'dc-pilot-gap', 'dc-plan-cost-limit'].forEach(function (id) {
+    ['dc-ioi', 'dc-special-pop', 'dc-acq-42d2', 'dc-state-awarded', 'dc-state-qb-increase', 'dc-state-path', 'dc-add-kind', 'dc-add-mode', 'dc-add-displaces', 'dc-bond-post2025', 'dc-qap-year', 'dc-pilot-gap', 'dc-plan-cost-limit', 'dc-fill-psh'].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) el.addEventListener('change', recalculate);
     });
@@ -4953,7 +4953,8 @@
   function gapFillInputs(fields) {
     var homes = {};
     DEAL_AMI_BANDS.forEach(function (pct) {
-      if (pct > 80 || !fields['dc-chk-' + pct]) return;
+      // QAP 3.B.9: the project's units times each unit's AMI over total units, so every income band counts (Codex on #3514).
+      if (!fields['dc-chk-' + pct]) return;
       var split = 0;
       ['studio', '1br', '2br', '3br', '4br'].forEach(function (br) { var n = parseInt(fields['dc-units-' + pct + '-' + br], 10); if (n > 0) split += n; });
       var n = split > 0 ? split : parseInt(fields['dc-units-' + pct], 10);
@@ -4982,6 +4983,13 @@
       entered: { state: !!fields['dc-state-awarded'] && Number(fields['dc-state-annual']) > 0, doh: has('doh_hdg'), p123: has('prop123'), cmf: has('chfa_cmf'), hof: has('chfa_hof'), local: has('local_pha') } });
     // The gap with the sources that fit, the state credit counted as if awarded.
     var add = plan.rows.filter(function (x) { return x.fit === 'yes'; }), after = null, seniorTerm = parseInt(fields['dc-term'], 10) || 35;
+    // Gap funding holds 5 rows; the empty starting row is filled. With no room, the pilot row is not offered or counted.
+    var rowsNow = (typeof window.DealCalcSoftTranches === 'function' ? window.DealCalcSoftTranches() : null) || tr;
+    var room = 5 - rowsNow.filter(function (t) { return !(t.program === 'other' && !(Number(t.amount) > 0)); }).length;
+    if (room < 1) {
+      plan.rows.forEach(function (x) { if (x.fit === 'yes' && x.k !== 'state') { x.fit = 'check'; x.text += ' Gap funding already has 5 rows, so remove one to enter it.'; } });
+      add = add.filter(function (x) { return x.k === 'state'; });
+    }
     var newRows = [];
     add.forEach(function (x) {
       if (x.k === 'doh') newRows.push(x.grant ? { program: 'doh_hdg', amount: x.amt, mode: 'grant', rate: 0, term: 0, maturity: 0, ioYears: 0, loanType: 'amortizing', cashflowPayPct: 100, priority: 6, fundSource: 'nonfederal' }
@@ -5032,7 +5040,7 @@
     if (btn) { btn.hidden = !add.length; btn.textContent = add.length > 1 ? 'Enter the ' + add.length + ' that fit' : 'Enter the one that fits'; }
     var srcEl = document.getElementById('dc-fill-source');
     if (srcEl) srcEl.textContent = 'Rules: CHFA 2027-2028 QAP 3.L, 3.M.1 and 3.B.9; CHFA program records in data/policy/soft-funding-status.json' +
-      (j123 && j123.asOf ? '; Prop 123 commitments from DOLA\u2019s status sheet as of ' + j123.asOf : '') + '. The AMI midpoint counts the tax credit homes at 80% AMI or below.';
+      (j123 && j123.asOf ? '; Prop 123 commitments from DOLA\u2019s status sheet as of ' + j123.asOf : '') + '. The AMI midpoint counts every income-restricted home (QAP 3.B.9).';
     _gapFillPlan = { add: add, rows: newRows };
     panel.hidden = false;
   }
@@ -5048,8 +5056,10 @@
       var aw = document.getElementById('dc-state-awarded'); if (aw) aw.checked = true;
       var w = document.getElementById('dc-state-credit-wrap'); if (w) w.open = true;
     }
-    plan.rows.forEach(function (t) { if (typeof window.DealCalcAddTranche === 'function') window.DealCalcAddTranche(Object.assign({}, t)); });
+    var missed = plan.rows.filter(function (t) { return !(typeof window.DealCalcAddTranche === 'function' && window.DealCalcAddTranche(Object.assign({}, t))); });
     recalculate();
+    var aft = document.getElementById('dc-fill-after');
+    if (missed.length && aft) aft.textContent = 'Gap funding is full (5 rows), so the pilot award was not entered. Remove a row and try again.';
   });
 
   function recalculate() {

@@ -144,3 +144,20 @@ test('the full calculator counts a kept state amount as entered only when ticked
   assert.match(src, /getElementById\('dc-state-awarded'\); if \(aw\) aw\.checked = true/);
   assert.match(src, /skip: 'Not needed'/);
 });
+
+test('with the pilot marked unavailable, the 9% state credit is 3.L\'s no-pilot amount', () => {
+  const by = rules.rules.credit_cap_state_with_9pct.by_year;
+  ['2027', '2028'].forEach(y => {
+    const r = row(run({ year: y, pilotOff: true }), 'state');
+    assert.strictEqual(r.annual, by[y].without_pilot.fixed_annual, y);
+  });
+  assert.strictEqual(row(run({ year: '2027' }), 'state').annual, by['2027'].fixed_annual);
+});
+
+test('the midpoint counts every income band, as QAP 3.B.9 defines it', () => {
+  assert.strictEqual(GF.midpoint({ 30: 30, 100: 30 }).midpoint, 65);
+  const src = fs.readFileSync(path.join(root, 'js/deal-calculator.js'), 'utf8');
+  assert.doesNotMatch(src, /pct > 80 \|\| !fields\['dc-chk-'/);
+  assert.match(src, /'dc-plan-cost-limit', 'dc-fill-psh'\]/);
+  assert.match(src, /Gap funding already has 5 rows/);
+});

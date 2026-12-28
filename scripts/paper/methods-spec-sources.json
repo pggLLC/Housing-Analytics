@@ -430,7 +430,7 @@
         {
           "file": "js/gap-fillers.js",
           "function": "evaluate",
-          "sha": "d1b7aea49807bc0a"
+          "sha": "8199bf88313d3a2f"
         },
         {
           "file": "js/gap-fillers.js",
@@ -450,7 +450,7 @@
         {
           "file": "js/deal-calculator.js",
           "function": "renderGapFillers",
-          "sha": "89fcbc78308cb90e"
+          "sha": "205e7c43ce3555ba"
         }
       ],
       "reviewed": "2026-12-28"

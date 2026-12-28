@@ -102,6 +102,8 @@
     var rows = [], e = d.entered || {}, recs = (d.soft && d.soft.programs) || {};
     var sr = d.rules && d.rules.rules && d.rules.rules.credit_cap_state_with_9pct, yb = sr && sr.by_year && sr.by_year[String(d.year)];
     var fixed = yb && yb.fixed_annual != null ? yb.fixed_annual : sr && Number(d.year) === Number(sr.default_year) ? sr.fixed_annual : null;
+    // Without the pilot's state gap funds, 3.L pairs a different fixed amount; the engine requires it (Codex on #3514).
+    if (d.pilotOff && yb && yb.without_pilot && yb.without_pilot.fixed_annual != null) fixed = yb.without_pilot.fixed_annual;
     if (e.state) rows.push({ k: 'state', fit: 'have', label: 'CHFA\u2019s state credit', text: 'already entered.' });
     else if (d.credit === '9') rows.push({ k: 'state', fit: 'yes', label: 'CHFA\u2019s state credit', annual: fixed, path: 'with_9pct',
       text: (fixed ? money(fixed) + ' a year, the' : 'The') + ' fixed amount CHFA pairs with a 9% application (QAP 3.L), sized to what the deal needs, as CHFA sizes the state credit (QAP 3.M.1, last paragraph).' });
