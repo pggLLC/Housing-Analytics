@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Build place-level housing-need projections from county DOLA projections.
 
-The downscaling weight blends each place's ACS household share with its
-complete-year 2020-2024 share of county Census BPS permits. Cross-county
+The downscaling weight is half each place's ACS household share and half its
+2010-2024 share of county household growth (data/hna/rental-strain.json), or the
+household share alone where there is no growth share. The 2020-2024 permit share
+is kept for reference (weight 0). Cross-county
 municipalities use combined-region denominators because permits.json already
 sums their place permits across county parts.
 """
@@ -23,6 +25,7 @@ PROJECTIONS_DIR = os.path.join(HNA, "projections")
 REGISTRY_PATH = os.path.join(HNA, "geography-registry.json")
 PERMITS_PATH = os.path.join(HNA, "permits.json")
 CROSS_COUNTY_PATH = os.path.join(HNA, "cross-county-places.json")
+STRAIN_PATH = os.path.join(HNA, "rental-strain.json")
 OUT_PATH = os.path.join(PROJECTIONS_DIR, "places.json")
 
 WINDOW_YEARS = list(range(2020, 2025))
@@ -35,6 +38,12 @@ MAX_SHARE = 1.0
 SMALL_PLACE_HOUSEHOLDS = 250
 # Weight of the 2020-2024 permit share in the place share (0.5 until 24 Dec 2026).
 PERMIT_WEIGHT = 0.0
+# Weight of the town's 2010-2024 share of county household growth (paul 28 Dec 2026, "Build with 190", then "go"):
+# half household share, half where county growth landed. The 26 Dec backtest (doc section 8) found the household
+# share alone misplaced 15-27% of county growth and the half-and-half split beat it in 5 of 6 county-decade tests
+# (La Plata, Mesa, Summit; 2010-2020 and 2020-2024). The growth share comes from data/hna/rental-strain.json
+# town_split (Census 2010 to SDO July 2024); a place without one keeps its household share.
+GROWTH_WEIGHT = 0.5
 
 
 def read_json(path: str) -> dict[str, Any]:
@@ -163,6 +172,7 @@ def main() -> int:
     registry = read_json(REGISTRY_PATH)
     permits = read_json(PERMITS_PATH)
     cross_county = read_json(CROSS_COUNTY_PATH).get("places") or {}
+    strain_places = read_json(STRAIN_PATH).get("places") or {}
     permit_years = permits.get("years") or []
     counties_permits = permits.get("counties") or {}
     places_permits = permits.get("places") or {}
@@ -236,8 +246,15 @@ def main() -> int:
         # share carried a town's past under-building into its future need (Fruita: 8.0% of county households, 5.2% of
         # permits, 6.6% blended). The permit share stays in the file for reference. PERMIT_WEIGHT = 0 keeps the blend's
         # form, so a later change is one number.
+        # methods-spec:begin place-share
         blended_share = household_share if permit_share is None else ((1 - PERMIT_WEIGHT) * household_share + PERMIT_WEIGHT * permit_share)
+        growth_share = ((strain_places.get(geoid) or {}).get("town_split") or {}).get("growth_share_2010_2024")
+        share_basis = "household"
+        if growth_share is not None and not is_cross:
+            blended_share = (1 - GROWTH_WEIGHT) * blended_share + GROWTH_WEIGHT * growth_share
+            share_basis = "household_growth_blend"
         blended_share = min(MAX_SHARE, max(0.0, blended_share))
+        # methods-spec:end place-share
 
         for fips, split in population_split.items():
             ledger[fips] = ledger.get(fips, 0.0) + blended_share * split
@@ -256,7 +273,11 @@ def main() -> int:
             "shares": {
                 "household": household_share,
                 "permit": permit_share,
+                "growth": growth_share if not is_cross else None,
                 "blended": blended_share,
+                "basis": share_basis,
+                "before_scaling": blended_share,
+                "scale": 1.0,
             },
         }
 
@@ -274,6 +295,7 @@ def main() -> int:
             ]
             if factors:
                 rec["shares"]["blended"] *= min(factors)
+                rec["shares"]["scale"] = min(factors)
 
     post_ledger: dict[str, float] = {fips: 0.0 for fips in county_geoids if fips}
     for rec in draft.values():
@@ -320,12 +342,19 @@ def main() -> int:
             "shares": {
                 "household": rounded(rec["shares"]["household"]),
                 "permit": rounded(rec["shares"]["permit"]),
+                "growth_2010_2024": rounded(rec["shares"].get("growth")),
                 "blended": rounded(share),
+                # Which split the stored share uses, and the county scale-down (towns' shares may not pass 100% of
+                # the county); before_scaling x scale = blended. The page labels the split from basis, not by matching
+                # the blended number (Codex on HA #3517).
+                "basis": rec["shares"]["basis"],
+                "before_scaling": rounded(rec["shares"]["before_scaling"]),
+                "scale": rounded(rec["shares"]["scale"]),
                 "permit_window": PERMIT_WINDOW_LABEL,
             },
             "household_inputs": rec["household_inputs"],
             "too_small": (num(rec["household_inputs"].get("place_households")) or 0) < SMALL_PLACE_HOUSEHOLDS,
-            "method": "county_projection_x_household_share_v3",
+            "method": "county_projection_x_household_growth_blend_v4",
         }
 
     payload = {
@@ -337,7 +366,9 @@ def main() -> int:
                 "counties_in_ledger": len(post_ledger),
             },
             "formula": (
-                "blended_share = household_share (permit_share kept for reference; PERMIT_WEIGHT 0 since 2026-12-24, was 0.5); "
+                "blended_share = 0.5 x household_share + 0.5 x the town's 2010-2024 share of county household growth "
+                "(data/hna/rental-strain.json town_split; since 2026-12-28, was household_share alone; household_share alone "
+                "where no growth share, incl. cross-county places and CDPs); permit_share kept for reference (PERMIT_WEIGHT 0 since 2026-12-24, was 0.5); "
                 "if permit_share is null, blended_share = household_share; clamped to [0, 1.0] (no floor since 2026-11-04). "
                 "Permit and household denominators use combined-region math for cross-county places. "
                 "household_share = place ACS 5-year households / county ACS 5-year households, same period "

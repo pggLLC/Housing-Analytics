@@ -353,9 +353,14 @@
           "file": "js/projections/scenario-presets.js",
           "region": "growth-presets",
           "sha": "32dd2982b68fadd5"
+        },
+        {
+          "file": "scripts/hna/build_place_projections.py",
+          "region": "place-share",
+          "sha": "49c65c30394d9463"
         }
       ],
-      "reviewed": "2026-12-26"
+      "reviewed": "2026-12-28"
     },
     {
       "section": "m-site-score",

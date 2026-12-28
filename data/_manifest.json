@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generated_at": "2026-12-28T12:01:45.088Z",
+    "generated_at": "2026-12-28T15:36:06.111Z",
     "root": "data/",
-    "file_count": 2040,
-    "total_size_bytes": 252996649,
+    "file_count": 2041,
+    "total_size_bytes": 253074469,
     "kinds": {
-      "json": 1991,
+      "json": 1992,
       "geojson": 35,
       "csv": 14
     }
@@ -723,7 +723,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-28T05:13:13.538Z",
+      "mtime": "2026-12-28T15:36:01.716Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -6905,8 +6905,8 @@
     {
       "path": "fred-data.json",
       "kind": "json",
-      "size_bytes": 1321498,
-      "mtime": "2026-12-27T11:56:12.281Z",
+      "size_bytes": 1321535,
+      "mtime": "2026-12-28T14:57:33.978Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -21214,6 +21214,22 @@
         "count",
         "pct"
       ]
+    },
+    {
+      "path": "hna/lehd/place-resident-workers.json",
+      "kind": "json",
+      "size_bytes": 75732,
+      "mtime": "2026-12-28T15:35:12.095Z",
+      "shape": "object",
+      "keys": [
+        "meta",
+        "counties",
+        "places"
+      ],
+      "key_count": 3,
+      "primary_array_key": null,
+      "primary_array_length": null,
+      "primary_array_first_keys": null
     },
     {
       "path": "hna/lihtc/08001.json",
@@ -39876,7 +39892,7 @@
       "path": "paper/figures.json",
       "kind": "json",
       "size_bytes": 16275,
-      "mtime": "2026-12-28T05:13:15.126Z",
+      "mtime": "2026-12-28T15:36:03.713Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39900,7 +39916,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-28T05:13:14.753Z",
+      "mtime": "2026-12-28T15:36:03.221Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
@@ -43539,8 +43555,8 @@
     {
       "path": "polymarket-data.json",
       "kind": "json",
-      "size_bytes": 19146,
-      "mtime": "2026-12-27T12:10:42.427Z",
+      "size_bytes": 19124,
+      "mtime": "2026-12-28T14:57:36.395Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -43559,8 +43575,8 @@
     {
       "path": "polymarket-history.json",
       "kind": "json",
-      "size_bytes": 312295,
-      "mtime": "2026-12-27T12:10:42.427Z",
+      "size_bytes": 314368,
+      "mtime": "2026-12-28T14:57:36.450Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -43568,7 +43584,7 @@
       ],
       "key_count": 2,
       "primary_array_key": "rows",
-      "primary_array_length": 252,
+      "primary_array_length": 253,
       "primary_array_first_keys": [
         "date",
         "events"

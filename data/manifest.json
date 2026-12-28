@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-28T12:01:49.082936Z",
+  "generated": "2026-12-28T15:36:09.321776Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 1030048
+      "bytes": 1030440
     },
     "data/_qa-status.json": {
       "featureCount": 0,
@@ -1214,7 +1214,7 @@
     "data/fred-data.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 1321498
+      "bytes": 1321535
     },
     "data/glossary.json": {
       "featureCount": 0,
@@ -4730,6 +4730,11 @@
       "featureCount": 0,
       "placeholder": false,
       "bytes": 2620
+    },
+    "data/hna/lehd/place-resident-workers.json": {
+      "featureCount": 64,
+      "placeholder": false,
+      "bytes": 75732
     },
     "data/hna/lihtc/08001.json": {
       "featureCount": 72,
@@ -10029,12 +10034,12 @@
     "data/polymarket-data.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 19146
+      "bytes": 19124
     },
     "data/polymarket-history.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 312295
+      "bytes": 314368
     },
     "data/processed/co_county_housing_indicators.geojson": {
       "featureCount": 64,
