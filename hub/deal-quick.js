@@ -1033,7 +1033,13 @@
     // deal with the switch off is never switched on here, even with an amount kept in the fold (Codex on HA #3511).
     if (q.state.on) rows.push({ k: 'state', fit: 'have', label: 'CHFA’s state credit', text: 'already in the estimate.' });
     else if (q.credit === '9') { q2.state.on = true; added++; rows.push({ k: 'state', fit: 'yes', label: 'CHFA’s state credit', sized: true }); }
-    else rows.push({ k: 'state', fit: 'check', label: 'CHFA’s state credit', text: 'a 4% deal can apply for it in Round Two: a fixed ' + (String(q.year || START.year) === '2028' ? '$1,200,000' : '$1,000,000') + ' a year of accelerated state credit, paired with up to ' + (String(q.year || START.year) === '2028' ? '$600,000' : '$675,000') + ' of standard state credit (QAP 3.L, ' + (String(q.year || START.year) === '2028' ? '2028' : '2027') + '). Turn on Colorado state credit and enter them to count it; that also opens CHFA’s Round Two pilot award.' });
+    else {
+      // 3.L's Round Two amounts for the credit year, from the same rules the state credit fold uses (Codex on HA #3514).
+      var yr = String(q.year || START.year), ra = yearRule(data.rules, 'credit_cap_state_round_two_accelerated', yr), rs = yearRule(data.rules, 'credit_cap_state_round_two_standard', yr);
+      rows.push({ k: 'state', fit: 'check', label: 'CHFA’s state credit', text: ra && rs && ra.annual_cap != null && rs.annual_cap != null
+        ? 'a 4% deal can apply for it in Round Two: a fixed ' + esc(money(ra.annual_cap)) + ' a year of accelerated state credit, paired with up to ' + esc(money(rs.annual_cap)) + ' of standard state credit (QAP 3.L, ' + esc(yr) + '). Turn on Colorado state credit and enter them to count it; that also opens CHFA’s Round Two pilot award.'
+        : 'a 4% deal can apply for it in Round Two, at the amounts QAP 3.L sets for ' + esc(yr) + '. Turn on Colorado state credit and enter them to count it.' });
+    }
     // The state's pilot gap award: one per application, for the agency the project qualifies for.
     var ctx = softCtx(q2, data), pa = pilotAward(ctx), pr = { k: 'pilot', label: 'State pilot gap award' };
     if (soft0.doh > 0 || soft0.p123 > 0) { pr.fit = 'have'; pr.text = 'already in the estimate.'; }
