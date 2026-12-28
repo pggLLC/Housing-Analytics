@@ -173,3 +173,6 @@ deal-hub.html#/deal-calculator?g=0867280|1280	field	total development cost start
 deal-hub.html#/deal-calculator?g=0867280|1280	fold	why #	moved	same fold, renamed "Where does $X a home come from?" with the new starting cost rule (lab #672, methods.html #m-quick-cost)	3502
 deal-hub.html#/deal-calculator?g=0867280|1280|recalc	field	total development cost starting value not yours replace it with your budget that	moved	same cost box, now named "Total development cost ($)"; the starting-value hint is outside the label, tied by aria-describedby (lab #674)	3502
 deal-hub.html#/deal-calculator?g=0867280|1280|recalc	fold	why #	moved	same fold, renamed "Where does $X a home come from?" with the new starting cost rule (lab #672, methods.html #m-quick-cost)	3502
+*	button	rentals	moved	same step bar switch, now three choices: "Tax credit" and "Middle income" (both rental kinds); paul "Ship it" 28 Dec 12:11Z (lab #700)	3518
+*	button	homes for sale	moved	same step bar switch choice, renamed "For sale"; paul "Ship it" 28 Dec 12:11Z (lab #700)	3518
+*	group	building rentalshomes for sale	moved	same step bar switch group, now "Building: Tax credit | Middle income | For sale" (lab #700)	3518
