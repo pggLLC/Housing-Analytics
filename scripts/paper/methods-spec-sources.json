@@ -424,6 +424,38 @@
       "reviewed": "2026-12-28"
     },
     {
+      "section": "m-calc-fill",
+      "title": "Full calculator gap suggestion (Deal calculator)",
+      "sources": [
+        {
+          "file": "js/gap-fillers.js",
+          "function": "evaluate",
+          "sha": "d1b7aea49807bc0a"
+        },
+        {
+          "file": "js/gap-fillers.js",
+          "function": "pilotAward",
+          "sha": "8c906f8e9fcef613"
+        },
+        {
+          "file": "js/gap-fillers.js",
+          "function": "p123Place",
+          "sha": "266c2df7c2660438"
+        },
+        {
+          "file": "js/gap-fillers.js",
+          "function": "midpoint",
+          "sha": "bc8e5e498d803c99"
+        },
+        {
+          "file": "js/deal-calculator.js",
+          "function": "renderGapFillers",
+          "sha": "89fcbc78308cb90e"
+        }
+      ],
+      "reviewed": "2026-12-28"
+    },
+    {
       "section": "m-price-pace",
       "title": "Tax credit price panel (Deal calculator)",
       "sources": [
