@@ -9,7 +9,8 @@
  * holds the two to the same answers.
  *
  * Rules, each from its own source:
- *   CHFA state credit   QAP 2027-2028 3.L (the fixed amount paired with a 9% application) and 3.M.2.
+ *   CHFA state credit   QAP 2027-2028 3.L (the fixed amount paired with a 9% application; Round Two amounts for 4%) and 3.M.1
+ *                       (last paragraph: CHFA sizes the state credit with a three-test method).
  *   State pilot award   QAP 3.B.9: DOH at or under the AMI midpoint line (48% Round One, 52% Round Two)
  *                       or for a Supportive Housing application, a grant for a nonprofit or public
  *                       housing authority applicant, otherwise a 2% cash-flow loan; above the line,
@@ -103,8 +104,14 @@
     var fixed = yb && yb.fixed_annual != null ? yb.fixed_annual : sr && Number(d.year) === Number(sr.default_year) ? sr.fixed_annual : null;
     if (e.state) rows.push({ k: 'state', fit: 'have', label: 'CHFA\u2019s state credit', text: 'already entered.' });
     else if (d.credit === '9') rows.push({ k: 'state', fit: 'yes', label: 'CHFA\u2019s state credit', annual: fixed, path: 'with_9pct',
-      text: (fixed ? money(fixed) + ' a year, the' : 'The') + ' fixed amount CHFA pairs with a 9% application (QAP 3.L), sized to what the deal needs as CHFA sizes the award (QAP 3.M.2).' });
-    else rows.push({ k: 'state', fit: 'check', label: 'CHFA\u2019s state credit', text: 'a 4% deal can apply for it in Round Two, at an amount CHFA sets. Enter the yearly amount to count it (QAP 3.L).' });
+      text: (fixed ? money(fixed) + ' a year, the' : 'The') + ' fixed amount CHFA pairs with a 9% application (QAP 3.L), sized to what the deal needs, as CHFA sizes the state credit (QAP 3.M.1, last paragraph).' });
+    else {
+      // 3.L's Round Two amounts: a fixed accelerated amount plus paired standard credit. Never switched on for the reader.
+      var y28 = String(d.year) === '2028';
+      rows.push({ k: 'state', fit: 'check', label: 'CHFA\u2019s state credit', text: 'a 4% deal can apply for it in Round Two: a fixed ' + (y28 ? '$1,200,000' : '$1,000,000') +
+        ' a year of accelerated state credit, paired with up to ' + (y28 ? '$600,000' : '$675,000') + ' of standard state credit (QAP 3.L, ' + (y28 ? '2028' : '2027') +
+        '). Pick Round Two under Colorado state credit, enter them and tick awarded to count it; that also opens CHFA\u2019s Round Two pilot award.' });
+    }
 
     var round = d.credit === '9' ? 'round_one' : d.stateRoundTwo ? 'round_two' : null;
     var pa = pilotAward({ rules: d.rules, year: d.year, round: round, units: d.units, midpoint: d.midpoint, psh: d.psh, j123: d.j123 });
@@ -120,7 +127,7 @@
       pr.grant = d.owner === 'nonprofit';
       pr.text = money(pa.dohMax) + ' (' + money(pa.doh.per_unit) + ' a home, up to ' + money(pa.doh.max) + '). It qualifies because ' +
         (pa.psh ? 'it is a Supportive Housing application' : 'its AMI midpoint is ' + pa.midpoint + '%, at or under DOH\u2019s ' + pa.line + '% line for ' + pa.round) + '. ' +
-        (d.owner === 'nonprofit' ? 'A grant, for a nonprofit or housing authority owner, counted as state money (a grant with federal money would reduce eligible basis).'
+        (d.owner === 'nonprofit' ? 'A grant, for a nonprofit or housing authority owner. It is entered as state money, an assumption the QAP does not state; a grant with federal money would reduce eligible basis.'
           : 'A 2% cash-flow loan for a for-profit owner; a grant for a nonprofit or housing authority.') + ' (QAP 3.B.9)';
     } else if (pa.agency === 'oedit') {
       var jj = pa.j123;

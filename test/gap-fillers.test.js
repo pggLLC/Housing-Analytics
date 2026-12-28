@@ -120,3 +120,27 @@ test('the quick estimate states the same Prop 123 standing sentences', () => {
   const quick = fs.readFileSync(path.join(root, 'hub/deal-quick.js'), 'utf8');
   Object.keys(GF.P123_STATUS).forEach(k => assert.ok(quick.indexOf(GF.P123_STATUS[k].replace(/\u2019/g, '’')) > -1, k));
 });
+
+test('a 4% deal is given 3.L Round Two amounts by year and never set to fit', () => {
+  const r27 = row(run({ credit: '4', year: '2027' }), 'state'), r28 = row(run({ credit: '4', year: '2028' }), 'state');
+  assert.strictEqual(r27.fit, 'check'); assert.strictEqual(r28.fit, 'check');
+  assert.match(r27.text, /\$1,000,000[^]*\$675,000/); assert.match(r28.text, /\$1,200,000[^]*\$600,000/);
+  assert.doesNotMatch(r27.text, /amount CHFA sets/);
+});
+
+test('state credit sizing is cited as QAP 3.M.1, never 3.M.2 (the basis boost)', () => {
+  assert.match(row(run({}), 'state').text, /3\.M\.1/);
+  ['js/gap-fillers.js', 'js/deal-calculator.js', 'hub/deal-quick.js'].forEach(f => assert.doesNotMatch(fs.readFileSync(path.join(root, f), 'utf8'), /3\.M\.2\b[^.]*state credit|state credit[^.]*3\.M\.2/, f));
+});
+
+test('the nonprofit grant says its state-money treatment is an assumption', () => {
+  const r = row(run({ owner: 'nonprofit' }), 'doh');
+  assert.ok(r.grant); assert.match(r.text, /assumption/);
+});
+
+test('the full calculator counts a kept state amount as entered only when ticked awarded, and the tap ticks it', () => {
+  const src = fs.readFileSync(path.join(root, 'js/deal-calculator.js'), 'utf8');
+  assert.match(src, /state: !!fields\['dc-state-awarded'\] && Number\(fields\['dc-state-annual'\]\) > 0/);
+  assert.match(src, /getElementById\('dc-state-awarded'\); if \(aw\) aw\.checked = true/);
+  assert.match(src, /skip: 'Not needed'/);
+});

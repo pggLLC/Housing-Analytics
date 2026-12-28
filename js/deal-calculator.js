@@ -4979,7 +4979,7 @@
     var ha = fields['dc-ha-partner'], owner = !ha ? null : (ha === 'gp' || ha === 'sponsor' || ha === 'nonprofit' || ha === 'slp_nonprofit') ? 'nonprofit' : 'for_profit';
     var plan = GF.evaluate({ rules: _costRules, soft: _softFundingStatus, year: year, credit: credit, stateRoundTwo: fields['dc-state-path'] === 'round_two',
       units: mp.units, midpoint: mp.midpoint, psh: !!fields['dc-fill-psh'], owner: owner, j123: j123, pilotOff: fields['dc-pilot-gap'] === 'no',
-      entered: { state: Number(fields['dc-state-annual']) > 0, doh: has('doh_hdg'), p123: has('prop123'), cmf: has('chfa_cmf'), hof: has('chfa_hof'), local: has('local_pha') } });
+      entered: { state: !!fields['dc-state-awarded'] && Number(fields['dc-state-annual']) > 0, doh: has('doh_hdg'), p123: has('prop123'), cmf: has('chfa_cmf'), hof: has('chfa_hof'), local: has('local_pha') } });
     // The gap with the sources that fit, the state credit counted as if awarded.
     var add = plan.rows.filter(function (x) { return x.fit === 'yes'; }), after = null, seniorTerm = parseInt(fields['dc-term'], 10) || 35;
     var newRows = [];
@@ -4988,6 +4988,23 @@
         : { program: 'doh_hdg', amount: x.amt, mode: 'loan', rate: 2, term: Math.min(50, Math.ceil(seniorTerm + 0.5)), maturity: Math.min(50, Math.ceil(seniorTerm + 0.5)), ioYears: 0, loanType: 'cash_flow', cashflowPayPct: 50, priority: 6, fundSource: 'nonfederal' });
       if (x.k === 'p123') newRows.push({ program: 'prop123', amount: x.amt, mode: 'loan', rate: 2.5, term: 40, maturity: 40, ioYears: 0, loanType: 'amortizing', cashflowPayPct: 100, priority: 8, fundSource: 'nonfederal' });
     });
+    // A state credit the other sources leave no need for is not offered (CHFA sizes it to the gap, QAP 3.M.1).
+    function hypGap(withState) {
+      try {
+        var h = readDealInputs(), s = withState && add.filter(function (x) { return x.k === 'state'; })[0];
+        if (s) { h.fields['dc-state-path'] = s.path; h.fields['dc-state-annual'] = String(s.annual || ''); h.fields['dc-state-awarded'] = true;
+          if (!(Number(h.fields['dc-state-price']) > 0)) h.fields['dc-state-price'] = String(GAP_STATE_PRICE); }
+        h.tranches = (h.tranches || []).concat(newRows.map(function (t, i) { return Object.assign({ id: 900 + i }, t); }));
+        return numeric(dealEngine().computeDeal(h).fundingGap);
+      } catch (_) { return null; }
+    }
+    if (newRows.length && add.some(function (x) { return x.k === 'state'; })) {
+      var without = hypGap(false);
+      if (without != null && isFinite(without) && without < 1000) {
+        plan.rows.forEach(function (x) { if (x.k === 'state' && x.fit === 'yes') { x.fit = 'skip'; x.text = 'with the pilot award, the deal leaves nothing for CHFA to size it to (QAP 3.M.1), so it is not entered.'; } });
+        add = add.filter(function (x) { return x.k !== 'state'; });
+      }
+    }
     if (add.length) {
       try {
         var hyp = readDealInputs(), st = add.filter(function (x) { return x.k === 'state'; })[0];
@@ -4998,8 +5015,8 @@
         after = numeric(r2.fundingGap);
       } catch (_) { after = null; }
     }
-    var FIT = { yes: 'Fits', check: 'Check', no: 'Doesn\u2019t fit', have: 'Entered' };
-    var COLOR = { yes: 'var(--good, #2e7d32)', check: 'var(--warn, #b26a00)', no: 'var(--border)', have: 'var(--border)' };
+    var FIT = { yes: 'Fits', check: 'Check', no: 'Doesn\u2019t fit', have: 'Entered', skip: 'Not needed' };
+    var COLOR = { yes: 'var(--good, #2e7d32)', check: 'var(--warn, #b26a00)', no: 'var(--border)', have: 'var(--border)', skip: 'var(--border)' };
     var list = document.getElementById('dc-fill-list');
     if (list) list.innerHTML = plan.rows.map(function (x) {
       return '<li style="padding-left:.6rem;border-left:3px solid ' + COLOR[x.fit] + ';"><strong>' + FIT[x.fit] + '. ' + _escHtml(x.label) + ':</strong> ' + _escHtml(x.text) +
@@ -5014,7 +5031,7 @@
       : 'None of the sources that can be sized here fits this project as entered. Nothing is counted until you enter it.';
     if (btn) { btn.hidden = !add.length; btn.textContent = add.length > 1 ? 'Enter the ' + add.length + ' that fit' : 'Enter the one that fits'; }
     var srcEl = document.getElementById('dc-fill-source');
-    if (srcEl) srcEl.textContent = 'Rules: CHFA 2027-2028 QAP 3.L, 3.M.2 and 3.B.9; CHFA program records in data/policy/soft-funding-status.json' +
+    if (srcEl) srcEl.textContent = 'Rules: CHFA 2027-2028 QAP 3.L, 3.M.1 and 3.B.9; CHFA program records in data/policy/soft-funding-status.json' +
       (j123 && j123.asOf ? '; Prop 123 commitments from DOLA\u2019s status sheet as of ' + j123.asOf : '') + '. The AMI midpoint counts the tax credit homes at 80% AMI or below.';
     _gapFillPlan = { add: add, rows: newRows };
     panel.hidden = false;
@@ -5028,6 +5045,7 @@
       if (p) p.value = st.path;
       if (a && st.annual) a.value = String(st.annual);
       if (pr && !(Number(pr.value) > 0)) pr.value = String(GAP_STATE_PRICE);
+      var aw = document.getElementById('dc-state-awarded'); if (aw) aw.checked = true;
       var w = document.getElementById('dc-state-credit-wrap'); if (w) w.open = true;
     }
     plan.rows.forEach(function (t) { if (typeof window.DealCalcAddTranche === 'function') window.DealCalcAddTranche(Object.assign({}, t)); });
