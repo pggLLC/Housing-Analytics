@@ -13,7 +13,8 @@ const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const norm = text => text.toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim();
 const ROUTES = [
   ['homebuyers-hna', 'help-for-homebuyers.html', 'housing-needs-assessment.html#affordable-ownership-need-section', 'main'],
-  ['homebuyers-study', 'help-for-homebuyers.html', 'for-sale-market-study.html', 'main'],
+  // homebuyers-study removed 28 Dec 2026 (paul, "fix how-to problems"): buyers were sent to the members' for-sale
+  // market study, a builder's tool; the page now links the free Buyer market check instead.
   ['hna-homebuyers', 'housing-needs-assessment.html', 'help-for-homebuyers.html', '#affordable-ownership-need-section'],
   ['study-homebuyers', 'for-sale-market-study.html', 'help-for-homebuyers.html', 'main'],
   ['legislation-transit', 'housing-legislation-2026.html', 'housing-needs-assessment.html#hnaTransitZonePanel', '#bill-status-cards [role="listitem"]'],
@@ -47,7 +48,7 @@ async function render(file) {
   return dom;
 }
 
-test('all 12 contextual routes use existing canonical targets and shared page names', async () => {
+test('all 11 contextual routes use existing canonical targets and shared page names', async () => {
   const pages = new Map();
   let deal;
   try {
