@@ -380,3 +380,5 @@ deal-calculator.html|390|full-open-recalc	link	continue in financials	moved	same
 deal-calculator.html|390|menu-open	button	worked example	moved	same box and tag button; the total now has a dated source, so its tag reads "Source confirmed" (start cost from methods.html #m-quick-cost)	3513
 deal-calculator.html|390|menu-open	field	total development cost worked examplea worked example not a value for decisions 	moved	same total box; its tag now reads "Source confirmed" (start cost from methods.html #m-quick-cost)	3513
 deal-calculator.html|390|menu-open	link	continue in financials	moved	same link and page; it carries the new start total ($30.9M at 60 homes, methods.html #m-quick-cost) instead of $20M	3513
+*	link	find a siteevery site finding tool and record set on one page	moved	same menu item and page; label now matches the page title Opportunities (lab #706, paul "fix how-to problems" 28 Dec)	3518
+*	link	find a siteyou are hereevery site finding tool and record set on one page	moved	same menu item and page; label now matches the page title Opportunities (lab #706, paul "fix how-to problems" 28 Dec)	3518
