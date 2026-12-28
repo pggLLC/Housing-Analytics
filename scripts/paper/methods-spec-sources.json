@@ -450,7 +450,22 @@
         {
           "file": "js/deal-calculator.js",
           "function": "renderGapFillers",
-          "sha": "a5e4c32039fcd0a1"
+          "sha": "f3849bf047b8417e"
+        },
+        {
+          "file": "js/deal-calculator-share.js",
+          "function": "suggestedLines",
+          "sha": "aadf3054c776609d"
+        },
+        {
+          "file": "js/deal-calculator-share.js",
+          "function": "suggestedRows",
+          "sha": "5d983d53e7489b5e"
+        },
+        {
+          "file": "js/deal-calculator-share.js",
+          "function": "reportSectionsFor",
+          "sha": "ad439d775810731a"
         }
       ],
       "reviewed": "2026-12-28"
