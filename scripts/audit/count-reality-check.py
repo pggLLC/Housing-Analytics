@@ -286,7 +286,7 @@ def markdown(res, limit=25):
         '### Count reality check',
         '',
         f"**{s['towns_flagged']} of {s['towns_tested']} towns flagged** ({s['count_low']} count looks low, {s['count_high']} looks high)"
-        + (f"; {s['new']} new, {s['worse']} worse since last run" if 'new' in s else '') + '.',
+        + (f"; {s['new']} new, {s['worse']} worse than {s.get('compared_to', 'the last run')}" if 'new' in s else '') + '.',
         f"Also: {s['permit_months_missing']} places with a permit record miss months since 2019 ({s['permit_months_missing_tested_towns']} of them tested above); {s['funded_reaches_hud_short_le80']} towns whose funded rentals at or below 60% AMI reach HUD's homes short today at or below 80% AMI; {s['counties_flagged']} counties whose forecast is far from the last 10 years.",
         '',
         'A flag means: check the town before quoting its count. Count\'s share = the town\'s share of county growth in `data/hna/projections/places.json`. '
@@ -319,6 +319,7 @@ def markdown(res, limit=25):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out'); ap.add_argument('--md'); ap.add_argument('--compare')
+    ap.add_argument('--compare-label', default='the last run', help='what --compare is, for the report')
     a = ap.parse_args()
     try:
         res = run()
@@ -328,6 +329,7 @@ def main():
     if a.compare and os.path.exists(a.compare):
         with open(a.compare, encoding='utf-8') as fh:
             compare(res, json.load(fh))
+        res['summary']['compared_to'] = a.compare_label
     if a.out:
         with open(a.out, 'w', encoding='utf-8') as fh:
             json.dump(res, fh, indent=1, ensure_ascii=False)

@@ -56,7 +56,7 @@ jobs:
           cp scripts/audit/count-reality-check.py /tmp/base/scripts/audit/
           [ -f /tmp/base/data/hna/lehd/place-resident-workers.json ] || cp data/hna/lehd/place-resident-workers.json /tmp/base/data/hna/lehd/
           python3 /tmp/base/scripts/audit/count-reality-check.py --out /tmp/rc-base.json > /dev/null
-          python3 scripts/audit/count-reality-check.py --compare /tmp/rc-base.json --out /tmp/rc-head.json --md /tmp/rc.md
+          python3 scripts/audit/count-reality-check.py --compare /tmp/rc-base.json --compare-label 'the base branch' --out /tmp/rc-head.json --md /tmp/rc.md
 
       - name: Comment on the PR (one comment, updated)
         if: github.event_name == 'pull_request'
@@ -96,7 +96,7 @@ jobs:
               fs.writeFileSync('/tmp/rc-prev.json', JSON.stringify({ towns: Object.entries(prev).map(([geoid, gap_homes]) => ({ geoid, gap_homes, flag: true })) }));
             }
             execFileSync('python3', ['scripts/audit/count-reality-check.py', '--out', '/tmp/rc-head.json', '--md', '/tmp/rc.md',
-              ...(m ? ['--compare', '/tmp/rc-prev.json'] : [])], { stdio: 'inherit' });
+              ...(m ? ['--compare', '/tmp/rc-prev.json', '--compare-label', "last week's run"] : [])], { stdio: 'inherit' });
             const res = JSON.parse(fs.readFileSync('/tmp/rc-head.json', 'utf8'));
             const now = Object.fromEntries(res.towns.filter(t => t.flag).map(t => [t.geoid, t.gap_homes]));
             const run = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
