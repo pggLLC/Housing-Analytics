@@ -90,13 +90,14 @@ def main() -> int:
 
     places: dict[str, dict] = {}
     counties: dict[str, dict] = {c: {'name': n, 'workers': {}} for c, n in county_name.items()}
-    used = []
+    used, missing = [], []
     for y in years:
         body = fetch(RAC.format(year=y), a.cache)
         if body is None:
             if y == years[-1]:
                 print(f'::error::newest year {y} not published', file=sys.stderr)
                 return 1
+            missing.append(y)
             for c in counties.values():
                 c['workers'][str(y)] = None
             continue
@@ -117,6 +118,9 @@ def main() -> int:
     for p in places.values():
         for y in used:
             p['workers'].setdefault(str(y), 0)
+        for y in missing:
+            p['workers'][str(y)] = None
+        p['workers'] = {str(y): p['workers'][str(y)] for y in years}
     if len(counties) != 64:
         print(f'::error::expected 64 counties, got {len(counties)}', file=sys.stderr)
         return 1
@@ -127,6 +131,8 @@ def main() -> int:
             'crosswalk_url': XWALK,
             'what': 'Workers who live in each town and county (where they live, not where they work), by year, on fixed 2020 blocks.',
             'years': used,
+            'years_missing': missing,
+            'years_missing_reason': 'LODES file not published (HTTP 404) when built' if missing else None,
             'generated_at': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
             'generator': 'scripts/hna/build_place_resident_workers.py',
             'note': 'A town not in a year has 0 resident workers that year only if the year was read; a year not read is null.',

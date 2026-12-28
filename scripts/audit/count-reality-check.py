@@ -12,7 +12,9 @@ Checks, all read from the site's own data files:
    county's change are set beside it:
      - households:  SDO town households 2020-25 vs SDO county households 2020-25
                     (data/hna/sdo-muni-households.json, data/hna/sdo-household-check.json)
-     - permits:     Census BPS homes permitted 2016-25, town vs county (data/hna/permits.json)
+     - permits:     Census BPS homes permitted 2016-25, town vs county, over the same years: only
+                    years the town reported all 12 months (at least 5 such years, else no signal)
+                    (data/hna/permits.json)
      - workers:     LODES workers living in the town, first vs last year read, town vs county
                     (data/hna/lehd/place-resident-workers.json)
    Flag: the median signal moves the town's 10-year growth part by at least 25 homes and at least
@@ -23,8 +25,9 @@ Checks, all read from the site's own data files:
 3. Funded homes by income band. State-recorded affordable homes funded or building since 2023
    (data/market/development-activity.json), grouped by the band their program allows:
    rentals at or below 60% AMI (tax credits, Prop 123 concessionary debt), rentals averaging up
-   to 90% AMI (Prop 123 equity, C.R.S. 29-32-104(1)(b)), for-sale up to 100% AMI, land only (land
-   banking, no homes yet) and band not recorded. Only the first is set against renter need at or
+   to 90% AMI (Prop 123 equity, C.R.S. 29-32-104(1)(b)), middle-income tax credit (MIHTC),
+   for-sale up to 100% AMI, land only (land banking, no homes yet) and band not recorded. Only
+   awarded events set the band; an unfunded application does not. Only the first is set against renter need at or
    below 80% AMI, and only against HUD's homes short today (data/hna/chas_affordable_available.json,
    CHAS 2019-2023), which leaves out growth and homes lost, so it understates need. Flag: funded
    rentals at or below 60% AMI reach HUD's homes short today at or below 80% AMI. Such a town
@@ -58,6 +61,7 @@ AGREE = 1.25                # a signal "points the same way" at this ratio or be
 WORSE_BY = 25               # homes, for --compare
 PIPE_FROM_YEAR = 2023
 PIPE_STAGES = ('funded', 'under_construction', 'land_funded')
+BANDS = ('rent_le60', 'rent_avg90', 'rent_mihtc', 'own_le100', 'land_only', 'band_not_recorded')
 
 
 def load(rel):
@@ -71,17 +75,28 @@ def share(a, b, min_b):
     return a / b
 
 
+FUNDED_EVENT_STAGES = ('funded', 'under_construction', 'land_funded')
+MIN_PERMIT_YEARS = 5
+
+
 def band(project):
-    """The income band a project's programs allow (see the module docstring)."""
-    text = ' '.join(((e.get('program') or '') + ' ' + (e.get('tenure') or '')) for e in project.get('events', [])).lower()
-    if 'land banking' in text and 'tax credit' not in text and 'lihtc' not in text:
-        return 'land_only'
-    if any(k in text for k in ('ahop', 'homeownership', 'for-sale', 'ownership')):
-        return 'own_le100'
-    if 'lihtc' in text or 'tax credit' in text or 'concessionary' in text:
+    """The income band that a project's awarded programs allow (see the module docstring).
+
+    Only awarded events count (funded, under construction, land funded); an application that was
+    not funded says nothing about the homes. MIHTC is middle-income (average up to 80% AMI, homes
+    up to 100%), so it never counts as a rental at or below 60% AMI."""
+    progs = [(e.get('program') or '').lower() for e in project.get('events', []) if e.get('stage') in FUNDED_EVENT_STAGES]
+    low = lambda t: 'mihtc' not in t and ('lihtc' in t or 'housing tax credit' in t)
+    if any(low(t) or 'concessionary' in t for t in progs):
         return 'rent_le60'
-    if 'equity' in text:
+    if any(k in t for t in progs for k in ('ahop', 'homeownership', 'for-sale')):
+        return 'own_le100'
+    if any('equity' in t for t in progs):
         return 'rent_avg90'
+    if any('mihtc' in t for t in progs):
+        return 'rent_mihtc'
+    if progs and all('land banking' in t for t in progs):
+        return 'land_only'
     return 'band_not_recorded'
 
 
@@ -112,11 +127,18 @@ def towns(inputs):
             if th.get('2020') is not None and th.get('2025') is not None and 2020 in cy and 2025 in cy:
                 sig['households_2020_25'] = share(th['2025'] - th['2020'], cy[2025] - cy[2020], 100)
         pp = PM['places'].get(g); pc = PM['counties'].get(c)
-        gaps = []
+        gaps, permit_years = [], []
         if pp and pc:
-            sig['permits_%d_%d' % (years[0] % 100, years[-1] % 100)] = share(
-                sum(v or 0 for v in pp['units_total']), sum(v or 0 for v in pc['units_total']), 100)
-            gaps = [y for y, m in zip(years, pp.get('months_reported') or []) if (m or 0) < 12 and y >= 2019]
+            # Same years on both sides: only years the town reported in full (12 months) and the
+            # county has a figure. A missing year is left out, never read as 0 homes.
+            months = pp.get('months_reported') or [None] * len(years)
+            ok = [i for i, y in enumerate(years)
+                  if pp['units_total'][i] is not None and pc['units_total'][i] is not None and months[i] == 12]
+            key = 'permits_%d_%d' % (years[0] % 100, years[-1] % 100)
+            sig[key] = share(sum(pp['units_total'][i] for i in ok), sum(pc['units_total'][i] for i in ok), 100) \
+                if len(ok) >= MIN_PERMIT_YEARS else None
+            permit_years = [years[i] for i in ok]
+            gaps = [y for y, m in zip(years, months) if (m is None or m < 12) and y >= 2019]
         lp = LW['places'].get(g); lc = LW['counties'].get(c)
         if lp and lc and lp['workers'].get(w0) is not None and lp['workers'].get(w1) is not None:
             sig['workers_%s_%s' % (w0[2:], w1[2:])] = share(
@@ -135,7 +157,7 @@ def towns(inputs):
             'signals': {k: (round(v, 4) if v is not None else None) for k, v in sig.items()},
             'signal_median': round(med, 4), 'signal_growth_10yr': round(med * county_grow),
             'gap_homes': round(gap), 'direction': 'count_low' if gap > 0 else 'count_high',
-            'flag': bool(flag), 'permit_months_missing': gaps,
+            'flag': bool(flag), 'permit_months_missing': gaps, 'permit_years_used': permit_years,
         })
     out.sort(key=lambda x: -abs(x['gap_homes']))
     return out, skipped
@@ -149,7 +171,7 @@ def funded(inputs, tested):
         if not g or p.get('stage') not in PIPE_STAGES or (p.get('latest_year') or 0) < PIPE_FROM_YEAR or not p.get('total_units'):
             continue
         b = band(p)
-        e = by.setdefault(g, {'rent_le60': 0, 'rent_avg90': 0, 'own_le100': 0, 'land_only': 0, 'band_not_recorded': 0, 'projects': []})
+        e = by.setdefault(g, {**{k: 0 for k in BANDS}, 'projects': []})
         e[b] += p['total_units']
         e['projects'].append({'name': p['name'], 'homes': p['total_units'], 'band': b, 'stage': p['stage'], 'year': p.get('latest_year')})
     rows = []
@@ -160,8 +182,8 @@ def funded(inputs, tested):
         t = tested.get(g)
         rows.append({
             'geoid': g, 'name': (AA.get(g) or {}).get('name') or g,
-            'funded_total': sum(e[k] for k in ('rent_le60', 'rent_avg90', 'own_le100', 'land_only', 'band_not_recorded')),
-            **{k: e[k] for k in ('rent_le60', 'rent_avg90', 'own_le100', 'land_only', 'band_not_recorded')},
+            'funded_total': sum(e[k] for k in BANDS),
+            **{k: e[k] for k in BANDS},
             'hud_short_today_le30': short30, 'hud_short_today_le80': short80,
             'growth_part_10yr': t['growth_part_10yr'] if t else None,
             'flag': short80 is not None and e['rent_le60'] > 0 and e['rent_le60'] >= short80,
@@ -251,7 +273,12 @@ def markdown(res, limit=25):
         + (f"; {s['new']} new, {s['worse']} worse since last run" if 'new' in s else '') + '.',
         f"Also: {s['permit_months_missing']} towns missing permit months since 2019; {s['funded_reaches_hud_short_le80']} towns whose funded rentals at or below 60% AMI reach HUD's homes short today at or below 80% AMI; {s['counties_flagged']} counties whose forecast is far from the last 10 years.",
         '',
-        'A flag means: check the town before quoting its count. Gap = homes over 2026-36 the growth part would move if it followed the middle of the three signals. Shares are of the county\'s change.',
+        'A flag means: check the town before quoting its count. Count\'s share = the town\'s share of county growth in `data/hna/projections/places.json`. '
+        'Signals, each the town\'s share of the county\'s change: Households = SDO 2020-25 (`sdo-muni-households.json` vs `sdo-household-check.json`); '
+        'Permits = Census BPS homes permitted 2016-25, years the town reported all 12 months (`permits.json`); '
+        'Resident workers = LODES workers living there, first to last year read (`lehd/place-resident-workers.json`). '
+        f"Flag: the middle signal moves the 2026-36 growth part by at least {MIN_GAP_HOMES} homes and {round(MIN_GAP_SHARE * 100)}% of it (the Gap), "
+        f"and at least two signals point the same way by {AGREE}x. Funded homes count only awarded programs since {PIPE_FROM_YEAR}.",
         '',
         '| Town | Growth part (homes) | Count\'s share | Households | Permits | Resident workers | Gap (homes) | Note |',
         '| --- | --- | --- | --- | --- | --- | --- | --- |',
@@ -267,7 +294,7 @@ def markdown(res, limit=25):
         lines.append(f"| {t['name']} | {t['growth_part_10yr']:,} | {pct(t['count_share'])} | {pct(get('households'))} | {pct(get('permits'))} | {pct(get('workers'))} | {t['gap_homes']:+,} | {'; '.join(note)} |")
     rest = s['towns_flagged'] - min(limit, s['towns_flagged'])
     if rest > 0:
-        lines.append(f'\n{rest} more in the JSON.')
+        lines.append(f'\n{rest} more flagged towns in the full report (JSON artifact of this run).')
     if s.get('cleared_since_last'):
         lines.append('\nNo longer flagged: ' + ', '.join(s['cleared_since_last']))
     return '\n'.join(lines) + '\n'

@@ -56,7 +56,7 @@ jobs:
           cp scripts/audit/count-reality-check.py /tmp/base/scripts/audit/
           [ -f /tmp/base/data/hna/lehd/place-resident-workers.json ] || cp data/hna/lehd/place-resident-workers.json /tmp/base/data/hna/lehd/
           python3 /tmp/base/scripts/audit/count-reality-check.py --out /tmp/rc-base.json > /dev/null
-          python3 scripts/audit/count-reality-check.py --compare /tmp/rc-base.json --out /tmp/rc-head.json --md /tmp/rc.md > /dev/null
+          python3 scripts/audit/count-reality-check.py --compare /tmp/rc-base.json --out /tmp/rc-head.json --md /tmp/rc.md
 
       - name: Comment on the PR (one comment, updated)
         if: github.event_name == 'pull_request'
@@ -66,8 +66,9 @@ jobs:
           script: |
             const fs = require('fs');
             const marker = '<!-- count-reality-check -->';
+            const run = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
             const body = marker + '\n' + fs.readFileSync('/tmp/rc.md', 'utf8') +
-              '\n_Advisory: this does not block the merge. Script: `scripts/audit/count-reality-check.py`; full list in the run log._';
+              `\n_Advisory: this does not block the merge. Full report: the \`count-reality-check\` artifact of [this run](${run}). Script: \`scripts/audit/count-reality-check.py\`._`;
             const { owner, repo } = context.repo;
             const issue_number = context.payload.pull_request.number;
             const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number, per_page: 100 });
@@ -100,8 +101,18 @@ jobs:
             const now = Object.fromEntries(res.towns.filter(t => t.flag).map(t => [t.geoid, t.gap_homes]));
             const run = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
             const body = fs.readFileSync('/tmp/rc.md', 'utf8') +
-              `\nUpdated ${new Date().toISOString().slice(0, 10)} by [this run](${run}). Advisory: nothing here blocks a merge or changes a figure.` +
+              `\nUpdated ${new Date().toISOString().slice(0, 10)} by [this run](${run}); full report in its \`count-reality-check\` artifact. Advisory: nothing here blocks a merge or changes a figure.` +
               `\n\n<!-- rc-prev ${JSON.stringify(now)} -->`;
             const title = `Count reality check: ${res.summary.towns_flagged} of ${res.summary.towns_tested} towns to check before quoting`;
             if (issue) await github.rest.issues.update({ owner, repo, issue_number: issue.number, title, body });
             else await github.rest.issues.create({ owner, repo, title, body, labels: [label] });
+
+      - name: Keep the full report (every flagged town, funded homes, county pace)
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: count-reality-check
+          path: |
+            /tmp/rc-head.json
+            /tmp/rc.md
+          retention-days: 30

@@ -10,7 +10,9 @@
    2019,
    2024
   ],
-  "generated_at": "2026-12-28T13:11:40Z",
+  "years_missing": [],
+  "years_missing_reason": null,
+  "generated_at": "2026-12-28T13:19:13Z",
   "generator": "scripts/hna/build_place_resident_workers.py",
   "note": "A town not in a year has 0 resident workers that year only if the year was read; a year not read is null."
  },
@@ -956,10 +958,10 @@
   "0807420": {
    "name": "Blue Sky CDP",
    "workers": {
+    "2010": 0,
     "2015": 14,
     "2019": 14,
-    "2024": 32,
-    "2010": 0
+    "2024": 32
    }
   },
   "0807455": {
@@ -2135,9 +2137,9 @@
   "0828830": {
    "name": "Fulford CDP",
    "workers": {
+    "2010": 0,
     "2015": 1,
     "2019": 3,
-    "2010": 0,
     "2024": 0
    }
   },
@@ -3431,10 +3433,10 @@
   "0853945": {
    "name": "Norrie CDP",
    "workers": {
+    "2010": 0,
     "2015": 4,
     "2019": 3,
-    "2024": 5,
-    "2010": 0
+    "2024": 5
    }
   },
   "0854330": {
