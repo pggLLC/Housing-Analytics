@@ -738,7 +738,7 @@
       provider: 'Census LEHD',
       url: 'https://lehd.ces.census.gov/',
       localFile: 'data/hna/lehd/',
-      lastUpdated: '2026-12-26',
+      lastUpdated: '2026-12-28',
       updateFrequency: 'Annual',
       maxAgeDays: 400,
       geoUnit: 'County',
@@ -1294,7 +1294,7 @@
       maxAgeDays: 30,
       geoUnit: 'N/A',
       coverage: 'All data files',
-      features: 2026,
+      features: 2027,
       description: 'Auto-generated manifest listing all data files with feature counts and timestamps.',
       tags: ['manifest', 'system', 'metadata'],
       apiEndpoint: null

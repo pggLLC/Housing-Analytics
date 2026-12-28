@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generated_at": "2026-12-28T15:00:43.911Z",
+    "generated_at": "2026-12-28T15:36:06.111Z",
     "root": "data/",
-    "file_count": 2040,
-    "total_size_bytes": 252998737,
+    "file_count": 2041,
+    "total_size_bytes": 253074469,
     "kinds": {
-      "json": 1991,
+      "json": 1992,
       "geojson": 35,
       "csv": 14
     }
@@ -723,7 +723,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-28T15:00:39.982Z",
+      "mtime": "2026-12-28T15:36:01.716Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -21216,6 +21216,22 @@
       ]
     },
     {
+      "path": "hna/lehd/place-resident-workers.json",
+      "kind": "json",
+      "size_bytes": 75732,
+      "mtime": "2026-12-28T15:35:12.095Z",
+      "shape": "object",
+      "keys": [
+        "meta",
+        "counties",
+        "places"
+      ],
+      "key_count": 3,
+      "primary_array_key": null,
+      "primary_array_length": null,
+      "primary_array_first_keys": null
+    },
+    {
       "path": "hna/lihtc/08001.json",
       "kind": "json",
       "size_bytes": 76332,
@@ -39876,7 +39892,7 @@
       "path": "paper/figures.json",
       "kind": "json",
       "size_bytes": 16275,
-      "mtime": "2026-12-28T15:00:41.642Z",
+      "mtime": "2026-12-28T15:36:03.713Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39900,7 +39916,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-28T15:00:41.270Z",
+      "mtime": "2026-12-28T15:36:03.221Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",

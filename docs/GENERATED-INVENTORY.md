@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-28T15:00:12.007Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-28T15:35:27.612Z. Do not edit by hand.
 
 ---
 
@@ -99,7 +99,7 @@
 
 ## Data Files (`data/**/*.json`)
 
-1992 JSON files found.
+1993 JSON files found.
 
 | File | Size | Valid JSON | Notes |
 |------|------|-----------|-------|
@@ -1039,6 +1039,7 @@
 | `data/hna/lehd/08121.json` | 2.4 KB | ✅ | — |
 | `data/hna/lehd/08123.json` | 2.7 KB | ✅ | — |
 | `data/hna/lehd/08125.json` | 2.6 KB | ✅ | — |
+| `data/hna/lehd/place-resident-workers.json` | 74.0 KB | ✅ | — |
 | `data/hna/lihtc/08001.json` | 74.5 KB | ✅ | 72 features |
 | `data/hna/lihtc/08003.json` | 7.4 KB | ✅ | 7 features |
 | `data/hna/lihtc/08005.json` | 72.6 KB | ✅ | 69 features |
@@ -2100,7 +2101,7 @@
 
 ## Test Files
 
-839 test files found.
+840 test files found.
 
 | File | Size |
 |------|------|
@@ -2202,6 +2203,7 @@
 | `test/contrast-audit-settle.test.mjs` | 9.2 KB |
 | `test/contrast-audit-summary.test.js` | 8.3 KB |
 | `test/cost-per-sf-absence.test.js` | 7.0 KB |
+| `test/count-reality-check.test.py` | 6.0 KB |
 | `test/county-demographics-contract.test.js` | 23.3 KB |
 | `test/county-from-coords.test.js` | 6.2 KB |
 | `test/county-housing-indicators-sourced.test.mjs` | 12.9 KB |
@@ -2948,7 +2950,7 @@
 
 ## GitHub Actions Workflows
 
-88 workflow files found.
+89 workflow files found.
 
 | File | Size |
 |------|------|
@@ -2974,6 +2976,7 @@
 | `.github/workflows/coho-election-reminders.yml` | 1.6 KB |
 | `.github/workflows/console-error-audit.yml` | 7.7 KB |
 | `.github/workflows/contrast-audit.yml` | 13.6 KB |
+| `.github/workflows/count-reality-check.yml` | 6.2 KB |
 | `.github/workflows/coverage-audit-nightly.yml` | 2.6 KB |
 | `.github/workflows/create-phase3-sub-issues.yml` | 21.8 KB |
 | `.github/workflows/daily-audit-system.yml` | 10.0 KB |
