@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-09",
+  "updated": "2026-12-28",
   "source_url": "https://cdola.colorado.gov/commitment-filings",
   "sources": {
     "cycle1_filings": {
@@ -9,14 +9,15 @@
     "fast_track": {
       "page": "https://cdola.colorado.gov/prop123fasttrack",
       "sheet": "https://docs.google.com/spreadsheets/d/1MNi6SG8rNaXxVojOAYOMhcz2SmrUCjrjdEhJqgYCSG8",
-      "sheet_last_updated": "2026-11-06"
+      "sheet_last_updated": "2026-12-22"
     },
     "fully_compliant": {
       "page": "https://cdola.colorado.gov/fully-compliant-jurisdictions-under-proposition-123",
       "sheet": "https://docs.google.com/spreadsheets/d/1OuAIp8mpoR7GNW0kDWb1Ubl5iuRQLJkfvDkW0OQh-Ug"
     },
     "next_cycle_filings": {
-      "page": "https://cdola.colorado.gov/commitment-filings"
+      "page": "https://cdola.colorado.gov/commitment-filings",
+      "begins_and_length": "carried from earlier builds: the page had no second-cycle table at this build"
     },
     "next_cycle_status": {
       "page": "https://cdola.colorado.gov/fully-compliant-jurisdictions-under-proposition-123",
@@ -25,29 +26,37 @@
   },
   "note": "Local government Proposition 123 affordable housing commitments, joined from DOLA's own lists: first-cycle (2024-2026) commitment filings, verified expedited review (\"fast track\") policies, jurisdictions verified as meeting every statutory requirement, and second-cycle (2027-2029) commitments filed so far in 2026. Built by scripts/policy/build_prop123_jurisdictions.py. HB26-1313 (signed and effective 2026-05-26 under its safety clause) replaces the 3% annual-growth eligibility requirement with permit-and-job-growth targets beginning the 3-year cycle on 2027-01-01; the required_commitment values below describe the current cycle.",
   "total_projected_units": 22988,
-  "fast_track_count": 156,
+  "fast_track_count": 181,
   "fast_track_without_cycle1_commitment": [
+    {
+      "name": "Town of Coal Creek",
+      "fast_track_adopted": "2026-12-14"
+    },
     {
       "name": "Town of Moffat",
       "fast_track_adopted": "2026-09-15"
+    },
+    {
+      "name": "City of Northglenn",
+      "fast_track_adopted": "2026-09-28"
     },
     {
       "name": "Town of Stratton",
       "fast_track_adopted": "2026-08-12"
     }
   ],
-  "commitment_met_count": 78,
+  "commitment_met_count": 135,
   "next_cycle": {
     "cycle": "2027-2029",
     "filing_deadline": "2026-11-01",
-    "filed_count": 156,
+    "filed_count": 155,
     "status_counts": {
-      "Approved": 72,
-      "Contingent Approval": 75,
-      "Pending": 9
+      "Approved": 138,
+      "Contingent Approval": 17,
+      "Pending": 0
     },
-    "unit_goal_total": 12149,
-    "unit_goal_unstated": 11,
+    "unit_goal_total": 13078,
+    "unit_goal_unstated": 2,
     "filings": [
       {
         "name": "Adams County",
@@ -60,7 +69,7 @@
       {
         "name": "Alamosa County",
         "submitted": "2026-10-28",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 10
@@ -68,7 +77,7 @@
       {
         "name": "Arapahoe County",
         "submitted": "2026-10-13",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 231
@@ -84,7 +93,7 @@
       {
         "name": "Boulder County",
         "submitted": "2026-10-23",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 22
@@ -100,10 +109,10 @@
       {
         "name": "City and County of Broomfield",
         "submitted": "2026-10-12",
-        "status": "Pending",
+        "status": "Approved",
         "begins": null,
         "length": null,
-        "unit_goal": null
+        "unit_goal": 306
       },
       {
         "name": "City and County of Denver",
@@ -124,7 +133,7 @@
       {
         "name": "City of Arvada",
         "submitted": "2026-10-27",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 284
@@ -140,7 +149,7 @@
       {
         "name": "City of Boulder",
         "submitted": "2026-10-09",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 118
@@ -164,7 +173,7 @@
       {
         "name": "City of Castle Pines",
         "submitted": "2026-10-23",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 68
@@ -196,7 +205,7 @@
       {
         "name": "City of Commerce City",
         "submitted": "2026-10-26",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 298
@@ -212,7 +221,7 @@
       {
         "name": "City of Craig",
         "submitted": "2026-10-20",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 8
@@ -244,7 +253,7 @@
       {
         "name": "City of Edgewater",
         "submitted": "2026-10-15",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 3
@@ -252,7 +261,7 @@
       {
         "name": "City of Englewood",
         "submitted": "2026-10-23",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 113
@@ -260,7 +269,7 @@
       {
         "name": "City of Firestone",
         "submitted": "2026-10-21",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 98
@@ -276,7 +285,7 @@
       {
         "name": "City of Fort Collins",
         "submitted": "2026-10-02",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 272
@@ -284,7 +293,7 @@
       {
         "name": "City of Fort Lupton",
         "submitted": "2026-10-23",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 96
@@ -292,15 +301,15 @@
       {
         "name": "City of Fort Morgan",
         "submitted": "2026-11-01",
-        "status": "Pending",
+        "status": "Approved",
         "begins": null,
         "length": null,
-        "unit_goal": null
+        "unit_goal": 37
       },
       {
         "name": "City of Fruita",
         "submitted": "2026-10-21",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 45
@@ -308,10 +317,10 @@
       {
         "name": "City of Glenwood Springs",
         "submitted": "2026-10-28",
-        "status": "Pending",
+        "status": "Approved",
         "begins": null,
         "length": null,
-        "unit_goal": null
+        "unit_goal": 64
       },
       {
         "name": "City of Golden",
@@ -332,7 +341,7 @@
       {
         "name": "City of Greeley",
         "submitted": "2026-10-09",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 249
@@ -340,7 +349,7 @@
       {
         "name": "City of Gunnison",
         "submitted": "2026-10-22",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 15
@@ -388,7 +397,7 @@
       {
         "name": "City of Littleton",
         "submitted": "2026-10-28",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 258
@@ -396,7 +405,7 @@
       {
         "name": "City of Lone Tree",
         "submitted": "2026-10-21",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 108
@@ -428,7 +437,7 @@
       {
         "name": "City of Monte Vista",
         "submitted": "2026-10-22",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 5
@@ -444,7 +453,7 @@
       {
         "name": "City of Northglenn",
         "submitted": "2026-10-30",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 88
@@ -468,7 +477,7 @@
       {
         "name": "City of Rifle",
         "submitted": "2026-10-30",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 34
@@ -484,7 +493,7 @@
       {
         "name": "City of Salida",
         "submitted": "2026-09-18",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 42
@@ -508,7 +517,7 @@
       {
         "name": "City of Sterling",
         "submitted": "2026-10-30",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 3
@@ -540,7 +549,7 @@
       {
         "name": "City of Westminster",
         "submitted": "2026-10-27",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 81
@@ -548,7 +557,7 @@
       {
         "name": "City of Wheat Ridge",
         "submitted": "2026-10-22",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 112
@@ -556,7 +565,7 @@
       {
         "name": "City of Wray",
         "submitted": "2026-10-28",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 5
@@ -572,7 +581,7 @@
       {
         "name": "Delta County",
         "submitted": "2026-10-27",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 29
@@ -580,7 +589,7 @@
       {
         "name": "Douglas County",
         "submitted": "2026-10-22",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 409
@@ -604,7 +613,7 @@
       {
         "name": "Hinsdale County",
         "submitted": "2026-10-29",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 3
@@ -612,7 +621,7 @@
       {
         "name": "Jefferson County",
         "submitted": "2026-07-28",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 219
@@ -628,7 +637,7 @@
       {
         "name": "Lake County",
         "submitted": "2026-10-12",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 20
@@ -652,7 +661,7 @@
       {
         "name": "Mineral County",
         "submitted": "2026-10-30",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 4
@@ -684,7 +693,7 @@
       {
         "name": "Pueblo County",
         "submitted": "2026-10-28",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 69
@@ -692,23 +701,23 @@
       {
         "name": "Saguache County",
         "submitted": "2026-10-21",
-        "status": "Pending",
+        "status": "Approved",
         "begins": null,
         "length": null,
-        "unit_goal": null
+        "unit_goal": 32
       },
       {
         "name": "San Miguel County",
         "submitted": "2026-10-28",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 8
       },
       {
-        "name": "Southern Ute Tribe",
+        "name": "Southern Ute Indian Tribe",
         "submitted": null,
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": null
@@ -716,7 +725,7 @@
       {
         "name": "Summit County",
         "submitted": "2026-09-01",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 49
@@ -724,10 +733,10 @@
       {
         "name": "Town of Avon",
         "submitted": "2026-10-22",
-        "status": "Pending",
+        "status": "Approved",
         "begins": null,
         "length": null,
-        "unit_goal": null
+        "unit_goal": 43
       },
       {
         "name": "Town of Basalt",
@@ -788,7 +797,7 @@
       {
         "name": "Town of Center",
         "submitted": "2026-10-30",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 3
@@ -796,7 +805,7 @@
       {
         "name": "Town of Coal Creek",
         "submitted": "2026-10-28",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 3
@@ -820,7 +829,7 @@
       {
         "name": "Town of Dolores",
         "submitted": "2026-10-27",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 3
@@ -828,15 +837,15 @@
       {
         "name": "Town of Eagle",
         "submitted": "2026-10-31",
-        "status": "Pending",
+        "status": "Approved",
         "begins": null,
         "length": null,
-        "unit_goal": null
+        "unit_goal": 54
       },
       {
         "name": "Town of Eaton",
         "submitted": "2026-10-30",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 3
@@ -868,7 +877,7 @@
       {
         "name": "Town of Fraser",
         "submitted": "2026-10-30",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 14
@@ -884,7 +893,7 @@
       {
         "name": "Town of Georgetown",
         "submitted": "2026-10-27",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 5
@@ -900,7 +909,7 @@
       {
         "name": "Town of Granby",
         "submitted": "2026-10-28",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 27
@@ -924,7 +933,7 @@
       {
         "name": "Town of Holyoke",
         "submitted": "2026-10-22",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 3
@@ -932,7 +941,7 @@
       {
         "name": "Town of Keystone",
         "submitted": "2026-10-30",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 15
@@ -948,7 +957,7 @@
       {
         "name": "Town of Kit Carson",
         "submitted": "2026-10-26",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 3
@@ -956,7 +965,7 @@
       {
         "name": "Town of Lake City",
         "submitted": "2026-10-21",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 3
@@ -972,7 +981,7 @@
       {
         "name": "Town of Louisville",
         "submitted": "2026-10-23",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 3
@@ -995,16 +1004,16 @@
       },
       {
         "name": "Town of Mancos",
-        "submitted": null,
-        "status": "Pending",
+        "submitted": "2026-11-01",
+        "status": "Approved",
         "begins": null,
         "length": null,
-        "unit_goal": null
+        "unit_goal": 3
       },
       {
         "name": "Town of Meeker",
         "submitted": "2026-10-21",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 3
@@ -1060,7 +1069,7 @@
       {
         "name": "Town of Norwood",
         "submitted": "2026-10-30",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 3
@@ -1092,10 +1101,10 @@
       {
         "name": "Town of Palisade",
         "submitted": "2026-10-26",
-        "status": "Pending",
+        "status": "Approved",
         "begins": null,
         "length": null,
-        "unit_goal": null
+        "unit_goal": 3
       },
       {
         "name": "Town of Parachute",
@@ -1108,10 +1117,10 @@
       {
         "name": "Town of Parker",
         "submitted": "2026-10-27",
-        "status": "Pending",
+        "status": "Approved",
         "begins": null,
         "length": null,
-        "unit_goal": null
+        "unit_goal": 411
       },
       {
         "name": "Town of Platteville",
@@ -1132,7 +1141,7 @@
       {
         "name": "Town of Red Cliff",
         "submitted": "2026-10-30",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 3
@@ -1140,7 +1149,7 @@
       {
         "name": "Town of Rico",
         "submitted": "2026-10-30",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 3
@@ -1156,7 +1165,7 @@
       {
         "name": "Town of San Luis",
         "submitted": "2026-10-27",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 3
@@ -1180,10 +1189,10 @@
       {
         "name": "Town of Silverthorne",
         "submitted": "2026-10-29",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
-        "unit_goal": 49
+        "unit_goal": 29
       },
       {
         "name": "Town of Silverton",
@@ -1228,7 +1237,7 @@
       {
         "name": "Town of Vail",
         "submitted": "2026-10-27",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 12
@@ -1260,7 +1269,7 @@
       {
         "name": "Town of Windsor",
         "submitted": "2026-10-27",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 254
@@ -1276,7 +1285,7 @@
       {
         "name": "Ute Mountain Ute Tribe",
         "submitted": null,
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": null
@@ -1288,14 +1297,17 @@
         "begins": null,
         "length": null,
         "unit_goal": 3
-      },
+      }
+    ],
+    "dropped_from_status_sheet": [
       {
         "name": "Yuma County",
+        "last_status": "Contingent Approval",
         "submitted": "2026-10-29",
-        "status": "Contingent Approval",
-        "begins": null,
-        "length": null,
-        "unit_goal": 4
+        "unit_goal": 4,
+        "last_listed_build": "2026-11-09",
+        "missing_since_build": "2026-12-28",
+        "note": "On DOLA's status sheet at the last build, not on it now. DOLA gives no reason; confirm with DOLA before calling it withdrawn or rejected."
       }
     ]
   },
@@ -1333,16 +1345,20 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 141,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-10-03",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
-      "fast_track": false,
-      "fast_track_adopted": null,
-      "fast_track_instrument": null,
-      "compliance_verified": null,
+      "fast_track": true,
+      "fast_track_adopted": "2026-12-08",
+      "fast_track_instrument": "Resolution No. 26-302",
+      "compliance_verified": {
+        "expedited_review": "2026-12-22",
+        "unit_commitment": "2026-07-16",
+        "required_units_met": 141
+      },
       "next_cycle": {
         "submitted": "2026-10-13",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 231
@@ -1413,16 +1429,20 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 125,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-06-26",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
-      "fast_track": false,
-      "fast_track_adopted": null,
-      "fast_track_instrument": null,
-      "compliance_verified": null,
+      "fast_track": true,
+      "fast_track_adopted": "2026-10-13",
+      "fast_track_instrument": "Resolution 2026-068",
+      "compliance_verified": {
+        "expedited_review": "2026-11-12",
+        "unit_commitment": "2026-09-01",
+        "required_units_met": 125
+      },
       "next_cycle": {
         "submitted": "2026-10-23",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 22
@@ -1461,19 +1481,23 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 166,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-08-18",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
-      "fast_track": false,
-      "fast_track_adopted": null,
-      "fast_track_instrument": null,
-      "compliance_verified": null,
+      "fast_track": true,
+      "fast_track_adopted": "2026-12-10",
+      "fast_track_instrument": "Ordinance No. 2315",
+      "compliance_verified": {
+        "expedited_review": "2026-12-18",
+        "unit_commitment": "2026-09-15",
+        "required_units_met": 166
+      },
       "next_cycle": {
         "submitted": "2026-10-12",
-        "status": "Pending",
+        "status": "Approved",
         "begins": null,
         "length": null,
-        "unit_goal": null
+        "unit_goal": 306
       }
     },
     {
@@ -1567,16 +1591,20 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 43,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-10-30",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
-      "fast_track": false,
-      "fast_track_adopted": null,
-      "fast_track_instrument": null,
-      "compliance_verified": null,
+      "fast_track": true,
+      "fast_track_adopted": "2026-11-17",
+      "fast_track_instrument": "Resolution No. 2026-R-37",
+      "compliance_verified": {
+        "expedited_review": "2026-12-03",
+        "unit_commitment": "2026-09-02",
+        "required_units_met": 43
+      },
       "next_cycle": {
         "submitted": "2026-10-27",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 29
@@ -1605,16 +1633,20 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 434,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-10-17",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
       "fast_track": true,
       "fast_track_adopted": "2026-06-09",
       "fast_track_instrument": "Resolution R-026-041",
-      "compliance_verified": null,
+      "compliance_verified": {
+        "expedited_review": "2026-06-15",
+        "unit_commitment": "2026-12-03",
+        "required_units_met": 434
+      },
       "next_cycle": {
         "submitted": "2026-10-22",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 409
@@ -1723,16 +1755,20 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 2,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-11-01",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
       "fast_track": true,
       "fast_track_adopted": "2025-12-10",
       "fast_track_instrument": "Resolution, Series 2025",
-      "compliance_verified": null,
+      "compliance_verified": {
+        "expedited_review": "2025-12-12",
+        "unit_commitment": "2026-12-16",
+        "required_units_met": 2
+      },
       "next_cycle": {
         "submitted": "2026-10-29",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 3
@@ -1774,7 +1810,7 @@
       },
       "next_cycle": {
         "submitted": "2026-07-28",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 219
@@ -1842,7 +1878,7 @@
       },
       "next_cycle": {
         "submitted": "2026-10-12",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 20
@@ -1923,16 +1959,20 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 1,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-09-12",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
-      "fast_track": false,
-      "fast_track_adopted": null,
-      "fast_track_instrument": null,
-      "compliance_verified": null,
+      "fast_track": true,
+      "fast_track_adopted": "2026-12-09",
+      "fast_track_instrument": "Resolution No. 2026-10",
+      "compliance_verified": {
+        "expedited_review": "2026-12-11",
+        "unit_commitment": "2026-12-10",
+        "required_units_met": 1
+      },
       "next_cycle": {
         "submitted": "2026-10-30",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 4
@@ -1964,9 +2004,9 @@
       "status": "Committed",
       "filing_date": "2023-10-09",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
-      "fast_track": false,
-      "fast_track_adopted": null,
-      "fast_track_instrument": null,
+      "fast_track": true,
+      "fast_track_adopted": "2026-11-18",
+      "fast_track_instrument": "Resolution No. 45-2026",
       "compliance_verified": null,
       "next_cycle": {
         "submitted": "2026-10-13",
@@ -2079,16 +2119,20 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 190,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-10-06",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
       "fast_track": true,
       "fast_track_adopted": "2025-09-11",
       "fast_track_instrument": "Resolution No. 25-204",
-      "compliance_verified": null,
+      "compliance_verified": {
+        "expedited_review": "2025-09-19",
+        "unit_commitment": "2026-12-22",
+        "required_units_met": 124
+      },
       "next_cycle": {
         "submitted": "2026-10-28",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 69
@@ -2117,19 +2161,23 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 2,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-07-27",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
       "fast_track": true,
       "fast_track_adopted": "2024-04-02",
       "fast_track_instrument": "Resolution LU-24",
-      "compliance_verified": null,
+      "compliance_verified": {
+        "expedited_review": "2025-12-12",
+        "unit_commitment": "2026-12-03",
+        "required_units_met": 2
+      },
       "next_cycle": {
         "submitted": "2026-10-21",
-        "status": "Pending",
+        "status": "Approved",
         "begins": null,
         "length": null,
-        "unit_goal": null
+        "unit_goal": 32
       }
     },
     {
@@ -2139,16 +2187,20 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 11,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-10-27",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
       "fast_track": true,
       "fast_track_adopted": "2026-06-03",
       "fast_track_instrument": "Resolution No. 2026-22",
-      "compliance_verified": null,
+      "compliance_verified": {
+        "expedited_review": "2026-06-15",
+        "unit_commitment": "2026-12-16",
+        "required_units_met": 11
+      },
       "next_cycle": {
         "submitted": "2026-10-28",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 8
@@ -2177,16 +2229,20 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 59,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-08-07",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
-      "fast_track": false,
-      "fast_track_adopted": null,
-      "fast_track_instrument": null,
-      "compliance_verified": null,
+      "fast_track": true,
+      "fast_track_adopted": "2026-11-24",
+      "fast_track_instrument": "Resolution No. 2026-91",
+      "compliance_verified": {
+        "expedited_review": "2026-12-09",
+        "unit_commitment": "2026-04-17",
+        "required_units_met": 59
+      },
       "next_cycle": {
         "submitted": "2026-09-01",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 49
@@ -2244,13 +2300,7 @@
       "fast_track_adopted": "2025-11-25",
       "fast_track_instrument": "Resolution 11-25-25D",
       "compliance_verified": null,
-      "next_cycle": {
-        "submitted": "2026-10-29",
-        "status": "Contingent Approval",
-        "begins": null,
-        "length": null,
-        "unit_goal": 4
-      }
+      "next_cycle": null
     },
     {
       "name": "City of Alamosa",
@@ -2263,8 +2313,8 @@
       "filing_date": "2023-09-08",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
       "fast_track": true,
-      "fast_track_adopted": "2025-11-05",
-      "fast_track_instrument": "Ordinance No. 23-2025",
+      "fast_track_adopted": "2026-12-09",
+      "fast_track_instrument": "Ordinance No. 2026-G-12",
       "compliance_verified": null,
       "next_cycle": {
         "submitted": "2026-10-29",
@@ -2281,16 +2331,20 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 417,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-07-14",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
-      "fast_track": false,
-      "fast_track_adopted": null,
-      "fast_track_instrument": null,
-      "compliance_verified": null,
+      "fast_track": true,
+      "fast_track_adopted": "2026-10-06",
+      "fast_track_instrument": "Ordinance 4944",
+      "compliance_verified": {
+        "expedited_review": "2026-12-18",
+        "unit_commitment": "2026-02-05",
+        "required_units_met": 417
+      },
       "next_cycle": {
         "submitted": "2026-10-27",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 284
@@ -2345,16 +2399,20 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 655,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-06-27",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
-      "fast_track": false,
-      "fast_track_adopted": null,
-      "fast_track_instrument": null,
-      "compliance_verified": null,
+      "fast_track": true,
+      "fast_track_adopted": "2026-11-19",
+      "fast_track_instrument": "Ordinance 8781",
+      "compliance_verified": {
+        "expedited_review": "2026-12-11",
+        "unit_commitment": "2026-10-29",
+        "required_units_met": 605
+      },
       "next_cycle": {
         "submitted": "2026-10-09",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 118
@@ -2431,16 +2489,20 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 19,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-10-23",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
       "fast_track": true,
       "fast_track_adopted": "2026-10-13",
       "fast_track_instrument": "Resolution No. 26-63",
-      "compliance_verified": null,
+      "compliance_verified": {
+        "expedited_review": "2026-11-05",
+        "unit_commitment": "2026-12-14",
+        "required_units_met": 19
+      },
       "next_cycle": {
         "submitted": "2026-10-23",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 68
@@ -2527,16 +2589,20 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 194,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-10-04",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
       "fast_track": true,
       "fast_track_adopted": "2026-06-15",
       "fast_track_instrument": "Resolution 2026-080",
-      "compliance_verified": null,
+      "compliance_verified": {
+        "expedited_review": "2026-06-25",
+        "unit_commitment": "2026-11-17",
+        "required_units_met": 194
+      },
       "next_cycle": {
         "submitted": "2026-10-26",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 298
@@ -2575,16 +2641,20 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 116,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-07-20",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
       "fast_track": true,
       "fast_track_adopted": "2026-01-27",
       "fast_track_instrument": "Resolution No. 4 (2026)",
-      "compliance_verified": null,
+      "compliance_verified": {
+        "expedited_review": "2026-02-27",
+        "unit_commitment": "2026-11-16",
+        "required_units_met": 3
+      },
       "next_cycle": {
         "submitted": "2026-10-20",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 8
@@ -2704,7 +2774,7 @@
       },
       "next_cycle": {
         "submitted": "2026-10-15",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 3
@@ -2717,16 +2787,20 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 170,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-08-16",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
       "fast_track": true,
       "fast_track_adopted": "2026-05-01",
       "fast_track_instrument": "Englewood Proposition 123 Expedited Review Policy Memo",
-      "compliance_verified": null,
+      "compliance_verified": {
+        "expedited_review": "2026-05-22",
+        "unit_commitment": "2026-11-17",
+        "required_units_met": 170
+      },
       "next_cycle": {
         "submitted": "2026-10-23",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 113
@@ -2739,16 +2813,20 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 20,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-10-26",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
-      "fast_track": false,
-      "fast_track_adopted": null,
-      "fast_track_instrument": null,
-      "compliance_verified": null,
+      "fast_track": true,
+      "fast_track_adopted": "2026-12-09",
+      "fast_track_instrument": "Resolution 26-60",
+      "compliance_verified": {
+        "expedited_review": "2026-12-18",
+        "unit_commitment": "2026-10-21",
+        "required_units_met": 20
+      },
       "next_cycle": {
         "submitted": "2026-10-21",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 98
@@ -2787,16 +2865,20 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 555,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-06-12",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
-      "fast_track": false,
-      "fast_track_adopted": null,
-      "fast_track_instrument": null,
-      "compliance_verified": null,
+      "fast_track": true,
+      "fast_track_adopted": "2026-11-03",
+      "fast_track_instrument": "Ordinance 142-2026",
+      "compliance_verified": {
+        "expedited_review": "2026-11-20",
+        "unit_commitment": "2026-09-23",
+        "required_units_met": 555
+      },
       "next_cycle": {
         "submitted": "2026-10-02",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 272
@@ -2809,16 +2891,20 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 77,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-10-03",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
       "fast_track": true,
       "fast_track_adopted": "2025-12-02",
       "fast_track_instrument": "Resolution No. 2025R060",
-      "compliance_verified": null,
+      "compliance_verified": {
+        "expedited_review": "2025-12-19",
+        "unit_commitment": "2026-12-17",
+        "required_units_met": 77
+      },
       "next_cycle": {
         "submitted": "2026-10-23",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 96
@@ -2831,19 +2917,23 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 104,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-10-27",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
       "fast_track": true,
       "fast_track_adopted": "2025-11-04",
       "fast_track_instrument": "Resolution No. 2025-11-01",
-      "compliance_verified": null,
+      "compliance_verified": {
+        "expedited_review": "2025-12-12",
+        "unit_commitment": "2026-11-18",
+        "required_units_met": 104
+      },
       "next_cycle": {
         "submitted": "2026-11-01",
-        "status": "Pending",
+        "status": "Approved",
         "begins": null,
         "length": null,
-        "unit_goal": null
+        "unit_goal": 37
       }
     },
     {
@@ -2853,16 +2943,20 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 108,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-07-18",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
-      "fast_track": false,
-      "fast_track_adopted": null,
-      "fast_track_instrument": null,
-      "compliance_verified": null,
+      "fast_track": true,
+      "fast_track_adopted": "2026-12-01",
+      "fast_track_instrument": "Resolution 2026-42",
+      "compliance_verified": {
+        "expedited_review": "2026-12-03",
+        "unit_commitment": "2026-08-21",
+        "required_units_met": 108
+      },
       "next_cycle": {
         "submitted": "2026-10-21",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 45
@@ -2888,10 +2982,10 @@
       },
       "next_cycle": {
         "submitted": "2026-10-28",
-        "status": "Pending",
+        "status": "Approved",
         "begins": null,
         "length": null,
-        "unit_goal": null
+        "unit_goal": 64
       }
     },
     {
@@ -2953,16 +3047,20 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 629,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-10-19",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
       "fast_track": true,
       "fast_track_adopted": "2025-12-16",
       "fast_track_instrument": "Ordinance No. 38, 2025",
-      "compliance_verified": null,
+      "compliance_verified": {
+        "expedited_review": "2025-12-31",
+        "unit_commitment": "2026-12-08",
+        "required_units_met": 629
+      },
       "next_cycle": {
         "submitted": "2026-10-09",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 249
@@ -2975,16 +3073,20 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 67,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-10-05",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
       "fast_track": true,
       "fast_track_adopted": "2025-12-09",
       "fast_track_instrument": "Resolution No. 23, Series of 2025",
-      "compliance_verified": null,
+      "compliance_verified": {
+        "expedited_review": "2025-12-22",
+        "unit_commitment": "2026-12-04",
+        "required_units_met": 67
+      },
       "next_cycle": {
         "submitted": "2026-10-22",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 15
@@ -3159,16 +3261,20 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 159,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-09-01",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
-      "fast_track": false,
-      "fast_track_adopted": null,
-      "fast_track_instrument": null,
-      "compliance_verified": null,
+      "fast_track": true,
+      "fast_track_adopted": "2026-12-31",
+      "fast_track_instrument": "Proposition 123 Expedited Review Policy",
+      "compliance_verified": {
+        "expedited_review": "2026-12-18",
+        "unit_commitment": "2026-10-17",
+        "required_units_met": 159
+      },
       "next_cycle": {
         "submitted": "2026-10-28",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 258
@@ -3181,16 +3287,20 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 66,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-08-16",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
-      "fast_track": false,
-      "fast_track_adopted": null,
-      "fast_track_instrument": null,
-      "compliance_verified": null,
+      "fast_track": true,
+      "fast_track_adopted": "2026-10-06",
+      "fast_track_instrument": "Resolution No. 26-43",
+      "compliance_verified": {
+        "expedited_review": "2026-12-03",
+        "unit_commitment": "2026-12-09",
+        "required_units_met": 66
+      },
       "next_cycle": {
         "submitted": "2026-10-21",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 108
@@ -3277,16 +3387,20 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 48,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-08-08",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
       "fast_track": true,
       "fast_track_adopted": "2025-04-17",
       "fast_track_instrument": "Resolution 2025-08",
-      "compliance_verified": null,
+      "compliance_verified": {
+        "expedited_review": "2025-11-26",
+        "unit_commitment": "2026-12-17",
+        "required_units_met": 48
+      },
       "next_cycle": {
         "submitted": "2026-10-22",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 5
@@ -3377,16 +3491,20 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 65,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-09-12",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
       "fast_track": true,
       "fast_track_adopted": "2025-11-19",
       "fast_track_instrument": "Ordinance No. 11-2025",
-      "compliance_verified": null,
+      "compliance_verified": {
+        "expedited_review": "2025-12-12",
+        "unit_commitment": "2026-12-23",
+        "required_units_met": 65
+      },
       "next_cycle": {
         "submitted": "2026-10-30",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 34
@@ -3421,16 +3539,20 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 32,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-05-11",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
       "fast_track": true,
       "fast_track_adopted": "2025-10-07",
       "fast_track_instrument": "Ordinance 2025-17",
-      "compliance_verified": null,
+      "compliance_verified": {
+        "expedited_review": "2025-10-24",
+        "unit_commitment": "2026-11-16",
+        "required_units_met": 32
+      },
       "next_cycle": {
         "submitted": "2026-09-18",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 42
@@ -3511,16 +3633,20 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 125,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-10-31",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
       "fast_track": true,
       "fast_track_adopted": "2024-12-10",
       "fast_track_instrument": "Resolution No. 12-1-24",
-      "compliance_verified": null,
+      "compliance_verified": {
+        "expedited_review": "2026-02-13",
+        "unit_commitment": "2026-11-13",
+        "required_units_met": 8
+      },
       "next_cycle": {
         "submitted": "2026-10-30",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 3
@@ -3627,16 +3753,20 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 271,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-07-13",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
-      "fast_track": false,
-      "fast_track_adopted": null,
-      "fast_track_instrument": null,
-      "compliance_verified": null,
+      "fast_track": true,
+      "fast_track_adopted": "2026-10-26",
+      "fast_track_instrument": "Resolution No. 45, Series 2026",
+      "compliance_verified": {
+        "expedited_review": "2026-11-20",
+        "unit_commitment": "2026-09-28",
+        "required_units_met": 271
+      },
       "next_cycle": {
         "submitted": "2026-10-27",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 81
@@ -3662,7 +3792,7 @@
       },
       "next_cycle": {
         "submitted": "2026-10-22",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 112
@@ -3691,16 +3821,20 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 27,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-10-31",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
       "fast_track": true,
       "fast_track_adopted": "2025-10-14",
       "fast_track_instrument": "Resolution No. 28-2025",
-      "compliance_verified": null,
+      "compliance_verified": {
+        "expedited_review": "2025-10-24",
+        "unit_commitment": "2026-12-10",
+        "required_units_met": 27
+      },
       "next_cycle": {
         "submitted": "2026-10-28",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 5
@@ -3713,13 +3847,17 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 36,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-10-25",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
       "fast_track": true,
       "fast_track_adopted": "2025-12-02",
       "fast_track_instrument": "Ordinance #19, Series of 2025",
-      "compliance_verified": null,
+      "compliance_verified": {
+        "expedited_review": "2025-12-08",
+        "unit_commitment": "2026-11-24",
+        "required_units_met": 36
+      },
       "next_cycle": null
     },
     {
@@ -3729,14 +3867,24 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 63,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-10-31",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
-      "fast_track": false,
-      "fast_track_adopted": null,
-      "fast_track_instrument": null,
-      "compliance_verified": null,
-      "next_cycle": null
+      "fast_track": true,
+      "fast_track_adopted": "2026-12-16",
+      "fast_track_instrument": "Confirmation of Proposition 123 Expedited Review Process",
+      "compliance_verified": {
+        "expedited_review": "2026-12-18",
+        "unit_commitment": null,
+        "required_units_met": null
+      },
+      "next_cycle": {
+        "submitted": null,
+        "status": "Approved",
+        "begins": null,
+        "length": null,
+        "unit_goal": null
+      }
     },
     {
       "name": "Town of Akron",
@@ -3774,10 +3922,10 @@
       },
       "next_cycle": {
         "submitted": "2026-10-22",
-        "status": "Pending",
+        "status": "Approved",
         "begins": null,
         "length": null,
-        "unit_goal": null
+        "unit_goal": 43
       }
     },
     {
@@ -3997,16 +4145,20 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 32,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-10-18",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
       "fast_track": true,
       "fast_track_adopted": "2025-12-10",
       "fast_track_instrument": "Resolution No. 12-10-25-1",
-      "compliance_verified": null,
+      "compliance_verified": {
+        "expedited_review": "2025-12-19",
+        "unit_commitment": "2026-12-03",
+        "required_units_met": 1
+      },
       "next_cycle": {
         "submitted": "2026-10-30",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 3
@@ -4119,16 +4271,20 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 27,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-11-13",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
-      "fast_track": false,
-      "fast_track_adopted": null,
-      "fast_track_instrument": null,
-      "compliance_verified": null,
+      "fast_track": true,
+      "fast_track_adopted": "2026-11-23",
+      "fast_track_instrument": "Resolution No. 735, Series 2026",
+      "compliance_verified": {
+        "expedited_review": "2026-12-18",
+        "unit_commitment": "2026-12-21",
+        "required_units_met": 5
+      },
       "next_cycle": {
         "submitted": "2026-10-27",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 3
@@ -4173,19 +4329,23 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 32,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-09-13",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
       "fast_track": true,
       "fast_track_adopted": "2025-10-28",
       "fast_track_instrument": "Ordinance No. 11, Series 2025",
-      "compliance_verified": null,
+      "compliance_verified": {
+        "expedited_review": "2025-11-07",
+        "unit_commitment": "2026-12-22",
+        "required_units_met": 32
+      },
       "next_cycle": {
         "submitted": "2026-10-31",
-        "status": "Pending",
+        "status": "Approved",
         "begins": null,
         "length": null,
-        "unit_goal": null
+        "unit_goal": 54
       }
     },
     {
@@ -4195,16 +4355,20 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 24,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-10-27",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
-      "fast_track": false,
-      "fast_track_adopted": null,
-      "fast_track_instrument": null,
-      "compliance_verified": null,
+      "fast_track": true,
+      "fast_track_adopted": "2026-11-19",
+      "fast_track_instrument": "Resolution 2026-09",
+      "compliance_verified": {
+        "expedited_review": "2026-11-25",
+        "unit_commitment": "2026-11-02",
+        "required_units_met": 5
+      },
       "next_cycle": {
         "submitted": "2026-10-30",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 3
@@ -4298,9 +4462,9 @@
       "status": "Committed",
       "filing_date": "2023-10-25",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
-      "fast_track": false,
-      "fast_track_adopted": null,
-      "fast_track_instrument": null,
+      "fast_track": true,
+      "fast_track_adopted": "2026-05-18",
+      "fast_track_instrument": "Resolution No. 24, Series 2026",
       "compliance_verified": null,
       "next_cycle": null
     },
@@ -4327,16 +4491,20 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 8,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-10-31",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
-      "fast_track": false,
-      "fast_track_adopted": null,
-      "fast_track_instrument": null,
-      "compliance_verified": null,
+      "fast_track": true,
+      "fast_track_adopted": "2026-11-04",
+      "fast_track_instrument": "Ordinance 539, Series 2026",
+      "compliance_verified": {
+        "expedited_review": "2026-11-20",
+        "unit_commitment": "2026-10-26",
+        "required_units_met": 8
+      },
       "next_cycle": {
         "submitted": "2026-10-30",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 14
@@ -4404,7 +4572,7 @@
       },
       "next_cycle": {
         "submitted": "2026-10-27",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 5
@@ -4455,16 +4623,20 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 22,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-10-24",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
-      "fast_track": false,
-      "fast_track_adopted": null,
-      "fast_track_instrument": null,
-      "compliance_verified": null,
+      "fast_track": true,
+      "fast_track_adopted": "2026-11-24",
+      "fast_track_instrument": "Ordinance No. 1046",
+      "compliance_verified": {
+        "expedited_review": "2026-12-11",
+        "unit_commitment": "2026-12-21",
+        "required_units_met": 22
+      },
       "next_cycle": {
         "submitted": "2026-10-28",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 27
@@ -4577,16 +4749,20 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 17,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-10-31",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
       "fast_track": true,
       "fast_track_adopted": "2026-01-06",
       "fast_track_instrument": "Resolution No. 4-2026",
-      "compliance_verified": null,
+      "compliance_verified": {
+        "expedited_review": "2026-01-09",
+        "unit_commitment": "2026-12-02",
+        "required_units_met": 3
+      },
       "next_cycle": {
         "submitted": "2026-10-22",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 3
@@ -4647,16 +4823,20 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "2-Year (6%)",
       "proposed_units": 5,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2024-10-30",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
       "fast_track": true,
       "fast_track_adopted": "2026-09-22",
       "fast_track_instrument": "Resolution No. 2026-O-13",
-      "compliance_verified": null,
+      "compliance_verified": {
+        "expedited_review": "2026-11-06",
+        "unit_commitment": "2026-12-08",
+        "required_units_met": 5
+      },
       "next_cycle": {
         "submitted": "2026-10-30",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 15
@@ -4695,16 +4875,20 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 3,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-10-06",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
       "fast_track": true,
       "fast_track_adopted": "2025-04-21",
       "fast_track_instrument": "Resolution No. 2025-3",
-      "compliance_verified": null,
+      "compliance_verified": {
+        "expedited_review": "2025-05-07",
+        "unit_commitment": "2026-12-17",
+        "required_units_met": 3
+      },
       "next_cycle": {
         "submitted": "2026-10-26",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 3
@@ -4765,16 +4949,20 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 7,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-09-28",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
       "fast_track": true,
       "fast_track_adopted": "2025-12-17",
       "fast_track_instrument": "Resolution 2025-18",
-      "compliance_verified": null,
+      "compliance_verified": {
+        "expedited_review": "2025-12-19",
+        "unit_commitment": "2026-12-16",
+        "required_units_met": 3
+      },
       "next_cycle": {
         "submitted": "2026-10-21",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 3
@@ -4825,16 +5013,20 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 77,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-10-24",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
       "fast_track": true,
       "fast_track_adopted": "2026-10-20",
       "fast_track_instrument": "Resolution No. 99, Series 2026",
-      "compliance_verified": null,
+      "compliance_verified": {
+        "expedited_review": "2026-10-23",
+        "unit_commitment": "2026-12-18",
+        "required_units_met": 77
+      },
       "next_cycle": {
         "submitted": "2026-10-23",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 3
@@ -4873,19 +5065,23 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 14,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-10-12",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
-      "fast_track": false,
-      "fast_track_adopted": null,
-      "fast_track_instrument": null,
-      "compliance_verified": null,
+      "fast_track": true,
+      "fast_track_adopted": "2026-10-28",
+      "fast_track_instrument": "Resolution No. 11, Series 2026",
+      "compliance_verified": {
+        "expedited_review": "2026-12-11",
+        "unit_commitment": "2026-10-01",
+        "required_units_met": 4
+      },
       "next_cycle": {
-        "submitted": null,
-        "status": "Pending",
+        "submitted": "2026-11-01",
+        "status": "Approved",
         "begins": null,
         "length": null,
-        "unit_goal": null
+        "unit_goal": 3
       }
     },
     {
@@ -4911,16 +5107,20 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 15,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-10-04",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
       "fast_track": true,
       "fast_track_adopted": "2025-08-05",
       "fast_track_instrument": "Resolution No. 08-2025",
-      "compliance_verified": null,
+      "compliance_verified": {
+        "expedited_review": "2025-08-15",
+        "unit_commitment": "2026-11-13",
+        "required_units_met": 13
+      },
       "next_cycle": {
         "submitted": "2026-10-21",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 3
@@ -5091,16 +5291,20 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "1-Year (3%)",
       "proposed_units": 1,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2025-09-04",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
       "fast_track": true,
       "fast_track_adopted": "2025-12-10",
       "fast_track_instrument": "Resolution 1210, Series 2025",
-      "compliance_verified": null,
+      "compliance_verified": {
+        "expedited_review": "2025-12-12",
+        "unit_commitment": "2026-12-17",
+        "required_units_met": 1
+      },
       "next_cycle": {
         "submitted": "2026-10-30",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 3
@@ -5248,10 +5452,10 @@
       },
       "next_cycle": {
         "submitted": "2026-10-26",
-        "status": "Pending",
+        "status": "Approved",
         "begins": null,
         "length": null,
-        "unit_goal": null
+        "unit_goal": 3
       }
     },
     {
@@ -5303,19 +5507,23 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 223,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-10-25",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
       "fast_track": true,
       "fast_track_adopted": "2026-10-19",
       "fast_track_instrument": "Resolution 26-066",
-      "compliance_verified": null,
+      "compliance_verified": {
+        "expedited_review": "2026-10-23",
+        "unit_commitment": "2026-11-18",
+        "required_units_met": 223
+      },
       "next_cycle": {
         "submitted": "2026-10-27",
-        "status": "Pending",
+        "status": "Approved",
         "begins": null,
         "length": null,
-        "unit_goal": null
+        "unit_goal": 411
       }
     },
     {
@@ -5409,16 +5617,20 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 1,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-10-30",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
       "fast_track": true,
       "fast_track_adopted": "2026-06-16",
       "fast_track_instrument": "Resolution 13, Series 2026",
-      "compliance_verified": null,
+      "compliance_verified": {
+        "expedited_review": "2026-07-02",
+        "unit_commitment": "2026-12-10",
+        "required_units_met": 1
+      },
       "next_cycle": {
         "submitted": "2026-10-30",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 3
@@ -5431,16 +5643,20 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 1,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-10-23",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
-      "fast_track": false,
-      "fast_track_adopted": null,
-      "fast_track_instrument": null,
-      "compliance_verified": null,
+      "fast_track": true,
+      "fast_track_adopted": "2026-12-17",
+      "fast_track_instrument": "Resolution No. 2026-03",
+      "compliance_verified": {
+        "expedited_review": "2026-12-18",
+        "unit_commitment": "2026-12-14",
+        "required_units_met": 1
+      },
       "next_cycle": {
         "submitted": "2026-10-30",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 3
@@ -5479,13 +5695,17 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 1,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-09-11",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
       "fast_track": true,
       "fast_track_adopted": "2025-05-12",
       "fast_track_instrument": "Resolution No. 2025-F",
-      "compliance_verified": null,
+      "compliance_verified": {
+        "expedited_review": "2025-08-15",
+        "unit_commitment": "2026-12-03",
+        "required_units_met": 3
+      },
       "next_cycle": null
     },
     {
@@ -5495,16 +5715,20 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 6,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-10-30",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
       "fast_track": true,
       "fast_track_adopted": "2026-05-12",
       "fast_track_instrument": "Resolution No. 2026-08",
-      "compliance_verified": null,
+      "compliance_verified": {
+        "expedited_review": "2026-07-02",
+        "unit_commitment": "2026-11-24",
+        "required_units_met": 4
+      },
       "next_cycle": {
         "submitted": "2026-10-27",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 3
@@ -5601,19 +5825,23 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 16,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-07-30",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
       "fast_track": false,
       "fast_track_adopted": null,
       "fast_track_instrument": null,
-      "compliance_verified": null,
+      "compliance_verified": {
+        "expedited_review": "2026-11-13",
+        "unit_commitment": "2026-11-13",
+        "required_units_met": 16
+      },
       "next_cycle": {
         "submitted": "2026-10-29",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
-        "unit_goal": 49
+        "unit_goal": 29
       }
     },
     {
@@ -5775,16 +6003,20 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 26,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-09-25",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
-      "fast_track": false,
-      "fast_track_adopted": null,
-      "fast_track_instrument": null,
-      "compliance_verified": null,
+      "fast_track": true,
+      "fast_track_adopted": "2026-12-01",
+      "fast_track_instrument": "Resolution No. 46, Series 2026",
+      "compliance_verified": {
+        "expedited_review": "2026-12-18",
+        "unit_commitment": "2026-12-14",
+        "required_units_met": 26
+      },
       "next_cycle": {
         "submitted": "2026-10-27",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 12
@@ -5903,16 +6135,20 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 44,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-10-18",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
       "fast_track": true,
       "fast_track_adopted": "2025-06-09",
       "fast_track_instrument": "Resolution No. 2025-29",
-      "compliance_verified": null,
+      "compliance_verified": {
+        "expedited_review": "2025-06-27",
+        "unit_commitment": "2026-12-14",
+        "required_units_met": 44
+      },
       "next_cycle": {
         "submitted": "2026-10-27",
-        "status": "Contingent Approval",
+        "status": "Approved",
         "begins": null,
         "length": null,
         "unit_goal": 254
@@ -5963,14 +6199,24 @@
       "required_commitment": "3% annual affordable housing unit increase",
       "commitment_length": "3-Year (9%)",
       "proposed_units": 5,
-      "status": "Committed",
+      "status": "Commitment Met",
       "filing_date": "2023-09-12",
       "source_url": "https://cdola.colorado.gov/commitment-filings",
-      "fast_track": false,
-      "fast_track_adopted": null,
-      "fast_track_instrument": null,
-      "compliance_verified": null,
-      "next_cycle": null
+      "fast_track": true,
+      "fast_track_adopted": "2026-12-18",
+      "fast_track_instrument": "Confirmation of Proposition 123 Expedited Review Process",
+      "compliance_verified": {
+        "expedited_review": "2026-12-18",
+        "unit_commitment": null,
+        "required_units_met": null
+      },
+      "next_cycle": {
+        "submitted": null,
+        "status": "Approved",
+        "begins": null,
+        "length": null,
+        "unit_goal": null
+      }
     }
   ]
 }
