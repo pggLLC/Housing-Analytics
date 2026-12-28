@@ -21,7 +21,7 @@
   "policy-hub.html"
  ],
  "lab": {
-  "commit": "be4113ad7f2d9e614ce145c4714dde81d8ecafc7",
+  "commit": "e22dacbf5e8f32b0b72660b89c54a2ec50e5fe13",
   "dirty": false
  },
  "files": {
@@ -71,7 +71,7 @@
   "hub/equity.js": "0369a9865b0ef04f96d8e69c89c41f014a6cafa0fca9aeb0d4faa69e234ab6be",
   "hub/fin-chapters.css": "5cd2a8f04c142efb00cabe50fa3fa1bd5680cc98fb94fd6048397c25ceb61d16",
   "hub/fin-chapters.js": "9374f2290ec16ff38ad46ccd11f2b49d86568fa12df2a0365326554115626386",
-  "hub/financials.js": "0df432440421b01dd4f0cbf0c9c048b790b5d5e54faeeb72f568be03bb6940c9",
+  "hub/financials.js": "48aad97d6b991facfe888474d80e8f26be0130b7ae17c3e0c0b9e219e2f21c2e",
   "hub/finder.js": "0f944f1b5320235960e9cb50771967e4fc08bb40167b5a888e46ccda967d5b1f",
   "hub/geocode.js": "1430df14fecc8911dde2b493c3990942b4aa58b80ff293e7303b2e0d2f26f96f",
   "hub/guide-extract.js": "a32f06640c58f375eda96ac707162552ceabfe297aabad523e97c86cf6d1633d",
