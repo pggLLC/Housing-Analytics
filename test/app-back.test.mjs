@@ -47,6 +47,8 @@ test('Back goes back a page when there is one', () => {
   w.history.back = () => { backs += 1; };
   w.document.querySelector('.app-back').click();
   assert.equal(backs, 1);
+  // No timed jump Home: a page that is slow to come back is still on its way (Codex, HA #3524).
+  assert.doesNotMatch(SRC, /setTimeout/);
   w.close();
 });
 
