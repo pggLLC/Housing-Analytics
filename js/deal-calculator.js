@@ -8188,14 +8188,15 @@
         '<div style="margin-top:.8rem;padding:.5rem .65rem;background:var(--bg2);border-radius:6px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px, 100%),1fr));gap:8px 16px;font-size:.82rem;">' +
         '<div><strong style="color:var(--muted);">LP cash received:</strong> <span style="font-weight:700;">' + _fmtMoney(wf.lpTotal) + '</span></div>' +
         '<div><strong style="color:var(--muted);">LP cash multiple:</strong> <span style="font-weight:700;">' + (!MoneyFormatter.isAbsent(wf.lpMultiple) ? Number(wf.lpMultiple).toFixed(2) + 'x' : 'Unavailable — ' + _escHtml(unavailable['waterfall.lpMultiple'])) + '</span></div>' +
-        '<div><strong style="color:var(--muted);">LP cash IRR (excl. credits):</strong> <span style="font-weight:700;">' + (!MoneyFormatter.isAbsent(wf.lpCashIrr) ? _fmtPct(wf.lpCashIrr) : 'Unavailable — ' + _escHtml(unavailable['waterfall.lpCashIrr'])) + '</span></div>' +
+        // The investor's yearly return is counted in the member investor tool, with the credits and their timing
+        // (deal calculator deep dive stage 1, 28 Dec 2026): a cash-only figure left out the investor's main return.
+        '<div><strong style="color:var(--muted);">Investor return with the credits:</strong> <a href="https://members.cohoanalytics.com/developer-investor-returns.html" target="_blank" rel="noopener">member investor tool</a></div>' +
         '<div><strong style="color:var(--muted);">GP cash received:</strong> <span style="font-weight:700;">' + _fmtMoney(wf.gpTotal) + '</span></div>' +
         '</div>' +
         '<p style="margin:.5rem 0 0;font-size:.8125rem;color:var(--faint);line-height:1.4;">' +
-        '<strong>LP IRR caveat:</strong> the LP\'s primary return on a LIHTC deal is the tax credits ($' +
+        '<strong>Investor return:</strong> the investor\'s main return on a LIHTC deal is the tax credits ($' +
         (wf.annualCredits != null ? wf.annualCredits.toLocaleString('en-US') : 'unavailable') +
-        '/yr × 10 yrs, undiscounted), not cash. This panel models ONLY the cash side of the deal at exit. ' +
-        'A full LP IRR calculation should add the present value of annual tax credit deliveries (years 1-10 typical).' +
+        '/yr × 10 yrs, undiscounted), not cash. This panel shows only the cash at the exit; the member investor tool counts the credits.' +
         '</p>';
     }
     function _renderAnnualTable(wf) {

@@ -182,10 +182,11 @@
       box('dg-ps__box--lp', 'Tax credit investor (limited partner)', [
         'Pays <strong>' + money(m.lpEquity) + '</strong> for the credits' + (m.autoLp ? '' : ' (entered)'),
         known(m.annualCredits) ? 'Receives the federal credits: <strong>' + money(m.annualCredits) + '</strong> a year for 10 years' : null,
-        'Owns <strong>' + pctTerm(m.lpShare, 2) + '</strong>']) +
+        // Ownership is the 99.99% the investor needs to claim the credits; the cash split is a separate term.
+        'Owns <strong>99.99%</strong>, for the credits and tax losses']) +
       box('dg-ps__box--gp', 'Sponsor (general partner)', [
         'Leaves <strong>' + money(m.fee) + '</strong> of its fee in the deal',
-        'Owns <strong>' + pctTerm(known(m.lpShare) ? 1 - m.lpShare : NaN, 2) + '</strong>, builds and manages',
+        'Owns <strong>0.01%</strong>, builds and manages',
         'Guarantees completion and operations (not modeled)']) +
       box('dg-ps__box--lender', 'Lenders', lenders) +
       '</div>';
@@ -223,15 +224,18 @@
     var t = m.terms, buyout = t.exit === 'buyout', sale = t.exit === 'sale', saleOnly = buyout ? 'the investor is bought out, so this sale term does not apply.' : null;
     var rows = [
       termRow('Investor equity', money(m.lpEquity), m.autoLp ? 'Automatic: what the investor pays for the credits. Enter an amount below to change it.' : 'Entered below.'),
-      termRow('Ownership and yearly cash split', pctTerm(t.lpOpsShare, 2) + ' investor / ' + pctTerm(known(t.lpOpsShare) ? 1 - t.lpOpsShare : NaN, 2) + ' sponsor', 'Applies to cash left after loan payments and the deferred fee. Set below.'),
+      termRow('Ownership', '99.99% investor / 0.01% sponsor', 'What the investor needs to claim the credits. It does not set the cash split.'),
+      termRow('Yearly cash split', pctTerm(t.lpOpsShare, 2) + ' investor / ' + pctTerm(known(t.lpOpsShare) ? 1 - t.lpOpsShare : NaN, 2) + ' sponsor', 'Applies to cash left after loan payments and the deferred fee. Set below.'),
       termRow('Deferred developer fee', money(m.fee), 'Repaid from yearly cash before any split; the sale pays what is left. Set by the fee and gap in the sources above.'),
       termRow('Hold period', known(m.hold) ? m.hold + ' years' : 'Unavailable', 'Set in the exit panel.'),
       termRow('Exit cap rate', known(m.cap) ? pctTerm(m.cap, 2) : 'Unavailable', 'Set in the exit panel. Price = sale-year NOI ÷ cap.'),
       termRow('How the investor exits', buyout ? 'Sponsor buys the investor out' : sale ? 'Sale, split by the waterfall' : 'Unavailable', 'Set below.'),
-      termRow('Buyout price', buyout ? money(t.buyoutPrice) : sale ? '—' : 'Unavailable', 'Paid to the investor for its interest. Set below.', sale ? 'the property is sold, not bought out.' : null),
+      termRow('Buyout price', buyout ? (t.buyoutAuto ? money(m.wf ? m.wf.lpTotal : NaN) : money(t.buyoutPrice)) : sale ? '—' : 'Unavailable',
+        buyout && t.buyoutAuto ? 'Automatic: the investor’s share of the value left (the residual split below). Enter a price below to change it.' : 'Paid to the investor for its interest. Set below.', sale ? 'the property is sold, not bought out.' : null),
       termRow('Investor preferred return', pctTerm(t.prefRate), 'Accrues each year on the investor’s equity and is paid from the sale. Set below.', saleOnly),
       termRow('Sponsor catch-up', t.catchup === 'full' ? 'Full catch-up' : t.catchup === 'none' ? 'None' : 'Unavailable', 'Set below.', saleOnly),
-      termRow('Residual split', pctTerm(t.gpResidualPct, 0) + ' sponsor / ' + pctTerm(known(t.gpResidualPct) ? 1 - t.gpResidualPct : NaN, 0) + ' investor', 'What is left of the sale after the steps above. Set below.', saleOnly)
+      termRow('Residual split', pctTerm(t.gpResidualPct, 0) + ' sponsor / ' + pctTerm(known(t.gpResidualPct) ? 1 - t.gpResidualPct : NaN, 0) + ' investor',
+        buyout ? 'Sets the automatic buyout price: the investor’s share of the value left. Set below.' : 'What is left of the sale after the steps above. Set below.', buyout && !t.buyoutAuto ? 'a buyout price is entered, so this sale term does not apply.' : null)
     ].join('');
     return '<p class="diagram__title">Deal terms used</p>' +
       '<div class="dg-terms__scroll"><table data-no-sort class="dg-terms__table"><thead><tr><th scope="col">Term</th><th scope="col">Value</th><th scope="col">Where it comes from</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
