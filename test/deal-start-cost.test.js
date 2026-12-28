@@ -130,6 +130,18 @@ function ruleBlock(src) {
     assert.ok(!page.errors.length, page.errors.join(' | '));
   });
 
+  await test('editing the homes after the Market check removes its note, so the note never describes other homes', async () => {
+    const page = await openPage('', null, { startTdc: null, storage: { local: working, session: scenario() } });
+    await sleep(400);
+    assert.ok(page.d.getElementById('dc-market-homes'), 'the note shows first');
+    const q = page.d.getElementById('dq-units');
+    q.value = '36'; q.dispatchEvent(new page.w.Event('input', { bubbles: true })); q.dispatchEvent(new page.w.Event('change', { bubbles: true }));
+    await sleep(300);
+    assert.equal(page.d.getElementById('dc-units').value, '36', 'the calculator follows the new homes');
+    assert.equal(page.d.getElementById('dc-market-homes'), null, 'and the Market check note is gone');
+    assert.ok(!page.errors.length, page.errors.join(' | '));
+  });
+
   await test('the Market check homes are not used for another place, a link, or on the for-sale page', async () => {
     const other = await openPage('', null, { startTdc: null, storage: { local: working, session: Object.assign(scenario(), { 'coho-market-scenario-v1': { v: 1, g: '08031', u: 24, t: 60 } }) } });
     await sleep(300);

@@ -289,6 +289,20 @@
     var units = document.getElementById('dc-units');
     if (units) { units.value = m ? String(m.units) : units.defaultValue; if (prov && m) prov.mark(units, { status: 'yours', why: why }); }
   }
+  // The note describes the homes only while they are still the Market check's: an edit to the homes or the mix
+  // removes it, as the quick estimate's own line does (Codex, #3525).
+  function marketNoteStale(note) {
+    var m = note && note._marketMix;
+    if (!m) return true;
+    var units = document.getElementById('dc-units');
+    if (units && String(units.value) !== String(m.units)) return true;
+    return DEAL_AMI_BANDS.some(function (pct) {
+      var inp = document.getElementById('dc-units-' + pct), chk = document.getElementById('dc-chk-' + pct);
+      var want = m.mix[pct] || 0, have = inp ? (Number(inp.value) || 0) : 0;
+      if (chk && !chk.checked) have = 0;
+      return have !== want;
+    });
+  }
   function applyMarketHomes() {
     if (!marketHomesUntouched()) return;
     var m = marketScenarioFor(pageGeoids());
@@ -308,6 +322,7 @@
       else (unitsEl.closest('label') || unitsEl).insertAdjacentElement('afterend', note);
     }
     if (note) {
+      note._marketMix = m;
       note.textContent = 'From your Market check: ' + m.units + ' homes (' + words + ' AMI). ';
       var undo = document.createElement('button');
       undo.type = 'button'; undo.className = 'btn-link';
@@ -5287,7 +5302,8 @@
     renderDealMixContext(_resolvedDealMix);
     // A saved rent schedule that resolves later sets the homes itself: the Market check note no longer
     // describes them (Codex, #3525).
-    if (_resolvedDealMix && _resolvedDealMix.available) { var _mkNote = document.getElementById('dc-market-homes'); if (_mkNote) _mkNote.remove(); }
+    var _mkNote = document.getElementById('dc-market-homes');
+    if (_mkNote && ((_resolvedDealMix && _resolvedDealMix.available) || marketNoteStale(_mkNote))) _mkNote.remove();
     // A saved rent schedule or a loaded mix can set the homes without an
     // input event; keep the untouched starting budget sized to them.
     var _startMoved = _startCostFollows ? setStartCostValues(true) : null;
