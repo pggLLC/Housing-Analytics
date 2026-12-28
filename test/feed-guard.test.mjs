@@ -59,6 +59,15 @@ for (const [name, doc] of cases) {
 fs.writeFileSync(path.join(tmp, 'feed.json'), '{not json');
 guard() === 1 ? ok('fails: file is not JSON') : fail('broken JSON passed');
 
+// A confirmed empty result passes; an unconfirmed one still fails (Codex, #3536).
+fs.writeFileSync(rulesFile, JSON.stringify({ rules: { 'feed.json': { count: 'keys:events', min: 1, allowZeroWhen: 'len:dropped_settled' } } }));
+write({ events: {}, dropped_settled: ['a-settled-market'] });
+guard() === 0 ? ok('zero events with settled markets listed passes (all settled)') : fail('a confirmed all-settled refresh was refused');
+write({ events: {}, dropped_settled: [] });
+guard() === 1 ? ok('zero events with nothing settled fails') : fail('an empty unconfirmed refresh passed');
+write({ events: {} });
+guard() === 1 ? ok('zero events with no dropped_settled key fails') : fail('an empty refresh with no confirmation passed');
+
 // An unguarded path passes, and a bad rules file is a usage error, not a pass.
 run(['--rules', rulesFile, '--', 'other.json'], quiet) === 0 ? ok('a path with no rule passes') : fail('an unguarded path failed');
 run(['--rules', path.join(tmp, 'missing.json'), '--', 'feed.json'], quiet) === 2 ? ok('a missing rules file exits 2') : fail('a missing rules file did not exit 2');

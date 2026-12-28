@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  judgeRuns, deployLagHours, exceptions, renderBody, previousState, shouldComment, renderComment,
+  judgeRuns, deployLag, recentRuns, exceptions, renderBody, previousState, shouldComment, renderComment,
 } from '../scripts/monitoring/site-health.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -29,14 +29,51 @@ check(judgeRuns([run(null, '2026-12-28T05:00:00Z', 'in_progress'), run('success'
   'a run still in progress is skipped, the last completed one decides');
 check(judgeRuns([], now) === null, 'no runs at all is left to the stale tracker');
 
-check(deployLagHours('2026-12-28T00:00:00Z', '2026-12-28T13:00:00Z') === 13, 'deploy lag in hours');
-check(deployLagHours('2026-12-28T13:00:00Z', '2026-12-28T00:00:00Z') === 0, 'live ahead of main counts as 0');
-check(deployLagHours('bad', '2026-12-28T00:00:00Z') === null, 'an unreadable date is null, not 0');
+// deployLag: compare live and main by SHA; age the oldest waiting change against now (Codex, #3536).
+const SKIP = `[${'skip'} ci]`;
+const SKIP2 = `[ci ${'skip'}]`;
+const c = (msg, iso) => ({ commit: { message: msg, committer: { date: iso } } });
+check(deployLag({ ahead_by: 0, commits: [] }, now).behind === false, 'live equal to main is not behind');
+const quietThenChange = { ahead_by: 1, commits: [c('Merge pull request #1', '2026-12-25T00:00:00Z')] };
+check(deployLag(quietThenChange, now).behind === true && Math.round(deployLag(quietThenChange, now).lagHours) === 84,
+  'one undeployed merge after a quiet spell is behind, aged against now (84 hours)');
+check(deployLag({ ahead_by: 1, commits: [c('Merge pull request #2', '2026-12-28T09:00:00Z')] }, now).behind === false,
+  'a change 3 hours old is inside the deploy grace period');
+const botOnly = { ahead_by: 2, commits: [c(`chore(data): refresh ${SKIP}`, '2026-12-26T00:00:00Z'), c(`data: towns ${SKIP2}`, '2026-12-27T00:00:00Z')] };
+check(deployLag(botOnly, now).behind === false && deployLag(botOnly, now).pending === 0,
+  'data commits that skip CI do not count as waiting to deploy');
+const mixed = { ahead_by: 2, commits: [c(`chore(data): x ${SKIP}`, '2026-12-20T00:00:00Z'), c('fix: y', '2026-12-27T12:00:00Z')] };
+check(Math.round(deployLag(mixed, now).lagHours) === 24 && deployLag(mixed, now).pending === 1,
+  'the age runs from the oldest deployable change, not an older skipped one');
+check(deployLag(null, now) === null, 'an unreadable compare is null, not behind');
+
+// recentRuns: pages through the week and asks for each event (Codex, #3536).
+{
+  const asked = [];
+  const mk = (n, day) => Array.from({ length: n }, (_, i) => ({ status: 'completed', conclusion: 'success', created_at: `2026-12-${day}T${String(i % 24).padStart(2, '0')}:00:00Z` }));
+  const req = async (p) => {
+    asked.push(p);
+    const u = new URL(p, 'https://x');
+    const ev = u.searchParams.get('event');
+    const page = Number(u.searchParams.get('page') || 1);
+    if (ev === 'schedule' && u.searchParams.get('created')) return { workflow_runs: page === 1 ? mk(100, 27) : page === 2 ? mk(70, 22) : [] };
+    if (ev === 'workflow_dispatch' && u.searchParams.get('created')) return { workflow_runs: [] };
+    if (ev === 'workflow_dispatch') return { workflow_runs: mk(1, 10) };
+    return { workflow_runs: [] };
+  };
+  const got = await recentRuns({ req, repo: 'o/r', file: 'w.yml', branch: 'main', now });
+  check(got.length === 171, `an hourly job's week is read across pages (got ${got.length} of 171)`);
+  check(asked.some((p) => p.includes('page=2')) && asked.every((p) => !p.includes('page=3') || p.includes('event=schedule')),
+    'it stops paging on a short page');
+  check(asked.some((p) => p.includes('event=workflow_dispatch') && p.includes('status=completed')),
+    'an empty window falls back to the latest completed run');
+  check(Date.parse(got[0].created_at) >= Date.parse(got[got.length - 1].created_at), 'runs come back newest first');
+}
 
 const base = {
   checked: 70, red: [], recovered: [], weekFailJobs: 0, trackers: [], idlePrs: [],
   backlog: { total: 10, byLabel: [{ label: 'codex-review', count: 0, oldest: null }], codexReview: 0, fundingRound: 0 },
-  deploy: { live: 'aaaaaaa', main: 'bbbbbbb', builtAt: '2026-12-28T10:00:00Z', lagHours: 1, behind: false },
+  deploy: { live: 'aaaaaaa', main: 'bbbbbbb', builtAt: '2026-12-28T10:00:00Z', lagHours: 1, pending: 1, behind: false },
 };
 check(exceptions(base).length === 0, 'a clean state has no exceptions');
 check(/All clear/.test(renderBody(base, now)), 'a clean body says all clear');
@@ -46,12 +83,12 @@ const bad = { ...base,
   red: [{ id: 'fetch-market-rents', name: 'Fetch CO Market Rents', conclusion: 'cancelled', at: '2026-12-20T05:00:00Z', lastOkAt: '2026-11-20T05:00:00Z', url: 'https://x' }],
   backlog: { ...base.backlog, codexReview: 2 },
   idlePrs: [{ number: 9, title: 'T', url: 'https://p', idleDays: 5 }],
-  deploy: { ...base.deploy, lagHours: 20, behind: true },
+  deploy: { ...base.deploy, lagHours: 20, pending: 2, behind: true },
 };
 const ex = exceptions(bad);
 check(ex.length === 4, `each problem is one exception line (got ${ex.length})`);
 check(ex.some((e) => /Market Rents: last run cancelled/.test(e)), 'the cancelled job is named with its outcome');
-check(ex[0].startsWith('The live site is 20 hours behind'), 'a deploy lag is listed first');
+check(ex[0].startsWith('The live site is missing 2 change(s)'), 'a deploy lag is listed first');
 
 const body = renderBody(bad, now);
 const st = previousState(body);

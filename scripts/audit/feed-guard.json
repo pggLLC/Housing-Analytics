@@ -1,5 +1,5 @@
 {
-  "about": "Self-checks for data feeds (self-updating plan, stop 2; paul 28 Dec 2026 \"do the self-updating plan with the fixes\"). scripts/audit/feed-guard.mjs reads this file before a data bot commits. A feed fails, and nothing is committed, when its count is zero or below min, when it drops by more than maxDrop from the copy on main, or when a range value falls outside its bounds. A path with no rule here passes. Counts: \"keys:<path>\" counts an object's keys, \"len:<path>\" an array's length; <path> is dot-separated, empty for the top level. countWhere keeps only items whose field equals one of the listed values.",
+  "about": "Self-checks for data feeds (self-updating plan, stop 2; paul 28 Dec 2026 \"do the self-updating plan with the fixes\"). scripts/audit/feed-guard.mjs reads this file before a data bot commits. A feed fails, and nothing is committed, when its count is zero or below min, when it drops by more than maxDrop from the copy on main, or when a range value falls outside its bounds. A path with no rule here passes. allowZeroWhen names a count that, when above zero, means the source confirmed an empty result, so zero passes. Counts: \"keys:<path>\" counts an object's keys, \"len:<path>\" an array's length; <path> is dot-separated, empty for the top level. countWhere keeps only items whose field equals one of the listed values.",
   "rules": {
     "data/fred-data.json": {
       "count": "keys:series",
@@ -60,7 +60,8 @@
     },
     "data/polymarket-data.json": {
       "count": "keys:events",
-      "min": 1
+      "min": 1,
+      "allowZeroWhen": "len:dropped_settled"
     }
   }
 }

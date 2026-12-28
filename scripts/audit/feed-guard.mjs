@@ -13,6 +13,8 @@
 //      the same content is the source confirming nothing changed, which is allowed.)
 //   3. No silent shrink: a count down by more than maxDrop from the copy on main fails.
 //   4. Sane values: a ranges entry outside its bounds fails.
+//   A rule may name allowZeroWhen ("len:<path>"): when that count is above zero the
+//   source has confirmed an empty result, and a count of zero passes.
 //
 // A failure exits 1 with one ::error line per problem, so the workflow goes red and the
 // health inbox (scripts/monitoring/site-health.mjs) lists it. Nothing is written: the
@@ -67,6 +69,11 @@ function checkCount(label, newDoc, oldDoc, rule) {
     problems.push(`${label}: ${rule.count} is missing or the wrong shape`);
     return problems;
   }
+  // A confirmed empty result is not "got nothing": allowZeroWhen names a count that the
+  // source fills only when it answered (Polymarket lists settled markets in
+  // dropped_settled when every curated market has resolved; Codex, #3536).
+  const confirmedEmpty = rule.allowZeroWhen && (countOf(newDoc, rule.allowZeroWhen) || 0) > 0;
+  if (n === 0 && confirmedEmpty) return problems;
   if (n === 0) problems.push(`${label}: ${rule.count} is 0, so the fetch got nothing`);
   else if (typeof rule.min === 'number' && n < rule.min) {
     problems.push(`${label}: ${rule.count} is ${n}, below the minimum of ${rule.min}`);

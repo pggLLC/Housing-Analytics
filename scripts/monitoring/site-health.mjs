@@ -25,7 +25,7 @@
 // HEALTH_SITE_URL (default https://cohoanalytics.com/version.json).
 
 import fs from 'node:fs';
-import { ghRequest, listOpenIssues, listWorkflows, scheduledCrons } from './workflow-outcome-monitor.mjs';
+import { ghRequest, lastSuccessfulRun, listOpenIssues, listWorkflows, scheduledCrons } from './workflow-outcome-monitor.mjs';
 
 export const MARKER = '[site-health]';
 export const TITLE = `🩺 ${MARKER} Site health inbox`;
@@ -56,12 +56,32 @@ export function judgeRuns(runs, now = Date.now()) {
   };
 }
 
-/** Hours main's head is ahead of the commit the live site was built from (0 when equal). */
-export function deployLagHours(liveCommitDate, mainCommitDate) {
-  const a = Date.parse(liveCommitDate);
-  const b = Date.parse(mainCommitDate);
-  if (!Number.isFinite(a) || !Number.isFinite(b)) return null;
-  return Math.max(0, (b - a) / 3600000);
+// A data bot's commit that skips CI does not start a deploy by design, so it never
+// counts as "waiting to go live" on its own. Built from parts so this file does not
+// itself carry the directive.
+const SKIP_MARKS = [['skip', 'ci'], ['ci', 'skip'], ['no', 'ci'], ['skip', 'actions'], ['actions', 'skip']]
+  .map(([a, b]) => `[${a} ${b}]`);
+export const DEPLOY_GRACE_HOURS = 6;
+
+/**
+ * How long the oldest change that should have deployed has waited, from a
+ * GET /compare/{live}...{main} payload (commits oldest first). 0 when the live
+ * site has every deployable change. Codex (#3536): compare SHAs, and measure the
+ * waiting change's age against now, not the gap between two commit dates.
+ */
+export function deployLag(compare, now = Date.now(), graceHours = DEPLOY_GRACE_HOURS) {
+  if (!compare || typeof compare.ahead_by !== 'number') return null;
+  if (compare.ahead_by === 0) return { lagHours: 0, pending: 0, behind: false };
+  const commits = Array.isArray(compare.commits) ? compare.commits : [];
+  const deployable = commits.filter((c) => {
+    const msg = String((c.commit && c.commit.message) || '').toLowerCase();
+    return !SKIP_MARKS.some((m) => msg.includes(m));
+  });
+  if (!deployable.length) return { lagHours: 0, pending: 0, behind: false };
+  const at = Date.parse(deployable[0].commit.committer.date);
+  if (!Number.isFinite(at)) return null;
+  const lagHours = Math.max(0, (now - at) / 3600000);
+  return { lagHours, pending: deployable.length, behind: lagHours > graceHours };
 }
 
 const day = (iso) => (iso ? iso.slice(0, 10) : 'never');
@@ -71,7 +91,7 @@ const ago = (iso, now) => (iso ? `${Math.round((now - Date.parse(iso)) / DAY)} d
 export function exceptions(s) {
   const out = [];
   if (s.deploy && s.deploy.behind) {
-    out.push(`The live site is ${Math.round(s.deploy.lagHours)} hours behind main (live ${s.deploy.live}, main ${s.deploy.main}). Check the latest Deploy run.`);
+    out.push(`The live site is missing ${s.deploy.pending} change(s) from main; the oldest has waited ${Math.round(s.deploy.lagHours)} hours (live ${s.deploy.live}, main ${s.deploy.main}). Check the latest Deploy run.`);
   }
   if (s.deploy && s.deploy.error) out.push(`The live site's version.json could not be read: ${s.deploy.error}.`);
   for (const j of s.red) {
@@ -132,6 +152,34 @@ export function renderComment(s, mode) {
   return [`**${head}: ${ex.length} item(s) need a person.**`, '', ...ex.map((e) => `- ${e}`)].join('\n');
 }
 
+/**
+ * Every scheduled and manual run on the branch in the last 8 days, newest first,
+ * paged. An hourly job makes ~170 runs a week, so one 30-run page is not a week
+ * (Codex, #3536). When the window is empty, the latest completed run of each event.
+ */
+export async function recentRuns({ req, repo, file, branch, now = Date.now(), days = 8, maxPages = 5 }) {
+  const since = new Date(now - days * DAY).toISOString().slice(0, 10);
+  const base = `/repos/${repo}/actions/workflows/${encodeURIComponent(file)}/runs`;
+  const all = [];
+  for (const event of ['schedule', 'workflow_dispatch']) {
+    let got = [];
+    for (let page = 1; page <= maxPages; page += 1) {
+      const q = new URLSearchParams({ branch, event, created: `>=${since}`, per_page: '100', page: String(page) });
+      const p = await req(`${base}?${q}`);
+      const batch = (p && p.workflow_runs) || [];
+      got = got.concat(batch);
+      if (batch.length < 100) break;
+    }
+    if (!got.length) {
+      const q = new URLSearchParams({ branch, event, status: 'completed', per_page: '1' });
+      const p = await req(`${base}?${q}`);
+      got = (p && p.workflow_runs) || [];
+    }
+    all.push(...got);
+  }
+  return all.sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
+}
+
 async function collect({ repo, token, branch, now, fetchImpl, siteUrl }) {
   const req = (p) => ghRequest(p, { token, fetchImpl });
   const workflows = (await listWorkflows(repo, { token, fetchImpl })).filter((w) => w.state === 'active' && /^\.github\/workflows\//.test(w.path));
@@ -148,13 +196,16 @@ async function collect({ repo, token, branch, now, fetchImpl, siteUrl }) {
     if (!scheduledCrons(yaml).length) continue;
     // Scheduled and manual runs on main both count: a manual rerun that succeeds
     // has fixed what the failed schedule left, as the outcome monitor also judges.
-    const q = new URLSearchParams({ branch, per_page: '30' });
-    const payload = await req(`/repos/${repo}/actions/workflows/${encodeURIComponent(file)}/runs?${q}`);
-    const runs = ((payload && payload.workflow_runs) || []).filter((r) => r.event === 'schedule' || r.event === 'workflow_dispatch');
+    const runs = await recentRuns({ req, repo, file, branch, now });
     if (!runs.length) continue;
     checked += 1;
     const j = judgeRuns(runs, now);
     if (!j) continue;
+    if (!j.lastOkAt) {
+      // No success inside the window: say when it last worked, however long ago.
+      const ok = await lastSuccessfulRun(repo, file, branch, { token, fetchImpl }).catch(() => null);
+      if (ok) j.lastOkAt = ok.created_at;
+    }
     const entry = { id: file.replace(/\.ya?ml$/, ''), name: w.name, ...j };
     if (j.weekFails) weekFailJobs += 1;
     if (j.red) red.push(entry);
@@ -182,10 +233,11 @@ async function collect({ repo, token, branch, now, fetchImpl, siteUrl }) {
     const res = await (fetchImpl || fetch)(siteUrl, { headers: { 'cache-control': 'no-cache' } });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const v = await res.json();
-    const live = await req(`/repos/${repo}/commits/${v.commit}`);
     const head = await req(`/repos/${repo}/commits/${branch}`);
-    const lagHours = deployLagHours(live.commit.committer.date, head.commit.committer.date);
-    deploy = { live: String(v.commit).slice(0, 7), main: String(head.sha).slice(0, 7), builtAt: v.built_at, lagHours, behind: lagHours != null && lagHours > 12 };
+    const cmp = await req(`/repos/${repo}/compare/${encodeURIComponent(v.commit)}...${encodeURIComponent(head.sha)}`);
+    const lag = deployLag(cmp, now);
+    if (!lag) throw new Error('the compare of live and main could not be read');
+    deploy = { live: String(v.commit).slice(0, 7), main: String(head.sha).slice(0, 7), builtAt: v.built_at, ...lag };
   } catch (e) {
     deploy = { error: e.message };
   }
