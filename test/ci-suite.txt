@@ -72,6 +72,8 @@ test:generated-change-can-wait
 test:run-ci-suite
 
 [part-2]
+test:site-health
+test:feed-guard
 test:hna-ownership-strategy
 test:ownership-finance
 test:mortgage-rate-one-source
