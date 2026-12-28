@@ -11,12 +11,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 spec = importlib.util.spec_from_file_location('rc', os.path.join(ROOT, 'scripts/audit/count-reality-check.py'))
 rc = importlib.util.module_from_spec(spec); spec.loader.exec_module(rc)
 
+YEARS_P = list(range(2016, 2026))
 fails = []
 def check(ok, msg):
     if not ok: fails.append(msg)
 
 # --- the real scan
-W = json.load(open(os.path.join(ROOT, 'data/hna/lehd/place-resident-workers.json')))
+with open(os.path.join(ROOT, 'data/hna/lehd/place-resident-workers.json'), encoding='utf-8') as fh:
+    W = json.load(fh)
 check(len(W['counties']) == 64, f"resident workers: {len(W['counties'])} counties, want 64")
 check(all(len(k) == 5 and k.startswith('08') for k in W['counties']), 'county keys must be 5-digit FIPS strings')
 check(len(W['places']) >= 400, f"resident workers: only {len(W['places'])} places")
@@ -31,6 +33,9 @@ check(s['count_low'] + s['count_high'] == s['towns_flagged'], 'low + high must e
 check(len(res['counties']) == 64, f"county pace rows {len(res['counties'])}, want 64")
 check(all(abs(t['gap_homes']) >= rc.MIN_GAP_HOMES for t in res['towns'] if t['flag']), 'a flag under the minimum gap')
 check(len(res['funded']) > 0, 'funded-homes scan found no projects')
+check(s['permit_months_missing'] >= s['permit_months_missing_tested_towns'], 'permit gaps must cover untested places too')
+gp = rc.permit_gaps({'permits': {'years': YEARS_P, 'places': {'0800002': {'name': 'Small', 'months_reported': [12] * 3 + [None] + [12] * 3 + [6, 12, 12]}}}})
+check(gp == [{'geoid': '0800002', 'name': 'Small', 'county': None, 'years_missing': [2019, 2023]}], f'permit gaps scan: {gp}')
 
 # --- synthetic town: county grows 1,000 homes 2026-36, town share 10%
 YEARS = list(range(2016, 2026))

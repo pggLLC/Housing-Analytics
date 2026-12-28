@@ -21,7 +21,8 @@ Checks, all read from the site's own data files:
    25% of that part, and at least two signals point the same way by 1.25x or more.
    Not tested: places under the small-place rule, places that cross county lines, and counties
    whose 10-year growth is under 50 homes (shares of almost nothing mean nothing).
-2. Missing permit months: a year since 2019 with fewer than 12 months reported to BPS.
+2. Missing permit months: a year since 2019 with fewer than 12 months reported to BPS, for every
+   place with a permit record, tested above or not.
 3. Funded homes by income band. State-recorded affordable homes funded or building since 2023
    (data/market/development-activity.json), grouped by the band their program allows:
    rentals at or below 60% AMI (tax credits, Prop 123 concessionary debt), rentals averaging up
@@ -193,6 +194,19 @@ def funded(inputs, tested):
     return rows
 
 
+def permit_gaps(inputs):
+    """Every place with a BPS permit record, tested or not: years since 2019 with fewer than 12
+    months reported (or none). Kept apart from the growth test so its exclusions hide nothing."""
+    PM = inputs['permits']; years = PM['years']; out = []
+    for g, pp in sorted(PM['places'].items()):
+        months = pp.get('months_reported') or [None] * len(years)
+        miss = [y for y, m in zip(years, months) if y >= 2019 and (m is None or m < 12)]
+        if miss:
+            out.append({'geoid': g, 'name': pp.get('name') or g, 'county': pp.get('containingCounty'), 'years_missing': miss})
+    out.sort(key=lambda x: (-len(x['years_missing']), x['name']))
+    return out
+
+
 def counties(inputs):
     SC, PM = inputs['sdo_counties'], inputs['permits']['counties']
     out = []
@@ -237,6 +251,7 @@ def run():
     tested = {t['geoid']: t for t in tw}
     fd = funded(inputs, tested)
     ct = counties(inputs)
+    pg = permit_gaps(inputs)
     fl = [t for t in tw if t['flag']]
     return {
         'meta': {
@@ -252,11 +267,12 @@ def run():
             'count_low': sum(1 for t in fl if t['direction'] == 'count_low'),
             'count_high': sum(1 for t in fl if t['direction'] == 'count_high'),
             'not_tested': skipped,
-            'permit_months_missing': sum(1 for t in tw if t['permit_months_missing']),
+            'permit_months_missing': len(pg),
+            'permit_months_missing_tested_towns': sum(1 for t in tw if t['permit_months_missing']),
             'funded_reaches_hud_short_le80': sum(1 for f in fd if f['flag']),
             'counties_flagged': sum(1 for c in ct if c['flag']),
         },
-        'towns': tw, 'funded': fd, 'counties': ct,
+        'towns': tw, 'funded': fd, 'counties': ct, 'permit_gaps': pg,
     }
 
 
@@ -271,7 +287,7 @@ def markdown(res, limit=25):
         '',
         f"**{s['towns_flagged']} of {s['towns_tested']} towns flagged** ({s['count_low']} count looks low, {s['count_high']} looks high)"
         + (f"; {s['new']} new, {s['worse']} worse since last run" if 'new' in s else '') + '.',
-        f"Also: {s['permit_months_missing']} towns missing permit months since 2019; {s['funded_reaches_hud_short_le80']} towns whose funded rentals at or below 60% AMI reach HUD's homes short today at or below 80% AMI; {s['counties_flagged']} counties whose forecast is far from the last 10 years.",
+        f"Also: {s['permit_months_missing']} places with a permit record miss months since 2019 ({s['permit_months_missing_tested_towns']} of them tested above); {s['funded_reaches_hud_short_le80']} towns whose funded rentals at or below 60% AMI reach HUD's homes short today at or below 80% AMI; {s['counties_flagged']} counties whose forecast is far from the last 10 years.",
         '',
         'A flag means: check the town before quoting its count. Count\'s share = the town\'s share of county growth in `data/hna/projections/places.json`. '
         'Signals, each the town\'s share of the county\'s change: Households = SDO 2020-25 (`sdo-muni-households.json` vs `sdo-household-check.json`); '
