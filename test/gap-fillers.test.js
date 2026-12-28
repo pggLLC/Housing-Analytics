@@ -161,3 +161,12 @@ test('the midpoint counts every income band, as QAP 3.B.9 defines it', () => {
   assert.match(src, /'dc-plan-cost-limit', 'dc-fill-psh'\]/);
   assert.match(src, /Gap funding already has 5 rows/);
 });
+
+test('Round Two amounts follow the rules file by year and without the pilot', () => {
+  assert.deepStrictEqual(GF.roundTwoAmounts(rules, '2027', false), { accelerated: 1000000, standard: 675000 });
+  assert.deepStrictEqual(GF.roundTwoAmounts(rules, '2027', true), { accelerated: 1100000, standard: 800000 });
+  assert.deepStrictEqual(GF.roundTwoAmounts(rules, '2026', false), { accelerated: 1300000, standard: 600000 });
+  assert.match(row(run({ credit: '4', year: '2027', pilotOff: true }), 'state').text, /\$1,100,000[^]*\$800,000/);
+  const src = fs.readFileSync(path.join(root, 'js/deal-calculator.js'), 'utf8');
+  assert.match(src, /rdm && rdm\.available && Array\.isArray\(rdm\.restrictedRows\)/);
+});

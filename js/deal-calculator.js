@@ -4975,7 +4975,11 @@
     var credit = fields['dc-rate-4'] ? '4' : '9', year = String(fields['dc-qap-year'] || '2027');
     var key = _dcGetJurisdictionGeoKey() || '', place = key.indexOf('place:') === 0 ? key.slice(6) : '';
     var j123 = GF.p123Place(window.LocalIncentivesData, _gapP123, _gapGeo, { county: _countyFips || '', place: place, year: year });
-    var mp = GF.midpoint(gapFillInputs(fields));
+    // The mix the deal is computed on: a market study rent schedule when one is in use, else the manual grid (Codex on #3514).
+    var rdm = inputs.resolvedDealMix, homes = {};
+    if (rdm && rdm.available && Array.isArray(rdm.restrictedRows)) rdm.restrictedRows.forEach(function (r) { var t = Number(r.tier); if (t > 0 && r.units > 0) homes[String(t)] = (homes[String(t)] || 0) + r.units; });
+    else homes = gapFillInputs(fields);
+    var mp = GF.midpoint(homes);
     var tr = inputs.tranches || [], has = function (p) { return tr.some(function (t) { return t.program === p && Number(t.amount) > 0; }); };
     var ha = fields['dc-ha-partner'], owner = !ha ? null : (ha === 'gp' || ha === 'sponsor' || ha === 'nonprofit' || ha === 'slp_nonprofit') ? 'nonprofit' : 'for_profit';
     var plan = GF.evaluate({ rules: _costRules, soft: _softFundingStatus, year: year, credit: credit, stateRoundTwo: fields['dc-state-path'] === 'round_two',

@@ -98,6 +98,15 @@
    * d: { rules, soft (soft-funding-status.json), year, credit ('9'|'4'), stateRoundTwo (4% with Round Two state credit),
    *      units, midpoint, psh, owner ('nonprofit'|'for_profit'|null), j123 (p123Place), entered: { state, doh, p123, cmf, hof, local } }
    */
+  function roundTwoAmounts(rules, year, pilotOff) {
+    var r = rules && rules.rules, y = String(year), pick = function (k) {
+      var b = r && r[k] && r[k].by_year && r[k].by_year[y]; if (!b) return null;
+      return pilotOff && b.without_pilot && b.without_pilot.annual_cap != null ? b.without_pilot.annual_cap : b.annual_cap;
+    };
+    var a = pick('credit_cap_state_round_two_accelerated'), s = pick('credit_cap_state_round_two_standard');
+    return a != null && s != null ? { accelerated: a, standard: s } : null;
+  }
+
   function evaluate(d) {
     var rows = [], e = d.entered || {}, recs = (d.soft && d.soft.programs) || {};
     var sr = d.rules && d.rules.rules && d.rules.rules.credit_cap_state_with_9pct, yb = sr && sr.by_year && sr.by_year[String(d.year)];
@@ -108,11 +117,14 @@
     else if (d.credit === '9') rows.push({ k: 'state', fit: 'yes', label: 'CHFA\u2019s state credit', annual: fixed, path: 'with_9pct',
       text: (fixed ? money(fixed) + ' a year, the' : 'The') + ' fixed amount CHFA pairs with a 9% application (QAP 3.L), sized to what the deal needs, as CHFA sizes the state credit (QAP 3.M.1, last paragraph).' });
     else {
-      // 3.L's Round Two amounts: a fixed accelerated amount plus paired standard credit. Never switched on for the reader.
-      var y28 = String(d.year) === '2028';
-      rows.push({ k: 'state', fit: 'check', label: 'CHFA\u2019s state credit', text: 'a 4% deal can apply for it in Round Two: a fixed ' + (y28 ? '$1,200,000' : '$1,000,000') +
-        ' a year of accelerated state credit, paired with up to ' + (y28 ? '$600,000' : '$675,000') + ' of standard state credit (QAP 3.L, ' + (y28 ? '2028' : '2027') +
-        '). Pick Round Two under Colorado state credit, enter them and tick awarded to count it; that also opens CHFA\u2019s Round Two pilot award.' });
+      // 3.L's Round Two amounts for the year (and without the pilot, where 3.L sets others), from the rules file the
+      // engine uses. Never switched on for the reader.
+      var r2 = roundTwoAmounts(d.rules, d.year, d.pilotOff);
+      rows.push({ k: 'state', fit: 'check', label: 'CHFA\u2019s state credit', text: r2
+        ? 'a 4% deal can apply for it in Round Two: a fixed ' + money(r2.accelerated) + ' a year of accelerated state credit, paired with up to ' + money(r2.standard) +
+          ' of standard state credit (QAP 3.L, ' + d.year + (d.pilotOff ? ', without the pilot' : '') + '). Pick Round Two under Colorado state credit, enter them and tick awarded to count it' +
+          (d.pilotOff ? '.' : '; that also opens CHFA\u2019s Round Two pilot award.')
+        : 'a 4% deal can apply for it in Round Two, at the amounts QAP 3.L sets for ' + d.year + '. Pick Round Two under Colorado state credit and enter them to count it.' });
     }
 
     var round = d.credit === '9' ? 'round_one' : d.stateRoundTwo ? 'round_two' : null;
@@ -155,5 +167,5 @@
     return { rows: rows, pilot: pa, j123: d.j123 || null };
   }
 
-  return { evaluate: evaluate, pilotAward: pilotAward, p123Place: p123Place, midpoint: midpoint, P123_STATUS: P123_STATUS };
+  return { evaluate: evaluate, roundTwoAmounts: roundTwoAmounts, pilotAward: pilotAward, p123Place: p123Place, midpoint: midpoint, P123_STATUS: P123_STATUS };
 }));
