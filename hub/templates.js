@@ -932,5 +932,12 @@
     }).join('') + '</ul>';
   }
 
-  global.LabTpl = { TEMPLATES: TEMPLATES, summary: summary, ownerGap: ownerGap, short: short, B25119_URL: B25119_URL, newest: newest, stamp: stamp, means: means, terms: terms, firstTerms: firstTerms, whoFor: whoFor, alt: alt, ALT_MAX: ALT_MAX, gapTone: gapTone, toneBadge: toneBadge, crumbs: crumbs, trail: trail, head: head, withLead: withLead, factStrip: factStrip, onThisPage: onThisPage, pageTabs: pageTabs, next: next, seg: seg, source: source, fold: fold, foldHtml: foldHtml, openAround: openAround, printBar: printBar, loadPdfTools: loadPdfTools, loadBrand: loadBrand, brandCsv: brandCsv, foldSources: foldSources, sortable: sortable, flow: flow, dots: dots, choices: choices, tel: tel, telLinks: telLinks };
+  // "An 85-home project", "an 11-home project", "a 60-home project": the article as the number is said aloud
+  // (how-to walk, 28 Dec 2026: the capture answer read "A 85-home project").
+  function aAn(n) {
+    var d = String(Math.round(Math.abs(+n) || 0));
+    var an = d.charAt(0) === '8' || ((d.length === 2 || d.length === 5) && /^1[18]/.test(d));
+    return an ? 'An' : 'A';
+  }
+  global.LabTpl = { TEMPLATES: TEMPLATES, summary: summary, ownerGap: ownerGap, short: short, B25119_URL: B25119_URL, newest: newest, stamp: stamp, means: means, terms: terms, firstTerms: firstTerms, whoFor: whoFor, alt: alt, ALT_MAX: ALT_MAX, gapTone: gapTone, toneBadge: toneBadge, crumbs: crumbs, trail: trail, head: head, withLead: withLead, factStrip: factStrip, onThisPage: onThisPage, pageTabs: pageTabs, next: next, seg: seg, source: source, fold: fold, foldHtml: foldHtml, openAround: openAround, printBar: printBar, loadPdfTools: loadPdfTools, loadBrand: loadBrand, brandCsv: brandCsv, foldSources: foldSources, sortable: sortable, flow: flow, dots: dots, choices: choices, tel: tel, telLinks: telLinks, aAn: aAn };
 })(window);

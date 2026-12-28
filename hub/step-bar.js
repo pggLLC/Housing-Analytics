@@ -195,17 +195,39 @@
   var DONE_KEYS = ['jurisdiction', 'hsa', 'market', 'deal', 'recommendation'];
   // shown: the place the bar names. A project for another place marks nothing here (Codex P2 on HA #3255: a Mesa
   // County project's done steps showed as done on a Boulder County study opened by address).
-  function doneSteps(shown) {
+  function doneSteps(shown, rental) {
     var WS = global.WorkflowState, proj = null;
     try { proj = WS && typeof WS.getActiveProject === 'function' ? WS.getActiveProject() : null; } catch (e) { proj = null; }
-    if (!proj) return [];
+    var lab = labDone(shown, rental);
+    if (!proj) return lab;
     var here = proj.jurisdiction && proj.jurisdiction.geoid;
-    if (shown && here && String(shown) !== String(here)) return [];
+    if (shown && here && String(shown) !== String(here)) return lab;
     return DONE_KEYS.map(function (k, i) {
       var d = proj[k] || (proj.steps && proj.steps[k]);
       var elsewhere = d && d.savedForGeoid && here && String(d.savedForGeoid) !== String(here);
-      return d && d.completedAt && !elsewhere ? i : -1;
+      return (d && d.completedAt && !elsewhere) || lab.indexOf(i) > -1 ? i : -1;
     }).filter(function (i) { return i > -1; });
+  }
+  // Work saved on these pages (site/project-store.js), for the place the bar names (how-to walk, 28 Dec 2026: saving a
+  // market check or a quick estimate never ticked its step, since only the live site's WorkflowState was read). A saved
+  // Rental market check is step 3 and a saved quick estimate or Financials run step 4, on the rental path only: the
+  // for-sale path's steps 3 and 4 are the Buyer market check and the For-sale deal calculator, which save nothing here.
+  // Only current work counts: an attachment replaced by a newer one, or marked stale by a change, does not.
+  function labDone(shown, rental) {
+    var P = global.LabProjects, out = [];
+    if (!P || !shown || !rental) return out;
+    try {
+      P.list().forEach(function (x) {
+        if (!x.jurisdiction || String(x.jurisdiction.geoid) !== String(shown)) return;
+        var p = P.get(x.projectId);
+        ((p && p.attachments) || []).forEach(function (a) {
+          if (a.state !== 'attached') return;
+          var i = a.kind === 'market-snapshot' ? 2 : a.kind === 'quick-estimate' || a.kind === 'financials' ? 3 : -1;
+          if (i > -1 && out.indexOf(i) < 0) out.push(i);
+        });
+      });
+    } catch (e) { return []; }
+    return out;
   }
   // Three states, as the USWDS step indicator has them (paul, 8 Dec 2026: "what does green bar vs thick blue mean?
   // ... which ever is ux design standard and easiest to understand"): done (a green line and a check), this step (the
@@ -284,7 +306,7 @@
     // and 5"): Market Analysis opens the free Market check, and for for-sale homes Ownership Need and the For-Sale
     // Market Study open the free For-sale and ownership page. Members keep the full tools.
     var free = memberOnlyHere();
-    var hereAt = -1, hereName = '', done = doneSteps(w && w.geoid), hrefs = [], names = [];
+    var hereAt = -1, hereName = '', done = doneSteps(w && w.geoid, prod !== 'for-sale'), hrefs = [], names = [];
     var items = PATH.map(function (s, i) {
       // Named for the tool it opens (nav review, 4 Dec 2026), under the menu's names (one menu, 4 Dec 2026): the free
       // Rental market check, or the members' Market study. On the public site the bar never says "live site": it is one.
