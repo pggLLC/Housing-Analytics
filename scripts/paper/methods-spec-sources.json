@@ -386,7 +386,7 @@
         {
           "file": "hub/deal-quick.js",
           "function": "startCost",
-          "sha": "5f41e6ebae6fb743"
+          "sha": "f7341acb2a5ca662"
         },
         {
           "file": "hub/deal-quick.js",
@@ -396,7 +396,7 @@
         {
           "file": "js/deal-start-cost.js",
           "function": "startCost",
-          "sha": "e401c6e46b6b1eac"
+          "sha": "b9dfde6277845fe2"
         },
         {
           "file": "js/deal-calculator.js",
@@ -412,6 +412,16 @@
           "file": "js/deal-calculator.js",
           "function": "setStartCostValues",
           "sha": "c297051d3f6002ee"
+        },
+        {
+          "file": "js/deal-start-cost.js",
+          "function": "sizeFactor",
+          "sha": "ced9f6d9206eb4c4"
+        },
+        {
+          "file": "js/deal-calculator.js",
+          "function": "applyMarketHomes",
+          "sha": "affaadd8a78da0f0"
         },
         {
           "file": "js/deal-cost-basis.js",

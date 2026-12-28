@@ -39,6 +39,14 @@
   var COST_RURAL = [['Park Village on 7th', 'Cortez'], ['crawford-commons-clifton', 'Clifton'], ['Apartments at Salt Flats', 'Grand Junction']];
   var COST_TRIBAL = ['ute-mountain-homes-i-towaoc', 'Towaoc'];
   var COST_INDEX = 'WPUIP231120';
+  // Project size (paul, 28 Dec 2026: "per home breaks down below a certain number"; picked "Both: market homes +
+  // small-project cost"). A fixed part plus a part a home, fit on the 70 hand-read Colorado applications and deal files
+  // of 2021-26, each as a share of its year's median: cost a home / median = 0.920 + 5.32 / homes (fixed part t 2.2).
+  // Those of 30 homes or fewer ran 18% above their year (4), 31 to 45 homes 5% above (8), larger ones level.
+  // Predicting each from the other 69, the shape cut the lean on deals of 40 homes or fewer from -15.6% to -9.1%, with
+  // no smaller typical miss (16.5% vs 15.6%): it corrects a lean, not the scatter. Held at 15 homes, the smallest record.
+  // 60 homes, the deals' middle size, is the median itself.
+  var COST_SIZE = { perHome: 0.920, fixed: 5.32, ref: 60, floor: 15 };
   function quantile(a, p) {
     var v = a.slice().sort(function (x, y) { return x - y; }), i = (v.length - 1) * p, lo = Math.floor(i);
     return v[lo] + (v[Math.min(lo + 1, v.length - 1)] - v[lo]) * (i - lo);
@@ -53,22 +61,23 @@
     var now = o.slice(-12), then = o.slice(-48, -36);
     return { rate: Math.pow(avg(now) / avg(then), 1 / 3) - 1, from: String(then[0].date).slice(0, 7), to: String(now[11].date).slice(0, 7) };
   }
-  // The starting cost for this many homes and this credit year.
-  // Small deals: on the 70 applications of 2021-26, those of 40 homes or fewer ran 17.5% above the others of the same
-  // year, but that cutoff was found by looking. A smooth size curve chosen beforehand (cost a home ~ homes^b, b fit on
-  // earlier years only) did not hold: b -0.08 (t -1.75), and out of sample it missed more (15.3% vs 14.4%) and helped
-  // deals under 50 homes by 0.2 points (Statistics 27 Dec 2026). So the starting value has no size step;
-  // the fold names size as a reason a deal lands higher.
+  // The starting cost for this many homes and this credit year. An earlier step for deals of 40 homes or fewer
+  // (+17.5%) was dropped because its cutoff was found by looking, and a power curve (homes^b) did not hold out of
+  // sample (Statistics 27 Dec 2026); the fixed-plus-a-home shape above has no cutoff.
+  function sizeFactor(units) {
+    var n = Math.max(COST_SIZE.floor, Number(units) || COST_SIZE.ref);
+    return (COST_SIZE.perHome + COST_SIZE.fixed / n) / (COST_SIZE.perHome + COST_SIZE.fixed / COST_SIZE.ref);
+  }
   function startCost(units, year, fred) {
     var per = COST_DEALS.map(function (d) { return d[2]; }), g = costGrowth(fred);
-    var yrs = Math.max(0, Number(year || DEFAULT_YEAR) - COST_FROM), k = g ? Math.pow(1 + g.rate, yrs) : 1;
+    var yrs = Math.max(0, Number(year || DEFAULT_YEAR) - COST_FROM), size = sizeFactor(units), k = (g ? Math.pow(1 + g.rate, yrs) : 1) * size;
     var perHome = quantile(per, 0.5) * k, low = quantile(per, 0.25) * k, high = quantile(per, 0.75) * k;
     var tot = function (v) { return units > 0 ? Math.round(units * v / 100000) * 100000 : null; };
     return { perHome: perHome, total: tot(perHome), low: low, high: high, totalLow: tot(low), totalHigh: tot(high),
-      base: quantile(per, 0.5), baseLow: quantile(per, 0.25), baseHigh: quantile(per, 0.75), n: per.length, growth: g, years: yrs };
+      base: quantile(per, 0.5), baseLow: quantile(per, 0.25), baseHigh: quantile(per, 0.75), n: per.length, growth: g, years: yrs, size: size };
   }
 
-  var api = { startCost: startCost, costGrowth: costGrowth, COST_DEALS: COST_DEALS, COST_RURAL: COST_RURAL, COST_TRIBAL: COST_TRIBAL, COST_FROM: COST_FROM, COST_INDEX: COST_INDEX, DEFAULT_YEAR: DEFAULT_YEAR };
+  var api = { startCost: startCost, costGrowth: costGrowth, sizeFactor: sizeFactor, COST_SIZE: COST_SIZE, COST_DEALS: COST_DEALS, COST_RURAL: COST_RURAL, COST_TRIBAL: COST_TRIBAL, COST_FROM: COST_FROM, COST_INDEX: COST_INDEX, DEFAULT_YEAR: DEFAULT_YEAR };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   global.DealStartCost = api;
 })(typeof window !== 'undefined' ? window : globalThis);

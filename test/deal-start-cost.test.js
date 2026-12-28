@@ -101,6 +101,55 @@ function ruleBlock(src) {
     assert.ok(!page.errors.length, page.errors.join(' | '));
   });
 
+  await test('a small project starts higher a home, a large one lower (paul, 28 Dec 2026)', async () => {
+    assert.ok(S.sizeFactor(20) > 1.17 && S.sizeFactor(100) < 0.97 && S.sizeFactor(60) === 1, 'the size shape');
+    const page = await openPage('', null, { startTdc: null });
+    await sleep(400);
+    setField(page, 'dc-units', 20);
+    await sleep(200);
+    const tdc = page.d.getElementById('dc-tdc');
+    assert.equal(tdc.value, String(S.startCost(20, '2027', fred).total), '20 homes');
+    assert.ok(Number(tdc.value) > 20 * S.startCost(60, '2027', fred).perHome, 'more a home than at 60');
+    assert.match(page.w.InputProvenance.get(tdc).origin.meta.source, /raised 17\.6% for the project’s size/);
+  });
+
+  const working = { 'coho-lab-working': { geoid: '08077', label: 'Mesa County', at: Date.now() } };
+  const scenario = mx => ({ 'coho-market-scenario-v1': Object.assign({ v: 1, g: '08077', u: 24, t: 60, at: Date.now() }, mx ? { mx } : {}) });
+  await test('it opens at the homes and mix set in the Market check for the same place, and the start follows them', async () => {
+    const page = await openPage('', null, { startTdc: null, storage: { local: working, session: scenario({ 30: 4, 40: 0, 50: 8, 60: 12 }) } });
+    await sleep(400);
+    const v = id => page.d.getElementById(id).value;
+    assert.equal(v('dc-units'), '24');
+    assert.deepEqual([30, 40, 50, 60].map(t => v('dc-units-' + t)), ['4', '0', '8', '12']);
+    assert.equal(page.d.getElementById('dc-chk-40').checked, false);
+    assert.equal(v('dc-tdc'), String(S.startCost(24, '2027', fred).total), 'the start is for 24 homes');
+    const note = page.d.getElementById('dc-market-homes');
+    assert.ok(note && /From your Market check: 24 homes \(4 at 30%, 8 at 50%, 12 at 60% AMI\)/.test(note.textContent), note && note.textContent);
+    assert.ok(page.d.getElementById('dq-homes'), 'the quick start renders');
+    assert.equal(note.previousElementSibling && note.previousElementSibling.id, 'dq-homes', 'the note sits in the quick start, under its homes line');
+    note.querySelector('button').click();
+    await sleep(200);
+    assert.equal(v('dc-units'), '60', 'the undo puts the 60-home start back');
+    assert.equal(v('dc-tdc'), String(S.startCost(60, '2027', fred).total));
+    assert.equal(JSON.parse(page.w.sessionStorage.getItem('coho-market-scenario-v1')).undone, true, 'and it does not come back');
+    assert.ok(!page.errors.length, page.errors.join(' | '));
+  });
+
+  await test('the Market check homes are not used for another place, a link, or on the for-sale page', async () => {
+    const other = await openPage('', null, { startTdc: null, storage: { local: working, session: Object.assign(scenario(), { 'coho-market-scenario-v1': { v: 1, g: '08031', u: 24, t: 60 } }) } });
+    await sleep(300);
+    assert.equal(other.d.getElementById('dc-units').value, '60', 'another place');
+    const link = await openPage('#v=1&units=60', null, { startTdc: null, storage: { local: working, session: scenario() } });
+    await sleep(300);
+    assert.equal(link.d.getElementById('dc-units').value, '60', 'a share link');
+    const one = await openPage('', null, { startTdc: null, storage: { local: working, session: scenario() } });
+    await sleep(300);
+    assert.equal(one.d.getElementById('dc-units').value, '24', 'one level, 24 homes at 60%');
+    assert.equal(one.d.getElementById('dc-units-30').value, '0');
+    const src = fs.readFileSync(path.join(root, 'js/deal-calculator.js'), 'utf8');
+    assert.match(src, /if \(forSalePage\(\) \|\| linkParams\(\)\.toString\(\)\) return false;/, 'for-sale page and links skip it');
+  });
+
   await test('without the price index it opens at the 2025-26 median, labelled as not grown', async () => {
     const page = await openPage('', null, { startTdc: null, missing: ['fred-data.json'] });
     const tdc = page.d.getElementById('dc-tdc');
