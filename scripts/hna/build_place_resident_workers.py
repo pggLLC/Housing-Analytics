@@ -6,7 +6,8 @@ for the count reality check (scripts/audit/count-reality-check.py).
 Source: Census LEHD LODES 8, Residence Area Characteristics (RAC), all jobs (JT00), all workers
 (S000), column C000, one file per year, and the LODES block crosswalk that maps each 2020 block
 to its place (stplc) and county:
-  https://lehd.ces.census.gov/data/lodes/LODES8/co/rac/co_rac_S000_JT00_<year>.csv.gz
+  https://lehd.ces.census.gov/data/lodes/LODES8/co/rac/co_rac_S000_JT00_2024.csv.gz (and the same
+  name with each other year read)
   https://lehd.ces.census.gov/data/lodes/LODES8/co/co_xwalk.csv.gz
 LODES 8 is on 2020 blocks for every year, so a town's boundary is the same in each year.
 
@@ -127,7 +128,8 @@ def main() -> int:
     out = {
         'meta': {
             'source': 'U.S. Census Bureau, LEHD Origin-Destination Employment Statistics (LODES 8), Residence Area Characteristics, all jobs (JT00), all workers (C000)',
-            'source_url': RAC.format(year='YYYY'),
+            'source_url': RAC.format(year=used[-1]),
+            'source_url_note': 'one file per year; the other years read use the same name with their year',
             'crosswalk_url': XWALK,
             'what': 'Workers who live in each town and county (where they live, not where they work), by year, on fixed 2020 blocks.',
             'years': used,

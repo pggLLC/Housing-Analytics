@@ -1,7 +1,8 @@
 {
  "meta": {
   "source": "U.S. Census Bureau, LEHD Origin-Destination Employment Statistics (LODES 8), Residence Area Characteristics, all jobs (JT00), all workers (C000)",
-  "source_url": "https://lehd.ces.census.gov/data/lodes/LODES8/co/rac/co_rac_S000_JT00_YYYY.csv.gz",
+  "source_url": "https://lehd.ces.census.gov/data/lodes/LODES8/co/rac/co_rac_S000_JT00_2024.csv.gz",
+  "source_url_note": "one file per year; the other years read use the same name with their year",
   "crosswalk_url": "https://lehd.ces.census.gov/data/lodes/LODES8/co/co_xwalk.csv.gz",
   "what": "Workers who live in each town and county (where they live, not where they work), by year, on fixed 2020 blocks.",
   "years": [
@@ -12,7 +13,7 @@
   ],
   "years_missing": [],
   "years_missing_reason": null,
-  "generated_at": "2026-12-28T13:19:13Z",
+  "generated_at": "2026-12-28T13:53:36Z",
   "generator": "scripts/hna/build_place_resident_workers.py",
   "note": "A town not in a year has 0 resident workers that year only if the year was read; a year not read is null."
  },
