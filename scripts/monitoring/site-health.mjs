@@ -1,0 +1,233 @@
+#!/usr/bin/env node
+// Site health inbox (self-updating plan, stops 1 and 5; paul 28 Dec 2026,
+// "do the self-updating plan with the fixes").
+//
+// One GitHub issue lists everything that needs a person, so nobody has to read 80+
+// detector issues or the Actions tab:
+//   - every scheduled workflow whose latest scheduled run on main did not succeed,
+//     INCLUDING cancelled and timed-out runs (the outcome monitor deliberately does
+//     not alert on those, and a cancelled run is how market rents went quiet on
+//     20 Dec 2026), plus how many failed at least once in the last 7 days;
+//   - the open per-workflow trackers and the stale-schedule tracker;
+//   - the detector backlog by label, with the oldest issue's age;
+//   - whether the live site is behind main;
+//   - open pull requests idle for more than 3 days.
+//
+// Daily: the issue body is rewritten in place (an edit sends no email). Weekly, or on
+// the day the live site falls behind: one comment with the exceptions only, which
+// emails the issue's assignee. "All clear" is one line.
+//
+// It reads and writes issues only. It never dispatches, re-runs or cancels anything.
+// Any API failure exits 1, so a broken inbox is itself a red run.
+//
+// Env: GITHUB_TOKEN, GITHUB_REPOSITORY, HEALTH_MODE (daily|weekly; default from the
+// weekday, Monday = weekly), HEALTH_MUTATE (false = print only), HEALTH_ASSIGNEE,
+// HEALTH_SITE_URL (default https://cohoanalytics.com/version.json).
+
+import fs from 'node:fs';
+import { ghRequest, listOpenIssues, listWorkflows, scheduledCrons } from './workflow-outcome-monitor.mjs';
+
+export const MARKER = '[site-health]';
+export const TITLE = `🩺 ${MARKER} Site health inbox`;
+const STATE_RE = /<!-- site-health-state: (\{.*?\}) -->/;
+
+export const BACKLOG_LABELS = [
+  'codex-review', 'funding-watch-round', 'funding-watch', 'policy-review', 'url-health',
+  'count-reality-check', 'upstream-vintage', 'equity-pricing', 'console-audit',
+  'local-resources', 'local-incentives', 'outlet-review',
+];
+const NOT_OK = new Set(['failure', 'cancelled', 'timed_out', 'startup_failure', 'action_required']);
+const DAY = 86400000;
+
+/** Group a workflow's recent scheduled runs (newest first) into a status line, or null if fine. */
+export function judgeRuns(runs, now = Date.now()) {
+  const done = (runs || []).filter((r) => r && r.status === 'completed');
+  if (!done.length) return null; // never ran on schedule: the stale tracker covers silence
+  const latest = done[0];
+  const weekFails = done.filter((r) => NOT_OK.has(r.conclusion) && now - Date.parse(r.created_at) <= 7 * DAY).length;
+  const lastOk = done.find((r) => r.conclusion === 'success');
+  return {
+    red: NOT_OK.has(latest.conclusion),
+    conclusion: latest.conclusion,
+    at: latest.created_at,
+    url: latest.html_url,
+    weekFails,
+    lastOkAt: lastOk ? lastOk.created_at : null,
+  };
+}
+
+/** Hours main's head is ahead of the commit the live site was built from (0 when equal). */
+export function deployLagHours(liveCommitDate, mainCommitDate) {
+  const a = Date.parse(liveCommitDate);
+  const b = Date.parse(mainCommitDate);
+  if (!Number.isFinite(a) || !Number.isFinite(b)) return null;
+  return Math.max(0, (b - a) / 3600000);
+}
+
+const day = (iso) => (iso ? iso.slice(0, 10) : 'never');
+const ago = (iso, now) => (iso ? `${Math.round((now - Date.parse(iso)) / DAY)} days` : 'never');
+
+/** The exceptions, as plain lines a person can act on. Empty means all clear. */
+export function exceptions(s) {
+  const out = [];
+  if (s.deploy && s.deploy.behind) {
+    out.push(`The live site is ${Math.round(s.deploy.lagHours)} hours behind main (live ${s.deploy.live}, main ${s.deploy.main}). Check the latest Deploy run.`);
+  }
+  if (s.deploy && s.deploy.error) out.push(`The live site's version.json could not be read: ${s.deploy.error}.`);
+  for (const j of s.red) {
+    out.push(`${j.name}: last run ${j.conclusion} on ${day(j.at)}; last success ${day(j.lastOkAt)}. [run](${j.url})`);
+  }
+  for (const t of s.trackers) out.push(`Open tracker: [#${t.number}](${t.url}) ${t.title}`);
+  if (s.backlog.codexReview) out.push(`${s.backlog.codexReview} open Codex finding(s) (label codex-review).`);
+  if (s.backlog.fundingRound) out.push(`${s.backlog.fundingRound} funding round alert(s) open (label funding-watch-round).`);
+  for (const p of s.idlePrs) out.push(`PR [#${p.number}](${p.url}) idle ${p.idleDays} days: ${p.title}`);
+  return out;
+}
+
+export function renderBody(s, now = Date.now()) {
+  const ex = exceptions(s);
+  const lines = [];
+  lines.push(`Updated ${new Date(now).toISOString().slice(0, 16).replace('T', ' ')} UTC. This issue is rewritten every day; a comment is added each Monday, and on the day the live site falls behind. It reads GitHub only: Claude scheduled tasks and the member site are reported by the Monday Claude summary.`);
+  lines.push('');
+  lines.push(ex.length ? `## Needs a person (${ex.length})` : '## All clear');
+  lines.push(...(ex.length ? ex.map((e) => `- ${e}`) : ['Nothing needs a person today.']));
+  lines.push('');
+  lines.push('## Scheduled jobs');
+  lines.push(`${s.checked} scheduled workflows checked; ${s.red.length} red now; ${s.weekFailJobs} failed or were cancelled at least once in the last 7 days.`);
+  if (s.recovered.length) {
+    lines.push('');
+    lines.push('Failed in the last 7 days but green now:');
+    for (const j of s.recovered) lines.push(`- ${j.name} (${j.weekFails} failed run(s))`);
+  }
+  lines.push('');
+  lines.push('## Detector backlog');
+  lines.push(`${s.backlog.total} open issues in all. Oldest open issue per label:`);
+  lines.push('');
+  lines.push('| Label | Open | Oldest |');
+  lines.push('|---|---:|---|');
+  for (const b of s.backlog.byLabel) lines.push(`| ${b.label} | ${b.count} | ${b.count ? ago(b.oldest, now) : ''} |`);
+  lines.push('');
+  if (s.deploy && !s.deploy.error) lines.push(`Live site: ${s.deploy.live} built ${day(s.deploy.builtAt)}; main head ${s.deploy.main}.`);
+  lines.push('');
+  lines.push('How to fix each kind of item: docs/OWNER-MANUAL.md.');
+  lines.push(`<!-- site-health-state: ${JSON.stringify({ behind: Boolean(s.deploy && s.deploy.behind), red: s.red.map((j) => j.id).sort() })} -->`);
+  return lines.join('\n');
+}
+
+export function previousState(body) {
+  const m = STATE_RE.exec(body || '');
+  try { return m ? JSON.parse(m[1]) : null; } catch { return null; }
+}
+
+/** Whether today gets a comment (which emails the assignee). */
+export function shouldComment({ mode, prev, state }) {
+  if (mode === 'weekly') return true;
+  return Boolean(state.deploy && state.deploy.behind && !(prev && prev.behind));
+}
+
+export function renderComment(s, mode) {
+  const ex = exceptions(s);
+  const head = mode === 'weekly' ? 'Weekly exceptions summary' : 'The live site has fallen behind main';
+  if (!ex.length) return `**${head}: all clear.** ${s.checked} scheduled jobs green; live site current.`;
+  return [`**${head}: ${ex.length} item(s) need a person.**`, '', ...ex.map((e) => `- ${e}`)].join('\n');
+}
+
+async function collect({ repo, token, branch, now, fetchImpl, siteUrl }) {
+  const req = (p) => ghRequest(p, { token, fetchImpl });
+  const workflows = (await listWorkflows(repo, { token, fetchImpl })).filter((w) => w.state === 'active' && /^\.github\/workflows\//.test(w.path));
+  const red = [];
+  const recovered = [];
+  let checked = 0;
+  let weekFailJobs = 0;
+  for (const w of workflows) {
+    const file = w.path.split('/').pop();
+    // Only workflows that still declare a schedule. One that moved to manual-only
+    // (fetch-chas-data) would otherwise stay red for ever on its last scheduled run.
+    let yaml = '';
+    try { yaml = fs.readFileSync(w.path, 'utf8'); } catch { continue; }
+    if (!scheduledCrons(yaml).length) continue;
+    // Scheduled and manual runs on main both count: a manual rerun that succeeds
+    // has fixed what the failed schedule left, as the outcome monitor also judges.
+    const q = new URLSearchParams({ branch, per_page: '30' });
+    const payload = await req(`/repos/${repo}/actions/workflows/${encodeURIComponent(file)}/runs?${q}`);
+    const runs = ((payload && payload.workflow_runs) || []).filter((r) => r.event === 'schedule' || r.event === 'workflow_dispatch');
+    if (!runs.length) continue;
+    checked += 1;
+    const j = judgeRuns(runs, now);
+    if (!j) continue;
+    const entry = { id: file.replace(/\.ya?ml$/, ''), name: w.name, ...j };
+    if (j.weekFails) weekFailJobs += 1;
+    if (j.red) red.push(entry);
+    else if (j.weekFails) recovered.push(entry);
+  }
+  const issues = (await listOpenIssues(repo, { token, fetchImpl })).filter((i) => !i.pull_request);
+  const trackers = issues
+    .filter((i) => i.user && i.user.login === 'github-actions[bot]' && /\[workflow-(fail:[^\]]+|stale)\]/.test(i.title || ''))
+    .map((i) => ({ number: i.number, title: i.title, url: i.html_url }));
+  const byLabel = BACKLOG_LABELS.map((label) => {
+    const hit = issues.filter((i) => (i.labels || []).some((l) => (l.name || l) === label));
+    const oldest = hit.map((i) => i.created_at).sort()[0] || null;
+    return { label, count: hit.length, oldest };
+  });
+  const count = (l) => (byLabel.find((b) => b.label === l) || {}).count || 0;
+  const backlog = { total: issues.length, byLabel, codexReview: count('codex-review'), fundingRound: count('funding-watch-round') };
+
+  const prs = await req(`/repos/${repo}/pulls?state=open&per_page=100`);
+  const idlePrs = (prs || [])
+    .filter((p) => !p.draft && now - Date.parse(p.updated_at) > 3 * DAY)
+    .map((p) => ({ number: p.number, title: p.title, url: p.html_url, idleDays: Math.floor((now - Date.parse(p.updated_at)) / DAY) }));
+
+  let deploy;
+  try {
+    const res = await (fetchImpl || fetch)(siteUrl, { headers: { 'cache-control': 'no-cache' } });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const v = await res.json();
+    const live = await req(`/repos/${repo}/commits/${v.commit}`);
+    const head = await req(`/repos/${repo}/commits/${branch}`);
+    const lagHours = deployLagHours(live.commit.committer.date, head.commit.committer.date);
+    deploy = { live: String(v.commit).slice(0, 7), main: String(head.sha).slice(0, 7), builtAt: v.built_at, lagHours, behind: lagHours != null && lagHours > 12 };
+  } catch (e) {
+    deploy = { error: e.message };
+  }
+  return { checked, red, recovered, weekFailJobs, trackers, backlog, idlePrs, deploy };
+}
+
+async function main() {
+  const token = process.env.GITHUB_TOKEN;
+  const repo = process.env.GITHUB_REPOSITORY;
+  if (!token || !repo) { console.error('::error::site-health needs GITHUB_TOKEN and GITHUB_REPOSITORY'); process.exit(1); }
+  const now = Date.now();
+  const mode = process.env.HEALTH_MODE || (new Date(now).getUTCDay() === 1 ? 'weekly' : 'daily');
+  const mutate = process.env.HEALTH_MUTATE !== 'false';
+  const branch = process.env.HEALTH_BRANCH || 'main';
+  const siteUrl = process.env.HEALTH_SITE_URL || 'https://cohoanalytics.com/version.json';
+  const state = await collect({ repo, token, branch, now, siteUrl });
+  const body = renderBody(state, now);
+  console.log(body);
+  if (!mutate) { console.log('\n(HEALTH_MUTATE=false: no issue touched)'); return; }
+
+  const issues = await listOpenIssues(repo, { token });
+  const mine = issues.find((i) => !i.pull_request && i.user && i.user.login === 'github-actions[bot]' && (i.title || '').includes(MARKER));
+  let number;
+  let prev = null;
+  if (mine) {
+    number = mine.number;
+    prev = previousState(mine.body);
+    await ghRequest(`/repos/${repo}/issues/${number}`, { token, method: 'PATCH', body: { body } });
+  } else {
+    const created = await ghRequest(`/repos/${repo}/issues`, { token, method: 'POST', body: {
+      title: TITLE, body, labels: ['maintenance'],
+      ...(process.env.HEALTH_ASSIGNEE ? { assignees: [process.env.HEALTH_ASSIGNEE] } : {}),
+    } });
+    number = created.number;
+  }
+  if (shouldComment({ mode, prev, state })) {
+    await ghRequest(`/repos/${repo}/issues/${number}/comments`, { token, method: 'POST', body: { body: renderComment(state, mode) } });
+    console.log(`Commented on #${number} (${mode}).`);
+  }
+  console.log(`Site health inbox: #${number}`);
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  main().catch((e) => { console.error(`::error::site-health: ${e.message}`); process.exit(1); });
+}
