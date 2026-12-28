@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-28T19:38:23.560Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-28T22:51:52.800Z. Do not edit by hand.
 
 ---
 
@@ -72,7 +72,7 @@
 | `market-analysis.html` | Full market study | COHO Analytics | 9.5 KB |
 | `market-intelligence.html` | Colorado Deep Dive | COHO Analytics | 1.1 KB |
 | `member-sign-in.html` | Member sign in | COHO Analytics | 9.9 KB |
-| `methods.html` | Computational Methods | COHO Analytics | 70.3 KB |
+| `methods.html` | Computational Methods | COHO Analytics | 72.5 KB |
 | `og-card.html` | Share card — COHO Analytics | 2.1 KB |
 | `opportunities-hub.html` | Opportunities · COHO Analytics | 12.3 KB |
 | `pipeline.html` | How Affordable Housing Gets Built in Colorado | COHO Analytics | 2.2 KB |
@@ -2101,7 +2101,7 @@
 
 ## Test Files
 
-841 test files found.
+842 test files found.
 
 | File | Size |
 |------|------|
@@ -2127,6 +2127,7 @@
 | `test/ami-mix-income-average.test.js` | 2.5 KB |
 | `test/answer-first-screen.test.js` | 2.1 KB |
 | `test/api-config-wrapper-url-sanitization.test.js` | 3.0 KB |
+| `test/app-back.test.mjs` | 3.4 KB |
 | `test/aria-list-ownership.test.js` | 2.1 KB |
 | `test/assessor-sales-tracts.test.mjs` | 4.3 KB |
 | `test/assessor-sales.test.mjs` | 5.0 KB |
@@ -2792,7 +2793,7 @@
 | `test/test_soft_funding_tracker.js` | 13.5 KB |
 | `test/through-commuters.test.mjs` | 6.2 KB |
 | `test/tigerweb-timeout.test.js` | 6.2 KB |
-| `test/tool-real-inputs.test.js` | 17.5 KB |
+| `test/tool-real-inputs.test.js` | 17.8 KB |
 | `test/tool-watch.test.js` | 4.6 KB |
 | `test/tract-drive-times.test.js` | 3.5 KB |
 | `test/tract-geometry-integrity.test.js` | 18.0 KB |
