@@ -5860,7 +5860,7 @@
       heading('Middle-income credit (MIHTC)');
       if (mi.applicableFraction !== null) row('MIHTC homes’ share of all homes', pct(mi.applicableFraction), mi.mihtcUnits + ' of ' + mi.units + ' homes (' + mi.citations.fraction + ').');
       if (mi.incomeRange) row('Who the homes serve', mi.incomeRange.min + '% to ' + mi.incomeRange.max + '% of area income (' + mi.incomeRange.maxRuralResort + '% in rural resort counties)',
-        'CHFA sets no MIHTC rent cap; the market study assumes a tenant pays up to 40% of income (' + mi.incomeRange.citation + ').');
+        'Rent is capped by law at 30% of the income limit for the home’s AMI level, counted at 1.5 people a bedroom (HB24-1316, C.R.S. 39-22-5402(14)): CHFA’s published rent for that level. The market study assumes a tenant pays up to 40% of income (' + mi.incomeRange.citation + ').');
       row('Test 1, basis: eligible costs × share × rate ÷ 5', mi.methodOne === null ? (mi.reason || 'Not available') : fmt(mi.methodOne) + ' a year',
         mi.rate !== null ? 'Rate ' + (mi.rate * 100).toFixed(1).replace(/\.0$/, '') + '% of eligible costs over ' + mi.years + ' years (' + mi.citations.rate + ').' : null);
       row('Test 2, gap: what is left after other sources ÷ price ÷ 5', mi.methodTwo === null ? (mi.reason || 'Not available') : fmt(mi.methodTwo) + ' a year',
