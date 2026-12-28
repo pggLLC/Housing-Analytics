@@ -123,6 +123,7 @@ test:deal-gap-committed
 test:deal-perm-tax-exempt
 test:deal-ha-partner
 test:design-brief-seniors
+test:deal-start-cost
 
 [part-3]
 test:deal-calc-page-forward

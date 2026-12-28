@@ -392,9 +392,24 @@
           "file": "hub/deal-quick.js",
           "function": "costGrowth",
           "sha": "d4db13faece69990"
+        },
+        {
+          "file": "js/deal-start-cost.js",
+          "function": "startCost",
+          "sha": "e401c6e46b6b1eac"
+        },
+        {
+          "file": "js/deal-calculator.js",
+          "function": "applyStartCost",
+          "sha": "f4206637d1cc6455"
+        },
+        {
+          "file": "js/deal-cost-basis.js",
+          "function": "exampleLines",
+          "sha": "bffdc286a9e71d85"
         }
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "section": "m-quick-fill",

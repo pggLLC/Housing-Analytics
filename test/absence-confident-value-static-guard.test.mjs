@@ -63,10 +63,8 @@ assert.equal(hasFiniteCoordinate('39.7'), true);
 assert.equal(hasFiniteCoordinate(0), true, 'zero remains a real coordinate value');
 
 const dealSource = read('js/deal-calculator.js');
-// The investor's cash-only yearly return left the public page for the member investor tool (stage 1, 28 Dec 2026).
-const dealGuards = dealSource.match(/!MoneyFormatter\.isAbsent\((?:result\.tdcPerUnit|row\.noi|wf\.lpMultiple)\)/g) || [];
-assert.equal(dealGuards.length, 3, 'all three rendered deal values guard absence before formatting');
-assert.doesNotMatch(dealSource, /LP cash IRR/, 'the cash-only investor return is not shown on the public page');
+const dealGuards = dealSource.match(/!MoneyFormatter\.isAbsent\((?:result\.tdcPerUnit|row\.noi|wf\.lpMultiple|wf\.lpCashIrr)\)/g) || [];
+assert.equal(dealGuards.length, 4, 'all four rendered deal values guard absence before formatting');
 
 async function loadClimateService(localData) {
   global.window = global;

@@ -132,8 +132,8 @@
     'overhead', 'profit', 'bonds', 'insurance', 'contractor_contingency', 'owner_contingency', 'escalation', 'design',
     'permits', 'financing', 'soft_contingency', 'developer_fee', 'consultant_fee', 'reserves']);
 
-  // INVENTED example budget, totalling the calculator's default $20,000,000.
-  // It is a starting point to overwrite, not a typical or real project.
+  // INVENTED example budget, totalling $20,000,000: its split is a starting point to overwrite, not a typical or
+  // real project. The full calculator scales it to its starting total cost (exampleLines(total)).
   var EXAMPLE_BUDGET = Object.freeze({
     land: 1000000, site_work: 1000000, structures: 10400000,
     general_requirements: 600000, overhead_profit: 750000, contractor_contingency: 500000,
@@ -146,13 +146,27 @@
   });
   var EXAMPLE_PARTIAL = Object.freeze({ construction_interest: 400000, construction_other: 200000 });
 
-  function exampleLines() {
-    return LINE_TEMPLATE.map(function (t) {
+  // With a total, every amount and basis part is scaled to it, rounded, and the rounding left over put on the
+  // largest line so the lines add up to the total exactly (as the quick estimate's scaledLines does). The full
+  // calculator passes the starting total cost from js/deal-start-cost.js; the split stays the invented example's.
+  function exampleLines(total) {
+    var lines = LINE_TEMPLATE.map(function (t) {
       var line = { id: t.id, label: t.label, group: t.group, basis: t.basis, amount: EXAMPLE_BUDGET[t.id] == null ? null : EXAMPLE_BUDGET[t.id] };
       if (t.basis === 'partial') line.eligibleAmount = EXAMPLE_PARTIAL[t.id];
       if (CONTINGENCY_KINDS[t.id]) line.used = line.amount == null ? null : 0;
       return line;
     });
+    if (!(Number(total) > 0)) return lines;
+    var amt = function (l) { return l.amount == null ? 0 : l.amount; };
+    var from = lines.reduce(function (s, l) { return s + amt(l); }, 0), k = Number(total) / from;
+    lines.forEach(function (l) {
+      if (l.amount != null) l.amount = Math.round(l.amount * k);
+      if (l.eligibleAmount != null) l.eligibleAmount = Math.round(l.eligibleAmount * k);
+    });
+    var left = Math.round(Number(total)) - lines.reduce(function (s, l) { return s + amt(l); }, 0);
+    var big = lines.reduce(function (a, b) { return amt(b) > amt(a) ? b : a; });
+    big.amount += left;
+    return lines;
   }
 
   function num(v) {
