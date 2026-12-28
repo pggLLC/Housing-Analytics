@@ -253,7 +253,7 @@
     if (at === '#/deal-calculator' && /deal-calculator\.html$/.test(String((global.location && global.location.pathname) || ''))) at = 'deal-calculator.html';
     var to = OTHER[at], isOwn = OWN_PAGES.indexOf(at) > -1;
     if (!to || (k === 'own') === isOwn) return null;
-    var w = working(), g = w ? encodeURIComponent(w.geoid) : '';
+    var w = stepPath.w || working(), g = w ? encodeURIComponent(w.geoid) : '';
     // On the public site the full studies are for members: open the free check for that kind of home instead.
     if (memberOnlyHere() && (to === OWN[2][2] || to === 'deal-market-analysis.html')) to = k === 'own' ? '#/for-sale' : '#/market';
     return to.charAt(0) === '#' ? go(placed(to, w)) : LIVE() + withPlace(to, g);
@@ -269,6 +269,7 @@
     // a visitor back to rentals in one tap (rent or own walk, 28 Dec 2026).
     if (OWN_PAGES.indexOf(at) > -1 && prod !== 'mixed') prod = 'for-sale';
     stepPath.at = at;
+    stepPath.w = w; // the place the bar is drawn for, so the tenure switch keeps it (Codex on HA #3514)
     // On the public site a step whose tool is for members opens its free version (paul, 3 Dec 2026, "now me 3, 4
     // and 5"): Market Analysis opens the free Market check, and for for-sale homes Ownership Need and the For-Sale
     // Market Study open the free For-sale and ownership page. Members keep the full tools.
@@ -319,7 +320,7 @@
     var ownAlso = OWN_ALSO.map(function (x) { return '<a href="' + esc(LIVE() + withPlace(x[1], g)) + '">' + esc(x[0]) + '</a>'; });
     var also = prod === 'mixed' ? '<p class="sp-also">For the for-sale homes, also: ' + Object.keys(OWN).map(function (i) {
       return '<a href="' + esc(OWN[i][3] ? go(placed(OWN[i][3], w)) : LIVE() + withPlace(OWN[i][2], g)) + '">' + esc(+i === 2 ? 'Full for-sale market study' : OWN[i][0]) + '</a> (step ' + (+i + 1) + ')';
-    }).concat(ownAlso).join(' · ') + '</p>' : prod === 'for-sale' ? '<p class="sp-also">Also for homes for sale: ' + ownAlso.join(' · ') + '</p>' : '';
+    }).concat(ownAlso).join(' · ') + '</p>' : chosen === 'for-sale' ? '<p class="sp-also">Also for homes for sale: ' + ownAlso.join(' · ') + '</p>' : '';
     // One line says where you are: the step, and the place, with a way to change or clear it. The same line rides
     // at the top of the screen once the bar scrolls away (bindStepBar).
     var step = hereAt > -1 ? '<span class="sp-of">Step ' + (hereAt + 1) + ' of ' + PATH.length + ' · <strong>' + esc(hereName || PATH[hereAt][0]) + '</strong></span>' : '';
@@ -490,6 +491,6 @@
   }
   if (global.LabShell) bindStepBar();
 
-  global.LabStep = { PATH: PATH, OWN: OWN, product: product, placed: placed, withPlace: withPlace, WORK_KEY: WORK_KEY, MEMBER_KEY: MEMBER_KEY, working: working, setWorking: setWorking, viewing: viewing, keptSite: keptSite, nameFor: nameFor, headerPlace: headerPlace, clearWorking: clearWorking, path: stepPath, mount: mount, bind: bindStepBar,
+  global.LabStep = { PATH: PATH, OWN: OWN, product: product, placed: placed, withPlace: withPlace, WORK_KEY: WORK_KEY, MEMBER_KEY: MEMBER_KEY, working: working, setWorking: setWorking, viewing: viewing, keptSite: keptSite, nameFor: nameFor, headerPlace: headerPlace, clearWorking: clearWorking, path: stepPath, tenureHref: tenureHref, mount: mount, bind: bindStepBar,
     refresh: function () { if (bindStepBar.check) bindStepBar.check(); } };
 })(window);

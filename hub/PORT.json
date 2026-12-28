@@ -21,7 +21,7 @@
   "policy-hub.html"
  ],
  "lab": {
-  "commit": "16b107d716f44f683d1071466408058ca9679f24",
+  "commit": "9c4170907592dafb653fed98e8c9c385f7665317",
   "dirty": false
  },
  "files": {
@@ -128,7 +128,7 @@
   "hub/slider.js": "8af257af0c99e0dd98be109775e5e0c8abc6c61b77e2ad2eae90351001d3c76e",
   "hub/small-pages.css": "01c03c267e836964d60cf723e0fb1ba0c1e6bc13a3ef7b1b3cb10bd179d5c9d8",
   "hub/start-numbers.js": "02401031d38aa3948c44f67640313c8f623f942902a6ef2395beda7551be440a",
-  "hub/step-bar.js": "c6038c8c1c124ee6a572d482465d39c9ffbbc2c77a851f75d11a65cbf8b291e9",
+  "hub/step-bar.js": "7a780be8deee0182c960cf15ed840b832596916fa968484fd8538077764a17ff",
   "hub/strength.js": "7562c2118fb0ca732567a92e49c755b72159e46a549a1eafefb90b4f7b31a7e0",
   "hub/templates.css": "b00aa13b17d3a20c5cce9be730e390002a9ea8829a9929d1dd19dc3a0d77adfb",
   "hub/templates.js": "8daccda1284c2c99087b7cbbacc8ae94d84e0a8eccb239d075468e3592378a38",
