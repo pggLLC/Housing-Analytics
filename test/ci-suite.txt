@@ -391,6 +391,7 @@ test:local-incentives
 test:local-support
 test:tool-watch
 test:public-build
+test:app-back
 test:site-search
 test:page-dates
 test:insights-agreement
