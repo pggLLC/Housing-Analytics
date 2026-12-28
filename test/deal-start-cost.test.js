@@ -101,39 +101,11 @@ function ruleBlock(src) {
     assert.ok(!page.errors.length, page.errors.join(' | '));
   });
 
-  await test('a small project starts higher a home, a large one lower (paul, 28 Dec 2026)', async () => {
-    assert.ok(S.sizeFactor(20) > 1.17 && S.sizeFactor(100) < 0.97 && S.sizeFactor(60) === 1, 'the size shape');
-    const page = await openPage('', null, { startTdc: null });
-    await sleep(400);
-    setField(page, 'dc-units', 20);
-    await sleep(200);
-    const tdc = page.d.getElementById('dc-tdc');
-    assert.equal(tdc.value, String(S.startCost(20, '2027', fred).total), '20 homes');
-    assert.ok(Number(tdc.value) > 20 * S.startCost(60, '2027', fred).perHome, 'more a home than at 60');
-    assert.match(page.w.InputProvenance.get(tdc).origin.meta.source, /raised 17\.6% for the project’s size/);
-  });
-
-  await test('a podium, garage, concrete or steel building starts 12% higher a home (paul, 28 Dec 2026)', async () => {
-    assert.equal(S.startCost(60, '2027', fred, 'podium').type, 1.12);
-    assert.equal(S.startCost(60, '2027', fred, 'walk_up').type, 1, 'no step for walk-ups');
-    const page = await openPage('', null, { startTdc: null });
-    await sleep(400);
-    setField(page, 'dc-building-type', 'podium');
-    await sleep(200);
-    const tdc = page.d.getElementById('dc-tdc');
-    assert.equal(tdc.value, String(S.startCost(60, '2027', fred, 'podium').total), '60 podium homes');
-    assert.match(page.w.InputProvenance.get(tdc).origin.meta.source, /raised 12% for a podium, garage, concrete or steel building/);
-    setField(page, 'dc-building-type', 'walk_up');
-    await sleep(200);
-    assert.equal(tdc.value, String(S.startCost(60, '2027', fred).total), 'back to the plain start');
-    const CB = require(path.join(root, 'js/deal-cost-basis.js'));
-    const tables = JSON.parse(fs.readFileSync(path.join(root, 'data/policy/chfa-common-app-tables.json'), 'utf8'));
-    const args = kind => ({ tables, countyFips: '08077', buildingType: kind, units: 60, rows: [{ bedrooms: '2BR', units: 60 }], applicableFraction: 1, creditRate: 0.09 });
-    const pod = CB.costBasisLimitCheck(args('podium')), elev = CB.costBasisLimitCheck(args('elevator'));
-    assert.equal(pod.reason, elev.reason, 'CHFA reads a podium as an elevator building');
-    assert.ok(pod.checked && pod.credit > 0 && pod.credit === elev.credit, 'same credit as elevator');
-    assert.notEqual(elev.credit, CB.costBasisLimitCheck(args('walk_up')).credit, 'and not the walk-up limit');
-    assert.ok(!page.errors.length, page.errors.join(' | '));
+  await test('the start has no size or building-type step: neither passed the year-by-year test (paul, 28 Dec 2026)', () => {
+    const per = S.startCost(60, '2027', fred).perHome;
+    assert.equal(S.startCost(20, '2027', fred).perHome, per, '20 homes cost the same a home as 60');
+    assert.equal(S.startCost(150, '2027', fred).perHome, per, '150 homes too');
+    assert.equal(S.sizeFactor, undefined, 'no size shape');
   });
 
   const working = { 'coho-lab-working': { geoid: '08077', label: 'Mesa County', at: Date.now() } };

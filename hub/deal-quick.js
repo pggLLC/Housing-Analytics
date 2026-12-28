@@ -61,20 +61,6 @@
   var COST_RURAL = [['Park Village on 7th', 'Cortez'], ['crawford-commons-clifton', 'Clifton'], ['Apartments at Salt Flats', 'Grand Junction']];
   var COST_TRIBAL = ['ute-mountain-homes-i-towaoc', 'Towaoc'];
   var COST_INDEX = 'WPUIP231120';
-  // Project size (paul, 28 Dec 2026: "per home breaks down below a certain number"; picked "Both: market homes +
-  // small-project cost"). A fixed part plus a part a home, fit on the 70 hand-read Colorado applications and deal files
-  // of 2021-26, each as a share of its year's median: cost a home / median = 0.920 + 5.32 / homes (fixed part t 2.2).
-  // Those of 30 homes or fewer ran 18% above their year (4), 31 to 45 homes 5% above (8), larger ones level.
-  // Predicting each from the other 69, the shape cut the lean on deals of 40 homes or fewer from -15.6% to -9.1%, with
-  // no smaller typical miss (16.5% vs 15.6%): it corrects a lean, not the scatter. Held at 15 homes, the smallest record.
-  // 60 homes, the deals' middle size, is the median itself.
-  var COST_SIZE = { perHome: 0.920, fixed: 5.32, ref: 60, floor: 15 };
-  // Building type (paul, 28 Dec 2026, tapped "Add podium at +12%"). The 70 records hand-coded by type: podium, wrap
-  // around a garage, concrete, steel or mass timber (13) ran about 12% a home above wood-frame elevator buildings of the
-  // same size (bootstrap 90% range +3% to +23%; deal files +16%, narratives +13%). Predicting each year from earlier
-  // years, the lean on those deals fell from -11.4% to -4.3%. Walk-ups, townhomes and renovations crossed zero and made
-  // that test worse, so they have no step. HUD's 2024 unit TDC limits put elevator 7-10% over walk-up (a ratio check).
-  var COST_KIND = { podium: 1.12 };
   function quantile(a, p) {
     var v = a.slice().sort(function (x, y) { return x - y; }), i = (v.length - 1) * p, lo = Math.floor(i);
     return v[lo] + (v[Math.min(lo + 1, v.length - 1)] - v[lo]) * (i - lo);
@@ -89,20 +75,19 @@
     var now = o.slice(-12), then = o.slice(-48, -36);
     return { rate: Math.pow(avg(now) / avg(then), 1 / 3) - 1, from: String(then[0].date).slice(0, 7), to: String(now[11].date).slice(0, 7) };
   }
-  // The starting cost for this many homes and this credit year. An earlier step for deals of 40 homes or fewer
-  // (+17.5%) was dropped because its cutoff was found by looking, and a power curve (homes^b) did not hold out of
-  // sample (Statistics 27 Dec 2026); the fixed-plus-a-home shape above has no cutoff.
-  function sizeFactor(units) {
-    var n = Math.max(COST_SIZE.floor, Number(units) || COST_SIZE.ref);
-    return (COST_SIZE.perHome + COST_SIZE.fixed / n) / (COST_SIZE.perHome + COST_SIZE.fixed / COST_SIZE.ref);
-  }
-  function startCost(units, year, fred, kind) {
+  // The starting cost for this many homes and this credit year.
+  // Small deals: on the 70 applications of 2021-26, those of 40 homes or fewer ran 17.5% above the others of the same
+  // year, but that cutoff was found by looking. A smooth size curve chosen beforehand (cost a home ~ homes^b, b fit on
+  // earlier years only) did not hold: b -0.08 (t -1.75), and out of sample it missed more (15.3% vs 14.4%) and helped
+  // deals under 50 homes by 0.2 points (Statistics 27 Dec 2026). So the starting value has no size step;
+  // the fold names size as a reason a deal lands higher.
+  function startCost(units, year, fred) {
     var per = COST_DEALS.map(function (d) { return d[2]; }), g = costGrowth(fred);
-    var yrs = Math.max(0, Number(year || START.year) - COST_FROM), size = sizeFactor(units), type = COST_KIND[kind] || 1, k = (g ? Math.pow(1 + g.rate, yrs) : 1) * size * type;
+    var yrs = Math.max(0, Number(year || START.year) - COST_FROM), k = g ? Math.pow(1 + g.rate, yrs) : 1;
     var perHome = quantile(per, 0.5) * k, low = quantile(per, 0.25) * k, high = quantile(per, 0.75) * k;
     var tot = function (v) { return units > 0 ? Math.round(units * v / 100000) * 100000 : null; };
     return { perHome: perHome, total: tot(perHome), low: low, high: high, totalLow: tot(low), totalHigh: tot(high),
-      base: quantile(per, 0.5), baseLow: quantile(per, 0.25), baseHigh: quantile(per, 0.75), n: per.length, growth: g, years: yrs, size: size, kind: COST_KIND[kind] ? kind : null, type: type };
+      base: quantile(per, 0.5), baseLow: quantile(per, 0.25), baseHigh: quantile(per, 0.75), n: per.length, growth: g, years: yrs };
   }
   // While the reader has not typed a cost, the box follows the homes and the year.
   function syncCost(units) {
@@ -1407,8 +1392,7 @@
           : units > 0 ? '<span class="hint" id="quick-tdc-hint">That is ' + esc(money(q.tdc / units)) + ' a home, all costs.</span>' : '') +
         (q.tdcAuto ? '<details class="quick-help" data-quick-fold="tdc-why"' + (folds['tdc-why'] ? ' open' : '') + '><summary>Where does ' + esc(money(Math.round(sc.perHome / 1000) * 1000)) + ' a home come from?</summary>' +
           '<p>It is the middle all-in cost of ' + sc.n + ' Colorado tax credit applications from 2025 and 2026 whose cost is published: ' + esc(money(Math.round(sc.base / 1000) * 1000)) + ' a home. Half of them cost between ' + esc(money(Math.round(sc.baseLow / 1000) * 1000)) + ' and ' + esc(money(Math.round(sc.baseHigh / 1000) * 1000)) + '.' +
-          (sc.growth ? ' It is carried to ' + esc(String(q.year)) + ' at the pace of multifamily building material prices, ' + (Math.round(sc.growth.rate * 1000) / 10) + '% a year over the three years to ' + esc(['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][Number(sc.growth.to.slice(5, 7)) - 1] + ' ' + sc.growth.to.slice(0, 4)) + ', so for ' + esc(String(q.year)) + ' half of them would fall between ' + esc(money(Math.round(sc.low / sc.size / 1000) * 1000)) + ' and ' + esc(money(Math.round(sc.high / sc.size / 1000) * 1000)) + ' a home.' : '') +
-          (Math.abs(sc.size - 1) >= 0.005 ? ' For ' + esc(String(Math.round(units))) + ' homes it is ' + Math.round(Math.abs(sc.size - 1) * 1000) / 10 + '% ' + (sc.size > 1 ? 'higher' : 'lower') + ': part of a deal’s cost, such as design, fees and site work, does not shrink with fewer homes, and Colorado deals of 30 homes or fewer have cost about 18% more a home than larger ones.' : '') + '</p>' +
+          (sc.growth ? ' It is carried to ' + esc(String(q.year)) + ' at the pace of multifamily building material prices, ' + (Math.round(sc.growth.rate * 1000) / 10) + '% a year over the three years to ' + esc(['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][Number(sc.growth.to.slice(5, 7)) - 1] + ' ' + sc.growth.to.slice(0, 4)) + ', so for ' + esc(String(q.year)) + ' half of them would fall between ' + esc(money(Math.round(sc.low / 1000) * 1000)) + ' and ' + esc(money(Math.round(sc.high / 1000) * 1000)) + ' a home.' : '') + '</p>' +
           (function () {
             var per = function (id) { return COST_DEALS.filter(function (d) { return d[0] === id; })[0][2]; };
             var r = COST_RURAL.map(function (c) { return per(c[0]); }), lo = Math.min.apply(null, r), hi = Math.max.apply(null, r);
@@ -1421,7 +1405,7 @@
               '<p>Smaller homes cost about the same: deals of mostly studios and 1-bedrooms ran $476,000 a home, those of mostly 2-bedrooms or more $463,000. Kitchens, baths, site work and fees cost about the same per home.</p>';
           })() +
           '<p>Why a real deal lands higher or lower:</p><ul>' +
-          '<li>Land: bought, donated or leased.</li><li>Size: very small deals have cost more a home; the start allows for that, but small deals vary most.</li><li>Bedrooms: in Colorado deals so far, more bedrooms have not cost clearly more a home (above).</li>' +
+          '<li>Land: bought, donated or leased.</li><li>Size: very small deals have often cost more a home, though the data cannot yet prove by how much.</li><li>Bedrooms: in Colorado deals so far, more bedrooms have not cost clearly more a home (above).</li>' +
           '<li>Building type: townhomes, walk-ups and elevator buildings differ.</li><li>Wages: some public money requires prevailing wages.</li>' +
           '<li>Site work: soils, slopes, water and sewer taps.</li><li>Financing and reserves: loan interest, fees and reserves the lenders require.</li></ul>' +
           '<p>Checked on 52 applications from 2023 to 2026, each predicted only from the years before it: this rule missed a typical deal by about 14%, a little low. The old flat $20,000,000 missed by 30%, almost always too low. 9% or 4%, rehab or new, and place made no clear difference. A real budget beats any estimate; compare with a similar project in Deal summaries.</p>' +
@@ -1529,6 +1513,6 @@
     kind: function () { return kind; }, committedGapCard: committedGapCard,
     _inputs: function () { return data && q.county ? build(q, data, mods()) : null; },
     _state: function () { return q; }, _basicFields: function (units) { return basicFields(units); }, _follow: follow, _data: function (d) { data = d; asked = true; },
-    startCost: startCost, costGrowth: costGrowth, sizeFactor: sizeFactor, COST_SIZE: COST_SIZE, COST_KIND: COST_KIND, COST_DEALS: COST_DEALS, COST_RURAL: COST_RURAL, COST_TRIBAL: COST_TRIBAL,
+    startCost: startCost, costGrowth: costGrowth, COST_DEALS: COST_DEALS, COST_RURAL: COST_RURAL, COST_TRIBAL: COST_TRIBAL,
     _set: function (o) { q = Object.assign(JSON.parse(JSON.stringify(START)), { tdcAuto: false }, o); } };
 })(window);

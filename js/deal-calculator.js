@@ -187,9 +187,7 @@
     if (!prov || !tdcEl || !c) return;
     var grown = c.growth && c.years > 0;
     prov.markData(tdcEl, {
-      source: 'Median cost a home of ' + c.n + ' Colorado tax credit applications, 2025-26' + (grown ? ', grown by FRED WPUIP231120 (multifamily construction input prices)' : ', not yet grown to the credit year')
-        + (c.size && Math.abs(c.size - 1) >= 0.005 ? ', ' + (c.size > 1 ? 'raised ' : 'lowered ') + Math.round(Math.abs(c.size - 1) * 1000) / 10 + '% for the project’s size' : '')
-        + (c.kind === 'podium' ? ', raised ' + Math.round((c.type - 1) * 100) + '% for a podium, garage, concrete or steel building' : ''),
+      source: 'Median cost a home of ' + c.n + ' Colorado tax credit applications, 2025-26' + (grown ? ', grown by FRED WPUIP231120 (multifamily construction input prices)' : ', not yet grown to the credit year'),
       sourceUrl: 'methods.html#m-quick-cost', vintage: grown ? String(c.growth.to) : '2025-26', geography: 'Colorado',
       why: '$' + Math.round(c.perHome).toLocaleString('en-US') + ' a home; the middle half of those applications runs $' + Math.round(c.low).toLocaleString('en-US') + ' to $'
         + Math.round(c.high).toLocaleString('en-US') + '. The same start as the quick estimate. Enter your project figure.'
@@ -201,8 +199,7 @@
     var S = startCostModule();
     var unitsEl = document.getElementById('dc-units'), yearEl = document.getElementById('dc-qap-year');
     var units = unitsEl && Number(unitsEl.value) >= 1 ? Math.round(Number(unitsEl.value)) : START_UNITS;
-    var kindEl = document.getElementById('dc-building-type');
-    var c = S && S.startCost(units, (yearEl && yearEl.value) || S.DEFAULT_YEAR, doc || null, kindEl && kindEl.value === 'podium' ? 'podium' : null);
+    var c = S && S.startCost(units, (yearEl && yearEl.value) || S.DEFAULT_YEAR, doc || null);
     return c && c.total > 0 ? c : null;
   }
   var _startCostFollows = false;
@@ -242,7 +239,7 @@
     if (!tdcEl || recordedStartTdc() || forSalePage() || !startCostPristine()) return;
     markStartCost(tdcEl, startCostAt(null));
     _startCostFollows = true;
-    ['dc-units', 'dc-qap-year', 'dc-building-type'].forEach(function (id) {
+    ['dc-units', 'dc-qap-year'].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) { el.addEventListener('input', refreshStartCost); el.addEventListener('change', refreshStartCost); }
     });
@@ -251,7 +248,7 @@
       .then(function (doc) { if (doc) { _fredForBuilder = doc; refreshStartCost(); } }).catch(function () {});
   }
   // The homes from the Market check (paul, 28 Dec 2026: "full calculator should open based on market analysis, or start
-  // at number of homes"; picked "Both: market homes + small-project cost"). The Market check keeps the homes and AMI
+  // at number of homes"; after an independent QA, picked "Market check homes only"). The Market check keeps the homes and AMI
   // mix set under Capture rate for its place in this tab (sessionStorage coho-market-scenario-v1, hub/market.js), as
   // the quick estimate reads them. The full calculator opens on them only while its own 60-home start is untouched:
   // no link, no saved rent schedule, no homes typed. The start cost then follows them (Methods #m-quick-cost).
@@ -2761,7 +2758,6 @@
             <option value="" selected>Not chosen</option>
             <option value="elevator">Elevator</option>
             <option value="walk_up">Walk-up</option>
-            <option value="podium">Elevator over a podium or garage, or concrete or steel frame</option>
           </select>
         </label>
         <label data-dc-mode="rental" style="display:flex;align-items:flex-start;gap:.55rem;margin-bottom:var(--sp2);font-size:var(--small);cursor:pointer;">

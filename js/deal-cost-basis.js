@@ -535,8 +535,7 @@
     out.source = (t.source && t.source.title ? t.source.title.replace(/ Instructions$/, '') : 'CHFA Common Application') + ', 2027-28 QAP';
     var county = args.countyFips && t.counties[String(args.countyFips).padStart(5, '0')];
     if (!county) { out.reason = 'Select a county: CHFA\'s limits depend on the county\'s zone.'; return out; }
-    // A podium or garage building is an elevator building to CHFA, which has only the two columns.
-    var column = args.buildingType === 'elevator' || args.buildingType === 'podium' ? 'elevator' : args.buildingType === 'walk_up' ? 'walk_up' : null;
+    var column = args.buildingType === 'elevator' ? 'elevator' : args.buildingType === 'walk_up' ? 'walk_up' : null;
     if (!column) { out.reason = 'Choose elevator or walk-up: CHFA\'s limits differ by building type.'; return out; }
     var units = num(args.units);
     var byRow = {}, counted = 0;

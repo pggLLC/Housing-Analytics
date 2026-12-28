@@ -386,7 +386,7 @@
         {
           "file": "hub/deal-quick.js",
           "function": "startCost",
-          "sha": "a53a8ffb9a62fb90"
+          "sha": "5f41e6ebae6fb743"
         },
         {
           "file": "hub/deal-quick.js",
@@ -396,12 +396,12 @@
         {
           "file": "js/deal-start-cost.js",
           "function": "startCost",
-          "sha": "3b45c7e4bc7502cf"
+          "sha": "e401c6e46b6b1eac"
         },
         {
           "file": "js/deal-calculator.js",
           "function": "applyStartCost",
-          "sha": "9bebe0dfe300db0c"
+          "sha": "c925ba4b2d448d20"
         },
         {
           "file": "js/deal-calculator.js",
@@ -412,11 +412,6 @@
           "file": "js/deal-calculator.js",
           "function": "setStartCostValues",
           "sha": "c297051d3f6002ee"
-        },
-        {
-          "file": "js/deal-start-cost.js",
-          "function": "sizeFactor",
-          "sha": "ced9f6d9206eb4c4"
         },
         {
           "file": "js/deal-calculator.js",
