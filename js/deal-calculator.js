@@ -4545,7 +4545,7 @@
         // Prop 123 money reaches a tax credit deal two ways with different limits (Codex on #3534): the QAP 3.B.9
         // pilot award, a fixed amount a home offered with the credit award, and OEDIT's open-round LIHTC Gap Finance
         // loan for a deal already awarded (1.05 coverage, 10% of cost, $6,000,000; Guidelines 18 Oct 2026).
-        + '  <label class="dc-tr-p123path-wrap" style="display:block;margin-top:0.5rem;"' + (t.program === 'prop123' ? '' : ' hidden') + '>Prop 123 route'
+        + '  <label class="dc-tr-p123path-wrap" style="display:' + (t.program === 'prop123' ? 'block' : 'none') + ';margin-top:0.5rem;"' + (t.program === 'prop123' ? '' : ' hidden') + '>Prop 123 route'
         + '    <select class="dc-tr-p123path" style="' + inputCss + '">'
         + [['pilot', 'Award with the tax credit application (QAP 3.B.9 pilot)'], ['open_round', 'Open-round Gap Finance loan, after a credit award']].map(function (o) {
             return '<option value="' + o[0] + '"' + ((t.pathway || 'pilot') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
@@ -4615,7 +4615,10 @@
           rowEl.querySelector('.dc-tr-state').value = t.stateRequest ? 'yes' : 'no';
           if (t.program === 'prop123' && !t.pathway) t.pathway = 'pilot';
           rowEl.querySelector('.dc-tr-p123path').value = t.pathway || 'pilot';
-          rowEl.querySelector('.dc-tr-p123path-wrap').hidden = t.program !== 'prop123';
+          // An inline display would override [hidden], so the two move together (Codex on #3534).
+          var p123Wrap = rowEl.querySelector('.dc-tr-p123path-wrap');
+          p123Wrap.hidden = t.program !== 'prop123';
+          p123Wrap.style.display = t.program === 'prop123' ? 'block' : 'none';
           recalculate();
         });
         rowEl.querySelector('.dc-tr-p123path').addEventListener('change', function () { t.pathway = this.value; recalculate(); });

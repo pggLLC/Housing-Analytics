@@ -52,11 +52,15 @@ async function test(name, fn) {
   await test('a source\'s activity, status and state flag move its dollars on the table', async () => {
     const p = await openPage('', null, { jurisdiction: fruta });
     const wrap = () => p.d.querySelectorAll('[data-tranche-id]')[0].querySelector('.dc-tr-p123path-wrap');
+    // Rendered visibility, not only the attribute: an inline display would override [hidden] (Codex on #3534).
+    const shown = () => p.w.getComputedStyle(wrap()).display !== 'none';
     assert.equal(wrap().hidden, true, 'the Prop 123 route is hidden for another program');
+    assert.equal(shown(), false, 'and not drawn');
     setRow(p, 0, '.dc-tr-prog', 'prop123');
     assert.equal(rowField(p, 0, '.dc-tr-state'), 'yes', 'Prop 123 is a state request by default');
     // Codex on #3534: the route decides which limits apply; the pilot award is the default.
     assert.equal(wrap().hidden, false, 'a Prop 123 row asks its route');
+    assert.equal(shown(), true, 'and draws it');
     assert.equal(rowField(p, 0, '.dc-tr-p123path'), 'pilot', 'the QAP 3.B.9 pilot award by default');
     setRow(p, 0, '.dc-tr-amount', '2250000');
     const checks = () => p.w.DealEngine.dealChecks(p.w.__DealCalc.getResult()).items.filter(x => /^p123_/.test(x.id)).length;
@@ -64,6 +68,9 @@ async function test(name, fn) {
     setRow(p, 0, '.dc-tr-p123path', 'open_round');
     assert.equal(checks(), 2, 'the open-round loan gets both limit checks');
     setRow(p, 0, '.dc-tr-p123path', 'pilot');
+    setRow(p, 0, '.dc-tr-prog', 'chfa_htf');
+    assert.equal(shown(), false, 'switching away hides the route again');
+    setRow(p, 0, '.dc-tr-prog', 'prop123');
     setRow(p, 0, '.dc-tr-amount', '400000');
     assert.equal(cell(p, 'general', 'state'), money(400000), 'unassigned, it pays for the whole project');
     setRow(p, 0, '.dc-tr-activity', 'construction');
