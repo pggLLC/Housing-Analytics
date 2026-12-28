@@ -21,7 +21,7 @@
   "policy-hub.html"
  ],
  "lab": {
-  "commit": "34a2125cf581a0b150562c45eaf2b7ffd9480864",
+  "commit": "16b107d716f44f683d1071466408058ca9679f24",
   "dirty": false
  },
  "files": {
@@ -72,7 +72,7 @@
   "hub/fin-chapters.css": "5cd2a8f04c142efb00cabe50fa3fa1bd5680cc98fb94fd6048397c25ceb61d16",
   "hub/fin-chapters.js": "9374f2290ec16ff38ad46ccd11f2b49d86568fa12df2a0365326554115626386",
   "hub/financials.js": "0df432440421b01dd4f0cbf0c9c048b790b5d5e54faeeb72f568be03bb6940c9",
-  "hub/finder.js": "c1d65b2a1005b8cd2d2d0c08ed049d78628d5491467b2b1fe209ed2deb99e4b7",
+  "hub/finder.js": "0f944f1b5320235960e9cb50771967e4fc08bb40167b5a888e46ccda967d5b1f",
   "hub/geocode.js": "1430df14fecc8911dde2b493c3990942b4aa58b80ff293e7303b2e0d2f26f96f",
   "hub/guide-extract.js": "a32f06640c58f375eda96ac707162552ceabfe297aabad523e97c86cf6d1633d",
   "hub/guide.js": "3998f8c6d7adcaa4a1fc154ceebecc108617adc6909de6fc8e949b611c337377",
@@ -128,9 +128,9 @@
   "hub/slider.js": "8af257af0c99e0dd98be109775e5e0c8abc6c61b77e2ad2eae90351001d3c76e",
   "hub/small-pages.css": "01c03c267e836964d60cf723e0fb1ba0c1e6bc13a3ef7b1b3cb10bd179d5c9d8",
   "hub/start-numbers.js": "02401031d38aa3948c44f67640313c8f623f942902a6ef2395beda7551be440a",
-  "hub/step-bar.js": "ad35d7a4b066bb3c64d7d6f9a8600eb28c5bc68931cb157531b8c2c4a231bcea",
+  "hub/step-bar.js": "c6038c8c1c124ee6a572d482465d39c9ffbbc2c77a851f75d11a65cbf8b291e9",
   "hub/strength.js": "7562c2118fb0ca732567a92e49c755b72159e46a549a1eafefb90b4f7b31a7e0",
-  "hub/templates.css": "84a5178ed7c8f93793bf50203f370ed122522f651e5cd314e23cbeab54aacf4d",
+  "hub/templates.css": "b00aa13b17d3a20c5cce9be730e390002a9ea8829a9929d1dd19dc3a0d77adfb",
   "hub/templates.js": "8daccda1284c2c99087b7cbbacc8ae94d84e0a8eccb239d075468e3592378a38",
   "hub/terms.js": "382446088e246d4aec607fd9e8e4978c6e888f81811cab9b12a0d964ee04e74c",
   "hub/text-fit.css": "2f9a594ab90789848a6c65c024c9490b05d731b17cf57a31bc57a2a02a67455a",

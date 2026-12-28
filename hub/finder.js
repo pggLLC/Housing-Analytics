@@ -291,9 +291,12 @@
   }
 
   // Where each of the contract's project steps is done in the lab, or on the live site where the lab has no page yet.
+  function forSale() { return !!(global.LabStep && global.LabStep.product && global.LabStep.product() === 'for-sale'); }
   function stepHref(key, g) {
     var q = encodeURIComponent(g);
-    return { jurisdiction: '#/places', hsa: '#/place/' + q, market: '#/market?g=' + q, deal: '#/deal-calculator?g=' + q }[key] || null;
+    // Homes for sale open the for-sale tools, as the step bar above them does (rent or own walk, 28 Dec 2026).
+    var own = forSale();
+    return { jurisdiction: '#/places', hsa: '#/place/' + q, market: (own ? '#/for-sale?g=' : '#/market?g=') + q, deal: (own ? '#/sale-deal?g=' : '#/deal-calculator?g=') + q }[key] || null;
   }
   // A step as the contract recorded it: every figure it quotes, its date and its note, as the site's own page
   // lists them (js/workflow/recommendation-page.js renderProject). Its link opens the tool that saved it.
@@ -606,7 +609,8 @@
       // hand a council or funder, the funding deadlines, and who has been funded. The steps stay linked in the list above.
       T.next('What to do now', [{ href: '#/report?g=' + encodeURIComponent(g), label: 'Free report for ' + shortName(entry.label) }, { href: '#/projects?at=deadlines', label: 'Funding deadlines', secondary: true }, { href: '#/deals', label: 'Who got funded', secondary: true }]) +
       // To change an answer, the two steps it rests on, as before (nothing lost, Codex on HA #3497).
-      '<p class="note">To change the answer: <a href="#/market?g=' + esc(encodeURIComponent(g)) + '">Rental market check</a> · <a href="#/deal-calculator?g=' + esc(encodeURIComponent(g)) + '">Deal Calculator</a></p>';
+      (forSale() ? '<p class="note">To change the answer: <a href="#/for-sale?g=' + esc(encodeURIComponent(g)) + '">Buyer market check</a> · <a href="#/sale-deal?g=' + esc(encodeURIComponent(g)) + '">Quick for-sale estimate</a></p>'
+        : '<p class="note">To change the answer: <a href="#/market?g=' + esc(encodeURIComponent(g)) + '">Rental market check</a> · <a href="#/deal-calculator?g=' + esc(encodeURIComponent(g)) + '">Deal Calculator</a></p>');
   }
 
   Shell.views.finder = finder;
