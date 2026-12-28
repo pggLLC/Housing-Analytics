@@ -8,7 +8,9 @@ refreshed, so the backup run skipped. These tests use no network.
 import importlib.util
 import io
 import json
+import email.utils
 import urllib.error
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -28,9 +30,11 @@ def http_error(code):
     return urllib.error.HTTPError('https://news.google.com/rss', code, 'x', {}, io.BytesIO(b''))
 
 
+# Dated yesterday so the 90-day prune in main() never drops it as time passes.
 RSS = (b'<rss><channel><item><title>Town OKs 48 homes - Gazette</title>'
        b'<link>https://news.google.com/rss/articles/a</link>'
-       b'<pubDate>Sun, 27 Dec 2026 23:03:14 GMT</pubDate><description>x</description>'
+       b'<pubDate>' + email.utils.format_datetime(datetime.now(timezone.utc) - timedelta(days=1), usegmt=True).encode()
+       + b'</pubDate><description>x</description>'
        b'</item></channel></rss>')
 FEEDS = ['https://news.google.com/rss/search?q=a', 'https://news.google.com/rss/search?q=b']
 
