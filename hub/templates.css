@@ -2410,9 +2410,13 @@ main :where(details) > summary:focus-visible { outline: 2px solid var(--focus); 
 .sp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 nav.step-path ol > li.sp-done > .sp-box::before { background: var(--good); }
 .step-path .sp-done .sp-n { background: var(--good); border-color: var(--good); color: var(--card); }
-.sp-next { display: none; margin: 0 0 12px; }
-.sp-next-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 8px; background: var(--pine); color: var(--on-fill, #fff); font-weight: 600; text-decoration: none; }
-.sp-next-link.sp-back { background: transparent; color: var(--pine); border: 1.5px solid var(--pine); }
+/* Next (phone only): a plain link at the bar's right edge, not a filled button (paul 28 Dec: the pills "are still awful
+   on phone"). It keeps a 44px tap target; Back sits at the left edge. */
+.sp-next { display: none; margin: 0 0 12px; text-align: right; }
+.sp-next-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0; background: none; color: var(--pine); font-size: 15px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.sp-next-link:hover { text-decoration-thickness: 2px; }
+.sp-next:has(.sp-back) { text-align: left; }
+.sp-next-link.sp-back { color: var(--pine); }
 .sp-next-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 @media (max-width: 767px) {
   .sp-next { display: block; }
@@ -2751,7 +2755,14 @@ section.quick #quick-result > div[data-out="gapIfAwarded"] { order: -1; border-s
 /* Tax credit | Middle income | For sale: on a phone the step line is two rows, so the toggle takes its own slim row
    at full width, one joined control (paul, 28 Dec 2026: the first switch looked like three stacked buttons on a phone). */
 @media (max-width: 767px) {
-  /* Phone: no pill row. A short drop-down sits on the Change place line, right side (paul, 28 Dec). */
+  /* Phone: no pill row. A short drop-down takes its own line under Change place, left side. On the Change place line it
+     ran over "Change" once the place name was longer than about 8 letters (paul, 28 Dec: "still awful on phone"). */
   nav.step-path .sp-where .sp-tenure { display: none; }
-  nav.step-path .sp-where .sp-ten-pick { display: inline-flex; grid-column: 1 / -1; grid-row: 2; justify-self: end; }
+  nav.step-path .sp-where .sp-ten-pick { display: inline-flex; grid-column: 1 / -1; grid-row: 3; justify-self: start; }
+  /* Next (or Back) shares that line at the right, as "Next →", its step name kept for screen readers: a third line
+     would make the bar taller on these steps than on Pick a place and Housing needs. The row lets taps through to the
+     drop-down beside it. */
+  nav.step-path.sp-has-here:not(.sp-open):has(.sp-ten-pick) .sp-next { margin: -34px 0 16px; text-align: right; pointer-events: none; }
+  nav.step-path.sp-has-here:not(.sp-open):has(.sp-ten-pick) .sp-next-link { pointer-events: auto; }
+  nav.step-path.sp-has-here:not(.sp-open):has(.sp-ten-pick) .sp-next-to { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
