@@ -7,7 +7,7 @@
       "pr": "HA #3517",
       "now": "A town gets county growth half by its share of the county's households and half by its share of the county's household growth since 2010 (Methods section 15).",
       "patterns": [
-        "COHO splits (?:a county total )?by households\\b"
+        "COHO splits (?:a county total )?by households\\b(?!\\s*(?:,\\s*)?(?:and|plus|half)\\b)"
       ]
     },
     {
@@ -38,6 +38,12 @@
       ]
     }
   ],
+  "retired_sections": {
+    "_about": "Methods sections each retired method (scripts/audit/nothing-lost/retired-methods.json id) changes, besides section 16. Add an entry with each retirement: one missing is a finding.",
+    "growth-migration-presets": [
+      "m-need-demand"
+    ]
+  },
   "vintages": [
     {
       "id": "hud-chas",

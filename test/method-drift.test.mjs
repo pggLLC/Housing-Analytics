@@ -59,9 +59,39 @@ test('an older CHAS release fires; the current one, a dated note and an allowed 
   const current = { 'hud-chas': [2019, 2023] };
   assert.equal(findIn('x.html', 'HUD CHAS 2018–2022 counts renters by income.', RULES, current).length, 1);
   assert.equal(findIn('x.html', 'HUD CHAS 2019–2023 counts renters by income.', RULES, current).length, 0);
+  for (const t of ['HUD CHAS 2018 TO 2022 counts renters.', 'HUD Chas 2018-22 counts renters.', 'hud chas 2018 to 2022.']) {
+    assert.equal(findIn('x.html', t, RULES, current).length, 1, `missed: ${t}`);
+  }
   for (const d of RULES.dated_notes || []) {
     assert.equal(findIn(d.file, 'HUD CHAS 2018–2022; scenario presets', RULES, current).length, 0);
   }
+});
+
+test('the current blended town split, worded several ways, is not retired wording', () => {
+  for (const t of ['COHO splits by households and household growth since 2010, half each.',
+    'COHO splits by households, half by share and half by growth.', 'COHO splits by households plus household growth.']) {
+    assert.equal(findIn('x.html', t, RULES).length, 0, `false hit: ${t}`);
+  }
+  assert.equal(findIn('x.html', 'by each town’s share of jobs where COHO splits by households.', RULES).length, 1);
+});
+
+test('a retirement moves section 16 and the sections it names; one that names none is a finding', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'drift-ret-'));
+  fs.mkdirSync(path.join(dir, 'scripts/paper'), { recursive: true });
+  fs.mkdirSync(path.join(dir, 'scripts/audit/nothing-lost'), { recursive: true });
+  fs.mkdirSync(path.join(dir, 'data'));
+  fs.writeFileSync(path.join(dir, 'scripts/paper/methods-spec-sources.json'), JSON.stringify({ sections: [
+    { section: 'm-quick-cost', reviewed: '2026-12-28' }, { section: 'm-retired', reviewed: '2026-12-27' }] }));
+  fs.writeFileSync(path.join(dir, 'scripts/audit/nothing-lost/retired-methods.json'), JSON.stringify({ methods: [
+    { id: 'flat-start', retired: '2027-01-01' }, { id: 'orphan', retired: '2027-01-02' }] }));
+  fs.writeFileSync(path.join(dir, 'data/research-journal.json'), JSON.stringify({ entries: [
+    { id: 'calc', last_verified: '2026-12-28', depends_on_methods: ['m-quick-cost'] }] }));
+  const rules = { ...RULES, retired_sections: { 'flat-start': ['m-quick-cost'] } };
+  const ch = sectionChanges(dir, rules);
+  assert.equal(ch['m-quick-cost'], '2027-01-01');
+  assert.equal(ch['m-retired'], '2027-01-02');
+  const found = dueRecords(dir, '2027-02-01', 'data/research-journal.json', rules);
+  assert.deepEqual(found.map((f) => f.rule).sort(), ['m-quick-cost', 'unmapped-retirement']);
 });
 
 test('Methods section 16 may name retired methods; the rest of the page may not', () => {

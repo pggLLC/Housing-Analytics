@@ -91,10 +91,10 @@ export function findIn(file, text, rules, current = {}) {
     for (const v of rules.vintages || []) {
       const cur = current[v.id];
       if (!cur) continue;
-      const re = new RegExp(`\\b(20\\d\\d)${dash}(20)?(\\d\\d)\\b`, 'g');
+      const re = new RegExp(`\\b(20\\d\\d)${dash}(20)?(\\d\\d)\\b`, 'gi');
       for (const m of text.matchAll(re)) {
         const ctx = text.slice(Math.max(0, m.index - v.window), m.index + m[0].length + v.window);
-        if (!ctx.includes(v.near)) continue;
+        if (!ctx.toLowerCase().includes(v.near.toLowerCase())) continue;
         const a = Number(m[1]); const b = 2000 + Number(m[3]);
         if (b - a !== cur[1] - cur[0] || a >= cur[0]) continue;
         const snippet = near(text, m.index, 90);
@@ -107,26 +107,34 @@ export function findIn(file, text, rules, current = {}) {
 
 const addDays = (iso, n) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 
-// When each Methods section last changed: its reviewed date in methods-spec-sources.json, and for need sections
-// the date a method was retired (retired-methods.json), whichever is later.
-export function sectionChanges(root) {
+// When each Methods section last changed: its reviewed date in methods-spec-sources.json, or the date a method it
+// describes was retired (retired-methods.json), whichever is later. A retirement moves section 16 (m-retired) and the
+// sections rules.json retired_sections names for it; a retirement with no entry there is a finding, never a guess.
+export function sectionChanges(root, rules = loadRules()) {
   const spec = JSON.parse(fs.readFileSync(path.join(root, 'scripts/paper/methods-spec-sources.json'), 'utf8'));
   const out = {};
+  const unmapped = [];
   for (const s of spec.sections) if (s.reviewed) out[s.section] = s.reviewed;
+  const bump = (sec, date) => { if (!out[sec] || out[sec] < date) out[sec] = date; };
   const retiredFile = path.join(root, 'scripts/audit/nothing-lost/retired-methods.json');
   if (fs.existsSync(retiredFile)) {
     for (const m of JSON.parse(fs.readFileSync(retiredFile, 'utf8')).methods || []) {
       if (!m.retired) continue;
-      for (const sec of ['m-retired', 'm-need-demand']) if (!out[sec] || out[sec] < m.retired) out[sec] = m.retired;
+      bump('m-retired', m.retired);
+      const secs = (rules.retired_sections || {})[m.id];
+      if (!secs) { unmapped.push(m.id); continue; }
+      for (const sec of secs) bump(sec, m.retired);
     }
   }
+  Object.defineProperty(out, 'unmapped', { value: unmapped, enumerable: false });
   return out;
 }
 
-export function dueRecords(root, today, journalFile = 'data/research-journal.json') {
-  const changes = sectionChanges(root);
+export function dueRecords(root, today, journalFile = 'data/research-journal.json', rules = loadRules()) {
+  const changes = sectionChanges(root, rules);
   const journal = JSON.parse(fs.readFileSync(path.join(root, journalFile), 'utf8'));
-  const found = [];
+  const found = changes.unmapped.map((id) => ({ kind: 'due record', rule: 'unmapped-retirement', file: 'scripts/audit/method-drift/rules.json',
+    snippet: `retired method ${id} names no Methods sections in retired_sections` }));
   for (const e of journal.entries) {
     for (const sec of e.depends_on_methods || []) {
       const changed = changes[sec];
@@ -150,7 +158,7 @@ export function scan(root, { rules = loadRules(), today = null, files = null } =
     const raw = fs.readFileSync(path.join(root, f), 'utf8');
     found.push(...findIn(f, textOf(f, raw), rules, current));
   }
-  if (today && fs.existsSync(path.join(root, 'data/research-journal.json'))) found.push(...dueRecords(root, today));
+  if (today && fs.existsSync(path.join(root, 'data/research-journal.json'))) found.push(...dueRecords(root, today, 'data/research-journal.json', rules));
   return found;
 }
 
