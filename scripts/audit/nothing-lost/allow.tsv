@@ -383,3 +383,5 @@ deal-calculator.html|390|menu-open	link	continue in financials	moved	same link a
 *	link	find a siteevery site finding tool and record set on one page	moved	same menu item and page; label now matches the page title Opportunities (lab #706, paul "fix how-to problems" 28 Dec)	3518
 *	link	find a siteyou are hereevery site finding tool and record set on one page	moved	same menu item and page; label now matches the page title Opportunities (lab #706, paul "fix how-to problems" 28 Dec)	3518
 *	link	test a lihtc deal	moved	Next now opens the full Deal Calculator, which sizes MIHTC; the quick calculator stays in the menu and step bar (lab #708, paul "Fix the middle-income page" 28 Dec)	3518
+*	field	rental homestax credit rentals for households earning up to # of the area s midd	moved	same "What are you building?" choice; description now says AMI the plain way (lab #708, paul "Fix the middle-income page" 28 Dec)	3518
+*	field	middle income rentalrentals for households earning # to # of the area s middle i	moved	same "What are you building?" choice; description now says AMI the plain way (lab #708, paul "Fix the middle-income page" 28 Dec)	3518
