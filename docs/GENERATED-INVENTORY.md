@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-28T13:42:59.764Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-28T15:00:12.007Z. Do not edit by hand.
 
 ---
 
@@ -2076,7 +2076,7 @@
 | `data/policy_briefs_curated.json` | 458.1 KB | ✅ | — |
 | `data/polymarket-curated.json` | 6.1 KB | ✅ | — |
 | `data/polymarket-data.json` | 18.7 KB | ✅ | — |
-| `data/polymarket-history.json` | 305.0 KB | ✅ | — |
+| `data/polymarket-history.json` | 307.0 KB | ✅ | — |
 | `data/processed/rent_burden_crosscheck.json` | 648.2 KB | ✅ | — |
 | `data/provenance/deal-calculator.json` | 3.0 KB | ✅ | — |
 | `data/provenance/hna-scenario-builder.json` | 4.4 KB | ✅ | — |
