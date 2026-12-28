@@ -437,6 +437,11 @@
       "sources": [
         {
           "file": "hub/deal-quick.js",
+          "function": "ifAwardedCard",
+          "sha": "111e674f0193faa6"
+        },
+        {
+          "file": "hub/deal-quick.js",
           "function": "fillPlan",
           "sha": "065434d3664ae40e"
         },
@@ -485,7 +490,7 @@
         {
           "file": "js/deal-calculator.js",
           "function": "renderGapFillers",
-          "sha": "61ce9f9b6f3e23c3"
+          "sha": "2d6456c91552330f"
         },
         {
           "file": "js/deal-calculator-share.js",

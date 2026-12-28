@@ -438,8 +438,8 @@
   // open the for-sale tools for homes for sale. Before this only the old New project page could set it. An open
   // project's own choice still wins there (step-bar.js product()).
   var RENT_OWN = [
-    ['lihtc-rental', 'Rental homes', 'Tax credit rentals for households earning up to 80% of the area’s middle income.', [['#/market', 'Rental market check'], ['#/deal-calculator', 'Deal Calculator']]],
-    ['middle-income-rental', 'Middle-income rental', 'Rentals for households earning 80% to 120% of the area’s middle income.', [['#/middle-income', 'Middle-income rental'], ['#/market', 'Rental market check']]],
+    ['lihtc-rental', 'Rental homes', 'Tax credit rentals for households earning up to 80% of area median income (AMI).', [['#/market', 'Rental market check'], ['#/deal-calculator', 'Deal Calculator']]],
+    ['middle-income-rental', 'Middle-income rental', 'Rentals for households earning 80% to 120% of area median income (AMI), up to 140% in rural resort counties. The rental market check counts renters only up to 80%.', [['#/middle-income', 'the Middle-income rental guide'], ['deal-calculator.html', 'the full Deal Calculator, which sizes the middle-income credit']]],
     ['for-sale', 'Homes for sale', 'Deed-restricted, land trust or shared-equity homes.', [['#/for-sale', 'Buyer market check'], ['for-sale-calculator.html', 'For-sale deal calculator']]],
     ['mixed', 'Some of each', 'Rental steps first, with the for-sale tools listed under the step bar.', [['#/market', 'Rental market check'], ['#/for-sale', 'Buyer market check']]]];
   var RENT_OWN_KEY = 'coho:guided-product';
