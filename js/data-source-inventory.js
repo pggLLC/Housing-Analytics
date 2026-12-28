@@ -256,7 +256,7 @@
       provider: 'DOLA / Internal',
       url: 'https://cdola.colorado.gov/prop123',
       localFile: 'data/policy/prop123_jurisdictions.json',
-      lastUpdated: '2026-11-09',
+      lastUpdated: '2026-12-28',
       updateFrequency: 'As-filed',
       maxAgeDays: 180,
       geoUnit: 'Municipality / County',
