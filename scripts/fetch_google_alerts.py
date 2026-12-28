@@ -16,6 +16,12 @@ Environment variables:
     ALERTS_MAX_AGE_DAYS — maximum age of alerts to keep in archive (default: 90)
     ALERTS_WARN_BYTES — archive size that prints a workflow warning (default: 4.5 MiB;
                         nothing is dropped, the 5 MiB data size guard is the limit)
+    ALERTS_FEED_SPACING — seconds to wait between two feeds on the same host (default: 2)
+
+Exit status:
+    1 when every Google News search failed (the archive is left as it was), so the
+    run shows as failed and the backup schedule in weekly_housing_brief.yml tries
+    again the same day instead of treating the news as refreshed.
 
 Output:
     data/alerts/alerts_archive.json
@@ -27,6 +33,8 @@ import json
 import os
 import re
 import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -37,6 +45,17 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 OUT_FILE = REPO_ROOT / 'data' / 'alerts' / 'alerts_archive.json'
 DEFAULT_FEEDS_FILE = Path(__file__).parent / 'alert_feeds.txt'
 TIMEOUT = 20
+# On 28 Dec 2026 news.google.com answered all 32 searches of the 11:53 UTC run with
+# 503 or 429, the run found 0 new stories and still reported success. So: space the
+# searches out, retry a refused one after a wait, and fail the run when every Google
+# search failed. RETRY_WAITS are the waits before the 2nd and 3rd tries; RETRY_BUDGET
+# caps all retry waiting in one run so the job stays inside its 15-minute timeout.
+FEED_SPACING = float(os.environ.get('ALERTS_FEED_SPACING', '2'))
+RETRY_WAITS = (5, 20)
+RETRY_BUDGET = 240
+RETRY_STATUSES = {429, 500, 502, 503, 504}
+_sleep = time.sleep  # tests replace this
+_retry_spent = 0.0
 MAX_AGE_DAYS = int(os.environ.get('ALERTS_MAX_AGE_DAYS', '90'))
 # The data size guard (scripts/check-data-file-sizes.mjs) fails CI on any data file over
 # 5 MiB, and on 27 Dec 2026 this archive reached 5.03 MiB at 90 days. The writer below
@@ -110,18 +129,57 @@ def detect_region(text: str) -> str:
     return 'Colorado'
 
 
-def http_get(url: str) -> bytes:
+def _open(url: str) -> bytes:
     req = urllib.request.Request(url, headers={'User-Agent': 'HousingAnalytics/1.0'})
     with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
         return resp.read()
 
 
-def parse_feed(url: str) -> list[dict]:
-    """Parse an RSS/Atom feed and return a list of alert items."""
+def _retry_after(exc: Exception) -> float | None:
+    headers = getattr(exc, 'headers', None)
+    value = headers.get('Retry-After') if headers else None
+    try:
+        return float(value) if value else None
+    except ValueError:
+        return None
+
+
+def http_get(url: str) -> bytes:
+    """Fetch url; a 429/5xx answer or a network error is retried after a wait.
+
+    Other HTTP errors (404, 410) fail at once. Retry waiting across the whole run
+    is capped by RETRY_BUDGET, after which a refused feed fails on its first try.
+    """
+    global _retry_spent
+    attempt = 0
+    while True:
+        try:
+            return _open(url)
+        except Exception as exc:  # noqa: BLE001 - re-raised below when not retryable
+            retryable = (exc.code in RETRY_STATUSES) if isinstance(exc, urllib.error.HTTPError) \
+                else isinstance(exc, (urllib.error.URLError, TimeoutError, ConnectionError))
+            if not retryable or attempt >= len(RETRY_WAITS):
+                raise
+            wait = min(max(RETRY_WAITS[attempt], _retry_after(exc) or 0), 60)
+            if _retry_spent + wait > RETRY_BUDGET:
+                raise
+            print(f'  ↻ {exc}; trying again in {wait:.0f}s', file=sys.stderr)
+            _retry_spent += wait
+            _sleep(wait)
+            attempt += 1
+
+
+def parse_feed(url: str, failed: list[str] | None = None) -> list[dict]:
+    """Parse an RSS/Atom feed and return a list of alert items.
+
+    A feed that cannot be fetched returns [] and, when failed is given, is added to it.
+    """
     try:
         raw = http_get(url)
     except Exception as exc:
         print(f'  ⚠ Could not fetch {url}: {exc}', file=sys.stderr)
+        if failed is not None:
+            failed.append(url)
         return []
 
     items = []
@@ -228,6 +286,10 @@ def archive_body(meta: dict, alerts: list[dict], warn_bytes: int | None = None) 
     return body, warning
 
 
+def is_google_news(url: str) -> bool:
+    return urllib.parse.urlparse(url).netloc == 'news.google.com'
+
+
 def load_archive() -> list[dict]:
     if OUT_FILE.exists():
         try:
@@ -258,9 +320,15 @@ def main() -> int:
     existing_urls = {a.get('url') for a in existing if a.get('url')}
 
     new_items = []
+    failed: list[str] = []
+    last_host = None
     for feed_url in feeds:
+        host = urllib.parse.urlparse(feed_url).netloc
+        if host == last_host and FEED_SPACING > 0:
+            _sleep(FEED_SPACING)
+        last_host = host
         print(f'  Fetching: {feed_url}')
-        items = parse_feed(feed_url)
+        items = parse_feed(feed_url, failed)
         for item in items:
             if item.get('url') and item['url'] not in existing_urls:
                 new_items.append(item)
@@ -271,7 +339,18 @@ def main() -> int:
                 for old in existing:
                     if old.get('url') == item['url'] and not old.get('source_domain'):
                         old['source_domain'] = item['source_domain']
-    print(f'  Found {len(new_items)} new item(s)')
+    print(f'  Found {len(new_items)} new item(s); {len(failed)} of {len(feeds)} feed(s) failed')
+
+    google = [f for f in feeds if is_google_news(f)]
+    google_failed = [f for f in failed if is_google_news(f)]
+    if google and len(google_failed) == len(google):
+        print(f'::error::All {len(google)} Google News searches failed (blocked or down); '
+              f'the archive was left as it was so the backup run tries again today.',
+              file=sys.stderr)
+        return 1
+    if google_failed:
+        print(f'::warning::{len(google_failed)} of {len(google)} Google News searches failed; '
+              f'their stories wait for the next run.', file=sys.stderr)
 
     # Merge and prune by age
     cutoff = (datetime.now(timezone.utc) - timedelta(days=MAX_AGE_DAYS)).strftime('%Y-%m-%dT%H:%M:%SZ')
