@@ -53,7 +53,7 @@ check(deployLag(null, now) === null, 'an unreadable compare is null, not behind'
   const mk = (n, day) => Array.from({ length: n }, (_, i) => ({ status: 'completed', conclusion: 'success', created_at: `2026-12-${day}T${String(i % 24).padStart(2, '0')}:00:00Z` }));
   const req = async (p) => {
     asked.push(p);
-    const u = new URL(p, 'https://x');
+    const u = new URL(p, 'https://example.com');
     const ev = u.searchParams.get('event');
     const page = Number(u.searchParams.get('page') || 1);
     if (ev === 'schedule' && u.searchParams.get('created')) return { workflow_runs: page === 1 ? mk(100, 27) : page === 2 ? mk(70, 22) : [] };
@@ -80,7 +80,7 @@ check(/All clear/.test(renderBody(base, now)), 'a clean body says all clear');
 check(/all clear/.test(renderComment(base, 'weekly')), 'a clean weekly comment is one all-clear line');
 
 const bad = { ...base,
-  red: [{ id: 'fetch-market-rents', name: 'Fetch CO Market Rents', conclusion: 'cancelled', at: '2026-12-20T05:00:00Z', lastOkAt: '2026-11-20T05:00:00Z', url: 'https://x' }],
+  red: [{ id: 'fetch-market-rents', name: 'Fetch CO Market Rents', conclusion: 'cancelled', at: '2026-12-20T05:00:00Z', lastOkAt: '2026-11-20T05:00:00Z', url: 'https://example.com/run/1' }],
   backlog: { ...base.backlog, codexReview: 2 },
   idlePrs: [{ number: 9, title: 'T', url: 'https://example.com/pr/9', idleDays: 5 }],
   deploy: { ...base.deploy, lagHours: 20, pending: 2, behind: true },
