@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-28T02:11:28.339Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-28T05:12:47.636Z. Do not edit by hand.
 
 ---
 
@@ -37,13 +37,13 @@
 | `data-map-browser.html` | Data Map · Geographic Datasets · COHO Analytics | 85.4 KB |
 | `data-review-hub.html` | Data Trust Center | COHO Analytics | 39.8 KB |
 | `data-status.html` | Data Status | COHO Analytics | 25.3 KB |
-| `deal-calculator.html` | Deal calculator | COHO Analytics | 86.4 KB |
-| `deal-hub.html` | Build a deal · COHO Analytics | 13.9 KB |
+| `deal-calculator.html` | Deal calculator | COHO Analytics | 86.5 KB |
+| `deal-hub.html` | Build a deal · COHO Analytics | 14.0 KB |
 | `deal-market-analysis.html` | Full market study | COHO Analytics | 9.5 KB |
 | `deal-reference.html` | Deal reference | COHO Analytics | 17.1 KB |
 | `deal-summary.html` | Deal Summaries | COHO Analytics | 2.5 KB |
 | `economic-dashboard.html` | Economic Dashboard | COHO Analytics | 96.7 KB |
-| `for-sale-calculator.html` | For-sale deal calculator | COHO Analytics | 85.3 KB |
+| `for-sale-calculator.html` | For-sale deal calculator | COHO Analytics | 85.4 KB |
 | `for-sale-market-study.html` | Full for-sale market study | COHO Analytics | 9.4 KB |
 | `green-building-guide.html` | Green Building in a Colorado Deal | COHO Analytics | 16.9 KB |
 | `help-for-homebuyers.html` | Help for homebuyers | COHO Analytics | 6.0 KB |
@@ -72,7 +72,7 @@
 | `market-analysis.html` | Full market study | COHO Analytics | 9.5 KB |
 | `market-intelligence.html` | Colorado Deep Dive | COHO Analytics | 1.1 KB |
 | `member-sign-in.html` | Member sign in | COHO Analytics | 9.9 KB |
-| `methods.html` | Computational Methods | COHO Analytics | 60.6 KB |
+| `methods.html` | Computational Methods | COHO Analytics | 65.5 KB |
 | `og-card.html` | Share card — COHO Analytics | 2.1 KB |
 | `opportunities-hub.html` | Opportunities · COHO Analytics | 12.3 KB |
 | `pipeline.html` | How Affordable Housing Gets Built in Colorado | COHO Analytics | 2.2 KB |
@@ -2100,7 +2100,7 @@
 
 ## Test Files
 
-835 test files found.
+836 test files found.
 
 | File | Size |
 |------|------|
@@ -2179,7 +2179,7 @@
 | `test/chfa-rent-limits.test.js` | 11.4 KB |
 | `test/chfa-round-two-brief.test.mjs` | 7.4 KB |
 | `test/chrome-working-place.test.mjs` | 5.3 KB |
-| `test/ci-suite.txt` | 14.6 KB |
+| `test/ci-suite.txt` | 14.7 KB |
 | `test/ci-tools-are-declared.test.mjs` | 9.3 KB |
 | `test/ci-verifies-bot-commits.test.js` | 5.8 KB |
 | `test/co-construction-labor-cost.test.js` | 16.2 KB |
@@ -2378,6 +2378,7 @@
 | `test/funding-links-land-on-funding.test.js` | 2.0 KB |
 | `test/funding-rounds-clock.test.js` | 9.6 KB |
 | `test/funding-vs-need.test.mjs` | 20.6 KB |
+| `test/gap-fillers.test.js` | 9.8 KB |
 | `test/generated-change-can-wait.test.mjs` | 9.7 KB |
 | `test/geo-config-county-consistency.test.js` | 2.7 KB |
 | `test/geography-registry-phantoms.test.js` | 6.4 KB |
@@ -2655,7 +2656,7 @@
 | `test/policy-timeline-series.test.js` | 23.9 KB |
 | `test/policy-watch-rail.test.mjs` | 13.7 KB |
 | `test/polymarket-resolved.test.js` | 27.9 KB |
-| `test/predictor-policy-browser.test.js` | 8.6 KB |
+| `test/predictor-policy-browser.test.js` | 8.7 KB |
 | `test/predictor-policy.test.js` | 4.5 KB |
 | `test/preservation.test.js` | 17.3 KB |
 | `test/pro-forma.test.js` | 2.9 KB |
