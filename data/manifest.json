@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-27T16:25:14.997432Z",
+  "generated": "2026-12-28T02:12:11.945699Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -9859,7 +9859,7 @@
     "data/policy/leading-signals.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 221125
+      "bytes": 221531
     },
     "data/policy/lihtc-assumptions.json": {
       "featureCount": 0,
@@ -9929,7 +9929,7 @@
     "data/policy/prop123_jurisdictions.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 186640
+      "bytes": 194026
     },
     "data/policy/resale-conventions.json": {
       "featureCount": 0,

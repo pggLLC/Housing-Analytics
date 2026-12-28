@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-27T12:11:19.558Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-28T02:11:28.339Z. Do not edit by hand.
 
 ---
 
@@ -72,7 +72,7 @@
 | `market-analysis.html` | Full market study | COHO Analytics | 9.5 KB |
 | `market-intelligence.html` | Colorado Deep Dive | COHO Analytics | 1.1 KB |
 | `member-sign-in.html` | Member sign in | COHO Analytics | 9.9 KB |
-| `methods.html` | Computational Methods | COHO Analytics | 56.3 KB |
+| `methods.html` | Computational Methods | COHO Analytics | 60.6 KB |
 | `og-card.html` | Share card — COHO Analytics | 2.1 KB |
 | `opportunities-hub.html` | Opportunities · COHO Analytics | 12.3 KB |
 | `pipeline.html` | How Affordable Housing Gets Built in Colorado | COHO Analytics | 2.2 KB |
@@ -123,7 +123,7 @@
 | `data/affordable-housing/property-aliases.json` | 1.3 KB | ✅ | — |
 | `data/affordable-housing/property-websites.json` | 31.2 KB | ✅ | — |
 | `data/affordable-housing/regrid-parcels-by-place.json` | 957 B | ✅ | — |
-| `data/alerts/alerts_archive.json` | 5.03 MB | ✅ | — |
+| `data/alerts/alerts_archive.json` | 3.69 MB | ✅ | — |
 | `data/alerts/outlet-decisions.json` | 5.8 KB | ✅ | — |
 | `data/alerts/outlet-register.json` | 31.0 KB | ✅ | — |
 | `data/alerts/outlet-review.json` | 45.5 KB | ✅ | — |
@@ -328,7 +328,7 @@
 | `data/derived/market-analysis/neighborhood_access.json` | 3.87 MB | ✅ | — |
 | `data/derived/market-analysis/site_opportunities.json` | 9.3 KB | ✅ | — |
 | `data/derived/market-analysis/subsidy_layers.json` | 1.8 KB | ✅ | — |
-| `data/discovery-reports/latest.json` | 305.8 KB | ✅ | — |
+| `data/discovery-reports/latest.json` | 306.1 KB | ✅ | — |
 | `data/entitled-land/findings.json` | 2.1 KB | ✅ | — |
 | `data/environmental/epa-superfund-co.json` | 333.9 KB | ✅ | — |
 | `data/fixtures/example-for-sale-broad-income.scenario.json` | 7.0 KB | ✅ | — |
@@ -2042,7 +2042,7 @@
 | `data/policy/job-access.json` | 104.0 KB | ✅ | — |
 | `data/policy/jurisdiction-housing-progress.json` | 39.6 KB | ✅ | — |
 | `data/policy/land-disposition-models.json` | 20.5 KB | ✅ | — |
-| `data/policy/leading-signals.json` | 215.9 KB | ✅ | — |
+| `data/policy/leading-signals.json` | 216.3 KB | ✅ | — |
 | `data/policy/lihtc-assumptions.json` | 4.9 KB | ✅ | — |
 | `data/policy/lihtc-underwriting-rules.json` | 32.3 KB | ✅ | — |
 | `data/policy/local-commitment.json` | 67.1 KB | ✅ | — |
@@ -2056,7 +2056,7 @@
 | `data/policy/prop123-land-banking-status.json` | 36.0 KB | ✅ | — |
 | `data/policy/prop123-money-ledger.json` | 8.1 KB | ✅ | — |
 | `data/policy/prop123-rental-rules.json` | 33.2 KB | ✅ | — |
-| `data/policy/prop123_jurisdictions.json` | 182.3 KB | ✅ | — |
+| `data/policy/prop123_jurisdictions.json` | 189.5 KB | ✅ | — |
 | `data/policy/resale-conventions.json` | 7.6 KB | ✅ | — |
 | `data/policy/research-orgs-housing.json` | 7.8 KB | ✅ | — |
 | `data/policy/resident-services.json` | 36.8 KB | ✅ | — |
@@ -2100,7 +2100,7 @@
 
 ## Test Files
 
-833 test files found.
+835 test files found.
 
 | File | Size |
 |------|------|
@@ -2326,6 +2326,7 @@
 | `test/entitled-land-findings.test.mjs` | 2.0 KB |
 | `test/entry-path-starts-at-jurisdiction.test.mjs` | 19.7 KB |
 | `test/epa-sld-local-lookup.test.js` | 13.2 KB |
+| `test/equity-forecast-pace.test.js` | 4.2 KB |
 | `test/equity-pricing-drivers.test.js` | 11.5 KB |
 | `test/equity-pricing-single-source.test.mjs` | 10.6 KB |
 | `test/equity-pricing-watch.test.mjs` | 6.5 KB |
@@ -2459,7 +2460,7 @@
 | `test/hna-phone-speed-f9.test.js` | 11.5 KB |
 | `test/hna-profile-fetch-batches.test.js` | 5.2 KB |
 | `test/hna-projection-integrity.test.js` | 62.1 KB |
-| `test/hna-prop123-relationship.test.js` | 17.8 KB |
+| `test/hna-prop123-relationship.test.js` | 19.2 KB |
 | `test/hna-provenance-disclosure.test.js` | 4.0 KB |
 | `test/hna-qct-dda-unavailable.test.js` | 11.0 KB |
 | `test/hna-race-ethnicity-dp05.test.js` | 4.4 KB |
@@ -2861,6 +2862,7 @@
 | `tests/test_acs_reliability.py` | 19.0 KB |
 | `tests/test_acs_vintage_var_aliases.py` | 4.2 KB |
 | `tests/test_agency_releases.py` | 16.9 KB |
+| `tests/test_alerts_archive_size.py` | 3.1 KB |
 | `tests/test_award_rows.py` | 4.3 KB |
 | `tests/test_bps_monthly.py` | 6.4 KB |
 | `tests/test_build_chfa_apartment_survey.py` | 7.0 KB |
