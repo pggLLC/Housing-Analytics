@@ -1481,7 +1481,12 @@ main details > summary { min-height: 44px; box-sizing: border-box; padding-top: 
 .step-path .sp-ten[aria-pressed="true"]::before { background: var(--card); box-shadow: 0 1px 2px rgba(0,0,0,.18), 0 0 0 1px var(--line-strong); }
 .step-path .sp-ten[aria-pressed="false"]:hover { color: var(--pine); text-decoration: underline; }
 .step-path .sp-ten:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-@media print { .step-path .sp-tenure { display: none; } }
+/* The phone drop-down: reads as "Building Tax credit ▾", 44px tall, native list. Hidden on wider screens. */
+.step-path .sp-ten-pick { display: none; align-items: center; gap: 6px; font-size: 14px; color: var(--ink-soft); white-space: nowrap; }
+.step-path .sp-ten-pick select { min-height: 44px; margin: -10px 0; padding: 0 18px 0 2px; border: 0; border-radius: 6px; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23334155' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 2px center; color: var(--pine); font: inherit; font-weight: 600; appearance: none; -webkit-appearance: none; cursor: pointer; }
+.step-path .sp-ten-pick-l::after { content: ":"; }
+.step-path .sp-ten-pick select:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media print { .step-path .sp-tenure, .step-path .sp-ten-pick { display: none; } }
 .sp-sticky { position: fixed; top: var(--hdr-h, 0px); left: 0; right: 0; z-index: 50; background: var(--card); border-bottom: 1px solid var(--line); box-shadow: 0 2px 6px var(--shade-soft);
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .sp-sticky .sp-where { margin: 0; max-width: 72rem; margin-inline: auto; }
@@ -2666,6 +2671,8 @@ section.quick form.homes > .quick-grp:first-of-type { border-top: 0; margin-top:
 section.quick .quick-res { background: var(--card); border: 1px solid var(--grey-line); border-top: 4px solid var(--gold-text); border-radius: 12px; padding: 1rem 1.1rem; }
 section.quick #quick-result { display: flex; flex-direction: column; }
 section.quick #quick-result > div[data-out="gap"] { order: -1; }
+/* Gap if these come through (paul, 28 Dec 2026) sits right under the funding gap, dashed: shown, not counted. */
+section.quick #quick-result > div[data-out="gapIfAwarded"] { order: -1; border-style: dashed; }
 .deal-about { max-width: 46rem; }
 @media (min-width: 1000px) {
   section.quick .quick-cols > .quick-res { position: sticky; top: 16px; align-self: start; }
@@ -2744,8 +2751,7 @@ section.quick #quick-result > div[data-out="gap"] { order: -1; }
 /* Tax credit | Middle income | For sale: on a phone the step line is two rows, so the toggle takes its own slim row
    at full width, one joined control (paul, 28 Dec 2026: the first switch looked like three stacked buttons on a phone). */
 @media (max-width: 767px) {
-  nav.step-path .sp-where .sp-tenure { grid-column: 1 / -1; grid-row: 3; display: flex; }
-  nav.step-path .sp-where .sp-tenure { margin: 8px 0 10px; }
-  nav.step-path .sp-where .sp-ten { flex: 1 1 0; padding: 0 6px; min-height: 44px; margin: -4px 0; }
-  nav.step-path .sp-where .sp-ten::before { inset: 4px 0; }
+  /* Phone: no pill row. A short drop-down sits on the Change place line, right side (paul, 28 Dec). */
+  nav.step-path .sp-where .sp-tenure { display: none; }
+  nav.step-path .sp-where .sp-ten-pick { display: inline-flex; grid-column: 1 / -1; grid-row: 2; justify-self: end; }
 }
