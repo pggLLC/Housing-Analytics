@@ -118,7 +118,7 @@ test('the full calculator offers DOH and HOF as programs, each with its program 
 
 test('the quick estimate states the same Prop 123 standing sentences', () => {
   const quick = fs.readFileSync(path.join(root, 'hub/deal-quick.js'), 'utf8');
-  Object.keys(GF.P123_STATUS).forEach(k => assert.ok(quick.indexOf(GF.P123_STATUS[k].replace(/\u2019/g, '’')) > -1, k));
+  Object.keys(GF.P123_STATUS).forEach(k => assert.ok(quick.indexOf(GF.P123_STATUS[k]) > -1, k));
 });
 
 test('a 4% deal is given 3.L Round Two amounts by year and never set to fit', () => {
