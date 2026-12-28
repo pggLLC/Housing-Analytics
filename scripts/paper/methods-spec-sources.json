@@ -401,7 +401,12 @@
         {
           "file": "js/deal-calculator.js",
           "function": "applyStartCost",
-          "sha": "f4206637d1cc6455"
+          "sha": "d1b30cba17c63b0d"
+        },
+        {
+          "file": "js/deal-calculator.js",
+          "function": "refreshStartCost",
+          "sha": "45147f20e5c6e2d4"
         },
         {
           "file": "js/deal-cost-basis.js",

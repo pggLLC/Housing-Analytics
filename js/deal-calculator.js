@@ -193,17 +193,21 @@
         + Math.round(c.high).toLocaleString('en-US') + '. The same start as the quick estimate. Enter your project figure.'
     });
   }
-  function applyStartCost() {
-    var tdcEl = document.getElementById('dc-tdc');
-    if (!tdcEl || recordedStartTdc() || forSalePage() || !startCostPristine()) return;
-    markStartCost(tdcEl, startCostAt(null));
-    function withIndex(doc) {
-      if (!doc || !startCostPristine()) return;
-      var S = startCostModule(), cb = costBasisModule();
-      var unitsEl = document.getElementById('dc-units'), yearEl = document.getElementById('dc-qap-year');
-      var units = unitsEl && Number(unitsEl.value) >= 1 ? Number(unitsEl.value) : START_UNITS;
-      var c = S && S.startCost(units, (yearEl && yearEl.value) || S.DEFAULT_YEAR, doc);
-      if (!c || !(c.total > 0) || !cb) return;
+  // The start follows the project (paul, 28 Dec 2026: "whatever works for the project"): its homes and its credit
+  // year, as the quick estimate's does, until a cost is typed, a link or deal file sets one, or a line is edited.
+  function startCostFor(doc) {
+    var S = startCostModule();
+    var unitsEl = document.getElementById('dc-units'), yearEl = document.getElementById('dc-qap-year');
+    var units = unitsEl && Number(unitsEl.value) >= 1 ? Math.round(Number(unitsEl.value)) : START_UNITS;
+    var c = S && S.startCost(units, (yearEl && yearEl.value) || S.DEFAULT_YEAR, doc || null);
+    return c && c.total > 0 ? c : null;
+  }
+  function refreshStartCost() {
+    var tdcEl = document.getElementById('dc-tdc'), cb = costBasisModule();
+    if (!tdcEl || !cb || recordedStartTdc() || forSalePage() || !startCostPristine()) return;
+    var c = startCostFor(_fredForBuilder);
+    if (!c) return;
+    if (String(c.total) !== String(tdcEl.value)) {
       cb.exampleLines(c.total).forEach(function (l) {
         [['', 'amount'], ['-eligible', 'eligibleAmount'], ['-used', 'used']].forEach(function (f) {
           var el = document.getElementById('dc-cost-' + l.id + f[0]);
@@ -211,13 +215,22 @@
         });
       });
       tdcEl.value = String(c.total); tdcEl.defaultValue = tdcEl.value;
-      markStartCost(tdcEl, c);
-      recalculate();
-      try { document.dispatchEvent(new CustomEvent('deal-calc:start-cost', { detail: c })); } catch (_) {}
     }
-    if (_fredForBuilder) withIndex(_fredForBuilder);
+    markStartCost(tdcEl, c);
+    recalculate();
+    try { document.dispatchEvent(new CustomEvent('deal-calc:start-cost', { detail: c })); } catch (_) {}
+  }
+  function applyStartCost() {
+    var tdcEl = document.getElementById('dc-tdc');
+    if (!tdcEl || recordedStartTdc() || forSalePage() || !startCostPristine()) return;
+    markStartCost(tdcEl, startCostAt(null));
+    ['dc-units', 'dc-qap-year'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) { el.addEventListener('input', refreshStartCost); el.addEventListener('change', refreshStartCost); }
+    });
+    if (_fredForBuilder) refreshStartCost();
     else if (typeof fetch === 'function') fetch('data/fred-data.json').then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (doc) { if (doc) _fredForBuilder = doc; withIndex(doc); }).catch(function () {});
+      .then(function (doc) { if (doc) { _fredForBuilder = doc; refreshStartCost(); } }).catch(function () {});
   }
   function costTableHtml() {
     var cb = costBasisModule();

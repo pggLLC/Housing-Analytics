@@ -55,6 +55,28 @@ function ruleBlock(src) {
     assert.ok(!page.errors.length, page.errors.join(' | '));
   });
 
+  await test('the start follows the homes and the credit year until a cost is typed', async () => {
+    const page = await openPage('', null, { startTdc: null });
+    await sleep(400);
+    setField(page, 'dc-units', 40);
+    await sleep(200);
+    const tdc = page.d.getElementById('dc-tdc');
+    assert.equal(tdc.value, String(S.startCost(40, '2027', fred).total), '40 homes');
+    const year = page.d.getElementById('dc-qap-year');
+    if (year && [...(year.options || [])].some((o) => o.value === '2028')) {
+      setField(page, 'dc-qap-year', '2028');
+      await sleep(200);
+      assert.equal(tdc.value, String(S.startCost(40, '2028', fred).total), '2028 credit year');
+    }
+    const lines = Array.from(page.d.querySelectorAll('#dc-cost-lines input[id^="dc-cost-"]'))
+      .filter((el) => !/-(eligible|used)$/.test(el.id)).reduce((s, el) => s + (Number(el.value) || 0), 0);
+    assert.equal(lines, Number(tdc.value), 'the cost lines follow');
+    setField(page, 'dc-tdc', 18000000);
+    setField(page, 'dc-units', 50);
+    await sleep(200);
+    assert.equal(tdc.value, '18000000', 'a typed total is kept');
+  });
+
   await test('without the price index it opens at the 2025-26 median, labelled as not grown', async () => {
     const page = await openPage('', null, { startTdc: null, missing: ['fred-data.json'] });
     const tdc = page.d.getElementById('dc-tdc');
