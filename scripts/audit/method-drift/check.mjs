@@ -35,7 +35,7 @@ export function textOf(file, raw) {
     walk(JSON.parse(raw));
     return out.join(' \n ');
   }
-  let s = raw.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<!--[\s\S]*?-->/gi, ' ');
+  let s = raw.replace(/<script\b[\s\S]*?<\/script[^>]*>|<style\b[\s\S]*?<\/style[^>]*>|<!--[\s\S]*?--!?>/gi, ' ');
   s = s.replace(/<section[^>]*aria-labelledby="m-retired"[\s\S]*?<\/section>/i, ' ');
   s = s.replace(/<[^>]+>/g, ' ');
   const ent = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', rsquo: '\u2019', lsquo: '\u2018',
