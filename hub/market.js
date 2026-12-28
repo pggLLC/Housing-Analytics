@@ -233,7 +233,7 @@
         '<div class="cap-track" role="img" aria-label="' + esc(label + ' ' + p1(v) + ', against the 85% line') + '"><span class="cap-fill' + (v > line ? ' cap-over' : '') + '" style="width:' + w.toFixed(1) + '%"></span><span class="cap-line" style="left:' + lw.toFixed(1) + '%"></span></div>' +
         '<p class="note">' + esc(note) + '</p></div>';
     };
-    var answer = 'A ' + num(units) + '-home project at ' + tier + '% AMI would need ' + p1(capture) + ' of the ' + num(q.value) + ' renter households in ' + s.countyName + ' who qualify for it.' +
+    var answer = global.LabTpl.aAn(units) + ' ' + num(units) + '-home project at ' + tier + '% AMI would need ' + p1(capture) + ' of the ' + num(q.value) + ' renter households in ' + s.countyName + ' who qualify for it.' +
       (pen != null ? ' With the county\u2019s ' + num(existing) + ' tax credit homes, ' + p1(pen) + ' of renters who qualify at any tax credit level would be in one' + (pen > line ? ', over the 85% line in CHFA\u2019s rules.' : ', under the 85% line in CHFA\u2019s rules.') : '');
     var src = s.x.demand.meta && s.x.demand.meta.sources || {};
     // A town that holds a small slice of the county's low-income renters still gets the whole county's pool here

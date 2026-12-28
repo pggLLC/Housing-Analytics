@@ -195,17 +195,39 @@
   var DONE_KEYS = ['jurisdiction', 'hsa', 'market', 'deal', 'recommendation'];
   // shown: the place the bar names. A project for another place marks nothing here (Codex P2 on HA #3255: a Mesa
   // County project's done steps showed as done on a Boulder County study opened by address).
-  function doneSteps(shown) {
+  function doneSteps(shown, rental) {
     var WS = global.WorkflowState, proj = null;
     try { proj = WS && typeof WS.getActiveProject === 'function' ? WS.getActiveProject() : null; } catch (e) { proj = null; }
-    if (!proj) return [];
+    var lab = labDone(shown, rental);
+    if (!proj) return lab;
     var here = proj.jurisdiction && proj.jurisdiction.geoid;
-    if (shown && here && String(shown) !== String(here)) return [];
+    if (shown && here && String(shown) !== String(here)) return lab;
     return DONE_KEYS.map(function (k, i) {
       var d = proj[k] || (proj.steps && proj.steps[k]);
       var elsewhere = d && d.savedForGeoid && here && String(d.savedForGeoid) !== String(here);
-      return d && d.completedAt && !elsewhere ? i : -1;
+      return (d && d.completedAt && !elsewhere) || lab.indexOf(i) > -1 ? i : -1;
     }).filter(function (i) { return i > -1; });
+  }
+  // Work saved on these pages (site/project-store.js), for the place the bar names (how-to walk, 28 Dec 2026: saving a
+  // market check or a quick estimate never ticked its step, since only the live site's WorkflowState was read). A saved
+  // Rental market check is step 3 and a saved quick estimate or Financials run step 4, on the rental path only: the
+  // for-sale path's steps 3 and 4 are the Buyer market check and the For-sale deal calculator, which save nothing here.
+  // Only current work counts: an attachment replaced by a newer one, or marked stale by a change, does not.
+  function labDone(shown, rental) {
+    var P = global.LabProjects, out = [];
+    if (!P || !shown || !rental) return out;
+    try {
+      P.list().forEach(function (x) {
+        if (!x.jurisdiction || String(x.jurisdiction.geoid) !== String(shown)) return;
+        var p = P.get(x.projectId);
+        ((p && p.attachments) || []).forEach(function (a) {
+          if (a.state !== 'attached') return;
+          var i = a.kind === 'market-snapshot' ? 2 : a.kind === 'quick-estimate' || a.kind === 'financials' ? 3 : -1;
+          if (i > -1 && out.indexOf(i) < 0) out.push(i);
+        });
+      });
+    } catch (e) { return []; }
+    return out;
   }
   // Three states, as the USWDS step indicator has them (paul, 8 Dec 2026: "what does green bar vs thick blue mean?
   // ... which ever is ux design standard and easiest to understand"): done (a green line and a check), this step (the
@@ -231,12 +253,19 @@
   }
   // Three kinds (paul, 28 Dec 2026: "shouldn't it also delineate tax credit vs other rentals?"): tax credit rentals,
   // middle-income rentals and homes for sale. Both rentals walk the rental steps; Some of each presses its two.
+  // Only on the deal steps (paul, 28 Dec: "they are present even when not building?"): Pick a place and Housing needs
+  // are for residents and towns too, so the switch starts at Market check (and on the member study pages, which mark no step).
   var KINDS = [['rent', 'Tax credit', 'lihtc-rental'], ['mid', 'Middle income', 'middle-income-rental'], ['own', 'For sale', 'for-sale']];
   function tenureRow(prod) {
     var on = function (k) { return k === 'own' ? prod === 'for-sale' || prod === 'mixed' : k === 'mid' ? prod === 'middle-income-rental' : prod !== 'for-sale' && prod !== 'middle-income-rental'; };
     return '<span class="sp-tenure" role="group" aria-label="What you are building"><span class="sp-ten-label">Building: </span>' + KINDS.map(function (x) {
       return '<button type="button" class="sp-ten" data-sp-tenure="' + x[0] + '" aria-pressed="' + (on(x[0]) ? 'true' : 'false') + '">' + x[1] + '</button>';
-    }).join('') + '</span>';
+    }).join('') + '</span>' +
+      // On a phone the three pills became a third row (paul, 28 Dec: "the building pills look awful on a phone"):
+      // there one short drop-down sits beside Change place instead. Same three choices, same handler.
+      '<label class="sp-ten-pick"><span class="sp-ten-pick-l">Building</span><select data-sp-tenure-pick="1">' + KINDS.map(function (x) {
+        return '<option value="' + x[0] + '"' + (on(x[0]) ? ' selected' : '') + '>' + x[1] + '</option>';
+      }).join('') + '</select></label>';
   }
   function setTenure(k) {
     var want = (KINDS.filter(function (x) { return x[0] === k; })[0] || KINDS[0])[2];
@@ -277,7 +306,7 @@
     // and 5"): Market Analysis opens the free Market check, and for for-sale homes Ownership Need and the For-Sale
     // Market Study open the free For-sale and ownership page. Members keep the full tools.
     var free = memberOnlyHere();
-    var hereAt = -1, hereName = '', done = doneSteps(w && w.geoid), hrefs = [], names = [];
+    var hereAt = -1, hereName = '', done = doneSteps(w && w.geoid, prod !== 'for-sale'), hrefs = [], names = [];
     var items = PATH.map(function (s, i) {
       // Named for the tool it opens (nav review, 4 Dec 2026), under the menu's names (one menu, 4 Dec 2026): the free
       // Rental market check, or the members' Market study. On the public site the bar never says "live site": it is one.
@@ -348,7 +377,7 @@
       ni != null && ni < PATH.length && hrefs[ni] ? '<p class="sp-next"><a class="sp-next-link" href="' + esc(hrefs[ni]) + '">Next: ' + esc(names[ni]) + ' →</a></p>' :
       // On the last step the same row goes back one step, so the bar keeps its height from step to step.
       hereAt > 0 && hrefs[hereAt - 1] ? '<p class="sp-next"><a class="sp-next-link sp-back" href="' + esc(hrefs[hereAt - 1]) + '">← Back: ' + esc(names[hereAt - 1]) + '</a></p>' : '';
-    return '<nav class="step-path' + (hereAt > -1 ? ' sp-has-here' : '') + '" aria-label="From a town to a deal, ' + PATH.length + ' steps"><p class="sp-where">' + top + tenureRow(prod) +
+    return '<nav class="step-path' + (hereAt > -1 ? ' sp-has-here' : '') + '" aria-label="From a town to a deal, ' + PATH.length + ' steps"><p class="sp-where">' + top + (hereAt === 0 || hereAt === 1 ? '' : tenureRow(prod)) +
       '<button type="button" class="sp-all" data-sp-all="1" aria-expanded="false">All ' + PATH.length + ' steps</button></p><ol>' + items.join('') + '</ol>' + nextBtn + also + '</nav>' +
       '<div class="sp-sticky" data-sp-sticky="1" hidden><p class="sp-where">' + where + '<a class="sp-up" href="#" data-sp-up="1">Steps</a>' +
       '<button type="button" class="sp-toggle" data-sp-fold="1" aria-expanded="' + (spFolded() ? 'false' : 'true') + '">' + (spFolded() ? 'Show steps' : 'Hide') + '</button></p></div>';
@@ -356,21 +385,26 @@
   // Once per page load: Clear, All steps, and the slim bar that shows while the step bar is scrolled out of view.
   // On a phone the slim line and the tab row can be folded away (paul, 12 Nov); the choice holds for the visit.
   function spFolded() { return !!(global.document && global.document.documentElement.classList.contains('sp-folded')); }
+  // One handler for the pills and the phone drop-down: store the kind, then open the other kind's step or redraw.
+  function pickTenure(k, refocus) {
+    var dest = tenureHref(k, stepPath.at);
+    setTenure(k);
+    if (dest) { global.location.href = dest; return; }
+    if (global.LabShell && global.LabShell.render) global.LabShell.render(); else if (mount.el) mount(mount.el, mount.at);
+    var again = global.document.querySelector('.step-path ' + refocus);
+    if (again) again.focus();
+  }
   function bindStepBar() {
     if (bindStepBar.done || !global.document) return;
     bindStepBar.done = true;
+    document.addEventListener('change', function (ev) {
+      var s = ev.target;
+      if (s && s.hasAttribute && s.hasAttribute('data-sp-tenure-pick')) pickTenure(s.value, '[data-sp-tenure-pick]');
+    });
     document.addEventListener('click', function (ev) {
       var t = ev.target.closest && ev.target.closest('[data-sp-clear], [data-sp-all], [data-sp-up], [data-sp-fold], [data-sp-need], [data-sp-pick], [data-sp-keep], [data-sp-tenure]');
       if (!t) return;
-      if (t.hasAttribute('data-sp-tenure')) {
-        var k = t.getAttribute('data-sp-tenure'), dest = tenureHref(k, stepPath.at);
-        setTenure(k);
-        if (dest) { global.location.href = dest; return; }
-        if (global.LabShell && global.LabShell.render) global.LabShell.render(); else if (mount.el) mount(mount.el, mount.at);
-        var again = global.document.querySelector('.step-path [data-sp-tenure="' + k + '"]');
-        if (again) again.focus();
-        return;
-      }
+      if (t.hasAttribute('data-sp-tenure')) { pickTenure(t.getAttribute('data-sp-tenure'), '[data-sp-tenure="' + t.getAttribute('data-sp-tenure') + '"]'); return; }
       if (t.hasAttribute('data-sp-keep')) {
         // The member's own choice: this place becomes the working place and, on the member site, the site.
         setWorking(t.getAttribute('data-sp-keep'), t.getAttribute('data-sp-label') || undefined);
