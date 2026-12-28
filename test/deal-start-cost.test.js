@@ -142,12 +142,18 @@ function ruleBlock(src) {
     const link = await openPage('#v=1&units=60', null, { startTdc: null, storage: { local: working, session: scenario() } });
     await sleep(300);
     assert.equal(link.d.getElementById('dc-units').value, '60', 'a share link');
+    const placed = await openPage('?geoid=08077', null, { startTdc: null, storage: { local: working, session: scenario() } });
+    await sleep(300);
+    assert.equal(placed.d.getElementById('dc-units').value, '24', 'a place-only address is navigation, not a share link (Codex, #3525)');
+    const placedLink = await openPage('?geoid=08077&units=60', null, { startTdc: null, storage: { local: working, session: scenario() } });
+    await sleep(300);
+    assert.equal(placedLink.d.getElementById('dc-units').value, '60', 'a link with a deal setting beside the place keeps its homes');
     const one = await openPage('', null, { startTdc: null, storage: { local: working, session: scenario() } });
     await sleep(300);
     assert.equal(one.d.getElementById('dc-units').value, '24', 'one level, 24 homes at 60%');
     assert.equal(one.d.getElementById('dc-units-30').value, '0');
     const src = fs.readFileSync(path.join(root, 'js/deal-calculator.js'), 'utf8');
-    assert.match(src, /if \(forSalePage\(\) \|\| linkParams\(\)\.toString\(\)\) return false;/, 'for-sale page and links skip it');
+    assert.match(src, /if \(forSalePage\(\) \|\| deal\.toString\(\)\) return false;/, 'for-sale page and links skip it');
   });
 
   await test('without the price index it opens at the 2025-26 median, labelled as not grown', async () => {

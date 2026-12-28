@@ -265,7 +265,10 @@
     } catch (_) { return null; }
   }
   function marketHomesUntouched() {
-    if (forSalePage() || linkParams().toString()) return false;
+    // A place in the address (?geoid=, as the step bar and menus carry it) is navigation, not a saved deal;
+    // any other link setting is a share link or deal file and keeps its own homes (Codex, #3525).
+    var deal = linkParams(); deal.delete('geoid'); deal.delete('fips');
+    if (forSalePage() || deal.toString()) return false;
     var ids = ['dc-units'].concat(DEAL_AMI_BANDS.map(function (p) { return 'dc-units-' + p; }));
     return ids.every(function (id) { var el = document.getElementById(id); return !el || String(el.value) === String(el.defaultValue); })
       && !(_resolvedDealMix && _resolvedDealMix.active);
