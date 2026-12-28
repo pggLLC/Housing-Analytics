@@ -4970,6 +4970,7 @@
     var panel = document.getElementById('dc-fill-panel');
     var GF = window.GapFillers;
     _gapFillPlan = null; _gapFillExport = null;
+    renderIfAwardedGap(null);
     if (!panel) return;
     var fields = inputs && inputs.fields || {};
     var gap = result ? numeric(result.fundingGap) : NaN;
@@ -5052,6 +5053,7 @@
     if (srcEl) srcEl.textContent = 'Rules: CHFA 2027-2028 QAP 3.L, 3.M.1 and 3.B.9; CHFA program records in data/policy/soft-funding-status.json' +
       (j123 && j123.asOf ? '; Prop 123 commitments from DOLA\u2019s status sheet as of ' + j123.asOf : '') + '. The AMI midpoint counts every income-restricted home (QAP 3.B.9).';
     _gapFillPlan = { add: add, rows: newRows };
+    renderIfAwardedGap(add.length && after != null && isFinite(after) ? { gap: after, tdc: numeric(result.tdc), names: add.map(function (x) { return x.label; }) } : null);
     _gapFillExport = {
       counted: false,
       note: 'Suggested sources, not counted in this deal: each is awarded in competition, and only what you enter counts.',
@@ -5065,6 +5067,29 @@
       })
     };
     panel.hidden = false;
+  }
+  // paul 28 Dec 2026 ("shouldn't they be at least clearly recognized"): beside the funding gap in the sources and uses,
+  // a row with the gap if the sources that fit come through. The funding gap itself is unchanged: they are not awarded.
+  function renderIfAwardedGap(w) {
+    var row = document.getElementById('dc-su-gap-ifawarded-row'), gapCell = document.getElementById('dc-su-gap');
+    if (!w) { if (row) row.remove(); return; }
+    if (!row) {
+      if (!gapCell || !gapCell.parentNode || !gapCell.parentNode.parentNode) return;
+      row = document.createElement('tr');
+      row.id = 'dc-su-gap-ifawarded-row';
+      row.innerHTML = '<td style="padding:0.3rem 0.25rem;color:var(--muted);">Gap if these come through<span id="dc-su-gap-ifawarded-note" style="display:block;font-size:var(--tiny);"></span></td>'
+        + '<td id="dc-su-gap-ifawarded" style="text-align:right;font-weight:700;padding:0.3rem 0.25rem;">\u2014</td>'
+        + '<td id="dc-su-gap-ifawarded-pct" style="text-align:right;color:var(--muted);padding:0.3rem 0.25rem;">\u2014</td>';
+      // After the committed-money row when there is one, so the funding gap row stays first.
+      var after = document.getElementById('dc-su-gap-committed-row') || gapCell.parentNode;
+      after.parentNode.insertBefore(row, after.nextSibling);
+    }
+    var g = Math.abs(w.gap) < 1000 ? 0 : w.gap, fm = function (n) { return (n < 0 ? '-$' : '$') + Math.round(Math.abs(n)).toLocaleString('en-US'); };
+    var cell = document.getElementById('dc-su-gap-ifawarded'), pc = document.getElementById('dc-su-gap-ifawarded-pct'), note = document.getElementById('dc-su-gap-ifawarded-note');
+    if (cell) { cell.textContent = fm(Math.max(g, 0)); cell.style.color = g > 0 ? 'var(--chart-7)' : 'var(--accent)'; }
+    if (pc) pc.textContent = w.tdc > 0 && g > 0 ? (g / w.tdc * 100).toFixed(1) + '%' : '\u2014';
+    if (note) note.textContent = 'If ' + w.names.join(' and ') + ' are awarded' + (g < 0 ? ', with ' + fm(-g) + ' to spare' : '') +
+      '. Not counted in the gap above.';
   }
   document.addEventListener('click', function (ev) {
     var b = ev.target && ev.target.closest && ev.target.closest('#dc-fill-enter');
