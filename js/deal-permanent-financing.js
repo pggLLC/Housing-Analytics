@@ -37,14 +37,14 @@
   // DOH's tax credit equity, whatever the row says.
   var PROGRAM_GROUP = Object.freeze({
     chfa_htf: 'government', prop123: 'government', local_pha: 'government', chfa_cmf: 'government',
-    dola_htf: 'government', home: 'government', cdbg: 'government', nhtf: 'government',
+    dola_htf: 'government', doh_hdg: 'government', chfa_hof: 'government', home: 'government', cdbg: 'government', nhtf: 'government',
     impact_fee_loan: 'government', sponsor_loan: 'owner', seller_carry: 'other', nmtc: 'other'
   });
   var HISTORIC_PROGRAM = 'historic_tc';
   // Short program names for the mortgage list, as the Sources & Uses detail shows them.
   var PROGRAM_LABELS = Object.freeze({
     chfa_htf: 'CHFA HTF', prop123: 'Prop 123', local_pha: 'Local PHA / Housing Trust', chfa_cmf: 'CHFA CMF',
-    dola_htf: 'DOLA HTF', home: 'HOME', cdbg: 'CDBG', nhtf: 'NHTF', impact_fee_loan: 'Impact Fee',
+    dola_htf: 'DOLA HTF', doh_hdg: 'DOH gap award', chfa_hof: 'CHFA HOF', home: 'HOME', cdbg: 'CDBG', nhtf: 'NHTF', impact_fee_loan: 'Impact Fee',
     sponsor_loan: 'Sponsor Loan', historic_tc: 'Historic TC', nmtc: 'NMTC', seller_carry: 'Seller-carry', other: 'Other'
   });
   // DOH's sheet shows possible debt service at this coverage ratio.
