@@ -36,7 +36,7 @@
   // Programs whose money is a request to the state by default: the Division of
   // Housing's own Housing Development Grant/Loan fund (DOLA HTF) and Prop 123.
   // Any other source is a state request only if the user says so.
-  var STATE_PROGRAMS = Object.freeze(['dola_htf', 'prop123']);
+  var STATE_PROGRAMS = Object.freeze(['dola_htf', 'doh_hdg', 'prop123']);
   var YEARS = 15;
 
   function known(v) { return typeof v === 'number' && Number.isFinite(v); }

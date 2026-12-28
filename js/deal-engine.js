@@ -1894,7 +1894,7 @@
     var haAnswer = Object.prototype.hasOwnProperty.call(HA_PARTNER_ANSWERS, fields['dc-ha-partner']) ? fields['dc-ha-partner'] : '';
     var stateGrants = (tranches || []).filter(function (t) {
       var amt = loanNumber(t.amount);
-      var isState = t.stateRequest === undefined || t.stateRequest === null ? t.program === 'dola_htf' : !!t.stateRequest;
+      var isState = t.stateRequest === undefined || t.stateRequest === null ? (t.program === 'dola_htf' || t.program === 'doh_hdg') : !!t.stateRequest;
       return t.mode === 'grant' && known(amt) && amt > 0 && isState && t.program !== 'prop123';
     });
     var haPartner = {

@@ -1471,6 +1471,14 @@ main details > summary { min-height: 44px; box-sizing: border-box; padding-top: 
 /* Rental and for-sale homes: the ownership tools, in a line under the bar (js/components/workflow-progress.js companions). */
 .step-path .sp-also { margin: -.25rem 0 .75rem; font-size: 14px; color: var(--muted); }
 .step-path .sp-also a { color: var(--pine); }
+/* Rentals or homes for sale, on every step bar (28 Dec 2026). Same pressed look as the member site's switch. */
+.step-path .sp-tenure { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; }
+.step-path .sp-where .sp-tenure { grid-column: 1 / -1; grid-row: 3; margin: 6px 0 8px; }
+.step-path .sp-ten-label { color: var(--muted); margin-right: 2px; }
+.step-path .sp-ten { min-height: 44px; padding: 0 14px; line-height: 1.2; border: 1.5px solid var(--pine); border-radius: 8px; background: transparent; color: var(--pine); font: inherit; font-weight: 600; cursor: pointer; }
+.step-path .sp-ten[aria-pressed="true"] { background: var(--pine); color: var(--on-fill, #fff); }
+.step-path .sp-ten:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media print { .step-path .sp-tenure { display: none; } }
 .sp-sticky { position: fixed; top: var(--hdr-h, 0px); left: 0; right: 0; z-index: 50; background: var(--card); border-bottom: 1px solid var(--line); box-shadow: 0 2px 6px var(--shade-soft);
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .sp-sticky .sp-where { margin: 0; max-width: 72rem; margin-inline: auto; }
