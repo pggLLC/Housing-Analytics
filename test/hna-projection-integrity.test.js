@@ -942,8 +942,31 @@ async function assertNoCountyAsksForNoFile() {
   assert.deepStrictEqual(state.asked, ['data/hna/projections/08.json'], 'Colorado no longer asks for its forecast file: ' + state.asked.join(', '));
 }
 
+// The permit-vs-need block in permits.json (read by the place pages' "keeps pace" line) must come from the same
+// place projections the HNA reads, so a change to the place split cannot leave it behind (Codex on HA #3517).
+function assertPermitNeedFollowsPlaceProjections() {
+  const places = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/hna/projections/places.json'), 'utf8')).places;
+  const permits = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/hna/permits.json'), 'utf8')).places;
+  let checked = 0;
+  const stale = [];
+  for (const [geoid, rec] of Object.entries(permits)) {
+    const pvn = rec && rec.production_vs_need;
+    if (!pvn || pvn.need_source !== 'data/hna/projections/places.json') continue;
+    const proj = places[geoid];
+    if (!proj) { stale.push(geoid + ' (no place projection)'); continue; }
+    const years = proj.years || [];
+    const i10 = years.indexOf(years[0] + 10);
+    const want = i10 >= 0 ? Math.round(proj.incremental_units_needed[i10] / 10 * 10) / 10 : null;
+    if (want != null && Math.abs(pvn.annual_need_10yr_dola - want) > 0.051) stale.push(`${geoid} need ${pvn.annual_need_10yr_dola} vs ${want}`);
+    checked += 1;
+  }
+  assert(checked > 100, `permits.json carries place-projection need for many places (${checked})`);
+  assert.deepEqual(stale, [], 'permits.json need block matches places.json; rerun scripts/hna/build_permits.py');
+}
+
 (async function main() {
   assertProjectionData();
+  assertPermitNeedFollowsPlaceProjections();
   assertRankingUsesTheSameLedgerAsThePage();
   await assertCountyReconciliationNote();
   await assertCountyNoteNamesTheStoredSeries();
