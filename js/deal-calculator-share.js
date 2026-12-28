@@ -769,7 +769,7 @@
   function suggestedLines(ss) {
     if (!ss || !ss.rows || !ss.rows.length) return [];
     var lines = ss.rows.map(function (r) { return (r.fitLabel || r.fit) + '. ' + r.source + ': ' + r.text + (r.url ? ' ' + r.url : ''); });
-    if (ss.gapWithFits != null) lines.push('With the sources that fit entered, the gap would be ' + (Math.abs(ss.gapWithFits) < 1000 ? 'covered' : ss.gapWithFits > 0 ? _money(ss.gapWithFits) : _money(-ss.gapWithFits) + ' overfunded') +
+    if (ss.gapWithFits != null) lines.push('Gap if these come through (the sources that fit): ' + (Math.abs(ss.gapWithFits) < 1000 ? 'covered' : ss.gapWithFits > 0 ? _money(ss.gapWithFits) : _money(-ss.gapWithFits) + ' overfunded') +
       (ss.stateCreditPrice ? ', counting the state credit as awarded at $' + Number(ss.stateCreditPrice).toFixed(2) : '') + '. This is not the deal\u2019s gap: none of them is counted.');
     if (ss.rules) lines.push(ss.rules);
     return lines;
@@ -781,7 +781,7 @@
       out.push(['suggested.' + r.key, r.amount != null ? r.amount : (r.annualCredit != null ? r.annualCredit : ''),
         (r.fitLabel || r.fit) + '. ' + r.source + (r.annualCredit != null ? ' (a year)' : '') + ': ' + r.text + ' Not counted.', '']);
     });
-    if (ss.gapWithFits != null) out.push(['suggested.gapWithFits', ss.gapWithFits, 'Gap if the sources that fit were entered; not counted', '']);
+    if (ss.gapWithFits != null) out.push(['suggested.gapWithFits', ss.gapWithFits, 'Gap if these come through (the sources that fit); not counted in the funding gap', '']);
     return out;
   }
   // The report's sections, with the suggested sources last: the PDF says, as the CSV and JSON do, that none is counted.

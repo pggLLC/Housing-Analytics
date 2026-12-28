@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-28T05:13:20.129128Z",
+  "generated": "2026-12-28T14:11:47.497684Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -104,7 +104,7 @@
     "data/alerts/alerts_archive.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 3873085
+      "bytes": 3866730
     },
     "data/alerts/outlet-decisions.json": {
       "featureCount": 0,
@@ -1214,7 +1214,7 @@
     "data/fred-data.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 1321498
+      "bytes": 1321535
     },
     "data/glossary.json": {
       "featureCount": 0,
@@ -9799,7 +9799,7 @@
     "data/policy/housing-events.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 147047
+      "bytes": 147416
     },
     "data/policy/housing-policy-scorecard.json": {
       "featureCount": 0,
@@ -10014,7 +10014,7 @@
     "data/policy_briefs.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 1081663
+      "bytes": 1068084
     },
     "data/policy_briefs_curated.json": {
       "featureCount": 0,

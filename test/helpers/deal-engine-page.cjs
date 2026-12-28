@@ -6,7 +6,10 @@ const root = path.resolve(__dirname, '../..');
 const mime = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.svg': 'image/svg+xml', '.json': 'application/json' };
 // origin: the address the page is served from. The default is the public site's stand-in; a test that needs the
 // member site's view (the Deal Calculator's member-only parts, HA #3019) passes a *.workers.dev origin.
-async function routeInvented(page, { origin = 'http://example.org' } = {}) {
+// startTdc: the recorded $20,000,000 start the figures were captured on (js/deal-calculator.js recordedStartTdc);
+// null for the live start rule.
+async function routeInvented(page, { origin = 'http://example.org', startTdc = 20000000 } = {}) {
+  if (startTdc !== null) await page.addInitScript(v => { window.__DealCalcStartTdc = v; }, startTdc);
   await page.route('**/*', async route => {
     const u = new URL(route.request().url());
     if (u.origin !== origin) return route.abort();

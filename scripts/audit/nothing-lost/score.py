@@ -155,7 +155,11 @@ def score(B, C, allow=set(), forms=None):
         if C[key] is v: continue  # the same view object: nothing to compare
         bb, cc = bag(route, v), bag(route, C[key])
         surplus = collections.Counter({s: n - bb.get(s, 0) for s, n in cc.items() if n > bb.get(s, 0)})
-        for s, n in size_losses(v, C[key]): bb[s] = bb.get(s, 0); losses.setdefault(key, []).append((s, n))
+        for s, n in size_losses(v, C[key]):
+            bb[s] = bb.get(s, 0)
+            # A table, chart or map that shrank can be approved like any other loss (allow.tsv kind 'table shrunk' etc.).
+            if (key, s[0], s[1]) in allow or ('*', s[0], s[1]) in allow: continue
+            losses.setdefault(key, []).append((s, n))
         for s, n in bb.items():
             short = n - cc.get(s, 0)
             if short <= 0: continue

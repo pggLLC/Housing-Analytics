@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated": "2026-12-27T16:25:07Z",
-    "as_of": "2026-12-27",
+    "generated": "2026-12-28T12:01:39Z",
+    "as_of": "2026-12-28",
     "horizon_days": 120,
     "past_days": 365,
     "categories": {
@@ -64,7 +64,7 @@
       "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
       "status": "ok",
       "listed": 57,
-      "upcoming": 2
+      "upcoming": 3
     },
     {
       "id": "acs",
@@ -248,6 +248,18 @@
       "url": "https://cdola.colorado.gov/calendar",
       "source": "doh",
       "category": "board"
+    },
+    {
+      "title": "Federal Reserve rate decision (FOMC meeting)",
+      "start": "2027-04-27",
+      "end": "2027-04-28",
+      "time": null,
+      "location": null,
+      "online": false,
+      "organizer": "Federal Reserve",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "source": "fomc",
+      "category": "release"
     }
   ],
   "past": [
