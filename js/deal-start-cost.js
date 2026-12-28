@@ -47,6 +47,12 @@
   // no smaller typical miss (16.5% vs 15.6%): it corrects a lean, not the scatter. Held at 15 homes, the smallest record.
   // 60 homes, the deals' middle size, is the median itself.
   var COST_SIZE = { perHome: 0.920, fixed: 5.32, ref: 60, floor: 15 };
+  // Building type (paul, 28 Dec 2026, tapped "Add podium at +12%"). The 70 records hand-coded by type: podium, wrap
+  // around a garage, concrete, steel or mass timber (13) ran about 12% a home above wood-frame elevator buildings of the
+  // same size (bootstrap 90% range +3% to +23%; deal files +16%, narratives +13%). Predicting each year from earlier
+  // years, the lean on those deals fell from -11.4% to -4.3%. Walk-ups, townhomes and renovations crossed zero and made
+  // that test worse, so they have no step. HUD's 2024 unit TDC limits put elevator 7-10% over walk-up (a ratio check).
+  var COST_KIND = { podium: 1.12 };
   function quantile(a, p) {
     var v = a.slice().sort(function (x, y) { return x - y; }), i = (v.length - 1) * p, lo = Math.floor(i);
     return v[lo] + (v[Math.min(lo + 1, v.length - 1)] - v[lo]) * (i - lo);
@@ -68,16 +74,16 @@
     var n = Math.max(COST_SIZE.floor, Number(units) || COST_SIZE.ref);
     return (COST_SIZE.perHome + COST_SIZE.fixed / n) / (COST_SIZE.perHome + COST_SIZE.fixed / COST_SIZE.ref);
   }
-  function startCost(units, year, fred) {
+  function startCost(units, year, fred, kind) {
     var per = COST_DEALS.map(function (d) { return d[2]; }), g = costGrowth(fred);
-    var yrs = Math.max(0, Number(year || DEFAULT_YEAR) - COST_FROM), size = sizeFactor(units), k = (g ? Math.pow(1 + g.rate, yrs) : 1) * size;
+    var yrs = Math.max(0, Number(year || DEFAULT_YEAR) - COST_FROM), size = sizeFactor(units), type = COST_KIND[kind] || 1, k = (g ? Math.pow(1 + g.rate, yrs) : 1) * size * type;
     var perHome = quantile(per, 0.5) * k, low = quantile(per, 0.25) * k, high = quantile(per, 0.75) * k;
     var tot = function (v) { return units > 0 ? Math.round(units * v / 100000) * 100000 : null; };
     return { perHome: perHome, total: tot(perHome), low: low, high: high, totalLow: tot(low), totalHigh: tot(high),
-      base: quantile(per, 0.5), baseLow: quantile(per, 0.25), baseHigh: quantile(per, 0.75), n: per.length, growth: g, years: yrs, size: size };
+      base: quantile(per, 0.5), baseLow: quantile(per, 0.25), baseHigh: quantile(per, 0.75), n: per.length, growth: g, years: yrs, size: size, kind: COST_KIND[kind] ? kind : null, type: type };
   }
 
-  var api = { startCost: startCost, costGrowth: costGrowth, sizeFactor: sizeFactor, COST_SIZE: COST_SIZE, COST_DEALS: COST_DEALS, COST_RURAL: COST_RURAL, COST_TRIBAL: COST_TRIBAL, COST_FROM: COST_FROM, COST_INDEX: COST_INDEX, DEFAULT_YEAR: DEFAULT_YEAR };
+  var api = { startCost: startCost, costGrowth: costGrowth, sizeFactor: sizeFactor, COST_SIZE: COST_SIZE, COST_KIND: COST_KIND, COST_DEALS: COST_DEALS, COST_RURAL: COST_RURAL, COST_TRIBAL: COST_TRIBAL, COST_FROM: COST_FROM, COST_INDEX: COST_INDEX, DEFAULT_YEAR: DEFAULT_YEAR };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   global.DealStartCost = api;
 })(typeof window !== 'undefined' ? window : globalThis);

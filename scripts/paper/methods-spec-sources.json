@@ -386,7 +386,7 @@
         {
           "file": "hub/deal-quick.js",
           "function": "startCost",
-          "sha": "f7341acb2a5ca662"
+          "sha": "a53a8ffb9a62fb90"
         },
         {
           "file": "hub/deal-quick.js",
@@ -396,12 +396,12 @@
         {
           "file": "js/deal-start-cost.js",
           "function": "startCost",
-          "sha": "b9dfde6277845fe2"
+          "sha": "3b45c7e4bc7502cf"
         },
         {
           "file": "js/deal-calculator.js",
           "function": "applyStartCost",
-          "sha": "c925ba4b2d448d20"
+          "sha": "9bebe0dfe300db0c"
         },
         {
           "file": "js/deal-calculator.js",
