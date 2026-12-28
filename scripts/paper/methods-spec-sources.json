@@ -538,6 +538,12 @@
         }
       ],
       "reviewed": "2026-12-28"
+    },
+    {
+      "section": "m-retired",
+      "title": "Retired and replaced",
+      "no_sources": "Records method changes already specified in their own sections (m-need-demand and the growth scenarios); each row matches an entry of scripts/audit/nothing-lost/retired-methods.json, whose wording paul approves before it goes in.",
+      "sources": []
     }
   ]
 }
