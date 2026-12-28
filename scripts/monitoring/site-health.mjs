@@ -65,22 +65,40 @@ export const DEPLOY_GRACE_HOURS = 6;
 
 /**
  * How long the oldest change that should have deployed has waited, from a
- * GET /compare/{live}...{main} payload (commits oldest first). 0 when the live
+ * GET /compare/{live}...{main} payload (commits oldest first), timed from when each
+ * change reached main. 0 when the live
  * site has every deployable change. Codex (#3536): compare SHAs, and measure the
  * waiting change's age against now, not the gap between two commit dates.
  */
-export function deployLag(compare, now = Date.now(), graceHours = DEPLOY_GRACE_HOURS) {
+export function deployLag(compare, now = Date.now(), graceHours = DEPLOY_GRACE_HOURS, headSha) {
   if (!compare || typeof compare.ahead_by !== 'number') return null;
   if (compare.ahead_by === 0) return { lagHours: 0, pending: 0, behind: false };
   const commits = Array.isArray(compare.commits) ? compare.commits : [];
-  const deployable = commits.filter((c) => {
+  // Only main's own line (first parents back from its head) says when a change
+  // reached main: a merged branch's commits can be days older than the merge
+  // (Codex, #3536). Squash merges are already on that line.
+  const bySha = new Map(commits.map((c) => [c.sha, c]));
+  const line = [];
+  let at = bySha.get(headSha || (commits[commits.length - 1] || {}).sha);
+  while (at && !line.includes(at)) {
+    line.push(at);
+    at = bySha.get(((at.parents || [])[0] || {}).sha);
+  }
+  // The compare lists at most 250 commits; if main's head is not among them the
+  // site is far behind, so say so rather than read it as all clear.
+  if (!line.length && commits.length) {
+    const t0 = Date.parse(commits[0].commit.committer.date);
+    return { lagHours: Number.isFinite(t0) ? Math.max(0, (now - t0) / 3600000) : 0, pending: compare.ahead_by, behind: true };
+  }
+  const deployable = line.filter((c) => {
     const msg = String((c.commit && c.commit.message) || '').toLowerCase();
     return !SKIP_MARKS.some((m) => msg.includes(m));
   });
   if (!deployable.length) return { lagHours: 0, pending: 0, behind: false };
-  const at = Date.parse(deployable[0].commit.committer.date);
-  if (!Number.isFinite(at)) return null;
-  const lagHours = Math.max(0, (now - at) / 3600000);
+  const oldest = deployable[deployable.length - 1];
+  const t = Date.parse(oldest.commit.committer.date);
+  if (!Number.isFinite(t)) return null;
+  const lagHours = Math.max(0, (now - t) / 3600000);
   return { lagHours, pending: deployable.length, behind: lagHours > graceHours };
 }
 
@@ -235,7 +253,7 @@ async function collect({ repo, token, branch, now, fetchImpl, siteUrl }) {
     const v = await res.json();
     const head = await req(`/repos/${repo}/commits/${branch}`);
     const cmp = await req(`/repos/${repo}/compare/${encodeURIComponent(v.commit)}...${encodeURIComponent(head.sha)}`);
-    const lag = deployLag(cmp, now);
+    const lag = deployLag(cmp, now, DEPLOY_GRACE_HOURS, head.sha);
     if (!lag) throw new Error('the compare of live and main could not be read');
     deploy = { live: String(v.commit).slice(0, 7), main: String(head.sha).slice(0, 7), builtAt: v.built_at, ...lag };
   } catch (e) {

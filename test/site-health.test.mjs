@@ -32,19 +32,31 @@ check(judgeRuns([], now) === null, 'no runs at all is left to the stale tracker'
 // deployLag: compare live and main by SHA; age the oldest waiting change against now (Codex, #3536).
 const SKIP = `[${'skip'} ci]`;
 const SKIP2 = `[ci ${'skip'}]`;
-const c = (msg, iso) => ({ commit: { message: msg, committer: { date: iso } } });
+// Commits oldest first, each the first parent of the next: main's own line.
+let n = 0;
+const c = (msg, iso, parents) => ({ sha: `s${++n}`, parents, commit: { message: msg, committer: { date: iso } } });
+const chain = (...list) => list.map((x, i) => ({ ...x, parents: x.parents || (i ? [{ sha: list[i - 1].sha }] : [{ sha: 'live' }]) }));
 check(deployLag({ ahead_by: 0, commits: [] }, now).behind === false, 'live equal to main is not behind');
-const quietThenChange = { ahead_by: 1, commits: [c('Merge pull request #1', '2026-12-25T00:00:00Z')] };
+const quietThenChange = { ahead_by: 1, commits: chain(c('Merge pull request #1', '2026-12-25T00:00:00Z')) };
 check(deployLag(quietThenChange, now).behind === true && Math.round(deployLag(quietThenChange, now).lagHours) === 84,
   'one undeployed merge after a quiet spell is behind, aged against now (84 hours)');
-check(deployLag({ ahead_by: 1, commits: [c('Merge pull request #2', '2026-12-28T09:00:00Z')] }, now).behind === false,
+check(deployLag({ ahead_by: 1, commits: chain(c('Merge pull request #2', '2026-12-28T09:00:00Z')) }, now).behind === false,
   'a change 3 hours old is inside the deploy grace period');
-const botOnly = { ahead_by: 2, commits: [c(`chore(data): refresh ${SKIP}`, '2026-12-26T00:00:00Z'), c(`data: towns ${SKIP2}`, '2026-12-27T00:00:00Z')] };
+const botOnly = { ahead_by: 2, commits: chain(c(`chore(data): refresh ${SKIP}`, '2026-12-26T00:00:00Z'), c(`data: towns ${SKIP2}`, '2026-12-27T00:00:00Z')) };
 check(deployLag(botOnly, now).behind === false && deployLag(botOnly, now).pending === 0,
   'data commits that skip CI do not count as waiting to deploy');
-const mixed = { ahead_by: 2, commits: [c(`chore(data): x ${SKIP}`, '2026-12-20T00:00:00Z'), c('fix: y', '2026-12-27T12:00:00Z')] };
+const mixed = { ahead_by: 2, commits: chain(c(`chore(data): x ${SKIP}`, '2026-12-20T00:00:00Z'), c('fix: y', '2026-12-27T12:00:00Z')) };
 check(Math.round(deployLag(mixed, now).lagHours) === 24 && deployLag(mixed, now).pending === 1,
   'the age runs from the oldest deployable change, not an older skipped one');
+{
+  // A merge commit made 2 hours ago whose branch commit is 5 days old: the change
+  // reached main 2 hours ago, so it is inside the grace period.
+  const branchCommit = c('feat: work', '2026-12-23T12:00:00Z', [{ sha: 'live' }]);
+  const merge = c('Merge pull request #3', '2026-12-28T10:00:00Z', [{ sha: 'live' }, { sha: branchCommit.sha }]);
+  const lag = deployLag({ ahead_by: 2, commits: [branchCommit, merge] }, now, 6, merge.sha);
+  check(lag.behind === false && Math.round(lag.lagHours) === 2 && lag.pending === 1,
+    'a fresh merge of an old branch is timed from the merge, not the branch commit');
+}
 check(deployLag(null, now) === null, 'an unreadable compare is null, not behind');
 
 // recentRuns: pages through the week and asks for each event (Codex, #3536).
