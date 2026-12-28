@@ -355,6 +355,10 @@
       lead += 'The funding gap is not available: ' + shown(o, 'fundingGap') + '.';
     }
     w.para(clean(lead), 10, 'normal', null, 0, 6);
+    // The gap-filler box's suggestions are named here and listed in the appendix, and are never counted above.
+    var ss = s.snapshot.suggestedSources, fits = ss && ss.rows ? ss.rows.filter(function (x) { return x.fit === 'yes'; }) : [];
+    if (fits.length) w.para(clean('Usual gap fillers that fit this deal, not counted in these figures: ' + fits.map(function (x) { return x.source; }).join('; ') +
+      '. Each is awarded in competition; the appendix lists them with the rule each one meets.'), 9, 'italic', [70, 70, 70], 0, 6);
     w.kv([
       ['Total development cost', shown(o, 'totalDevelopmentCost')],
       ['Homes', count(units)],

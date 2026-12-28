@@ -1,23 +1,23 @@
 {
   "meta": {
-    "generated": "2026-12-27T16:25:01Z",
+    "generated": "2026-12-28T12:01:12Z",
     "brief_count": 10,
-    "source_alerts": 7892,
+    "source_alerts": 7880,
     "methodology": "Policy briefs generated using GPT-4o-mini (LLM-assisted mode)."
   },
   "briefs": [
     {
-      "title": "Colorado Housing Reforms Expand Backyard Home Options Amidst Ongoing Challenges",
+      "title": "Colorado's Housing Reforms and Natural Disasters: A Call for Comprehensive Policy Action",
       "policy_topic": "General",
-      "summary": "Recent reforms in Colorado have opened up opportunities for backyard homes on 424,000 lots, signaling progress in addressing housing shortages. However, the state faces significant challenges, including the aftermath of a historic flood that destroyed homes and resulted in fatalities, highlighting the need for resilient housing solutions. Additionally, ongoing legislative efforts aim to further develop housing options on underutilized land, such as Postal Service properties.",
-      "implications": "To capitalize on the new backyard home options, local governments should streamline permitting processes and provide incentives for homeowners to develop these properties. Furthermore, as the state grapples with the impact of natural disasters on housing, it is crucial to integrate disaster resilience into housing policies. Policymakers should also prioritize collaboration with federal initiatives to maximize the development of underutilized land for affordable housing.",
+      "summary": "Recent housing reforms in Colorado have opened up opportunities for backyard homes on 424,000 lots, signaling progress in addressing housing shortages. However, the devastating impact of a historic flood in Colorado Springs, which destroyed homes and resulted in fatalities, underscores the urgent need for resilient housing policies. As state leaders highlight advancements in housing laws, the intersection of housing and climate resilience must be prioritized.",
+      "implications": "Policymakers should integrate disaster preparedness and climate resilience into housing reforms to ensure sustainable development. Additionally, the state should consider incentives for homeowners to build resilient structures and invest in community infrastructure that can withstand natural disasters. Finally, collaboration with local governments and stakeholders is essential to maximize the effectiveness of new housing policies and address the pressing needs of affected communities.",
       "related_data": "data/market/acs_tract_metrics_co.json",
       "sources": [
+        "Hoodline",
         "Colorado Politics",
-        "SteamboatToday.com",
-        "Denver Gazette",
         "Post Independent",
-        "London Daily News"
+        "SteamboatToday.com",
+        "Denver Gazette"
       ],
       "articles": [
         {
@@ -2677,67 +2677,25 @@
           "source": "coloradobiz.com",
           "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPWlZCMFQzU1pjVENqRlAxZXZZMV9oRU53c0RpWS12QnJGbWdhNHBNb0JFa0MxbWFMYjN0bFA4WHBIN3duR1k2ZWNGY3NvM05tVjlNWGJhTnM1VGNDNEg4bS1sd2lzY1RVeHRQTUctM3lVbXpKTDU3b1cxdVhDeVNHMVk2cjhwLWhIT0Mw?oc=5",
           "date": "2026-09-29"
-        },
-        {
-          "title": "Wildair breaks ground on 20 luxury homes in Steamboat Springs - ColoradoBiz",
-          "source": "ColoradoBiz",
-          "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNTXR1ck1RUmxILUNXbVNsUzJxTmVQcFNfbVB3ZkNyemhLRERVUXUzc0lWSVdvVzBqNmI4bUkzdk9LenhGeDdkbHMyUkF2OWhBMXBMVmxYYXE5ZGdWOTFKb2tWVDB2dHFXZ3U5eHhVVHBXeEl2SmFjSUdvNDJRdlhKeVdhNU5xZVU?oc=5",
-          "date": "2026-09-29"
-        },
-        {
-          "title": "New Colorado program offers public school employees help with home purchases - KKCO 11 News",
-          "source": "KKCO 11 News",
-          "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOeHhCT056VlBsU2lOU3BPMHQxRkRjQXlLcUU5YzVkbTEyczZsdDdDOGJFVzBhSlJYS0lfdDh2TEJ1SnppZE5kSmtjTWtyVGJ5ejl6aWQzc0FydzdBa3ByeTdaQkQ5dFcyT3dVNTNiZ3VfOUVmbzlaajVRczNVcDhyTldMVVQ0bkNuNVl3TjBYc3RJRmREeDQwemRjSzdKUDRER3N5Ykkxc3R5a0RFamt2R3BhczBsMmRUMjJscFd5UzFydXM?oc=5",
-          "date": "2026-09-29"
-        },
-        {
-          "title": "Colorado rushes to ride next wave of opportunity zones - The Denver Post",
-          "source": "The Denver Post",
-          "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOUktTTHpEd3RGOUR2WGJ5SXktTnJuQTRDZ0Vscms5VkdPRlhzOWxVcl85NWNQTGJjZlcyNG1qSlVlWlFJLXdKU2dkbDRSc2h4T1k1OWMzOWxmT3laY0VMRDRKb1BweThucnlOUWtybnJ1RjNpWnVTRkdUTXFUenhLNg?oc=5",
-          "date": "2026-09-29"
-        },
-        {
-          "title": "House District 57 candidates differ on housing, energy and state spending - Post Independent",
-          "source": "Post Independent",
-          "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNSzBfZ29hcmxaYjA1aFMzYlpNVHEwNTJrM284XzRtTC1HTXFFVU4yTmxadlZVOWlESUEyaTlxVkN5Z3ItRmJNOXJPNXlraFZWZWpGNUhyTzhyLUFVRkJqM21vQktIZDhsbTY1VkdqZ1prNm5VSUV5djdmVnJqQk12WnpINVphTkIyWFdYZG1JNk5CR2ZVdDJJT2hxWGFZZGFzVG95aWQ0RW5EaEE?oc=5",
-          "date": "2026-09-29"
-        },
-        {
-          "title": "The NHP Foundation and Town of Frisco Mark Two Major Housing Milestones, Bringing 106 Affordable and Workforce Homes to Frisco - PR Newswire",
-          "source": "PR Newswire",
-          "link": "https://news.google.com/rss/articles/CBMijgJBVV95cUxQd3JtcUp0MTRLR19mekZmclpwT0pjc0dZZkVXTF9ORGd3SXp0dzIxMEZIUTN5Wmp2X1hlQjc2QVBmS1BVQWRReS00TmhISHFLLUNHSEpxTkx2QVh6VGMzR3pUb2xHT01vTUtibzlZUHVIWk80MjdKdExLV05TWW5DbUtvbEVxSm8tWHR1T1lmQ1VwQUR0REFjWHhiTnZWZmxib1NaQ2JsWE40MVlIV3VUYzRUbS10WjNiUzZDRF9IZVlNTjN4ZUZtZmY3VlFkd09VX00yY1pNVlRRTUdOdVkzaFdJa0pxdVo2a2hvS255RU5QS2hldWxpa2ROYWxtX3M0aG5QODJjbE9HYkU5THc?oc=5",
-          "date": "2026-09-29"
-        },
-        {
-          "title": "Garfield County commissioner candidates debate growth, South Bridge and economic future - Post Independent",
-          "source": "Post Independent",
-          "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOWDVDblVQRDFrZzZMampFU3VpbFlreGhFTWpVckZlRHc1NlgxaW90ekhCMHFtZ3lKWG5nbDBfc283UFFYMTBwQjRId2I4XzNIM2ppN1Rad0lBekdxMzFGdFBaMXRFdjhrUGdqM3diWEFuUzY2bU53TldSUUZVZTJZbVJBa3BiTm81M2FHVVJvRUx6dTRyTEVxaFZ2eUUzdjlWV3d0Q3hoQkFheGVIY2dKQS1uWmszVjBBVVg1SHl6Qk12Zw?oc=5",
-          "date": "2026-09-29"
-        },
-        {
-          "title": "New Colorado program offers public school employees help with home purchases - KKTV",
-          "source": "KKTV",
-          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQYUFmZFBFYVFoQ2xwMFU5WXRsX1hGY0Z3VUdXaHZQa1gwbkZtRUtJc2NKQklrS2RwZ2ZhLU9YM2dUU0oza2Jza1BITTc0dkZlS1N0NFlkR1dRTGRRQ2NheHFVbGF1U3hZemJFU1dQeXpqaXhveFZjUkx2dGJVWWc5TkROT0pJMHVjWnZoMlJ6NWNJYlNXck9pTjBEaHVncnlGSW0xZEMtblZIS2xwSWfSAcIBQVVfeXFMTnJRbUJsbUZPNkNTMmRwTmNoZEdsWDhXVkpzX3RhQmp0aVhPeU5ZUGRxSmtZSGMweDNmVnFEVGI3NWpnU0pwM2g4SlpNZlZhbmYtWkZmcFFOR3ZoODh5RkROelBqVEFfTHZXQ3pfeGh3TkRsTGowUERSU29heFdRcXg4VFlySGZHbTdSM0xhR25CaGNoaFVucGstX21oRVhYZm5zcFdlTGw3MXdNSG9ReE5xOTdfYU1NelRKMV82alZFX1E?oc=5",
-          "date": "2026-09-29"
         }
       ],
-      "alert_count": 450,
+      "alert_count": 443,
       "regions": [
         "Denver",
         "Statewide"
       ],
-      "generated": "2026-12-27T16:24:29Z"
+      "generated": "2026-12-28T11:57:10Z"
     },
     {
-      "title": "Addressing Colorado's Affordable Housing Crisis: Strategies and Opportunities",
+      "title": "Addressing Colorado's Affordable Housing Crisis: Innovative Solutions and Urgent Needs",
       "policy_topic": "Affordable Housing",
-      "summary": "Colorado faces a significant affordable housing challenge, with a projected need for 40,000 new homes by 2036. Recent initiatives, including cooperative living models and expanded housing inventories in cities like Boulder, highlight innovative approaches to tackle this issue. Additionally, funding opportunities such as the $71.1 million loan for refinancing and new programs launched in various municipalities indicate a growing commitment to affordable housing solutions.",
-      "implications": "To effectively address the housing shortage, policymakers should prioritize the development of cooperative living arrangements as a sustainable model for affordability. Expanding funding mechanisms, such as the LIHTC Express Lane, can expedite construction and renovation of affordable units. Local governments must also collaborate to share best practices and resources, ensuring a comprehensive approach to meet the housing needs of Colorado residents.",
+      "summary": "Colorado faces a significant affordable housing crisis, with Denver alone needing 40,000 new homes by 2036. Recent initiatives, including cooperative living models and expanded housing inventories in Boulder and Grand Junction, highlight potential pathways to address this urgent need. However, the challenge remains in effectively scaling these solutions across the state.",
+      "implications": "To combat the affordable housing shortage, policymakers should prioritize funding for innovative housing models, such as cooperatives, and streamline processes for new developments. Additionally, collaboration between state and local governments is essential to ensure that resources are allocated efficiently and that new programs, like HUD\u2019s LIHTC Express Lane, are fully leveraged to expedite construction. Engaging community stakeholders in the planning process will also be crucial to ensure that developments meet the needs of diverse populations.",
       "related_data": "data/market/hud_lihtc_co.geojson",
       "sources": [
-        "WesternSlopeNow.com",
         "Tax Credit Advisor",
         "Multifamily & Affordable Housing Business",
+        "KGNU",
         "KOAA News 5",
         "MultiState"
       ],
@@ -3317,37 +3275,31 @@
           "source": "Denver Gazette",
           "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPUGdXYW41RFNSMHNWYmpiUlhyM0RQbnZrQ1o1QXdaQlJSX09VNy15MUVXbjltTlFuZERUN1RPeFpRLUFZeE5EbktHei1fd0JCYkdWdmtoZmtDVXVENFNpOExtSkZWbVRrcGxDSnpiZEg1RUZNWGhkVVI3U3NDSnRaUEJ3VHZzVUpEOWFwZGkwVDJmYkwxUm42NXI2Ul9Lb0x2?oc=5",
           "date": "2026-09-29"
-        },
-        {
-          "title": "34-Unit Affordable Housing Community Opens in Crested Butte - Mile High CRE",
-          "source": "Mile High CRE",
-          "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQLUpBODBzWUFmb0llRjFBWHdOQ0pobFREN1hQQVVKdjMwYmhPNm9VTURkdEt5MHVua2FDYU1UN1hhbm5hZTEyUjltb1BQcVVydTRDYkNmcmYwSkdqU3ZwTGNtT0x1NlhXamZ2RUtJOEpuclRDWDlIc0NlakxvbHRGZlJqM0dKQktlaWFEcQ?oc=5",
-          "date": "2026-09-28"
         }
       ],
-      "alert_count": 97,
+      "alert_count": 96,
       "regions": [
-        "Colorado Springs",
-        "Boulder",
         "Grand Junction",
+        "Boulder",
         "Colorado",
-        "Statewide",
-        "Denver"
+        "Denver",
+        "Colorado Springs",
+        "Statewide"
       ],
-      "generated": "2026-12-27T16:24:32Z"
+      "generated": "2026-12-28T11:57:14Z"
     },
     {
-      "title": "Colorado Springs Housing Market Faces Decline Heading into 2027",
+      "title": "Colorado Springs Housing Market Faces Significant Challenges Heading into 2027",
       "policy_topic": "Housing Market",
-      "summary": "Recent forecasts indicate that the Colorado Springs housing market is cooling, with a notable decline in home sales and a rise in inventory. Home prices have fallen by 7.1%, positioning Colorado Springs among the bottom ten housing markets for 2027. This trend suggests a significant shift in market dynamics as demand wanes and supply increases.",
-      "implications": "Policymakers should consider implementing measures to stimulate demand, such as incentives for first-time homebuyers or tax breaks for developers focusing on affordable housing. Additionally, addressing the rising inventory through zoning reforms could help stabilize the market. Monitoring mortgage rates and their impact on buyer behavior will be crucial in shaping future housing policies.",
+      "summary": "Recent forecasts indicate a cooling housing market in Colorado Springs, with home prices declining by 7.1% and sales slowing as inventory rises. The area is projected to rank among the bottom 10 housing markets for 2027, raising concerns about affordability and economic stability for residents. As mortgage rates fluctuate and new-home sales remain uncertain, the outlook for prospective buyers and current homeowners is increasingly precarious.",
+      "implications": "Policymakers should consider implementing measures to support affordable housing initiatives and stimulate demand in the Colorado Springs area. This could include incentives for first-time homebuyers, increased funding for affordable housing projects, and strategies to stabilize the housing market. Additionally, monitoring mortgage rate trends and their impact on buyer behavior will be essential for developing responsive housing policies.",
       "related_data": "data/market/acs_tract_metrics_co.json",
       "sources": [
-        "The Detroit News",
-        "NewsBreak: Local News & Alerts",
-        "Norada Real Estate Investments",
         "Axios",
-        "Yahoo"
+        "Yahoo Finance",
+        "The Detroit News",
+        "KOAA News 5",
+        "Norada Real Estate Investments"
       ],
       "articles": [
         {
@@ -3636,23 +3588,23 @@
       "alert_count": 47,
       "regions": [
         "Statewide",
-        "Colorado",
-        "Colorado Springs"
+        "Colorado Springs",
+        "Colorado"
       ],
-      "generated": "2026-12-27T16:24:34Z"
+      "generated": "2026-12-28T11:57:17Z"
     },
     {
-      "title": "Navigating Colorado's Housing Landscape: Addressing Rental Market Dynamics and Short-Term Rentals",
+      "title": "Addressing Colorado's Housing Challenges Amidst Changing Rental Markets",
       "policy_topic": "Rent & Tenants",
-      "summary": "Recent trends in Colorado's rental market indicate a significant drop in rents to their lowest levels in four years, while local governments are exploring measures to regulate short-term rentals. The Town of Mt. Crested Butte is actively promoting deed-restricted workforce housing to support local residents. These developments highlight the ongoing challenges and opportunities in balancing housing affordability and community needs.",
-      "implications": "Policymakers should consider implementing targeted tax incentives for long-term rental properties to encourage landlords to maintain affordability amidst decreasing rents. Additionally, establishing clear regulations for short-term rentals can help mitigate their impact on local housing markets while ensuring that workforce housing initiatives are prioritized. Engaging community stakeholders in the rental registration task force can foster collaborative solutions to address housing shortages.",
+      "summary": "Recent trends indicate a significant drop in rental prices in the Denver metro area, reaching their lowest levels in four years. Concurrently, local governments are exploring measures to regulate short-term rentals and promote affordable housing options, such as deed-restricted units in Mt. Crested Butte. These developments highlight the need for a cohesive housing policy that balances the interests of renters, landlords, and the broader community.",
+      "implications": "Policymakers should consider implementing targeted tax incentives for affordable housing development and stricter regulations on short-term rentals to stabilize the rental market. Additionally, establishing a rental registration task force in Aurora could enhance oversight and ensure compliance with housing regulations. Engaging stakeholders in a collaborative approach will be essential to address the diverse housing needs across Colorado.",
       "related_data": "data/market/acs_tract_metrics_co.json",
       "sources": [
-        "Colorado Politics",
-        "The Journal",
         "Nevada Current",
+        "Rolling Out",
+        "Colorado Politics",
         "Post Independent",
-        "Westword"
+        "Shopping Center Business"
       ],
       "articles": [
         {
@@ -3832,25 +3784,25 @@
       ],
       "alert_count": 29,
       "regions": [
+        "Colorado",
         "Denver",
         "Colorado Springs",
-        "Colorado",
         "Statewide"
       ],
-      "generated": "2026-12-27T16:24:37Z"
+      "generated": "2026-12-28T11:57:20Z"
     },
     {
       "title": "Addressing the Growing Homelessness Crisis in Colorado: A Call for Comprehensive Policy Reform",
       "policy_topic": "Homelessness",
-      "summary": "Recent headlines highlight the escalating homelessness crisis in Colorado, with concerns over shelter closures, inadequate funding, and poor living conditions in existing facilities. The situation is exacerbated by the high occupancy rates in shelters, indicating a pressing need for more sustainable housing solutions. Community initiatives are emerging, but systemic issues remain unaddressed, threatening the dignity and stability of vulnerable populations.",
-      "implications": "Policymakers must prioritize increased funding for homelessness services and ensure that shelters meet health and safety standards. Collaborative efforts among local organizations should be supported to create a comprehensive approach that includes affordable housing development and wraparound services. Additionally, engaging with affected communities and veterans can provide valuable insights into effective solutions and foster a sense of ownership in addressing homelessness.",
+      "summary": "Recent headlines highlight the escalating homelessness crisis in Colorado, with issues ranging from shelter closures and inadequate funding to protests over poor living conditions. The situation is exacerbated by the high occupancy rates in shelters, indicating a pressing need for sustainable housing solutions. Local initiatives, such as the Fruita Hope Initiative, show promise but require broader support and coordination among service providers.",
+      "implications": "To effectively tackle homelessness, Colorado must prioritize increased funding for housing programs and improve conditions in existing shelters. Policymakers should facilitate collaboration among local organizations to create a cohesive strategy that addresses both immediate needs and long-term housing stability. Additionally, addressing the concerns raised by service workers regarding pay and conditions is essential for retaining skilled personnel in the homelessness sector.",
       "related_data": "data/market/acs_tract_metrics_co.json",
       "sources": [
-        "KJCT",
         "Wisevoter",
+        "Westword",
         "KJCT News 8",
-        "Denver7",
-        "The Grand Junction Daily Sentinel"
+        "9NEWS",
+        "KJCT"
       ],
       "articles": [
         {
@@ -3964,26 +3916,26 @@
       ],
       "alert_count": 18,
       "regions": [
-        "Colorado Springs",
         "Grand Junction",
-        "Colorado",
+        "Denver",
+        "Colorado Springs",
         "Statewide",
-        "Denver"
+        "Colorado"
       ],
-      "generated": "2026-12-27T16:24:40Z"
+      "generated": "2026-12-28T11:57:23Z"
     },
     {
-      "title": "Colorado's Easing of Housing Development Restrictions Amid Water Concerns and Economic Challenges",
+      "title": "Colorado Housing Policy: Balancing Development and Resource Management Amidst Easing Restrictions",
       "policy_topic": "Construction & Permitting",
-      "summary": "Recent legislative changes in Colorado have eased development restrictions on approximately 424,000 lots, aiming to stimulate housing construction in response to ongoing shortages. However, water resource management remains a critical issue, as evidenced by a petition for water restrictions on large-scale developments in Colorado Springs, highlighting the tension between growth and sustainability. Additionally, the state faces economic challenges, including a significant decline in single-family building permits and rising import prices impacting housing starts.",
-      "implications": "Policymakers should prioritize the integration of sustainable water management practices in housing development plans to balance growth with environmental stewardship. Furthermore, targeted incentives for affordable housing projects, like the recent development in northwest Denver, should be expanded to address the urgent need for diverse housing options. Finally, monitoring and adjusting permitting processes will be essential to respond to market fluctuations and ensure that housing goals are met despite economic uncertainties.",
+      "summary": "Recent legislative changes in Colorado have eased development restrictions on over 424,000 lots, aiming to stimulate housing construction amid ongoing challenges such as high water fees and weak housing starts. However, a petition to impose water restrictions on large-scale developments in Colorado Springs highlights the growing concern over resource management as housing demands increase. These developments reflect a critical moment for Colorado's housing policy, balancing growth with sustainability.",
+      "implications": "Policymakers should prioritize the integration of sustainable practices in housing development to address water resource concerns while accommodating growth. Additionally, local governments must collaborate with state agencies to ensure that funding and resources align with the needs of both developers and the community. Implementing comprehensive planning that includes infrastructure, environmental impact assessments, and community input will be essential for successful housing initiatives.",
       "related_data": "data/market/hud_lihtc_co.geojson",
       "sources": [
-        "Rocky Mountain Voice -",
-        "WSJ",
-        "Denver Gazette",
         "The Business Journals",
-        "ColoradoBiz"
+        "KKTV",
+        "TheMountainMail.com",
+        "WSJ",
+        "Denver Gazette"
       ],
       "articles": [
         {
@@ -4091,24 +4043,24 @@
       ],
       "alert_count": 17,
       "regions": [
+        "Colorado",
         "Denver",
         "Colorado Springs",
-        "Colorado",
         "Statewide"
       ],
-      "generated": "2026-12-27T16:24:42Z"
+      "generated": "2026-12-28T11:57:25Z"
     },
     {
-      "title": "Navigating Zoning Reforms in Colorado: Balancing Density and Community Concerns",
+      "title": "Navigating Zoning Changes in Colorado: Balancing Density and Community Concerns",
       "policy_topic": "Zoning & Land Use",
-      "summary": "Recent zoning changes across Colorado, particularly in Jefferson and Arapahoe Counties, aim to increase housing density in response to state mandates. However, these reforms have sparked significant community pushback, particularly regarding the removal of duplex provisions and concerns over the impact on local character. The ongoing debate highlights the tension between the need for more housing and the desire to maintain community integrity.",
-      "implications": "Local governments must engage in transparent community consultations to address concerns about zoning changes and ensure that reforms reflect the needs of residents. Policymakers should consider phased implementation of density increases, allowing for adjustments based on community feedback. Additionally, collaboration with state authorities is essential to align local zoning practices with broader housing goals while mitigating legal challenges.",
+      "summary": "Recent zoning reforms in Colorado, particularly in Jefferson and Arapahoe Counties, aim to increase housing density in response to state mandates. However, these changes have sparked significant pushback from residents concerned about the implications for their communities, leading to modifications such as the removal of controversial duplex provisions. The ongoing debate highlights the tension between the need for more housing and local resistance to rapid development.",
+      "implications": "Policymakers should prioritize community engagement in zoning discussions to address resident concerns while promoting housing density. Additionally, local governments must consider flexible zoning solutions, such as accessory dwelling units (ADUs), to provide housing options without overwhelming existing neighborhoods. A balanced approach that incorporates stakeholder feedback can facilitate sustainable growth and mitigate opposition.",
       "related_data": "data/policy/prop123_jurisdictions.json",
       "sources": [
-        "Colorado Politics",
+        "The Korea Daily",
         "Colorado Springs Gazette",
+        "Colorado Politics",
         "Arvada Press",
-        "CBS News",
         "The Denver Post"
       ],
       "articles": [
@@ -4188,11 +4140,11 @@
       "alert_count": 12,
       "regions": [
         "Colorado Springs",
-        "Statewide",
+        "Denver",
         "Colorado",
-        "Denver"
+        "Statewide"
       ],
-      "generated": "2026-12-27T16:24:45Z"
+      "generated": "2026-12-28T11:57:27Z"
     },
     {
       "title": "Affordable Housing Tool Evaluations \u2014 December 2026",
@@ -4241,18 +4193,18 @@
       "regions": [
         "National tool evaluation"
       ],
-      "generated": "2026-12-27T16:24:45Z"
+      "generated": "2026-12-28T11:57:27Z"
     },
     {
-      "title": "Colorado's Infrastructure Funding: Addressing Critical Needs and Future Investments",
+      "title": "Colorado's Infrastructure Funding Initiatives: Addressing Critical Needs Across Communities",
       "policy_topic": "Infrastructure & Funding",
-      "summary": "Recent approvals for infrastructure funding in Colorado highlight the state's commitment to addressing urgent needs, such as the $3.19 million allocated for repairs at Whitehaven Mobile Home Park and nearly $30 million in federal funds for La Junta to combat wastewater contamination. Additionally, Denver's mayor emphasizes the importance of infrastructure investments while ruling out taxpayer funding for a new Broncos stadium. These developments underscore the necessity for strategic allocation of resources to enhance community resilience and public health.",
-      "implications": "Policymakers should prioritize infrastructure funding that directly benefits vulnerable communities, ensuring equitable access to essential services. Future funding initiatives must incorporate community input to identify critical infrastructure needs and enhance public trust. Additionally, exploring public-private partnerships could leverage additional resources for infrastructure projects without burdening taxpayers.",
+      "summary": "Recent approvals for infrastructure funding in Colorado highlight a growing commitment to address critical needs in various communities. The Steamboat Springs City Council allocated $3.19 million for infrastructure repairs at Whitehaven Mobile Home Park, while La Junta received nearly $30 million in federal funds to tackle environmental concerns related to wastewater. Additionally, Denver's mayor has indicated a focus on infrastructure funding without utilizing taxpayer dollars for new stadium projects.",
+      "implications": "These funding initiatives present an opportunity for local governments to prioritize infrastructure improvements that enhance community resilience and public health. Policymakers should explore innovative funding mechanisms, such as public-private partnerships, to support ongoing infrastructure needs. Furthermore, it is essential to ensure that funding is equitably distributed, particularly to underserved communities that may face greater infrastructure challenges.",
       "related_data": "data/policy/funding-watch-sources.json",
       "sources": [
-        "Colorado Public Radio",
         "CBS News",
-        "SteamboatToday.com"
+        "SteamboatToday.com",
+        "Colorado Public Radio"
       ],
       "articles": [
         {
@@ -4277,16 +4229,16 @@
       "alert_count": 3,
       "regions": [
         "Statewide",
-        "Colorado",
-        "Denver"
+        "Denver",
+        "Colorado"
       ],
-      "generated": "2026-12-27T16:24:48Z"
+      "generated": "2026-12-28T11:57:30Z"
     },
     {
-      "title": "Advancements in Affordable Housing Initiatives in Colorado: Proposition 123 Impact",
+      "title": "Advancements in Affordable Housing Initiatives in Colorado: Proposition 123 Progress",
       "policy_topic": "Housing Policy",
-      "summary": "Recent developments in Colorado's housing policy, highlighted by the opening of a 76-unit housing project in Fort Collins and Salida City Council's efforts to secure housing credits from Buena Vista, underscore the state's commitment to addressing affordable housing shortages. Proposition 123 is facilitating these initiatives, aiming to enhance housing accessibility for residents across various communities.",
-      "implications": "To build on the momentum of Proposition 123, local governments should prioritize collaboration and resource-sharing to maximize housing project outcomes. Additionally, stakeholders must advocate for sustained funding and policy support to ensure the long-term viability of affordable housing initiatives throughout Colorado.",
+      "summary": "Recent developments in Colorado's housing policy highlight the opening of a 76-unit affordable housing project in Fort Collins, supported by Proposition 123. Additionally, the Salida City Council is actively seeking housing credits from Buena Vista to fulfill its commitment under the same proposition, indicating a collaborative approach to addressing housing shortages.",
+      "implications": "These initiatives demonstrate a growing commitment to affordable housing solutions in Colorado, which could serve as a model for other regions facing similar challenges. Policymakers should consider expanding funding and resources for such projects, as well as fostering inter-city collaborations to enhance housing availability and affordability across the state.",
       "related_data": "data/policy/prop123_jurisdictions.json",
       "sources": [
         "ColoradoBiz",
@@ -4311,7 +4263,7 @@
         "Fort Collins",
         "Colorado"
       ],
-      "generated": "2026-12-27T16:24:50Z"
+      "generated": "2026-12-28T11:57:32Z"
     }
   ],
   "stories": [
@@ -4355,7 +4307,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -4375,7 +4327,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -4395,7 +4347,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -4423,7 +4375,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -4465,7 +4417,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -4613,7 +4565,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -4633,7 +4585,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -4653,7 +4605,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -4673,7 +4625,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -4755,7 +4707,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -4832,7 +4784,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -4887,7 +4839,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -4907,7 +4859,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -4927,7 +4879,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -4947,7 +4899,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -4967,7 +4919,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -4987,7 +4939,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -5008,7 +4960,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -5036,7 +4988,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -5065,7 +5017,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -5143,7 +5095,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -5168,11 +5120,16 @@
       ],
       "also": [],
       "summary": {
-        "text": "",
-        "link": "",
-        "basis": "unavailable",
-        "checked": "2026-12-27"
-      }
+        "text": "At the final meeting of the year Dec. 15, the Salida City Council navigated discussions of critical real estate transactions, a funding dispute with Chaffee County and warnings from the treasurer about sales tax trends.",
+        "link": "https://www.themountainmail.com/news/salida-council-discusses-750k-county-dispute-sales-tax-concerns-and-housing-development-sales/article_0c271ede-2bb4-4781-8e42-66bf9a6c4369.html",
+        "basis": "outlet",
+        "ai": {
+          "text": "The Salida City Council discussed a county funding dispute, sales tax concerns, and housing development sales.",
+          "from": "At the final meeting of the year Dec. 15, the Salida City Council navigated discussions of critical real estate transactions, a funding dispute with Chaffee County and warnings from the treasurer about sales tax trends.",
+          "model": "gpt-4o-mini"
+        }
+      },
+      "ai": "The Salida City Council discussed a county funding dispute, sales tax concerns, and housing development sales."
     },
     {
       "title": "Holiday craft fairs in Colorado Springs and surrounding areas",
@@ -5230,7 +5187,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -5258,7 +5215,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -5278,7 +5235,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -5298,7 +5255,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -5414,7 +5371,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -5546,7 +5503,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -5566,7 +5523,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -5586,7 +5543,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -5630,7 +5587,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -5685,7 +5642,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -5705,7 +5662,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -5725,7 +5682,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -5753,7 +5710,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -5773,7 +5730,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -5794,7 +5751,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -5846,7 +5803,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -5866,7 +5823,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -5892,7 +5849,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -5937,7 +5894,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -6210,7 +6167,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -6230,7 +6187,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -6250,7 +6207,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -6359,7 +6316,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -6387,7 +6344,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -6435,7 +6392,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -6467,7 +6424,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -6541,7 +6498,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -6585,7 +6542,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -6605,7 +6562,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     },
@@ -6620,14 +6577,7 @@
       "programs": [],
       "places": [],
       "regions": [],
-      "also": [],
-      "summary": {
-        "text": "",
-        "link": "",
-        "basis": "not found",
-        "checked": "2026-12-27",
-        "sure": true
-      }
+      "also": []
     },
     {
       "title": "Profit & Peril: How Colorado\u2019s largest nursing home chains fail residents",
@@ -6640,14 +6590,7 @@
       "programs": [],
       "places": [],
       "regions": [],
-      "also": [],
-      "summary": {
-        "text": "",
-        "link": "",
-        "basis": "not found",
-        "checked": "2026-12-27",
-        "sure": true
-      }
+      "also": []
     },
     {
       "title": "Can Colorado improve nursing homes by raising staffing minimums? Here\u2019s what other states have tried.",
@@ -6660,14 +6603,7 @@
       "programs": [],
       "places": [],
       "regions": [],
-      "also": [],
-      "summary": {
-        "text": "",
-        "link": "",
-        "basis": "not found",
-        "checked": "2026-12-27",
-        "sure": true
-      }
+      "also": []
     },
     {
       "title": "Jefferson County\u2019s stab at greater housing density prompts some residents to push back against \u2018radical\u2019 change",
@@ -6688,14 +6624,7 @@
       "regions": [
         "Front Range"
       ],
-      "also": [],
-      "summary": {
-        "text": "",
-        "link": "",
-        "basis": "not found",
-        "checked": "2026-12-27",
-        "sure": true
-      }
+      "also": []
     },
     {
       "title": "Life Care Centers in Colorado accepted residents they didn\u2019t have staff or training to care for, families allege",
@@ -6708,14 +6637,7 @@
       "programs": [],
       "places": [],
       "regions": [],
-      "also": [],
-      "summary": {
-        "text": "",
-        "link": "",
-        "basis": "not found",
-        "checked": "2026-12-27",
-        "sure": true
-      }
+      "also": []
     },
     {
       "title": "Colorado families risk poor care because inspections, fines aren\u2019t protecting nursing home residents",
@@ -6728,14 +6650,7 @@
       "programs": [],
       "places": [],
       "regions": [],
-      "also": [],
-      "summary": {
-        "text": "",
-        "link": "",
-        "basis": "not found",
-        "checked": "2026-12-27",
-        "sure": true
-      }
+      "also": []
     },
     {
       "title": "Colorado Springs-area business events starting Dec. 13",
@@ -6748,18 +6663,7 @@
       "programs": [],
       "places": [],
       "regions": [],
-      "also": [],
-      "summary": {
-        "text": "Seminars, networking opportunities and other business events in and around Colorado Springs",
-        "link": "https://gazette.com/2026/12/13/colorado-springs-area-business-events-starting-dec-13/",
-        "basis": "outlet",
-        "ai": {
-          "text": "Business events, including seminars and networking opportunities, will take place in Colorado Springs starting Dec. 13.",
-          "from": "Seminars, networking opportunities and other business events in and around Colorado Springs",
-          "model": "gpt-4o-mini"
-        }
-      },
-      "ai": "Business events, including seminars and networking opportunities, will take place in Colorado Springs starting Dec. 13."
+      "also": []
     },
     {
       "title": "US House passes farm bill, giving Colorado more time before sharing SNAP costs",
@@ -18273,18 +18177,7 @@
       "programs": [],
       "places": [],
       "regions": [],
-      "also": [
-        {
-          "source": "KKCO 11 News",
-          "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOeHhCT056VlBsU2lOU3BPMHQxRkRjQXlLcUU5YzVkbTEyczZsdDdDOGJFVzBhSlJYS0lfdDh2TEJ1SnppZE5kSmtjTWtyVGJ5ejl6aWQzc0FydzdBa3ByeTdaQkQ5dFcyT3dVNTNiZ3VfOUVmbzlaajVRczNVcDhyTldMVVQ0bkNuNVl3TjBYc3RJRmREeDQwemRjSzdKUDRER3N5Ykkxc3R5a0RFamt2R3BhczBsMmRUMjJscFd5UzFydXM?oc=5",
-          "date": "2026-09-29"
-        },
-        {
-          "source": "KKTV",
-          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQYUFmZFBFYVFoQ2xwMFU5WXRsX1hGY0Z3VUdXaHZQa1gwbkZtRUtJc2NKQklrS2RwZ2ZhLU9YM2dUU0oza2Jza1BITTc0dkZlS1N0NFlkR1dRTGRRQ2NheHFVbGF1U3hZemJFU1dQeXpqaXhveFZjUkx2dGJVWWc5TkROT0pJMHVjWnZoMlJ6NWNJYlNXck9pTjBEaHVncnlGSW0xZEMtblZIS2xwSWfSAcIBQVVfeXFMTnJRbUJsbUZPNkNTMmRwTmNoZEdsWDhXVkpzX3RhQmp0aVhPeU5ZUGRxSmtZSGMweDNmVnFEVGI3NWpnU0pwM2g4SlpNZlZhbmYtWkZmcFFOR3ZoODh5RkROelBqVEFfTHZXQ3pfeGh3TkRsTGowUERSU29heFdRcXg4VFlySGZHbTdSM0xhR25CaGNoaFVucGstX21oRVhYZm5zcFdlTGw3MXdNSG9ReE5xOTdfYU1NelRKMV82alZFX1E?oc=5",
-          "date": "2026-09-29"
-        }
-      ]
+      "also": []
     },
     {
       "title": "An Investor\u2019s Ski-in, Ski-out Retreat in Steamboat Springs, Colorado, Lists for $20 Million",
@@ -18328,143 +18221,20 @@
         "Western Slope"
       ],
       "also": []
-    },
-    {
-      "title": "Wildair breaks ground on 20 luxury homes in Steamboat Springs",
-      "source": "ColoradoBiz",
-      "sourcing": "checked",
-      "source_domain": "coloradobiz.com",
-      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNTXR1ck1RUmxILUNXbVNsUzJxTmVQcFNfbVB3ZkNyemhLRERVUXUzc0lWSVdvVzBqNmI4bUkzdk9LenhGeDdkbHMyUkF2OWhBMXBMVmxYYXE5ZGdWOTFKb2tWVDB2dHFXZ3U5eHhVVHBXeEl2SmFjSUdvNDJRdlhKeVdhNU5xZVU?oc=5",
-      "date": "2026-09-29",
-      "scope": "colorado",
-      "programs": [],
-      "places": [
-        {
-          "geoid": "0873825",
-          "name": "Steamboat Springs",
-          "type": "place"
-        }
-      ],
-      "regions": [
-        "Mountains"
-      ],
-      "also": []
-    },
-    {
-      "title": "Colorado rushes to ride next wave of opportunity zones",
-      "source": "The Denver Post",
-      "sourcing": "checked",
-      "source_domain": "denverpost.com",
-      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOUktTTHpEd3RGOUR2WGJ5SXktTnJuQTRDZ0Vscms5VkdPRlhzOWxVcl85NWNQTGJjZlcyNG1qSlVlWlFJLXdKU2dkbDRSc2h4T1k1OWMzOWxmT3laY0VMRDRKb1BweThucnlOUWtybnJ1RjNpWnVTRkdUTXFUenhLNg?oc=5",
-      "date": "2026-09-29",
-      "scope": "colorado",
-      "programs": [],
-      "places": [],
-      "regions": [],
-      "also": []
-    },
-    {
-      "title": "House District 57 candidates differ on housing, energy and state spending",
-      "source": "Post Independent",
-      "sourcing": "checked",
-      "source_domain": "postindependent.com",
-      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNSzBfZ29hcmxaYjA1aFMzYlpNVHEwNTJrM284XzRtTC1HTXFFVU4yTmxadlZVOWlESUEyaTlxVkN5Z3ItRmJNOXJPNXlraFZWZWpGNUhyTzhyLUFVRkJqM21vQktIZDhsbTY1VkdqZ1prNm5VSUV5djdmVnJqQk12WnpINVphTkIyWFdYZG1JNk5CR2ZVdDJJT2hxWGFZZGFzVG95aWQ0RW5EaEE?oc=5",
-      "date": "2026-09-29",
-      "scope": "colorado",
-      "programs": [],
-      "places": [],
-      "regions": [],
-      "also": []
-    },
-    {
-      "title": "The NHP Foundation and Town of Frisco Mark Two Major Housing Milestones, Bringing 106 Affordable and Workforce Homes to Frisco",
-      "source": "PR Newswire",
-      "sourcing": "weak",
-      "sourcing_label": "Press release",
-      "source_domain": "prnewswire.com",
-      "link": "https://news.google.com/rss/articles/CBMijgJBVV95cUxQd3JtcUp0MTRLR19mekZmclpwT0pjc0dZZkVXTF9ORGd3SXp0dzIxMEZIUTN5Wmp2X1hlQjc2QVBmS1BVQWRReS00TmhISHFLLUNHSEpxTkx2QVh6VGMzR3pUb2xHT01vTUtibzlZUHVIWk80MjdKdExLV05TWW5DbUtvbEVxSm8tWHR1T1lmQ1VwQUR0REFjWHhiTnZWZmxib1NaQ2JsWE40MVlIV3VUYzRUbS10WjNiUzZDRF9IZVlNTjN4ZUZtZmY3VlFkd09VX00yY1pNVlRRTUdOdVkzaFdJa0pxdVo2a2hvS255RU5QS2hldWxpa2ROYWxtX3M0aG5QODJjbE9HYkU5THc?oc=5",
-      "date": "2026-09-29",
-      "scope": "colorado",
-      "programs": [],
-      "places": [
-        {
-          "geoid": "0828690",
-          "name": "Frisco",
-          "type": "place"
-        }
-      ],
-      "regions": [
-        "Mountains"
-      ],
-      "also": []
-    },
-    {
-      "title": "Garfield County commissioner candidates debate growth, South Bridge and economic future",
-      "source": "Post Independent",
-      "sourcing": "checked",
-      "source_domain": "postindependent.com",
-      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOWDVDblVQRDFrZzZMampFU3VpbFlreGhFTWpVckZlRHc1NlgxaW90ekhCMHFtZ3lKWG5nbDBfc283UFFYMTBwQjRId2I4XzNIM2ppN1Rad0lBekdxMzFGdFBaMXRFdjhrUGdqM3diWEFuUzY2bU53TldSUUZVZTJZbVJBa3BiTm81M2FHVVJvRUx6dTRyTEVxaFZ2eUUzdjlWV3d0Q3hoQkFheGVIY2dKQS1uWmszVjBBVVg1SHl6Qk12Zw?oc=5",
-      "date": "2026-09-29",
-      "scope": "colorado",
-      "programs": [],
-      "places": [
-        {
-          "geoid": "08045",
-          "name": "Garfield County",
-          "type": "county"
-        }
-      ],
-      "regions": [
-        "Western Slope"
-      ],
-      "also": []
-    },
-    {
-      "title": "The Housing Shortage Is a Major Driver of Poverty",
-      "source": "The Pew Charitable Trusts",
-      "sourcing": "checked",
-      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOM2E1cXZwcFAxZV96MktYWkt0QkxCNEdibzRaYm1heVN4SXlveXU2dGhDQWxwcFBPenoxZFdRMkJueG1ScFRFeWNkdG12Yk83d002Skk5OHhUc2drQmx6NzR6V1F5S2E4d1dUVFBSV3Z6UkI0cnlZcE9wd0RIV2tnTTQwN1ozc0g1bmdRNlFOQzhEdkNGYkRDQmFKdC1ZWFQzRmlocDBrTjlTZ3EyMFVrczUzU2dIYUZid0I3LQ?oc=5",
-      "date": "2026-09-29",
-      "scope": "national",
-      "programs": [],
-      "places": [],
-      "regions": [],
-      "also": []
-    },
-    {
-      "title": "34-Unit Affordable Housing Community Opens in Crested Butte",
-      "source": "Mile High CRE",
-      "sourcing": "checked",
-      "source_domain": "milehighcre.com",
-      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQLUpBODBzWUFmb0llRjFBWHdOQ0pobFREN1hQQVVKdjMwYmhPNm9VTURkdEt5MHVua2FDYU1UN1hhbm5hZTEyUjltb1BQcVVydTRDYkNmcmYwSkdqU3ZwTGNtT0x1NlhXamZ2RUtJOEpuclRDWDlIc0NlakxvbHRGZlJqM0dKQktlaWFEcQ?oc=5",
-      "date": "2026-09-28",
-      "scope": "colorado",
-      "programs": [],
-      "places": [
-        {
-          "geoid": "0818310",
-          "name": "Crested Butte",
-          "type": "place"
-        }
-      ],
-      "regions": [
-        "Western Slope"
-      ],
-      "also": []
     }
   ],
   "stories_meta": {
-    "generated": "2026-12-27T16:25:01Z",
-    "source_alerts": 7887,
-    "out_of_scope": 6971,
-    "merged_duplicates": 117,
+    "generated": "2026-12-28T12:01:12Z",
+    "source_alerts": 7875,
+    "out_of_scope": 6968,
+    "merged_duplicates": 115,
     "blocked_outlets": 2,
     "method": "One story per headline, newest first. Other-state news is left out. Places are matched against the 546 geographies in data/hna/geo-config.json; regions follow the county map in scripts/hna/build_ranking_index.py. Each publisher is looked up in data/alerts/outlet-register.json: checked outlets carry no tag, others are tagged \"Unverified outlet\" or \"Weak sourcing\", and documented imposter sites are left out."
   },
   "today": {
-    "as_of": "2026-12-27T09:24:53-0700",
-    "date": "2026-12-27",
-    "since": "2026-12-26",
+    "as_of": "2026-12-28T04:57:34-0700",
+    "date": "2026-12-28",
+    "since": "2026-12-27",
     "counts": {
       "stories": 0,
       "agency": 0
@@ -18483,7 +18253,7 @@
     }
   },
   "agency": {
-    "checked": "2026-12-27T16:24:53Z",
+    "checked": "2026-12-28T11:57:34Z",
     "sources": [
       {
         "id": "chfa-news",
@@ -18814,10 +18584,14 @@
         }
       },
       "https://news.google.com/rss/articles/CBMijAJBVV95cUxOSGZ4dmVvRmNiUXQzVWlWOEQ1M1ExN3B6YTVPSVo0bUxLM01vQmxKRF9oMGY4QnNLYXBlZEd3YmhpUTFRRl9iWFI2cTFNeWpscFNWUE9QbXlmSTY1bnhqMldHdmxHSF9DNmVmUDVpbFFOdTRDaHlTd1lPa1pCeGVBOWhrRUlHRzM4cnpjTWNzLVZRend2MXI2MGlHV2VsNTBjdmhkNUpTWTluVEl4SE5NQTh6enZVUm5sU2RXcEl6SVhfRHkwTFJ4REpLLWpHUzN1MVFOUzhZSGZJZ3pra0RxQTN6N0RfbUxMRnRFZklKR09acUZud2hjZGt6bllDMmo5Z1dWMzlWUlV1alJl?oc=5": {
-        "text": "",
-        "link": "",
-        "basis": "unavailable",
-        "checked": "2026-12-27"
+        "text": "At the final meeting of the year Dec. 15, the Salida City Council navigated discussions of critical real estate transactions, a funding dispute with Chaffee County and warnings from the treasurer about sales tax trends.",
+        "link": "https://www.themountainmail.com/news/salida-council-discusses-750k-county-dispute-sales-tax-concerns-and-housing-development-sales/article_0c271ede-2bb4-4781-8e42-66bf9a6c4369.html",
+        "basis": "outlet",
+        "ai": {
+          "text": "The Salida City Council discussed a county funding dispute, sales tax concerns, and housing development sales.",
+          "from": "At the final meeting of the year Dec. 15, the Salida City Council navigated discussions of critical real estate transactions, a funding dispute with Chaffee County and warnings from the treasurer about sales tax trends.",
+          "model": "gpt-4o-mini"
+        }
       },
       "https://news.google.com/rss/articles/CBMimwFBVV95cUxOUmdJWXU4Wjg5dXhSU0pORElTLVBvMktOVHB2RnJyRHZBWnVpd19KRUZPQ2kxVFZRYzB2b3dTYWdCUFJzeGhYUzByUnRTQXppbW5NdmFiaHgyNFdNU3ZwMkNoam5GLUhaSl84c2NMY0xaUXl0bjBwaC10c1RzaVR6eTNMejNRQVZRWTlGeThnU0FVMVVaZU5YUlRRdw?oc=5": {
         "text": "Here is a list of holiday craft fairs taking place in the Colorado Springs area",
@@ -19059,441 +18833,389 @@
           "model": "gpt-4o-mini"
         }
       },
-      "https://news.google.com/rss/articles/CBMijgFBVV95cUxPNkk3WUhqMldXM0tNVF9GcXl5dV82WmhDcWk1SlZ4c3BjSU9fcmZBc25pNGx3MnJ2cnFZSzFjMVlDa09Kb0doMkRtVTZBSWVBQUpGUGJVUWhtc3F2R3ROUnRzZUE4YzFYbkhLYW44OE5yUkMtRjJON2YtMFFiSTNiaVQ2OVpfcW5rYzRTSjln?oc=5": {
-        "text": "Seminars, networking opportunities and other business events in and around Colorado Springs",
-        "link": "https://gazette.com/2026/12/13/colorado-springs-area-business-events-starting-dec-13/",
-        "basis": "outlet",
-        "ai": {
-          "text": "Business events, including seminars and networking opportunities, will take place in Colorado Springs starting Dec. 13.",
-          "from": "Seminars, networking opportunities and other business events in and around Colorado Springs",
-          "model": "gpt-4o-mini"
-        }
-      },
       "https://news.google.com/rss/articles/CBMigwFBVV95cUxOMzhGdzNaLV9OOFZxbmNHNFp1MkhhV2p3NzZpNGs1U0tWYmFfTHo0WDRKUnJ6cUx5MDBIYlF5R3BiYkc0cFRJRFJuVEpwN0N4UjVaVDV3MkViVVU0X1dRaGxpckNCOS1xN3dpZE0xUjdXVUlFaEM4UXRaNDJkQ1RqamtuQQ?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMipgFBVV95cUxNS0NSM19ERmdhTm1zZE9VSnNKS0JkSGNmQWloSXN2SHpGT2VqYjFHS2tiZWxHczZEcnViNTdpYTlwUE1WNGx0OXFtamVFbk5wcmFQUUtZYjhFT01ESFR1SjRtR29VWUo0a3NoNXlDTlRrTDdBR21DeWNSQ1RkcmpPMlBNM1luZlJRM0xob2xGU25tbThXM2F2cFQ3ODJtcnNDdXZ5Qndn?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMinAFBVV95cUxPMEdCY2kyUXlVaEVibWEzX2dncV9EdVBWTkl6UlA3LWFQdHJvdU91YTZvczNSTkFpN0pCaG1hb3FBS0U3TTFoaFFkdko5TFp4SUc2WFA4Yl9MeWY4d3ktY1hYLW10RFNILTNab0hVMDlEQkRXZmpUOXVCZk50MWJ2RFYza0tkS3dwZUVGZzFTSGFNeDZUTl9xX1BzbDE?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMi2wFBVV95cUxORF9YT242YlExLVpVU3UtV2VmNGFBYi1aVVBULWItV1hxZVVaWEVPNG1LdG1oUWN1bkxQeExCS0N0X3JQYzZISkxFcVhteDg1MGVlZDFXZVgyaU5fQUdBQy1UNHdYVUVoREpfWGRVYURMejRZWl9zREh0bG9scGxnVG1hbm5YbEZ6Z1lMUVhFQVhYQl9tU2N3Z0VlQXRSRTlVR0UweXV6eTFERnh3dnQ3MzhXdlVZWUYxd3NCck0tcVZYX0F4YmhMLTdBcjNCNzN1SnhDN2RHdnBxR3M?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMirAFBVV95cUxQcklOdjZacVRBajJLSDZ5WWUwMnlBS25sYW1VSEJFWnlhWVRLbGY0bnlVbmJvdE5vZVlKcTl3WHI4Rm5JSVE0QzNvX2oxVWpBS1A2T2NSbDIzQXBFZ2luOThselV3aW1ONXhwOHNMSG1WRFptbnVmdDVJc1hrUWJxUWhyb21NSl9ONDlaeHlqcXJSM0NwQzVFdXh2NXhqMVNqb2RXSm1TNmJKTml6?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMisgFBVV95cUxNX2J3QjZTUTl1RklZU0hlMEhPYnVrbldCNjFvd3dSZnJybmR2TG9RRFhweVdsT1ZLZTJiRXZ4MUROa0hiMzk3S3VfMFltMUJvaG5zckFMU1NjNGhWb2UtaWtoZ3BMVDg0NnJIRUtQSnFFV09ic2lfYlNMUlZERTltUzFaS25WbzI0V3FEUGRVaHZMNzg4NmlaUmVuZ3VKbmNfVUNyQ2Y4S2FsbG9ZYTFWQ3RR?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMixAFBVV95cUxQSXJUay1UaUZLSkpZUVBYdDdoMTJjQlZTa3Z3VWdUSWJMQWxqN3psaFpIZEpvcnBzcU5BX29DaE5fMWJDLXRnaHU3LTRkdnNSa2ZxLW5BYWlrX3Z0WFJDc3k2QU0wTXNZNG90N1hKUkxhOENTemxpRXp6dVZYMFBpX0RwX3M1ZDliYjAta1h0UUhyeGhSbHFEbTVaelZpUG9ucFpfNmx4OUw2azZyelVrZzQ0cXdENGdidEZ2OUhXSTlxNzZl?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMihAFBVV95cUxQdFdCR0hTUU4taEw4ZVBlamhONXFJV3NZZDVPUlFld1VmLTZ3cHlRNGhEZHZNYVl2b1pyQVRRbXlQbUFjc0hVeGZkQUg4SUxWTHVIUXBWTWp3YXRGRFQ5MnlLVGtQM2hJQXBCcF9JR1BKYS02b0FZbUNzbEMwcTdRUkp6M0M?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMisAFBVV95cUxPcnBOWVdhOWxvYjY4YW92dXhtN25KYy1YcXV5dmNudlRDTFF5ZE5fZmE5T19HVmxIcHJpX3JsQUVvMlFJUE1RY0FMRU9DNk5jSjRleXBxOHpQellwYlFZelJEVGhDUU1EZXNMMUxSZ0xtTTlDUUxlWGRkRWcyX1FGdGROOHVYYlpZcF9MLTY4Yk5yMjFiQ244REVBWmFFZ05MR2V1MnZfN0s2QnltbW5IaA?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMiogFBVV95cUxOS3dkWWp4NGZxbVVTdFVIUGFubGotaWRYakMtWUppNi1jdnNvR1o5TDVHajJvd3VmWkttSjQtcDFBYk1CdXNGbTFHY1V6amZkbVRLUEJDaGxhMXQ3anBTR25OZ0tvbk91YkZjYWNPZHFtT0JRZG9rTEVJZ1ZqdFVHLW1DM2xzRmw1b3pKR0N0N2VIRTdLRVQ5NXRIb05tSzVLY1E?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMisAFBVV95cUxNaWc2Z1J6OTFTQ24wVjdtaUlVdmlKR1JlYUdVOGtYMkVUMUM2WDhmQ3lCQ1dTU0hXUkRqMzFBWG5vUExqRkVYYU1HQUllXzV4TU55N3ZSTUR4NzBoSDJhY0VrSWgtckg2UVFPOWZ5dEFINVpEbkxNX1kwRzQtWmEta1BoYVRrU04xS1lWblB6ZUdQUVlLV3pDaWNUQTRJVXMzU2kzV1k4VWtKNVpsVmtfVA?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMijgFBVV95cUxOS2tqeVpBRUFnMU9qVWw1WHBLdVBTTHdCemQwTXJwcWVNUG9IaXEtNXdPUDRhQWkxUDAxRW93OTgwaWlCM1pGYk9KWEFaMXUtb1RuMEUwcndVS2s0bkxRcWw3eHM0QWxuaUplRjRpc3ZNblNMdUhua0VJaGdRQWtJeU1oV2syd09YRjMxTGNR?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMirAFBVV95cUxNX3A2V3RJSnJSUUdtSlVhU28xb1VPOVdVdXZFaDBjZksxYW1qdUtCV0NTZ1pycjRIUXlHTlFvZW5YNFZIYmVpM1dVYktEMVdOT0d0aDEzVWs3cGhtc29wYUNhYnhGNTFMYjdTZm9tZWF4ZkRqRGV4cHpGa3NxdWRhWjVzN3hXQmVyRVZ2dzRpc1B6U1VxV1VRREN6Z0k5WkZjUnlSU1lkZ3RBRlI4?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMiygFBVV95cUxNRG5wMVVGYUZ4WTV4c0ZrSHpSVjJKeWlqTGxDbGVXNzNVS2VZT1lXRTZuWjJFSldSSDA4X0N5ek0xTVh5SEk0RS10OEgwS2dOQ1dheXUyLWpZTHJ2X3pqRGwybXZqc2RLcFFiMTdDWV9ISXdiU1Q1R3JyMFp6bU4tb3gyMTQ1LXlzTmF0U2NKQVl2eElBVFBCc0dlWGdqUWlKMm1LeGRJcUhrcDYxV0g5bXU2RkVDaExiQ3NfWUFfSDlRMGpDXzBfYmp3?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMikAFBVV95cUxNeXUwSURhY3Q2aG0xN0dFV2wxUnBxOTNPNEFNeDBudHA5VnRydDBsalFpTUFLbzBlekNzRGhBSEVjeHZvRkVwamJhek9OZE1mX3lKMVZNbHU2aUhKS0Q5eHBRN2hlNDUtdzV0QkR2ekxFSjgzaUxSNGd4bDdjX1RnZUVWdC1sVzFSYXFIMUk3bTU?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMitgFBVV95cUxNT3RhUXh4b0djWW8zZk00cElweVVIeDlERExQUkVCN3NtOWJKeG9DbUpDNmpGTEZ3Y092ZE5TMjU4U3NRZXkxS3ZERVhLMTlCbXJVbU9FdzI2V0hyUGVzUUpHVXduTmdqajBOdXp5b0VtV0t3LXhGbGFQTVQtMzlOV29Dd0c1MWdocU9SalM1eDE2VFhrZWg0TXNhRkU4M3dEa1c1Q2JFZjNuWE5YcGRyVXVhUTRNQQ?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMiggFBVV95cUxNS3hMN215UmhCSmtBckkzX2RXN1ZJRFFMQ2tBWEFMbG95RENCV1JiV0F0clpvRUtXZUlnWUlsVm02NnFsNjNyRDFtN0hiVW1hTjIwM2FvOWdoYWcyVHg1M082NnpnVngxSWpycnV3LWVTRkpjRG1wS2NSMDRMQ3lTc2h3?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMiekFVX3lxTE1PUG5KYnVIb0JaMjU1ck1NRWVXc0JKZlpPcjNWWGpJbW8xTDB2dnI0QWhjdHNyLXg3OHNfd05udzFxaDZxdWMzRy1ITHVuLXV2NGQ2OVExUG9fRHVmekxQZU1DZmw1MjFxdHBIdzJ2VU00a0pXcGI4cjNn?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOcjg1MHotVEZNSU5EQlhLUlYteFRCTldBTUZ6a2pGMXByZ2VxaktOZE5aMXhjaVdDZWl6REgtQ2Y3RWJZSHVTRkJGOVo3UzBhbnB1QVFxQzl3WmZ3aE1mY05hOGRwSXBvZnRGcnphWFdHcjBKYk1KYmtVYWNfQUsyZ1lUNXl2ZzRmZFpUQmFDYVQ0dEpxWXhxMXFTSlZ3Qm5aOHdzWWZlV241ZmpTcjBNczg3Nm9vLV9NamdVNnYwQktzNGVFY1E2WEJPVnR3RVkyR3VlYlROQU5VUWpNZnUwWmtub1Baajg?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMivAFBVV95cUxQb0YtbHNTU1NENXlFbktza3NzLXNYakRQMFZRbEI5MVctVENtbjFQcktycE9WemZ5UnZCY1ZOUjhWbVZpVkFVOXlFbTRrQzgxNGNIZUpNTDNTZE4xdFVBb0kwNmhrazVmSmxLN010VGV1STBmNW9TVWJXSFQwcDBxWWgwRndZNGZmcTR3SDRxQ0hoYTJLOGE1dkxYQTdLaUVSZC1SSzJ4cWRMTUxLVjl2eml2QnFSSGtWRVVCTtIBwgFBVV95cUxOdWRLRjRmTTRYaHZseXhLc1NnMW16aExESFFuTGxXNGlvQkJKRUIwOXY2UXJId1BYcThlQmVhTTJ1VVBsYTVVeDhEZ01LYXpsZVFyMTNxQVlwd091OWg4dld6dWw1eGRSS0c2aE9FbV9mY19NSEhiUjZIVC1VWHFDR1ZLLVRlSnRLbDdvQTVXT2UwVDNhNmJaZXpXdkt2RGRZakoySG52amxhQmliQjRKaU8wT3M5YUlGQ2MzSGEtRFFTUQ?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMimgFBVV95cUxQNm9xcmdZQTRmcmlvajJQb3FXRmxMVzE0V0JubXJ6M2dyd18wdWctWDlabC1tb251MXR0MVRHeElmVklQRW1nUTJMejBIeFU5V1hVVzc1VTh6MDltUVJvX0FDeFAyMDdWVzRrRU9JZVJuclhQVDJDUzNoUWxmOTExR3Q2V20xXzdDTlRjNHJ4TjlxZWNPVFpydFNB?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMiogFBVV95cUxOT0UyVmtjTTltM0dKdF9jTTQ1cWZScEdJazNiZnZ0V2NJVjhCQVdxUGZkalB2SVF2NjVncUJ2a1hXcDdrLVYzU2tCX1A3RENFRzlGOXFjV25Wdm15c1JUdFZuWlE0Ui1YUXh1cG85Wk85WE9vbnJ1bGxMVmNHYUV2OE5qSjJ2bGF2ZUpPXzRCUWQ2OUQxSWJobWJ4a1pNT21wVFE?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNOGE2c1BsT29WdVRhSDJ0dzh3cUdQRGE0ank0WkdDOXN5WGEwMXg4Z19VLUhEWWZza19NVTROVXFUXzFQYjRNVHR4dm9qOVoxM2dZOEdNWHZ2NlB3TEhqN0NxeWlZWm1Kb013TVl6Q01jZjlZb3E5YkFzaGZYdmhrbV8tNkljb1Vk?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMihAFBVV95cUxOcF82TnZFZXpXOTUzNDdhQ19yUG1rbm1PZ3pUOExIZ1VYYmZhNGMxTXJ3UmZBQ2Mwb3h5aXlNMS15NkxxaGxFcmRsTzlsOFZwSm5FQnp0NkRULUptRGR6VEdlTTBLU3FOX1V1ckx1MDdLNlNBa19OWmdpLVY5c2J2QzVBM1g?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQbU1Ob1hNcmpUUUUyS2FvM3J6OHh0LUY0RTNQbXJKSWdmWmVwTkZvMUZseWU5WVpLQ0daVm1HdlpOeUlJS1pWbURBM1dTa0ZrNDZxVVl4MFZlWXdkTWlmVU1PWHRDV0JtWWFuQmFzWXY1czhydFlzbjFPa2NMVWtzV2dxdXVhekNZb1hIcDhyTEpHN0FOdDV5dE1oZ0dPcjZzb0FKWmFZNGp0dw?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMingFBVV95cUxQa1o0bmhCZTM1R3NlR0lwTmNaaDRiYmoxUmw1Yko3VkpxcjdReW12QkZEUG9tbU5UNGVYQzJaeXBwRjB5cmdPdU4yZk9hdklzRDd1eXJ0djQ3ejBQVFpfU1RJNXdKOXZuaDREckZ2R3RMZkZpTmE5LUoxX3g5ZHduSlpGSDQ5bDNZOFJJU3VyamNPZjV3V3RJa2lTM0NEUQ?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMinwFBVV95cUxOUzY5YklWUVZKcnBRR0JBUlN1aGhtMl9FVXRuODlGQWdQbkZFQVE4UFZ2X2dRbzA0cmpUb1lfRlJCLWZmaXhQQjRIemJOVGJqeTVlWUV3clJGRWFLa1pyQUN2RlVtWmJwMXctUlFFZTNjQXlIaXROY3dwRXJwU1A4NEU4QjJmZnpUWF84NDVkOGRFdXdSX09fS1FTZnE5ODg?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNellXU2M2Y0lJcUZwdm5VRlJIeXpwckZFTkUyZE1qTzZfanlDWUdNeVA4VmNrbmtuYkxzS2RyNUJ3cHhZWXRDUHVoeUhHQWZTQUY4dUY3a3pvaEFJMVIzUDJHc240aldkNHVST193ZWlDd0RaQVpmNENyT2dJd2JZWEx0T2YtR2M5dEVQNV9kQTI0OTBFQldPR1pxeTNtVEh4c3ZsR0RvdHFETGRuWnJQWTQwMmI4UHZFd3BmOEt2WkNaaVU?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMijAFBVV95cUxNRGVyR0VWb21zbWhKVXh2NjRzd3BTcE5TTTV2RDE5eTJCc1pVb09DbV83eFY0WC1jMExVMXdVM04tZFZuWVZoZEJHY1lKemJkRW9ON3dSSk9Zdmo4U2hYbWNUbHYyTWxHWXhKUE9FamlMU0ZMcjExcVplVDVsaWpFNlpYT2Fjb0k0cnQ0TA?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMivwFBVV95cUxOekpKQ1RQV1ZWQ3ZGQm5HZTAwNGwtS1dwX2M4TjVwb0lvWXE5T3VuLW5ZSk5yVVFJXzRaRlNNamZSYkVEQlp6X0Itb2RCVDlHQnFfR1BOV1ZuelAwT1FjT1hTVlFXUUpBT0hMOU5rdXF0QTRwWjZaQmFhVkppM2ZPZE44N00xY1p5NUJIMmtuc3lmSHB4SDJ0VmtFVFdZUGcxbnNBdzFLZ0dObVBoaU9KNDVwekZZMVBFZXZQdmY1Zw?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMipAFBVV95cUxOWG95djBOTTFqTnVzWUhUeUtjaDNScnY0S0lHUGgzSDBRaHRTRTNadmItX08zNG1PeUstblptUGZDdG9VN2tId040VDZvby1WbGhnWXdFcUROQXc2TlNPbnVTSkJsTXA4Rjl6dVQ3ajQzTkxwVVBLaTZtSzF5VEdIMXpSLUF6OHNnR04tcWRkWFAzb3VOODM4QWZyN1Bvel9mX1Q3ZA?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMijgFBVV95cUxQczBFYllBTlhFUmN3czVuMUk2b2pVNU1HVlE0cWxjVW9yOGFwS0dqWDlBcTU4amRsOTM1UWJhYkw2cjNRSTlhYmkyNWNvT2tYbkFHTkRFcGU2V3RoMXVfUXdzNGZoQ1lEcG1JSXE0MDR2TmtMY3lQMTZ6SXpMV1k0bWxzVmxQR1V6b3YzRkp3?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOczhEamx4YVdtcjhvUjlnaWhFVUxuQ25GVHN3QVJvVWVSNmtyeV9YOFRwaElEeXQwNVJlNk1CeFlUd0NYUU5lSWJaZU40R3RzYl9XWVEwUk5tT1p3akRUM1RXeFZCUjdTMUpZOEVUTURqWm1TVDhVblFRQTVSQ3M4M2hkekxQNkJiaFBSNUJQWTh4TXYwMFJvMGZIWXhQdnRVLTE2QVJVV0FnZw?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMiswFBVV95cUxNcEZ6TXJXVFJOOU1lYTM0WEZjNkpYdzctMHR0RThhMmg1akdPUXE2VlhOSU9CMHE2NE1MWnpGZmF1WW5nX1I2QkxQMU41aV9mUjZKV1RyQXJvaFllYjBMVXE1MHBxM1BpZlViYm84cjJPVWRHeDJYWDhSU2U2dnhjREdNeENqX1Rldl9UU1lMWDIzYmFtWWh4cjBiZnhGclNocnNPNG9KR1d3aVZ1YzFNXzA0UQ?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMisAFBVV95cUxNdnhCTVNPRGNvTmY1dXNPS3EySUJGUkJaTmlSNmpIbmhRU3RUQm1QRXVFWUd1bjFNenM2LU9DNkl6dzNHZl9EXzJxMXNua2V2RkdKZEtORndjeEVWSHcxbWNkWEV4d3J6ci1iR18xZ0QwYUc1MWQtTEV0b2xzS2ZrcmdIR05CR1JYdVYxaGkyd245XzNfeElJcmdrVk45NDY5c0Z4MElrMTB3QXg3NWRGOA?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMikwFBVV95cUxOeE44MkVJNlFqX1pjY2RrdDVZanFLdE1PNld2UEFiMERpV3dKbDlDQmVhRFY4NXREVHQ2NEZYVW1jZkV2TzMxcjRyc09iTXdIQ09mZnAycEtLa0tpS29pTUdHRGgya3F6VHh0akRvYjlfM0x6dDBQd1BjeklqRzdnZ1RsS1hpT2NETENDTVZublhUOXc?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNVlJGaHdSLTZNaU9YZHVFZmFWMGxWM1Y2eDVzV09ZQWRXMkQycjRJZm10dUZ0amtRVEpZTWphdjNVZ3VVcGt0M25ZWWpJVWdUVklJNGNLRHM4VU1XMVYzNE5zZ1JDUEYtdlNrUmRLNDBxX0FkLWgxanZuaGlBZ3hlRUpNZTR6YnBEbTdqaXZlLTVOektDVFhjNWhDTkczOFRSQklmaU9HZ2xkTE41SWVxNkwyX1NEbXVsZkxuOUdENkZNTnp1a0NKZDJOTHpoanRMcnR3bnd0QXQ?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMijAFBVV95cUxNY19xaTQ3UThjLVBodmF4cDZ6MWxHZDdkcG9JMTB3OE5NQ2dPTGZMci1LT0w1U3BMdUh1amdia1pFN280SzZGR2poeGNiZjhIeGFlTFc3Q0FKX1I0S2M5QVhhU0g5YW4yZUF5blNGNGE4UnNnN1NERU5hb1Z3MFpocE5rTkI1eXprdHVLOQ?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQV3NkYVRXa1N6c1dkNy1jMVdMaTZibWY2WDNYYWdyNlFVTWtzN0lmUFAxeTlUSklNTV9XRkpVYnMxZXJLcnIwQ1RjUm81M1hvcmFjY3pJV3lVNWdQM2hJZHN1aUt4QV9xWmxzWUNyOUtGNzlZTm01ZHl6SDhyZFBtTmViRkV0SHpObVNWd2FhRkRERGt6VmVZVWxucGVvd2pEcXdBTXo0c1RnU3R4cUdnRzc3cmhQWnNPdkI0LU1jTjBFTll5czNIb1REV2ljaGN6OXFMQnRGbGlOWVJOdVRqZlotUmM?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMisAFBVV95cUxNbGxtLXFKOHBRNmxTUTRiMmoyNDE1d1ZoYkc0MWIzZDY0SWl1Y0xNU0pscENUU1Y4aHlkNHQ3Y3UyS1djdktTV2pIUnRMZWNLbWY1bm16U1FORWhwVUx2V2c4WHExSTlwZVJmdHg5VVJwbDA5S3dLdTRrV203YnVZSmhBMXdod3VjUE1TSk9RWXA0NDRMUjVLbWtIdTk3T2tLS0YwRzZndy1GUEwtOVluWQ?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMitgFBVV95cUxPVWNPaktYNGZWNlVLaFRDN3pUc0xkMkRqUkdTdko5Vm5uRm5zV3ViQnY0bW0tcUdqdjJNQkk3TzZNalhIQXVNS0ZtRjV2TlpCLWNXbnBPYm0wZ0N4V3NtYWVmR0xzZXJCVEM4clNhZlh6SV9CcXhDYXFUMW5zczRab3FyS3IzT0hIWTNvLUhhVFU2QlN5amVzWmxKTHQ5YW9YSGVJckt1ZEhOZjZjRFQzRmFvcU0yZw?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMirwFBVV95cUxObzR4clpmdmdVZGJ1VnFjYzBTb3VMTzJCLU5UdWN6UmU1WW5PVUdrY2Zta0NLMUhvczc2MVpIVVFBdVJ5MkdQT09TN095blNIUnZTZmdVUnpubmM3Qmp6VXk2cGRUM0RpQnhHelpaVGxfeHBRMVZlTFRUNU1EcEhQU2hFdXJ3cGxOOWpUSE4tY2dabE11N0JzbjViNW9qTGZZZDlGZ3NyQlhjV3VrSFJN?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMifkFVX3lxTE9BdFRuck1Ed0c2RUxsMVN0WEhWN2t2WDRmUjRKdzFhZ3F2ai1YQjh4dTZJN0M2ZV9UXzdWblpJdkxoTHdtaDc4eWZJVWxkR2s5MUNjRXJjRFN6Sm9lLVU5c1N2akREaXVUZkVhQkV6eEtyRnFBdlVNdEEwSW9DQQ?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMipAFBVV95cUxNNzl4c01fM0Q3N2J3MUp4T3BMazllbDd0bnVFa1QzZUdhYmp6MmZfd2hxYUFaVEdNWExNekJpa1BXZGRsSDN4LWRFZUp0VS1PUWpuTm9reDRnczF4ckh6YTZoTERmRXVtX2F4dGp6bEw2eVFSQVJPcXlJaEZHek02ZVJpLUZRaUh2NjlkRzByZU1Ub2VDWGhNRTdUMng2VnhWNlJObA?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMizgFBVV95cUxPU0o5d19Wemt1elpOUmcwcmRIWVZTZ21LV0pBVXhiVVFLRnNkSmh1eXJEWnd6V3pLYWlLUFo2TzRQeTI4VFZobU1ONVhvRlM0dmJ3SDhCTXlQLVNNRmNyTVpTeHRUNVJBME5OWnA0d1VObDY4N2E4Z3BDR1h0eHJmTVlGNklXaUl4Z1o1aHpVMHY2QW9HRnhrU3l2aTdMTTU2dkxoblpwN1huemJNdzdsM0RJdGN4aHVXR1llWElTY0ZPMlNOdE55N0VYSFpTdw?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMihwFBVV95cUxQYTVVbF9DQWV1RE1MVUtxUmRSdlBaM29vaklaelA3TU56dlAyNjM1dEJSdzlOOTk2WVcyT1R2aFRtTkh3NTVTbFF6LU4wSGNqQVpYckFkcF9WNUNteGNrQXRWU2RoZmZoeGwxYTZ2RXp2ak1vdWFmTEJpQ0VhSDdkVXdTc0dUOUU?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMipgFBVV95cUxOTENDNTRMUGs1YzBjSnI5X2huanRjYlN2cTlwTlhSdEpZNHNwSmp5Yndxb1pMMFBfdjZwaVBQY1Q5NHdzeE85RWhtR3ZQUnF1N1hpMEVtRGpKb1VScU9Mc01ITm9uQ2p4aXNiVmN6VUtWQ25PRENFMEVIT01BdGF6N2x1MkJNZVluY3FJMVpUTVZSaElYUkFJZ0didjBveUZDUTdBQXJ3?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMimAFBVV95cUxQSFJHU2p1MGt1OFF5WUtWS3ZjZWV0RHpGeXFrcy0xMHc4ZmROMjJBeFpBVUhFQmd1Q1NpcVRoMTZvUFFfTi1xUXhTVUFDVGMtQmxqd1NnODJNUFFFSlZjRGlZMXdwdFdKQ2pfcXc1LVBxOVo1dWFvbDhPUFkyc0IxcFJzbGdtZFEwcm5mRkpuSGVnZi1raGhBbw?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMilgFBVV95cUxPZ0VtLU9NUkY2a2NmbHAyRkhsWXJreGJ0SEtINEp0YXVRREZRWDl2ZGdyUXBzbTNVWjBoY3ZRUmZnRHBZNWZkMXBEakZJdURQbGtiZV9NVEhuZ3N3U0lSel9TbjJpMW92WkNVMlE5WVhsd2dObDFHd0xFbDViUFNpeGFKZFNmZXliTEFSdGhEV09hTklvLVHSAZsBQVVfeXFMT1o0LVkyV2pPT19UVkNacDlIa3EzZXBGTmxhVnFXU0w0NEhqeEc5Z1NZMnRCS0RCRnJpUXFKOFV0a045OUROcjZHbTZMZXh5V0FLME9FOWp6X3FycEtRbUwyeThqazRiTzBoakpKOGRuR3ZXN0p3Rm1CNEpQRmZtUzBPcEpEa1ZuYVV6aWtSMndPR09xNzFsSTFLMFk?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMihwFBVV95cUxPVWpJWHM0eFBjR3hTczY4c3RqWV9mZTFIbUtVbXRVSTUwUG5LSTJPNnZGeTduc3psal9VRkUyanBLd19TR2pOUHFuYm9rdU43UUZWU0JKVHI0aFp5LXF4Tmhtb2RxYWNGSHI4eERlemU3XzgzR0Z4VHczZ18wclplbGJDQk9yc3M?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMiywFBVV95cUxPSndGamV1dFp3aXdCeVBLM1lfMU5uMEZldWxObjNSZVJlcEc2WGxBOHQ2WnRDcUd2aFRUOEh3WFptVWZZbFdycE9yNTctMktDa2xmdWROdWVMWWIzZjg2OUMwa0ZFQjh3dTc5SVVDc1FFSVpSU09LLXo5UFY0MEZXbU5MN2FnTzZ1NGZJY2dwSEk5Q3cyaDk2dnpSYVdRZ2dxOVJxM2RZWWxQRFQ4Nkg4YWdvMlJhSXg5MnRXZVVvSTREQ2dJeDExejNFWQ?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMiugFBVV95cUxQd3ZSaUV0blo1bGUwVnRvcjFmaFp4YlY0Wmt3dVhHTlktT2d2bG9mX3ZTbEN6X1lHVzlVMnNVZkVlNHREaUc1TjFIYlJvYTl2cnBIYkNMZGNYOW14WFlFYy1rZUpWSFdVSTVyYVJaYWlNeVFuQ3dsWWZLZGd2dWZNaXlyQnkxOGVRN0RXa3pEQ0JPc0RmWGVXS3RmWUhkVWNZanRnbno5YjZxUy1vazdncDZqWXFCU3FiS0E?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9GOThCbzgxQ3o2T0JzUG9uVzBGU25JdGNzajNnb0xVSFFnU00zSTVqNlA2aEpLV0ZTN0MzMmtkREhZQ2NGVmV6eXFyYmxCQTUxRV9MQWZYcUl4dGhDNEE?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMisgFBVV95cUxNbmEta0xnSVlHQVdBaDBjQ2VicVRSVDY2TGNWeng1emRhdGpPSS03WVl5azQyS0NxdHU4aEZxcEU3VTE3eWM0eVpwRlVxTWl6OVEyX1UzUHVOTEdHUk9LaU1iUHU3OVVURHdzbVVlYkIxbE9OSlJMS2xDdFd3b0NWTmcxUi15aG01VmVRRU9jM0EyQ3AzYlU1LUlxSEN3c2JhNEdibm1ab2dQaXl0X1NtS0Jn?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMingFBVV95cUxQYTBCaTJvaWFWLXc3djJEMzRTdEttWmdUSHVzTGtKNFNhd3pZRXh3dVZkTTQya3V2UlRjNnVUT3FFX0IyNWRocDVJdkIxTnN0eWxpWGJGR09BX3p1NWMtRzY2SmpvMlV2VGlOVEJqMGMyR2JIMWNWY2dseS1GU1NJU0M3THpONTIweWZQU1pBSC1ISjgxZjQ4eE1EM0ZHZw?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-27",
-        "sure": true
-      },
-      "https://news.google.com/rss/articles/CBMimgFBVV95cUxOTTBmUU9tMWdFbV9hd21Lb3JBY0dPUmtmdEFOMnUwYXBZY2dfRHU5cnoyYllUSWxndW96T2k2dGNxckFKb3JQRU1OMkJtbzR3aUI5eW4waUpEVjQ5dEIzMFVLbjZIQ284QmI4Yy0xNWN0ZTJCRGVIcTF6eXZrTDFwNkg5NGVabW1RZ2VNcl84OWstSWxGeUdobkFR?oc=5": {
-        "text": "",
-        "link": "",
-        "basis": "not found",
-        "checked": "2026-12-27",
-        "sure": true
-      },
-      "https://news.google.com/rss/articles/CBMigwFBVV95cUxPQlNNTk9MaktlclcxQ1RZUGtadFVLTEhDNHJIeVFkcmxWbVI2aDNmcXc1ejlnSXhHQjhzbTc0YTNnM19mcjVpM2V3RWFKcTgyaW9ZaXlUaVVQNkstZHNqbEdUbGtuc3pHUlNCeU5Wc1B4Q09xaUJXTmVlcEtLRUJVUGN2OA?oc=5": {
-        "text": "",
-        "link": "",
-        "basis": "not found",
-        "checked": "2026-12-27",
-        "sure": true
-      },
-      "https://news.google.com/rss/articles/CBMihgFBVV95cUxPcHZ3a2twNEgxd0pfUWZGcXo1T0dhUXlrOTdLbjNXaXJTRDBwcXZKVkFNdmpWRHMxREJrdzVTNDVfZTZvYmFuYk04UlhndTZOWGUxVnZDbXNhS1JKbGhyeUhtWGxSb3hZUXV5aWVnWGotd1kwY1FvdmUyQnhzRzNVbnIxbDdQUQ?oc=5": {
-        "text": "",
-        "link": "",
-        "basis": "not found",
-        "checked": "2026-12-27",
-        "sure": true
-      },
-      "https://news.google.com/rss/articles/CBMijwFBVV95cUxNWjJ0YnRoOVJtN0RELXphc01WMTR1X09UcS1vclZVUDA1WmNzUmVnWGVjX3pDZHRRWVZZWUNLYlp1TTRQU214MXpfNFB0WnRXc3plenJtbUlZSF9zWjJBS0QwejROZW55YTctdGNPMEFwMG03QzFKMG8wWTE5a280dzdsc3VrR1dqdWNkdndxOA?oc=5": {
-        "text": "",
-        "link": "",
-        "basis": "not found",
-        "checked": "2026-12-27",
-        "sure": true
-      },
-      "https://news.google.com/rss/articles/CBMilAFBVV95cUxNZHZ1b0VnT01LVlFkTFZPSXhRZjUtd0tOTDNSN3JYRU9MbFM4cUxyZWtFbzhLZVdES3QydEJfdEJoNWl2VjlUTEczbXgteXN1cUQ2S0ZLVEgtdTZFXzk0V1lPZG54bEZ1X29pMUFNZ2pvVXBabk1fMXJiY3JPdWd1XzlUcVktOW00LXo1bjEtbGRZVUZL?oc=5": {
-        "text": "",
-        "link": "",
-        "basis": "not found",
-        "checked": "2026-12-27",
-        "sure": true
-      },
-      "https://news.google.com/rss/articles/CBMikwFBVV95cUxQdDNDZDZ1enVpcVdjeVNYY2x2dDE0YnRpOXBTTVdSenlvYU10RHJacE01YmEyWEpMMVh5VlJlb2ZzeWJRQURtQ3dpaTdnd1R6N2JCZ3dRNW50LUNybG5va09GUjJvTzlXckM2Ulp5WkZuSUlXZTRWYkR0TTdOQmt0YVRPejJFbU1IUnlaVzlneVJVbk0?oc=5": {
-        "text": "",
-        "link": "",
-        "basis": "not found",
-        "checked": "2026-12-27",
+        "checked": "2026-12-28",
         "sure": true
       }
     }

@@ -5033,6 +5033,8 @@
   // and adds the pilot award as a soft-funding row. The gap shown "with them" counts the state credit as awarded.
   var GAP_STATE_PRICE = 0.72; // COHO's starting price for state credit, as the quick estimate uses (hub/deal-quick.js)
   var _gapFillPlan = null;
+  // What the gap-filler box showed, for the downloads: suggested, never counted (js/deal-calculator-share.js).
+  var _gapFillExport = null;
   function gapFillInputs(fields) {
     var homes = {};
     DEAL_AMI_BANDS.forEach(function (pct) {
@@ -5050,7 +5052,7 @@
     function fmt(n) { return n == null || !isFinite(n) ? '\u2014' : '$' + Math.round(n).toLocaleString('en-US'); }
     var panel = document.getElementById('dc-fill-panel');
     var GF = window.GapFillers;
-    _gapFillPlan = null;
+    _gapFillPlan = null; _gapFillExport = null;
     if (!panel) return;
     var fields = inputs && inputs.fields || {};
     var gap = result ? numeric(result.fundingGap) : NaN;
@@ -5133,6 +5135,18 @@
     if (srcEl) srcEl.textContent = 'Rules: CHFA 2027-2028 QAP 3.L, 3.M.1 and 3.B.9; CHFA program records in data/policy/soft-funding-status.json' +
       (j123 && j123.asOf ? '; Prop 123 commitments from DOLA\u2019s status sheet as of ' + j123.asOf : '') + '. The AMI midpoint counts every income-restricted home (QAP 3.B.9).';
     _gapFillPlan = { add: add, rows: newRows };
+    _gapFillExport = {
+      counted: false,
+      note: 'Suggested sources, not counted in this deal: each is awarded in competition, and only what you enter counts.',
+      gapNow: gap,
+      gapWithFits: add.length && after != null && isFinite(after) ? after : null,
+      stateCreditPrice: add.some(function (x) { return x.k === 'state'; }) ? (Number(fields['dc-state-price']) > 0 ? Number(fields['dc-state-price']) : GAP_STATE_PRICE) : null,
+      rules: srcEl ? srcEl.textContent : '',
+      rows: plan.rows.map(function (x) {
+        return { key: x.k, source: x.label, fit: x.fit, fitLabel: FIT[x.fit], amount: x.k === 'state' ? null : (Number(x.amt) > 0 ? Number(x.amt) : null),
+          annualCredit: x.k === 'state' && Number(x.annual) > 0 ? Number(x.annual) : null, grant: x.k === 'doh' ? !!x.grant : null, text: x.text, url: x.url && /^https:\/\//.test(x.url) ? x.url : '' };
+      })
+    };
     panel.hidden = false;
   }
   document.addEventListener('click', function (ev) {
@@ -9228,6 +9242,7 @@
       }, 0);
     },
     mixSource: function (o) { return countySource(o); },
+    getGapFillers: function () { return _gapFillExport == null ? null : JSON.parse(JSON.stringify(_gapFillExport)); },
     getPermanentFinancing: function () { return _lastPermanentFinancing == null ? null : JSON.parse(JSON.stringify(_lastPermanentFinancing)); },
     getDohSchedules: function () { return _lastDohSchedules == null ? null : JSON.parse(JSON.stringify(_lastDohSchedules)); },
     updateAmiLimitsFromFmr: updateAmiLimitsFromFmr,
