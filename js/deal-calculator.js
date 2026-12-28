@@ -4971,7 +4971,8 @@
     if (!panel) return;
     var fields = inputs && inputs.fields || {};
     var gap = result ? numeric(result.fundingGap) : NaN;
-    if (!GF || !_costRules || !(gap > 0) || currentDealMode() === 'ownership' || fields['dc-rate-4'] === undefined) { panel.hidden = true; return; }
+    // Tax-credit application sources only: a market-rate or other rent regime gets no credit or pilot (deal-engine chfaRegime; Codex on #3514).
+    if (!GF || !_costRules || !(gap > 0) || currentDealMode() === 'ownership' || fields['dc-rate-4'] === undefined || (inputs.regime || rentLimitRegime()) !== 'chfa_lihtc') { panel.hidden = true; return; }
     var credit = fields['dc-rate-4'] ? '4' : '9', year = String(fields['dc-qap-year'] || '2027');
     var key = _dcGetJurisdictionGeoKey() || '', place = key.indexOf('place:') === 0 ? key.slice(6) : '';
     var j123 = GF.p123Place(window.LocalIncentivesData, _gapP123, _gapGeo, { county: _countyFips || '', place: place, year: year });
@@ -5025,7 +5026,8 @@
           if (!(Number(hyp.fields['dc-state-price']) > 0)) hyp.fields['dc-state-price'] = String(GAP_STATE_PRICE); }
         hyp.tranches = (hyp.tranches || []).concat(newRows.map(function (t, i) { return Object.assign({ id: 900 + i }, t); }));
         var r2 = dealEngine().computeDeal(hyp);
-        after = numeric(r2.fundingGap);
+        // The signed gap, so a plan that overfunds the deal says so (fundingGap is floored at 0; Codex on #3514).
+        after = isFinite(numeric(r2.gap)) ? numeric(r2.gap) : numeric(r2.fundingGap);
       } catch (_) { after = null; }
     }
     var FIT = { yes: 'Fits', check: 'Check', no: 'Doesn\u2019t fit', have: 'Entered', skip: 'Not needed' };

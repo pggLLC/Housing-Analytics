@@ -445,12 +445,12 @@
         {
           "file": "js/gap-fillers.js",
           "function": "midpoint",
-          "sha": "bc8e5e498d803c99"
+          "sha": "3f6fe613917340b4"
         },
         {
           "file": "js/deal-calculator.js",
           "function": "renderGapFillers",
-          "sha": "9da7406ba394cb40"
+          "sha": "a5e4c32039fcd0a1"
         }
       ],
       "reviewed": "2026-12-28"
