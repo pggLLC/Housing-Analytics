@@ -2713,3 +2713,20 @@ section.quick #quick-result > div[data-out="gap"] { order: -1; }
 .page-head .ph-panel .search:has(.pick-clear) > label { width: auto; grid-column: 1; grid-row: 1; margin-bottom: 0; }
 .page-head .ph-panel .search:has(.pick-clear) > .pick-clear { grid-column: 2; grid-row: 1; text-align: right; }
 .page-head .ph-panel .search:has(.pick-clear) > input { grid-column: 1 / -1; grid-row: 2; }
+/* Gap fillers (paul, 28 Dec 2026): each usual source with whether this project qualifies. */
+.quick-fits { list-style: none; padding-left: 0; display: grid; gap: .5rem; }
+.quick-fit { padding-left: .6rem; border-left: 3px solid var(--line); }
+.quick-fit-yes { border-left-color: var(--text-green); }
+.quick-fit-check { border-left-color: var(--c-amber); }
+.quick-fit-pill { display: inline-block; margin-right: .25rem; padding: .05rem .55rem; border-radius: 999px; font-size: 13px; font-weight: 700; background: var(--paper); color: var(--muted); }
+.quick-fit-yes .quick-fit-pill { background: var(--tint-green); color: var(--text-green); }
+.quick-fit-check .quick-fit-pill { background: var(--fair-bg); color: var(--text-amber); }
+
+/* The 10-year count card (paul 28 Dec 2026, "Fold under the card"): its parts as a short list, the method in one fold.
+   Full width on phones, where the two-column card grid made its text a narrow column. */
+.ten-parts { list-style: none; padding: 0; margin: .5rem 0; font-size: 14px; }
+.ten-parts li { display: flex; justify-content: space-between; gap: .75rem; padding: .35rem 0; border-top: 1px solid var(--line); }
+.ten-parts li b { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.ten-parts li.ten-total { border-top: 2px solid var(--muted, #8a94a6); font-weight: 600; }
+@media (max-width: 767px) { .metrics > .metric.ten-year { grid-column: 1 / -1; } }
+@media (min-width: 768px) { .metrics > .metric.ten-year { grid-column: span 2; } }
