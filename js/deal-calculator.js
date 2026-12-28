@@ -4975,7 +4975,7 @@
     if (!GF || !_costRules || !(gap > 0) || currentDealMode() === 'ownership' || fields['dc-rate-4'] === undefined || (inputs.regime || rentLimitRegime()) !== 'chfa_lihtc') { panel.hidden = true; return; }
     var credit = fields['dc-rate-4'] ? '4' : '9', year = String(fields['dc-qap-year'] || '2027');
     // The town only when it lies in the selected county (Codex on #3514): a town from the URL never speaks for another county.
-    var place = (typeof _getActivePlaceGeoid === 'function' && _getActivePlaceGeoid(_countyFips)) || '';
+    var place = _getActivePlaceGeoid(_countyFips) || '';
     var j123 = GF.p123Place(window.LocalIncentivesData, _gapP123, _gapGeo, { county: _countyFips || '', place: place, year: year });
     // The mix the deal is computed on: a market study rent schedule when one is in use, else the manual grid (Codex on #3514).
     var rdm = inputs.resolvedDealMix, homes = {};
