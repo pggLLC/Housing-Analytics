@@ -55,12 +55,13 @@ const CASES = [
   ['market', 'deal-hub.html#/market', [['fill', '#mk-site-q', '317 Henson St, Lake City, CO'], ['click', 'Check']], /Rental market check: 317 Henson St[\s\S]*Capture rate/, true],
   ['market', 'deal-hub.html#/market', [['fill', '#mk-site-q', 'K 1/2 Rd, Fruita, CO'], ['click', 'Check']], /Rental market check: K 1\/2/, true, /I 1\/2 Road/],
   ['market', 'deal-hub.html#/market', [['fill', '#mk-site-q', 'County Road 501, Bayfield, CO'], ['click', 'Check']], /Rental market check: County Road 501/, true],
-  ['deal-calc', 'deal-hub.html#/deal-calculator', [['select', 'main select', 'Hinsdale County']], /Working on: Hinsdale County/],
+  // The deal steps' step bar has its own Building menu on phones (lab #705), so the place menu is the first other select.
+  ['deal-calc', 'deal-hub.html#/deal-calculator', [['select', 'main select:not([data-sp-tenure-pick])', 'Hinsdale County']], /Working on: Hinsdale County/],
   ['recommendation', 'deal-hub.html#/recommendation', [['pick', '#recommendation-q', 'Bayfield']], /Recommendation: Bayfield[\s\S]*(homes for every 100|homes short for renters up to \d+% AMI[\s\S]*per 100)/], // the strip's title gives HUD's and Census's counts since lab #620
   ['recommendation', 'deal-hub.html#/recommendation', [['pick', '#recommendation-q', 'Mineral County']], /Recommendation: Mineral County/],
   ['for-sale', 'deal-hub.html#/for-sale', [['pick', '#for-sale-q', 'Salida']], /Buyer market check: Salida/],
   ['for-sale', 'deal-hub.html#/for-sale', [['pick', '#for-sale-q', 'San Juan County']], /Buyer market check: San Juan County/],
-  ['sale-deal', 'deal-hub.html#/sale-deal', [['select', 'main select', 'Mineral County']], /Price a buyer at 80% can pay\s*\$[\d,]+/],
+  ['sale-deal', 'deal-hub.html#/sale-deal', [['select', 'main select:not([data-sp-tenure-pick])', 'Mineral County']], /Price a buyer at 80% can pay\s*\$[\d,]+/],
   ['land-value', 'opportunities-hub.html#/opportunity/land-value', [['fill', 'main input[type=text]', '325 E Aspen Ave, Fruita, CO'], ['fill', 'main input[type=number]', '3'], ['click', 'Find sales near this site']], /vacant-land sales within [\d.]+ miles|sold for a middle of \$[\d,]+ an acre/, true],
   // Find pressed before the acres: the status under the button must say the acres are missing, not stay blank.
   ['land-value', 'opportunities-hub.html#/opportunity/land-value', [['fill', 'main input[type=text]', '250 N 5th St, Grand Junction, CO'], ['click', 'Find sales near this site']], null, false, null,
