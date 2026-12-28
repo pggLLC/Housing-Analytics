@@ -21,12 +21,12 @@
   "policy-hub.html"
  ],
  "lab": {
-  "commit": "6568cce298622a88ca79bc3019a9c5867e0766f9",
+  "commit": "e1990743a7ef798ae88d246b19a58d5f2ffe0bbc",
   "dirty": false
  },
  "files": {
   "data-hub.html": "61c4d848bb684f4b94b43366c36c9c8b791eb0443bc0db56af54406ded1bb8dc",
-  "deal-hub.html": "8c8f54d47971359c817305f79a073b8958ae5bd485a3ddc15088248c359736c0",
+  "deal-hub.html": "037cb871dc9ad4fbc010ea556c60a8692031025da60534a2c11fde6aebfdc74c",
   "hub/access.js": "33ff7506988b8da9ab3c7750f0dfcd2a504204d7286e3865cd600bb2e879c66b",
   "hub/attract-housing.css": "6c4c961a938ac365dca3d2436187a581fafec4ca37a6c821d524677301b3e185",
   "hub/attract-housing.js": "37f958d93bc041d5f9cfe7064511f5069c6fe304af12cb07d88105be1028c25b",
@@ -56,7 +56,7 @@
   "hub/deal-extras.js": "53f48fcdd0f7d82e6780f340f35ab9518ca4260d8bf78641b39bc6db317dc8ee",
   "hub/deal-file.js": "2586f325eca9b2d12e5947d1e49d6a259e663fe6d981309a933c2a5363987358",
   "hub/deal-quick-sale.js": "fe3f2254e56b7cc983b417fb320208027bd71d8ea0b230aefb8dc8b23d9bbf30",
-  "hub/deal-quick.js": "6b84f1d1bca6cf1b3ec2a8f2d26cc8fc795c20839abf7e188bdf9138bfaea701",
+  "hub/deal-quick.js": "347b112f5ea3158d28ea01667a48f227ea60c6667c571b06b156d3a1085c0312",
   "hub/deal-tool.js": "931b251ba6cad6b42fefb2c7d97d86a174375888f957ce5e9f5822b77095fd39",
   "hub/deal-town.js": "6f8933bb7d77b97a9b96c027b6277e783b3a0e492f4f024a5e3be611ba19205b",
   "hub/deals.js": "636f1d4c6b024ac32b62ab5c80f170993c81479086af30031cf8b1633232e14b",
@@ -130,7 +130,7 @@
   "hub/start-numbers.js": "02401031d38aa3948c44f67640313c8f623f942902a6ef2395beda7551be440a",
   "hub/step-bar.js": "e74af41857115a78c3cdff6110b89d93bc22698d6998100de6b0acaf1a58ca99",
   "hub/strength.js": "7562c2118fb0ca732567a92e49c755b72159e46a549a1eafefb90b4f7b31a7e0",
-  "hub/templates.css": "09b8748485276721642cf767ba881ff0e8438f092254fd4579ba18857d0d25a7",
+  "hub/templates.css": "4e2f11f36841419d57c1ff2dea688b0ac6153ec6af6f9709485380540ac7fb6e",
   "hub/templates.js": "8daccda1284c2c99087b7cbbacc8ae94d84e0a8eccb239d075468e3592378a38",
   "hub/terms.js": "382446088e246d4aec607fd9e8e4978c6e888f81811cab9b12a0d964ee04e74c",
   "hub/text-fit.css": "2f9a594ab90789848a6c65c024c9490b05d731b17cf57a31bc57a2a02a67455a",

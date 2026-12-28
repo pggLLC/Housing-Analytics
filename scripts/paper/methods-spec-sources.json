@@ -403,7 +403,22 @@
         {
           "file": "hub/deal-quick.js",
           "function": "fillPlan",
-          "sha": "4e092d45d42fe9b9"
+          "sha": "e313ad9d7c5103e0"
+        },
+        {
+          "file": "hub/deal-quick.js",
+          "function": "pilotAward",
+          "sha": "99bb72636e33b3b9"
+        },
+        {
+          "file": "hub/deal-quick.js",
+          "function": "p123Place",
+          "sha": "033c3133c560a76a"
+        },
+        {
+          "file": "hub/deal-quick.js",
+          "function": "softCap",
+          "sha": "f6bd8545f57937bd"
         }
       ],
       "reviewed": "2026-12-28"
