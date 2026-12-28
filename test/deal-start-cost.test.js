@@ -171,6 +171,20 @@ function ruleBlock(src) {
     const placedLink = await openPage('?geoid=08077&units=60', null, { startTdc: null, storage: { local: working, session: scenario() } });
     await sleep(300);
     assert.equal(placedLink.d.getElementById('dc-units').value, '60', 'a link with a deal setting beside the place keeps its homes');
+    const limits = require('../js/chfa-rent-limits.js'), chfa = require('../data/chfa-income-rent-limits-2026.json');
+    const row = (tier, bedrooms, count) => ({ ami_tier: tier, bedrooms, count, utility_allowance: 150, fees: 10,
+      proposed_gross_rent: limits.maxGrossRent(chfa, '08077', tier, bedrooms).grossRent - 37 });
+    const saved = { county_fips: '08077', total_units: 10, vacancy_rate: 0.04,
+      utility_allowance_basis: { method: 'pha', reference: 'County PHA schedule', effective_date: '2026-01-01', resident_paid: ['heat'], bound_county_fips: '08077' },
+      unit_mix: [row(60, '2BR', 6), row(50, '1BR', 4)] };
+    const sched = await openPage('?geoid=08077', saved, { startTdc: null, storage: { local: working, session: scenario() } });
+    await sleep(500);
+    const sc = sched.d.getElementById('dc-county-select');
+    if (![...sc.options].some((o) => o.value === '08077')) sc.add(new sched.w.Option('08077', '08077'));
+    setField(sched, 'dc-county-select', '08077');
+    await sleep(500);
+    assert.equal(sched.d.getElementById('dc-units').value, '10', 'a saved rent schedule sets the homes');
+    assert.equal(sched.d.getElementById('dc-market-homes'), null, 'and no Market check note describes other homes (Codex, #3525)');
     const one = await openPage('', null, { startTdc: null, storage: { local: working, session: scenario() } });
     await sleep(300);
     assert.equal(one.d.getElementById('dc-units').value, '24', 'one level, 24 homes at 60%');

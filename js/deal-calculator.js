@@ -273,7 +273,7 @@
     if (forSalePage() || deal.toString()) return false;
     var ids = ['dc-units'].concat(DEAL_AMI_BANDS.map(function (p) { return 'dc-units-' + p; }));
     return ids.every(function (id) { var el = document.getElementById(id); return !el || String(el.value) === String(el.defaultValue); })
-      && !(_resolvedDealMix && _resolvedDealMix.active);
+      && !(_resolvedDealMix && (_resolvedDealMix.active || _resolvedDealMix.available));
   }
   function pageGeoids() {
     var out = [], key = _dcGetJurisdictionGeoKey(), county = document.getElementById('dc-county-select');
@@ -5289,6 +5289,9 @@
     observeSubjectProject();
     _resolvedDealMix = resolveDealMix();
     renderDealMixContext(_resolvedDealMix);
+    // A saved rent schedule that resolves later sets the homes itself: the Market check note no longer
+    // describes them (Codex, #3525).
+    if (_resolvedDealMix && _resolvedDealMix.available) { var _mkNote = document.getElementById('dc-market-homes'); if (_mkNote) _mkNote.remove(); }
     // A saved rent schedule or a loaded mix can set the homes without an
     // input event; keep the untouched starting budget sized to them.
     var _startMoved = _startCostFollows ? setStartCostValues(true) : null;
