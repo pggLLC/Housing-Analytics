@@ -385,3 +385,7 @@ deal-calculator.html|390|menu-open	link	continue in financials	moved	same link a
 *	link	test a lihtc deal	moved	Next now opens the full Deal Calculator, which sizes MIHTC; the quick calculator stays in the menu and step bar (lab #708, paul "Fix the middle-income page" 28 Dec)	3518
 *	field	rental homestax credit rentals for households earning up to # of the area s midd	moved	same "What are you building?" choice; description now says AMI the plain way (lab #708, paul "Fix the middle-income page" 28 Dec)	3518
 *	field	middle income rentalrentals for households earning # to # of the area s middle i	moved	same "What are you building?" choice; description now says AMI the plain way (lab #708, paul "Fix the middle-income page" 28 Dec)	3518
+policy-hub.html#/middle-income|390	download	chfa # mihtc allocation plan amended	moved	lab #710: the rents section now cites the law and the 2027 plan; the 2026 plan link stays in this page's other Source folds	3535
+policy-hub.html#/middle-income|390	heading	rents not yet written down	moved	lab #710: renamed "Rents: capped by the law" (the old heading was wrong: C.R.S. 39-22-5402(14) caps MIHTC rent)	3535
+policy-hub.html#/middle-income|1280	download	chfa # mihtc allocation plan amended	moved	lab #710: the rents section now cites the law and the 2027 plan; the 2026 plan link stays in this page's other Source folds	3535
+policy-hub.html#/middle-income|1280	heading	rents not yet written down	moved	lab #710: renamed "Rents: capped by the law" (the old heading was wrong: C.R.S. 39-22-5402(14) caps MIHTC rent)	3535
