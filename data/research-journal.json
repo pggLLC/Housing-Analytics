@@ -2,7 +2,7 @@
  "schema": "research-journal/1",
  "meta": {
   "title": "Research journal",
-  "updated": "2026-12-20",
+  "updated": "2026-12-28",
   "method": "One record per research brief (its id in data/policy_briefs_curated.json) or research article (its id in data/insights/catalog.json). Each journal entry is dated and says what changed; a new or changed fact carries the source's own words (quote), a link and the date it was read. A recheck that found nothing new is logged too, so last_verified is the date of the newest recheck. Players are organizations only: named people stay on member pages. Figures follow the site's figure-change rule: a journal entry records what a source says; it does not change a figure elsewhere on the site.",
   "cadence": {
    "every 2 weeks": "rules being written, programs being set up, bills in session",
@@ -21,11 +21,19 @@
    "type": "brief",
    "page": "research-brief.html?id=hb26-1065-thiz-qap-2026",
    "title": "HB26-1065 and Colorado's Transit Zone credit",
-   "last_verified": "2026-11-29",
-   "review_by": "2026-12-13",
+   "last_verified": "2026-12-28",
+   "review_by": "2027-01-11",
    "cadence": "every 2 weeks",
    "source_url": "https://www.chfainfo.com/rental-housing/housing-credit/colorado-state-affordable-housing-tax-credit",
    "journal": [
+    {
+     "date": "2026-12-28",
+     "kind": "recheck",
+     "text": "CHFA's state credit page still lists the adopted 2027 Transit Zone Credit Allocation Plan and the November 2026 hearing presentation; nothing new. OEDIT's program page refuses automated reads, so whether OEDIT has posted separate program guidelines is still unconfirmed.",
+     "source": "CHFA, State Credit, TOC Credit, TZ Credit",
+     "link": "https://www.chfainfo.com/rental-housing/housing-credit/colorado-state-affordable-housing-tax-credit",
+     "read": "2026-12-28"
+    },
     {
      "date": "2026-11-29",
      "kind": "recheck",
@@ -1027,6 +1035,15 @@
    "cadence": "monthly",
    "source_url": "https://drive.google.com/uc?export=download&id=1T9pIRab6usCUyPfg7C3n-D9YSDTD3IS4",
    "journal": [
+    {
+     "date": "2026-12-28",
+     "kind": "change",
+     "text": "Added a line on how sure the 314,350 is: ten-year growth forecasts miss in both directions, by COHO's test of county trend forecasts. The state report itself is unchanged.",
+     "quote": "The range past forecasts landed in: 0.07 to 1.38 times the forecast in two of three of 1,177 county trend forecasts launched 1980–2015 (State Demography Office estimates, 1970–2025).",
+     "source": "COHO Analytics, Methods section 15",
+     "link": "https://cohoanalytics.com/methods.html#m-need-demand",
+     "read": "2026-12-28"
+    },
     {
      "date": "2026-12-04",
      "kind": "recheck",
