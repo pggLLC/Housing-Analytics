@@ -359,11 +359,15 @@ def build(src, prev=None):
     order = [head.index(c) for c in ('Status', 'Jurisdiction', 'Commitment Date', 'Affordable Unit Goal')]
     next_cycle, seen = [], set()
     for raw in s_rows[1:]:
-        if len(raw) < 4:
+        if not any(c.strip() for c in raw[:4]):
             continue
+        # A short or nameless row is a parse failure, never a missing filing:
+        # skipping it would list the jurisdiction as dropped by DOLA.
+        if len(raw) < 4:
+            raise ValueError('status sheet row %r has fewer than 4 columns' % (raw,))
         row = [raw[i] for i in order]
         if not row[1].strip():
-            continue
+            raise ValueError('status sheet row %r has no jurisdiction' % (raw,))
         status = row[0].strip()
         if status not in STATUSES:
             raise ValueError('status sheet row %r has an unknown status' % (row,))
