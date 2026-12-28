@@ -4986,7 +4986,8 @@
       units: mp.units, midpoint: mp.midpoint, psh: !!fields['dc-fill-psh'], owner: owner, j123: j123, pilotOff: fields['dc-pilot-gap'] === 'no',
       entered: { state: !!fields['dc-state-awarded'] && Number(fields['dc-state-annual']) > 0, doh: has('doh_hdg'), p123: has('prop123'), cmf: has('chfa_cmf'), hof: has('chfa_hof'), local: has('local_pha') } });
     // The gap with the sources that fit, the state credit counted as if awarded.
-    var add = plan.rows.filter(function (x) { return x.fit === 'yes'; }), after = null, seniorTerm = parseInt(fields['dc-term'], 10) || 35;
+    var add = plan.rows.filter(function (x) { return x.fit === 'yes'; }), after = null, seniorTerm = parseFloat(fields['dc-senior-maturity']) > 0 ? parseFloat(fields['dc-senior-maturity']) : (parseInt(fields['dc-term'], 10) || 35);
+    // The DOH loan runs the senior loan's term plus six months (QAP 3.B.9): its maturity, not its amortization (Codex on #3514).
     // Gap funding holds 5 rows; the empty starting row is filled. With no room, the pilot row is not offered or counted.
     var rowsNow = (typeof window.DealCalcSoftTranches === 'function' ? window.DealCalcSoftTranches() : null) || tr;
     var room = 5 - rowsNow.filter(function (t) { return !(t.program === 'other' && !(Number(t.amount) > 0)); }).length;
