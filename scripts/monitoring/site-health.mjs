@@ -122,7 +122,7 @@ export function exceptions(s) {
   return out;
 }
 
-export function renderBody(s, now = Date.now()) {
+export function renderBody(s, now = Date.now(), recordBehind = Boolean(s.deploy && s.deploy.behind)) {
   const ex = exceptions(s);
   const lines = [];
   lines.push(`Updated ${new Date(now).toISOString().slice(0, 16).replace('T', ' ')} UTC. This issue is rewritten every day; a comment is added each Monday, and on the day the live site falls behind. It reads GitHub only: Claude scheduled tasks and the member site are reported by the Monday Claude summary.`);
@@ -148,7 +148,7 @@ export function renderBody(s, now = Date.now()) {
   if (s.deploy && !s.deploy.error) lines.push(`Live site: ${s.deploy.live} built ${day(s.deploy.builtAt)}; main head ${s.deploy.main}.`);
   lines.push('');
   lines.push('How to fix each kind of item: docs/OWNER-MANUAL.md.');
-  lines.push(`<!-- site-health-state: ${JSON.stringify({ behind: Boolean(s.deploy && s.deploy.behind), red: s.red.map((j) => j.id).sort() })} -->`);
+  lines.push(`<!-- site-health-state: ${JSON.stringify({ behind: Boolean(recordBehind), red: s.red.map((j) => j.id).sort() })} -->`);
   return lines.join('\n');
 }
 
@@ -279,23 +279,27 @@ async function main() {
 
   const issues = await listOpenIssues(repo, { token });
   const mine = issues.find((i) => !i.pull_request && i.user && i.user.login === 'github-actions[bot]' && (i.title || '').includes(MARKER));
+  const prev = mine ? previousState(mine.body) : null;
+  const notify = shouldComment({ mode, prev, state });
+  // Record "behind" only once the warning is out: if the comment fails, the next
+  // run must still see the change and warn (Codex, #3536). So a new issue opens
+  // without it, the comment goes next, and the full state is written last.
+  const pendingBody = renderBody(state, now, Boolean(prev && prev.behind));
   let number;
-  let prev = null;
   if (mine) {
     number = mine.number;
-    prev = previousState(mine.body);
-    await ghRequest(`/repos/${repo}/issues/${number}`, { token, method: 'PATCH', body: { body } });
   } else {
     const created = await ghRequest(`/repos/${repo}/issues`, { token, method: 'POST', body: {
-      title: TITLE, body, labels: ['maintenance'],
+      title: TITLE, body: pendingBody, labels: ['maintenance'],
       ...(process.env.HEALTH_ASSIGNEE ? { assignees: [process.env.HEALTH_ASSIGNEE] } : {}),
     } });
     number = created.number;
   }
-  if (shouldComment({ mode, prev, state })) {
+  if (notify) {
     await ghRequest(`/repos/${repo}/issues/${number}/comments`, { token, method: 'POST', body: { body: renderComment(state, mode) } });
     console.log(`Commented on #${number} (${mode}).`);
   }
+  await ghRequest(`/repos/${repo}/issues/${number}`, { token, method: 'PATCH', body: { body } });
   console.log(`Site health inbox: #${number}`);
 }
 

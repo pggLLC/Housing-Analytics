@@ -29,6 +29,16 @@ check(judgeRuns([run(null, '2026-12-28T05:00:00Z', 'in_progress'), run('success'
   'a run still in progress is skipped, the last completed one decides');
 check(judgeRuns([], now) === null, 'no runs at all is left to the stale tracker');
 
+// The hidden state can hold back "behind" until the warning is sent (Codex, #3536).
+{
+  const st = { checked: 1, red: [], recovered: [], weekFailJobs: 0, trackers: [], backlog: { total: 0, byLabel: [] }, idlePrs: [], deploy: { live: 'a', main: 'b', lagHours: 9, pending: 1, behind: true } };
+  check(previousState(renderBody(st, now, false)).behind === false, 'a body written before the warning does not record behind');
+  check(previousState(renderBody(st, now)).behind === true, 'the final body records behind');
+  const src = fs.readFileSync(path.join(ROOT, 'scripts/monitoring/site-health.mjs'), 'utf8');
+  const m = src.slice(src.indexOf('async function main'));
+  check(m.indexOf('/comments`') < m.lastIndexOf("method: 'PATCH'"), 'the warning comment is posted before the state is written');
+}
+
 // deployLag: compare live and main by SHA; age the oldest waiting change against now (Codex, #3536).
 const SKIP = `[${'skip'} ci]`;
 const SKIP2 = `[ci ${'skip'}]`;
