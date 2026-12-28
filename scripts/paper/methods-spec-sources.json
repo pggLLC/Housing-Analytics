@@ -397,6 +397,18 @@
       "reviewed": "2026-12-27"
     },
     {
+      "section": "m-quick-fill",
+      "title": "Quick estimate gap suggestion (Deal calculator)",
+      "sources": [
+        {
+          "file": "hub/deal-quick.js",
+          "function": "fillPlan",
+          "sha": "4e092d45d42fe9b9"
+        }
+      ],
+      "reviewed": "2026-12-28"
+    },
+    {
       "section": "m-price-pace",
       "title": "Tax credit price panel (Deal calculator)",
       "sources": [

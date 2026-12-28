@@ -970,6 +970,39 @@
       origin: { route: '#/deal-calculator?g=' + g } });
     saved = { g: g, pid: p.projectId, sid: sid, name: p.name, sig: JSON.stringify(r) };
   }
+  // What usually fills a gap like this (paul, 28 Dec 2026, "Suggest, one tap to add"): CHFA's state credit and the
+  // state's pilot gap award (QAP 3.B.9), each sized for this deal by the same rules as its own fold. They are offered,
+  // never counted until the reader adds them, because both are awarded in competition. A deal whose fold already holds
+  // the state credit or a pilot amount is not offered that one again. null when nothing would be added.
+  var lastFill = null;
+  function fillPlan(r) {
+    if (!(r && r.gap > 0) || !global.DealEngine) return null;
+    var q2 = JSON.parse(JSON.stringify(q)), add = [], soft0 = q.soft || {}, pick = null;
+    // The 9% round pairs a fixed state amount with the application; a 4% deal's state amount is the reader's to enter.
+    if (!q.state.on && (q.credit === '9' || q.state.annual > 0)) { q2.state.on = true; add.push('state'); }
+    var ctx = softCtx(q2, data);
+    if (!(soft0.doh > 0) && !(soft0.p123 > 0)) SOFT.forEach(function (d) {
+      if (pick || (d.k !== 'doh' && d.k !== 'p123')) return;
+      var c = softCap(d, data.soft, q2.tdc, ctx);
+      if (c && c.pilot && !c.ineligible && c.max > 0) pick = { k: d.k, amt: c.max, label: d.label, rule: c.rule };
+    });
+    if (pick) { q2.soft = q2.soft || {}; q2.soft[pick.k] = pick.amt; add.push(pick.k); }
+    if (!add.length) return null;
+    var r2;
+    try { r2 = global.DealEngine.computeDeal(build(q2, data, mods())); } catch (e) { return null; }
+    if (r2.gap == null || !isFinite(r2.gap)) return null;
+    return { state: add.indexOf('state') > -1 ? r2.stateEquity : null, soft: pick, gap: r2.gap, q2: q2 };
+  }
+  function fillBox(f) {
+    if (!f) return '';
+    var items = [];
+    if (f.state != null) items.push('<li>CHFA’s state credit: about ' + esc(money(Math.round(f.state / 1000) * 1000)) + ' of equity at $' + Number(f.q2.state.price).toFixed(2) + (q.credit === '9' ? ', from the fixed amount CHFA pairs with a 9% application (QAP 3.L), sized to what the deal needs as CHFA sizes the award (QAP 3.M.2)' : ' (QAP 3.L)') + '.</li>');
+    if (f.soft) items.push('<li>' + esc(f.soft.label) + ': ' + esc(money(f.soft.amt)) + ', CHFA’s pilot gap award for this deal (QAP 3.B.9).</li>');
+    var after = Math.abs(f.gap) < 1000 ? 'sources would cover the cost' : f.gap > 0 ? 'the gap would be ' + money(f.gap) + ' (' + money(f.gap / Math.max(1, softCtx(q, data).units)) + ' a home)' : f.gap < 0 ? 'sources would run ' + money(-f.gap) + ' above the cost' : 'sources would cover the cost';
+    return '<div class="callout quick-fill" data-quick-fill-box="1"><p><b>What usually fills a gap like this.</b> Colorado tax credit deals most often close it with state money. For this deal:</p><ul>' + items.join('') + '</ul>' +
+      '<p>With ' + (items.length > 1 ? 'both' : 'it') + ', ' + esc(after) + '. ' + (items.length > 1 ? 'Neither is' : 'It is not') + ' counted until you add ' + (items.length > 1 ? 'them' : 'it') + ': CHFA and the state award this money in competition, so a real application has to win it.</p>' +
+      '<p><button type="button" class="button-link" data-quick-fill="1">Add ' + (items.length > 1 ? 'both' : 'it') + ' to the estimate</button></p></div>';
+  }
   function results(units) {
     lastLead = null; lastRun = null; // an estimate that stops (no county, no homes, a land cost it cannot use) offers nothing to save
     // Where the estimate will be, a card that says what it waits for and goes to the county box (paul, 26 Nov 2026).
@@ -1019,7 +1052,8 @@
       nextLink('quick-live-next', 'Full pro forma →') + '</p>';
     // The result card reads answer first (redesign, 22 Dec 2026): the figures and how the cost is paid, the way on, then
     // what the estimate is and is not.
-    return '<dl class="quick-out" id="quick-result" tabindex="-1" aria-live="polite">' + cards + '</dl>' + bar + NEXT_SLOT + DISCLAIMER +
+    lastFill = known(r.gap) && r.gap > 0 ? fillPlan(r) : null;
+    return '<dl class="quick-out" id="quick-result" tabindex="-1" aria-live="polite">' + cards + '</dl>' + fillBox(lastFill) + bar + NEXT_SLOT + DISCLAIMER +
       '<p class="quick-back"><button type="button" class="linklike" data-quick-jump="inputs">↑ Back to the inputs</button></p>' + proForma(r, units) + sourcesUses(r, soft) + assumptionsList(r, units) +
       (missing ? '<p class="note">An answer the quick estimate does not ask for, such as floor space when some homes are above the credit limits, goes in the <a href="' + esc(fullTool()) + '">full Deal Calculator ↗</a>.</p>' : '');
   }
@@ -1339,6 +1373,10 @@
       return;
     }
     if (ev.target && ev.target.closest && ev.target.closest('[data-quick-undo-market]')) { undoMarket(); Shell.render(); return; }
+    if (ev.target && ev.target.closest && ev.target.closest('[data-quick-fill]') && lastFill) {
+      // Adds exactly what the box named: the state credit switched on and the pilot amount in its gap funding line.
+      q.state.on = lastFill.q2.state.on; q.soft = lastFill.q2.soft; lastFill = null; Shell.render(); return;
+    }
     var b = ev.target && ev.target.closest && ev.target.closest('[data-quick-reset]');
     if (!b) return;
     if (b.getAttribute('data-quick-reset') === 'fed') q.fedPrice = null; else q.state.price = STATE_PRICE;
