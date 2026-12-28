@@ -4287,18 +4287,36 @@
           'Rounded to the nearest ten: a town estimate is not precise to the single home.');
       }
       rows += row('ACS household share', pct(trace.householdShare, 3), 'ACS DP02 household counts.');
+      // paul 28 Dec 2026: half household share, half the town's 2010-2024 share of county household growth.
+      // Read the split from the record's basis, not by matching the stored number: a county scale-down changes it
+      // (Codex on HA #3517, Eagle County towns).
+      const growthBlend = trace.shareBasis === 'household_growth_blend' && trace.growthShare != null && trace.householdShare != null;
+      const scaleNote = trace.shareScale != null && trace.shareScale < 0.99995
+        ? ' Scaled by ' + trace.shareScale.toFixed(4) + ' so the county\u2019s towns together do not pass 100% of county growth.' : '';
+      if (trace.growthShare != null) rows += row('Share of county household growth, 2010\u20132024', pct(trace.growthShare, 3), 'Census 2010 and State Demography Office July 2024 households.');
       if (trace.permitShare == null) {
         rows += row('Census BPS permit share', 'not available',
-          'The place result uses household share.');
+          growthBlend ? 'The place result uses half household share and half growth share.' : 'The place result uses household share.');
+        if (growthBlend) rows += row('Allocation', 'Half ACS household share + half 2010\u20132024 growth share', 'Stored share used: ' + pct(trace.blendedShare, 3) + '.' + scaleNote);
+      } else if (growthBlend) {
+        rows += row('Census BPS permit share', pct(trace.permitShare, 3), trace.permitWindow + ' permit series.');
+        rows += row('Allocation', 'Half ACS household share + half 2010\u20132024 growth share (permit share shown, not used)',
+          'Stored share used: ' + pct(trace.blendedShare, 3) + '.' + scaleNote);
+        const range = U().placeShareRange ? U().placeShareRange(trace.growthUnits != null ? trace.growthUnits : trace.incrementalUnits,
+          { household: trace.householdShare, permit: trace.permitShare, blended: trace.blendedShare }) : null;
+        if (range) {
+          rows += row('Resident growth on household share alone', num(range.householdOnly), 'Same county growth × ACS household share.');
+          rows += row('Resident growth on permit share alone', num(range.permitOnly), 'Same county growth × BPS permit share.');
+        }
       } else {
         rows += row('Census BPS permit share', pct(trace.permitShare, 3), trace.permitWindow + ' permit series.');
         // The label follows the stored shares: household share alone since 24 Dec 2026 (PERMIT_WEIGHT 0), the old
         // 50/50 blend only where a stored record still carries it, so the trace says what produced the figure.
-        const hhOnly = trace.blendedShare != null && trace.householdShare != null &&
-          Math.abs(trace.blendedShare - trace.householdShare) < 1e-6;
+        const hhOnly = trace.shareBasis ? trace.shareBasis === 'household'
+          : (trace.blendedShare != null && trace.householdShare != null && Math.abs(trace.blendedShare - trace.householdShare) < 1e-6);
         rows += hhOnly
           ? row('Allocation', 'ACS household share only (permit share shown, not used)',
-            'Stored share used: ' + pct(trace.blendedShare, 3) + '.')
+            'Stored share used: ' + pct(trace.blendedShare, 3) + '.' + scaleNote)
           : row('Allocation blend', '50% ACS household share + 50% BPS permit share',
             'Stored blended share used: ' + pct(trace.blendedShare, 3) + '.');
         const range = U().placeShareRange ? U().placeShareRange(trace.growthUnits != null ? trace.growthUnits : trace.incrementalUnits,

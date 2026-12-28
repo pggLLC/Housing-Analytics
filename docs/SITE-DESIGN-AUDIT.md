@@ -1,6 +1,6 @@
 <!-- sync-banner:start -->
 > **⚠️ Superseded** — See [`SITE_AUDIT_GIS.md`](SITE_AUDIT_GIS.md) for the current platform audit.  
-> *Auto-synced 2026-12-28 by `scripts/sync-docs.mjs` · 84 pages · 1992 data files · 88 workflows*
+> *Auto-synced 2026-12-28 by `scripts/sync-docs.mjs` · 84 pages · 1993 data files · 89 workflows*
 <!-- sync-banner:end -->
 
 # COHO Analytics — Site Design & Functionality Audit

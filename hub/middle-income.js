@@ -8,6 +8,8 @@
 
   var Shell = global.LabShell, T = global.LabTpl, UI = global.LabUI;
   var esc = Shell.esc;
+  // The full Deal Calculator is a live-site page: it sizes MIHTC, the quick calculator (#/deal-calculator) does not.
+  var LIVE = global.LAB_LIVE != null ? global.LAB_LIVE : 'https://cohoanalytics.com/';
   var FILES = { chfa: 'data/chfa-lihtc.json', p123: 'data/policy/prop123-rental-rules.json' };
 
   // Primary sources, each with the date it was read or issued.
@@ -134,7 +136,7 @@
     return sec('mi-calc', 'What the Deal Calculator does today',
       '<ul class="mi-list">' +
       '<li>Homes at 110% and 120% AMI are planning bands: their rents come from CHFA’s published tiers, and they earn no credit.</li>' +
-      '<li>The full Deal Calculator sizes MIHTC under CHFA’s adopted 2027 plan. Open “Middle-income credit (MIHTC)” and enter the MIHTC homes. It takes the least of the basis limit (30% of qualified basis, up to 40%, claimed over five years), the funding gap and the plan’s cost limit. The credit price is left blank for you to enter. Financials here does not size MIHTC yet, so use the full Deal Calculator for a MIHTC deal.' + src(['draft27']) + '</li>' +
+      '<li>The full Deal Calculator sizes MIHTC under CHFA’s adopted 2027 plan. Open “Middle-income credit (MIHTC)” and enter the MIHTC homes. It takes the lower of two tests: the basis limit (30% of qualified basis, up to 40%, claimed over five years) and the funding gap. It does not run CHFA’s third test, its per-home cost limits, because CHFA lists those only in its application, so check that test with CHFA. The credit price is left blank for you to enter. Financials here does not size MIHTC yet, so use the full Deal Calculator for a MIHTC deal.' + src(['draft27']) + '</li>' +
       '<li>For Prop 123, choose the Prop 123 rent setting on the full Deal Calculator, with the program and any approved petition. Saved rent schedules use CHFA limits only.</li>' +
       '</ul>');
   }
@@ -158,7 +160,7 @@
       T.onThisPage([{ id: 'mi-who', title: 'Who each serves' }, { id: 'mi-credit', title: 'MIHTC' }, { id: 'mi-p123', title: 'Prop 123' }, { id: 'mi-local', title: 'Deed restrictions' }, { id: 'mi-stack', title: 'Together' }, { id: 'mi-calc', title: 'In the calculator' }], true) +
       sec('mi-who', 'Who each program serves', '<p>The chart at the top of the page shows each program\u2019s income band.</p><details class="kit-fold"><summary>The rule behind each band</summary>' + bandNotes() + '</details>') +
       mihtcSection(awards, s.data.chfa && s.data.chfa.fetchedAt) + p123Section(pets) + localSection() + stackSection() + calcSection() +
-      T.next('Next', [{ href: '#/deal-calculator', label: 'Test a LIHTC deal →' }, { href: '#/tax-credit-history', label: 'How tax credit deals have changed', secondary: true }]);
+      T.next('Next', [{ href: LIVE + 'deal-calculator.html', label: 'Size the middle-income credit in the full Deal Calculator →' }, { href: '#/tax-credit-history', label: 'How tax credit deals have changed', secondary: true }]);
   }
 
   Shell.views['middle-income'] = view;

@@ -298,8 +298,10 @@ def build(cache=None):
             share = p20[g] / k20[cty]
             ok = grow >= MIN_COUNTY_GROWTH and grow >= MIN_COUNTY_GROWTH_RATE * k10[cty]
             gshare = max(0.0, (s24 - p10[old(g)]) / grow) if ok else None
+            # The two counts the growth share is built from, so a page can show the town's own 2010 pace (paul 28 Dec 2026).
             row['town_split'] = {'household_share_2020': rnd(share), 'growth_share_2010_2024': rnd(gshare),
-                                 'blend': rnd((share + gshare) / 2) if gshare is not None else None}
+                                 'blend': rnd((share + gshare) / 2) if gshare is not None else None,
+                                 'households_2010': p10[old(g)], 'households_2024': s24}
         out_places[g] = row
     flagged = sorted(g for g, r in out_places.items() if (r.get('strain') or {}).get('flagged'))
     return {

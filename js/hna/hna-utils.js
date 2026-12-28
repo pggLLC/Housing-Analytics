@@ -1200,7 +1200,7 @@
   }
 
   // The same county growth split three ways (decision 5): the stored share the
-  // headline uses (household share only since 24 Dec 2026), and what household share alone or permit share alone would
+  // headline uses (half household share, half 2010-2024 growth share since 28 Dec 2026), and what household share alone or permit share alone would
   // give. Growth scales linearly with the share, so county growth is the place
   // result divided by its blended share. Missing inputs give null, never 0.
   function placeShareRange(growthUnits, shares){

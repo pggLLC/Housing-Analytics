@@ -56,6 +56,8 @@
     "test:fmr-flatten-guard": "python3 test/test_fmr_flatten_guard.py",
     "test:qcew-annual-slice": "python3 test/test_qcew_annual_slice.py",
     "test:bps-status-freshness": "python3 test/test_bps_and_status_freshness.py",
+    "test:count-reality-check": "python3 test/count-reality-check.test.py",
+    "audit:count-reality-check": "python3 scripts/audit/count-reality-check.py",
     "test:geography-registry-phantoms": "node test/geography-registry-phantoms.test.js",
     "test:registry-cross-county-consistency": "node test/registry-cross-county-consistency.test.js",
     "test:geo-config-county": "node test/geo-config-county-consistency.test.js",
