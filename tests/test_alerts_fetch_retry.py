@@ -32,7 +32,7 @@ def http_error(code):
 
 # Dated yesterday so the 90-day prune in main() never drops it as time passes.
 RSS = (b'<rss><channel><item><title>Town OKs 48 homes - Gazette</title>'
-       b'<link>https://news.google.com/rss/articles/a</link>'
+       b'<link>https://example.com/town-oks-48-homes</link>'
        b'<pubDate>' + email.utils.format_datetime(datetime.now(timezone.utc) - timedelta(days=1), usegmt=True).encode()
        + b'</pubDate><description>x</description>'
        b'</item></channel></rss>')
