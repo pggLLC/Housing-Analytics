@@ -453,7 +453,8 @@
       get(FILES.est26).catch(function () { return null; })]);
     // The commuting and crossing files are large; the suggestion waits for them, and says so if they fail.
     // The town and workforce files feed only "Who could rent here"; the rest of the box never waits for them.
-    b.placeFiles = b.headless ? Promise.resolve(null) : Promise.all([get(FILES.membership), get(FILES.placePop), get(FILES.placeRenters), get(FILES.workforce)])
+    // Headless runs skip the place files unless asked (ctx.withPlaces: the mix's in-commuter layer needs the workforce file).
+    b.placeFiles = b.headless && !(b.ctx && b.ctx.withPlaces) ? Promise.resolve(null) : Promise.all([get(FILES.membership), get(FILES.placePop), get(FILES.placeRenters), get(FILES.workforce)])
       .then(function (r) { return { memb: r[0], pop: r[1], renters: r[2], wf: r[3] }; }, function () { return null; });
     var heavy = Promise.all([
       get(FILES.od).catch(function () { return null; }),
@@ -529,7 +530,8 @@
         if (b.headless) return b;
         draw(b);
         drawMap(b);
-        b.placeFiles.then(function (pf) { b.pf = pf; b.pfDone = true; if (b.sug) drawViews(b); });
+        // The mix's in-commuter layer reads the workforce file too, so the head is drawn again once it is in.
+        b.placeFiles.then(function (pf) { b.pf = pf; b.pfDone = true; if (b.sug) { drawViews(b); if (mixOf(b.ctx)) drawHead(b); } });
         // The project form below was drawn before the tracts were worked out; draw the page again (the box and its
         // map move into the new page).
         if (global.LabShell && global.LabShell.render && doc.contains(b.el)) global.LabShell.render();
@@ -732,6 +734,93 @@
     if (!r || r.rateT == null) return '';
     return ' A second count, from 2020–2024 renter incomes (Census ACS) at CHFA’s 2026 limits, finds ' + num(r.qT) + ' who qualify at ' + tier + '% AMI and a rate of ' + p1(r.rateT) +
       (r.chas ? ' (' + r.chas + (r.chas === 1 ? ' tract has' : ' tracts have') + ' no Census income count and keep' + (r.chas === 1 ? 's' : '') + ' the first count)' : '') + '.';
+  }
+  // Two income counts (paul, 27 Dec 2026: "show the capture range... and explanation"). HUD's CHAS bands and the
+  // Census's renter incomes (B25118) both come from a sample of homes, and in small tracts they can disagree on who
+  // qualifies at one level (Bayfield at 60% AMI: 74 by HUD, 114 by the Census). When CHFA's rate on the two counts is
+  // more than 10 points apart at the project's level, the page leads with the range and says why. The tests still run
+  // on the first count (HUD's), as before. null when the counts agree, for older adults, or without the income file.
+  var INCOME_GAP = 0.10;
+  function incomeRange(b, list, m, cAll) {
+    if (isOlder(b) || !m || m.chfa == null || m.capture == null || !list.length) return null;
+    var r = rateOn26(b, list);
+    if (!r || r.rateT == null || !(r.qT > 0) || !(Math.abs(r.rateT - m.chfa) > INCOME_GAP)) return null;
+    var units = b.ctx.units, cap2 = units / r.qT;
+    return { lo: Math.min(m.chfa, r.rateT), hi: Math.max(m.chfa, r.rateT), capLo: Math.min(m.capture, cap2), capHi: Math.max(m.capture, cap2),
+      hud: { q: m.qualified, chfa: m.chfa, capture: m.capture, all: cAll && cAll.rateAll != null ? cAll.rateAll : null },
+      census: { q: r.qT, chfa: r.rateT, capture: cap2, all: r.rateAll != null ? r.rateAll : null }, kept: r.chas || 0, top: cAll ? cAll.top : 60 };
+  }
+  // The plain reason for the range, under the headline and under the meters.
+  function incomeWhy(rg, tier) {
+    if (!rg) return '';
+    var all = rg.hud.all != null && rg.census.all != null
+      ? ' Across all levels to ' + rg.top + '% AMI the two counts agree more closely: ' + p1(rg.hud.all) + ' by HUD’s count, ' + p1(rg.census.all) + ' by the Census’s.' : '';
+    return 'Why a range: two public counts of renter incomes disagree here. HUD’s (CHAS 2019–2023) finds ' + num(rg.hud.q) + ' renter households who qualify at ' + tier +
+      '% AMI; the Census’s (renter incomes, ACS 2020–2024, at CHFA’s 2026 limits) finds ' + num(rg.census.q) +
+      (rg.kept ? ' (' + rg.kept + (rg.kept === 1 ? ' tract has' : ' tracts have') + ' no Census income count and keep' + (rg.kept === 1 ? 's' : '') + ' HUD’s)' : '') +
+      '. Both come from surveys of a sample of homes, and in small tracts a few answers can move the count in one income band a long way. Neither count is wrong, so the rate is shown as a range. A CHFA market analyst uses one; the range shows how much that choice matters. The tests use HUD’s count.' + all;
+  }
+  // The project's own mix (paul, 27 Dec 2026: "how does the capture rate compare for a mixed income project, these are
+  // different and so the simple capture rate stat is misleading"). A project spread over several AMI levels is read
+  // level by level and in total, as CHFA's Market Study Guide does: each level's homes over the renters who qualify at
+  // that level, and all its homes over the renters who qualify at any of its levels, each counted once. CHFA's rate
+  // adds the comparable homes at the same levels. ctx.mix is { 30: homes, 40: homes, ... }; null without one.
+  function mixOf(ctx) {
+    var m = ctx && ctx.mix, levels = [], homes = 0;
+    if (!m) return null;
+    CAP_TIERS.forEach(function (t) { var n = Math.max(0, Math.round(+m[t]) || 0); if (n > 0) { levels.push(t); homes += n; } });
+    return levels.length ? { levels: levels, homes: homes, by: m } : null;
+  }
+  function mixOn(b, list, mx) {
+    var c = compIn(b, list, Math.max(60, mx.levels[mx.levels.length - 1])), compAll = 0;
+    var rows = mx.levels.map(function (t) {
+      var q = qual(b, list, [t]), n = Math.round(+mx.by[t]), comp = c.by[t] || 0; compAll += comp;
+      return { tier: t, homes: n, q: q, comparable: comp, capture: q > 0 ? n / q : null, chfa: q > 0 ? (n + comp) / q : null };
+    });
+    var qAll = qual(b, list, mx.levels);
+    return { rows: rows, homes: mx.homes, q: qAll, comparable: compAll, capture: qAll > 0 ? mx.homes / qAll : null, chfa: qAll > 0 ? (mx.homes + compAll) / qAll : null };
+  }
+  // Both income counts for the mix: HUD's CHAS bands (the tests' count) and the Census's renter incomes, with a range
+  // at any level, or in total, where CHFA's rate on the two is more than 10 points apart (INCOME_GAP).
+  function mixRate(b, list) {
+    var mx = mixOf(b.ctx);
+    if (isOlder(b) || !mx || !list || !list.length) return null;
+    var hud = mixOn(b, list, mx), d = demand26(b), census = null;
+    if (d) { var prev = DEMAND; DEMAND = d; try { census = mixOn(b, list, mx); } finally { DEMAND = prev; } }
+    var span = function (x, y, k) {
+      return x && y && x[k] != null && y[k] != null && Math.abs(x[k] - y[k]) > INCOME_GAP ? [Math.min(x[k], y[k]), Math.max(x[k], y[k])] : null;
+    };
+    // The capture rate shows its range wherever CHFA's rate does (Codex on HA #3504), as incomeRange does for one level:
+    // the 10-point test is on CHFA's rate only, so a mix never shows one count's capture beside a CHFA range.
+    var both = function (x, y, rg) { return rg && x.capture != null && y.capture != null ? [Math.min(x.capture, y.capture), Math.max(x.capture, y.capture)] : null; };
+    hud.rows.forEach(function (r, i) { var c = census && census.rows[i]; r.census = c || null; r.range = span(r, c, 'chfa'); r.capRange = both(r, c, r.range); });
+    hud.census = census; hud.range = span(hud, census, 'chfa'); hud.capRange = both(hud, census, hud.range);
+    hud.levels = mx.levels; hud.ranged = !!hud.range || hud.rows.some(function (r) { return r.range; });
+    // In-commuters as their own layer (paul, 27 Dec 2026: "shouldn't the total number of renters be larger with in
+    // through commuters?"): the regional view's rule (VIEW) on this area's jobs, a quarter of the workers whose job is in
+    // these tracts and who live more than 15 miles away or in another state, as households at the town's rate per
+    // in-commuter in each pay band the mix's levels fall in. Workers' households, tenure unknown: never in the tests.
+    // A level's pay band counts only when the mix's top level reaches the band's upper edge (Codex on HA #3504): the
+    // workforce data cannot split 30-50% or 60-80% AMI, so as bandOf() does, a mix topping out at 40% AMI leaves out the
+    // 30-50% band (its 30% homes' band still counts), and a mix of 40% homes alone has no in-commuter figure.
+    var wf = workforce(b, siteTown(b)), fw = wf && farWorkers(b, list), topL = mx.levels[mx.levels.length - 1];
+    var MIXBAND = { 30: ['le30', 30], 40: ['30_50', 50], 50: ['30_50', 50], 60: ['50_60', 60], 70: ['60_80', 80], 80: ['60_80', 80] }, bands = {}, edge = 0, cut = false;
+    mx.levels.forEach(function (t) { var x = MIXBAND[t]; if (x[1] <= topL) { bands[x[0]] = true; edge = Math.max(edge, x[1]); } else cut = true; });
+    if (fw && wf.incommuters > 0 && hud.q != null && edge) {
+      var ic = fw.far * Object.keys(bands).reduce(function (n, k) { return n + (wf.by[k] || 0) / wf.incommuters; }, 0), qc = hud.q + ic;
+      hud.commuters = { households: ic, far: fw, bands: Object.keys(bands), edge: edge, partial: cut, q: qc, capture: qc > 0 ? mx.homes / qc : null, chfa: qc > 0 ? (mx.homes + hud.comparable) / qc : null };
+    } else hud.commuters = null;
+    var top = hud.rows.slice().sort(function (x, y) { return (y.chfa || 0) - (x.chfa || 0); })[0];
+    hud.highest = top && top.chfa != null ? top : null;
+    return hud;
+  }
+  function mixSpread(levels) { return levels.length > 1 ? levels[0] + '–' + levels[levels.length - 1] + '% AMI' : levels[0] + '% AMI'; }
+  function mixHomes(mx) { return mx.rows.map(function (r) { return num(r.homes) + ' at ' + r.tier + '%'; }).join(', '); }
+  function mixWhy(mx) {
+    if (!mx || !mx.ranged || !mx.census) return '';
+    var lv = mx.rows.filter(function (r) { return r.range; }).map(function (r) { return r.tier + '% AMI (' + num(r.q) + ' by HUD’s count, ' + num(r.census.q) + ' by the Census’s)'; });
+    return 'Why some figures are ranges: two public counts of renter incomes disagree' + (lv.length ? ' at ' + lv.join(' and ') : ' here') + '. HUD’s (CHAS 2019–2023) and the Census’s (renter incomes, ACS 2020–2024, at CHFA’s 2026 limits) both come from surveys of a sample of homes, and in small tracts a few answers can move the count in one income band a long way. Neither count is wrong. The tests use HUD’s count.' +
+      (mx.census.chfa != null ? ' Across ' + mixSpread(mx.levels) + ' they give ' + p1(mx.chfa) + ' by HUD’s count and ' + p1(mx.census.chfa) + ' by the Census’s.' : '');
   }
   function withBasis(key, fn) { var prev = RUN; RUN = key; try { return fn(); } finally { RUN = prev; } }
   // CHFA's rate on another renter basis: the 2026 low or high case, or ACS 2020-2024 as published.
@@ -1641,11 +1730,30 @@
   }
 
   // ---- drawing ----
-  function meter(label, v, note, line) {
-    var w = Math.min(v / 1.2, 1) * 100, lw = line / 1.2 * 100;
-    return '<div class="cap-row"><p class="cap-label">' + esc(label) + ' <strong>' + p1(v) + '</strong></p>' +
-      '<div class="cap-track" role="img" aria-label="' + esc(label + ' ' + p1(v) + ', against the 85% line') + '"><span class="cap-fill' + (v > line ? ' cap-over' : '') + '" style="width:' + w.toFixed(1) + '%"></span><span class="cap-line" style="left:' + lw.toFixed(1) + '%"></span></div>' +
+  // span = [low, high] when two income counts disagree (incomeRange): the bar fills to the low end and a lighter band
+  // runs to the high end, and the figure reads as a range.
+  function meter(label, v, note, line, span) {
+    var lo = span ? span[0] : v, hi = span ? span[1] : v, sc = function (x) { return Math.min(x / 1.2, 1) * 100; }, lw = line / 1.2 * 100;
+    var shown = span ? p1(lo) + ' to ' + p1(hi) : p1(v);
+    return '<div class="cap-row' + (span ? ' cap-range' : '') + '"><p class="cap-label">' + esc(label) + ' <strong>' + shown + '</strong></p>' +
+      '<div class="cap-track" role="img" aria-label="' + esc(label + ' ' + shown + ', against the 85% line') + '"><span class="cap-fill' + (lo > line ? ' cap-over' : '') + '" style="width:' + sc(lo).toFixed(1) + '%"></span>' +
+      (span ? '<span class="cap-span' + (hi > line ? ' cap-over' : '') + '" style="left:' + sc(lo).toFixed(1) + '%;width:' + Math.max(0, sc(hi) - sc(lo)).toFixed(1) + '%"></span>' : '') +
+      '<span class="cap-line" style="left:' + lw.toFixed(1) + '%"></span></div>' +
       '<p class="note">' + esc(note) + '</p></div>';
+  }
+  // The mix's meters: CHFA's rate in total and at each level, each against the 85% line, then a heading for the
+  // one-level scenario that follows.
+  function mixMeters(b, mx, line) {
+    if (!mx) return '';
+    var ctx = b.ctx, sp = function (r) { return r.range || null; };
+    return '<h3 class="tc-mix-h">This project’s mix: ' + esc(mixHomes(mx)) + ' AMI</h3>' +
+      meter('CHFA rate, all ' + num(mx.homes) + ' homes, ' + mixSpread(mx.levels), mx.chfa, '(' + num(mx.homes) + ' new homes + ' + num(mx.comparable) + ' comparable tax credit homes at these levels) ÷ ' + num(mx.q) + ' renter households in these tracts who qualify at any of ' + mx.levels.join(', ') + '% AMI, each counted once' + (mx.range ? ', by HUD’s count (' + num(mx.census.q) + ' by the Census’s)' : '') + '.', line, sp(mx)) +
+      '<div class="tc-mix-levels">' + mx.rows.map(function (r) {
+        return meter(r.tier + '% AMI, ' + num(r.homes) + (r.homes === 1 ? ' home' : ' homes'), r.chfa, '(' + num(r.homes) + ' + ' + num(r.comparable) + ' comparable) ÷ ' + num(r.q) + ' who qualify' + (r.range ? ' by HUD’s count (' + num(r.census.q) + ' by the Census’s)' : '') + '.', line, sp(r));
+      }).join('') + '</div>' +
+      (mx.commuters && mx.commuters.chfa != null ? meter('With in-commuters who could move in, all ' + num(mx.homes) + ' homes', mx.commuters.chfa, '(' + num(mx.homes) + ' + ' + num(mx.comparable) + ' comparable) ÷ (' + num(mx.q) + ' renter households + ' + num(mx.commuters.households) + ' workers’ households): a quarter of the ' + num(mx.commuters.far.far) + ' people who work in these tracts and live ' + farWords(mx.commuters.far).replace(/^from /, '') + ', as households at these pay levels (LEHD LODES 2024)' + (mx.commuters.partial ? ', counted only to ' + mx.commuters.edge + '% AMI, since the pay data cannot split the band above it' : '') + '. Their tenure is not known, and CHFA counts them only where comparable properties show them, so the tests leave them out.', line) : '') +
+      (mx.ranged ? '<p class="note">' + esc(mixWhy(mx)) + '</p>' : '') +
+      '<h3 class="tc-mix-h">Scenario: all ' + num(ctx.units) + ' homes at ' + ctx.tier + '% AMI</h3><p class="note">The pass or fail tests below still read this scenario, as before: every home at the mix’s top level.</p>';
   }
   // The head's figures follow the area that is picked, so what the page shows is what a project or the full Market
   // Analysis gets: the map's tracts once edited, else the picked area (by default the best fit for CHFA).
@@ -1701,11 +1809,11 @@
     b.smaGroup = g;
   }
   // The CHFA rate's 2026 range, said under the meter: the likely low and high renter counts, and the ACS 2020-2024 rate.
-  function rangeWords(b, list, tier) {
-    var rr = rateRange(b, list);
-    if (!rr) return ' Renters are counted from ACS 2020–2024; the 2026 estimate did not load.';
-    if (rr.highT == null || rr.lowT == null) return '';
-    return ' Renters are counted as of 2026 (estimate); across its likely range the rate runs ' + p1(rr.lowT) + ' to ' + p1(rr.highT) + '. On ACS 2020–2024 renters alone it is ' + p1(rr.acsT) + '.' + incomeWords(b, list, tier);
+  function rangeWords(b, list, tier, rg) {
+    var rr = rateRange(b, list), inc = rg ? ' ' + incomeWhy(rg, tier) : incomeWords(b, list, tier);
+    if (!rr) return ' Renters are counted from ACS 2020–2024; the 2026 estimate did not load.' + (rg ? inc : '');
+    if (rr.highT == null || rr.lowT == null) return rg ? inc : '';
+    return ' Renters are counted as of 2026 (estimate); across its likely range ' + (rg ? 'HUD’s' : 'the') + ' rate runs ' + p1(rr.lowT) + ' to ' + p1(rr.highT) + '. On ACS 2020–2024 renters alone it is ' + p1(rr.acsT) + '.' + inc;
   }
   function drawHead(b) {
     var ctx = b.ctx, pa = headArea(b), list = pa ? pa.list.slice() : chosen(b), m = measure(b, list), E = global.PMAMarketScoring;
@@ -1713,21 +1821,38 @@
     // Need-vs-market audit F17 (paul card 20 Dec 2026): the first screen also carries CHFA's all-levels rate for the
     // same tracts, so a small town's one-level rate (Bayfield 81.1% for 60 homes all at 60% AMI) is not read alone.
     var cAll = isOlder(b) ? null : chfaRate(b, list);
+    var rg = incomeRange(b, list, m, cAll);
     b.now = m; b.nowAll = cAll && cAll.rateAll != null ? { rate: cAll.rateAll, top: cAll.top, homes: b.ctx.units + cAll.existingAll, existing: cAll.existingAll, qualified: cAll.qAll } : null; b.count = list.length; b.nowLabel = pa ? (pa.best ? 'the best fit for CHFA (' + pa.label + ')' : 'the picked area (' + pa.label + ')') : null;
+    b.nowRange = rg ? Object.assign({ why: incomeWhy(rg, ctx.tier) }, rg) : null;
+    // The mix is counted on its own levels, also when its top level has no renter who qualifies (Codex on HA #3504):
+    // the one-level scenario then shows no rate and fails its tests, apart from the mix.
+    var mx = m ? mixRate(b, list) : null;
+    if (mx && mx.capture == null) mx = null;
+    b.nowMix = mx ? Object.assign({ why: mixWhy(mx) }, mx) : null;
+    b.nowList = list.slice();
     var nSug = b.sug.tracts.filter(function (t) { return t.suggested; }).length;
     var head = pa ? (pa.best ? 'Best fit for CHFA: ' : 'Picked area: ') + pa.label + ', ' + list.length + (list.length === 1 ? ' whole census tract' : ' whole census tracts') + '. The map shows ' + (b.picked ? 'your edited tracts' : 'the local market area (' + nSug + (nSug === 1 ? ' tract' : ' tracts') + ')') + '; the comparison below has every area.'
       : b.picked ? 'Your market area: ' + list.length + (list.length === 1 ? ' tract' : ' tracts') + ' (the suggestion had ' + nSug + ').'
       : 'Suggested market area: ' + list.length + (list.length === 1 ? ' whole census tract' : ' whole census tracts') + ' round the site.';
     var ans = !list.length ? head + ' Add a tract on the map to see a capture rate.'
       : !m || m.capture == null ? head + ' No capture rate: ' + ((m && m.reason) || 'no renter household here qualifies under CHFA’s rules') + '.'
+      : rg ? head + ' A ' + num(ctx.units) + '-home project at ' + ctx.tier + '% AMI would need ' + p1(rg.capLo) + ' to ' + p1(rg.capHi) + ' of the renter households there who qualify' + migWords(b) + ': ' + num(rg.census.q) + ' by the Census’s count of renter incomes, ' + num(rg.hud.q) + ' by HUD’s. With the ' + num(m.comparable) + ' comparable ' + kind(b) + ' tax credit homes' + m.there + ', CHFA’s rate is ' + p1(rg.lo) + ' to ' + p1(rg.hi) + '.'
       : head + ' A ' + num(ctx.units) + '-home ' + (isOlder(b) ? 'older-adult ' : '') + 'project at ' + ctx.tier + '% AMI would need ' + p1(m.capture) + ' of the ' + num(m.qualified) + ' ' + who(b) + ' there who qualify' + migWords(b) + '; with the ' + num(m.comparable) + ' comparable ' + kind(b) + ' tax credit homes' + m.there + ', CHFA’s rate is ' + p1(m.chfa) + '.';
+    // A project's own mix leads; "all at one level" follows as a scenario (paul, 27 Dec 2026).
+    if (mx) {
+      var rr = function (r) { return r.q === 0 ? 'none (no renter household here qualifies)' : r.range ? p1(r.range[0]) + ' to ' + p1(r.range[1]) : p1(r.chfa); };
+      ans = head + ' Spread as ' + mixHomes(mx) + ' AMI, the ' + num(mx.homes) + ' homes would need ' + (mx.capRange ? p1(mx.capRange[0]) + ' to ' + p1(mx.capRange[1]) : p1(mx.capture)) + ' of the ' + num(mx.q) + ' renter households there who qualify at any of those levels' +
+        '; with the ' + num(mx.comparable) + ' comparable tax credit homes at those levels, CHFA’s rate is ' + rr(mx) + '. Level by level, CHFA’s rate is ' + mx.rows.map(function (r) { return rr(r) + ' at ' + r.tier + '%'; }).join(', ') + '.' +
+        ' If all ' + num(ctx.units) + ' homes were at ' + ctx.tier + '% AMI instead: ' + (m.capture == null ? 'no capture rate, since no renter household here qualifies at ' + ctx.tier + '% AMI, so that scenario fails its tests'
+          : (rg ? p1(rg.lo) + ' to ' + p1(rg.hi) : p1(m.chfa)) + ' (shown below as one scenario)') + '.';
+    }
     b.el.querySelector('.tc-answer').textContent = ans;
-    b.el.querySelector('.tc-meters').innerHTML = m && m.capture != null
-      ? meter('CHFA rate, ' + ctx.tier + '% AMI', m.chfa, '(' + num(ctx.units) + ' new homes + ' + num(m.comparable) + ' comparable ' + kind(b) + ' tax credit homes' + (m.there === ' already there' ? ' already' : m.there) + ' at ' + ctx.tier + '% AMI) ÷ ' + num(m.qualified) + ' ' + who(b) + ' in these tracts who qualify' + migWords(b) + ', as CHFA’s Market Study Guide counts it.' + rangeWords(b, list, ctx.tier) + oneTractWords(m.largest, ctx.tier) + (m.compNotes.length ? ' Note: ' + m.compNotes.join(' ') : ''), line) +
-        meter('Capture rate, the new homes alone', m.capture, num(ctx.units) + ' homes ÷ ' + num(m.qualified) + ' ' + who(b) + ' in these tracts who qualify for a ' + ctx.tier + '% AMI home' + migWords(b) + '.', line) +
+    b.el.querySelector('.tc-meters').innerHTML = mixMeters(b, mx, line) + (m && m.capture != null
+      ? meter('CHFA rate, ' + ctx.tier + '% AMI', m.chfa, '(' + num(ctx.units) + ' new homes + ' + num(m.comparable) + ' comparable ' + kind(b) + ' tax credit homes' + (m.there === ' already there' ? ' already' : m.there) + ' at ' + ctx.tier + '% AMI) ÷ ' + num(m.qualified) + ' ' + who(b) + ' in these tracts who qualify' + migWords(b) + (rg ? ' by HUD’s count (' + num(rg.census.q) + ' by the Census’s)' : '') + ', as CHFA’s Market Study Guide counts it.' + rangeWords(b, list, ctx.tier, rg) + oneTractWords(m.largest, ctx.tier) + (m.compNotes.length ? ' Note: ' + m.compNotes.join(' ') : ''), line, rg ? [rg.lo, rg.hi] : null) +
+        meter('Capture rate, the new homes alone', m.capture, num(ctx.units) + ' homes ÷ ' + (rg ? num(rg.census.q) + ' ' + who(b) + ' in these tracts by the Census’s count, or ' + num(rg.hud.q) + ' by HUD’s,' : num(m.qualified) + ' ' + who(b) + ' in these tracts') + ' who qualify for a ' + ctx.tier + '% AMI home' + migWords(b) + '.', line, rg ? [rg.capLo, rg.capHi] : null) +
         (m.pen != null ? meter('Penetration, all tax credit homes', m.pen, '(' + num(m.existing) + ' existing in ' + num(m.projects) + (m.projects === 1 ? ' property' : ' properties') + ' + ' + num(ctx.units) + ' proposed) ÷ ' + num(m.pool) + ' renter households who qualify at 20 to 80% AMI.' + (m.supplyNotes.length ? ' Supply note: ' + m.supplyNotes.join(' ') : ''), line) : '') +
         leaseHtml(m, ctx, b)
-      : '';
+      : mx ? '<p class="note">No capture rate for this scenario: no renter household in these tracts qualifies at ' + ctx.tier + '% AMI, so its pass or fail tests fail.</p>' : '');
     b.el.querySelector('.tc-vacancy').innerHTML = m && m.capture != null ? vacancyHtml(b, list) : '';
     b.el.querySelector('[data-tc-reset]').hidden = !b.picked;
     // The Market check's head shows these same counts (site/market.js, siteFacts): tell it they changed.
@@ -1912,7 +2037,7 @@
   // before the box has worked out its suggestion. The Market check's head reads these, so it never counts on its own.
   function now(site) {
     var b = site && boxes[keyOf(site)];
-    return b && b.sug && b.count != null ? { m: b.now || null, tracts: b.count, edited: !!b.picked, key: b.key, label: b.nowLabel || null, older: isOlder(b), migration: migOf(b), est26: !!b.ctx.s.x._est26, all: b.nowAll || null } : null;
+    return b && b.sug && b.count != null ? { m: b.now || null, tracts: b.count, edited: !!b.picked, key: b.key, label: b.nowLabel || null, older: isOlder(b), migration: migOf(b), est26: !!b.ctx.s.x._est26, all: b.nowAll || null, range: b.nowRange || null, mix: b.nowMix || null } : null;
   }
   // The tract list the "Use in project" form stores: the edited list from the address, else the suggestion once
   // it has been worked out; null while it is still loading.
@@ -1925,11 +2050,33 @@
   }
   // What a saved market area keeps, so a later page can read it without working anything out again: every tract
   // looked at, whether it is in the area, and the reason; the rules; and the dates of the files used.
+  // What the page showed for the saved tracts (paul, 27 Dec 2026, "build the handoff fixes"): the project it was run on
+  // and its capture figures as drawn, so the Recommendation can quote them without working anything out again. null
+  // when the figures on show are for other tracts than the ones saved.
+  function shownOf(b, saved) {
+    var m = b.now, mx = b.nowMix, rg = b.nowRange, ctx = b.ctx;
+    if (!m || !b.nowList || b.nowList.slice().sort().join() !== saved.slice().sort().join()) return null;
+    var mix = null; if (ctx.mix) { mix = {}; CAP_TIERS.forEach(function (t) { if (+ctx.mix[t] > 0) mix[t] = Math.round(+ctx.mix[t]); }); }
+    return {
+      project: { homes: ctx.units, tier: ctx.tier, mix: mix, population: kind(b) },
+      oneLevel: { tier: ctx.tier, qualified: m.qualified, capture: m.capture, chfa: m.chfa, comparable: m.comparable },
+      allLevels: b.nowAll ? { to: b.nowAll.top, rate: b.nowAll.rate, qualified: b.nowAll.qualified } : null,
+      incomeRange: rg ? { chfa: [rg.lo, rg.hi], capture: [rg.capLo, rg.capHi], hudQualified: rg.hud.q, censusQualified: rg.census.q } : null,
+      mix: mx ? { homes: mx.homes, qualified: mx.q, censusQualified: mx.census ? mx.census.q : null, capture: mx.capture, chfa: mx.chfa, comparable: mx.comparable, captureRange: mx.capRange || null, chfaRange: mx.range || null,
+        levels: mx.rows.map(function (r) { return { tier: r.tier, homes: r.homes, qualified: r.q, capture: r.capture, chfa: r.chfa, censusQualified: r.census ? r.census.q : null, chfaRange: r.range || null }; }),
+        tightest: mx.highest ? { tier: mx.highest.tier, chfa: mx.highest.chfa } : null,
+        withInCommuters: mx.commuters ? { households: mx.commuters.households, capture: mx.commuters.capture } : null } : null,
+      counts: { tests: 'HUD CHAS 2019-2023', second: 'Census ACS 2020-2024 renter incomes (B25118) at CHFA 2026 limits' },
+      rentersAsOf: ctx.s && ctx.s.x && ctx.s.x._est26 ? 'ACS 2020-2024 grown to 2026 (estimate)' : 'ACS 2020-2024',
+      engine: 'site/tract-capture.js'
+    };
+  }
   function record(site, edited) {
     var b = site && boxes[keyOf(site)];
     if (!b || !b.sug) return null;
-    var pa = pickedArea(site), inSet = set(current(site, edited) || []), src = b.data.sources, areas = areasFor(b);
+    var pa = pickedArea(site), saved = current(site, edited) || [], inSet = set(saved), src = b.data.sources, areas = areasFor(b);
     return {
+      shown: shownOf(b, saved),
       tracts: b.sug.order.map(function (g) {
         var t = b.byId[g];
         return { geoid: g, name: t.name, county: t.county, miles: Math.round(t.miles * 10) / 10, inArea: !!inSet[g], suggested: t.suggested, why: t.why, reason: t.reason,
@@ -1987,7 +2134,7 @@
         var tw = b.sug.siteGeoid && b.townOf[b.sug.siteGeoid];
         b.ctx.s = Object.assign({}, b.ctx.s, { entry: tw ? { geoid: tw.geoid } : null });
       }
-      return olderReady(b);
+      return Promise.all([olderReady(b), b.placeFiles.then(function (pf) { b.pf = pf; b.pfDone = true; })]);
     }).then(function () { return headlessApi(b); });
   }
   function olderReady(b) {
@@ -2015,6 +2162,9 @@
       best: function () { areasFor(b); return b.best || null; },
       // CHFA's rate on the second count, from 2020-2024 renter incomes at 2026 limits (null without the file, or for older adults).
       rateOn26: function (list) { return rateOn26(b, list); },
+      // The two income counts' range for these tracts, as the page's head shows it (null when they agree within 10 points).
+      mixRate: function (list) { var l = sorted(list || []); return l.length ? mixRate(b, l) : null; },
+      incomeRange: function (list) { var l = sorted(list || []); if (!l.length) return null; var m = measure(b, l), rg = incomeRange(b, l, m, isOlder(b) ? null : chfaRate(b, l)); return rg ? Object.assign({ why: incomeWhy(rg, b.ctx.tier) }, rg) : null; },
       // Any list of tracts, held to the same four tests.
       evaluate: function (list) { var l = sorted(list || []); return { list: l, eval: l.length ? evaluate(b, { list: l }, siteTown(b)) : null }; },
       // CHFA's rate alone, for what-ifs (one tract in or out).
@@ -2053,5 +2203,5 @@
     if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start); else start();
   }
 
-  global.LabTractCapture = { incomeTiers: incomeTiers, farWorkers: farWorkers, farWords: farWords, outOfState: outOfState, plannedIn: plannedIn, utilitiesFor: utilitiesFor, surveyRentWords: surveyRentWords, leaseUp: leaseUp, vacancyOf: vacancyOf, vacancyHtml: vacancyHtml, hudIndex: hudIndex, reportsOf: reportsOf, reportsHtml: reportsHtml, section: section, suggest: suggest, current: current, now: now, keyOf: keyOf, record: record, pickedArea: pickedArea, needsReason: needsReason, parseList: parseList, RULES: RULES, FILES: FILES, mountAll: mountAll, analyse: analyse, compIn: compIn, s8Index: s8Index };
+  global.LabTractCapture = { mixOf: mixOf, mixRate: mixRate, mixWhy: mixWhy, incomeTiers: incomeTiers, incomeRange: incomeRange, incomeWhy: incomeWhy, INCOME_GAP: INCOME_GAP, farWorkers: farWorkers, farWords: farWords, outOfState: outOfState, plannedIn: plannedIn, utilitiesFor: utilitiesFor, surveyRentWords: surveyRentWords, leaseUp: leaseUp, vacancyOf: vacancyOf, vacancyHtml: vacancyHtml, hudIndex: hudIndex, reportsOf: reportsOf, reportsHtml: reportsHtml, section: section, suggest: suggest, current: current, now: now, keyOf: keyOf, record: record, pickedArea: pickedArea, needsReason: needsReason, parseList: parseList, RULES: RULES, FILES: FILES, mountAll: mountAll, analyse: analyse, compIn: compIn, s8Index: s8Index };
 })(window);

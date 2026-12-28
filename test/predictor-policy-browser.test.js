@@ -109,7 +109,8 @@ async function run() {
     noPolicy['data/policy/soft-funding-status.json'] = { programs: {} };
     const page = await open(browser, 390, noPolicy);
     assert.equal(await page.locator('[data-program-cap]').count(), 0, 'missing program records never restore hard-coded caps');
-    assert.equal(await page.locator('#dc-soft-funding-ref-list [data-unavailable-reason="program_terms_missing"]').count(), 14);
+    assert.equal(await page.locator('#dc-soft-funding-ref-list [data-unavailable-reason="program_terms_missing"]').count(), 16,
+      'every sourced reference program, now with the DOH gap award and CHFA HOF (gap fillers, HA #3514), shows its terms as missing');
     await page.close();
   } finally { await browser.close(); }
   assert.equal(programsChecked, 14, 'all seven sourced reference programs checked at both widths');

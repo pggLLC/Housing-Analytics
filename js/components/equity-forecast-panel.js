@@ -1,6 +1,9 @@
 /**
  * js/components/equity-forecast-panel.js
- * LIHTC Equity Pricing Trend Extension — renders an ARIMA-based forward curve.
+ * LIHTC equity pricing: the ARIMA forward curve AND the recent pace (an 8-quarter straight line), side by side
+ * (paul, 27 Dec 2026: "I think we should have the forcast and trend line"). Each line carries its own score from a
+ * rolling backtest on this same quarterly series, worked out here on every load (_score), so the label never goes
+ * stale: the forecast made at each past quarter vs what pricing did four quarters later.
  * With ~19 quarters of history this extends the trend; the panel says so.
  * with 95% confidence interval on the Deal Calculator page.
  *
@@ -62,9 +65,41 @@
     }
   }
 
+  /* ── Recent pace: 8-quarter straight line ───────────────────────── */
+
+  var PACE_Q = 8;
+  // The least-squares line through the last PACE_Q values, extended h quarters past the last one.
+  function _pace(values, h) {
+    var w = values.slice(-PACE_Q), m = w.length, sx = 0, sy = 0, sxx = 0, sxy = 0;
+    if (m < 2) return null;
+    w.forEach(function (v, i) { sx += i; sy += v; sxx += i * i; sxy += i * v; });
+    var b = (m * sxy - sx * sy) / (m * sxx - sx * sx), a = (sy - b * sx) / m;
+    return a + b * (m - 1 + h);
+  }
+  function _paceCurve(history, key, n) {
+    var v = history.map(function (d) { return d[key]; }), out = [];
+    for (var h = 1; h <= n; h++) out.push({ point: _pace(v, h) });
+    return out;
+  }
+  // Rolling backtest, four quarters ahead: from each quarter with at least 8 behind it, both methods forecast, and
+  // each is compared with what pricing was four quarters later. Mean miss and mean lean in cents.
+  function _score(history, key) {
+    var EF = global.EconometricForecaster, v = history.map(function (d) { return d[key]; });
+    var f = [], p = [], lean = [];
+    for (var t = 8; t <= v.length - 4; t++) {
+      var prefix = v.slice(0, t), actual = v[t + 3], fc = null;
+      try { fc = EF.forecastPricing(prefix.map(function (x) { return { nine: x }; }), 8)[3].point; } catch (e) { fc = null; }
+      if (fc == null || !isFinite(fc)) continue;
+      f.push(Math.abs(fc - actual)); lean.push(fc - actual); p.push(Math.abs(_pace(prefix, 4) - actual));
+    }
+    if (!f.length) return null;
+    var mean = function (a) { return a.reduce(function (s, x) { return s + x; }, 0) / a.length * 100; };
+    return { n: f.length, forecast: mean(f), pace: mean(p), lean: mean(lean), high: lean.filter(function (x) { return x > 0; }).length };
+  }
+
   /* ── SVG sparkline with CI band ─────────────────────────────────── */
 
-  function _buildChart(history, forecast, creditType, width) {
+  function _buildChart(history, forecast, creditType, width, pace) {
     var key = creditType === '4%' ? 'four' : 'nine';
     var label = creditType === '4%' ? '4%' : '9%';
 
@@ -77,7 +112,8 @@
     var fcastPoints = forecast.map(function (f) { return f.point; });
     var fcastLower = forecast.map(function (f) { return f.lower; });
     var fcastUpper = forecast.map(function (f) { return f.upper; });
-    var allVals = allValues.concat(fcastPoints, fcastLower, fcastUpper);
+    var pacePoints = (pace || []).map(function (f) { return f.point; });
+    var allVals = allValues.concat(fcastPoints, fcastLower, fcastUpper, pacePoints);
 
     var minVal = Math.min.apply(null, allVals) - 0.02;
     var maxVal = Math.max.apply(null, allVals) + 0.02;
@@ -119,6 +155,13 @@
     fcastLine += forecast.map(function (f, i) {
       return 'L' + x(hist.length + i) + ',' + y(f.point);
     }).join(' ');
+
+    // Recent pace line: starts where the fitted line stands this quarter, not at the observed price, so it stays straight
+    var pace0 = pace && pace.length ? _pace(history.map(function (d) { return d[key]; }), 0) : null;
+    var paceLine = pace && pace.length && pace0 != null ? 'M' + x(hist.length - 1) + ',' + y(pace0) + ' ' + pace.map(function (f, i) {
+      return 'L' + x(hist.length + i) + ',' + y(f.point);
+    }).join(' ') : '';
+    var lastPace = pace && pace.length ? pace[pace.length - 1] : null;
 
     // Divider line (now vs forecast)
     var divX = x(hist.length - 1);
@@ -169,7 +212,11 @@
       // Historical line
       '<path d="' + histLine + '" fill="none" stroke="var(--text)" stroke-width="1.5" stroke-linejoin="round"/>' +
       // Forecast line
-      '<path d="' + fcastLine + '" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4,3" stroke-linejoin="round"/>' +
+      '<path d="' + fcastLine + '" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4,3" stroke-linejoin="round" data-line="forecast"/>' +
+      // Recent pace line and its end value
+      (paceLine ? '<path d="' + paceLine + '" fill="none" stroke="var(--good,#047857)" stroke-width="2" stroke-linejoin="round" data-line="pace"/>' +
+        '<circle cx="' + annotX + '" cy="' + y(lastPace.point) + '" r="3" fill="var(--good,#047857)"/>' +
+        '<text x="' + (annotX - 4) + '" y="' + (y(lastPace.point) + (lastPace.point < lastFcast.lower ? 14 : -6)) + '" font-size="12" fill="var(--good,#047857)" text-anchor="end" font-weight="700">$' + lastPace.point.toFixed(2) + '</text>' : '') +
       // Current dot
       '<circle cx="' + divX + '" cy="' + y(hist[hist.length - 1][key]) + '" r="3" fill="var(--text)"/>' +
       // Forecast end dot + label
@@ -232,6 +279,8 @@
     var creditType = is4Pct ? '4%' : '9%';
     var forecast = is4Pct ? _forecast4 : _forecast9;
     var key = is4Pct ? 'four' : 'nine';
+    var pace = _paceCurve(history, key, forecast ? forecast.length : 8);
+    var score = _score(history, key);
 
     if (!forecast) return;
 
@@ -255,16 +304,20 @@
     var current = lastHist[key];
     var lastFcast = forecast[forecast.length - 1];
 
-    // Direction
-    var delta = lastFcast.point - current;
-    var direction = delta > 0.005 ? 'up' : delta < -0.005 ? 'down' : 'stable';
-    var dirColor = direction === 'up' ? 'var(--good,#047857)' : direction === 'down' ? 'var(--bad,#dc2626)' : 'var(--muted)';
-    var dirIcon = direction === 'up' ? '▲' : direction === 'down' ? '▼' : '●';
-    var dirText = direction === 'up' ? 'Upward' : direction === 'down' ? 'Downward' : 'Stable';
+    // Direction of each line over the eight quarters
+    var lastPace = pace[pace.length - 1];
+    function dir(to) {
+      var d = to - current;
+      return d > 0.005 ? '▲ up' : d < -0.005 ? '▼ down' : '● flat';
+    }
 
     // Build chart
     var chartMount = document.getElementById(_mountId);
-    var chartSvg = _buildChart(history, forecast, creditType, chartMount ? chartMount.clientWidth - 38 : 520);
+    var chartSvg = _buildChart(history, forecast, creditType, chartMount ? chartMount.clientWidth - 38 : 520, pace);
+    var c = function (v) { return (Math.round(v * 10) / 10).toFixed(1); };
+    var scoreLine = score ? 'Tested on this series (' + score.n + ' past quarters, four quarters ahead): the recent pace missed by ' + c(score.pace) +
+      ' cents on average, the forecast by ' + c(score.forecast) + ' cents' + (score.high === score.n ? ', too high every time' : score.lean > 0 ? ', mostly too high' : '') +
+      '. ' + (score.pace < score.forecast ? 'The recent pace has tested better.' : 'The forecast has tested better.') : '';
 
     // Market context
     var marketCtx = _getMarketContext();
@@ -287,14 +340,17 @@
     mount.innerHTML =
       '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">' +
         '<div>' +
-          '<strong style="font-size:.88rem;">Equity Pricing Trend Extension</strong>' +
-          '<span style="font-size:.8125rem;color:var(--muted);margin-left:8px;">' + creditType + ' Credits · ARIMA(2,1,1) on ' + history.length + ' quarters · 95% band</span>' +
+          '<strong style="font-size:.88rem;">Tax credit price: forecast and recent pace</strong>' +
+          '<span style="font-size:.8125rem;color:var(--muted);margin-left:8px;">' + creditType + ' credits · national, ' + history.length + ' quarters</span>' +
         '</div>' +
-        '<span style="font-size:.82rem;font-weight:700;color:' + dirColor + ';">' + dirIcon + ' ' + dirText + '</span>' +
+        '<span style="font-size:.82rem;font-weight:700;"><span style="color:var(--good,#047857);">Recent pace ' + dir(lastPace.point) + '</span> · <span style="color:var(--accent);">Forecast ' + dir(lastFcast.point) + '</span></span>' +
       '</div>' +
+      (scoreLine ? '<p data-score style="font-size:.8125rem;margin:0 0 8px;line-height:1.4;"><strong>' + scoreLine + '</strong></p>' : '') +
 
       // Chart
       '<div style="background:var(--bg2);border-radius:6px;padding:8px 4px 0;">' + chartSvg + '</div>' +
+      '<p style="font-size:.8125rem;color:var(--muted);margin:6px 0 0;"><span style="color:var(--good,#047857);font-weight:700;">━ Recent pace</span>: the straight line through the last ' + PACE_Q + ' quarters, extended. ' +
+        '<span style="color:var(--accent);font-weight:700;">┅ Forecast</span>: ARIMA(2,1,1), shaded band 95%.</p>' +
 
       // Stats row
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(120px, 100%),1fr));gap:8px;margin-top:10px;">' +
@@ -305,17 +361,20 @@
         '</div>' +
         '<div style="text-align:center;padding:6px;border-radius:4px;background:var(--bg2);">' +
           '<div style="font-size:.8125rem;color:var(--muted);">+2 Qtrs</div>' +
-          '<div style="font-size:1rem;font-weight:800;color:var(--accent);">$' + q2Fcast.point.toFixed(2) + '</div>' +
+          '<div style="font-size:1rem;font-weight:800;color:var(--good,#047857);">Pace $' + pace[Math.min(1, pace.length - 1)].point.toFixed(2) + '</div>' +
+          '<div style="font-size:.9rem;font-weight:700;color:var(--accent);">Forecast $' + q2Fcast.point.toFixed(2) + '</div>' +
           '<div style="font-size:.8125rem;color:var(--muted);">[$' + q2Fcast.lower.toFixed(2) + '–$' + q2Fcast.upper.toFixed(2) + ']</div>' +
         '</div>' +
         '<div style="text-align:center;padding:6px;border-radius:4px;background:var(--bg2);">' +
           '<div style="font-size:.8125rem;color:var(--muted);">+4 Qtrs</div>' +
-          '<div style="font-size:1rem;font-weight:800;color:var(--accent);">$' + q4Fcast.point.toFixed(2) + '</div>' +
+          '<div style="font-size:1rem;font-weight:800;color:var(--good,#047857);">Pace $' + pace[Math.min(3, pace.length - 1)].point.toFixed(2) + '</div>' +
+          '<div style="font-size:.9rem;font-weight:700;color:var(--accent);">Forecast $' + q4Fcast.point.toFixed(2) + '</div>' +
           '<div style="font-size:.8125rem;color:var(--muted);">[$' + q4Fcast.lower.toFixed(2) + '–$' + q4Fcast.upper.toFixed(2) + ']</div>' +
         '</div>' +
         '<div style="text-align:center;padding:6px;border-radius:4px;background:var(--bg2);">' +
           '<div style="font-size:.8125rem;color:var(--muted);">+8 Qtrs</div>' +
-          '<div style="font-size:1rem;font-weight:800;color:var(--accent);">$' + lastFcast.point.toFixed(2) + '</div>' +
+          '<div style="font-size:1rem;font-weight:800;color:var(--good,#047857);">Pace $' + pace[pace.length - 1].point.toFixed(2) + '</div>' +
+          '<div style="font-size:.9rem;font-weight:700;color:var(--accent);">Forecast $' + lastFcast.point.toFixed(2) + '</div>' +
           '<div style="font-size:.8125rem;color:var(--muted);">[$' + lastFcast.lower.toFixed(2) + '–$' + lastFcast.upper.toFixed(2) + ']</div>' +
         '</div>' +
       '</div>' +
@@ -325,7 +384,7 @@
 
       // Disclaimer
       '<p style="font-size:.8125rem;color:var(--muted);margin:8px 0 0;line-height:1.4;">' +
-        'ARIMA(2,1,1) fitted on only ' + _history.length + ' quarters of national pricing, so this mostly extends the recent trend; it is not a forecast. ' +
+        'Both lines use only ' + _history.length + ' quarters of national pricing (Novogradac), so neither can see a turn coming; a straight line misses one, and this history holds only one. ' +
         'No interest-rate series predicted pricing over this period: see <a href="article-pricing.html#tceDrivers">what moves LIHTC pricing</a>. ' +
         'Actual pricing depends on investor appetite, CRA demand, credit supply, legislative changes, and macro conditions. ' +
         'Not investment advice — consult your syndicator or financial advisor.' +
@@ -349,6 +408,6 @@
     setTimeout(init, 900);
   }
 
-  global.EquityForecastPanel = { render: render };
+  global.EquityForecastPanel = { render: render, _pace: _pace, _score: _score, _paceCurve: _paceCurve };
 
 })(typeof window !== 'undefined' ? window : this);

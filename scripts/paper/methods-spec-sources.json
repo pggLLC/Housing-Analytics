@@ -311,9 +311,29 @@
           "file": "js/market-analysis-scoring.js",
           "function": "chfaQualifiedRenters",
           "sha": "48a933a180fdd8e7"
+        },
+        {
+          "file": "hub/tract-capture.js",
+          "function": "mixRate",
+          "sha": "cdc5f5615db9b72a"
+        },
+        {
+          "file": "hub/tract-capture.js",
+          "function": "mixOn",
+          "sha": "f1005e6c717046e5"
+        },
+        {
+          "file": "hub/tract-capture.js",
+          "function": "incomeRange",
+          "sha": "abeb785a4729dc96"
+        },
+        {
+          "file": "hub/market.js",
+          "function": "projectOf",
+          "sha": "b9e8b6aa3685551e"
         }
       ],
-      "reviewed": "2026-11-24"
+      "reviewed": "2026-12-27"
     },
     {
       "section": "m-need-demand",
@@ -358,6 +378,161 @@
         }
       ],
       "reviewed": "2026-12-05"
+    },
+    {
+      "section": "m-quick-cost",
+      "title": "Quick estimate starting cost (Deal calculator)",
+      "sources": [
+        {
+          "file": "hub/deal-quick.js",
+          "function": "startCost",
+          "sha": "5f41e6ebae6fb743"
+        },
+        {
+          "file": "hub/deal-quick.js",
+          "function": "costGrowth",
+          "sha": "d4db13faece69990"
+        },
+        {
+          "file": "js/deal-start-cost.js",
+          "function": "startCost",
+          "sha": "e401c6e46b6b1eac"
+        },
+        {
+          "file": "js/deal-calculator.js",
+          "function": "applyStartCost",
+          "sha": "c925ba4b2d448d20"
+        },
+        {
+          "file": "js/deal-calculator.js",
+          "function": "refreshStartCost",
+          "sha": "59bed14e29cb7f24"
+        },
+        {
+          "file": "js/deal-calculator.js",
+          "function": "setStartCostValues",
+          "sha": "c297051d3f6002ee"
+        },
+        {
+          "file": "js/deal-cost-basis.js",
+          "function": "exampleLines",
+          "sha": "bffdc286a9e71d85"
+        }
+      ],
+      "reviewed": "2026-12-28"
+    },
+    {
+      "section": "m-quick-fill",
+      "title": "Quick estimate gap suggestion (Deal calculator)",
+      "sources": [
+        {
+          "file": "hub/deal-quick.js",
+          "function": "fillPlan",
+          "sha": "065434d3664ae40e"
+        },
+        {
+          "file": "hub/deal-quick.js",
+          "function": "pilotAward",
+          "sha": "99bb72636e33b3b9"
+        },
+        {
+          "file": "hub/deal-quick.js",
+          "function": "p123Place",
+          "sha": "033c3133c560a76a"
+        },
+        {
+          "file": "hub/deal-quick.js",
+          "function": "softCap",
+          "sha": "f6bd8545f57937bd"
+        }
+      ],
+      "reviewed": "2026-12-28"
+    },
+    {
+      "section": "m-calc-fill",
+      "title": "Full calculator gap suggestion (Deal calculator)",
+      "sources": [
+        {
+          "file": "js/gap-fillers.js",
+          "function": "evaluate",
+          "sha": "73274b9778082727"
+        },
+        {
+          "file": "js/gap-fillers.js",
+          "function": "pilotAward",
+          "sha": "8c906f8e9fcef613"
+        },
+        {
+          "file": "js/gap-fillers.js",
+          "function": "p123Place",
+          "sha": "266c2df7c2660438"
+        },
+        {
+          "file": "js/gap-fillers.js",
+          "function": "midpoint",
+          "sha": "3f6fe613917340b4"
+        },
+        {
+          "file": "js/deal-calculator.js",
+          "function": "renderGapFillers",
+          "sha": "ae7d0306b506a9b8"
+        },
+        {
+          "file": "js/deal-calculator-share.js",
+          "function": "suggestedLines",
+          "sha": "0a1a9d51c58ca05d"
+        },
+        {
+          "file": "js/deal-calculator-share.js",
+          "function": "suggestedRows",
+          "sha": "f7d47ebf13b3418e"
+        },
+        {
+          "file": "js/deal-calculator-share.js",
+          "function": "reportSectionsFor",
+          "sha": "ad439d775810731a"
+        },
+        {
+          "file": "js/deal-calculator.js",
+          "function": "renderIfAwardedGap",
+          "sha": "a86f8aa36924e43e"
+        }
+      ],
+      "reviewed": "2026-12-28"
+    },
+    {
+      "section": "m-price-pace",
+      "title": "Tax credit price panel (Deal calculator)",
+      "sources": [
+        {
+          "file": "js/components/equity-forecast-panel.js",
+          "function": "_pace",
+          "sha": "7a15bb38a793ec04"
+        },
+        {
+          "file": "js/components/equity-forecast-panel.js",
+          "function": "_score",
+          "sha": "880f58d4fa91d6c5"
+        }
+      ],
+      "reviewed": "2026-12-27"
+    },
+    {
+      "section": "m-partnership-split",
+      "title": "Partnership split and exit (Deal calculator)",
+      "sources": [
+        {
+          "file": "js/deal-engine.js",
+          "function": "partnershipTerms",
+          "sha": "c4d678fccb8af5ef"
+        },
+        {
+          "file": "js/deal-engine.js",
+          "function": "capitalWaterfall",
+          "sha": "cea56de88b98974f"
+        }
+      ],
+      "reviewed": "2026-12-28"
     }
   ]
 }

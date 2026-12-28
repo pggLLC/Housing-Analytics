@@ -78,6 +78,7 @@ async function openPage(search, savedSubject) {
   openPages.push(dom);
   const w = dom.window;
   w.fetch = fileFetch;
+  w.__DealCalcStartTdc = 20000000; // recorded on the old start (js/deal-calculator.js recordedStartTdc)
   // Every page is a first visit: jsdom shares storage across instances of the
   // same origin, and the recipient of a share link has none of the sender's.
   try { w.localStorage.clear(); w.sessionStorage.clear(); } catch (_) { /* storage unavailable */ }

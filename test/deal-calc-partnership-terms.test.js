@@ -129,12 +129,24 @@ const result = (p) => p.w.__DealCalc.getResult();
     assert.deepEqual(p.errors, []);
   });
 
-  await test('a buyout needs a price, then the sponsor keeps the value after it', async () => {
+  await test('the default exit is a buyout at the investor\'s share of the value left; a typed price replaces it', async () => {
     const p = await dealPage();
-    setField(p, 'dc-wf-exit', 'buyout');
-    assert.equal(result(p).waterfall, null);
-    assert.equal(result(p).unavailable.waterfall, 'Enter the price the sponsor pays for the investor\'s interest.');
-    assert.match(text(p, 'dcPartnershipStructure'), /Unavailable: Enter the price the sponsor pays/);
+    // Stage 1 defaults (28 Dec 2026): buyout, sponsor 90% of the value left and of the yearly cash.
+    assert.equal(p.d.getElementById('dc-wf-exit').value, 'buyout');
+    assert.equal(p.d.getElementById('dc-wf-gp-residual').value, '90');
+    assert.equal(p.d.getElementById('dc-wf-lp-ops-share').value, '10');
+    const auto = result(p).waterfall;
+    assert(auto, 'a blank price still builds the split');
+    assert.equal(result(p).partnershipTerms.buyoutAuto, true);
+    const before = auto.tiers.filter((t) => /^[123]/.test(t.name)).reduce((a, t) => a + t.amount, 0);
+    const leftAuto = auto.grossProceeds - before;
+    assert(leftAuto > 0, 'non-vacuous: value is left after the loans and the fee');
+    assert(Math.abs(auto.lpTotal - leftAuto * 0.10) < 0.01, 'the investor gets 10% of the value left: ' + auto.lpTotal);
+    assert(Math.abs(auto.tiers.find((t) => /Value the sponsor keeps/.test(t.name)).amount - leftAuto * 0.90) < 0.01, 'the sponsor keeps 90%');
+    assert(auto.sponsorIrr > 0.05, 'the sponsor earns a return on its deferred fee: ' + auto.sponsorIrr);
+    assert.match(text(p, 'dcPartnershipStructure'), /sponsor buys the investor out/);
+    setField(p, 'dc-wf-buyout', '-5');
+    assert.equal(result(p).waterfall, null, 'a negative price is not replaced by the automatic one');
     setField(p, 'dc-wf-buyout', '50000');
     const r = result(p), wf = r.waterfall;
     const names = wf.tiers.map((t) => t.name);
@@ -178,15 +190,17 @@ const result = (p) => p.w.__DealCalc.getResult();
     }
     assert(fig.includes('Owns 99.99%') && fig.includes('Owns 0.01%'), 'ownership comes from the yearly cash share');
     const rows = [...p.d.querySelectorAll('#dcDealTerms tbody tr')].map((tr) => tr.querySelector('th').textContent);
-    assert.deepEqual(rows, ['Investor equity', 'Ownership and yearly cash split', 'Deferred developer fee', 'Hold period', 'Exit cap rate',
+    assert.deepEqual(rows, ['Investor equity', 'Ownership', 'Yearly cash split', 'Deferred developer fee', 'Hold period', 'Exit cap rate',
       'How the investor exits', 'Buyout price', 'Investor preferred return', 'Sponsor catch-up', 'Residual split']);
     const value = (label) => [...p.d.querySelectorAll('#dcDealTerms tbody tr')].find((tr) => tr.querySelector('th').textContent === label).children[1].textContent;
     assert.equal(value('Hold period'), r.exit.holdYears + ' years');
     assert.equal(value('Investor preferred return'), +(wf.prefRate * 100).toFixed(1) + '%');
     assert.equal(value('Residual split'), Math.round(wf.gpResidualPct * 100) + '% sponsor / ' + Math.round((1 - wf.gpResidualPct) * 100) + '% investor');
     assert.equal(p.d.getElementById('dcWaterfallDetails').open, true, 'the partnership panel opens without a click');
+    assert(text(p, 'dcPartnershipStructure').includes('10% investor, 90% sponsor'), 'the yearly cash line shows the cash split, not the ownership');
     setField(p, 'dc-wf-lp-ops-share', '99');
-    assert(text(p, 'dcPartnershipStructure').includes('Owns 99%'), 'the graphic follows the term');
+    assert(text(p, 'dcPartnershipStructure').includes('99% investor, 1% sponsor'), 'the graphic follows the term');
+    assert(text(p, 'dcPartnershipStructure').includes('Owns 99.99%'), 'ownership stays 99.99% whatever the cash split');
     assert.deepEqual(p.errors, []);
   });
 

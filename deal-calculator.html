@@ -155,6 +155,7 @@
   </script>
   <!-- Deferred: deal calculator (renders into #dealCalcMount) -->
   <script defer src="js/deal-cost-basis.js"></script>
+  <script defer src="js/deal-start-cost.js"></script>
   <script defer src="js/deal-operating-budget.js"></script>
   <script defer src="js/deal-lender-schedules.js"></script>
   <script defer src="js/deal-permanent-financing.js"></script>
@@ -162,6 +163,8 @@
   <script defer src="js/deal-engine.js"></script>
   <script defer src="js/components/deal-diagrams.js"></script>
   <script defer src="js/deal-lender-schedules-view.js"></script>
+  <script defer src="js/local-incentives-data.js"></script>
+  <script defer src="js/gap-fillers.js"></script>
   <!-- Dollar boxes (data-money) show commas; every read still gets the plain number (paul, 6 Dec 2026). -->
   <script defer src="js/money-input.js"></script>
   <script defer src="js/deal-calculator.js"></script>
@@ -602,15 +605,15 @@
                 <strong id="dc-wf-pref-label" style="color:var(--accent);">8.0</strong>%
               </label>
               <input id="dc-wf-pref" type="range" min="0" max="15" step="0.25" value="8.0" style="width:100%;">
-              <div style="font-size:.8125rem;color:var(--muted);margin-top:2px;">Annual pref accrues until paid. Typical LIHTC: 0% (yield is the credits) to 8% (workforce/mixed-income).</div>
+              <div style="font-size:.8125rem;color:var(--muted);margin-top:2px;">Used only when the investor exits by a sale. Annual pref accrues until paid. Typical LIHTC: 0% (yield is the credits) to 8% (workforce/mixed-income).</div>
             </div>
             <div>
               <label for="dc-wf-gp-residual" style="display:block;font-weight:600;margin-bottom:2px;">
                 GP residual split:
-                <strong id="dc-wf-gp-residual-label" style="color:var(--accent);">30</strong>%
+                <strong id="dc-wf-gp-residual-label" style="color:var(--accent);">90</strong>%
               </label>
-              <input id="dc-wf-gp-residual" type="range" min="0" max="100" step="5" value="30" style="width:100%;">
-              <div style="font-size:.8125rem;color:var(--muted);margin-top:2px;">GP share of residual after all priority tiers paid. LP gets the complement. Typical LIHTC: 20–50% to GP.</div>
+              <input id="dc-wf-gp-residual" type="range" min="0" max="100" step="5" value="90" style="width:100%;">
+              <div style="font-size:.8125rem;color:var(--muted);margin-top:2px;">Sponsor's share of the value left after the loans and the deferred fee; the investor gets the rest. Tax credit agreements typically give the sponsor 80–90% (<a href="https://www.taxcreditadvisor.com/articles/important-lihtc-partnership-agreement-features" target="_blank" rel="noopener">Tax Credit Advisor, 10 Jul 2024</a>).</div>
             </div>
             <div>
               <label for="dc-wf-catchup" style="display:block;font-weight:600;margin-bottom:2px;">
@@ -625,23 +628,23 @@
             </div>
             <div>
               <label for="dc-wf-lp-ops-share" style="display:block;font-weight:600;margin-bottom:2px;">Investor share of yearly cash (%)</label>
-              <input id="dc-wf-lp-ops-share" type="number" min="0" max="100" step="0.01" value="99.99"
+              <input id="dc-wf-lp-ops-share" type="number" min="0" max="100" step="0.01" value="10"
                      style="width:100%;padding:4px 6px;border:1px solid var(--border);border-radius:4px;background:var(--card);color:var(--text);">
-              <div style="font-size:.8125rem;color:var(--muted);margin-top:2px;">Cash left after loan payments and the deferred fee, split by ownership. Typical LIHTC: investor 99.99%, sponsor 0.01%.</div>
+              <div style="font-size:.8125rem;color:var(--muted);margin-top:2px;">Cash left after loan payments and the deferred fee. The investor owns 99.99% of the partnership for the credits, but agreements typically give the sponsor 80–90% of the cash (<a href="https://www.taxcreditadvisor.com/articles/important-lihtc-partnership-agreement-features" target="_blank" rel="noopener">Tax Credit Advisor, 10 Jul 2024</a>). Enter 99.99 to split by ownership instead.</div>
             </div>
             <div>
               <label for="dc-wf-exit" style="display:block;font-weight:600;margin-bottom:2px;">How the investor exits</label>
               <select id="dc-wf-exit" style="width:100%;padding:4px 6px;border:1px solid var(--border);border-radius:4px;background:var(--card);color:var(--text);">
-                <option value="sale" selected>Sale, split by the waterfall</option>
-                <option value="buyout">Sponsor buys the investor out</option>
+                <option value="buyout" selected>Sponsor buys the investor out</option>
+                <option value="sale">Sale, split by the waterfall</option>
               </select>
-              <div style="font-size:.8125rem;color:var(--muted);margin-top:2px;">Many agreements let the sponsor or a nonprofit buy the investor's interest after year 15 instead of selling.</div>
+              <div style="font-size:.8125rem;color:var(--muted);margin-top:2px;">Most investors leave after year 15, once the credits are safe from recapture, and the sponsor or a nonprofit buys their interest. A sale pays the investor its capital back and the preferred return first.</div>
             </div>
             <div>
               <label for="dc-wf-buyout" style="display:block;font-weight:600;margin-bottom:2px;">Buyout price paid to the investor ($)</label>
-              <input id="dc-wf-buyout" type="number" data-money min="0" step="1000" placeholder="needed for a buyout"
+              <input id="dc-wf-buyout" type="number" data-money min="0" step="1000" placeholder="blank: the investor's share of the value"
                      style="width:100%;padding:4px 6px;border:1px solid var(--border);border-radius:4px;background:var(--card);color:var(--text);">
-              <div style="font-size:.8125rem;color:var(--muted);margin-top:2px;">For the investor's interest, after the loans and the deferred fee. Under a <a href="https://www.law.cornell.edu/uscode/text/26/42" target="_blank" rel="noopener">§42(i)(7)</a> right of first refusal the property price can be as low as the debt plus the investor's exit taxes. Use the price your agreement sets.</div>
+              <div style="font-size:.8125rem;color:var(--muted);margin-top:2px;">For the investor's interest, after the loans and the deferred fee. Blank uses the investor's share of the value left (100% minus the sponsor's share above). Under a <a href="https://www.law.cornell.edu/uscode/text/26/42" target="_blank" rel="noopener">§42(i)(7)</a> right of first refusal the property price can be as low as the debt plus the investor's exit taxes. Use the price your agreement sets.</div>
             </div>
           </div>
           <div id="dcWaterfallTable" style="margin-top:.8rem;padding:.65rem .8rem;background:var(--card);border:1px solid var(--border);border-radius:6px;font-size:.84rem;color:var(--text);"></div>

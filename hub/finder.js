@@ -291,9 +291,12 @@
   }
 
   // Where each of the contract's project steps is done in the lab, or on the live site where the lab has no page yet.
+  function forSale() { return !!(global.LabStep && global.LabStep.product && global.LabStep.product() === 'for-sale'); }
   function stepHref(key, g) {
     var q = encodeURIComponent(g);
-    return { jurisdiction: '#/places', hsa: '#/place/' + q, market: '#/market?g=' + q, deal: '#/deal-calculator?g=' + q }[key] || null;
+    // Homes for sale open the for-sale tools, as the step bar above them does (rent or own walk, 28 Dec 2026).
+    var own = forSale();
+    return { jurisdiction: '#/places', hsa: '#/place/' + q, market: (own ? '#/for-sale?g=' : '#/market?g=') + q, deal: (own ? '#/sale-deal?g=' : '#/deal-calculator?g=') + q }[key] || null;
   }
   // A step as the contract recorded it: every figure it quotes, its date and its note, as the site's own page
   // lists them (js/workflow/recommendation-page.js renderProject). Its link opens the tool that saved it.
@@ -357,7 +360,53 @@
   }
   // The project in the shape the site's recommendation contract reads. Jurisdiction is the project's place.
   // Deal test is the saved Financials run: the Deal Engine's own result as saved, never worked out again.
-  // These pages save nothing for the housing needs assessment, market analysis or scenarios, so they stay unset.
+  // Market check is the saved market area's figures as the page showed them (its shown block, paul 27 Dec 2026, "build
+  // the handoff fixes"); with no Financials run, Deal test is a saved quick estimate, quoted as one. Nothing is worked
+  // out again. These pages save nothing for the housing needs assessment or scenarios, so they stay unset.
+  function pctOf(x) { return x == null || !isFinite(x) ? null : (Math.round(x * 1000) / 10).toFixed(1).replace(/\.0$/, '') + '%'; }
+  function latest(p, sid, kind) {
+    return (p.attachments || []).filter(function (a) { return a && a.scenarioId === sid && a.kind === kind && a.state !== 'replaced'; })[0] || null;
+  }
+  function marketRecord(p, sid) {
+    var a = sid ? latest(p, sid, 'market-snapshot') : null, snap = a && a.snapshot, sh = snap && snap.shown;
+    if (!a || a.state === 'stale' || !sh || !a.attachedAt) return null;
+    var mx = sh.mix, one = sh.oneLevel, homes = sh.project && sh.project.homes, n = function (x) { return Math.round(x).toLocaleString('en-US'); };
+    var range = function (r) { return r && r.length === 2 ? pctOf(r[0]) + ' to ' + pctOf(r[1]) : null; };
+    // A range spans two income counts, so it is quoted over both (Codex on HA #3510): HUD's count, then the Census's.
+    // Who was counted (Codex on HA #3510): an older-adult check counts householders 62+ in one- or two-person
+    // households, with any in-migration factor the reader set on top, so the quote says so.
+    var pop = snap.population || {}, older = pop.kind === 'older-adult', mig = older && pop.inMigrationPct > 0 ? pop.inMigrationPct : 0;
+    var hh = older ? 'renter households with a householder 62 or older, one or two people,' : 'renter households';
+    var over = function (hud, census, ranged, at) {
+      var base = n(hud) + ' ' + hh + ' who qualify ' + at + (mig ? ', counted with the ' + mig + '% in-migration factor the reader set (an analyst\u2019s factor; CHFA accepts one only when comparable projects show it)' : '');
+      return ranged && census != null ? base + ' by HUD CHAS 2019-2023, or ' + n(census) + ' by Census ACS 2020-2024 renter incomes' : base;
+    };
+    var out = { completedAt: a.attachedAt, savedForGeoid: snap.savedForGeoid || null, savedForName: snap.savedForName || null,
+      area: (snap.areaLabel || a.label) + ', ' + n(snap.tracts.length) + (snap.tracts.length === 1 ? ' tract' : ' tracts') };
+    if (mx && mx.capture != null) {
+      var levels = mx.levels.map(function (l) { return l.tier; });
+      out.captureRate = (range(mx.captureRange) || pctOf(mx.capture)) + ', ' + n(mx.homes) + ' homes over ' + over(mx.qualified, mx.censusQualified, !!range(mx.captureRange), 'at any of ' + levels.join(', ') + '% AMI');
+      out.chfaRate = range(mx.chfaRange) || pctOf(mx.chfa);
+      // A level with a measured zero (never a missing count) cannot fill its homes from this area: it is the tightest,
+      // as the Market check says (Codex on HA #3510).
+      var none = mx.levels.filter(function (l) { return l.qualified === 0 && l.homes > 0; }), noneHomes = none.reduce(function (t, l) { return t + l.homes; }, 0);
+      if (none.length) out.tightest = 'No renter household in the market area qualifies at ' + none.map(function (l) { return l.tier; }).join(', ') + '% AMI, so ' + n(noneHomes) + ' of the homes have no renters there to draw on';
+      else if (mx.tightest) out.tightest = mx.tightest.tier + '% AMI, CHFA rate ' + pctOf(mx.tightest.chfa);
+    } else if (one && one.qualified === 0 && homes > 0) {
+      out.captureRate = 'None: no ' + hh + ' in the market area qualify at ' + one.tier + '% AMI, so the ' + n(homes) + ' homes have no renters there to draw on';
+    } else if (one && one.capture != null) {
+      out.captureRate = (sh.incomeRange ? range(sh.incomeRange.capture) : pctOf(one.capture)) + ', ' + n(homes) + ' homes over ' + over(one.qualified, sh.incomeRange && sh.incomeRange.censusQualified, !!sh.incomeRange, 'at ' + one.tier + '% AMI');
+      out.chfaRate = sh.incomeRange ? range(sh.incomeRange.chfa) : pctOf(one.chfa);
+    } else return null;
+    out.counts = sh.counts && sh.counts.tests ? sh.counts.tests + '; renters ' + (sh.rentersAsOf || 'ACS 2020-2024') : null;
+    return out;
+  }
+  function quickRecord(p, sid) {
+    var a = sid ? latest(p, sid, 'quick-estimate') : null, snap = a && a.snapshot, o = snap && snap.outputs;
+    if (!a || a.state === 'stale' || !o || !a.attachedAt) return null;
+    return { completedAt: a.attachedAt, dealMode: 'rental', quick: true, savedForGeoid: snap.savedForGeoid || null, savedForName: snap.savedForName || null,
+      outputs: { gap: money(o.gap), annualCredits: money(o.annualCredits), firstMortgage: money(o.firstMortgage) } };
+  }
   function hubRecord(p, sid) {
     var run = sid ? runOf(p, sid) : null, why = run ? runProblem(p, run) : null;
     var res = run && !why && run.snapshot && run.snapshot.result;
@@ -366,7 +415,11 @@
       completedAt: run.attachedAt, dealMode: 'rental', savedForGeoid: p.jurisdiction.geoid, savedForName: p.jurisdiction.name,
       outputs: { gap: money(res.gap), annualCredits: money(res.annualCredits), firstMortgage: money(res.mortgage) }
     };
-    return { record: rec, run: run, why: why };
+    var qk = !rec.deal ? quickRecord(p, sid) : null;
+    if (qk) rec.deal = qk;
+    var mk = marketRecord(p, sid);
+    if (mk) rec.market = mk;
+    return { record: rec, run: run, why: why, quick: !!qk };
   }
   // A project opens on the scenario whose Financials run was saved last, or its first scenario when none has one.
   function defaultScenario(p) {
@@ -452,8 +505,8 @@
       '. Each figure is quoted as its tool saved it. Nothing is worked out again.</p>'
       : hub ? '<p class="note" id="rec-saved-from">Read from the project <a href="' + esc(projHref) + '">' + esc(hub.name) + '</a>' + (sel.scn ? ', ' + esc(sel.scn.name) : '') +
         ', built on these pages and ' + (temp ? 'kept for this visit only, because this browser is not storing data' : 'saved in this browser' + (hub.savedAt ? ' ' + esc(when(hub.savedAt)) : '')) +
-        '. ' + (sel.hub.record.deal ? 'The Deal test is quoted as Financials saved it. Nothing is worked out again. ' : '') +
-        'This page reads only what was saved. These pages save a project’s place and its Financials run, and nothing yet for the housing needs assessment, the market check or scenarios, so those three read as not run.</p>'
+        '. ' + (sel.hub.record.deal ? (sel.hub.quick ? 'The Deal test is the quick estimate as it was saved, not a full pro forma. ' : 'The Deal test is quoted as Financials saved it. ') + 'Nothing is worked out again. ' : '') +
+        'This page reads only what was saved. These pages save a project’s place, its market area with the Market check’s capture rates as shown, and a quick estimate or Financials run, and nothing yet for the housing needs assessment or scenarios, so those read as not run.</p>'
       : '';
     var other = saved && saved.elsewhere, there = other && other.geoid ? Pl.entryFor(other.geoid) : null;
     var otherName = there ? shortName(there.label) : other && other.name;
@@ -556,7 +609,8 @@
       // hand a council or funder, the funding deadlines, and who has been funded. The steps stay linked in the list above.
       T.next('What to do now', [{ href: '#/report?g=' + encodeURIComponent(g), label: 'Free report for ' + shortName(entry.label) }, { href: '#/projects?at=deadlines', label: 'Funding deadlines', secondary: true }, { href: '#/deals', label: 'Who got funded', secondary: true }]) +
       // To change an answer, the two steps it rests on, as before (nothing lost, Codex on HA #3497).
-      '<p class="note">To change the answer: <a href="#/market?g=' + esc(encodeURIComponent(g)) + '">Rental market check</a> · <a href="#/deal-calculator?g=' + esc(encodeURIComponent(g)) + '">Deal Calculator</a></p>';
+      (forSale() ? '<p class="note">To change the answer: <a href="#/for-sale?g=' + esc(encodeURIComponent(g)) + '">Buyer market check</a> · <a href="#/sale-deal?g=' + esc(encodeURIComponent(g)) + '">Quick for-sale estimate</a></p>'
+        : '<p class="note">To change the answer: <a href="#/market?g=' + esc(encodeURIComponent(g)) + '">Rental market check</a> · <a href="#/deal-calculator?g=' + esc(encodeURIComponent(g)) + '">Deal Calculator</a></p>');
   }
 
   Shell.views.finder = finder;

@@ -355,6 +355,10 @@
       lead += 'The funding gap is not available: ' + shown(o, 'fundingGap') + '.';
     }
     w.para(clean(lead), 10, 'normal', null, 0, 6);
+    // The gap-filler box's suggestions are named here and listed in the appendix, and are never counted above.
+    var ss = s.snapshot.suggestedSources, fits = ss && ss.rows ? ss.rows.filter(function (x) { return x.fit === 'yes'; }) : [];
+    if (fits.length) w.para(clean('Usual gap fillers that fit this deal, not counted in these figures: ' + fits.map(function (x) { return x.source; }).join('; ') +
+      '. Each is awarded in competition; "Gap if these come through" below shows the gap if they are, and the appendix lists them with the rule each one meets.'), 9, 'italic', [70, 70, 70], 0, 6);
     w.kv([
       ['Total development cost', shown(o, 'totalDevelopmentCost')],
       ['Homes', count(units)],
@@ -365,7 +369,9 @@
       ['First mortgage', shown(o, 'firstMortgage')],
       ['Deferred developer fee', shown(o, 'deferredDeveloperFee')],
       ['Funding gap', shown(o, 'fundingGap')]
-    ].concat(o.fundingGapCommittedOnly ? [['Funding gap, committed money only', o.fundingGapCommittedOnly.display]] : []).concat([
+    ].concat(o.fundingGapCommittedOnly ? [['Funding gap, committed money only', o.fundingGapCommittedOnly.display]] : [])
+      // The gap if the suggested sources that fit come through: beside the funding gap, never in it (paul 28 Dec 2026).
+      .concat(ss && num(ss.gapWithFits) && fits.length ? [['Gap if these come through (not counted)', Math.abs(ss.gapWithFits) < 1000 ? '$0' : ss.gapWithFits < 0 ? '$0 (' + money(-ss.gapWithFits) + ' to spare)' : money(ss.gapWithFits)]] : []).concat([
       ['Debt coverage, year 1', shown(o, 'dscr')],
       ['Break-even occupancy', shown(o, 'breakEvenOccupancy')],
       ['Net proceeds at sale, year ' + ((r.exit && r.exit.holdYears) || 15), shown(o, 'netExitProceeds')]

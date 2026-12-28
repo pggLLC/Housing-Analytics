@@ -523,7 +523,10 @@
       // Market Analysis saves the PMA score as pmaScore and its tier word as
       // pmaTier. This step once read score/label, which no page writes, so a
       // run analysis was quoted with no figures.
-      fields: [['pmaScore', 'PMA score'], ['pmaTier', 'Tier']] },
+      // The redesigned Market check saves its capture rates as shown (paul, 27 Dec 2026, "build the handoff fixes"):
+      // captureRate, chfaRate, tightest, area, counts, all as the page wrote them. Old saves still quote pmaScore/pmaTier.
+      fields: [['captureRate', 'Capture rate'], ['chfaRate', 'CHFA rate, comparable homes counted'], ['tightest', 'Tightest level'],
+        ['area', 'Market area'], ['counts', 'Renters counted on'], ['pmaScore', 'PMA score'], ['pmaTier', 'Tier']] },
     { key: 'scenario', label: 'Scenarios', href: 'hna-scenario-builder.html',
       fields: [['county', 'County']] },
     // Rental and ownership saves carry different fields, and each is quoted
@@ -636,6 +639,12 @@
       if (step.fieldsByMode) {
         record.mode = mode;
         if (mode) record.label = step.label + ' \u2014 ' + MODE_LABEL[mode];
+        // A quick estimate saved from the Deal calculator is quoted as one, never as a full pro forma.
+        if (mode && data.quick === true) {
+          record.label += ', quick estimate';
+          record.quick = true;
+          if (!note) note = 'A quick estimate from the Deal calculator, not a full pro forma. Open the full Deal Calculator for every line.';
+        }
       }
       if (note) record.note = note;
       if (stale) record.savedElsewhere = true;

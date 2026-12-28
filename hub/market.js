@@ -181,7 +181,35 @@
   // Member CHFA-format market study draft (coho-backend gated/developer-chfa-market-study.html). Linked, never copied.
   var CHFA_DRAFT = 'https://members.cohoanalytics.com/developer-chfa-market-study.html';
   var PEN_TIERS = [20, 30, 40, 45, 50, 55, 60, 70, 80], CAP_TIERS = [30, 40, 50, 60, 70, 80];
-  function capturePart(s, units, tier, noForm) {
+  // The project's mix (paul, 27 Dec 2026: "how does the capture rate compare for a mixed income project, these are
+  // different and so the simple capture rate stat is misleading"). The homes are spread over 30 to 60% AMI by default:
+  // mx=a.b.c.d is the homes at 30, 40, 50 and 60%; without it, the Deal calculator's starting spread (an even split,
+  // any rest at 60%). sp=one keeps every home at one level (t=), as the page did before; a link that names a level and
+  // no mix keeps its one level. In a mix the one-level scenario is every home at the mix's top level.
+  var MIX_TIERS = [30, 40, 50, 60];
+  function spreadOf(params) {
+    var sp = params.get('sp');
+    if (sp === 'one' || sp === 'mix') return sp;
+    return params.get('mx') ? 'mix' : params.get('t') ? 'one' : 'mix';
+  }
+  function projectOf(params) {
+    var units = Math.max(1, Math.min(1000, Math.round(+params.get('u')) || 60)), tier = CAP_TIERS.indexOf(+params.get('t')) > -1 ? +params.get('t') : 60;
+    if (spreadOf(params) !== 'mix' || params.get('pop') === 'older') return { units: units, tier: tier, mix: null };
+    var raw = String(params.get('mx') || '').split('.').map(function (n) { return Math.max(0, Math.min(1000, Math.round(+n) || 0)); }), mix = {}, n = 0, start = false;
+    // Capped at 1,000 homes in all, level by level from 30% AMI, so the mix and the one-level scenario count the same
+    // homes (Codex on HA #3504: 400.400.400.400 kept 1,600 in the mix beside 1,000 in the scenario).
+    if (raw.length === 4 && raw.some(function (x) { return x > 0; })) MIX_TIERS.forEach(function (t, i) { mix[t] = Math.min(raw[i], 1000 - n); n += mix[t]; });
+    else { var each = Math.floor(units / 4); MIX_TIERS.forEach(function (t) { mix[t] = each; }); mix[60] += units - each * 4; n = units; start = true; }
+    var top = 30; MIX_TIERS.forEach(function (t) { if (mix[t] > 0) top = t; });
+    return { units: Math.max(1, n), tier: top, mix: mix, start: start };
+  }
+  function mixLevels(mix) { return MIX_TIERS.filter(function (t) { return mix[t] > 0; }); }
+  function mixSpreadWords(mix) { var l = mixLevels(mix); return l.length > 1 ? l[0] + '–' + l[l.length - 1] + '% AMI' : l[0] + '% AMI'; }
+  function mixForm(mix, start) {
+    return MIX_TIERS.map(function (t) { return '<label>Homes at ' + t + '% AMI <input name="m' + t + '" type="number" min="0" max="1000" step="1" value="' + (mix[t] || 0) + '"></label>'; }).join('') +
+      '<p class="note mk-mix-note">' + num(MIX_TIERS.reduce(function (n, t) { return n + (mix[t] || 0); }, 0)) + ' homes in all.' + (start ? ' Starting spread, not yours: an even split over 30, 40, 50 and 60% AMI, as the Deal calculator starts.' : '') + '</p>';
+  }
+  function capturePart(s, units, tier, noForm, mix, start) {
     var E = global.PMAMarketScoring, V = global.LabViz;
     if (!E || !E.chfaQualifiedRenters) return { html: '<p class="note">The site\u2019s capture engine did not load.</p>' };
     var limits = {}; (s.d.chfa.counties || []).forEach(function (c) { limits[c.fips] = c; });
@@ -193,8 +221,11 @@
     var capture = q.value > 0 ? units / q.value : null;
     var pen = pool.value > 0 ? (existing + units) / pool.value : null;
     var p1 = function (x) { return (Math.round(x * 1000) / 10).toFixed(1).replace(/\.0$/, '') + '%'; };
-    var form = noForm ? '' : '<form class="capture-form" data-capture="' + esc(s.entry.geoid) + '"><label>Homes in the project <input name="u" type="number" min="1" max="1000" step="1" value="' + units + '"></label>' +
-      '<label>Rent and income level <select name="t">' + CAP_TIERS.map(function (t) { return '<option value="' + t + '"' + (t === tier ? ' selected' : '') + '>' + t + '% AMI</option>'; }).join('') + '</select></label></form>';
+    var form = noForm ? '' : '<form class="capture-form" data-capture="' + esc(s.entry.geoid) + '">' +
+      '<label>How the homes are spread <select name="sp"><option value="mix"' + (mix ? ' selected' : '') + '>Across AMI levels (a mix)</option><option value="one"' + (mix ? '' : ' selected') + '>All at one level</option></select></label>' +
+      (mix ? mixForm(mix, start) : '<label>Homes in the project <input name="u" type="number" min="1" max="1000" step="1" value="' + units + '"></label>' +
+      '<label>Rent and income level <select name="t">' + CAP_TIERS.map(function (t) { return '<option value="' + t + '"' + (t === tier ? ' selected' : '') + '>' + t + '% AMI</option>'; }).join('') + '</select></label>') + '</form>' +
+      (mix ? '<p class="note">The county-wide rate below puts all ' + num(units) + ' homes at ' + tier + '% AMI, the mix’s top level. The market area at the top reads the mix level by level.</p>' : '');
     if (capture == null) return { html: form + '<p class="callout">No capture rate: ' + esc(q.reason || 'no renter household in ' + s.countyName + ' qualifies for a ' + tier + '% AMI home under CHFA\u2019s rules') + '.</p>', capture: null, reason: q.reason || null };
     var meter = function (label, v, note) {
       var w = Math.min(v / 1.2, 1) * 100, lw = line / 1.2 * 100;
@@ -230,10 +261,21 @@
   document.addEventListener('change', function (ev) {
     var form = ev.target.form;
     if (!form || !form.dataset || !form.dataset.capture) return;
-    var u = Math.max(1, Math.min(1000, Math.round(+form.u.value) || 60));
     // The site, market area and project picked below stay in the address.
-    var keep = new URLSearchParams((location.hash.split('?')[1]) || '');
-    keep.set('g', form.dataset.capture); keep.set('u', u); keep.set('t', form.t.value);
+    var keep = new URLSearchParams((location.hash.split('?')[1]) || ''), sp = form.sp ? form.sp.value : 'one';
+    keep.set('g', form.dataset.capture); keep.set('sp', sp);
+    if (sp === 'mix' && form.m30) {
+      // A mix as typed; the homes in all follow it, and the one-level scenario sits at its top level.
+      var left = 1000, mx = MIX_TIERS.map(function (t) { var n = Math.min(left, Math.max(0, Math.round(+form['m' + t].value) || 0)); left -= n; return n; });
+      if (mx.some(function (x) { return x > 0; })) { keep.set('mx', mx.join('.')); keep.set('u', Math.max(1, Math.min(1000, mx.reduce(function (a, x) { return a + x; }, 0)))); }
+      else keep.delete('mx');
+    } else if (sp === 'mix') {
+      keep.delete('mx'); // from one level to a mix: the starting spread of the same homes
+    } else {
+      keep.delete('mx');
+      if (form.u) keep.set('u', Math.max(1, Math.min(1000, Math.round(+form.u.value) || 60)));
+      keep.set('t', form.t ? form.t.value : (keep.get('t') || 60));
+    }
     history.replaceState(null, '', '#/market?' + keep.toString());
     Shell.render();
   });
@@ -243,11 +285,24 @@
   // reads it, starts its mix from it and says so, with a way back to its own starting mix. The record is rewritten only
   // when the homes or the level change, so a mix set aside in the calculator stays set aside.
   var MARKET_KEY = 'coho-market-scenario-v1';
-  function keepScenario(g, u, t) {
+  // A mix goes across too (paul, 27 Dec 2026, "build the handoff fixes"): mx holds the homes at each of 30-60% AMI,
+  // u their total and t the top level, so a calculator that reads only u and t still gets the same homes.
+  // The starting spread on show: an earlier one-level scenario for this place no longer stands, so the calculator
+  // opens on its own start, which is the same spread.
+  function dropScenario(g) {
     try {
       var o = JSON.parse(global.sessionStorage.getItem(MARKET_KEY) || 'null');
-      if (o && o.g === g && +o.u === u && +o.t === t) return;
-      global.sessionStorage.setItem(MARKET_KEY, JSON.stringify({ v: 1, g: g, u: u, t: t, at: Date.now() }));
+      if (o && o.g === g) global.sessionStorage.removeItem(MARKET_KEY);
+    } catch (e) { /* storage off */ }
+  }
+  function keepScenario(g, u, t, mix) {
+    try {
+      var mx = mix ? JSON.stringify(mix) : null;
+      var o = JSON.parse(global.sessionStorage.getItem(MARKET_KEY) || 'null');
+      if (o && o.g === g && +o.u === u && +o.t === t && (o.mx ? JSON.stringify(o.mx) : null) === mx) return;
+      var keep = { v: 1, g: g, u: u, t: t, at: Date.now() };
+      if (mix) keep.mx = mix;
+      global.sessionStorage.setItem(MARKET_KEY, JSON.stringify(keep));
     } catch (e) { /* storage off: the calculator opens on its starting mix, as before */ }
   }
   function market(params) {
@@ -270,9 +325,13 @@
     var b60 = s.place ? s.place.bands[3] : null;
     var vac = metric(s.c, 'active_market_vacancy_rate_pct');
     var rent = rentPart(s), supply = supplyPart(s);
-    var units = Math.max(1, Math.min(1000, Math.round(+params.get('u')) || 60)), tier = CAP_TIERS.indexOf(+params.get('t')) > -1 ? +params.get('t') : 60;
-    var cap = capturePart(s, units, tier);
-    if (params.get('u') || params.get('t')) keepScenario(g, units, tier);
+    var pj = projectOf(params), units = pj.units, tier = pj.tier, mix = pj.mix;
+    var cap = capturePart(s, units, tier, false, mix, pj.start);
+    // The Deal calculator takes what the visitor set: one level (u, t) or a mix (mx). The starting spread is not kept,
+    // since the calculator starts on the same even split.
+    if (!mix && (params.get('u') || params.get('t'))) keepScenario(g, units, tier, null);
+    else if (mix && (!pj.start || units !== 60)) keepScenario(g, units, tier, mix);
+    else if (mix) dropScenario(g);
     // With a site, the page answers for the site's market area first: the census tracts suggested round it (or as
     // set on the map), counted by the same engine in site/tract-capture.js. Town and county figures follow.
     var site = shownSite(params), lead = !!(site && global.LabTractCapture), centre = !!(site && site.centre);
@@ -294,7 +353,7 @@
       answer: (centre ? 'This checks the market around the center of ' + esc(s.entry.label) + ' (no site picked). Place your site below for an area round it. <a href="#/market?pick=1">Change area</a>' + '<br>' + esc(siteWhere(site, s, county)) + centreTag()
         : 'This checks the market around the site you picked, ' + esc(siteTitle(site)) + '. <a href="#/market?pick=1">Change area</a>' + '<br>' + esc(siteWhere(site, s, county)) + siteTag(params, site)),
       meta: '<span class="scope-tag">Free screen, not a market study</span> <span data-mk-area-scope>' + esc(areaScope(null, centre)) + '</span> ' + (centre ? 'County figures follow for comparison.' : 'Town and county figures follow for comparison.'),
-      aside: siteFacts(site, units, tier, cap, county, popOf(params) === 'older') +
+      aside: siteFacts(site, units, tier, cap, county, popOf(params) === 'older', mix) +
         '<div class="actions mk-lead-actions"><a class="button-link" href="' + esc(maHref) + '" rel="noopener">' + (centre ? 'Full market study for ' + esc(s.entry.label) + ' ↗' : 'Full market study for this site ↗') + '</a>' +
         (centre ? '<a class="button-link secondary" href="#mk-use">Place your site</a></div>' : '<a class="button-link secondary" href="' + esc(useHere(params)) + '">Use this site in a project</a></div>') +
         (popOf(params) === 'older' ? '<p class="note">The full market study counts family renters for now; the older-adult count is on this page.</p>' : '')
@@ -732,8 +791,13 @@
   function shownSite(params) { return siteOf(params) || centreOf(params.get('g')); }
   // The market area a project saves: the tracts round the shown site (the town center included, Codex on HA #3344:
   // "Use these tracts" saved the whole county), a radius only round a real site. The saved site stays siteOf().
+  // With no choice in the address, the area the page's capture rate is on (the suggested tracts, or the ones picked
+  // or drawn), with or without a site (paul, 27 Dec 2026, "build the handoff fixes": the county and a 5-mile circle
+  // were the defaults, so a project saved other tracts than the page had counted). The circles and the county stay.
   function areaRadius(params, site, areaSite) {
-    return params.get('r') === 't' && areaSite ? radiusOf(params, areaSite) : radiusOf(params, site);
+    var r = params.get('r');
+    if ((r === 't' || r == null || r === '') && areaSite && global.LabTractCapture) return 't';
+    return r === 't' && areaSite ? radiusOf(params, areaSite) : radiusOf(params, site);
   }
   // The site's own county ({ fips, name }), or the page's county when there is no site or the address names none.
   function siteCounty(params, s) {
@@ -826,20 +890,26 @@
   }
   // The project form further down, with everything in the address kept (the market area as set on the map too).
   function useHere(params) { var q = new URLSearchParams(params); q.set('at', 'mk-use'); return '#/market?' + q.toString(); }
-  function siteFacts(site, units, tier, cap, county, older) {
+  function siteFacts(site, units, tier, cap, county, older, mix) {
     var key = global.LabTractCapture.keyOf(site);
     var li = function (k, label, source) {
       // A rate tile carries a bar, 0 to 100%, with CHFA's 85% line on penetration (redesign, 22 Dec 2026): the phone's
       // first picture on this page. Filled with the figure (fillSiteFacts).
-      var bar = k === 'capture' || k === 'pen' ? '<span class="fact-bar" aria-hidden="true" data-mk-bar="' + k + '"><i></i>' + (k === 'pen' ? '<u style="left:85%"></u>' : '') + '</span>' : '';
+      // The capture bar also carries a lighter band for the range when two income counts disagree (fillSiteFacts).
+      var bar = k === 'capture' || k === 'pen' ? '<span class="fact-bar" aria-hidden="true" data-mk-bar="' + k + '"><i></i>' + (k === 'capture' ? '<b hidden></b>' : '') + (k === 'pen' ? '<u style="left:85%"></u>' : '') + '</span>' : '';
       return '<li><span class="fact-value" data-mk-area="' + k + '">…</span>' + bar + '<span class="fact-label" data-mk-area-label="' + k + '">' + esc(label) + '</span><span class="fact-source" data-mk-area-src="' + k + '">' + esc(source) + '</span></li>';
     };
-    return '<ul class="fact-strip mk-site-facts" data-mk-area-for="' + esc(key) + '" data-units="' + units + '" data-tier="' + tier + '"' +
+    var spread = mix ? mixSpreadWords(mix) : null;
+    return '<ul class="fact-strip mk-site-facts" data-mk-area-for="' + esc(key) + '" data-units="' + units + '" data-tier="' + tier + '"' + (mix ? ' data-mix="' + esc(spread) + '"' : '') +
       ' data-county-cap="' + esc(cap.capture != null ? shareCounty(cap.capture) : '') + '" data-county="' + esc(county.name) + '">' +
-      li('qualified', (older ? 'Older-adult renter households (62+) who qualify' : 'Renter households who qualify') + ' for a ' + tier + '% AMI home, market area', older ? 'HUD CHAS, Census ACS PUMS, CHFA older-adult rules' : 'Census ACS 2020–2024, CHFA rules') +
-      li('capture', 'Capture rate, ' + num(units) + (older ? ' older-adult' : '') + ' homes at ' + tier + '% AMI', 'COHO capture engine') +
+      li('qualified', mix ? 'Renter households who qualify at any of ' + spread + ', market area' : (older ? 'Older-adult renter households (62+) who qualify' : 'Renter households who qualify') + ' for a ' + tier + '% AMI home, market area', older ? 'HUD CHAS, Census ACS PUMS, CHFA older-adult rules' : 'Census ACS 2020–2024, CHFA rules') +
+      li('capture', mix ? 'Capture rate, ' + num(units) + ' homes spread over ' + spread : 'Capture rate, ' + num(units) + (older ? ' older-adult' : '') + ' homes at ' + tier + '% AMI', 'COHO capture engine') +
       li('existing', 'Tax credit homes in the market area', 'HUD tax credit property list') +
       li('pen', older ? 'Penetration: shown for family projects only' : 'Penetration, all tax credit homes (CHFA line: 85%)', 'COHO capture engine') + '</ul>' +
+      // The mix level by level, each level's homes over the renters who qualify at it (paul, 27 Dec 2026); filled by fillSiteFacts.
+      (mix ? '<div class="mk-mix" data-mk-mix hidden></div>' : '') +
+      // Why the rate is a range, when HUD's and the Census's income counts disagree (paul, 27 Dec 2026); filled by fillSiteFacts.
+      '<p class="note mk-range-why" data-mk-range-why hidden></p>' +
       // Need-vs-market audit F17 (paul card 20 Dec 2026): what the rate leaves out, and that it is not the place's need.
       '<p class="note mk-not-counted">Not in this rate: in-commuters (the readings below add a quarter), renters priced out of nearby towns, and growth after 2026; CHFA counts those only where comparable properties show them. This is demand for one project today, not the place\u2019s 10-year housing need.</p>';
   }
@@ -856,39 +926,76 @@
     if (!site || TC.keyOf(site) !== ul.getAttribute('data-mk-area-for')) return;
     var now = TC.now(site);
     if (!now) return;
-    var m = now.m, set = function (k, v, label) {
+    var m = now.m, rg = m && m.capture != null ? now.range : null, mx = ul.getAttribute('data-mix') ? now.mix : null, set = function (k, v, label) {
       var e = ul.querySelector('[data-mk-area="' + k + '"]'); if (e) e.textContent = v;
       var l = label && ul.querySelector('[data-mk-area-label="' + k + '"]'); if (l) l.textContent = label;
     };
     var cc = ul.getAttribute('data-county-cap'), tier = ul.getAttribute('data-tier'), units = +ul.getAttribute('data-units');
-    set('qualified', m ? num(m.qualified) : '—');
+    var mq = mx && mx.capRange && mx.census ? num(Math.min(mx.q, mx.census.q)) + '–' + num(Math.max(mx.q, mx.census.q)) : mx ? num(mx.q) : null;
+    set('qualified', mx ? mq : m ? (rg ? num(Math.min(rg.hud.q, rg.census.q)) + '–' + num(Math.max(rg.hud.q, rg.census.q)) : num(m.qualified)) : '—');
     // Renters are counted as of 2026 when the estimate loaded (site/tract-capture.js), so the source says so.
     var src = ul.querySelector('[data-mk-area-src="qualified"]');
     if (src) src.textContent = now.older ? 'HUD CHAS, Census ACS PUMS, CHFA older-adult rules' + (now.est26 ? ', grown to 2026 (estimate)' : '')
-      : now.est26 ? 'Census ACS 2020–2024 grown to 2026 (estimate), CHFA rules' : 'Census ACS 2020–2024, CHFA rules';
+      : ((mx ? mx.capRange : rg) ? 'HUD CHAS 2019–2023 and Census renter incomes; ' : '') + (now.est26 ? 'Census ACS 2020–2024 grown to 2026 (estimate), CHFA rules' : 'Census ACS 2020–2024, CHFA rules');
     // Need-vs-market audit F17 (paul card 20 Dec 2026): the all-levels rate beside the one-level rate, on the first screen.
     // Codex on HA #3443: the CHFA all-levels rate is a different count (adds the comparable homes, counts renters at
     // every level up to the top one), so it is named as CHFA's and given its own homes and renters, never as a lower
     // rate for the same renters.
     var all = now.all ? 'CHFA’s all-levels rate: ' + shareBox(now.all.rate) + ', ' + num(now.all.homes) + ' homes (this project plus ' +
       num(now.all.existing) + ' comparable) over ' + num(now.all.qualified) + ' renters who qualify at any level to ' + now.all.top + '% AMI' : null;
-    set('capture', m && m.capture != null ? shareBox(m.capture) : '—', 'Capture rate, ' + num(units) + ' homes over renters who qualify at ' + tier + '% AMI' +
+    var spread = ul.getAttribute('data-mix'), one = rg ? shareBox(rg.capLo) + '–' + shareBox(rg.capHi) : m && m.capture != null ? shareBox(m.capture) : 'no capture rate (no renter household qualifies at that level)';
+    if (mx) set('capture', mx.capRange ? shareBox(mx.capRange[0]) + '–' + shareBox(mx.capRange[1]) : shareBox(mx.capture), 'Capture rate, ' + num(units) + ' homes over renters who qualify at any of ' + spread +
+      (mx.capRange ? ', by HUD’s and the Census’s income counts' : '') + '. If all ' + num(units) + ' were at ' + tier + '% AMI: ' + one);
+    else set('capture', m && m.capture != null ? (rg ? shareBox(rg.capLo) + '–' + shareBox(rg.capHi) : shareBox(m.capture)) : '—', 'Capture rate, ' + num(units) + ' homes over renters who qualify at ' + tier + '% AMI' + (rg ? ', by the Census’s and HUD’s income counts' : '') +
       (cc ? ' (' + ul.getAttribute('data-county') + ': ' + cc + ')' : '') + (all ? '. ' + all : ''));
     set('existing', m ? num(m.existing) : '—', 'Tax credit homes in the market area' + (m ? ', ' + num(m.projects) + (m.projects === 1 ? ' property' : ' properties') : ''));
     set('pen', m && m.pen != null ? shareBox(m.pen) : '—');
-    [['capture', m && m.capture], ['pen', m && m.pen]].forEach(function (b) {
+    var pct = function (x) { return x != null && isFinite(x) ? Math.max(0, Math.min(100, x * 100)) : 0; };
+    var capLo = mx ? (mx.capRange ? mx.capRange[0] : mx.capture) : rg ? rg.capLo : m && m.capture, capBand = mx ? mx.capRange : rg ? [rg.capLo, rg.capHi] : null;
+    [['capture', capLo], ['pen', m && m.pen]].forEach(function (b) {
       var e = ul.querySelector('[data-mk-bar="' + b[0] + '"] i');
-      if (e) e.style.width = b[1] != null && isFinite(b[1]) ? Math.max(0, Math.min(100, b[1] * 100)).toFixed(1) + '%' : '0';
+      if (e) e.style.width = b[1] != null && isFinite(b[1]) ? pct(b[1]).toFixed(1) + '%' : '0';
     });
+    var band = ul.querySelector('[data-mk-bar="capture"] b');
+    if (band) { band.hidden = !capBand; if (capBand) { band.style.left = pct(capBand[0]).toFixed(1) + '%'; band.style.width = Math.max(0, pct(capBand[1]) - pct(capBand[0])).toFixed(1) + '%'; } }
+    // The mix level by level: each level's homes over the renters who qualify at that level (HUD's count; a range where
+    // the Census's count is more than 10 points away).
+    var mixEl = document.querySelector('[data-mk-mix]');
+    if (mixEl) {
+      mixEl.hidden = !mx;
+      mixEl.innerHTML = mx ? '<p class="mk-mix-h">Capture rate at each level</p><ul class="mk-mix-rows">' + mx.rows.map(function (r) {
+        var lo = r.capRange ? r.capRange[0] : r.capture, hi = r.capRange ? r.capRange[1] : null;
+        return '<li><span class="mk-mix-lv">' + r.tier + '% AMI</span><span class="fact-bar" aria-hidden="true"><i style="width:' + pct(lo).toFixed(1) + '%"></i>' + (hi != null ? '<b style="left:' + pct(lo).toFixed(1) + '%;width:' + Math.max(0, pct(hi) - pct(lo)).toFixed(1) + '%"></b>' : '') + '</span>' +
+          '<span class="mk-mix-v">' + (hi != null ? shareBox(lo) + '–' + shareBox(hi) : r.capture != null ? shareBox(r.capture) : '—') + '</span><span class="mk-mix-n">' + num(r.homes) + (r.homes === 1 ? ' home' : ' homes') + ' ÷ ' + (r.q != null ? num(r.q) : '—') + ' who qualify</span></li>';
+      }).join('') + (mx.commuters && mx.commuters.capture != null ? '<li class="mk-mix-ic"><span class="mk-mix-lv">With in-commuters</span><span class="fact-bar" aria-hidden="true"><i style="width:' + pct(mx.commuters.capture).toFixed(1) + '%"></i></span><span class="mk-mix-v">' + shareBox(mx.commuters.capture) + '</span><span class="mk-mix-n">' + num(units) + ' homes ÷ (' + num(mx.q) + ' + ' + num(mx.commuters.households) + ' workers’ households who could move in)</span></li>' : '') +
+        '</ul><p class="fact-source">' + (mx.commuters && mx.commuters.capture != null ? 'With in-commuters: a quarter of those who work in the market area and live 15+ miles away or in another state, as households at these pay levels (LEHD LODES 2024)' + (mx.commuters.partial ? ', counted only to ' + mx.commuters.edge + '% AMI, since the pay data cannot split the band above it' : '') + '; tenure unknown, and CHFA counts them only where comparable properties show them. ' : '') + 'That level’s homes over the renter households in the market area who qualify at it. HUD CHAS 2019–2023' + (mx.ranged ? ' and Census renter incomes' : '') + ', CHFA 2026 limits, COHO capture engine.</p>' : '';
+    }
+    var why = document.querySelector('[data-mk-range-why]'), whyText = mx && mx.why ? mx.why : rg ? rg.why : '';
+    if (why) { why.hidden = !whyText; why.textContent = whyText; }
     var sc = document.querySelector('[data-mk-area-scope]'); if (sc) sc.textContent = areaScope(now, !!site.centre);
     var ld = document.querySelector('[data-mk-lead]'), ls = document.querySelector('[data-mk-lead-src]');
     // The headline follows the market area as it is now, also when it has no rate (Codex on HA #3463: an area with no
     // qualifying renters, or with every tract taken out, kept the last area's figure).
     if (ld) {
       var areaWords = (now.label || 'the market area') + ', ' + num(now.tracts || 0) + (now.tracts === 1 ? ' census tract' : ' census tracts');
-      if (m && m.capture != null) {
-        ld.innerHTML = esc(num(units)) + ' homes would need <em>' + esc(shareCounty(m.capture)) + '</em> of the ' + esc(num(m.qualified)) + ' renter households who qualify for a ' + esc(tier) + '% AMI home.';
-        if (ls) ls.textContent = 'Capture rate at ' + tier + '% AMI across ' + areaWords + '. COHO capture engine, Census ACS 2020–2024' + (now.est26 ? ' grown to 2026' : '') + ', CHFA rules.';
+      if (mx) {
+        // A mix leads with its own rate, then its tightest level, then every home at the top level as one scenario.
+        // A level whose count is a measured zero cannot fill its homes from this area: it is named first, as the tightest
+        // (Codex on HA #3504); a count that is missing (null) is left out, never read as zero.
+        var tight = mx.rows.filter(function (r) { return r.capture != null; }).sort(function (x, y) { return y.capture - x.capture; })[0];
+        var none = mx.rows.filter(function (r) { return r.q === 0 && r.homes > 0; }), noneHomes = none.reduce(function (n, r) { return n + r.homes; }, 0);
+        var noneLv = none.map(function (r) { return r.tier + '%'; }), noneWords = noneLv.length > 1 ? noneLv.slice(0, -1).join(', ') + ' and ' + noneLv[noneLv.length - 1] : noneLv[0];
+        ld.innerHTML = esc(num(units)) + ' homes spread over ' + esc(spread) + ' would need <em>' + esc(mx.capRange ? shareCounty(mx.capRange[0]) + ' to ' + shareCounty(mx.capRange[1]) : shareCounty(mx.capture)) + '</em> of the ' + esc(mq) + ' renter households who qualify at any of those levels' +
+          (none.length ? '; no renter household in the market area qualifies at ' + esc(noneWords) + ' AMI, so ' + esc(num(noneHomes)) + ' of the homes have no renters there to draw on'
+            : tight && mx.rows.length > 1 ? '; the tightest level, ' + esc(tight.tier) + '% AMI, would need ' + esc(shareCounty(tight.capture)) : '') + '. All ' + esc(num(units)) + ' at ' + esc(tier) + '% AMI ' + (m && m.capture != null ? 'would need ' + esc(rg ? shareCounty(rg.capLo) + ' to ' + shareCounty(rg.capHi) : shareCounty(m.capture))
+            : 'would have no capture rate: no renter household in the market area qualifies at that level') + '.';
+        if (ls) ls.textContent = 'Capture rate for the mix (' + mx.rows.map(function (r) { return num(r.homes) + ' at ' + r.tier + '%'; }).join(', ') + ' AMI) across ' + areaWords + '. COHO capture engine, HUD CHAS 2019–2023' + (mx.ranged || rg ? ' and Census renter incomes' : '') + ', Census ACS 2020–2024' + (now.est26 ? ' grown to 2026' : '') + ', CHFA rules.';
+      } else if (m && m.capture != null) {
+        // Two income counts that disagree by more than 10 points: the headline is the range, with each count named.
+        ld.innerHTML = rg ? esc(num(units)) + ' homes would need <em>' + esc(shareCounty(rg.capLo)) + ' to ' + esc(shareCounty(rg.capHi)) + '</em> of the renter households who qualify for a ' + esc(tier) + '% AMI home: ' +
+            esc(num(rg.census.q)) + ' by the Census’s count of renter incomes, ' + esc(num(rg.hud.q)) + ' by HUD’s.'
+          : esc(num(units)) + ' homes would need <em>' + esc(shareCounty(m.capture)) + '</em> of the ' + esc(num(m.qualified)) + ' renter households who qualify for a ' + esc(tier) + '% AMI home.';
+        if (ls) ls.textContent = 'Capture rate at ' + tier + '% AMI across ' + areaWords + '. COHO capture engine, ' + (rg ? 'HUD CHAS 2019–2023 and Census renter incomes, ' : '') + 'Census ACS 2020–2024' + (now.est26 ? ' grown to 2026' : '') + ', CHFA rules.';
       } else {
         // An unmeasured count (the older-adult file still loading or failed) keeps its own reason, as the market area
         // section does (site/tract-capture.js drawHead); "no household qualifies" is only for a measured zero (Codex on HA #3463).
@@ -913,9 +1020,9 @@
     if (!site) return head + '<p>Place a site and COHO suggests the census tracts for its market area, says why for each, and shows how the capture rate moves as you add or drop them.</p>' +
       (global.LabPickSite ? '<div class="actions mk-pick"><button type="button" class="button-link" data-mk-pick="locate">Use my location</button>' +
         '<button type="button" class="button-link secondary" data-mk-pick="map">Pick on the map</button></div>' : '<p><a href="#mk-use">Place the site below</a>.</p>');
-    var units = Math.max(1, Math.min(1000, Math.round(+params.get('u')) || 60)), tier = CAP_TIERS.indexOf(+params.get('t')) > -1 ? +params.get('t') : 60;
-    return head + '<p>Whole census tracts round ' + (site.centre ? 'the center of ' + esc(s.entry.label) + ' (no site picked; distances are from the town’s center)' : esc(site.label)) + ', each with the reason it is in or out. Tap a tract to see what it does to the capture rate; the project is ' + num(units) + ' homes at ' + tier + '% AMI, as set under Capture rate.</p>' +
-      TC.section({ s: s, site: site, units: units, tier: tier, edited: TC.parseList(params.get('tr')), ta: params.get('ta'), pop: popOf(params), mig: popOf(params) === 'older' ? Math.max(0, Math.min(50, Math.round(+params.get('im')) || 0)) : 0 });
+    var pj = projectOf(params), units = pj.units, tier = pj.tier, mix = pj.mix;
+    return head + '<p>Whole census tracts round ' + (site.centre ? 'the center of ' + esc(s.entry.label) + ' (no site picked; distances are from the town’s center)' : esc(site.label)) + ', each with the reason it is in or out. Tap a tract to see what it does to the capture rate; the project is ' + num(units) + ' homes ' + (mix ? 'spread ' + mixLevels(mix).map(function (t) { return num(mix[t]) + ' at ' + t + '%'; }).join(', ') + ' AMI' : 'at ' + tier + '% AMI') + ', as set under Capture rate.</p>' +
+      TC.section({ s: s, site: site, units: units, tier: tier, mix: mix, edited: TC.parseList(params.get('tr')), ta: params.get('ta'), pop: popOf(params), mig: popOf(params) === 'older' ? Math.max(0, Math.min(50, Math.round(+params.get('im')) || 0)) : 0 });
   }
   // The site box: an address (US Census Geocoder, then OpenStreetMap), where you are, or a tap on a map. start: the
   // Market check's first screen, where it is the first way in rather than an option under a place.
@@ -981,7 +1088,7 @@
       '<label><input type="radio" name="target" required value="new"' + (picked ? '' : ' checked') + '> <span>A new project' +
       ' <span class="note" style="display:block">Place: ' + esc(here) + '</span></span></label>' +
       '<label class="mk-new-name" style="flex-direction:column;align-items:stretch;gap:.25rem">Name of the new project <input type="text" name="newName" maxlength="80" value="' + esc(suggest) + '"></label></fieldset>' +
-      '<p class="note">What is stored: ' + (site ? 'the site’s address and coordinates, and ' : '') + 'the list of census tracts in the market area. No figures are copied. A new project, or one with no place yet, takes ' + esc(here) + ' as its place.</p>' +
+      '<p class="note">What is stored: ' + (site ? 'the site’s address and coordinates, and ' : '') + 'the list of census tracts in the market area, and for the area picked above, the homes and AMI levels you set and the capture rates as shown here. A new project, or one with no place yet, takes ' + esc(here) + ' as its place.</p>' +
       '<button type="submit"' + (area && (area.tracts.length || area.pending) ? '' : ' disabled') + '>Save to a project</button></form>';
     return head + '<p>Place the site and pick the market area, then add both to a project. Its Site and market area steps then show them.</p>' + siteForm + '<form data-mk-radius="' + esc(g) + '">' + radios + '</form>' + areaNote + choose;
   }
@@ -1102,6 +1209,9 @@
         boundary: /^(suggested|compared|best-fit)/.test(area.method) ? 'tract-picker' : 'buffer', screeningOnly: !/^(suggested|compared|best-fit)/.test(area.method),
         screeningNote: /^(suggested|compared)/.test(area.method) ? 'Whole census tracts, each with a reason. COHO screening rules, not a CHFA market area until an analyst draws it.' : 'Screening only, not a CHFA market area',
         tractReasons: rec ? rec.tracts : null, rules: rec ? rec.rules : null, comparison: rec ? rec.comparison : null,
+        // The project the check ran on and its capture figures as the page showed them (null for a circle or the county,
+        // or when the figures on show are for other tracts), with the place they were saved for.
+        shown: rec ? rec.shown : null, savedForGeoid: String(g), savedForName: s.entry.label,
         // Who the homes are for and any in-migration factor, inside the snapshot the project keeps (Codex, HA #2948).
         population: rec ? rec.population : null,
         tractSource: area.method === 'county' ? 'data/market/chfa_renter_demand_co.json' : /^(suggested|compared|best-fit)/.test(area.method) ? [TCF.cent, TCF.geom, TCF.od, TCF.barriers, TCF.drive, TCF.bands, TCF.schools, TCF.movers].filter(Boolean) : CENTROIDS.cent },

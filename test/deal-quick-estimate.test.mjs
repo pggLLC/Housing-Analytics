@@ -36,6 +36,8 @@ async function open(browser, search, width, saved) {
   });
   const errors = [];
   tab.on('pageerror', (e) => errors.push(e.message));
+  // Recorded on the calculator's old $20,000,000 start (js/deal-calculator.js recordedStartTdc).
+  await tab.addInitScript(() => { window.__DealCalcStartTdc = 20000000; });
   await tab.goto(`${ORIGIN}/deal-calculator.html${search || ''}`, { waitUntil: 'load', timeout: 90000 });
   await tab.waitForFunction(() => window.__DealCalcQuick && document.getElementById('dq-county')
     && document.getElementById('dc-county-select').options.length > 60 && document.getElementById('dq-county').options.length > 60, null, { timeout: 60000 });

@@ -718,12 +718,23 @@ test('an unknown unit count gives no applicable fraction, even with zero LIHTC u
   assert.equal(base9({ units: 10, lowIncomeUnits: 0 }).applicableFraction, 0, 'a known project with no LIHTC units is 0%');
 });
 
-test('the invented example budget totals the calculator\'s default Total Development Cost', () => {
+test('the invented example budget totals $20,000,000, and scaled to the start total it keeps its split', () => {
+  // The full calculator starts at the quick estimate's start cost (js/deal-start-cost.js) and scales these lines to it.
   const src = fs.readFileSync(path.join(ROOT, 'js', 'deal-calculator.js'), 'utf8');
-  const m = src.match(/id="dc-tdc"[^>]*value="(\d+)"/);
-  assert(m, 'found the default Total Development Cost');
-  const total = cb.exampleLines().reduce((a, l) => a + (l.amount || 0), 0);
-  assert.equal(total, Number(m[1]));
+  assert.match(src, /id="dc-tdc"[^>]*value="\$\{startTdc\(\)\}"/, 'the total starts at the start rule');
+  assert.match(src, /cb\.exampleLines\(startTdc\(\)\)/, 'the cost lines start at the same total');
+  const base = cb.exampleLines();
+  assert.equal(base.reduce((a, l) => a + (l.amount || 0), 0), 20000000);
+  for (const total of [30900000, 29300000, 12345678]) {
+    const lines = cb.exampleLines(total);
+    assert.equal(lines.reduce((a, l) => a + (l.amount || 0), 0), total, 'the lines add up to ' + total);
+    const k = total / 20000000;
+    lines.forEach((l, i) => {
+      if (base[i].amount == null) return assert.equal(l.amount, null);
+      assert.ok(Math.abs(l.amount - base[i].amount * k) <= 2 + (l.id === 'structures' ? 30 : 0), l.id + ' keeps its share');
+      if (base[i].eligibleAmount != null) assert.equal(l.eligibleAmount, Math.round(base[i].eligibleAmount * k));
+    });
+  }
   assert.match(fs.readFileSync(path.join(ROOT, 'js', 'deal-cost-basis.js'), 'utf8'), /INVENTED example budget/);
 });
 

@@ -647,6 +647,8 @@
       snapshot.utilityAllowance = window.__DealCalc && window.__DealCalc.getUtilityAllowanceMetadata
         ? window.__DealCalc.getUtilityAllowanceMetadata() : { applied: false, reason: 'subject_project_unavailable' };
       snapshot.lenderSchedules = lenderSchedules(result);
+      // The gap-filler box's suggestions, as shown: never counted in the outputs above (null when the box is hidden).
+      snapshot.suggestedSources = window.__DealCalc && window.__DealCalc.getGapFillers ? window.__DealCalc.getGapFillers() : null;
     }
     _exportedKeys().forEach(function (id) {
       var v = _readVal(id);
@@ -762,6 +764,33 @@
     }
     return rows;
   }
+  // The gap-filler suggestions as text lines, one per source, each saying it is not counted. [] when there are none.
+  function _money(v) { return (v < 0 ? '-$' : '$') + Math.round(Math.abs(v)).toLocaleString('en-US'); }
+  function suggestedLines(ss) {
+    if (!ss || !ss.rows || !ss.rows.length) return [];
+    var lines = ss.rows.map(function (r) { return (r.fitLabel || r.fit) + '. ' + r.source + ': ' + r.text + (r.url ? ' ' + r.url : ''); });
+    if (ss.gapWithFits != null) lines.push('Gap if these come through (the sources that fit): ' + (Math.abs(ss.gapWithFits) < 1000 ? 'covered' : ss.gapWithFits > 0 ? _money(ss.gapWithFits) : _money(-ss.gapWithFits) + ' overfunded') +
+      (ss.stateCreditPrice ? ', counting the state credit as awarded at $' + Number(ss.stateCreditPrice).toFixed(2) : '') + '. This is not the deal\u2019s gap: none of them is counted.');
+    if (ss.rules) lines.push(ss.rules);
+    return lines;
+  }
+  function suggestedRows(ss) {
+    if (!ss || !ss.rows || !ss.rows.length) return [];
+    var out = [['suggested.note', 'not counted', ss.note, '']];
+    ss.rows.forEach(function (r) {
+      out.push(['suggested.' + r.key, r.amount != null ? r.amount : (r.annualCredit != null ? r.annualCredit : ''),
+        (r.fitLabel || r.fit) + '. ' + r.source + (r.annualCredit != null ? ' (a year)' : '') + ': ' + r.text + ' Not counted.', '']);
+    });
+    if (ss.gapWithFits != null) out.push(['suggested.gapWithFits', ss.gapWithFits, 'Gap if these come through (the sources that fit); not counted in the funding gap', '']);
+    return out;
+  }
+  // The report's sections, with the suggested sources last: the PDF says, as the CSV and JSON do, that none is counted.
+  function reportSectionsFor(snapshot) {
+    var sections = reportSections(snapshot.reportMeta), lines = suggestedLines(snapshot.suggestedSources);
+    if (!lines.length) return sections;
+    return sections.concat([{ key: 'suggested-sources', heading: 'Usual gap fillers (suggested, not counted)',
+      entries: [snapshot.suggestedSources.note].concat(lines).map(function (t) { return { text: t, fieldIds: [] }; }) }]);
+  }
   function buildCsv(snapshot) {
     snapshot = snapshot || buildSnapshot();
     function cell(value) { return '"' + String(value == null ? '' : value).replace(/"/g, '""') + '"'; }
@@ -771,6 +800,7 @@
       rows.push([key, output.value, output.display, output.unavailableReason]);
     });
     if (snapshot.dealMode === 'rental') rows = rows.concat(lenderRows(snapshot.lenderSchedules));
+    if (snapshot.dealMode === 'rental') rows = rows.concat(suggestedRows(snapshot.suggestedSources));
     // The middle-income credit's limits, beside its equity row (Codex audit #3273).
     var mi = snapshot.reportMeta && snapshot.reportMeta.mihtc;
     if (snapshot.dealMode === 'rental' && mi) {
@@ -793,7 +823,7 @@
       ? [{ key: 'unavailable', heading: 'Report disclosures', entries: [{ text: 'unavailable — ' + report.unavailableReason, fieldIds: [] }] }]
       : window.DealCalculatorReportMeta.sections(report);
   }
-  function printReport(report) {
+  function printReport(report, sections) {
     var id = 'dc-print-report-meta', block = document.getElementById(id);
     if (!block) {
       block = document.createElement('section'); block.id = id;
@@ -805,7 +835,7 @@
       document.head.appendChild(style);
     }
     block.replaceChildren();
-    reportSections(report).forEach(function (section) {
+    (sections || reportSections(report)).forEach(function (section) {
       var heading = document.createElement('h2'); heading.textContent = section.heading; block.appendChild(heading);
       (section.entries.length ? section.entries : [{ text: section.empty }]).forEach(function (entry) {
         var paragraph = document.createElement('p'); paragraph.textContent = entry.text; block.appendChild(paragraph);
@@ -814,7 +844,7 @@
     window.print();
   }
   // footerSpace: room kept free at the foot of each page for a page footer (the deal report has one).
-  function appendReportPages(pdf, report, footerSpace) {
+  function appendReportPages(pdf, report, footerSpace, sections) {
     var margin = 40, pageW = pdf.internal.pageSize.getWidth(), pageH = pdf.internal.pageSize.getHeight();
     var bottom = pageH - margin - (footerSpace || 0);
     var y = margin;
@@ -829,7 +859,7 @@
       });
       y += 8;
     }
-    reportSections(report).forEach(function (section) {
+    (sections || reportSections(report)).forEach(function (section) {
       if (y + 50 > bottom) { pdf.addPage(); y = margin; }
       write(section.heading, 14);
       (section.entries.length ? section.entries : [{ text: section.empty }]).forEach(function (entry) { write(entry.text, 10); });
@@ -889,7 +919,7 @@
       snapshot = buildSnapshot();
       if (!window.jspdf || (!window.DealReportPdf && !window.html2canvas)) {
         _showShareToast('PDF libs not loaded — using print dialog', 'warn');
-        printReport(snapshot.reportMeta);
+        printReport(snapshot.reportMeta, reportSectionsFor(snapshot));
         return;
       }
       _showShareToast('Generating PDF…', 'info');
@@ -905,7 +935,7 @@
             place: _reportPlace(),
             link: snapshot.url,
             snapshot: snapshot,
-            sections: reportSections(snapshot.reportMeta)
+            sections: reportSectionsFor(snapshot)
           })).pdf;
           if (snapshot.rentLimits && typeof report.setProperties === 'function') {
             report.setProperties({ title: 'Deal Calculator report', subject: JSON.stringify({ rentLimits: snapshot.rentLimits, utilityAllowance: snapshot.utilityAllowance, rentSchedule: snapshot.rentSchedule }) });
@@ -964,13 +994,13 @@
         if (pageNo > 0) pdf.addPage();
         pdf.addImage(slice.toDataURL('image/jpeg', 0.85), 'JPEG', 0, 0, pageW, h * (pageW / canvas.width));
       }
-      appendReportPages(pdf, snapshot.reportMeta);
+      appendReportPages(pdf, snapshot.reportMeta, 0, reportSectionsFor(snapshot));
       pdf.save(outFile);
       _showShareToast('PDF downloaded ✓');
     } catch (e) {
       console.warn('[DealCalc] PDF export failed; falling back to print()', e);
       _showShareToast('PDF generation failed — using print dialog', 'warn');
-      printReport(snapshot ? snapshot.reportMeta : buildReportMeta());
+      printReport(snapshot ? snapshot.reportMeta : buildReportMeta(), snapshot ? reportSectionsFor(snapshot) : null);
     } finally {
       if (btn) btn.disabled = false;
     }

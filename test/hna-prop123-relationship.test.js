@@ -55,8 +55,20 @@ async function main() {
   assert.equal(springs.fastTrack, 'Yes', 'fast_track true displays as its own fact');
 
   const fruita = api.relationship(DATA, 'place', 'Fruita (city)');
-  assert.equal(fruita.status, 'Committed', 'Fruita filing status is direct from the record');
-  assert.equal(fruita.fastTrack, 'No', 'fast_track false displays independently from committed status');
+  // Pin the record match, not Fruita's status, which changes as DOLA verifies
+  // it (Committed until 2026-12, Commitment Met since).
+  const fruitaRecord = DATA.jurisdictions.find(j => j.name === 'City of Fruita');
+  assert.equal(fruita.record, fruitaRecord, 'Fruita matches its DOLA record');
+  assert.equal(fruita.status, fruitaRecord.status, 'Fruita filing status is direct from the record');
+  assert.equal(fruita.fastTrack, fruitaRecord.fast_track ? 'Yes' : 'No', 'Fruita fast track is its own record\'s');
+  // A Committed filer without fast track shows both facts independently.
+  const plainRecord = DATA.jurisdictions.find(j => j.kind === 'municipality' && j.status === 'Committed' && j.fast_track === false && /^(City|Town) of /.test(j.name));
+  assert.ok(plainRecord, 'DOLA still lists a committed town without fast track');
+  const plainLabel = plainRecord.name.replace(/^(City|Town) of (.+)$/, (m, form, base) => base + ' (' + form.toLowerCase() + ')');
+  const plain = api.relationship(DATA, 'place', plainLabel);
+  assert.equal(plain.record, plainRecord, plainLabel + ' matches its DOLA record');
+  assert.equal(plain.status, 'Committed', 'Committed status is direct from the record');
+  assert.equal(plain.fastTrack, 'No', 'fast_track false displays independently from committed status');
 
   const silverton = api.relationship(DATA, 'place', 'Silverton (town)');
   assert.equal(silverton.status, 'Commitment Met', 'non-default status is preserved verbatim');
@@ -107,7 +119,11 @@ async function main() {
   assert.equal(api.relationship(DATA, 'place', 'Lamar (city)').nextCycle.filing, null, 'no 2027–2029 filing is invented');
   // DOLA's status sheet carries the filing's status, and a county and a town
   // of the same name stay apart (Alamosa County has no 2024–2026 commitment).
-  assert.equal(api.relationship(DATA, 'place', 'Fruita (city)').nextCycle.filing.status, 'Contingent Approval', 'Fruita: DOLA\'s status for its 2027–2029 filing');
+  // Pin the source, not the value, which moves as DOLA reviews (Fruita was
+  // Contingent Approval on 2026-11-09 and Approved by 2026-12-27).
+  const fruitaFiling = DATA.next_cycle.filings.find((f) => f.name === 'City of Fruita');
+  assert.ok(fruitaFiling && DATA.next_cycle.status_counts[fruitaFiling.status] >= 1, 'Fruita has a 2027–2029 row with a counted status');
+  assert.equal(api.relationship(DATA, 'place', 'Fruita (city)').nextCycle.filing.status, fruitaFiling.status, 'Fruita: DOLA\'s status for its 2027–2029 filing');
   assert.notEqual(api.relationship(DATA, 'county', 'Alamosa County').nextCycle.filing.submitted,
     api.relationship(DATA, 'place', 'Alamosa (city)').nextCycle.filing.submitted, 'Alamosa County and the City of Alamosa keep their own filings');
   // A CDP in a county with only a 2027–2029 filing is covered by that filing.

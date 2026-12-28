@@ -10,6 +10,8 @@ const opt = (k, d) => { const i = args.indexOf(k); return i > 0 ? args[i + 1] : 
 const MAX = +opt('--max', 4000), PAR = +opt('--par', 6), ROUTES = opt('--routes', null), WIDTHS = (opt('--widths', '390,1280')).split(',').map(Number);
 const SAMPLE = opt('--sample', '0867280');
 // Extra states: [regex on the route, state name, steps]. A step clicks the first visible control whose text matches.
+// The step bar's Rentals | Homes for sale switch ([data-sp-tenure], lab #694) opens the other kind's page, so a step
+// never presses it: the for-sale states mean the page's own switch, as they did before the step bar had one.
 const STATES = [
   [/^deal-calculator\.html/, 'full-open', [/open the full calculator|full pro forma|show every input/i]],
   [/^deal-hub\.html#\/deal-calculator/, 'for-sale', [/^homes for sale$/i]],
@@ -128,7 +130,7 @@ async function fillText(p, st) {
 }
 async function clickText(p, re) {
   return p.evaluate(src => { const re = new RegExp(src.s, src.f); const T = s => (s || '').replace(/\s+/g, ' ').trim();
-    for (const el of document.querySelectorAll('button,a,[role=button],label,[role=tab],[role=radio]')) { if (!el.getClientRects().length) continue; if (re.test(T(el.innerText || el.getAttribute('aria-label')))) { el.click(); return true; } }
+    for (const el of document.querySelectorAll('button,a,[role=button],label,[role=tab],[role=radio]')) { if (!el.getClientRects().length || el.closest('[data-sp-tenure]')) continue; if (re.test(T(el.innerText || el.getAttribute('aria-label')))) { el.click(); return true; } }
     for (const e of document.querySelectorAll('input[type=radio],input[type=checkbox]')) { const lab = T((e.labels && e.labels[0] && e.labels[0].textContent) || e.getAttribute('aria-label') || e.value); if (re.test(lab)) { e.click(); e.dispatchEvent(new Event('change', { bubbles: true })); return true; } } return false; },
     { s: re.source, f: re.flags }).catch(() => false);
 }

@@ -713,6 +713,13 @@
       return ' Beside this count, not in it: about ' + num(round10(ic.homes)) + ' homes if a quarter of in-commuter households at or below 120% AMI moved closer (' + num(round10(ic.people)) + ' people commute in)' +
         (times != null && times >= 1.5 ? ', ' + (times >= 10 ? 'more than 10' : Math.round(times)) + ' times today\u2019s shortage' : '') + ' (Census LODES 2024; in the 20-year figure).';
     }
+    // The commuter line on the card's face (paul 28 Dec 2026, "Fold under the card"); the full what-if is in the fold.
+    function commuteLead(t) {
+      var ic = t.incommuters, w = ic && ic.where;
+      if (!w || !(ic.homes > 0) || !(ic.people > 0)) return '';
+      var out = ['le30', '30_50', '50_60', '60_80', '80_120'].reduce(function (a, k) { return a + ((w.outside || {})[k] || 0); }, 0);
+      return 'Not in this count: about ' + num(round10(out)) + ' households at or below 120% AMI who commute in from outside ' + (isCounty ? (entry.label || 'this county') : countyName) + ' (chart below).';
+    }
     // What if workers who commute in moved closer: a quarter of them (Census LODES 2024, households at or below 120% AMI).
     // A what-if with no published source for the quarter, so it is named as one and never added to the count.
     function whatIfText(t) {
@@ -849,22 +856,40 @@
       var total = r.reduce(function (a, x) { return a + x; }, 0), split = isCounty ? [t.renter, t.owner] : tens([t.renter, t.owner]);
       TEN_LEAD[geoid] = total;
       TEN_SPLIT[geoid] = split;
-      bits.push(P.growth.decline ? 'Growth adds none: the State Demography Office\u2019s forecast has about ' + needNum(P.growth.decline) + ' fewer homes\u2019 worth of households by ' + TEN_TO : num(shown.growth) + ' for growth');
-      if (P.shortToday) bits.push(num(shown.shortToday) + ' to ease crowding and low vacancy today (DOLA\u2019s method)');
-      if (P.wearOut) bits.push(num(shown.wearOut) + ' to replace homes that wear out');
-      if (P.rentLimits) bits.push(P.rentLimits.total > 0 ? num(shown.rentLimits) + ' tax credit rentals whose rent limits may end' : 'no tax credit rent limits reach 30 years');
+      // paul 28 Dec 2026 (card, "Fold under the card"): the card shows the total, its four parts as a short list, the
+      // rent/own split, the range and the commuter line; every other sentence moves, unchanged, into one fold under it.
+      var rows = [], notes = [];
+      rows.push(['For growth', P.growth.decline ? 'none' : num(shown.growth)]);
+      if (P.shortToday) rows.push(['To ease crowding and low vacancy today (DOLA\u2019s method)', num(shown.shortToday)]);
+      if (P.wearOut) rows.push(['To replace homes that wear out', num(shown.wearOut)]);
+      if (P.rentLimits) rows.push(['Tax credit rentals whose rent limits may end', P.rentLimits.total > 0 ? num(shown.rentLimits) : 'none']);
+      var list = '<ul class="ten-parts">' + rows.map(function (x) { return '<li><span>' + esc(x[0]) + '</span><b>' + esc(x[1]) + '</b></li>'; }).join('') +
+        '<li class="ten-total"><span>Total</span><b>' + esc(num(total)) + '</b></li></ul>';
       // Audit F4 (paul 20 Dec, "fixes now"): each need card says what it counts and what it leaves out.
       // paul 24 Dec 2026 ("Household share + what-if"): the in-commuter what-if leads the card, labelled, never added.
-      var wi = whatIfText(t);
-      var detail = wi + 'Includes growth, today\u2019s shortage, homes that wear out and rent limits that may end; leaves out workers who commute in, and renters already here who pay more than they can afford (the price gap counts them). ' +
-        bits.join('; ') + '. About ' + num(split[0]) + ' rentals and ' + num(split[1]) + ' owner homes.' + splitLead(P.growth) + rangeText(total, shown.growth || 0, P.growth) + (P.growth && !P.growth.decline ? ' Other ways to count growth and its rentals are in the charts below.' : '') +
-        carriedText(P.shortToday, isCounty) +
-        (P.rentLimits && P.rentLimits.undatedUnits ? ' Not counted: ' + num(P.rentLimits.undatedUnits) + ' tax credit homes with no opening year on file.' : '') +
-        (t.missing.length ? ' Not counted, because its file did not load: ' + t.missing.map(function (k) { return TEN_PART[k]; }).join(', ') + '.' : '') +
-        forecastText(t, P) + (wi ? '' : incommuterText(t, P)) + besideText(t.beside);
-      return Pl.card('Homes needed, ' + TEN_FROM + ' to ' + TEN_TO + ', rented and owned', num(total), detail,
+      var wi = whatIfText(t), g = P.growth, rng = rangeText(total, shown.growth || 0, g);
+      var lead = 'About ' + num(split[0]) + ' rentals and ' + num(split[1]) + ' owner homes.' +
+        (rng ? ' If growth lands as past forecasts have, the total would be about ' + rng.replace(/^.*the total would be about /, '') : '');
+      var commute = wi ? commuteLead(t) || wi.split(/(?<=\.) /)[0] : '';
+      notes.push(['What it counts', 'Includes growth, today\u2019s shortage, homes that wear out and rent limits that may end; leaves out workers who commute in, and renters already here who pay more than they can afford (the price gap counts them).' +
+        (g.decline ? ' Growth adds none: the State Demography Office\u2019s forecast has about ' + needNum(g.decline) + ' fewer homes\u2019 worth of households by ' + TEN_TO + '.' : '') +
+        (P.rentLimits && !(P.rentLimits.total > 0) ? ' No tax credit rent limits reach 30 years.' : '')]);
+      if (P.shortToday) notes.push(['Today\u2019s shortage', carriedText(P.shortToday, isCounty).trim()]);
+      var how = (splitLead(g).trim() + ' ' + (rng ? rng.trim() : '') + (g && !g.decline ? ' Other ways to count growth and its rentals are in the charts below.' : '') + forecastText(t, P)).trim();
+      if (how) notes.push(['Rent or own, and the range', how]);
+      var ic = (wi ? wi.trim() : '') + (wi ? '' : incommuterText(t, P));
+      if (ic.trim()) notes.push(['Workers who commute in', ic.trim()]);
+      var left = (P.rentLimits && P.rentLimits.undatedUnits ? 'Not counted: ' + num(P.rentLimits.undatedUnits) + ' tax credit homes with no opening year on file. ' : '') +
+        (t.missing.length ? 'Not counted, because its file did not load: ' + t.missing.map(function (k) { return TEN_PART[k]; }).join(', ') + '.' : '');
+      if (left.trim()) notes.push(['Not counted', left.trim()]);
+      if (besideText(t.beside)) notes.push(['Beside this count, not in it', besideText(t.beside).replace(/^ Beside this count, not in it: /, '').trim()]);
+      var fold = '<details class="metric-why ten-how"><summary>How this count works, and what it leaves out</summary>' +
+        notes.map(function (n) { return '<p class="metric-detail"><strong>' + esc(n[0]) + '.</strong> ' + esc(n[1]) + '</p>'; }).join('') + '</details>';
+      return Pl.card('Homes needed, ' + TEN_FROM + ' to ' + TEN_TO + ', rented and owned', num(total), lead,
         [[dolaName(), LINKS.dola], [acs + ', DP04 and B25004', acsUrl('DP04')], ['DOLA Housing Needs Assessment Guide, pp. 42\u201346', DOLA_GUIDE], ['CHFA tax credit properties', 'https://www.chfainfo.com/rental-housing/housing-credit'], ['Census Building Permits Survey', 'https://www.census.gov/construction/bps/']].concat(t.beside && (t.beside.older != null || t.beside.rate != null) ? BESIDE_SRC : []), null,
-        { level: 'estimate', metric: 'Homes needed, ' + TEN_FROM + ' to ' + TEN_TO, from: 'COHO\u2019s 10-year count: growth, today\u2019s shortage, homes that wear out and rent limits that may end' });
+        { level: 'estimate', metric: 'Homes needed, ' + TEN_FROM + ' to ' + TEN_TO, from: 'COHO\u2019s 10-year count: growth, today\u2019s shortage, homes that wear out and rent limits that may end' })
+        .replace('<div class="metric">', '<div class="metric ten-year">')
+        .replace('<p class="metric-source">', list + (commute ? '<p class="metric-detail">' + esc(commute) + '</p>' : '') + fold + '<p class="metric-source">');
     }
     // The 20-year need as one bar (Gemini round 16, page 03; paul 11-06 "fix the gaps"). The solid parts are the
     // figure used, resident growth plus in-commuters who would move closer, as the live HNA adds them. Today's
@@ -1758,7 +1783,7 @@
       var required = j && j.compliance_verified && j.compliance_verified.required_units_met != null ? j.compliance_verified.required_units_met : null;
       var cards = j ? Pl.card('2024–2026 commitment', j.status, (verified ? 'DOLA verified the commitment as met on ' + verified + (required != null ? ': ' + num(required) + ' homes required' : '') + '. ' : '') + (j.proposed_units != null ? 'The filing projects ' + num(j.proposed_units) + ' homes over the cycle. Filed ' + j.filing_date + '.' : 'Filed ' + j.filing_date + '.'), 'DOLA commitment filings', j.source_url, at) +
         Pl.card('Fast-track review', j.fast_track ? 'Adopted' : 'Not adopted yet', j.fast_track ? [j.fast_track_adopted, j.fast_track_instrument].filter(Boolean).join(', ') : 'Required from January 1, 2027 to stay eligible', 'DOLA fast-track list', (src.fast_track || {}).page || 'https://cdola.colorado.gov/prop123fasttrack', at) +
-        Pl.card('2027–2029 commitment', nx ? 'Filed ' + nx.submitted : 'No filing yet', nx ? (nx.unit_goal != null ? 'Goal: ' + num(nx.unit_goal) + ' homes' : null) : 'Due November 1, 2026', 'DOLA commitment filings', (src.next_cycle_filings || {}).page || 'https://cdola.colorado.gov/commitment-filings', at)
+        Pl.card('2027–2029 commitment', nx ? 'Filed ' + nx.submitted : 'No filing yet', nx ? (nx.unit_goal != null ? 'Goal: ' + num(nx.unit_goal) + ' homes' : null) : 'Missed the November 1, 2026 deadline. A late filing by November 1, 2027 covers 2028–2029, or by November 1, 2028 covers 2029.', 'DOLA commitment filings', (src.next_cycle_filings || {}).page || 'https://cdola.colorado.gov/commitment-filings', at)
         : Pl.card('2024–2026 commitment', 'No filing on DOLA’s list', null, 'DOLA commitment filings', 'https://cdola.colorado.gov/commitment-filings', at);
       return fold('<h2>Proposition 123 commitment</h2>' +
         '<p>Prop 123 (<a href="https://cdola.colorado.gov/about-proposition-123" target="_blank" rel="noopener">C.R.S. 29-32-101 to -106</a>) funds affordable housing only where the city, town or county has filed a commitment with DOLA’s Division of Housing (§ 29-32-105(1)). From 2027 it must also run fast-track review.</p>' +

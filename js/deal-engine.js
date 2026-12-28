@@ -858,14 +858,24 @@
   function partnershipTerms(fields) {
     var raw = fields['dc-wf-lp-equity'];
     var lpEquityOverride = raw === undefined || raw === null || String(raw).trim() === '' ? 0 : parseFloat(raw);
+    // Defaults (deal calculator deep dive stage 1, paul "build stage 1", 28 Dec 2026): the sponsor keeps 90% of the
+    // yearly cash and of the value left at year 15, and buys the investor out then. Tax credit partnership agreements
+    // reserve "the super-majority of economic benefits (80 to 90 percent)" and "the substantial majority of residual
+    // value from a sale ... (typically 80 to 90 percent)" for the sponsor (D. Davenport, "Important LIHTC Partnership
+    // Agreement Features", Tax Credit Advisor, 10 Jul 2024); the investor's return is the credits. The earlier
+    // defaults (99.99% of yearly cash to the investor, a sale with its capital back plus an 8% return, 30% to the
+    // sponsor) stay as typed options: they gave the sponsor nothing from the sale on a typical deal.
     var pref = fieldNumber(fields, 'dc-wf-pref', 8);
-    var gpResidual = fieldNumber(fields, 'dc-wf-gp-residual', 30);
-    var lpOpsShare = fieldNumber(fields, 'dc-wf-lp-ops-share', 99.99);
+    var gpResidual = fieldNumber(fields, 'dc-wf-gp-residual', 90);
+    var lpOpsShare = fieldNumber(fields, 'dc-wf-lp-ops-share', 10);
     // An omitted choice takes its default; an explicitly blank one is unknown.
     var catchup = fields['dc-wf-catchup'] === undefined ? 'none' : fields['dc-wf-catchup'];
-    var exit = fields['dc-wf-exit'] === undefined ? 'sale' : fields['dc-wf-exit'];
+    var exit = fields['dc-wf-exit'] === undefined ? 'buyout' : fields['dc-wf-exit'];
     var buyoutRaw = fields['dc-wf-buyout'];
-    var buyoutPrice = buyoutRaw === undefined || buyoutRaw === null || String(buyoutRaw).trim() === '' ? NaN : parseFloat(buyoutRaw);
+    // A blank buyout price is the investor's share of the value left after the loans and the deferred fee (a
+    // "hypothetical distribution of sale proceeds", the fair market value of its interest in the same article).
+    var buyoutAuto = buyoutRaw === undefined || buyoutRaw === null || String(buyoutRaw).trim() === '';
+    var buyoutPrice = buyoutAuto ? NaN : parseFloat(buyoutRaw);
     var within = function (v, l) { return known(v) && v >= l.min && v <= l.max; };
     var reason = !known(lpEquityOverride) || lpEquityOverride < 0 ? 'Enter the investor equity as a positive amount, or leave it blank for the automatic amount.'
       : !within(pref, PARTNERSHIP_LIMITS.pref) ? 'Enter an investor preferred return from 0% to 15%.'
@@ -873,7 +883,7 @@
       : !within(lpOpsShare, PARTNERSHIP_LIMITS.lpOpsShare) ? 'Enter the investor\'s share of operating cash from 0% to 100%.'
       : catchup !== 'none' && catchup !== 'full' ? 'Choose whether the sponsor gets a catch-up.'
       : exit !== 'sale' && exit !== 'buyout' ? 'Choose how the investor exits.'
-      : exit === 'buyout' && (!known(buyoutPrice) || buyoutPrice < 0) ? 'Enter the price the sponsor pays for the investor\'s interest.'
+      : exit === 'buyout' && !buyoutAuto && (!known(buyoutPrice) || buyoutPrice < 0) ? 'Enter the price the sponsor pays for the investor\'s interest, or leave it blank for the investor\'s share of the value.'
       : null;
     // A rejected term is published as unknown, never as the number typed.
     var okEquity = known(lpEquityOverride) && lpEquityOverride >= 0;
@@ -883,7 +893,8 @@
       gpResidualPct: within(gpResidual, PARTNERSHIP_LIMITS.gpResidual) ? gpResidual / 100 : null,
       lpOpsShare: within(lpOpsShare, PARTNERSHIP_LIMITS.lpOpsShare) ? lpOpsShare / 100 : null,
       catchup: catchup === 'none' || catchup === 'full' ? catchup : null, exit: okExit ? exit : null,
-      buyoutPrice: exit === 'buyout' && known(buyoutPrice) && buyoutPrice >= 0 ? buyoutPrice : null, reason: reason };
+      buyoutPrice: exit === 'buyout' && known(buyoutPrice) && buyoutPrice >= 0 ? buyoutPrice : null,
+      buyoutAuto: exit === 'buyout' && buyoutAuto, reason: reason };
   }
   // Internal rate of return by Newton's method on the NPV polynomial; NaN when
   // the flows never change sign or the search does not settle.
@@ -973,8 +984,10 @@
     if (terms.exit === 'buyout') {
       // The investor gets the full agreed price; when the value left is less,
       // the sponsor pays the difference from its own funds.
-      var buyoutPaid = terms.buyoutPrice;
-      tiers.push({ name: '4. Investor buyout price', amount: buyoutPaid, recipient: 'LP investor' });
+      // A blank price: the investor's residual share of what is left (never below zero).
+      var buyoutPaid = terms.buyoutAuto ? Math.max(0, remaining) * lpResidualPct : terms.buyoutPrice;
+      tiers.push({ name: terms.buyoutAuto ? '4. Investor buyout price (its ' + (lpResidualPct * 100).toFixed(0) + '% share of the value left)' : '4. Investor buyout price',
+        amount: buyoutPaid, recipient: 'LP investor' });
       var kept = remaining - buyoutPaid;
       tiers.push(kept >= 0
         ? { name: '5. Value the sponsor keeps after the buyout', amount: kept, recipient: 'GP sponsor' }
@@ -1881,7 +1894,7 @@
     var haAnswer = Object.prototype.hasOwnProperty.call(HA_PARTNER_ANSWERS, fields['dc-ha-partner']) ? fields['dc-ha-partner'] : '';
     var stateGrants = (tranches || []).filter(function (t) {
       var amt = loanNumber(t.amount);
-      var isState = t.stateRequest === undefined || t.stateRequest === null ? t.program === 'dola_htf' : !!t.stateRequest;
+      var isState = t.stateRequest === undefined || t.stateRequest === null ? (t.program === 'dola_htf' || t.program === 'doh_hdg') : !!t.stateRequest;
       return t.mode === 'grant' && known(amt) && amt > 0 && isState && t.program !== 'prop123';
     });
     var haPartner = {
@@ -2100,7 +2113,8 @@
     function reasonFor(path) {
       if (/^costBasis/.test(path)) return 'Not available; each cost and basis figure carries its own reason.';
       // A hold the exit cannot use stops every sale figure; a cap it cannot use stops the price and what follows from it.
-      if (path === 'partnershipTerms.buyoutPrice') return 'Only a buyout has a price.';
+      if (path === 'partnershipTerms.buyoutPrice') return result.partnershipTerms && result.partnershipTerms.buyoutAuto
+        ? 'No price entered: the investor gets its share of the value left, shown in the split.' : 'Only a buyout has a price.';
       if (path === 'partnershipTerms.reason') return 'Every deal term is entered.';
       if (/^partnershipTerms\./.test(path)) return partnershipReason || 'Not entered.';
       if (partnershipReason && /^waterfall/.test(path) && !exitInputsReason) return partnershipReason;

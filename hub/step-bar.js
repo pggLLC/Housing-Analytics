@@ -148,6 +148,7 @@
     if (s[2] === '#/places/scenario') s = [s[0], s[1], '#/places/scenario?g=' + g];
     if (s[2] === '#/market') s = [s[0], s[1], '#/market?g=' + g];
     if (s[2] === '#/for-sale') s = [s[0], s[1], '#/for-sale?g=' + g];
+    if (s[2] === '#/sale-deal') s = [s[0], s[1], '#/sale-deal?g=' + g];
     return s;
   }
   function placed(route, w) { return placedStep(['', '', route], w)[2]; }
@@ -213,6 +214,50 @@
   // title: the page's own title. When it names the working place, the bar doesn't name it again (paul, 6 Dec 2026:
   // "do we really need fruita twice?"); it keeps the step and a Change place link. The slim bar that shows once the
   // title has scrolled away still names the place.
+  // Rentals or homes for sale, on every step bar (paul, 28 Dec 2026: "they should be able to go back to rental or for
+  // sale option"). Before this only the Build a deal page could change it, and no step page linked there. The same two
+  // words as the member site's switch (coho-backend developer-nav.js switchHtml). Some of each presses both.
+  var OWN_PAGES = ['#/for-sale', '#/sale-deal', OWN[3][2], OWN[2][2]];
+  // The same step for the other kind of home: a tap on the switch on one of these pages opens it.
+  var OTHER = { '#/market': '#/for-sale', '#/middle-income': '#/for-sale', '#/deal-calculator': '#/sale-deal', 'deal-calculator.html': OWN[3][2],
+    'deal-market-analysis.html': OWN[2][2], 'market-analysis.html': OWN[2][2], '#/for-sale': '#/market', '#/sale-deal': '#/deal-calculator' };
+  OTHER[OWN[3][2]] = 'deal-calculator.html'; OTHER[OWN[2][2]] = 'deal-market-analysis.html';
+  // Free on the public site: the hubs ask LabShell; a live-site page without the hubs (the full calculators) goes by the
+  // address, so its bar opens the free market checks too, not the member studies (rent or own walk, 28 Dec 2026).
+  function memberOnlyHere() {
+    if (global.LabShell && global.LabShell.memberOnly) return !!global.LabShell.memberOnly();
+    var host = String((global.location && global.location.hostname) || '');
+    return /^(www\.)?cohoanalytics\.com$/.test(host);
+  }
+  function tenureRow(prod) {
+    var own = prod === 'for-sale' || prod === 'mixed', rent = prod !== 'for-sale';
+    var b = function (k, label, on) { return '<button type="button" class="sp-ten" data-sp-tenure="' + k + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + label + '</button>'; };
+    return '<span class="sp-tenure" role="group" aria-label="What you are building"><span class="sp-ten-label">Building:</span>' +
+      b('rent', 'Rentals', rent) + b('own', 'Homes for sale', own) + '</span>';
+  }
+  function setTenure(k) {
+    var now = product(), want = k === 'own' ? 'for-sale' : now === 'lihtc-rental' || now === 'middle-income-rental' ? now : 'lihtc-rental';
+    var WP = global.WorkflowProgress;
+    if (WP && typeof WP.setProduct === 'function' && WP.setProduct(want)) return want;
+    try { global.localStorage.setItem(PRODUCT_KEY, want); } catch (e) { /* storage off: this page still switches */ }
+    try {
+      var WS = global.WorkflowState;
+      if (WS && typeof WS.getActiveProject === 'function' && WS.getActiveProject() && typeof WS.set === 'function') WS.set('product', want);
+    } catch (e) { /* no project */ }
+    return want;
+  }
+  // Where the switch goes on this page: the same step for the other kind of home, or null to stay and redraw.
+  function tenureHref(k, at) {
+    // The full rental calculator draws its bar as the quick one's step (js/components/dc-step-bar.js); its own other
+    // kind is the full for-sale calculator.
+    if (at === '#/deal-calculator' && /deal-calculator\.html$/.test(String((global.location && global.location.pathname) || ''))) at = 'deal-calculator.html';
+    var to = OTHER[at], isOwn = OWN_PAGES.indexOf(at) > -1;
+    if (!to || (k === 'own') === isOwn) return null;
+    var w = stepPath.w || working(), g = w ? encodeURIComponent(w.geoid) : '';
+    // On the public site the full studies are for members: open the free check for that kind of home instead.
+    if (memberOnlyHere() && (to === OWN[2][2] || to === 'deal-market-analysis.html')) to = k === 'own' ? '#/for-sale' : '#/market';
+    return to.charAt(0) === '#' ? go(placed(to, w)) : LIVE() + withPlace(to, g);
+  }
   function stepPath(away, at, geoid, title) {
     var w = geoid ? viewing(geoid) || { geoid: geoid, label: geoid } : working();
     var g = w ? encodeURIComponent(w.geoid) : '';
@@ -220,11 +265,15 @@
     // bar walks the for-sale path (one page top, 6 Dec 2026). A mixed project keeps its rental path and "also" line.
     var chosen = product(), prod = chosen;
     // So is the For-sale deal calculator's own page (for-sale-calculator.html), which mounts the bar with its file.
-    if ((at === '#/for-sale' || at === '#/sale-deal' || at === OWN[3][2] || at === OWN[2][2]) && prod !== 'mixed') prod = 'for-sale';
+    // A rental page keeps the chosen path (Codex P2 on HA #2878), and the bar's Rentals | Homes for sale switch now takes
+    // a visitor back to rentals in one tap (rent or own walk, 28 Dec 2026).
+    if (OWN_PAGES.indexOf(at) > -1 && prod !== 'mixed') prod = 'for-sale';
+    stepPath.at = at;
+    stepPath.w = w; // the place the bar is drawn for, so the tenure switch keeps it (Codex on HA #3514)
     // On the public site a step whose tool is for members opens its free version (paul, 3 Dec 2026, "now me 3, 4
     // and 5"): Market Analysis opens the free Market check, and for for-sale homes Ownership Need and the For-Sale
     // Market Study open the free For-sale and ownership page. Members keep the full tools.
-    var free = !!(global.LabShell && global.LabShell.memberOnly && global.LabShell.memberOnly());
+    var free = memberOnlyHere();
     var hereAt = -1, hereName = '', done = doneSteps(w && w.geoid), hrefs = [], names = [];
     var items = PATH.map(function (s, i) {
       // Named for the tool it opens (nav review, 4 Dec 2026), under the menu's names (one menu, 4 Dec 2026): the free
@@ -277,11 +326,13 @@
     var step = hereAt > -1 ? '<span class="sp-of">Step ' + (hereAt + 1) + ' of ' + PATH.length + ' · <strong>' + esc(hereName || PATH[hereAt][0]) + '</strong></span>' : '';
     // Viewing a place while the member's site is kept elsewhere: both are named, with one tap to switch.
     var keep = w && w.viewing ? ' · Your site: <strong>' + esc(w.site.label) + '</strong> <button type="button" class="sp-keep" data-sp-keep="' + esc(w.geoid) + '" data-sp-label="' + esc(w.label) + '">Make ' + esc(w.label) + ' my site</button>' : '';
-    var place = '<span class="sp-place">' + (w && w.viewing ? 'Viewing: <strong>' + esc(w.label) + '</strong>' + keep : w ? 'Working on: <strong>' + esc(w.label) + '</strong> · <a href="' + esc(go('#/places')) + '">Change</a>'
+    var place = '<span class="sp-place">' + (w && w.viewing ? 'Viewing: <strong>' + esc(w.label) + '</strong>' + keep : w ? 'Working on: <strong>' + esc(w.label) + '</strong> · <a href="' + esc(go('#/places')) + '" data-sp-pick="1">Change</a>'
       : '<span class="sp-none">No place picked yet.</span> <a class="sp-need" data-sp-need="1" href="' + esc(go('#/places')) + '">' + NEED + '</a>') + '</span>';
+    // Change takes the cursor to this page's town search when it has one (paul, 28 Dec 2026: on Pick a place it
+    // linked to the page it was on and did nothing), and otherwise opens Places with its search box ready.
     var where = step + place;
     var named = w && title && String(title).indexOf(w.label) > -1;
-    var top = named ? step + '<span class="sp-place">' + (keep ? keep.slice(3) : '<a class="sp-change" href="' + esc(go('#/places')) + '">Change place</a>') + '</span>' : where;
+    var top = named ? step + '<span class="sp-place">' + (keep ? keep.slice(3) : '<a class="sp-change" href="' + esc(go('#/places')) + '" data-sp-pick="1">Change place</a>') + '</span>' : where;
     // The next step as a button on a phone (UX review, 6 Dec 2026): the step after this one, or the first step not
     // done when no step is marked here.
     var ni = hereAt > -1 ? hereAt + 1 : PATH.map(function (x, i) { return i; }).filter(function (i) { return done.indexOf(i) < 0; })[0];
@@ -292,7 +343,7 @@
       ni != null && ni < PATH.length && hrefs[ni] ? '<p class="sp-next"><a class="sp-next-link" href="' + esc(hrefs[ni]) + '">Next: ' + esc(names[ni]) + ' →</a></p>' :
       // On the last step the same row goes back one step, so the bar keeps its height from step to step.
       hereAt > 0 && hrefs[hereAt - 1] ? '<p class="sp-next"><a class="sp-next-link sp-back" href="' + esc(hrefs[hereAt - 1]) + '">← Back: ' + esc(names[hereAt - 1]) + '</a></p>' : '';
-    return '<nav class="step-path' + (hereAt > -1 ? ' sp-has-here' : '') + '" aria-label="From a town to a deal, ' + PATH.length + ' steps"><p class="sp-where">' + top +
+    return '<nav class="step-path' + (hereAt > -1 ? ' sp-has-here' : '') + '" aria-label="From a town to a deal, ' + PATH.length + ' steps"><p class="sp-where">' + top + tenureRow(prod) +
       '<button type="button" class="sp-all" data-sp-all="1" aria-expanded="false">All ' + PATH.length + ' steps</button></p><ol>' + items.join('') + '</ol>' + nextBtn + also + '</nav>' +
       '<div class="sp-sticky" data-sp-sticky="1" hidden><p class="sp-where">' + where + '<a class="sp-up" href="#" data-sp-up="1">Steps</a>' +
       '<button type="button" class="sp-toggle" data-sp-fold="1" aria-expanded="' + (spFolded() ? 'false' : 'true') + '">' + (spFolded() ? 'Show steps' : 'Hide') + '</button></p></div>';
@@ -304,8 +355,17 @@
     if (bindStepBar.done || !global.document) return;
     bindStepBar.done = true;
     document.addEventListener('click', function (ev) {
-      var t = ev.target.closest && ev.target.closest('[data-sp-clear], [data-sp-all], [data-sp-up], [data-sp-fold], [data-sp-need], [data-sp-pick], [data-sp-keep]');
+      var t = ev.target.closest && ev.target.closest('[data-sp-clear], [data-sp-all], [data-sp-up], [data-sp-fold], [data-sp-need], [data-sp-pick], [data-sp-keep], [data-sp-tenure]');
       if (!t) return;
+      if (t.hasAttribute('data-sp-tenure')) {
+        var k = t.getAttribute('data-sp-tenure'), dest = tenureHref(k, stepPath.at);
+        setTenure(k);
+        if (dest) { global.location.href = dest; return; }
+        if (global.LabShell && global.LabShell.render) global.LabShell.render(); else if (mount.el) mount(mount.el, mount.at);
+        var again = global.document.querySelector('.step-path [data-sp-tenure="' + k + '"]');
+        if (again) again.focus();
+        return;
+      }
       if (t.hasAttribute('data-sp-keep')) {
         // The member's own choice: this place becomes the working place and, on the member site, the site.
         setWorking(t.getAttribute('data-sp-keep'), t.getAttribute('data-sp-label') || undefined);
@@ -404,7 +464,7 @@
     }
     // The same words as the step bar's line: the place, with a way to change it.
     line.innerHTML = 'Working on: <a href="' + esc(go('#/place/' + encodeURIComponent(w.geoid))) + '"><strong>' + esc(w.label) + '</strong></a>' +
-      ' <a class="hdr-place-change" href="' + esc(go('#/places')) + '">Change</a>';
+      ' <a class="hdr-place-change" href="' + esc(go('#/places')) + '" data-sp-pick="1">Change</a>';
     line.hidden = false;
   }
   headerPlace.bind = function () {
@@ -431,6 +491,6 @@
   }
   if (global.LabShell) bindStepBar();
 
-  global.LabStep = { PATH: PATH, OWN: OWN, product: product, placed: placed, withPlace: withPlace, WORK_KEY: WORK_KEY, MEMBER_KEY: MEMBER_KEY, working: working, setWorking: setWorking, viewing: viewing, keptSite: keptSite, nameFor: nameFor, headerPlace: headerPlace, clearWorking: clearWorking, path: stepPath, mount: mount, bind: bindStepBar,
+  global.LabStep = { PATH: PATH, OWN: OWN, product: product, placed: placed, withPlace: withPlace, WORK_KEY: WORK_KEY, MEMBER_KEY: MEMBER_KEY, working: working, setWorking: setWorking, viewing: viewing, keptSite: keptSite, nameFor: nameFor, headerPlace: headerPlace, clearWorking: clearWorking, path: stepPath, tenureHref: tenureHref, mount: mount, bind: bindStepBar,
     refresh: function () { if (bindStepBar.check) bindStepBar.check(); } };
 })(window);
