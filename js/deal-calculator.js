@@ -39,6 +39,7 @@
   var _homeRentTable = null;    // data/hud-home-rent-limits-co-2026.json
   var _prop123Rules = null;     // data/policy/prop123-rental-rules.json
   var _costRules = null;        // data/policy/lihtc-underwriting-rules.json (#2160)
+  var _gapP123 = null, _gapGeo = null; // prop123_jurisdictions.json + hna/geo-config.json, for the gap suggestion
   var _chfaTables = null;       // data/policy/chfa-common-app-tables.json (CHFA's 2027 workbook limits)
   var _countyFips = null;   // 5-digit FIPS of the currently selected county
   var _creditRate = _cfg.creditRate9Pct || 0.09;
@@ -3427,6 +3428,18 @@
         <p id="dc-rent-allowance-status" role="status" aria-live="polite" style="font-size:var(--tiny);line-height:1.45;"></p>
         <p id="dc-allowance-local-notice" role="status" hidden style="font-size:var(--tiny);"></p>
         <p id="dc-gap-note" style="margin-top:var(--sp2);font-size:var(--tiny);color:var(--muted);display:none;"></p>
+        <details id="dc-fill-panel" data-dc-mode="rental" open hidden style="margin-top:var(--sp2);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:var(--radius);padding:.5rem .75rem;background:var(--bg2);">
+          <summary style="cursor:pointer;min-height:44px;font-weight:700;font-size:var(--small);display:flex;align-items:center;">What usually fills a gap like this</summary>
+          <p style="font-size:var(--small);line-height:1.45;margin:.2rem 0 .5rem;">Colorado tax credit deals most often close a gap with state money. Whether this project qualifies for each source, from its own rule:</p>
+          <ul id="dc-fill-list" style="list-style:none;margin:0;padding:0;font-size:var(--small);line-height:1.45;display:grid;gap:.45rem;"></ul>
+          <label style="display:flex;align-items:flex-start;gap:0.55rem;margin-top:.5rem;font-size:var(--small);cursor:pointer;min-height:44px;">
+            <input id="dc-fill-psh" type="checkbox" style="width:1rem;height:1rem;margin-top:0.18rem;flex:0 0 auto;">
+            <span>This is a CHFA Supportive Housing application (DOH's pilot money then applies whatever the AMI midpoint, QAP 3.B.9)</span>
+          </label>
+          <p id="dc-fill-after" style="font-size:var(--small);line-height:1.45;margin:.35rem 0;"></p>
+          <p><button id="dc-fill-enter" type="button" class="btn" style="min-height:44px;">Enter the ones that fit</button></p>
+          <p id="dc-fill-source" style="font-size:var(--tiny);color:var(--muted);line-height:1.45;margin:.35rem 0 0;"></p>
+        </details>
         <p class="kpi-source kpi-verify" style="margin-top:var(--sp2);">
           ⚠ Verify: Annual credits and equity are illustrative — confirm equity pricing with your syndicator
           (compare the Novogradac benchmark shown under Credit Pricing). Gross rents follow the selected rent-limit setting;
@@ -4146,7 +4159,7 @@
       var el = document.getElementById(id);
       if (el) el.addEventListener('input', recalculate);
     });
-    ['dc-ioi', 'dc-special-pop', 'dc-acq-42d2', 'dc-state-awarded', 'dc-state-qb-increase', 'dc-state-path', 'dc-add-kind', 'dc-add-mode', 'dc-add-displaces', 'dc-bond-post2025', 'dc-qap-year', 'dc-pilot-gap', 'dc-plan-cost-limit'].forEach(function (id) {
+    ['dc-ioi', 'dc-special-pop', 'dc-acq-42d2', 'dc-state-awarded', 'dc-state-qb-increase', 'dc-state-path', 'dc-add-kind', 'dc-add-mode', 'dc-add-displaces', 'dc-bond-post2025', 'dc-qap-year', 'dc-pilot-gap', 'dc-plan-cost-limit', 'dc-fill-psh'].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) el.addEventListener('change', recalculate);
     });
@@ -4244,8 +4257,12 @@
       // programs. Kept so saved deals still load, listed apart, never the default.
       { v: 'chfa_htf',         l: 'CHFA HTF (retired label; use CHFA HOF or CMF)', retired: true },
       { v: 'prop123',          l: 'Prop 123' },
+      // DOH's own gap money (paul, 28 Dec 2026): the QAP 3.B.9 pilot award (grant or 2% cash-flow loan) or its 2.5%
+      // must-pay loan outside a Prop 123 eligible jurisdiction, or a Housing Development Grant outside the pilot.
+      { v: 'doh_hdg',          l: 'DOH gap award or Housing Development Grant' },
       { v: 'local_pha',        l: 'Local PHA / Housing Trust' },
       { v: 'chfa_cmf',         l: 'CHFA Capital Magnet Fund' },
+      { v: 'chfa_hof',         l: 'CHFA Housing Opportunity Fund' },
       { v: 'dola_htf',         l: 'DOLA HTF (retired label; use DOH HDG or HDLF)', retired: true },
       { v: 'home',             l: 'HOME' },
       { v: 'cdbg',             l: 'CDBG' },
@@ -4262,7 +4279,7 @@
     // #2160: whether a grant contains federal money decides whether it reduces
     // basis. These programs are federal funds by statute; Prop 123 is state
     // money. Every other program is left for the user to answer.
-    var FEDERAL_FUND_DEFAULTS = { home: 'federal', cdbg: 'federal', nhtf: 'federal', chfa_cmf: 'federal', prop123: 'nonfederal' };
+    var FEDERAL_FUND_DEFAULTS = { home: 'federal', cdbg: 'federal', nhtf: 'federal', chfa_cmf: 'federal', prop123: 'nonfederal', doh_hdg: 'nonfederal' };
     function defaultFundSource(program) { return FEDERAL_FUND_DEFAULTS[program] || ''; }
     // DOH PR 3: where the tranche counts in DOH's Permanent Financing Sources.
     function defaultDohGroup(program) { var pf = permanentFinancingModule(); return pf ? pf.defaultGroup(program) : ''; }
@@ -4459,6 +4476,18 @@
     // Expose getter so the recompute step (which lives in a different closure
     // scope) can read the current tranche list.
     window.DealCalcSoftTranches = function () { return _softTranches; };
+    // The gap suggestion's "Enter" (paul, 28 Dec 2026) adds rows the same way the button does, within the same cap.
+    window.DealCalcAddTranche = function (t) {
+      // The empty starting row (no program chosen, $0) is filled rather than left beside the new one.
+      var blank = _softTranches.filter(function (x) { return x.program === 'other' && !(Number(x.amount) > 0); })[0];
+      if (blank) _softTranches = _softTranches.filter(function (x) { return x !== blank; });
+      if (_softTranches.length >= 5) { if (blank) _softTranches.push(blank); return false; }
+      t.id = ++_trancheCounter;
+      if (t.fundSource === undefined) t.fundSource = defaultFundSource(t.program);
+      _softTranches.push(t);
+      renderSoftTranches();
+      return true;
+    };
     renderSoftTranches();
 
     // Auto-NOI toggle
@@ -4914,6 +4943,133 @@
       fmrData: window.HudFmr && _countyFips ? window.HudFmr.getFmrByFips(_countyFips) : null };
   }
 
+  // What usually fills a gap like this (paul, 28 Dec 2026: "how can we get this logic into the workbook and site pro
+  // forma?", then "check project qualifications for gap funding"). The same rules as the quick estimate, from
+  // js/gap-fillers.js: each usual source with whether this project qualifies and why. Nothing is counted until the reader
+  // enters it; "Enter the ones that fit" fills the state credit inputs (left unawarded, as only an award counts here)
+  // and adds the pilot award as a soft-funding row. The gap shown "with them" counts the state credit as awarded.
+  var GAP_STATE_PRICE = 0.72; // COHO's starting price for state credit, as the quick estimate uses (hub/deal-quick.js)
+  var _gapFillPlan = null;
+  function gapFillInputs(fields) {
+    var homes = {};
+    DEAL_AMI_BANDS.forEach(function (pct) {
+      // QAP 3.B.9: the project's units times each unit's AMI over total units, so every income band counts (Codex on #3514).
+      if (!fields['dc-chk-' + pct]) return;
+      var split = 0;
+      ['studio', '1br', '2br', '3br', '4br'].forEach(function (br) { var n = parseInt(fields['dc-units-' + pct + '-' + br], 10); if (n > 0) split += n; });
+      var n = split > 0 ? split : parseInt(fields['dc-units-' + pct], 10);
+      if (n > 0) homes[String(pct)] = n;
+    });
+    return homes;
+  }
+  function renderGapFillers(result, inputs) {
+    function numeric(v) { return v == null ? NaN : Number(v); }
+    function fmt(n) { return n == null || !isFinite(n) ? '\u2014' : '$' + Math.round(n).toLocaleString('en-US'); }
+    var panel = document.getElementById('dc-fill-panel');
+    var GF = window.GapFillers;
+    _gapFillPlan = null;
+    if (!panel) return;
+    var fields = inputs && inputs.fields || {};
+    var gap = result ? numeric(result.fundingGap) : NaN;
+    // Tax-credit application sources only: a market-rate or other rent regime gets no credit or pilot (deal-engine chfaRegime; Codex on #3514).
+    if (!GF || !_costRules || !(gap > 0) || currentDealMode() === 'ownership' || fields['dc-rate-4'] === undefined || (inputs.regime || rentLimitRegime()) !== 'chfa_lihtc') { panel.hidden = true; return; }
+    var credit = fields['dc-rate-4'] ? '4' : '9', year = String(fields['dc-qap-year'] || '2027');
+    // The town only when it lies in the selected county (Codex on #3514): a town from the URL never speaks for another county.
+    var place = _getActivePlaceGeoid(_countyFips) || '';
+    var j123 = GF.p123Place(window.LocalIncentivesData, _gapP123, _gapGeo, { county: _countyFips || '', place: place, year: year });
+    // The mix the deal is computed on: a market study rent schedule when one is in use, else the manual grid (Codex on #3514).
+    var rdm = inputs.resolvedDealMix, homes = {};
+    if (rdm && rdm.available && Array.isArray(rdm.restrictedRows)) rdm.restrictedRows.forEach(function (r) { var t = Number(r.tier); if (t > 0 && r.units > 0) homes[String(t)] = (homes[String(t)] || 0) + r.units; });
+    else homes = gapFillInputs(fields);
+    var mp = GF.midpoint(homes);
+    var tr = inputs.tranches || [], has = function (p) { return tr.some(function (t) { return t.program === p && Number(t.amount) > 0; }); };
+    var ha = fields['dc-ha-partner'], owner = !ha ? null : (ha === 'gp' || ha === 'sponsor' || ha === 'nonprofit' || ha === 'slp_nonprofit') ? 'nonprofit' : 'for_profit';
+    var plan = GF.evaluate({ rules: _costRules, soft: _softFundingStatus, year: year, credit: credit, stateRoundTwo: fields['dc-state-path'] === 'round_two',
+      units: mp.units, midpoint: mp.midpoint, psh: !!fields['dc-fill-psh'], owner: owner, j123: j123, pilotOff: fields['dc-pilot-gap'] === 'no',
+      entered: { state: !!fields['dc-state-awarded'] && Number(fields['dc-state-annual']) > 0, doh: has('doh_hdg'), p123: has('prop123'), cmf: has('chfa_cmf'), hof: has('chfa_hof'), local: has('local_pha') } });
+    // The gap with the sources that fit, the state credit counted as if awarded.
+    var add = plan.rows.filter(function (x) { return x.fit === 'yes'; }), after = null, seniorTerm = parseFloat(fields['dc-senior-maturity']) > 0 ? parseFloat(fields['dc-senior-maturity']) : (parseInt(fields['dc-term'], 10) || 35);
+    // The DOH loan runs the senior loan's term plus six months (QAP 3.B.9): its maturity, not its amortization (Codex on #3514).
+    // Gap funding holds 5 rows; the empty starting row is filled. With no room, the pilot row is not offered or counted.
+    var rowsNow = (typeof window.DealCalcSoftTranches === 'function' ? window.DealCalcSoftTranches() : null) || tr;
+    var room = 5 - rowsNow.filter(function (t) { return !(t.program === 'other' && !(Number(t.amount) > 0)); }).length;
+    if (room < 1) {
+      plan.rows.forEach(function (x) { if (x.fit === 'yes' && x.k !== 'state') { x.fit = 'check'; x.text += ' Gap funding already has 5 rows, so remove one to enter it.'; } });
+      add = add.filter(function (x) { return x.k === 'state'; });
+    }
+    var newRows = [];
+    add.forEach(function (x) {
+      if (x.k === 'doh') newRows.push(x.grant ? { program: 'doh_hdg', amount: x.amt, mode: 'grant', rate: 0, term: 0, maturity: 0, ioYears: 0, loanType: 'amortizing', cashflowPayPct: 100, priority: 6, fundSource: 'nonfederal' }
+        : { program: 'doh_hdg', amount: x.amt, mode: 'loan', rate: 2, term: Math.min(50, Math.ceil(seniorTerm + 0.5)), maturity: Math.min(50, Math.ceil(seniorTerm + 0.5)), ioYears: 0, loanType: 'cash_flow', cashflowPayPct: 50, priority: 6, fundSource: 'nonfederal' });
+      if (x.k === 'p123') newRows.push({ program: 'prop123', amount: x.amt, mode: 'loan', rate: 2.5, term: 40, maturity: 40, ioYears: 0, loanType: 'amortizing', cashflowPayPct: 100, priority: 8, fundSource: 'nonfederal' });
+    });
+    // A state credit the other sources leave no need for is not offered (CHFA sizes it to the gap, QAP 3.M.1).
+    function hypGap(withState) {
+      try {
+        var h = readDealInputs(), s = withState && add.filter(function (x) { return x.k === 'state'; })[0];
+        if (s) { h.fields['dc-state-path'] = s.path; h.fields['dc-state-annual'] = String(s.annual || ''); h.fields['dc-state-awarded'] = true;
+          if (!(Number(h.fields['dc-state-price']) > 0)) h.fields['dc-state-price'] = String(GAP_STATE_PRICE); }
+        h.tranches = (h.tranches || []).concat(newRows.map(function (t, i) { return Object.assign({ id: 900 + i }, t); }));
+        return numeric(dealEngine().computeDeal(h).fundingGap);
+      } catch (_) { return null; }
+    }
+    if (newRows.length && add.some(function (x) { return x.k === 'state'; })) {
+      var without = hypGap(false);
+      if (without != null && isFinite(without) && without < 1000) {
+        plan.rows.forEach(function (x) { if (x.k === 'state' && x.fit === 'yes') { x.fit = 'skip'; x.text = 'with the pilot award, the deal leaves nothing for CHFA to size it to (QAP 3.M.1), so it is not entered.'; } });
+        add = add.filter(function (x) { return x.k !== 'state'; });
+      }
+    }
+    if (add.length) {
+      try {
+        var hyp = readDealInputs(), st = add.filter(function (x) { return x.k === 'state'; })[0];
+        if (st) { hyp.fields['dc-state-path'] = st.path; hyp.fields['dc-state-annual'] = String(st.annual || ''); hyp.fields['dc-state-awarded'] = true;
+          if (!(Number(hyp.fields['dc-state-price']) > 0)) hyp.fields['dc-state-price'] = String(GAP_STATE_PRICE); }
+        hyp.tranches = (hyp.tranches || []).concat(newRows.map(function (t, i) { return Object.assign({ id: 900 + i }, t); }));
+        var r2 = dealEngine().computeDeal(hyp);
+        // The signed gap, so a plan that overfunds the deal says so (fundingGap is floored at 0; Codex on #3514).
+        after = isFinite(numeric(r2.gap)) ? numeric(r2.gap) : numeric(r2.fundingGap);
+      } catch (_) { after = null; }
+    }
+    var FIT = { yes: 'Fits', check: 'Check', no: 'Doesn\u2019t fit', have: 'Entered', skip: 'Not needed' };
+    var COLOR = { yes: 'var(--good, #2e7d32)', check: 'var(--warn, #b26a00)', no: 'var(--border)', have: 'var(--border)', skip: 'var(--border)' };
+    var list = document.getElementById('dc-fill-list');
+    if (list) list.innerHTML = plan.rows.map(function (x) {
+      return '<li style="padding-left:.6rem;border-left:3px solid ' + COLOR[x.fit] + ';"><strong>' + FIT[x.fit] + '. ' + _escHtml(x.label) + ':</strong> ' + _escHtml(x.text) +
+        (x.url && /^https:\/\//.test(x.url) ? ' <a href="' + _escHtml(x.url) + '" target="_blank" rel="noopener">Program \u2197</a>' : '') + '</li>';
+    }).join('');
+    var afterEl = document.getElementById('dc-fill-after'), btn = document.getElementById('dc-fill-enter');
+    var units = mp.units || 1;
+    if (afterEl) afterEl.textContent = add.length && after != null && isFinite(after)
+      ? 'With the ' + (add.length > 1 ? add.length + ' that fit' : 'one that fits') + ', ' + (Math.abs(after) < 1000 ? 'sources would cover the cost' : after > 0 ? 'the gap would be ' + fmt(after) + ' (' + fmt(after / units) + ' a home)' : 'sources would run ' + fmt(-after) + ' above the cost') +
+        ', counting the state credit as awarded' + (add.some(function (x) { return x.k === 'state'; }) && !(Number(fields['dc-state-price']) > 0) ? ' at $' + GAP_STATE_PRICE.toFixed(2) + ', COHO\u2019s starting price (enter your syndicator\u2019s)' : '') +
+        '. Nothing is counted until you enter it: each is awarded in competition.'
+      : 'None of the sources that can be sized here fits this project as entered. Nothing is counted until you enter it.';
+    if (btn) { btn.hidden = !add.length; btn.textContent = add.length > 1 ? 'Enter the ' + add.length + ' that fit' : 'Enter the one that fits'; }
+    var srcEl = document.getElementById('dc-fill-source');
+    if (srcEl) srcEl.textContent = 'Rules: CHFA 2027-2028 QAP 3.L, 3.M.1 and 3.B.9; CHFA program records in data/policy/soft-funding-status.json' +
+      (j123 && j123.asOf ? '; Prop 123 commitments from DOLA\u2019s status sheet as of ' + j123.asOf : '') + '. The AMI midpoint counts every income-restricted home (QAP 3.B.9).';
+    _gapFillPlan = { add: add, rows: newRows };
+    panel.hidden = false;
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target && ev.target.closest && ev.target.closest('#dc-fill-enter');
+    if (!b || !_gapFillPlan) return;
+    var plan = _gapFillPlan, st = plan.add.filter(function (x) { return x.k === 'state'; })[0];
+    if (st) {
+      var p = document.getElementById('dc-state-path'), a = document.getElementById('dc-state-annual'), pr = document.getElementById('dc-state-price');
+      if (p) p.value = st.path;
+      if (a && st.annual) a.value = String(st.annual);
+      if (pr && !(Number(pr.value) > 0)) pr.value = String(GAP_STATE_PRICE);
+      var aw = document.getElementById('dc-state-awarded'); if (aw) aw.checked = true;
+      var w = document.getElementById('dc-state-credit-wrap'); if (w) w.open = true;
+    }
+    var missed = plan.rows.filter(function (t) { return !(typeof window.DealCalcAddTranche === 'function' && window.DealCalcAddTranche(Object.assign({}, t))); });
+    recalculate();
+    var aft = document.getElementById('dc-fill-after');
+    if (missed.length && aft) aft.textContent = 'Gap funding is full (5 rows), so the pilot award was not entered. Remove a row and try again.';
+  });
+
   function recalculate() {
     if (_hydratingSharedScenario) return;
     observeSubjectProject();
@@ -4925,6 +5081,7 @@
     var inputs = readDealInputs();
     _lastResult = dealEngine().computeDeal(inputs);
     renderDealResult(_lastResult, inputs);
+    renderGapFillers(_lastResult, inputs);
     // After the panels that wrap recalculate() have rendered too.
     setTimeout(quietPreCountyAbsence, 0);
     saveManualMix();
@@ -6208,7 +6365,7 @@
       // Mirror the SOFT_PROGRAMS lookup table from the wiring closure.
       [
         ['chfa_htf','CHFA HTF'],['prop123','Prop 123'],['local_pha','Local PHA / Housing Trust'],
-        ['chfa_cmf','CHFA CMF'],['dola_htf','DOLA HTF'],['home','HOME'],['cdbg','CDBG'],
+        ['chfa_cmf','CHFA CMF'],['chfa_hof','CHFA HOF'],['doh_hdg','DOH gap award'],['dola_htf','DOLA HTF'],['home','HOME'],['cdbg','CDBG'],
         ['nhtf','NHTF'],['impact_fee_loan','Impact Fee'],['sponsor_loan','Sponsor Loan'],
         ['historic_tc','Historic TC'],['nmtc','NMTC'],['seller_carry','Seller-carry'],['other','Other']
       ].forEach(function (kv) { progLabels[kv[0]] = kv[1]; });
@@ -7215,6 +7372,8 @@
     loadJson('data/hud-home-rent-limits-co-2026.json').then(function (t) { setProgramRentTables(t, undefined); });
     loadJson('data/policy/prop123-rental-rules.json').then(function (t) { setProgramRentTables(undefined, t); });
     loadJson('data/policy/lihtc-underwriting-rules.json').then(function (t) { _costRules = t; recalculate(); });
+    // The gap suggestion's Prop 123 test: DOLA's commitment lists and the place names they are matched by.
+    Promise.all([loadJson('data/policy/prop123_jurisdictions.json'), loadJson('data/hna/geo-config.json')]).then(function (t) { _gapP123 = t[0]; _gapGeo = t[1]; recalculate(); });
     loadJson('data/policy/chfa-common-app-tables.json').then(function (t) { _chfaTables = t; recalculate(); });
 
     // Phase-4 follow-up — re-scan for <abbr data-glossary> tags now that the
@@ -8311,8 +8470,10 @@
   var SOFT_REFERENCE = [
     { k: 'chfa_htf', id: 'CHFA-HTF', name: 'CHFA HTF' },
     { k: 'prop123', id: 'PROP123-LIHTC-GAP', name: 'Prop 123' },
+    { k: 'doh_hdg', id: 'DOH-HDG', name: 'DOH gap award or Housing Development Grant' },
     { k: 'local_pha', name: 'Local PHA / Housing Trust' },
     { k: 'chfa_cmf', id: 'CHFA-CMF', name: 'CHFA Capital Magnet Fund' },
+    { k: 'chfa_hof', id: 'CHFA-HOF', name: 'CHFA Housing Opportunity Fund' },
     { k: 'dola_htf', id: 'DOLA-HTF', name: 'DOLA HTF' },
     { k: 'home', id: 'HOME-CO', name: 'HOME' },
     { k: 'cdbg', name: 'CDBG' },

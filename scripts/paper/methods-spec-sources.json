@@ -403,7 +403,7 @@
         {
           "file": "hub/deal-quick.js",
           "function": "fillPlan",
-          "sha": "f70eec3c55b3d693"
+          "sha": "065434d3664ae40e"
         },
         {
           "file": "hub/deal-quick.js",
@@ -419,6 +419,38 @@
           "file": "hub/deal-quick.js",
           "function": "softCap",
           "sha": "f6bd8545f57937bd"
+        }
+      ],
+      "reviewed": "2026-12-28"
+    },
+    {
+      "section": "m-calc-fill",
+      "title": "Full calculator gap suggestion (Deal calculator)",
+      "sources": [
+        {
+          "file": "js/gap-fillers.js",
+          "function": "evaluate",
+          "sha": "73274b9778082727"
+        },
+        {
+          "file": "js/gap-fillers.js",
+          "function": "pilotAward",
+          "sha": "8c906f8e9fcef613"
+        },
+        {
+          "file": "js/gap-fillers.js",
+          "function": "p123Place",
+          "sha": "266c2df7c2660438"
+        },
+        {
+          "file": "js/gap-fillers.js",
+          "function": "midpoint",
+          "sha": "3f6fe613917340b4"
+        },
+        {
+          "file": "js/deal-calculator.js",
+          "function": "renderGapFillers",
+          "sha": "a5e4c32039fcd0a1"
         }
       ],
       "reviewed": "2026-12-28"
