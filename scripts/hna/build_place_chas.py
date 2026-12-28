@@ -47,11 +47,13 @@ the place.
 
 Method
 ------
-For each place P:
+Places in HUD's own CHAS place file (summary level 160) use that file
+directly. For a place HUD does not publish:
   For each tract T that overlaps P (from membership doc):
-    weight = T.share_of_tract_area    # frac of tract inside P
+    weight = the WEIGHT RULE above (max of area share and population share,
+             clamped to 1.0; area share alone only where population is missing)
     For each metric M (renter total, ≤30% AMI HHs, cost-burdened, etc.):
-      P.M += T.M × weight   # area-weighted apportionment
+      P.M += T.M × weight
 
 Limitations
 -----------
@@ -467,7 +469,7 @@ def aggregate_place(
     place_pop_map: dict | None = None,
     tract_pop_map: dict | None = None,
 ) -> dict | None:
-    """Compute place-level CHAS by POPULATION-share tract apportionment.
+    """Compute place-level CHAS by tract apportionment (the larger of area and population share).
 
     F28: the prior method weighted each tract by ``share_of_tract_area`` —
     the fraction of the tract's AREA inside the place. For a small town in a
@@ -477,7 +479,7 @@ def aggregate_place(
     share of each tract's POPULATION:
 
         pop_in_overlap ≈ place_pop × share_of_place_area
-        weight         = min(1.0, pop_in_overlap / tract_pop)
+        weight         = min(1.0, max(share_of_tract_area, pop_in_overlap / tract_pop))
 
     and fall back to the legacy area-share only when population data is
     missing for the place or tract.

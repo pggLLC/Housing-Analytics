@@ -5,20 +5,62 @@
       "id": "growth-migration-presets",
       "what": "Growth scenario what-if buttons at 0.5 and 1.5 times the State Demography Office migration forecast (old m=50 and m=150 links).",
       "status": "retired",
-      "retired": "2026-12-27",
-      "pr": "HA #3492 (lab #669 keeps the old m=50 and m=150 links working under their old names)",
-      "why": "Backtest 26 Dec 2026: the 0.5x-1.5x pair had no written source and did not match the record; the middle half of 551 county ten-year spans ran 30% to 142% of the ten years before.",
-      "analysis": "Backtest of COHO predictions, 26 Dec 2026, and the 22 Dec migration-multiplier check (project records; the figures go into the Methods row once paul approves its text).",
-      "replaced_by": "One migration slider from 0% to 200% of the SDO forecast net migration (steps of 5, kept in the link as m=N), marked at 100% (the forecast) and at the record's middle half, 30% to 142% of the ten years before (551 county ten-year spans, SDO components of change, Vintage 2025); 30% and 140% stay as quick picks (lab #670, waiting on paul). No figure is counted differently.",
+      "retired": "2026-12-26",
+      "pr": "HA #3492 (presets 30% and 140%), HA #3501 (slider, port of lab #670); lab #669 keeps old m=50 and m=150 links working under their old names",
+      "why": "Backtest 26 Dec 2026: in the middle half of 551 ten-year spans for Colorado counties (spans from 1980 to 2015), migration came in at 0.30 to 1.42 times the decade before, so 0.5x and 1.5x did not match the record.",
+      "analysis": "Backtest of COHO predictions, 26 Dec 2026; test/migration-record.test.mjs re-derives the record from data/hna/source/dola_components_county.csv (js/projections/scenario-presets.js RECORD).",
+      "replaced_by": "One migration slider from 0% to 200% of the SDO forecast net migration (steps of 5, kept in the link as m=N), marked at 100% (the forecast) and at the record's middle half; 30% and 140% stay as quick picks. Births and deaths stay at the forecast. No figure is counted differently.",
       "might_return_if": "A later SDO vintage's record puts the middle half of outcomes back near 0.5x-1.5x.",
       "rerun": "The backtest scripts move into scripts/backtest/ with the first recheck.",
       "recheck_on": [
         "next SDO county forecast vintage"
       ],
-      "next_recheck": "2027-12-27",
+      "next_recheck": "2027-12-26",
       "methods_anchor": "#m-retired-presets-2026-12",
-      "methods_text_approved": false,
-      "rechecks": []
+      "methods_text_approved": true,
+      "rechecks": [],
+      "methods_text_approved_on": "2026-12-28 (paul card, 'Approve as written')"
+    },
+    {
+      "id": "hna-tenure-recent-movers",
+      "what": "Splitting the 10-year count's household growth into renters and owners by the renter share of households that moved in within the last two years (ACS PUMS).",
+      "status": "retired",
+      "retired": "2026-12-26",
+      "pr": "HA #3492 (port of lab #660 to #664)",
+      "why": "Backtest 26 Dec 2026: the two-year mover split overstated the renter share in every testable window; tested on 2010 to 2020 it gave 63% renters statewide against an actual 43%. Renters move about four times as often as owners at every income.",
+      "analysis": "Backtest of COHO predictions, 26 Dec 2026 (project records); ACS PUMS 2006-2010 and 2015-2019 against Census 2010 and 2020 tenure.",
+      "replaced_by": "Growth split the way households at each income rent or own today (HUD CHAS 2019-2023), with the strain rule and the priced-out rule in Methods section 15. The mover split is shown beside the count as the high end.",
+      "might_return_if": "Renter move rates fall toward owner rates, or a recheck window shows the mover split closer to actual tenure change than today's split in most counties.",
+      "rerun": "The backtest scripts move into scripts/backtest/ with the first recheck.",
+      "recheck_on": [
+        "next ACS 5-year PUMS release"
+      ],
+      "next_recheck": "2027-12-26",
+      "methods_anchor": "#m-retired-movers-2026-12",
+      "methods_text_approved": true,
+      "rechecks": [],
+      "methods_text_approved_on": "2026-12-28 (paul card, 'Approve as written')"
+    },
+    {
+      "id": "hna-town-share-households-only",
+      "what": "Giving a town its share of county household growth by its share of the county's households alone.",
+      "status": "retired",
+      "retired": "2026-12-28",
+      "pr": "HA #3517",
+      "why": "Backtest 26 Dec 2026: in 6 county tests (La Plata, Mesa and Summit; 2010-2020 and 2020-2024), half the household share and half the town's share of county household growth since 2010 placed growth better in 5.",
+      "analysis": "Backtest of COHO predictions, 26 Dec 2026, section 8 (project records).",
+      "replaced_by": "Half the town's share of county households and half its share of county household growth from 2010 to 2024 (Census 2010, SDO 2024); places with no growth share keep the household share. The household share alone is shown beside the count.",
+      "might_return_if": "A recheck on a new SDO town estimate or the 2030 Census shows the household share alone misplacing less growth in most county tests.",
+      "rerun": "The backtest scripts move into scripts/backtest/ with the first recheck.",
+      "recheck_on": [
+        "next SDO municipal household estimates",
+        "2030 Census"
+      ],
+      "next_recheck": "2027-12-28",
+      "methods_anchor": "#m-retired-town-split-2026-12",
+      "methods_text_approved": true,
+      "rechecks": [],
+      "methods_text_approved_on": "2026-12-28 (paul card, 'Approve as written')"
     }
   ]
 }
