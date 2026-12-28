@@ -52,6 +52,9 @@ async function openPage(search, savedSubject, options = {}) {
   // The page opens as the quick estimate at every width (1 Dec 2026). These tests drive the full calculator, so the
   // visit starts with it open, as after a press of "Open the full calculator" (the choice the page keeps for the visit).
   if (!options.quick) w.sessionStorage.setItem('dc-phone-full', '1');
+  // Figures in these tests were recorded on the calculator's old $20,000,000 start; the start rule itself
+  // (js/deal-start-cost.js) is tested in test/deal-start-cost.test.js. options.startTdc: null for the live rule.
+  if (options.startTdc !== null) w.__DealCalcStartTdc = options.startTdc || 20000000;
   w.matchMedia = () => ({ matches: false, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} });
   // Classic scripts (head and inline) run as parsed; deferred ones after the
   // parse, in order; then DOMContentLoaded. CDN libraries (PDF export) skipped.

@@ -392,9 +392,34 @@
           "file": "hub/deal-quick.js",
           "function": "costGrowth",
           "sha": "d4db13faece69990"
+        },
+        {
+          "file": "js/deal-start-cost.js",
+          "function": "startCost",
+          "sha": "e401c6e46b6b1eac"
+        },
+        {
+          "file": "js/deal-calculator.js",
+          "function": "applyStartCost",
+          "sha": "c925ba4b2d448d20"
+        },
+        {
+          "file": "js/deal-calculator.js",
+          "function": "refreshStartCost",
+          "sha": "59bed14e29cb7f24"
+        },
+        {
+          "file": "js/deal-calculator.js",
+          "function": "setStartCostValues",
+          "sha": "c297051d3f6002ee"
+        },
+        {
+          "file": "js/deal-cost-basis.js",
+          "function": "exampleLines",
+          "sha": "bffdc286a9e71d85"
         }
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "section": "m-quick-fill",
@@ -491,6 +516,23 @@
         }
       ],
       "reviewed": "2026-12-27"
+    },
+    {
+      "section": "m-partnership-split",
+      "title": "Partnership split and exit (Deal calculator)",
+      "sources": [
+        {
+          "file": "js/deal-engine.js",
+          "function": "partnershipTerms",
+          "sha": "c4d678fccb8af5ef"
+        },
+        {
+          "file": "js/deal-engine.js",
+          "function": "capitalWaterfall",
+          "sha": "cea56de88b98974f"
+        }
+      ],
+      "reviewed": "2026-12-28"
     }
   ]
 }
