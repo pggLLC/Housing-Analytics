@@ -89,7 +89,7 @@
   /** The AMI midpoint (QAP 3.B.9): the sum of each unit's AMI over the units. homes: { '30': n, ... } */
   function midpoint(homes) {
     var u = 0, s = 0;
-    Object.keys(homes || {}).forEach(function (k) { var n = Math.round(Number(homes[k]) || 0); if (n > 0 && isFinite(Number(k))) { u += n; s += n * Number(k); } });
+    Object.keys(homes || {}).forEach(function (k) { var n = Math.round(Number(homes[k]) || 0); var ami = /^\d+(\.\d+)?$/.test(String(k)) ? parseFloat(k) : NaN; if (n > 0 && ami > 0) { u += n; s += n * ami; } });
     return { units: u, midpoint: u > 0 ? s / u : null };
   }
 
