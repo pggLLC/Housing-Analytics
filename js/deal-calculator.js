@@ -247,6 +247,94 @@
     else if (typeof fetch === 'function') fetch('data/fred-data.json').then(function (r) { return r.ok ? r.json() : null; })
       .then(function (doc) { if (doc) { _fredForBuilder = doc; refreshStartCost(); } }).catch(function () {});
   }
+  // The homes from the Market check (paul, 28 Dec 2026: "full calculator should open based on market analysis, or start
+  // at number of homes"; after an independent QA, picked "Market check homes only"). The Market check keeps the homes and AMI
+  // mix set under Capture rate for its place in this tab (sessionStorage coho-market-scenario-v1, hub/market.js), as
+  // the quick estimate reads them. The full calculator opens on them only while its own 60-home start is untouched:
+  // no link, no saved rent schedule, no homes typed. The start cost then follows them (Methods #m-quick-cost).
+  var MARKET_KEY = 'coho-market-scenario-v1', MARKET_TIERS = [30, 40, 50, 60];
+  function marketScenarioFor(geoids) {
+    try {
+      var o = JSON.parse(window.sessionStorage.getItem(MARKET_KEY) || 'null');
+      if (!o || o.v !== 1 || o.undone || geoids.indexOf(String(o.g)) < 0) return null;
+      var mix = {}, n = 0;
+      if (o.mx && typeof o.mx === 'object') MARKET_TIERS.forEach(function (t) { var x = Math.max(0, Math.round(+o.mx[t]) || 0); mix[t] = x; n += x; });
+      else if (MARKET_TIERS.indexOf(+o.t) > -1) { n = Math.round(+o.u) || 0; MARKET_TIERS.forEach(function (t) { mix[t] = t === +o.t ? n : 0; }); }
+      return n >= 1 && n <= 1000 ? { g: String(o.g), units: n, mix: mix } : null;
+    } catch (_) { return null; }
+  }
+  function marketHomesUntouched() {
+    // A place in the address (?geoid=, as the step bar and menus carry it) is navigation, not a saved deal;
+    // any other link setting is a share link or deal file and keeps its own homes (Codex, #3525).
+    var deal = linkParams(); deal.delete('geoid'); deal.delete('fips');
+    if (forSalePage() || deal.toString()) return false;
+    var ids = ['dc-units'].concat(DEAL_AMI_BANDS.map(function (p) { return 'dc-units-' + p; }));
+    return ids.every(function (id) { var el = document.getElementById(id); return !el || String(el.value) === String(el.defaultValue); })
+      && !(_resolvedDealMix && (_resolvedDealMix.active || _resolvedDealMix.available));
+  }
+  function pageGeoids() {
+    var out = [], key = _dcGetJurisdictionGeoKey(), county = document.getElementById('dc-county-select');
+    if (key) out.push(key.split(':')[1]);
+    if (county && county.value) out.push(String(county.value));
+    return out;
+  }
+  function setMarketRows(m, why) {
+    var prov = window.InputProvenance;
+    DEAL_AMI_BANDS.forEach(function (pct) {
+      var inp = document.getElementById('dc-units-' + pct), chk = document.getElementById('dc-chk-' + pct);
+      var u = m ? (m.mix[pct] || 0) : Number(inp && inp.defaultValue) || 0;
+      if (chk) chk.checked = m ? u > 0 : chk.defaultChecked;
+      if (inp) { inp.value = String(u); if (prov && m) prov.mark(inp, { status: 'yours', why: why }); }
+    });
+    var units = document.getElementById('dc-units');
+    if (units) { units.value = m ? String(m.units) : units.defaultValue; if (prov && m) prov.mark(units, { status: 'yours', why: why }); }
+  }
+  // The note describes the homes only while they are still the Market check's: an edit to the homes or the mix
+  // removes it, as the quick estimate's own line does (Codex, #3525).
+  function marketNoteStale(note) {
+    var m = note && note._marketMix;
+    if (!m) return true;
+    var units = document.getElementById('dc-units');
+    if (units && String(units.value) !== String(m.units)) return true;
+    return DEAL_AMI_BANDS.some(function (pct) {
+      var inp = document.getElementById('dc-units-' + pct), chk = document.getElementById('dc-chk-' + pct);
+      var want = m.mix[pct] || 0, have = inp ? (Number(inp.value) || 0) : 0;
+      if (chk && !chk.checked) have = 0;
+      return have !== want;
+    });
+  }
+  function applyMarketHomes() {
+    if (!marketHomesUntouched()) return;
+    var m = marketScenarioFor(pageGeoids());
+    if (!m) return;
+    var words = MARKET_TIERS.filter(function (t) { return m.mix[t] > 0; }).map(function (t) { return m.mix[t] + ' at ' + t + '%'; }).join(', ');
+    setMarketRows(m, 'Set in your Market check for this place: ' + words + ' AMI.');
+    var unitsEl = document.getElementById('dc-units');
+    var note = document.getElementById('dc-market-homes');
+    if (!note && unitsEl) {
+      note = document.createElement('p');
+      note.id = 'dc-market-homes'; note.className = 'dc-hint';
+      note.style.cssText = 'margin:.3rem 0 0;font-size:.82rem;color:var(--muted);';
+      // The quick start's homes line is what a visitor sees first; the pro forma's own field is further down.
+      // js/deal-calculator-quick.js moves the note there too if it renders later.
+      var qHomes = document.getElementById('dq-homes');
+      if (qHomes) qHomes.insertAdjacentElement('afterend', note);
+      else (unitsEl.closest('label') || unitsEl).insertAdjacentElement('afterend', note);
+    }
+    if (note) {
+      note._marketMix = m;
+      note.textContent = 'From your Market check: ' + m.units + ' homes (' + words + ' AMI). ';
+      var undo = document.createElement('button');
+      undo.type = 'button'; undo.className = 'btn-link';
+      undo.style.cssText = 'min-height:44px;padding:.1rem .35rem;border:0;background:none;color:var(--link,var(--accent));font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;'; undo.textContent = 'Use the 60-home start instead';
+      undo.addEventListener('click', function () {
+        try { var o = JSON.parse(window.sessionStorage.getItem(MARKET_KEY) || 'null'); if (o) { o.undone = true; window.sessionStorage.setItem(MARKET_KEY, JSON.stringify(o)); } } catch (_) {}
+        setMarketRows(null); note.remove(); recalculate();
+      });
+      note.appendChild(undo);
+    }
+    recalculate();
+  }
   function costTableHtml() {
     var cb = costBasisModule();
     if (!cb) return '<p>Cost lines are unavailable: js/deal-cost-basis.js did not load.</p>';
@@ -5212,6 +5300,10 @@
     observeSubjectProject();
     _resolvedDealMix = resolveDealMix();
     renderDealMixContext(_resolvedDealMix);
+    // A saved rent schedule that resolves later sets the homes itself: the Market check note no longer
+    // describes them (Codex, #3525).
+    var _mkNote = document.getElementById('dc-market-homes');
+    if (_mkNote && ((_resolvedDealMix && _resolvedDealMix.available) || marketNoteStale(_mkNote))) _mkNote.remove();
     // A saved rent schedule or a loaded mix can set the homes without an
     // input event; keep the untouched starting budget sized to them.
     var _startMoved = _startCostFollows ? setStartCostValues(true) : null;
@@ -7535,6 +7627,7 @@
     }
 
     applyStartCost();
+    applyMarketHomes();
 
     // Eagerly trigger the HUD LIHTC dataset load so the Peer Deals panel
     // has data ready when the user picks a county. Non-blocking; fails

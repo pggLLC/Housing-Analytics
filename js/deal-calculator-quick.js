@@ -458,6 +458,9 @@
     var host = $('dcQuick');
     if (!host || !$('dealCalcMount')) return;
     render(host);
+    // "From your Market check: N homes" (js/deal-calculator.js applyMarketHomes) sits under the homes it set.
+    var marketNote = $('dc-market-homes'), homesLine = $('dq-homes');
+    if (marketNote && homesLine) homesLine.insertAdjacentElement('afterend', marketNote);
     host.addEventListener('change', push);
     host.addEventListener('click', onClick);
     // Homes update as they are typed. The total waits for the reader to finish (change), since scaling
