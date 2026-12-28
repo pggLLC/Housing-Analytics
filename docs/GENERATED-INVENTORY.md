@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-28T16:08:58.433Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-28T19:38:23.560Z. Do not edit by hand.
 
 ---
 
@@ -72,7 +72,7 @@
 | `market-analysis.html` | Full market study | COHO Analytics | 9.5 KB |
 | `market-intelligence.html` | Colorado Deep Dive | COHO Analytics | 1.1 KB |
 | `member-sign-in.html` | Member sign in | COHO Analytics | 9.9 KB |
-| `methods.html` | Computational Methods | COHO Analytics | 68.4 KB |
+| `methods.html` | Computational Methods | COHO Analytics | 70.3 KB |
 | `og-card.html` | Share card — COHO Analytics | 2.1 KB |
 | `opportunities-hub.html` | Opportunities · COHO Analytics | 12.3 KB |
 | `pipeline.html` | How Affordable Housing Gets Built in Colorado | COHO Analytics | 2.2 KB |
@@ -328,7 +328,7 @@
 | `data/derived/market-analysis/neighborhood_access.json` | 3.87 MB | ✅ | — |
 | `data/derived/market-analysis/site_opportunities.json` | 9.3 KB | ✅ | — |
 | `data/derived/market-analysis/subsidy_layers.json` | 1.8 KB | ✅ | — |
-| `data/discovery-reports/latest.json` | 306.1 KB | ✅ | — |
+| `data/discovery-reports/latest.json` | 306.2 KB | ✅ | — |
 | `data/entitled-land/findings.json` | 2.1 KB | ✅ | — |
 | `data/environmental/epa-superfund-co.json` | 333.9 KB | ✅ | — |
 | `data/fixtures/example-for-sale-broad-income.scenario.json` | 7.0 KB | ✅ | — |
@@ -2101,7 +2101,7 @@
 
 ## Test Files
 
-840 test files found.
+841 test files found.
 
 | File | Size |
 |------|------|
@@ -2303,7 +2303,7 @@
 | `test/deal-report-pdf-last-page.test.js` | 4.9 KB |
 | `test/deal-review-checks.test.js` | 7.7 KB |
 | `test/deal-slider-extremes.test.js` | 6.0 KB |
-| `test/deal-start-cost.test.js` | 7.5 KB |
+| `test/deal-start-cost.test.js` | 13.4 KB |
 | `test/deal-surface-dom-guard.test.mjs` | 4.5 KB |
 | `test/deal-tracker-wording.test.js` | 5.4 KB |
 | `test/deal-workbook-checks.test.js` | 4.3 KB |
@@ -2403,7 +2403,7 @@
 | `test/hamilton-perry-option.test.js` | 18.0 KB |
 | `test/headship-held-option.test.js` | 14.0 KB |
 | `test/helpers/ci-wiring.js` | 2.5 KB |
-| `test/helpers/deal-calculator-page.cjs` | 5.4 KB |
+| `test/helpers/deal-calculator-page.cjs` | 5.9 KB |
 | `test/helpers/deal-engine-b1-expected.cjs` | 3.7 KB |
 | `test/helpers/deal-engine-g-expected.cjs` | 1.7 KB |
 | `test/helpers/deal-engine-gc-expected.cjs` | 2.3 KB |
@@ -2869,6 +2869,7 @@
 | `tests/test_acs_vintage_var_aliases.py` | 4.2 KB |
 | `tests/test_agency_releases.py` | 16.9 KB |
 | `tests/test_alerts_archive_size.py` | 3.1 KB |
+| `tests/test_alerts_fetch_retry.py` | 4.5 KB |
 | `tests/test_award_rows.py` | 4.3 KB |
 | `tests/test_bps_monthly.py` | 6.4 KB |
 | `tests/test_build_chfa_apartment_survey.py` | 7.0 KB |
