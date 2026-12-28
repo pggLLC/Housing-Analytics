@@ -6821,7 +6821,7 @@
         // and the note says so (Codex on #3534).
         function gapPriceNote() {
           var lead = '$' + Math.min(1.05, eqP + 0.03).toFixed(2) + ' to $' + Math.max(0.70, eqP - 0.03).toFixed(2) + '/credit (a higher price needs less credit). CHFA\'s gap calculation sets this credit, so the price changes the credit needed';
-          var ends = [[numeric(tornado.pHi), eqHi], [numeric(tornado.pLo), eqLo]].filter(function (e) { return isFinite(e[1]) && Math.abs(e[1] - equity) > 0.5; });
+          var ends = [[numeric(tornado.pHi), eqHi], [numeric(tornado.pLo), eqLo]].filter(function (e) { return Number.isFinite(e[1]) && Math.abs(e[1] - equity) > 0.5; });
           if (!ends.length) return lead + ', not the equity (' + fmt(equity) + ' either way).';
           return lead + '. ' + ends.map(function (e) {
             return 'At $' + e[0].toFixed(2) + ' the credit needed reaches CHFA\'s limit from its other methods, so equity is ' + fmt(e[1]) +
