@@ -22,7 +22,7 @@
 //
 // Env: GITHUB_TOKEN, GITHUB_REPOSITORY, HEALTH_MODE (daily|weekly; default from the
 // weekday, Monday = weekly), HEALTH_MUTATE (false = print only), HEALTH_ASSIGNEE,
-// HEALTH_SITE_URL (default https://cohoanalytics.com/version.json).
+// HEALTH_SITE_URL (default: version.json at the root of the public site).
 
 import fs from 'node:fs';
 import { ghRequest, lastSuccessfulRun, listOpenIssues, listWorkflows, scheduledCrons } from './workflow-outcome-monitor.mjs';
@@ -252,7 +252,8 @@ async function main() {
   const mode = process.env.HEALTH_MODE || (new Date(now).getUTCDay() === 1 ? 'weekly' : 'daily');
   const mutate = process.env.HEALTH_MUTATE !== 'false';
   const branch = process.env.HEALTH_BRANCH || 'main';
-  const siteUrl = process.env.HEALTH_SITE_URL || 'https://cohoanalytics.com/version.json';
+  const SITE_HOST = 'cohoanalytics.com';
+  const siteUrl = process.env.HEALTH_SITE_URL || `https://${SITE_HOST}/version.json`; // built at deploy, so not a repo file
   const state = await collect({ repo, token, branch, now, siteUrl });
   const body = renderBody(state, now);
   console.log(body);

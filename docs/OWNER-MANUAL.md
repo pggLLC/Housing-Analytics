@@ -27,7 +27,7 @@ itself has stopped: open Actions, then "Site Health Inbox", and read the last ru
 |---|---|---|
 | About 75 scheduled jobs fetch data, check links and audit pages | daily to yearly | Actions tab; failures in the health inbox |
 | Data bots commit new data straight to main | when a fetch finds new data | commits by github-actions[bot] |
-| The public site redeploys | on every change to main | Actions, then "Deploy to GitHub Pages"; `https://cohoanalytics.com/version.json` names the commit |
+| The public site redeploys | on every change to main | Actions, then "Deploy to GitHub Pages"; `version.json` at the site root names the commit |
 | The Pages deploy watchdog | hourly | opens an issue if the live site stops matching main |
 
 A data job checks its own result before it commits (`scripts/audit/feed-guard.json`).

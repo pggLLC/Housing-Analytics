@@ -14,7 +14,7 @@ const ok = (m) => console.log(`  ✓ ${m}`);
 const check = (cond, m) => (cond ? ok(m) : fail(m));
 
 const now = Date.parse('2026-12-28T12:00:00Z');
-const run = (conclusion, iso, status = 'completed') => ({ status, conclusion, created_at: iso, html_url: `https://x/${iso}` });
+const run = (conclusion, iso, status = 'completed') => ({ status, conclusion, created_at: iso, html_url: `https://example.com/run/${iso}` });
 
 // judgeRuns: the cases the outcome monitor does not alert on are red here.
 check(judgeRuns([run('cancelled', '2026-12-20T05:00:00Z'), run('success', '2026-11-20T05:00:00Z')], now).red,
@@ -82,7 +82,7 @@ check(/all clear/.test(renderComment(base, 'weekly')), 'a clean weekly comment i
 const bad = { ...base,
   red: [{ id: 'fetch-market-rents', name: 'Fetch CO Market Rents', conclusion: 'cancelled', at: '2026-12-20T05:00:00Z', lastOkAt: '2026-11-20T05:00:00Z', url: 'https://x' }],
   backlog: { ...base.backlog, codexReview: 2 },
-  idlePrs: [{ number: 9, title: 'T', url: 'https://p', idleDays: 5 }],
+  idlePrs: [{ number: 9, title: 'T', url: 'https://example.com/pr/9', idleDays: 5 }],
   deploy: { ...base.deploy, lagHours: 20, pending: 2, behind: true },
 };
 const ex = exceptions(bad);
