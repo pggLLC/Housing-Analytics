@@ -31,7 +31,14 @@ After writing, it rebuilds data/policy/housing-policy-scorecard.json, which
 derives prop123_committed from this file, and runs validate-schemas.
 
 --from-dir reads saved copies (cycle1.csv, fasttrack.csv, commitment-filings.html,
-compliant.csv, status.csv) instead of fetching. The script refuses to write when a
+compliant.csv, status.csv) instead of fetching. --skip-filings-page builds without
+the commitment-filings page, which answers cloud runners with 403; by 2026-12 the
+page no longer holds a second-cycle table, so it only adds begin dates and
+lengths, which are then carried from the last build.
+
+A filing that was on DOLA's status sheet at the last build and is gone now is
+not dropped silently: it is listed in next_cycle.dropped_from_status_sheet with
+what the sheet last said, and the jurisdiction's next_cycle becomes null. The script refuses to write when a
 list parses to fewer rows than DOLA states, or when a name in lists 2-4 cannot
 be placed, so a changed page leaves the committed file as it was.
 """
@@ -59,7 +66,9 @@ FAST_TRACK_SHEET = 'https://docs.google.com/spreadsheets/d/1MNi6SG8rNaXxVojOAYOM
 COMPLIANT_SHEET = 'https://docs.google.com/spreadsheets/d/1OuAIp8mpoR7GNW0kDWb1Ubl5iuRQLJkfvDkW0OQh-Ug/export?format=csv&gid=1420508288'
 # Same workbook, first tab: every 2027-2029 filing with DOLA's status.
 STATUS_SHEET = 'https://docs.google.com/spreadsheets/d/1OuAIp8mpoR7GNW0kDWb1Ubl5iuRQLJkfvDkW0OQh-Ug/export?format=csv&gid=0'
-STATUS_HEADER = ['Status', 'Jurisdiction', 'Commitment Date', 'Affordable Unit Goal']
+# DOLA has swapped the first two columns before (Status first until 2026-11,
+# Jurisdiction first by 2026-12); either order is read, nothing else.
+STATUS_COLUMNS = {'Status', 'Jurisdiction', 'Commitment Date', 'Affordable Unit Goal'}
 STATUSES = ('Approved', 'Contingent Approval', 'Pending')
 COMPLIANT_HEADER = ['Jurisdiction', 'Date of Fast Track Review Compliance',
                     'Date of Unit Commitment Compliance', 'Required Unit Commitment Met']
@@ -170,13 +179,16 @@ def parse_name(raw):
     Returns (key, display name, kind, type). The display name follows the
     form this file has always used ("Town of Akron", "Adams County").
     """
-    n = re.sub(r'\s+', ' ', raw).strip()
+    n = re.sub(r'\s+', ' ', raw).strip().replace(' & ', ' and ')
     m = re.fullmatch(r'(.+?),\s*(Town|City|County|City and County|Tribe)(?: of)?', n, flags=re.I)
     # The fast-track sheet also drops the comma ("Parker Town of"); only the
     # trailing "of" marks that form, so a bare "Lake City" stays a name.
     m = m or re.fullmatch(r'(.+?)\s+(Town|City|City and County) of', n, flags=re.I)
     if m:
         base, form = m.group(1).strip(), m.group(2).title().replace('And', 'and')
+    elif re.search(r'\sTribe$', n, flags=re.I):
+        # The status and fully compliant sheets write "Southern Ute Tribe".
+        base, form = re.sub(r'\s+Tribe$', '', n, flags=re.I).strip(), 'Tribe'
     elif re.search(r'\sCounty$', n, flags=re.I):
         base, form = re.sub(r'\s+County$', '', n, flags=re.I).strip(), 'County'
     else:
@@ -190,6 +202,9 @@ def parse_name(raw):
     key_base = base.lower().replace('mt.', 'mount')
     key_base = ALIASES.get(key_base, key_base)
     if form == 'Tribe':
+        # "Southern Ute Indian Tribe" (fast-track sheet) is the cycle-1
+        # "Southern Ute, Tribe of".
+        key_base = key_base.replace(' indian', '')
         return 'tribe:' + key_base, TRIBES.get(key_base, base + ' Tribe'), 'tribe', 'Tribe'
     if form == 'County':
         return 'county:' + key_base, base + ' County', 'county', 'County'
@@ -215,7 +230,8 @@ def place_key(index, raw):
     return None
 
 
-def build(src):
+def build(src, prev=None):
+    prev = prev or {}
     # 1. First-cycle filings.
     rows = list(csv.DictReader(io.StringIO(src['cycle1'])))
     units_col = next(c for c in rows[0] if c.lower().startswith('proposed'))
@@ -295,8 +311,14 @@ def build(src):
         if not row or not row[0].strip():
             continue
         items += 1
-        if len(row) < 4 or not row[1].strip() or not row[2].strip() or to_int(row[3]) is None:
+        # DOLA writes N/A in both unit columns for a tribe it verified on fast
+        # track alone (both Ute tribes, 2026-12-18); those are kept as unknown,
+        # never zero. Any other gap is an incomplete row.
+        units_na = len(row) >= 4 and row[2].strip().upper() == 'N/A' and row[3].strip().upper() == 'N/A'
+        if len(row) < 4 or not row[1].strip() or (not units_na and (not row[2].strip() or to_int(row[3]) is None)):
             raise ValueError('fully compliant row %r is incomplete' % (row,))
+        if units_na and parse_name(row[0])[2] != 'tribe':
+            raise ValueError('fully compliant row %r has N/A units but is not a tribe' % (row,))
         key = place_key(index, row[0])
         if key is None:
             unplaced.append(('fully compliant', row[0]))
@@ -307,8 +329,8 @@ def build(src):
         rec['status'] = 'Commitment Met'
         rec['compliance_verified'] = {
             'expedited_review': iso(row[1]),
-            'unit_commitment': iso(row[2]),
-            'required_units_met': to_int(row[3]),
+            'unit_commitment': None if units_na else iso(row[2]),
+            'required_units_met': None if units_na else to_int(row[3]),
         }
         met += 1
     if not items:
@@ -318,7 +340,7 @@ def build(src):
     # every filing; the commitment-filings page adds begin date and length
     # for the ones it lists.
     page = {}
-    for row in table_rows(src['filings']):
+    for row in (table_rows(src['filings']) if src.get('filings') else []):
         if len(row) != 5 or not re.search(r'\d+/\d+/\d{4}', row[1]) or not re.search(r'years?', row[3]):
             continue
         if to_int(row[4]) is None:
@@ -326,12 +348,21 @@ def build(src):
             # would understate unit_goal_total.
             raise ValueError('second-cycle filing %s has no numeric unit goal: %r' % (row[0], row[4]))
         page[parse_name(row[0])[0]] = row
+    # With no second-cycle table on the page, keep the begin date and length
+    # the page gave at an earlier build.
+    prev_nc = {f['name']: f for f in ((prev.get('next_cycle') or {}).get('filings') or [])}
+    carry = not page
     s_rows = list(csv.reader(io.StringIO(src['status'])))
-    if not s_rows or [c.strip() for c in s_rows[0][:4]] != STATUS_HEADER:
+    head = [c.strip() for c in s_rows[0][:4]] if s_rows else []
+    if set(head) != STATUS_COLUMNS:
         raise ValueError('status sheet header changed: %r' % (s_rows[0] if s_rows else None))
+    order = [head.index(c) for c in ('Status', 'Jurisdiction', 'Commitment Date', 'Affordable Unit Goal')]
     next_cycle, seen = [], set()
-    for row in s_rows[1:]:
-        if len(row) < 4 or not row[1].strip():
+    for raw in s_rows[1:]:
+        if len(raw) < 4:
+            continue
+        row = [raw[i] for i in order]
+        if not row[1].strip():
             continue
         status = row[0].strip()
         if status not in STATUSES:
@@ -374,7 +405,13 @@ def build(src):
             if index[placed]['next_cycle'] is not None:
                 raise ValueError('two status-sheet rows place on %s' % index[placed]['name'])
             index[placed]['next_cycle'] = entry
-        next_cycle.append(dict({'name': index[placed]['name'] if placed else display}, **entry))
+        out_name = index[placed]['name'] if placed else display
+        if carry and out_name in prev_nc and prev_nc[out_name].get('begins'):
+            # The filings the page listed: keep its submission date too, as
+            # the build always preferred it.
+            for f in ('submitted', 'begins', 'length'):
+                entry[f] = prev_nc[out_name].get(f)
+        next_cycle.append(dict({'name': out_name}, **entry))
     if page:
         raise ValueError('filings on the commitment-filings page missing from the status sheet: %s'
                          % sorted(r[0] for r in page.values()))
@@ -383,6 +420,30 @@ def build(src):
 
     if unplaced:
         raise ValueError('names DOLA lists that match no cycle-1 filing: %s' % unplaced)
+
+    # Filings on the sheet at the last build that are gone now, plus any
+    # flagged earlier that have not come back.
+    # Compare by key, not display name: a filing can change name between
+    # builds when it newly places on its cycle-1 record ("Southern Ute Tribe"
+    # became "Southern Ute Indian Tribe" in 2026-12).
+    def drop_key(n):
+        return parse_name(n)[0]
+    now_keys = {drop_key(e['name']) for e in next_cycle}
+    dropped = [d for d in ((prev.get('next_cycle') or {}).get('dropped_from_status_sheet') or [])
+               if drop_key(d['name']) not in now_keys]
+    flagged = {drop_key(d['name']) for d in dropped}
+    for name, f in sorted(prev_nc.items()):
+        if drop_key(name) not in now_keys and drop_key(name) not in flagged:
+            dropped.append({
+                'name': name,
+                'last_status': f.get('status'),
+                'submitted': f.get('submitted'),
+                'unit_goal': f.get('unit_goal'),
+                'last_listed_build': prev.get('updated'),
+                'missing_since_build': date.today().isoformat(),
+                'note': 'On DOLA\'s status sheet at the last build, not on it now. DOLA gives no reason; '
+                        'confirm with DOLA before calling it withdrawn or rejected.',
+            })
 
     records.sort(key=lambda r: (r['kind'] != 'county', r['name'].lower()))
     return {
@@ -393,7 +454,10 @@ def build(src):
             'fast_track': {'page': FAST_TRACK_PAGE, 'sheet': FAST_TRACK_SHEET.split('/export')[0],
                            'sheet_last_updated': ft_updated},
             'fully_compliant': {'page': COMPLIANT_PAGE, 'sheet': COMPLIANT_SHEET.split('/export')[0]},
-            'next_cycle_filings': {'page': FILINGS_PAGE},
+            'next_cycle_filings': {'page': FILINGS_PAGE,
+                                   'begins_and_length': ('read from this page' if not carry else
+                                                         'carried from earlier builds: the page had no '
+                                                         'second-cycle table at this build')},
             'next_cycle_status': {'page': COMPLIANT_PAGE, 'sheet': STATUS_SHEET.split('/export')[0]},
         },
         'note': NOTE,
@@ -411,6 +475,7 @@ def build(src):
             'unit_goal_total': sum(e['unit_goal'] for e in next_cycle if e['unit_goal'] is not None),
             'unit_goal_unstated': sum(1 for e in next_cycle if e['unit_goal'] is None),
             'filings': sorted(next_cycle, key=lambda e: e['name'].lower()),
+            'dropped_from_status_sheet': dropped,
         },
         'jurisdictions': records,
     }
@@ -419,29 +484,38 @@ def build(src):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--from-dir', help='read saved copies instead of fetching')
+    ap.add_argument('--skip-filings-page', action='store_true',
+                    help='build without the commitment-filings page (403 from cloud runners)')
     args = ap.parse_args()
     if args.from_dir:
         def rd(name):
             with open(os.path.join(args.from_dir, name), encoding='utf-8') as fh:
                 return fh.read()
         src = {'cycle1': rd('cycle1.csv'), 'fasttrack': rd('fasttrack.csv'),
-               'filings': rd('commitment-filings.html'), 'compliant': rd('compliant.csv'),
+               'filings': None if args.skip_filings_page else rd('commitment-filings.html'),
+               'compliant': rd('compliant.csv'),
                'status': rd('status.csv')}
     else:
         src = {'cycle1': fetch(CYCLE1_SHEET), 'fasttrack': fetch(FAST_TRACK_SHEET),
-               'filings': fetch(FILINGS_PAGE), 'compliant': fetch(COMPLIANT_SHEET),
+               'filings': None if args.skip_filings_page else fetch(FILINGS_PAGE),
+               'compliant': fetch(COMPLIANT_SHEET),
                'status': fetch(STATUS_SHEET)}
     try:
-        out = build(src)
         prev = {}
         if os.path.exists(OUTPUT):
             with open(OUTPUT, encoding='utf-8') as fh:
                 prev = json.load(fh)
+        out = build(src, prev)
         # DOLA's verifications and second-cycle filings only accumulate, so a
         # smaller count means a list did not parse in full.
         for label, now, before in (
             ('commitment_met_count', out['commitment_met_count'], prev.get('commitment_met_count')),
-            ('next_cycle filed_count', out['next_cycle']['filed_count'], (prev.get('next_cycle') or {}).get('filed_count')),
+            # A filing DOLA took off the sheet is flagged in dropped_from_status_sheet,
+            # so count it here; any other fall still stops the build.
+            ('next_cycle filed_count', out['next_cycle']['filed_count'] + sum(
+                1 for d in out['next_cycle']['dropped_from_status_sheet']
+                if d['missing_since_build'] == out['updated']),
+             (prev.get('next_cycle') or {}).get('filed_count')),
         ):
             if isinstance(before, int) and now < before:
                 raise ValueError('%s fell from %d to %d' % (label, before, now))
