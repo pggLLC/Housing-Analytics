@@ -229,14 +229,17 @@
     var host = String((global.location && global.location.hostname) || '');
     return /^(www\.)?cohoanalytics\.com$/.test(host);
   }
+  // Three kinds (paul, 28 Dec 2026: "shouldn't it also delineate tax credit vs other rentals?"): tax credit rentals,
+  // middle-income rentals and homes for sale. Both rentals walk the rental steps; Some of each presses its two.
+  var KINDS = [['rent', 'Tax credit', 'lihtc-rental'], ['mid', 'Middle income', 'middle-income-rental'], ['own', 'For sale', 'for-sale']];
   function tenureRow(prod) {
-    var own = prod === 'for-sale' || prod === 'mixed', rent = prod !== 'for-sale';
-    var b = function (k, label, on) { return '<button type="button" class="sp-ten" data-sp-tenure="' + k + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + label + '</button>'; };
-    return '<span class="sp-tenure" role="group" aria-label="What you are building"><span class="sp-ten-label">Building:</span>' +
-      b('rent', 'Rentals', rent) + b('own', 'Homes for sale', own) + '</span>';
+    var on = function (k) { return k === 'own' ? prod === 'for-sale' || prod === 'mixed' : k === 'mid' ? prod === 'middle-income-rental' : prod !== 'for-sale' && prod !== 'middle-income-rental'; };
+    return '<span class="sp-tenure" role="group" aria-label="What you are building"><span class="sp-ten-label">Building: </span>' + KINDS.map(function (x) {
+      return '<button type="button" class="sp-ten" data-sp-tenure="' + x[0] + '" aria-pressed="' + (on(x[0]) ? 'true' : 'false') + '">' + x[1] + '</button>';
+    }).join('') + '</span>';
   }
   function setTenure(k) {
-    var now = product(), want = k === 'own' ? 'for-sale' : now === 'lihtc-rental' || now === 'middle-income-rental' ? now : 'lihtc-rental';
+    var want = (KINDS.filter(function (x) { return x[0] === k; })[0] || KINDS[0])[2];
     var WP = global.WorkflowProgress;
     if (WP && typeof WP.setProduct === 'function' && WP.setProduct(want)) return want;
     try { global.localStorage.setItem(PRODUCT_KEY, want); } catch (e) { /* storage off: this page still switches */ }
@@ -320,7 +323,9 @@
     var ownAlso = OWN_ALSO.map(function (x) { return '<a href="' + esc(LIVE() + withPlace(x[1], g)) + '">' + esc(x[0]) + '</a>'; });
     var also = prod === 'mixed' ? '<p class="sp-also">For the for-sale homes, also: ' + Object.keys(OWN).map(function (i) {
       return '<a href="' + esc(OWN[i][3] ? go(placed(OWN[i][3], w)) : LIVE() + withPlace(OWN[i][2], g)) + '">' + esc(+i === 2 ? 'Full for-sale market study' : OWN[i][0]) + '</a> (step ' + (+i + 1) + ')';
-    }).concat(ownAlso).join(' · ') + '</p>' : chosen === 'for-sale' ? '<p class="sp-also">Also for homes for sale: ' + ownAlso.join(' · ') + '</p>' : '';
+    }).concat(ownAlso).join(' · ') + '</p>' : chosen === 'for-sale' ? '<p class="sp-also">Also for homes for sale: ' + ownAlso.join(' · ') + '</p>'
+      // Middle-income rentals walk the rental steps; the guide to their credit, Prop 123 Equity and deed restrictions is listed under the bar.
+      : chosen === 'middle-income-rental' ? '<p class="sp-also">Also for middle-income rentals: <a href="' + esc(go('#/middle-income')) + '">Middle-income rental guide</a></p>' : '';
     // One line says where you are: the step, and the place, with a way to change or clear it. The same line rides
     // at the top of the screen once the bar scrolls away (bindStepBar).
     var step = hereAt > -1 ? '<span class="sp-of">Step ' + (hereAt + 1) + ' of ' + PATH.length + ' · <strong>' + esc(hereName || PATH[hereAt][0]) + '</strong></span>' : '';
