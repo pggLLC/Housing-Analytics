@@ -401,12 +401,17 @@
         {
           "file": "js/deal-calculator.js",
           "function": "applyStartCost",
-          "sha": "d1b30cba17c63b0d"
+          "sha": "c925ba4b2d448d20"
         },
         {
           "file": "js/deal-calculator.js",
           "function": "refreshStartCost",
-          "sha": "45147f20e5c6e2d4"
+          "sha": "59bed14e29cb7f24"
+        },
+        {
+          "file": "js/deal-calculator.js",
+          "function": "setStartCostValues",
+          "sha": "c297051d3f6002ee"
         },
         {
           "file": "js/deal-cost-basis.js",

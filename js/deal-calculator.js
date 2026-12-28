@@ -202,12 +202,18 @@
     var c = S && S.startCost(units, (yearEl && yearEl.value) || S.DEFAULT_YEAR, doc || null);
     return c && c.total > 0 ? c : null;
   }
-  function refreshStartCost() {
+  var _startCostFollows = false;
+  // Sets the untouched starting budget to the rule's total for the homes and
+  // credit year now on the page. Returns the start cost, or null when the
+  // budget is not the page's own start (typed, linked, loaded or for sale).
+  function setStartCostValues(onlyIfChanged) {
     var tdcEl = document.getElementById('dc-tdc'), cb = costBasisModule();
-    if (!tdcEl || !cb || recordedStartTdc() || forSalePage() || !startCostPristine()) return;
+    if (!tdcEl || !cb || recordedStartTdc() || forSalePage() || !startCostPristine()) return null;
     var c = startCostFor(_fredForBuilder);
-    if (!c) return;
-    if (String(c.total) !== String(tdcEl.value)) {
+    if (!c) return null;
+    var changed = String(c.total) !== String(tdcEl.value);
+    if (!changed && onlyIfChanged) return null;
+    if (changed) {
       cb.exampleLines(c.total).forEach(function (l) {
         [['', 'amount'], ['-eligible', 'eligibleAmount'], ['-used', 'used']].forEach(function (f) {
           var el = document.getElementById('dc-cost-' + l.id + f[0]);
@@ -217,13 +223,22 @@
       tdcEl.value = String(c.total); tdcEl.defaultValue = tdcEl.value;
     }
     markStartCost(tdcEl, c);
-    recalculate();
+    return c;
+  }
+  function announceStartCost(c) {
     try { document.dispatchEvent(new CustomEvent('deal-calc:start-cost', { detail: c })); } catch (_) {}
+  }
+  function refreshStartCost() {
+    var c = setStartCostValues(false);
+    if (!c) return;
+    recalculate();
+    announceStartCost(c);
   }
   function applyStartCost() {
     var tdcEl = document.getElementById('dc-tdc');
     if (!tdcEl || recordedStartTdc() || forSalePage() || !startCostPristine()) return;
     markStartCost(tdcEl, startCostAt(null));
+    _startCostFollows = true;
     ['dc-units', 'dc-qap-year'].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) { el.addEventListener('input', refreshStartCost); el.addEventListener('change', refreshStartCost); }
@@ -5172,6 +5187,9 @@
     observeSubjectProject();
     _resolvedDealMix = resolveDealMix();
     renderDealMixContext(_resolvedDealMix);
+    // A saved rent schedule or a loaded mix can set the homes without an
+    // input event; keep the untouched starting budget sized to them.
+    var _startMoved = _startCostFollows ? setStartCostValues(true) : null;
     updateGrossSfEstimate();
     renderPermitContext(_countyFips);
     _utilityAllowance = resolveUtilityAllowance();
@@ -5182,6 +5200,7 @@
     // After the panels that wrap recalculate() have rendered too.
     setTimeout(quietPreCountyAbsence, 0);
     saveManualMix();
+    if (_startMoved) announceStartCost(_startMoved);
     try { document.dispatchEvent(new CustomEvent('deal-calc:updated', { detail: { result: getResult() } })); } catch(_) {}
   }
 

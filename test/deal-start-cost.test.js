@@ -77,6 +77,30 @@ function ruleBlock(src) {
     assert.equal(tdc.value, '18000000', 'a typed total is kept');
   });
 
+  await test('a saved rent schedule that sets the homes also sets the start (Codex, 28 Dec)', async () => {
+    const limits = require('../js/chfa-rent-limits.js');
+    const chfa = require('../data/chfa-income-rent-limits-2026.json');
+    const fips = '08077';
+    const row = (tier, bedrooms, count) => ({ ami_tier: tier, bedrooms, count, utility_allowance: 150, fees: 10,
+      proposed_gross_rent: limits.maxGrossRent(chfa, fips, tier, bedrooms).grossRent - 37 });
+    const saved = { county_fips: fips, total_units: 10, vacancy_rate: 0.04,
+      utility_allowance_basis: { method: 'pha', reference: 'County PHA schedule', effective_date: '2026-01-01',
+        resident_paid: ['heat'], bound_county_fips: fips },
+      unit_mix: [row(60, '2BR', 6), row(50, '1BR', 4)] };
+    const page = await openPage('', saved, { startTdc: null });
+    await sleep(400);
+    const county = page.d.getElementById('dc-county-select');
+    if (![...county.options].some((o) => o.value === fips)) county.add(new page.w.Option(fips, fips));
+    setField(page, 'dc-county-select', fips);
+    await sleep(400);
+    assert.equal(page.d.getElementById('dc-units').value, '10', 'the schedule set the homes');
+    assert.equal(page.d.getElementById('dc-tdc').value, String(S.startCost(10, '2027', fred).total), 'the start is for 10 homes');
+    const lines = Array.from(page.d.querySelectorAll('#dc-cost-lines input[id^="dc-cost-"]'))
+      .filter((el) => !/-(eligible|used)$/.test(el.id)).reduce((s, el) => s + (Number(el.value) || 0), 0);
+    assert.equal(lines, Number(page.d.getElementById('dc-tdc').value), 'the cost lines follow');
+    assert.ok(!page.errors.length, page.errors.join(' | '));
+  });
+
   await test('without the price index it opens at the 2025-26 median, labelled as not grown', async () => {
     const page = await openPage('', null, { startTdc: null, missing: ['fred-data.json'] });
     const tdc = page.d.getElementById('dc-tdc');
