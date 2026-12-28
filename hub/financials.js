@@ -85,12 +85,12 @@
     // own defaults are the same, so a draft saved before these existed gives the same split.
   var WF_INPUTS = [
     { id: 'dc-wf-lp-equity', group: 'waterfall', label: 'Investor equity paid in ($)', value: '', step: '50000', min: '0', placeholder: 'automatic', note: 'Blank uses what the investor pays for the credits. Enter an amount to model a different buy-in.' },
-    { id: 'dc-wf-pref', group: 'waterfall', label: 'Investor preferred return (%)', value: '8', step: '0.25', min: '0', max: '15', note: 'Accrues until paid. Set by the partnership agreement.' },
-    { id: 'dc-wf-gp-residual', group: 'waterfall', label: 'Sponsor share of what is left (%)', value: '30', step: '5', min: '0', max: '100', note: 'After every tier above it is paid; the investor gets the rest. Set by the partnership agreement.' },
+    { id: 'dc-wf-pref', group: 'waterfall', label: 'Investor preferred return (%)', value: '8', step: '0.25', min: '0', max: '15', note: 'Used only when the investor exits by a sale. Accrues until paid. Set by the partnership agreement.' },
+    { id: 'dc-wf-gp-residual', group: 'waterfall', label: 'Sponsor share of what is left (%)', value: '90', step: '5', min: '0', max: '100', note: 'Of the value left after the loans and the deferred fee; the investor gets the rest. Agreements typically give the sponsor 80 to 90% (Tax Credit Advisor, 10 Jul 2024). Set by the partnership agreement.' },
     { id: 'dc-wf-catchup', group: 'waterfall', label: 'Sponsor catch-up', options: [['none', 'No catch-up'], ['full', 'Full catch-up']], value: 'none', note: 'Most tax credit deals skip it, because the investor\u2019s return is the credits, not cash.' },
-    { id: 'dc-wf-lp-ops-share', group: 'waterfall', label: 'Investor share of yearly cash (%)', value: '99.99', step: '0.01', min: '0', max: '100', note: 'Cash left after loan payments and the deferred fee. Set by the partnership agreement.' },
-    { id: 'dc-wf-exit', group: 'waterfall', label: 'How the investor exits', options: [['sale', 'Sale, split by the waterfall'], ['buyout', 'Sponsor buys the investor out']], value: 'sale' },
-    { id: 'dc-wf-buyout', group: 'waterfall', label: 'Buyout price paid to the investor ($)', value: '', step: '1000', min: '0', placeholder: 'needed for a buyout', note: 'Under a \u00a742(i)(7) right of first refusal the property price can be as low as the debt plus the investor\u2019s exit taxes. Use the price your agreement sets.' }
+    { id: 'dc-wf-lp-ops-share', group: 'waterfall', label: 'Investor share of yearly cash (%)', value: '10', step: '0.01', min: '0', max: '100', note: 'Cash left after loan payments and the deferred fee. The investor owns 99.99% for the credits, but agreements typically give the sponsor 80 to 90% of the cash (Tax Credit Advisor, 10 Jul 2024). Enter 99.99 to split by ownership. Set by the partnership agreement.' },
+    { id: 'dc-wf-exit', group: 'waterfall', label: 'How the investor exits', options: [['buyout', 'Sponsor buys the investor out'], ['sale', 'Sale, split by the waterfall']], value: 'buyout', note: 'Most investors leave after year 15, once the credits are safe from recapture. A sale pays the investor its capital back and the preferred return first.' },
+    { id: 'dc-wf-buyout', group: 'waterfall', label: 'Buyout price paid to the investor ($)', value: '', step: '1000', min: '0', placeholder: 'automatic', note: 'Blank uses the investor\u2019s share of the value left (100% minus the sponsor\u2019s share above). Under a \u00a742(i)(7) right of first refusal the property price can be as low as the debt plus the investor\u2019s exit taxes. Use the price your agreement sets.' }
   ];
 
   // Every control on the screen: the deal inputs, then the partnership terms (checked in qa/financials-3l.test.js).
@@ -254,11 +254,11 @@
   }
   var CHECKBOX_IDS = INPUTS.concat(CREDIT_INPUTS).filter(function (i) { return i.type === CHECK; }).map(function (i) { return i.id; });
   // The live page's soft-funding programs (Soft Funding Stack). Retired labels stay so saved deals load; never offered new.
-  var SOFT_PROGRAMS = [['chfa_htf', 'CHFA HTF (retired label; use CHFA HOF or CMF)', true], ['prop123', 'Prop 123'], ['local_pha', 'Local PHA / Housing Trust'],
-    ['chfa_cmf', 'CHFA Capital Magnet Fund'], ['dola_htf', 'DOLA HTF (retired label; use DOH HDG or HDLF)', true], ['home', 'HOME'], ['cdbg', 'CDBG'], ['nhtf', 'NHTF'],
+  var SOFT_PROGRAMS = [['chfa_htf', 'CHFA HTF (retired label; use CHFA HOF or CMF)', true], ['prop123', 'Prop 123'], ['doh_hdg', 'DOH gap award or Housing Development Grant'], ['local_pha', 'Local PHA / Housing Trust'],
+    ['chfa_cmf', 'CHFA Capital Magnet Fund'], ['chfa_hof', 'CHFA Housing Opportunity Fund'], ['dola_htf', 'DOLA HTF (retired label; use DOH HDG or HDLF)', true], ['home', 'HOME'], ['cdbg', 'CDBG'], ['nhtf', 'NHTF'],
     ['impact_fee_loan', 'Impact Fee Loan / Waiver'], ['sponsor_loan', 'Sponsor / Affiliate Loan'], ['historic_tc', 'Historic Tax Credit (cash equiv.)'],
     ['nmtc', 'NMTC (cash equiv.)'], ['seller_carry', 'Seller-carry note'], ['other', 'Other / custom']];
-  var FEDERAL_FUND_DEFAULTS = { home: 'federal', cdbg: 'federal', nhtf: 'federal', chfa_cmf: 'federal', prop123: 'nonfederal' };
+  var FEDERAL_FUND_DEFAULTS = { home: 'federal', cdbg: 'federal', nhtf: 'federal', chfa_cmf: 'federal', prop123: 'nonfederal', doh_hdg: 'nonfederal' };
   var MAX_TRANCHES = 5;
   // Which record in data/policy/soft-funding-status.json each program option reads, as the live page's program
   // reference (F197, SOFT_REFERENCE) maps them. A program with no record has no verified terms.
@@ -268,6 +268,7 @@
   var AMOUNT_SOURCE = {
     home: { text: 'DOH publishes no HOME cap. Each award is sized project by project in a competitive round, based on timing, availability and department priorities. Cities and counties that get HOME directly from HUD award their own, so ask them first.', url: DOH_RESOURCES, label: 'Colorado Division of Housing funding resources', checked: '2026-11-01' },
     nhtf: { text: 'DOH publishes no Housing Trust Fund cap. Awards are sized project by project in a DOH round, for units at 30% of area median income or below. Ask DOH for the next round.', url: DOH_RESOURCES, label: 'Colorado Division of Housing funding resources', checked: '2026-11-01' },
+    doh_hdg: { text: 'DOH publishes no Housing Development Grant cap. It is awarded as a grant or a loan, sized project by project with award-specific terms. Ask DOH for the next round.', url: 'https://doh.colorado.gov/housing-development-grant-funds-hdg', label: 'Colorado Division of Housing, Housing Development Grant', checked: '2026-10-26' },
     cdbg: { text: 'No published CDBG cap. Cities and counties that get CDBG directly from HUD award their own; elsewhere, DOH funds projects one at a time when money is available.', url: 'https://doh.colorado.gov/community-development-block-grant-cdbg', label: 'Colorado Division of Housing CDBG', checked: '2026-11-01' },
     nmtc: { text: 'The amount is set by a Community Development Entity that holds an allocation, not by the CDFI Fund. Ask a CDE with a current allocation for a term sheet.', url: 'https://www.cdfifund.gov/programs-training/programs/new-markets-tax-credit', label: 'CDFI Fund, New Markets Tax Credit', checked: '2026-10-26' },
     historic_tc: { text: 'The federal credit is 20 percent of qualified rehabilitation expenditures. Enter its cash value: the credit times the price your investor quotes.', url: 'https://www.law.cornell.edu/uscode/text/26/47', label: '26 U.S.C. 47(a)(2)', checked: '2026-11-01' },
@@ -292,7 +293,7 @@
     if (!how) return '<p data-program-cap data-cap-source="none">No published project cap. Use the funder\u2019s term sheet or award letter for the amount.</p>';
     return '<p data-program-cap data-cap-source="how">' + esc(how.text) + link(how.url, how.label, how.checked) + '</p>';
   }
-  var SOFT_REFERENCE = { chfa_htf: 'CHFA-HTF', prop123: 'PROP123-LIHTC-GAP', chfa_cmf: 'CHFA-CMF', dola_htf: 'DOLA-HTF', home: 'HOME-CO', nhtf: 'NHTF-CO', nmtc: 'NMTC-CO' };
+  var SOFT_REFERENCE = { chfa_htf: 'CHFA-HTF', prop123: 'PROP123-LIHTC-GAP', doh_hdg: 'DOH-HDG', chfa_cmf: 'CHFA-CMF', chfa_hof: 'CHFA-HOF', dola_htf: 'DOLA-HTF', home: 'HOME-CO', nhtf: 'NHTF-CO', nmtc: 'NMTC-CO' };
   var IMPACT_FEE_NOTE = 'C.R.S. 29-20-104.5(5): a local government \"may waive\" an impact fee on low- or moderate-income or affordable employee housing as it defines it — permitted, not required. Subsection (6) allows deferring collection to building permit or certificate of occupancy. Water/sewer taps are often charged by a separate district.';
   // The live page's first row and the row its "Add" button makes.
   function seedTranche() { return { program: 'other', amount: '0', mode: 'loan', loanType: 'amortizing', rate: '3', term: '30', maturity: '30', ioYears: '2', cashflowPayPct: '100', priority: '5', fundSource: '' }; }
@@ -925,10 +926,13 @@
       '</tbody><tfoot><tr><th scope="row">Sale value</th><td class="num">' + esc(money(wf.grossProceeds)) + '</td><td colspan="2">Before the payoffs above, and before selling costs</td></tr></tfoot></table></div>' +
       '<dl class="exit-list" data-role="waterfall"><div><dt>Investor cash received</dt><dd>' + esc(dash(wf.lpTotal, money)) + '</dd></div>' +
       '<div><dt>Investor cash multiple</dt><dd>' + esc(multiple(wf.lpMultiple, 'waterfall.lpMultiple')) + '</dd></div>' +
+      // The cash-only figure stays (nothing lost, Codex P1 on HA #3513); the return with its credits is the member
+      // investor tool's (deep dive stage 1, 28 Dec 2026).
       '<div><dt>Investor cash return a year (credits not counted)</dt><dd>' + esc(rate(wf.lpCashIrr, 'waterfall.lpCashIrr')) + '</dd></div>' +
+      '<div><dt>Investor return with the credits</dt><dd><a href="https://members.cohoanalytics.com/developer-investor-returns.html">Member investor tool</a></dd></div>' +
       '<div><dt>Sponsor cash received</dt><dd>' + esc(dash(wf.gpTotal, money)) + '</dd></div>' +
       '<div><dt>Sponsor\u2019s own return a year on the deferred fee</dt><dd>' + esc(rate(wf.sponsorIrr, 'waterfall.sponsorIrr')) + '</dd></div></dl>' +
-      '<p class="note">The investor\u2019s main return is the tax credits (' + esc(dash(wf.annualCredits, money)) + ' a year for 10 years), not cash. This shows only the cash side.</p>' +
+      '<p class="note">The investor\u2019s main return is the tax credits (' + esc(dash(wf.annualCredits, money)) + ' a year for 10 years), not cash. This shows only the cash side; the member investor tool counts the credits.</p>' +
       (annual ? '<details class="wf-annual"><summary>Year by year: investor and sponsor cash</summary><div class="table-scroll" role="region" aria-label="Year-by-year investor and sponsor cash" tabindex="0"><table><thead><tr><th scope="col">Year</th><th scope="col" class="num">Investor</th><th scope="col" class="num">Sponsor</th><th scope="col" class="num">Investor to date</th><th scope="col" class="num">Sponsor to date</th></tr></thead><tbody>' +
         '<tr><th scope="row">Year 0</th><td class="num">' + esc(money(-wf.lpEquity)) + '</td><td class="num">$0</td><td class="num">' + esc(money(-wf.lpEquity)) + '</td><td class="num">$0</td></tr>' + annual + '</tbody></table></div>' +
         '<p class="note">Yearly cash after loan payments and the deferred fee, split ' + esc(String(+(wf.terms.lpOpsShare * 100).toFixed(2))) + '% investor, ' + esc(String(+((1 - wf.terms.lpOpsShare) * 100).toFixed(2))) + '% sponsor. The sale year adds the waterfall above.</p></details>' : '') +

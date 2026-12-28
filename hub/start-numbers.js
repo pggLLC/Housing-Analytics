@@ -494,7 +494,7 @@
         (r.areas.length > 1 ? '. Count renters in a wider area above, or set the homes on the Homes form yourself.' : '. Set the homes on the Homes form yourself.') + '</p></details>';
     }
 
-    var ideal = 'A ' + r.homes + '-home, 9% tax credit building for renters at 30% to 60% of area median income: ' +
+    var ideal = global.LabTpl.aAn(r.homes) + ' ' + r.homes + '-home, 9% tax credit building for renters at 30% to 60% of area median income: ' +
       SIZES.filter(function (k) { return r.bySize[k] > 0; }).map(function (k) { return plural(r.bySize[k], k); }).join(', ').replace(/, ([^,]*)$/, ' and $1') + '.';
 
     var chk = captureCheck(r.byBand, r.pool);

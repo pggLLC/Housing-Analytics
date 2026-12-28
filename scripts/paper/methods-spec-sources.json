@@ -437,6 +437,11 @@
       "sources": [
         {
           "file": "hub/deal-quick.js",
+          "function": "ifAwardedCard",
+          "sha": "111e674f0193faa6"
+        },
+        {
+          "file": "hub/deal-quick.js",
           "function": "fillPlan",
           "sha": "065434d3664ae40e"
         },
