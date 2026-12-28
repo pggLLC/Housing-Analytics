@@ -37,5 +37,14 @@ const awLo = run('A', { 'dc-credit-awarded': '1300000', 'dc-equity-price': award
 assert(Math.abs(awarded.tornado.eqLo - awLo.equity) < 1, 'awarded: equity at the low price matches the engine');
 checked++;
 
-assert(checked === 3, 'every case ran');
+// At an end price where the credit needed reaches the other methods' limit, the engine caps the credit and the
+// equity falls (Codex on #3534): the bar's end equity must still match the engine, and differ from the base.
+const capped = run('A', { 'dc-rate': '9.0' });
+assert.strictEqual(capped.tornado.creditByGap, true, 'capped case: the gap sets the credit');
+const cLo = run('A', { 'dc-rate': '9.0', 'dc-equity-price': capped.tornado.pLo.toFixed(2) });
+assert(Math.abs(capped.tornado.eqLo - cLo.equity) < 1, 'capped case: equity at the low price matches the engine');
+assert(capped.equity - capped.tornado.eqLo > 1000, 'capped case: the low price loses equity (' + Math.round(capped.equity - capped.tornado.eqLo) + ')');
+checked++;
+
+assert(checked === 4, 'every case ran');
 console.log('deal-tornado-gap-credit: ' + checked + ' cases pass');

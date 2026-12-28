@@ -257,6 +257,27 @@ async function test(name, fn) {
     assert.deepEqual(p.errors, []);
   });
 
+  await test('the credit-needed price bar says when an end price hits the other limit and loses equity', async () => {
+    // Codex on #3534: the gap sets the credit at today's price, but at the low price the credit needed reaches
+    // Method One's capacity, so the engine caps it and equity falls. The note must say so, not "either way".
+    const p = await openPage('');
+    setField(p, 'dc-county-select', '08001');
+    setField(p, 'dc-grant-outside', '0');
+    setField(p, 'dc-tdc', 20000000);
+    setField(p, 'dc-rate', '7.8');
+    const r = p.w.__DealCalc.getResult(), t = r.tornado;
+    assert.equal(t.creditByGap, true, 'non-vacuous: the gap sets the credit');
+    assert(r.equity - t.eqLo > 1000, 'non-vacuous: the low price loses equity');
+    const m = p.d.getElementById('tornadoChartMount').textContent;
+    assert(!/either way/.test(m), 'no claim that the equity holds');
+    assert(m.includes('At $' + t.pLo.toFixed(2) + ' the credit needed reaches') && m.includes(money(t.eqLo)) && m.includes(money(r.equity - t.eqLo) + ' less'), m);
+    setField(p, 'dc-rate', '7.0');
+    const t2 = p.w.__DealCalc.getResult().tornado;
+    assert(t2.creditByGap && Math.abs(t2.eqLo - p.w.__DealCalc.getResult().equity) < 0.5, 'non-vacuous: no end reaches the limit');
+    assert(/either way/.test(p.d.getElementById('tornadoChartMount').textContent), 'equity that holds says so');
+    assert.deepEqual(p.errors, []);
+  });
+
   await test('a 9% deal with a purchase and a federal grant asks where the grant went', async () => {
     const p = await openPage('');
     setField(p, 'dc-tdc', 21000000);

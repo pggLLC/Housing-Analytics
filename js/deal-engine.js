@@ -1097,7 +1097,7 @@
       if (!known(amt) || amt < 0) { loanInputsReason = 'Enter a non-negative soft-funding amount.'; totalLoanPrincipal = NaN; return; }
       if (t.mode === 'grant') {
         totalGrant += amt;
-        trancheBreakdown.push({ id: t.id, program: t.program, mode: 'grant', amount: amt, debtService: 0 });
+        trancheBreakdown.push({ id: t.id, program: t.program, pathway: t.pathway || null, mode: 'grant', amount: amt, debtService: 0 });
       } else {
         totalLoanPrincipal += amt;
         loanInputs.push(t);
@@ -1105,7 +1105,7 @@
         if (parsed.unavailableReason) loanInputsReason = parsed.unavailableReason;
         var ds = parsed.unavailableReason ? NaN : regularLoanPayment(parsed.loan, 1);
         totalSoftDebtService += ds;
-        trancheBreakdown.push({ id: t.id, program: t.program, mode: 'loan', amount: amt,
+        trancheBreakdown.push({ id: t.id, program: t.program, pathway: t.pathway || null, mode: 'loan', amount: amt,
           debtService: ds, rate: parsed.loan.rate, term: parsed.loan.amortization,
           loanType: parsed.loan.type, maturity: parsed.loan.maturity, priority: parsed.loan.priority });
       }
@@ -2297,18 +2297,20 @@
     // Prop 123 LIHTC gap loan (OEDIT, CHFA administering): sized to the least of 1.05 coverage on all must-pay
     // debt, 10% of total project cost and $6,000,000 (Concessionary Debt LIHTC Gap Finance Guidelines, 18 Oct
     // 2026). A sized senior loan leaves room under 1.05; a typed one may not, and the page said nothing
-    // (assumptions check F49, 28 Dec 2026). This only flags; no figure changes.
-    var p123 = (result.trancheBreakdown || []).filter(function (t) { return t.program === 'prop123' && t.mode === 'loan' && t.amount > 0; });
+    // (assumptions check F49, 28 Dec 2026). This only flags; no figure changes. The limits are the open round's
+    // only: the QAP 3.B.9 pilot award (Coordinated Funding, outside the open round's allocation) is a fixed amount
+    // a home, so a row on that route is not held to them (Codex on #3534).
+    var p123 = (result.trancheBreakdown || []).filter(function (t) { return t.program === 'prop123' && t.pathway === 'open_round' && t.mode === 'loan' && t.amount > 0; });
     if (p123.length) {
       var p123Amt = p123.reduce(function (s, t) { return s + t.amount; }, 0);
       var p123Cite = 'Prop 123 LIHTC Gap Finance Guidelines, 18 Oct 2026';
       var mpDscr = result.allMustPayDSCR;
-      if (!Number.isFinite(mpDscr)) add('p123_coverage', 'Prop 123 gap loan within 1.05 coverage on all must-pay debt', 'na', (result.unavailable && result.unavailable.allMustPayDSCR) || 'Coverage on all must-pay debt is not available yet.', p123Cite);
-      else add('p123_coverage', 'Prop 123 gap loan within 1.05 coverage on all must-pay debt', mpDscr >= 1.05 - 0.00005 ? 'pass' : 'fail',
+      if (!Number.isFinite(mpDscr)) add('p123_coverage', 'Open-round Prop 123 gap loan within 1.05 coverage on all must-pay debt', 'na', (result.unavailable && result.unavailable.allMustPayDSCR) || 'Coverage on all must-pay debt is not available yet.', p123Cite);
+      else add('p123_coverage', 'Open-round Prop 123 gap loan within 1.05 coverage on all must-pay debt', mpDscr >= 1.05 - 0.00005 ? 'pass' : 'fail',
         'All must-pay debt, the gap loan included, is covered ' + mpDscr.toFixed(2) + ' times' + (mpDscr >= 1.05 - 0.00005 ? '.' : '; the program lends no more than 1.05 coverage allows, so this loan would be cut.') +
         (result.seniorMode === 'entered' ? ' The first mortgage here is typed, not sized.' : ''), p123Cite);
       var p123Max = Number.isFinite(result.tdc) && result.tdc > 0 ? Math.min(0.10 * result.tdc, 6000000) : null;
-      if (p123Max !== null) add('p123_size', 'Prop 123 gap loan within 10% of cost and $6,000,000', p123Amt <= p123Max + 0.5 ? 'pass' : 'fail',
+      if (p123Max !== null) add('p123_size', 'Open-round Prop 123 gap loan within 10% of cost and $6,000,000', p123Amt <= p123Max + 0.5 ? 'pass' : 'fail',
         money(p123Amt) + ' against a limit of ' + money(p123Max) + ' (the lesser of 10% of ' + money(result.tdc) + ' and $6,000,000).', p123Cite);
     }
     if (Number.isFinite(result.mortgage) && Number.isFinite(result.tdc) && result.tdc > 0 && result.mortgage > result.tdc + 0.5) {

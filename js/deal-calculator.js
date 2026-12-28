@@ -4542,6 +4542,14 @@
             return '<option value="' + o[0] + '"' + ((t.stateRequest ? 'yes' : 'no') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
           }).join('') + '</select></label>'
         + '  </div>'
+        // Prop 123 money reaches a tax credit deal two ways with different limits (Codex on #3534): the QAP 3.B.9
+        // pilot award, a fixed amount a home offered with the credit award, and OEDIT's open-round LIHTC Gap Finance
+        // loan for a deal already awarded (1.05 coverage, 10% of cost, $6,000,000; Guidelines 18 Oct 2026).
+        + '  <label class="dc-tr-p123path-wrap" style="display:block;margin-top:0.5rem;"' + (t.program === 'prop123' ? '' : ' hidden') + '>Prop 123 route'
+        + '    <select class="dc-tr-p123path" style="' + inputCss + '">'
+        + [['pilot', 'Award with the tax credit application (QAP 3.B.9 pilot)'], ['open_round', 'Open-round Gap Finance loan, after a credit award']].map(function (o) {
+            return '<option value="' + o[0] + '"' + ((t.pathway || 'pilot') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
+          }).join('') + '</select></label>'
         + '  <label style="display:block;margin-top:0.5rem;">Repayment obligation <select class="dc-tr-type" style="' + inputCss + '">' + loanTypeOptions(dealEngine().loanTerms(t).loan.type) + '</select></label>'
         + '  <details style="margin-top:var(--sp2);">'
         + '    <summary style="cursor:pointer;min-height:44px;">Loan terms and cash-flow priority</summary>'
@@ -4575,6 +4583,7 @@
         if (t.stateRequest === undefined) t.stateRequest = defaultStateRequest(t.program);
         if (t.status === undefined) t.status = 'pending';
         if (t.activity === undefined) t.activity = '';
+        if (t.program === 'prop123' && !t.pathway) t.pathway = 'pilot';
       });
       host.innerHTML = _softTranches.map(_trancheRowHtml).join('');
       if (provenance) {
@@ -4604,8 +4613,12 @@
           rowEl.querySelector('.dc-tr-doh').innerHTML = dohGroupOptions(t);
           t.stateRequest = defaultStateRequest(t.program);
           rowEl.querySelector('.dc-tr-state').value = t.stateRequest ? 'yes' : 'no';
+          if (t.program === 'prop123' && !t.pathway) t.pathway = 'pilot';
+          rowEl.querySelector('.dc-tr-p123path').value = t.pathway || 'pilot';
+          rowEl.querySelector('.dc-tr-p123path-wrap').hidden = t.program !== 'prop123';
           recalculate();
         });
+        rowEl.querySelector('.dc-tr-p123path').addEventListener('change', function () { t.pathway = this.value; recalculate(); });
         rowEl.querySelector('.dc-tr-activity').addEventListener('change', function () { t.activity = this.value; recalculate(); });
         rowEl.querySelector('.dc-tr-status').addEventListener('change', function () { t.status = this.value; recalculate(); });
         rowEl.querySelector('.dc-tr-state').addEventListener('change', function () { t.stateRequest = this.value === 'yes'; recalculate(); });
@@ -4654,7 +4667,7 @@
         // A new row starts as the Prop 123 (OEDIT) loan on its published terms: must-pay at 2.5% over 40 years
         // (CHFA 2027-28 QAP 3.B.9, "must-pay position"), priority 8. Until 30 Nov 2026 it started at 0%, accrue and
         // defer, which treated a must-pay loan as optional to repay (site audit). Change the terms for other programs.
-        _softTranches.push({ id: ++_trancheCounter, program: 'prop123', amount: 0, mode: 'loan', rate: 2.5, term: 40, maturity: 40, ioYears: 0, loanType: 'amortizing', cashflowPayPct: 100, priority: 8 });
+        _softTranches.push({ id: ++_trancheCounter, program: 'prop123', pathway: 'pilot', amount: 0, mode: 'loan', rate: 2.5, term: 40, maturity: 40, ioYears: 0, loanType: 'amortizing', cashflowPayPct: 100, priority: 8 });
         renderSoftTranches();
         recalculate();
       });
@@ -5190,7 +5203,7 @@
     add.forEach(function (x) {
       if (x.k === 'doh') newRows.push(x.grant ? { program: 'doh_hdg', amount: x.amt, mode: 'grant', rate: 0, term: 0, maturity: 0, ioYears: 0, loanType: 'amortizing', cashflowPayPct: 100, priority: 6, fundSource: 'nonfederal' }
         : { program: 'doh_hdg', amount: x.amt, mode: 'loan', rate: 2, term: Math.min(50, Math.ceil(seniorTerm + 0.5)), maturity: Math.min(50, Math.ceil(seniorTerm + 0.5)), ioYears: 0, loanType: 'cash_flow', cashflowPayPct: 50, priority: 6, fundSource: 'nonfederal' });
-      if (x.k === 'p123') newRows.push({ program: 'prop123', amount: x.amt, mode: 'loan', rate: 2.5, term: 40, maturity: 40, ioYears: 0, loanType: 'amortizing', cashflowPayPct: 100, priority: 8, fundSource: 'nonfederal' });
+      if (x.k === 'p123') newRows.push({ program: 'prop123', pathway: 'pilot', amount: x.amt, mode: 'loan', rate: 2.5, term: 40, maturity: 40, ioYears: 0, loanType: 'amortizing', cashflowPayPct: 100, priority: 8, fundSource: 'nonfederal' });
     });
     // A state credit the other sources leave no need for is not offered (CHFA sizes it to the gap, QAP 3.M.1).
     function hypGap(withState) {
@@ -6803,12 +6816,23 @@
         var priceWords = '$' + Math.max(0.70, eqP - 0.03).toFixed(2) + ' to $' + Math.min(1.05, eqP + 0.03).toFixed(2) + '/credit';
         // When CHFA's gap calculation sets the credit, the price changes the credit needed, not the equity
         // (engine tornado.creditByGap). The bar is the 10-year credit, so it sits on the same dollar scale as the rest.
+        // The equity holds only while the credit needed stays under CHFA's other limits (Method One, and Method
+        // Three when planned): at an end price that reaches one, the engine caps the credit and the equity falls,
+        // and the note says so (Codex on #3534).
+        function gapPriceNote() {
+          var lead = '$' + Math.min(1.05, eqP + 0.03).toFixed(2) + ' to $' + Math.max(0.70, eqP - 0.03).toFixed(2) + '/credit (a higher price needs less credit). CHFA\'s gap calculation sets this credit, so the price changes the credit needed';
+          var ends = [[numeric(tornado.pHi), eqHi], [numeric(tornado.pLo), eqLo]].filter(function (e) { return isFinite(e[1]) && Math.abs(e[1] - equity) > 0.5; });
+          if (!ends.length) return lead + ', not the equity (' + fmt(equity) + ' either way).';
+          return lead + '. ' + ends.map(function (e) {
+            return 'At $' + e[0].toFixed(2) + ' the credit needed reaches CHFA\'s limit from its other methods, so equity is ' + fmt(e[1]) +
+              ', ' + fmt(Math.abs(equity - e[1])) + (e[1] < equity ? ' less' : ' more') + ' than ' + fmt(equity) + '.';
+          }).join(' ');
+        }
         var priceFactor = tornado.creditByGap
           ? { label: 'Credit needed (price)', low: numeric(tornado.creditHi) * 10, high: numeric(tornado.creditLo) * 10,
               base: numeric(tornado.credit) * 10,
               lowLabel: fmt(numeric(tornado.creditHi)) + '/yr', highLabel: fmt(numeric(tornado.creditLo)) + '/yr',
-              note: '$' + Math.min(1.05, eqP + 0.03).toFixed(2) + ' to $' + Math.max(0.70, eqP - 0.03).toFixed(2) + '/credit (a higher price needs less credit). CHFA\'s gap calculation sets this credit, so the price changes the credit needed, not the equity (' +
-                fmt(equity) + ' either way).',
+              note: gapPriceNote(),
               color: 'var(--accent)' }
           : { label: 'Equity Price', low: eqLo, high: eqHi, base: equity,
               lowLabel: fmt(eqLo), highLabel: fmt(eqHi),
