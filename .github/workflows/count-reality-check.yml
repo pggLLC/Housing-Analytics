@@ -1,0 +1,118 @@
+name: Count reality check
+
+# Does each town's 10-year count agree with what the town did (households, permits, resident
+# workers)? Advisory only: it comments on PRs that touch the count's inputs and keeps one issue
+# up to date each week. It never fails a PR for what it finds, only if the script itself errors.
+# (paul, 28 Dec 2026, "build the reality check"; blocking needs his separate OK.)
+
+on:
+  pull_request:
+    paths:
+      - 'data/hna/projections/**'
+      - 'data/hna/permits.json'
+      - 'data/hna/sdo-muni-households.json'
+      - 'data/hna/sdo-household-check.json'
+      - 'data/hna/lehd/place-resident-workers.json'
+      - 'data/market/development-activity.json'
+      - 'data/hna/chas_affordable_available.json'
+      - 'scripts/hna/build_place_projections.py'
+      - 'scripts/audit/count-reality-check.py'
+      - '.github/workflows/count-reality-check.yml'
+  schedule:
+    - cron: '26 10 * * 1'   # Mondays 10:26 UTC (lands ~6-7am MT after the usual delay)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: count-reality-check-${{ github.event.pull_request.number || 'weekly' }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+
+      - name: Run on this branch
+        run: python3 scripts/audit/count-reality-check.py --out /tmp/rc-head.json > /dev/null
+
+      - name: Run on the base branch (same script, base data)
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          git worktree add /tmp/base "origin/$BASE_REF"
+          mkdir -p /tmp/base/scripts/audit /tmp/base/data/hna/lehd
+          cp scripts/audit/count-reality-check.py /tmp/base/scripts/audit/
+          [ -f /tmp/base/data/hna/lehd/place-resident-workers.json ] || cp data/hna/lehd/place-resident-workers.json /tmp/base/data/hna/lehd/
+          python3 /tmp/base/scripts/audit/count-reality-check.py --out /tmp/rc-base.json > /dev/null
+          python3 scripts/audit/count-reality-check.py --compare /tmp/rc-base.json --compare-label 'the base branch' --out /tmp/rc-head.json --md /tmp/rc.md
+
+      - name: Comment on the PR (one comment, updated)
+        if: github.event_name == 'pull_request'
+        continue-on-error: true   # a fork PR cannot comment; the check still ran
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const fs = require('fs');
+            const marker = '<!-- count-reality-check -->';
+            const run = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const body = marker + '\n' + fs.readFileSync('/tmp/rc.md', 'utf8') +
+              `\n_Advisory: this does not block the merge. Full report: the \`count-reality-check\` artifact of [this run](${run}). Script: \`scripts/audit/count-reality-check.py\`._`;
+            const { owner, repo } = context.repo;
+            const issue_number = context.payload.pull_request.number;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number, per_page: 100 });
+            const mine = comments.find(c => c.body && c.body.startsWith(marker));
+            if (mine) await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body });
+            else await github.rest.issues.createComment({ owner, repo, issue_number, body });
+
+      - name: Update the weekly issue
+        if: github.event_name != 'pull_request'
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const fs = require('fs');
+            const { execFileSync } = require('child_process');
+            const { owner, repo } = context.repo;
+            const label = 'count-reality-check';
+            try { await github.rest.issues.getLabel({ owner, repo, name: label }); }
+            catch (e) { await github.rest.issues.createLabel({ owner, repo, name: label, color: 'c5def5', description: 'Weekly check of town 10-year counts against what towns did' }); }
+            const open = await github.rest.issues.listForRepo({ owner, repo, labels: label, state: 'open', per_page: 10 });
+            const issue = open.data.find(i => !i.pull_request);
+            // last run's flags ride in the issue body as {geoid: gap}
+            const m = issue && issue.body && issue.body.match(/<!-- rc-prev (\{.*?\}) -->/s);
+            if (m) {
+              const prev = JSON.parse(m[1]);
+              fs.writeFileSync('/tmp/rc-prev.json', JSON.stringify({ towns: Object.entries(prev).map(([geoid, gap_homes]) => ({ geoid, gap_homes, flag: true })) }));
+            }
+            execFileSync('python3', ['scripts/audit/count-reality-check.py', '--out', '/tmp/rc-head.json', '--md', '/tmp/rc.md',
+              ...(m ? ['--compare', '/tmp/rc-prev.json', '--compare-label', "last week's run"] : [])], { stdio: 'inherit' });
+            const res = JSON.parse(fs.readFileSync('/tmp/rc-head.json', 'utf8'));
+            const now = Object.fromEntries(res.towns.filter(t => t.flag).map(t => [t.geoid, t.gap_homes]));
+            const run = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
+            const body = fs.readFileSync('/tmp/rc.md', 'utf8') +
+              `\nUpdated ${new Date().toISOString().slice(0, 10)} by [this run](${run}); full report in its \`count-reality-check\` artifact. Advisory: nothing here blocks a merge or changes a figure.` +
+              `\n\n<!-- rc-prev ${JSON.stringify(now)} -->`;
+            const title = `Count reality check: ${res.summary.towns_flagged} of ${res.summary.towns_tested} towns to check before quoting`;
+            if (issue) await github.rest.issues.update({ owner, repo, issue_number: issue.number, title, body });
+            else await github.rest.issues.create({ owner, repo, title, body, labels: [label] });
+
+      - name: Keep the full report (every flagged town, funded homes, county pace)
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: count-reality-check
+          path: |
+            /tmp/rc-head.json
+            /tmp/rc.md
+          retention-days: 30

@@ -938,7 +938,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.0336
+    "household_share_2020": 0.0336,
+    "households_2010": 233.0,
+    "households_2024": 213
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -974,7 +976,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.3621
+    "household_share_2020": 0.3621,
+    "households_2010": 707.0,
+    "households_2024": 699
    }
   },
   "0801090": {
@@ -1002,7 +1006,9 @@
    "town_split": {
     "blend": 0.7361,
     "growth_share_2010_2024": 0.8702,
-    "household_share_2020": 0.602
+    "household_share_2020": 0.602,
+    "households_2010": 3426.0,
+    "households_2024": 3922
    }
   },
   "0801145": {
@@ -1049,7 +1055,9 @@
    "town_split": {
     "blend": 0.0159,
     "growth_share_2010_2024": 0.0138,
-    "household_share_2020": 0.0181
+    "household_share_2020": 0.0181,
+    "households_2010": 137.0,
+    "households_2024": 151
    }
   },
   "0801640": {
@@ -1118,7 +1126,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.1029
+    "household_share_2020": 0.1029,
+    "households_2010": 344.0,
+    "households_2024": 292
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -1197,7 +1207,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.047
+    "household_share_2020": 0.047,
+    "households_2010": 95.0,
+    "households_2024": 95
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -1255,7 +1267,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.441
+    "household_share_2020": 0.441,
+    "households_2010": 3516.0,
+    "households_2024": 3478
    }
   },
   "0803730": {
@@ -1310,7 +1324,9 @@
    "town_split": {
     "blend": 0.0089,
     "growth_share_2010_2024": 0.0115,
-    "household_share_2020": 0.0062
+    "household_share_2020": 0.0062,
+    "households_2010": 577.0,
+    "households_2024": 1043
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -1371,7 +1387,9 @@
    "town_split": {
     "blend": 0.1101,
     "growth_share_2010_2024": 0.1059,
-    "household_share_2020": 0.1144
+    "household_share_2020": 0.1144,
+    "households_2010": 2321.0,
+    "households_2024": 2537
    }
   },
   "0804165": {
@@ -1460,7 +1478,9 @@
    "town_split": {
     "blend": 0.0522,
     "growth_share_2010_2024": 0.0597,
-    "household_share_2020": 0.0447
+    "household_share_2020": 0.0447,
+    "households_2010": 903.0,
+    "households_2024": 1096
    }
   },
   "0806090": {
@@ -1542,7 +1562,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.0239
+    "household_share_2020": 0.0239,
+    "households_2010": 78.0,
+    "households_2024": 61
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -1608,7 +1630,9 @@
    "town_split": {
     "blend": 0.0271,
     "growth_share_2010_2024": 0.0324,
-    "household_share_2020": 0.0219
+    "household_share_2020": 0.0219,
+    "households_2010": 51.0,
+    "households_2024": 58
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -1630,7 +1654,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.074
+    "household_share_2020": 0.074,
+    "households_2010": 142.0,
+    "households_2024": 122
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -1666,7 +1692,9 @@
    "town_split": {
     "blend": 0.0198,
     "growth_share_2010_2024": 0.0125,
-    "household_share_2020": 0.0271
+    "household_share_2020": 0.0271,
+    "households_2010": 336.0,
+    "households_2024": 355
    }
   },
   "0807420": {
@@ -1704,7 +1732,9 @@
    "town_split": {
     "blend": 0.0117,
     "growth_share_2010_2024": 0.0184,
-    "household_share_2020": 0.0049
+    "household_share_2020": 0.0049,
+    "households_2010": 10.0,
+    "households_2024": 17
    },
    "unavailable": {
     "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
@@ -1747,7 +1777,9 @@
    "town_split": {
     "blend": 0.0009,
     "growth_share_2010_2024": 0.0,
-    "household_share_2020": 0.0017
+    "household_share_2020": 0.0017,
+    "households_2010": 139.0,
+    "households_2024": 119
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -1778,7 +1810,9 @@
    "town_split": {
     "blend": 0.2506,
     "growth_share_2010_2024": 0.1725,
-    "household_share_2020": 0.3287
+    "household_share_2020": 0.3287,
+    "households_2010": 41302.0,
+    "households_2024": 44046
    }
   },
   "0808070": {
@@ -1839,7 +1873,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.0036
+    "household_share_2020": 0.0036,
+    "households_2010": 33.0,
+    "households_2024": 25
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -1861,7 +1897,9 @@
    "town_split": {
     "blend": 0.2254,
     "growth_share_2010_2024": 0.275,
-    "household_share_2020": 0.1758
+    "household_share_2020": 0.1758,
+    "households_2010": 1946.0,
+    "households_2024": 2364
    }
   },
   "0808530": {
@@ -1926,7 +1964,9 @@
    "town_split": {
     "blend": 0.0032,
     "growth_share_2010_2024": 0.0012,
-    "household_share_2020": 0.0053
+    "household_share_2020": 0.0053,
+    "households_2010": 95.0,
+    "households_2024": 97
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -1955,7 +1995,9 @@
    "town_split": {
     "blend": 1.0,
     "growth_share_2010_2024": 1.0,
-    "household_share_2020": 1.0
+    "household_share_2020": 1.0,
+    "households_2010": 21414.0,
+    "households_2024": 32133
    }
   },
   "0809555": {
@@ -1981,7 +2023,9 @@
    "town_split": {
     "blend": 0.0928,
     "growth_share_2010_2024": 0.0,
-    "household_share_2020": 0.1856
+    "household_share_2020": 0.1856,
+    "households_2010": 2087.0,
+    "households_2024": 1974
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -2003,7 +2047,9 @@
    "town_split": {
     "blend": 0.1356,
     "growth_share_2010_2024": 0.1195,
-    "household_share_2020": 0.1517
+    "household_share_2020": 0.1517,
+    "households_2010": 1194.0,
+    "households_2024": 1412
    }
   },
   "0810600": {
@@ -2022,7 +2068,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.4342
+    "household_share_2020": 0.4342,
+    "households_2010": 1351.0,
+    "households_2024": 1249
    }
   },
   "0810985": {
@@ -2055,7 +2103,9 @@
    "town_split": {
     "blend": 0.0005,
     "growth_share_2010_2024": 0.0,
-    "household_share_2020": 0.0011
+    "household_share_2020": 0.0011,
+    "households_2010": 310.0,
+    "households_2024": 301
    }
   },
   "0811645": {
@@ -2074,7 +2124,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.0267
+    "household_share_2020": 0.0267,
+    "households_2010": 47.0,
+    "households_2024": 43
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -2105,7 +2157,9 @@
    "town_split": {
     "blend": 0.3519,
     "growth_share_2010_2024": 0.306,
-    "household_share_2020": 0.3977
+    "household_share_2020": 0.3977,
+    "households_2010": 6640.0,
+    "households_2024": 7167
    }
   },
   "0811975": {
@@ -2152,7 +2206,9 @@
    "town_split": {
     "blend": 0.0974,
     "growth_share_2010_2024": 0.0869,
-    "household_share_2020": 0.108
+    "household_share_2020": 0.108,
+    "households_2010": 2251.0,
+    "households_2024": 2503
    }
   },
   "0812325": {
@@ -2199,7 +2255,9 @@
    "town_split": {
     "blend": 0.0365,
     "growth_share_2010_2024": 0.0434,
-    "household_share_2020": 0.0296
+    "household_share_2020": 0.0296,
+    "households_2010": 3493.0,
+    "households_2024": 5339
    }
   },
   "0812393": {
@@ -2246,7 +2304,9 @@
    "town_split": {
     "blend": 0.247,
     "growth_share_2010_2024": 0.2984,
-    "household_share_2020": 0.1956
+    "household_share_2020": 0.1956,
+    "households_2010": 16688.0,
+    "households_2024": 29380
    }
   },
   "0812450": {
@@ -2319,7 +2379,9 @@
    "town_split": {
     "blend": 0.1139,
     "growth_share_2010_2024": 0.143,
-    "household_share_2020": 0.0847
+    "household_share_2020": 0.0847,
+    "households_2010": 1068.0,
+    "households_2024": 1180
    }
   },
   "0812815": {
@@ -2345,7 +2407,9 @@
    "town_split": {
     "blend": 0.1448,
     "growth_share_2010_2024": 0.1281,
-    "household_share_2020": 0.1615
+    "household_share_2020": 0.1615,
+    "households_2010": 37449.0,
+    "households_2024": 42017
    }
   },
   "0812855": {
@@ -2404,7 +2468,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.0122
+    "household_share_2020": 0.0122,
+    "households_2010": 101.0,
+    "households_2024": 92
    }
   },
   "0813590": {
@@ -2446,7 +2512,9 @@
    "town_split": {
     "blend": 0.0053,
     "growth_share_2010_2024": 0.0023,
-    "household_share_2020": 0.0083
+    "household_share_2020": 0.0083,
+    "households_2010": 2017.0,
+    "households_2024": 2099
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -2468,7 +2536,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.4671
+    "household_share_2020": 0.4671,
+    "households_2010": 381.0,
+    "households_2024": 337
    }
   },
   "0814587": {
@@ -2511,7 +2581,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.342
+    "household_share_2020": 0.342,
+    "households_2010": 159.0,
+    "households_2024": 148
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -2577,7 +2649,9 @@
    "town_split": {
     "blend": 0.0098,
     "growth_share_2010_2024": 0.011,
-    "household_share_2020": 0.0086
+    "household_share_2020": 0.0086,
+    "households_2010": 141.0,
+    "households_2024": 160
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -2618,7 +2692,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.0093
+    "household_share_2020": 0.0093,
+    "households_2010": 53.0,
+    "households_2024": 52
    }
   },
   "0815605": {
@@ -2637,7 +2713,9 @@
    "town_split": {
     "blend": 0.0015,
     "growth_share_2010_2024": 0.0,
-    "household_share_2020": 0.0029
+    "household_share_2020": 0.0029,
+    "households_2010": 189.0,
+    "households_2024": 187
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -2704,7 +2782,9 @@
    "town_split": {
     "blend": 0.6702,
     "growth_share_2010_2024": 0.6427,
-    "household_share_2020": 0.6976
+    "household_share_2020": 0.6976,
+    "households_2010": 167788.0,
+    "households_2024": 203174
    }
   },
   "0816110": {
@@ -2753,7 +2833,9 @@
    "town_split": {
     "blend": 0.0028,
     "growth_share_2010_2024": 0.0033,
-    "household_share_2020": 0.0022
+    "household_share_2020": 0.0022,
+    "households_2010": 491.0,
+    "households_2024": 609
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -2804,7 +2886,9 @@
    "town_split": {
     "blend": 0.1547,
     "growth_share_2010_2024": 0.2022,
-    "household_share_2020": 0.1072
+    "household_share_2020": 0.1072,
+    "households_2010": 14479.0,
+    "households_2024": 22148
    }
   },
   "0816715": {
@@ -2870,7 +2954,9 @@
    "town_split": {
     "blend": 0.4119,
     "growth_share_2010_2024": 0.479,
-    "household_share_2020": 0.3448
+    "household_share_2020": 0.3448,
+    "households_2010": 3590.0,
+    "households_2024": 3841
    }
   },
   "0817485": {
@@ -2914,7 +3000,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.6919
+    "household_share_2020": 0.6919,
+    "households_2010": 3787.0,
+    "households_2024": 3698
    }
   },
   "0817925": {
@@ -2933,7 +3021,9 @@
    "town_split": {
     "blend": 0.0128,
     "growth_share_2010_2024": 0.0115,
-    "household_share_2020": 0.0141
+    "household_share_2020": 0.0141,
+    "households_2010": 180.0,
+    "households_2024": 189
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -2955,7 +3045,9 @@
    "town_split": {
     "blend": 0.0806,
     "growth_share_2010_2024": 0.0531,
-    "household_share_2020": 0.1081
+    "household_share_2020": 0.1081,
+    "households_2010": 725.0,
+    "households_2024": 776
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -2977,7 +3069,9 @@
    "town_split": {
     "blend": 0.0287,
     "growth_share_2010_2024": 0.0316,
-    "household_share_2020": 0.0257
+    "household_share_2020": 0.0257,
+    "households_2010": 66.0,
+    "households_2024": 78
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -2999,7 +3093,9 @@
    "town_split": {
     "blend": 0.025,
     "growth_share_2010_2024": 0.0,
-    "household_share_2020": 0.0499
+    "household_share_2020": 0.0499,
+    "households_2010": 552.0,
+    "households_2024": 550
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -3038,7 +3134,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.0072
+    "household_share_2020": 0.0072,
+    "households_2010": 57.0,
+    "households_2024": 68
    }
   },
   "0818750": {
@@ -3057,7 +3155,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.0592
+    "household_share_2020": 0.0592,
+    "households_2010": 79.0,
+    "households_2024": 74
    }
   },
   "0819080": {
@@ -3076,7 +3176,9 @@
    "town_split": {
     "blend": 0.0193,
     "growth_share_2010_2024": 0.0201,
-    "household_share_2020": 0.0186
+    "household_share_2020": 0.0186,
+    "households_2010": 1459.0,
+    "households_2024": 2276
    }
   },
   "0819150": {
@@ -3118,7 +3220,9 @@
    "town_split": {
     "blend": 0.0014,
     "growth_share_2010_2024": 0.0,
-    "household_share_2020": 0.0029
+    "household_share_2020": 0.0029,
+    "households_2010": 190.0,
+    "households_2024": 182
    }
   },
   "0819630": {
@@ -3137,7 +3241,9 @@
    "town_split": {
     "blend": 0.0056,
     "growth_share_2010_2024": 0.0096,
-    "household_share_2020": 0.0015
+    "household_share_2020": 0.0015,
+    "households_2010": 230.0,
+    "households_2024": 574
    }
   },
   "0819795": {
@@ -3156,7 +3262,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.1322
+    "household_share_2020": 0.1322,
+    "households_2010": 682.0,
+    "households_2024": 619
    }
   },
   "0819850": {
@@ -3182,7 +3290,9 @@
    "town_split": {
     "blend": 0.3319,
     "growth_share_2010_2024": 0.3831,
-    "household_share_2020": 0.2807
+    "household_share_2020": 0.2807,
+    "households_2010": 3530.0,
+    "households_2024": 3830
    }
   },
   "0820000": {
@@ -3208,7 +3318,9 @@
    "town_split": {
     "blend": 1.0,
     "growth_share_2010_2024": 1.0,
-    "household_share_2020": 1.0
+    "household_share_2020": 1.0,
+    "households_2010": 263107.0,
+    "households_2024": 337865
    }
   },
   "0820275": {
@@ -3250,7 +3362,9 @@
    "town_split": {
     "blend": 0.0454,
     "growth_share_2010_2024": 0.0507,
-    "household_share_2020": 0.0401
+    "household_share_2020": 0.0401,
+    "households_2010": 455.0,
+    "households_2024": 532
    }
   },
   "0820495": {
@@ -3269,7 +3383,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.0189
+    "household_share_2020": 0.0189,
+    "households_2010": 131.0,
+    "households_2024": 102
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -3310,7 +3426,9 @@
    "town_split": {
     "blend": 0.0441,
     "growth_share_2010_2024": 0.0477,
-    "household_share_2020": 0.0405
+    "household_share_2020": 0.0405,
+    "households_2010": 431.0,
+    "households_2024": 456
    }
   },
   "0821155": {
@@ -3346,7 +3464,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.2994
+    "household_share_2020": 0.2994,
+    "households_2010": 309.0,
+    "households_2024": 281
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -3419,7 +3539,9 @@
    "town_split": {
     "blend": 0.4106,
     "growth_share_2010_2024": 0.4739,
-    "household_share_2020": 0.3473
+    "household_share_2020": 0.3473,
+    "households_2010": 7017.0,
+    "households_2024": 8550
    }
   },
   "0822145": {
@@ -3438,7 +3560,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.4957
+    "household_share_2020": 0.4957,
+    "households_2010": 286.0,
+    "households_2024": 282
    }
   },
   "0822200": {
@@ -3457,7 +3581,9 @@
    "town_split": {
     "blend": 0.1793,
     "growth_share_2010_2024": 0.2353,
-    "household_share_2020": 0.1233
+    "household_share_2020": 0.1233,
+    "households_2010": 2183.0,
+    "households_2024": 2663
    }
   },
   "0822575": {
@@ -3493,7 +3619,9 @@
    "town_split": {
     "blend": 0.0154,
     "growth_share_2010_2024": 0.0124,
-    "household_share_2020": 0.0184
+    "household_share_2020": 0.0184,
+    "households_2010": 1621.0,
+    "households_2024": 2123
    }
   },
   "0823025": {
@@ -3512,7 +3640,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.0247
+    "household_share_2020": 0.0247,
+    "households_2010": 110.0,
+    "households_2024": 97
    }
   },
   "0823135": {
@@ -3540,7 +3670,9 @@
    "town_split": {
     "blend": 0.0067,
     "growth_share_2010_2024": 0.0037,
-    "household_share_2020": 0.0097
+    "household_share_2020": 0.0097,
+    "households_2010": 2246.0,
+    "households_2024": 2334
    }
   },
   "0823300": {
@@ -3632,7 +3764,9 @@
    "town_split": {
     "blend": 0.1386,
     "growth_share_2010_2024": 0.2133,
-    "household_share_2020": 0.064
+    "household_share_2020": 0.064,
+    "households_2010": 489.0,
+    "households_2024": 964
    }
   },
   "0823795": {
@@ -3699,7 +3833,9 @@
    "town_split": {
     "blend": 0.0608,
     "growth_share_2010_2024": 0.0806,
-    "household_share_2020": 0.041
+    "household_share_2020": 0.041,
+    "households_2010": 163.0,
+    "households_2024": 178
    }
   },
   "0824785": {
@@ -3727,7 +3863,9 @@
    "town_split": {
     "blend": 0.0655,
     "growth_share_2010_2024": 0.0673,
-    "household_share_2020": 0.0637
+    "household_share_2020": 0.0637,
+    "households_2010": 14375.0,
+    "households_2024": 16776
    }
   },
   "0824950": {
@@ -3786,7 +3924,9 @@
    "town_split": {
     "blend": 0.0102,
     "growth_share_2010_2024": 0.001,
-    "household_share_2020": 0.0193
+    "household_share_2020": 0.0193,
+    "households_2010": 2796.0,
+    "households_2024": 2828
    }
   },
   "0825280": {
@@ -3812,7 +3952,9 @@
    "town_split": {
     "blend": 0.0566,
     "growth_share_2010_2024": 0.0451,
-    "household_share_2020": 0.0681
+    "household_share_2020": 0.0681,
+    "households_2010": 6294.0,
+    "households_2024": 8125
    }
   },
   "0825390": {
@@ -3877,7 +4019,9 @@
    "town_split": {
     "blend": 0.0494,
     "growth_share_2010_2024": 0.0552,
-    "household_share_2020": 0.0437
+    "household_share_2020": 0.0437,
+    "households_2010": 297.0,
+    "households_2024": 353
    }
   },
   "0826270": {
@@ -3905,7 +4049,9 @@
    "town_split": {
     "blend": 0.0254,
     "growth_share_2010_2024": 0.0214,
-    "household_share_2020": 0.0294
+    "household_share_2020": 0.0294,
+    "households_2010": 4436.0,
+    "households_2024": 5246
    }
   },
   "0826600": {
@@ -3934,7 +4080,9 @@
    "town_split": {
     "blend": 0.0618,
     "growth_share_2010_2024": 0.0763,
-    "household_share_2020": 0.0472
+    "household_share_2020": 0.0472,
+    "households_2010": 3294.0,
+    "households_2024": 6392
    }
   },
   "0826765": {
@@ -3953,7 +4101,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.0937
+    "household_share_2020": 0.0937,
+    "households_2010": 269.0,
+    "households_2024": 281
    }
   },
   "0826875": {
@@ -3972,7 +4122,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.0229
+    "household_share_2020": 0.0229,
+    "households_2010": 165.0,
+    "households_2024": 181
    }
   },
   "0827040": {
@@ -4000,7 +4152,9 @@
    "town_split": {
     "blend": 0.0643,
     "growth_share_2010_2024": 0.0389,
-    "household_share_2020": 0.0898
+    "household_share_2020": 0.0898,
+    "households_2010": 1580.0,
+    "households_2024": 1647
    }
   },
   "0827095": {
@@ -4084,7 +4238,9 @@
    "town_split": {
     "blend": 0.4134,
     "growth_share_2010_2024": 0.3576,
-    "household_share_2020": 0.4692
+    "household_share_2020": 0.4692,
+    "households_2010": 57829.0,
+    "households_2024": 69165
    }
   },
   "0827535": {
@@ -4130,7 +4286,9 @@
    "town_split": {
     "blend": 0.0216,
     "growth_share_2010_2024": 0.0203,
-    "household_share_2020": 0.023
+    "household_share_2020": 0.023,
+    "households_2010": 2391.0,
+    "households_2024": 3214
    }
   },
   "0827810": {
@@ -4159,7 +4317,9 @@
    "town_split": {
     "blend": 0.3447,
     "growth_share_2010_2024": 0.3036,
-    "household_share_2020": 0.3857
+    "household_share_2020": 0.3857,
+    "households_2010": 4000.0,
+    "households_2024": 4218
    }
   },
   "0827865": {
@@ -4187,7 +4347,9 @@
    "town_split": {
     "blend": 0.0306,
     "growth_share_2010_2024": 0.0248,
-    "household_share_2020": 0.0364
+    "household_share_2020": 0.0364,
+    "households_2010": 8724.0,
+    "households_2024": 10091
    }
   },
   "0827975": {
@@ -4206,7 +4368,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.0719
+    "household_share_2020": 0.0719,
+    "households_2010": 526.0,
+    "households_2024": 542
    }
   },
   "0828105": {
@@ -4225,7 +4389,9 @@
    "town_split": {
     "blend": 0.0009,
     "growth_share_2010_2024": 0.0007,
-    "household_share_2020": 0.001
+    "household_share_2020": 0.001,
+    "households_2010": 242.0,
+    "households_2024": 266
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -4266,7 +4432,9 @@
    "town_split": {
     "blend": 0.1185,
     "growth_share_2010_2024": 0.1468,
-    "household_share_2020": 0.0902
+    "household_share_2020": 0.0902,
+    "households_2010": 540.0,
+    "households_2024": 682
    }
   },
   "0828360": {
@@ -4292,7 +4460,9 @@
    "town_split": {
     "blend": 0.0565,
     "growth_share_2010_2024": 0.0708,
-    "household_share_2020": 0.0422
+    "household_share_2020": 0.0422,
+    "households_2010": 2950.0,
+    "households_2024": 5824
    }
   },
   "0828690": {
@@ -4311,7 +4481,9 @@
    "town_split": {
     "blend": 0.079,
     "growth_share_2010_2024": 0.0513,
-    "household_share_2020": 0.1067
+    "household_share_2020": 0.1067,
+    "households_2010": 1298.0,
+    "households_2024": 1376
    }
   },
   "0828745": {
@@ -4341,7 +4513,9 @@
    "town_split": {
     "blend": 0.0864,
     "growth_share_2010_2024": 0.0897,
-    "household_share_2020": 0.0832
+    "household_share_2020": 0.0832,
+    "households_2010": 4719.0,
+    "households_2024": 5460
    }
   },
   "0828800": {
@@ -4402,7 +4576,9 @@
    "town_split": {
     "blend": 0.0007,
     "growth_share_2010_2024": 0.0004,
-    "household_share_2020": 0.0011
+    "household_share_2020": 0.0011,
+    "households_2010": 111.0,
+    "households_2024": 127
    }
   },
   "0829295": {
@@ -4456,7 +4632,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.0338
+    "household_share_2020": 0.0338,
+    "households_2010": 61.0,
+    "households_2024": 66
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -4478,7 +4656,9 @@
    "town_split": {
     "blend": 0.2572,
     "growth_share_2010_2024": 0.3925,
-    "household_share_2020": 0.1218
+    "household_share_2020": 0.1218,
+    "households_2010": 505.0,
+    "households_2024": 578
    }
   },
   "0829845": {
@@ -4514,7 +4694,9 @@
    "town_split": {
     "blend": 0.0015,
     "growth_share_2010_2024": 0.0002,
-    "household_share_2020": 0.0029
+    "household_share_2020": 0.0029,
+    "households_2010": 324.0,
+    "households_2024": 332
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -4546,7 +4728,9 @@
    "town_split": {
     "blend": 0.0117,
     "growth_share_2010_2024": 0.0121,
-    "household_share_2020": 0.0112
+    "household_share_2020": 0.0112,
+    "households_2010": 2370.0,
+    "households_2024": 2802
    }
   },
   "0830350": {
@@ -4615,7 +4799,9 @@
    "town_split": {
     "blend": 0.1386,
     "growth_share_2010_2024": 0.102,
-    "household_share_2020": 0.1751
+    "household_share_2020": 0.1751,
+    "households_2010": 3778.0,
+    "households_2024": 4074
    }
   },
   "0830835": {
@@ -4643,7 +4829,9 @@
    "town_split": {
     "blend": 0.0273,
     "growth_share_2010_2024": 0.0214,
-    "household_share_2020": 0.0332
+    "household_share_2020": 0.0332,
+    "households_2010": 7394.0,
+    "households_2024": 7901
    }
   },
   "0830890": {
@@ -4696,7 +4884,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.0349
+    "household_share_2020": 0.0349,
+    "households_2010": 186.0,
+    "households_2024": 165
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -4718,7 +4908,9 @@
    "town_split": {
     "blend": 0.1796,
     "growth_share_2010_2024": 0.2358,
-    "household_share_2020": 0.1235
+    "household_share_2020": 0.1235,
+    "households_2010": 778.0,
+    "households_2024": 1006
    }
   },
   "0831660": {
@@ -4744,7 +4936,9 @@
    "town_split": {
     "blend": 0.5637,
     "growth_share_2010_2024": 0.6904,
-    "household_share_2020": 0.4369
+    "household_share_2020": 0.4369,
+    "households_2010": 24311.0,
+    "households_2024": 30017
    }
   },
   "0831715": {
@@ -4763,7 +4957,9 @@
    "town_split": {
     "blend": 0.0161,
     "growth_share_2010_2024": 0.0,
-    "household_share_2020": 0.0321
+    "household_share_2020": 0.0321,
+    "households_2010": 239.0,
+    "households_2024": 229
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -4813,7 +5009,9 @@
    "town_split": {
     "blend": 0.2689,
     "growth_share_2010_2024": 0.2044,
-    "household_share_2020": 0.3335
+    "household_share_2020": 0.3335,
+    "households_2010": 33427.0,
+    "households_2024": 41722
    }
   },
   "0832650": {
@@ -4861,7 +5059,9 @@
    "town_split": {
     "blend": 0.0199,
     "growth_share_2010_2024": 0.0147,
-    "household_share_2020": 0.0251
+    "household_share_2020": 0.0251,
+    "households_2010": 5769.0,
+    "households_2024": 6294
    }
   },
   "0833310": {
@@ -4880,7 +5080,9 @@
    "town_split": {
     "blend": 0.0004,
     "growth_share_2010_2024": 0.0002,
-    "household_share_2020": 0.0006
+    "household_share_2020": 0.0006,
+    "households_2010": 62.0,
+    "households_2024": 71
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -4953,7 +5155,9 @@
    "town_split": {
     "blend": 0.4185,
     "growth_share_2010_2024": 0.4776,
-    "household_share_2020": 0.3594
+    "household_share_2020": 0.3594,
+    "households_2010": 2318.0,
+    "households_2024": 2777
    }
   },
   "0833695": {
@@ -4972,7 +5176,9 @@
    "town_split": {
     "blend": 0.3235,
     "growth_share_2010_2024": 0.525,
-    "household_share_2020": 0.1219
+    "household_share_2020": 0.1219,
+    "households_2010": 2009.0,
+    "households_2024": 3080
    }
   },
   "0834520": {
@@ -4991,7 +5197,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.0049
+    "household_share_2020": 0.0049,
+    "households_2010": 35.0,
+    "households_2024": 24
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -5030,7 +5238,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.0465
+    "household_share_2020": 0.0465,
+    "households_2010": 33.0,
+    "households_2024": 35
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -5052,7 +5262,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.237
+    "household_share_2020": 0.237,
+    "households_2010": 405.0,
+    "households_2024": 427
    }
   },
   "0835070": {
@@ -5071,7 +5283,9 @@
    "town_split": {
     "blend": 0.0694,
     "growth_share_2010_2024": 0.0628,
-    "household_share_2020": 0.076
+    "household_share_2020": 0.076,
+    "households_2010": 737.0,
+    "households_2024": 799
    }
   },
   "0835400": {
@@ -5151,7 +5365,9 @@
    "town_split": {
     "blend": 0.0154,
     "growth_share_2010_2024": 0.0195,
-    "household_share_2020": 0.0113
+    "household_share_2020": 0.0113,
+    "households_2010": 105.0,
+    "households_2024": 119
    }
   },
   "0836940": {
@@ -5187,7 +5403,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.0672
+    "household_share_2020": 0.0672,
+    "households_2010": 298.0,
+    "households_2024": 319
    }
   },
   "0837220": {
@@ -5223,7 +5441,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.5061
+    "household_share_2020": 0.5061,
+    "households_2010": 941.0,
+    "households_2024": 910
    }
   },
   "0837380": {
@@ -5242,7 +5462,9 @@
    "town_split": {
     "blend": 0.003,
     "growth_share_2010_2024": 0.0,
-    "household_share_2020": 0.006
+    "household_share_2020": 0.006,
+    "households_2010": 44.0,
+    "households_2024": 34
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -5264,7 +5486,9 @@
    "town_split": {
     "blend": 0.0177,
     "growth_share_2010_2024": 0.0051,
-    "household_share_2020": 0.0304
+    "household_share_2020": 0.0304,
+    "households_2010": 422.0,
+    "households_2024": 426
    }
   },
   "0837600": {
@@ -5283,7 +5507,9 @@
    "town_split": {
     "blend": 0.0429,
     "growth_share_2010_2024": 0.0445,
-    "household_share_2020": 0.0414
+    "household_share_2020": 0.0414,
+    "households_2010": 253.0,
+    "households_2024": 296
    }
   },
   "0837655": {
@@ -5319,7 +5545,9 @@
    "town_split": {
     "blend": 0.0038,
     "growth_share_2010_2024": 0.0022,
-    "household_share_2020": 0.0053
+    "household_share_2020": 0.0053,
+    "households_2010": 511.0,
+    "households_2024": 602
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -5341,7 +5569,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.1611
+    "household_share_2020": 0.1611,
+    "households_2010": 308.0,
+    "households_2024": 319
    }
   },
   "0838370": {
@@ -5360,7 +5590,9 @@
    "town_split": {
     "blend": 0.198,
     "growth_share_2010_2024": 0.1989,
-    "household_share_2020": 0.197
+    "household_share_2020": 0.197,
+    "households_2010": 828.0,
+    "households_2024": 865
    }
   },
   "0838425": {
@@ -5410,7 +5642,9 @@
    "town_split": {
     "blend": 0.0151,
     "growth_share_2010_2024": 0.0161,
-    "household_share_2020": 0.0141
+    "household_share_2020": 0.0141,
+    "households_2010": 280.0,
+    "households_2024": 332
    }
   },
   "0838590": {
@@ -5429,7 +5663,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.0131
+    "household_share_2020": 0.0131,
+    "households_2010": 106.0,
+    "households_2024": 106
    }
   },
   "0838810": {
@@ -5496,7 +5732,9 @@
    "town_split": {
     "blend": 0.0004,
     "growth_share_2010_2024": 0.0,
-    "household_share_2020": 0.0009
+    "household_share_2020": 0.0009,
+    "households_2010": 131.0,
+    "households_2024": 111
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -5600,7 +5838,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.5442
+    "household_share_2020": 0.5442,
+    "households_2010": 570.0,
+    "households_2024": 575
    }
   },
   "0840185": {
@@ -5619,7 +5859,9 @@
    "town_split": {
     "blend": 0.0063,
     "growth_share_2010_2024": 0.0084,
-    "household_share_2020": 0.0042
+    "household_share_2020": 0.0042,
+    "households_2010": 438.0,
+    "households_2024": 779
    }
   },
   "0840377": {
@@ -5661,7 +5903,9 @@
    "town_split": {
     "blend": 0.0028,
     "growth_share_2010_2024": 0.0009,
-    "household_share_2020": 0.0046
+    "household_share_2020": 0.0046,
+    "households_2010": 494.0,
+    "households_2024": 531
    }
   },
   "0840550": {
@@ -5694,7 +5938,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.0053
+    "household_share_2020": 0.0053,
+    "households_2010": 39.0,
+    "households_2024": 34
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -5716,7 +5962,9 @@
    "town_split": {
     "blend": 0.0188,
     "growth_share_2010_2024": 0.0063,
-    "household_share_2020": 0.0312
+    "household_share_2020": 0.0312,
+    "households_2010": 280.0,
+    "households_2024": 294
    }
   },
   "0840900": {
@@ -5752,7 +6000,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.1517
+    "household_share_2020": 0.1517,
+    "households_2010": 94.0,
+    "households_2024": 109
    }
   },
   "0841065": {
@@ -5788,7 +6038,9 @@
    "town_split": {
     "blend": 0.0499,
     "growth_share_2010_2024": 0.0114,
-    "household_share_2020": 0.0884
+    "household_share_2020": 0.0884,
+    "households_2010": 614.0,
+    "households_2024": 625
    }
   },
   "0841835": {
@@ -5816,7 +6068,9 @@
    "town_split": {
     "blend": 0.1347,
     "growth_share_2010_2024": 0.1784,
-    "household_share_2020": 0.0911
+    "household_share_2020": 0.0911,
+    "households_2010": 9632.0,
+    "households_2024": 12470
    }
   },
   "0842000": {
@@ -5853,7 +6107,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.0967
+    "household_share_2020": 0.0967,
+    "households_2010": 313.0,
+    "households_2024": 276
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -5884,7 +6140,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.3873
+    "household_share_2020": 0.3873,
+    "households_2010": 2919.0,
+    "households_2024": 2912
    }
   },
   "0842165": {
@@ -5922,7 +6180,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.5627
+    "household_share_2020": 0.5627,
+    "households_2010": 192.0,
+    "households_2024": 212
    }
   },
   "0842495": {
@@ -5941,7 +6201,9 @@
    "town_split": {
     "blend": 0.0001,
     "growth_share_2010_2024": 0.0001,
-    "household_share_2020": 0.0
+    "household_share_2020": 0.0,
+    "households_2010": 8.0,
+    "households_2024": 11
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -5973,7 +6235,9 @@
    "town_split": {
     "blend": 0.2835,
     "growth_share_2010_2024": 0.2838,
-    "household_share_2020": 0.2831
+    "household_share_2020": 0.2831,
+    "households_2010": 61986.0,
+    "households_2024": 68705
    }
   },
   "0843110": {
@@ -5999,7 +6263,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.6368
+    "household_share_2020": 0.6368,
+    "households_2010": 3102.0,
+    "households_2024": 3007
    }
   },
   "0843220": {
@@ -6032,7 +6298,9 @@
    "town_split": {
     "blend": 0.0006,
     "growth_share_2010_2024": 0.0005,
-    "household_share_2020": 0.0007
+    "household_share_2020": 0.0007,
+    "households_2010": 81.0,
+    "households_2024": 103
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -6054,7 +6322,9 @@
    "town_split": {
     "blend": 0.005,
     "growth_share_2010_2024": 0.0029,
-    "household_share_2020": 0.0071
+    "household_share_2020": 0.0071,
+    "households_2010": 699.0,
+    "households_2024": 815
    }
   },
   "0843660": {
@@ -6073,7 +6343,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.5579
+    "household_share_2020": 0.5579,
+    "households_2010": 1004.0,
+    "households_2024": 1034
    }
   },
   "0844100": {
@@ -6092,7 +6364,9 @@
    "town_split": {
     "blend": 0.2696,
     "growth_share_2010_2024": 0.4,
-    "household_share_2020": 0.1393
+    "household_share_2020": 0.1393,
+    "households_2010": 415.0,
+    "households_2024": 479
    }
   },
   "0844270": {
@@ -6130,7 +6404,9 @@
    "town_split": {
     "blend": 0.4126,
     "growth_share_2010_2024": 0.4186,
-    "household_share_2020": 0.4065
+    "household_share_2020": 0.4065,
+    "households_2010": 1202.0,
+    "households_2024": 1292
    }
   },
   "0844375": {
@@ -6201,7 +6477,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.4273
+    "household_share_2020": 0.4273,
+    "households_2010": 828.0,
+    "households_2024": 839
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -6305,7 +6583,9 @@
    "town_split": {
     "blend": 0.017,
     "growth_share_2010_2024": 0.0056,
-    "household_share_2020": 0.0284
+    "household_share_2020": 0.0284,
+    "households_2010": 300.0,
+    "households_2024": 304
    }
   },
   "0845750": {
@@ -6351,7 +6631,9 @@
    "town_split": {
     "blend": 0.0513,
     "growth_share_2010_2024": 0.0555,
-    "household_share_2020": 0.0471
+    "household_share_2020": 0.0471,
+    "households_2010": 4023.0,
+    "households_2024": 6385
    }
   },
   "0845970": {
@@ -6406,7 +6688,9 @@
    "town_split": {
     "blend": 0.0565,
     "growth_share_2010_2024": 0.0478,
-    "household_share_2020": 0.0651
+    "household_share_2020": 0.0651,
+    "households_2010": 7537.0,
+    "households_2024": 8298
    }
   },
   "0846410": {
@@ -6452,7 +6736,9 @@
    "town_split": {
     "blend": 0.2261,
     "growth_share_2010_2024": 0.2284,
-    "household_share_2020": 0.2238
+    "household_share_2020": 0.2238,
+    "households_2010": 27153.0,
+    "households_2024": 34394
    }
   },
   "0847015": {
@@ -6490,7 +6776,9 @@
    "town_split": {
     "blend": 0.0038,
     "growth_share_2010_2024": 0.001,
-    "household_share_2020": 0.0066
+    "household_share_2020": 0.0066,
+    "households_2010": 861.0,
+    "households_2024": 877
    }
   },
   "0847345": {
@@ -6528,7 +6816,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.125
+    "household_share_2020": 0.125,
+    "households_2010": 366.0,
+    "households_2024": 372
    }
   },
   "0848115": {
@@ -6547,7 +6837,9 @@
    "town_split": {
     "blend": 0.033,
     "growth_share_2010_2024": 0.0172,
-    "household_share_2020": 0.0488
+    "household_share_2020": 0.0488,
+    "households_2010": 546.0,
+    "households_2024": 555
    }
   },
   "0848445": {
@@ -6576,7 +6868,9 @@
    "town_split": {
     "blend": 0.0045,
     "growth_share_2010_2024": 0.0,
-    "household_share_2020": 0.0089
+    "household_share_2020": 0.0089,
+    "households_2010": 2504.0,
+    "households_2024": 2449
    }
   },
   "0848500": {
@@ -6595,7 +6889,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.0197
+    "household_share_2020": 0.0197,
+    "households_2010": 163.0,
+    "households_2024": 148
    }
   },
   "0848555": {
@@ -6614,7 +6910,9 @@
    "town_split": {
     "blend": 0.0126,
     "growth_share_2010_2024": 0.0156,
-    "household_share_2020": 0.0095
+    "household_share_2020": 0.0095,
+    "households_2010": 54.0,
+    "households_2024": 69
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -6671,7 +6969,9 @@
    "town_split": {
     "blend": 0.0204,
     "growth_share_2010_2024": 0.0272,
-    "household_share_2020": 0.0137
+    "household_share_2020": 0.0137,
+    "households_2010": 1164.0,
+    "households_2024": 2266
    }
   },
   "0849875": {
@@ -6690,7 +6990,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.3808
+    "household_share_2020": 0.3808,
+    "households_2010": 1013.0,
+    "households_2024": 1005
    }
   },
   "0850012": {
@@ -6723,7 +7025,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.0145
+    "household_share_2020": 0.0145,
+    "households_2010": 108.0,
+    "households_2024": 115
    }
   },
   "0850380": {
@@ -6759,7 +7063,9 @@
    "town_split": {
     "blend": 0.0269,
     "growth_share_2010_2024": 0.0297,
-    "household_share_2020": 0.0242
+    "household_share_2020": 0.0242,
+    "households_2010": 1861.0,
+    "households_2024": 3066
    }
   },
   "0850920": {
@@ -6778,7 +7084,9 @@
    "town_split": {
     "blend": 0.0143,
     "growth_share_2010_2024": 0.0069,
-    "household_share_2020": 0.0217
+    "household_share_2020": 0.0217,
+    "households_2010": 420.0,
+    "households_2024": 434
    }
   },
   "0851250": {
@@ -6797,7 +7105,9 @@
    "town_split": {
     "blend": 0.0088,
     "growth_share_2010_2024": 0.0,
-    "household_share_2020": 0.0176
+    "household_share_2020": 0.0176,
+    "households_2010": 51.0,
+    "households_2024": 47
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -6819,7 +7129,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.3696
+    "household_share_2020": 0.3696,
+    "households_2010": 1774.0,
+    "households_2024": 1740
    }
   },
   "0851690": {
@@ -6838,7 +7150,9 @@
    "town_split": {
     "blend": 0.0023,
     "growth_share_2010_2024": 0.002,
-    "household_share_2020": 0.0026
+    "household_share_2020": 0.0026,
+    "households_2010": 25.0,
+    "households_2024": 28
    }
   },
   "0851745": {
@@ -6864,7 +7178,9 @@
    "town_split": {
     "blend": 0.6538,
     "growth_share_2010_2024": 0.8018,
-    "household_share_2020": 0.5058
+    "household_share_2020": 0.5058,
+    "households_2010": 7871.0,
+    "households_2024": 9526
    }
   },
   "0851800": {
@@ -6883,7 +7199,9 @@
    "town_split": {
     "blend": 0.0293,
     "growth_share_2010_2024": 0.0456,
-    "household_share_2020": 0.0131
+    "household_share_2020": 0.0131,
+    "households_2010": 1802.0,
+    "households_2024": 4310
    }
   },
   "0851975": {
@@ -6921,7 +7239,9 @@
    "town_split": {
     "blend": 0.0003,
     "growth_share_2010_2024": 0.0,
-    "household_share_2020": 0.0005
+    "household_share_2020": 0.0005,
+    "households_2010": 136.0,
+    "households_2024": 123
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -6962,7 +7282,9 @@
    "town_split": {
     "blend": 0.0006,
     "growth_share_2010_2024": 0.0,
-    "household_share_2020": 0.0011
+    "household_share_2020": 0.0011,
+    "households_2010": 258.0,
+    "households_2024": 257
    }
   },
   "0852550": {
@@ -6981,7 +7303,9 @@
    "town_split": {
     "blend": 0.0906,
     "growth_share_2010_2024": 0.0,
-    "household_share_2020": 0.1813
+    "household_share_2020": 0.1813,
+    "households_2010": 751.0,
+    "households_2024": 659
    }
   },
   "0852570": {
@@ -7000,7 +7324,9 @@
    "town_split": {
     "blend": 0.0692,
     "growth_share_2010_2024": 0.0739,
-    "household_share_2020": 0.0645
+    "household_share_2020": 0.0645,
+    "households_2010": 400.0,
+    "households_2024": 471
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -7039,7 +7365,9 @@
    "town_split": {
     "blend": 0.0065,
     "growth_share_2010_2024": 0.0,
-    "household_share_2020": 0.013
+    "household_share_2020": 0.013,
+    "households_2010": 253.0,
+    "households_2024": 230
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -7061,7 +7389,9 @@
    "town_split": {
     "blend": 0.0029,
     "growth_share_2010_2024": 0.0006,
-    "household_share_2020": 0.0051
+    "household_share_2020": 0.0051,
+    "households_2010": 657.0,
+    "households_2024": 667
    }
   },
   "0853395": {
@@ -7080,7 +7410,9 @@
    "town_split": {
     "blend": 0.092,
     "growth_share_2010_2024": 0.1027,
-    "household_share_2020": 0.0812
+    "household_share_2020": 0.0812,
+    "households_2010": 1571.0,
+    "households_2024": 1869
    }
   },
   "0853780": {
@@ -7211,7 +7543,9 @@
    "town_split": {
     "blend": 0.1216,
     "growth_share_2010_2024": 0.1812,
-    "household_share_2020": 0.062
+    "household_share_2020": 0.062,
+    "households_2010": 215.0,
+    "households_2024": 242
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -7233,7 +7567,9 @@
    "town_split": {
     "blend": 0.0081,
     "growth_share_2010_2024": 0.0,
-    "household_share_2020": 0.0161
+    "household_share_2020": 0.0161,
+    "households_2010": 307.0,
+    "households_2024": 283
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -7255,7 +7591,9 @@
    "town_split": {
     "blend": 0.0014,
     "growth_share_2010_2024": 0.001,
-    "household_share_2020": 0.0017
+    "household_share_2020": 0.0017,
+    "households_2010": 166.0,
+    "households_2024": 207
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -7277,7 +7615,9 @@
    "town_split": {
     "blend": 0.0325,
     "growth_share_2010_2024": 0.0243,
-    "household_share_2020": 0.0407
+    "household_share_2020": 0.0407,
+    "households_2010": 393.0,
+    "households_2024": 417
    }
   },
   "0855540": {
@@ -7296,7 +7636,9 @@
    "town_split": {
     "blend": 0.016,
     "growth_share_2010_2024": 0.0,
-    "household_share_2020": 0.0319
+    "household_share_2020": 0.0319,
+    "households_2010": 589.0,
+    "households_2024": 554
    }
   },
   "0855705": {
@@ -7315,7 +7657,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.0979
+    "household_share_2020": 0.0979,
+    "households_2010": 135.0,
+    "households_2024": 127
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -7337,7 +7681,9 @@
    "town_split": {
     "blend": 0.0577,
     "growth_share_2010_2024": 0.094,
-    "household_share_2020": 0.0214
+    "household_share_2020": 0.0214,
+    "households_2010": 59.0,
+    "households_2024": 73
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -7376,7 +7722,9 @@
    "town_split": {
     "blend": 0.1126,
     "growth_share_2010_2024": 0.1226,
-    "household_share_2020": 0.1026
+    "household_share_2020": 0.1026,
+    "households_2010": 1308.0,
+    "households_2024": 1404
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -7421,7 +7769,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.3462
+    "household_share_2020": 0.3462,
+    "households_2010": 447.0,
+    "households_2024": 479
    }
   },
   "0856365": {
@@ -7440,7 +7790,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.1019
+    "household_share_2020": 0.1019,
+    "households_2010": 202.0,
+    "households_2024": 195
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -7462,7 +7814,9 @@
    "town_split": {
     "blend": 0.0925,
     "growth_share_2010_2024": 0.0,
-    "household_share_2020": 0.185
+    "household_share_2020": 0.185,
+    "households_2010": 457.0,
+    "households_2024": 436
    }
   },
   "0856475": {
@@ -7481,7 +7835,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.1197
+    "household_share_2020": 0.1197,
+    "households_2010": 140.0,
+    "households_2024": 129
    }
   },
   "0856695": {
@@ -7519,7 +7875,9 @@
    "town_split": {
     "blend": 0.055,
     "growth_share_2010_2024": 0.0,
-    "household_share_2020": 0.11
+    "household_share_2020": 0.11,
+    "households_2010": 716.0,
+    "households_2024": 714
    }
   },
   "0856970": {
@@ -7538,7 +7896,9 @@
    "town_split": {
     "blend": 0.012,
     "growth_share_2010_2024": 0.0053,
-    "household_share_2020": 0.0188
+    "household_share_2020": 0.0188,
+    "households_2010": 1184.0,
+    "households_2024": 1228
    }
   },
   "0857025": {
@@ -7557,7 +7917,9 @@
    "town_split": {
     "blend": 0.0032,
     "growth_share_2010_2024": 0.0026,
-    "household_share_2020": 0.0039
+    "household_share_2020": 0.0039,
+    "households_2010": 955.0,
+    "households_2024": 1096
    }
   },
   "0857245": {
@@ -7576,7 +7938,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.011
+    "household_share_2020": 0.011,
+    "households_2010": 16.0,
+    "households_2024": 23
    },
    "unavailable": {
     "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
@@ -7599,7 +7963,9 @@
    "town_split": {
     "blend": 0.0321,
     "growth_share_2010_2024": 0.014,
-    "household_share_2020": 0.0501
+    "household_share_2020": 0.0501,
+    "households_2010": 657.0,
+    "households_2024": 668
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -7621,7 +7987,9 @@
    "town_split": {
     "blend": 0.0349,
     "growth_share_2010_2024": 0.0472,
-    "household_share_2020": 0.0225
+    "household_share_2020": 0.0225,
+    "households_2010": 371.0,
+    "households_2024": 508
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -7671,7 +8039,9 @@
    "town_split": {
     "blend": 0.1747,
     "growth_share_2010_2024": 0.1896,
-    "household_share_2020": 0.1599
+    "household_share_2020": 0.1599,
+    "households_2010": 15917.0,
+    "households_2024": 23981
    }
   },
   "0857850": {
@@ -7708,7 +8078,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.0116
+    "household_share_2020": 0.0116,
+    "households_2010": 97.0,
+    "households_2024": 91
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -7833,7 +8205,9 @@
    "town_split": {
     "blend": 0.0029,
     "growth_share_2010_2024": 0.0022,
-    "household_share_2020": 0.0035
+    "household_share_2020": 0.0035,
+    "households_2010": 312.0,
+    "households_2024": 403
    }
   },
   "0859240": {
@@ -7869,7 +8243,9 @@
    "town_split": {
     "blend": 0.0021,
     "growth_share_2010_2024": 0.0,
-    "household_share_2020": 0.0042
+    "household_share_2020": 0.0042,
+    "households_2010": 34.0,
+    "households_2024": 30
    },
    "unavailable": {
     "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
@@ -7892,7 +8268,9 @@
    "town_split": {
     "blend": 0.006,
     "growth_share_2010_2024": 0.0032,
-    "household_share_2020": 0.0087
+    "household_share_2020": 0.0087,
+    "households_2010": 863.0,
+    "households_2024": 993
    }
   },
   "0860600": {
@@ -7911,7 +8289,9 @@
    "town_split": {
     "blend": 0.1298,
     "growth_share_2010_2024": 0.2082,
-    "household_share_2020": 0.0514
+    "household_share_2020": 0.0514,
+    "households_2010": 320.0,
+    "households_2024": 700
    }
   },
   "0860655": {
@@ -7966,7 +8346,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.0298
+    "household_share_2020": 0.0298,
+    "households_2010": 58.0,
+    "households_2024": 46
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -7997,7 +8379,9 @@
    "town_split": {
     "blend": 0.6018,
     "growth_share_2010_2024": 0.5233,
-    "household_share_2020": 0.6803
+    "household_share_2020": 0.6803,
+    "households_2010": 43290.0,
+    "households_2024": 46350
    }
   },
   "0862220": {
@@ -8039,7 +8423,9 @@
    "town_split": {
     "blend": 0.0001,
     "growth_share_2010_2024": 0.0,
-    "household_share_2020": 0.0002
+    "household_share_2020": 0.0002,
+    "households_2010": 56.0,
+    "households_2024": 51
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -8061,7 +8447,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.3295
+    "household_share_2020": 0.3295,
+    "households_2010": 885.0,
+    "households_2024": 866
    }
   },
   "0863045": {
@@ -8080,7 +8468,9 @@
    "town_split": {
     "blend": 0.0003,
     "growth_share_2010_2024": 0.0001,
-    "household_share_2020": 0.0004
+    "household_share_2020": 0.0004,
+    "households_2010": 37.0,
+    "households_2024": 42
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -8102,7 +8492,9 @@
    "town_split": {
     "blend": 0.0027,
     "growth_share_2010_2024": 0.0,
-    "household_share_2020": 0.0055
+    "household_share_2020": 0.0055,
+    "households_2010": 117.0,
+    "households_2024": 114
    }
   },
   "0863320": {
@@ -8199,7 +8591,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.1545
+    "household_share_2020": 0.1545,
+    "households_2010": 125.0,
+    "households_2024": 163
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -8221,7 +8615,9 @@
    "town_split": {
     "blend": 0.3437,
     "growth_share_2010_2024": 0.4523,
-    "household_share_2020": 0.2351
+    "household_share_2020": 0.2351,
+    "households_2010": 404.0,
+    "households_2024": 608
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -8250,7 +8646,9 @@
    "town_split": {
     "blend": 0.1607,
     "growth_share_2010_2024": 0.161,
-    "household_share_2020": 0.1604
+    "household_share_2020": 0.1604,
+    "households_2010": 3221.0,
+    "households_2024": 3688
    }
   },
   "0864870": {
@@ -8288,7 +8686,9 @@
    "town_split": {
     "blend": 0.0184,
     "growth_share_2010_2024": 0.0244,
-    "household_share_2020": 0.0123
+    "household_share_2020": 0.0123,
+    "households_2010": 202.0,
+    "households_2024": 244
    }
   },
   "0865190": {
@@ -8307,7 +8707,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.2078
+    "household_share_2020": 0.2078,
+    "households_2010": 1620.0,
+    "households_2024": 1573
    }
   },
   "0865685": {
@@ -8345,7 +8747,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.0387
+    "household_share_2020": 0.0387,
+    "households_2010": 132.0,
+    "households_2024": 115
    }
   },
   "0866197": {
@@ -8390,7 +8794,9 @@
    "town_split": {
     "blend": 0.0018,
     "growth_share_2010_2024": 0.0024,
-    "household_share_2020": 0.0013
+    "household_share_2020": 0.0013,
+    "households_2010": 71.0,
+    "households_2024": 85
    }
   },
   "0866995": {
@@ -8428,7 +8834,9 @@
    "town_split": {
     "blend": 0.0675,
     "growth_share_2010_2024": 0.0447,
-    "household_share_2020": 0.0903
+    "household_share_2020": 0.0903,
+    "households_2010": 237.0,
+    "households_2024": 254
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -8495,7 +8903,9 @@
    "town_split": {
     "blend": 0.3286,
     "growth_share_2010_2024": 0.331,
-    "household_share_2020": 0.3262
+    "household_share_2020": 0.3262,
+    "households_2010": 2515.0,
+    "households_2024": 3119
    }
   },
   "0867445": {
@@ -8550,7 +8960,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.1077
+    "household_share_2020": 0.1077,
+    "households_2010": 305.0,
+    "households_2024": 324
    }
   },
   "0868105": {
@@ -8569,7 +8981,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.1731
+    "household_share_2020": 0.1731,
+    "households_2010": 284.0,
+    "households_2024": 283
    }
   },
   "0868655": {
@@ -8588,7 +9002,9 @@
    "town_split": {
     "blend": 0.0022,
     "growth_share_2010_2024": 0.0,
-    "household_share_2020": 0.0044
+    "household_share_2020": 0.0044,
+    "households_2010": 18.0,
+    "households_2024": 18
    },
    "unavailable": {
     "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
@@ -8654,7 +9070,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.0691
+    "household_share_2020": 0.0691,
+    "households_2010": 76.0,
+    "households_2024": 73
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -8693,7 +9111,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.0308
+    "household_share_2020": 0.0308,
+    "households_2010": 85.0,
+    "households_2024": 82
    }
   },
   "0869110": {
@@ -8729,7 +9149,9 @@
    "town_split": {
     "blend": 0.0433,
     "growth_share_2010_2024": 0.0648,
-    "household_share_2020": 0.0218
+    "household_share_2020": 0.0218,
+    "households_2010": 1105.0,
+    "households_2024": 3734
    }
   },
   "0869480": {
@@ -8771,7 +9193,9 @@
    "town_split": {
     "blend": 0.0081,
     "growth_share_2010_2024": 0.0064,
-    "household_share_2020": 0.0099
+    "household_share_2020": 0.0099,
+    "households_2010": 2229.0,
+    "households_2024": 2458
    }
   },
   "0869700": {
@@ -8790,7 +9214,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.0396
+    "household_share_2020": 0.0396,
+    "households_2010": 29.0,
+    "households_2024": 19
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -8835,7 +9261,9 @@
    "town_split": {
     "blend": 0.079,
     "growth_share_2010_2024": 0.1055,
-    "household_share_2020": 0.0526
+    "household_share_2020": 0.0526,
+    "households_2010": 986.0,
+    "households_2024": 1292
    }
   },
   "0870250": {
@@ -8854,7 +9282,9 @@
    "town_split": {
     "blend": 0.1006,
     "growth_share_2010_2024": 0.0647,
-    "household_share_2020": 0.1365
+    "household_share_2020": 0.1365,
+    "households_2010": 297.0,
+    "households_2024": 338
    }
   },
   "0870360": {
@@ -8873,7 +9303,9 @@
    "town_split": {
     "blend": 0.0659,
     "growth_share_2010_2024": 0.1075,
-    "household_share_2020": 0.0244
+    "household_share_2020": 0.0244,
+    "households_2010": 84.0,
+    "households_2024": 104
    }
   },
   "0870525": {
@@ -8892,7 +9324,9 @@
    "town_split": {
     "blend": 0.3013,
     "growth_share_2010_2024": 0.4724,
-    "household_share_2020": 0.1301
+    "household_share_2020": 0.1301,
+    "households_2010": 1451.0,
+    "households_2024": 2169
    }
   },
   "0870580": {
@@ -8911,7 +9345,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.8645
+    "household_share_2020": 0.8645,
+    "households_2010": 319.0,
+    "households_2024": 356
    }
   },
   "0870635": {
@@ -8930,7 +9366,9 @@
    "town_split": {
     "blend": 0.0112,
     "growth_share_2010_2024": 0.0,
-    "household_share_2020": 0.0224
+    "household_share_2020": 0.0224,
+    "households_2010": 221.0,
+    "households_2024": 212
    }
   },
   "0871625": {
@@ -8966,7 +9404,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.1729
+    "household_share_2020": 0.1729,
+    "households_2010": 1327.0,
+    "households_2024": 1392
    }
   },
   "0871790": {
@@ -9021,7 +9461,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.0518
+    "household_share_2020": 0.0518,
+    "households_2010": 177.0,
+    "households_2024": 256
    }
   },
   "0873330": {
@@ -9040,7 +9482,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.3962
+    "household_share_2020": 0.3962,
+    "households_2010": 664.0,
+    "households_2024": 632
    }
   },
   "0873715": {
@@ -9059,7 +9503,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.0063
+    "household_share_2020": 0.0063,
+    "households_2010": 26.0,
+    "households_2024": 27
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -9090,7 +9536,9 @@
    "town_split": {
     "blend": 0.5966,
     "growth_share_2010_2024": 0.6586,
-    "household_share_2020": 0.5346
+    "household_share_2020": 0.5346,
+    "households_2010": 5201.0,
+    "households_2024": 5851
    }
   },
   "0873935": {
@@ -9119,7 +9567,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.6036
+    "household_share_2020": 0.6036,
+    "households_2010": 4873.0,
+    "households_2024": 4709
    }
   },
   "0874080": {
@@ -9226,7 +9676,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.0906
+    "household_share_2020": 0.0906,
+    "households_2010": 287.0,
+    "households_2024": 260
    }
   },
   "0874815": {
@@ -9245,7 +9697,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.0873
+    "household_share_2020": 0.0873,
+    "households_2010": 116.0,
+    "households_2024": 115
    }
   },
   "0874980": {
@@ -9328,7 +9782,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.0323
+    "household_share_2020": 0.0323,
+    "households_2010": 248.0,
+    "households_2024": 247
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -9386,7 +9842,9 @@
    "town_split": {
     "blend": 0.4866,
     "growth_share_2010_2024": 0.6376,
-    "household_share_2020": 0.3356
+    "household_share_2020": 0.3356,
+    "households_2010": 1086.0,
+    "households_2024": 1181
    }
   },
   "0877235": {
@@ -9551,7 +10009,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.5859
+    "household_share_2020": 0.5859,
+    "households_2010": 3774.0,
+    "households_2024": 3720
    }
   },
   "0879100": {
@@ -9613,7 +10073,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.0152
+    "household_share_2020": 0.0152,
+    "households_2010": 26.0,
+    "households_2024": 21
    },
    "unavailable": {
     "crowding": "Census withheld renter occupants-per-room counts for 2010-2014 or 2020-2024",
@@ -9661,7 +10123,9 @@
    "town_split": {
     "blend": 0.0575,
     "growth_share_2010_2024": 0.0,
-    "household_share_2020": 0.115
+    "household_share_2020": 0.115,
+    "households_2010": 2604.0,
+    "households_2024": 2309
    }
   },
   "0880095": {
@@ -9737,7 +10201,9 @@
    "town_split": {
     "blend": 0.0089,
     "growth_share_2010_2024": 0.0,
-    "household_share_2020": 0.0179
+    "household_share_2020": 0.0179,
+    "households_2010": 212.0,
+    "households_2024": 186
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -9759,7 +10225,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.0203
+    "household_share_2020": 0.0203,
+    "households_2010": 44.0,
+    "households_2024": 36
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -9798,7 +10266,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.0135
+    "household_share_2020": 0.0135,
+    "households_2010": 49.0,
+    "households_2024": 44
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -9820,7 +10290,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.4375
+    "household_share_2020": 0.4375,
+    "households_2010": 291.0,
+    "households_2024": 277
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -9842,7 +10314,9 @@
    "town_split": {
     "blend": 0.2169,
     "growth_share_2010_2024": 0.0,
-    "household_share_2020": 0.4338
+    "household_share_2020": 0.4338,
+    "households_2010": 1421.0,
+    "households_2024": 1386
    }
   },
   "0882460": {
@@ -9861,7 +10335,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.1683
+    "household_share_2020": 0.1683,
+    "households_2010": 251.0,
+    "households_2024": 259
    }
   },
   "0882735": {
@@ -9880,7 +10356,9 @@
    "town_split": {
     "blend": 0.0003,
     "growth_share_2010_2024": 0.0,
-    "household_share_2020": 0.0005
+    "household_share_2020": 0.0005,
+    "households_2010": 75.0,
+    "households_2024": 72
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -9980,7 +10458,9 @@
    "town_split": {
     "blend": 0.0452,
     "growth_share_2010_2024": 0.0641,
-    "household_share_2020": 0.0263
+    "household_share_2020": 0.0263,
+    "households_2010": 2186.0,
+    "households_2024": 4217
    }
   },
   "0883450": {
@@ -9999,7 +10479,9 @@
    "town_split": {
     "blend": 0.0972,
     "growth_share_2010_2024": 0.0931,
-    "household_share_2020": 0.1014
+    "household_share_2020": 0.1014,
+    "households_2010": 200.0,
+    "households_2024": 259
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -10111,7 +10593,9 @@
    "town_split": {
     "blend": 0.0619,
     "growth_share_2010_2024": 0.0621,
-    "household_share_2020": 0.0617
+    "household_share_2020": 0.0617,
+    "households_2010": 13976.0,
+    "households_2024": 15445
    }
   },
   "0884770": {
@@ -10130,7 +10614,9 @@
    "town_split": {
     "blend": 0.2915,
     "growth_share_2010_2024": 0.5348,
-    "household_share_2020": 0.0482
+    "household_share_2020": 0.0482,
+    "households_2010": 299.0,
+    "households_2024": 683
    }
   },
   "0885045": {
@@ -10149,7 +10635,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.0374
+    "household_share_2020": 0.0374,
+    "households_2010": 162.0,
+    "households_2024": 177
    }
   },
   "0885155": {
@@ -10168,7 +10656,9 @@
    "town_split": {
     "blend": 0.0216,
     "growth_share_2010_2024": 0.0273,
-    "household_share_2020": 0.0159
+    "household_share_2020": 0.0159,
+    "households_2010": 259.0,
+    "households_2024": 306
    }
   },
   "0885485": {
@@ -10214,7 +10704,9 @@
    "town_split": {
     "blend": 0.1001,
     "growth_share_2010_2024": 0.1272,
-    "household_share_2020": 0.0729
+    "household_share_2020": 0.0729,
+    "households_2010": 481.0,
+    "households_2024": 604
    }
   },
   "0885760": {
@@ -10261,7 +10753,9 @@
    "town_split": {
     "blend": 0.4086,
     "growth_share_2010_2024": 0.5027,
-    "household_share_2020": 0.3145
+    "household_share_2020": 0.3145,
+    "households_2010": 2919.0,
+    "households_2024": 3477
    }
   },
   "0886117": {
@@ -10322,7 +10816,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.2334
+    "household_share_2020": 0.2334,
+    "households_2010": 928.0,
+    "households_2024": 916
    }
   },
   "0886475": {
@@ -10341,7 +10837,9 @@
    "town_split": {
     "blend": 0.008,
     "growth_share_2010_2024": 0.0,
-    "household_share_2020": 0.016
+    "household_share_2020": 0.016,
+    "households_2010": 175.0,
+    "households_2024": 169
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"
@@ -10363,7 +10861,9 @@
    "town_split": {
     "blend": null,
     "growth_share_2010_2024": null,
-    "household_share_2020": 0.3497
+    "household_share_2020": 0.3497,
+    "households_2010": 1370.0,
+    "households_2024": 1340
    },
    "unavailable": {
     "rent_vs_income_2014_2024": "Census withheld median gross rent or median renter household income for 2010-2014 or 2020-2024"

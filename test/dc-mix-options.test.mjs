@@ -63,6 +63,8 @@ try {
     if (!f.startsWith(ROOT + path.sep) || !fs.existsSync(f) || !fs.statSync(f).isFile()) return route.fulfill({ status: 404, body: '' });
     return route.fulfill({ body: fs.readFileSync(f), contentType: mime[path.extname(f)] || 'application/octet-stream' });
   });
+  // Recorded on the calculator's old $20,000,000 start (js/deal-calculator.js recordedStartTdc).
+  await tab.addInitScript(() => { window.__DealCalcStartTdc = 20000000; });
   await tab.goto(`${origin}/deal-calculator.html`, { waitUntil: 'load', timeout: 90000 });
   // The page opens as the quick estimate at every width (1 Dec 2026); the mix card is in the full calculator, so open it.
   await tab.waitForSelector('.dcq-btn', { state: 'attached', timeout: 60000 });
