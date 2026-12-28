@@ -1474,8 +1474,11 @@ main details > summary { min-height: 44px; box-sizing: border-box; padding-top: 
 /* Rentals or homes for sale, on every step bar (28 Dec 2026). Same pressed look as the member site's switch. */
 .step-path .sp-tenure { display: inline-flex; align-items: stretch; padding: 2px; border-radius: 999px; background: var(--tint); box-shadow: inset 0 0 0 1px var(--line-strong); font-size: 14px; }
 .step-path .sp-ten-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.step-path .sp-ten { min-height: 32px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-weight: 600; line-height: 1; white-space: nowrap; cursor: pointer; }
-.step-path .sp-ten[aria-pressed="true"] { background: var(--card); color: var(--pine); box-shadow: 0 1px 2px rgba(0,0,0,.18), 0 0 0 1px var(--line-strong); }
+/* The tap area is 44px tall (STANDARD + HA rule 14); only the inner pill is drawn, so the toggle still looks slim. The -6px margins let the 44px buttons spill past the 36px track. */
+.step-path .sp-ten { position: relative; isolation: isolate; min-height: 44px; margin: -6px 0; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-weight: 600; line-height: 1; white-space: nowrap; cursor: pointer; }
+.step-path .sp-ten::before { content: ""; position: absolute; inset: 6px 0; z-index: -1; border-radius: 999px; }
+.step-path .sp-ten[aria-pressed="true"] { color: var(--pine); }
+.step-path .sp-ten[aria-pressed="true"]::before { background: var(--card); box-shadow: 0 1px 2px rgba(0,0,0,.18), 0 0 0 1px var(--line-strong); }
 .step-path .sp-ten[aria-pressed="false"]:hover { color: var(--pine); text-decoration: underline; }
 .step-path .sp-ten:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 @media print { .step-path .sp-tenure { display: none; } }
@@ -2743,5 +2746,6 @@ section.quick #quick-result > div[data-out="gap"] { order: -1; }
 @media (max-width: 767px) {
   nav.step-path .sp-where .sp-tenure { grid-column: 1 / -1; grid-row: 3; display: flex; }
   nav.step-path .sp-where .sp-tenure { margin: 8px 0 10px; }
-  nav.step-path .sp-where .sp-ten { flex: 1 1 0; padding: 0 6px; min-height: 36px; margin: 0; }
+  nav.step-path .sp-where .sp-ten { flex: 1 1 0; padding: 0 6px; min-height: 44px; margin: -4px 0; }
+  nav.step-path .sp-where .sp-ten::before { inset: 4px 0; }
 }
