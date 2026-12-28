@@ -49,13 +49,19 @@ TIMEOUT = 20
 # 503 or 429, the run found 0 new stories and still reported success. So: space the
 # searches out, retry a refused one after a wait, and fail the run when every Google
 # search failed. RETRY_WAITS are the waits before the 2nd and 3rd tries; RETRY_BUDGET
-# caps all retry waiting in one run so the job stays inside its 15-minute timeout.
+# caps all retry waiting in one run. FETCH_DEADLINE caps the whole fetch, requests and
+# timeouts included (32 timed-out searches alone take 640s): no retry starts unless it
+# can finish inside it, and past it the remaining feeds are skipped and count as
+# failed. That leaves the rest of the 15-minute job about 7 minutes.
 FEED_SPACING = float(os.environ.get('ALERTS_FEED_SPACING', '2'))
 RETRY_WAITS = (5, 20)
 RETRY_BUDGET = 240
+FETCH_DEADLINE = 420
 RETRY_STATUSES = {429, 500, 502, 503, 504}
-_sleep = time.sleep  # tests replace this
+_sleep = time.sleep  # tests replace these two
+_now = time.monotonic
 _retry_spent = 0.0
+_started: float | None = None
 MAX_AGE_DAYS = int(os.environ.get('ALERTS_MAX_AGE_DAYS', '90'))
 # The data size guard (scripts/check-data-file-sizes.mjs) fails CI on any data file over
 # 5 MiB, and on 27 Dec 2026 this archive reached 5.03 MiB at 90 days. The writer below
@@ -144,15 +150,24 @@ def _retry_after(exc: Exception) -> float | None:
         return None
 
 
+def past_deadline() -> bool:
+    return _started is not None and _now() - _started > FETCH_DEADLINE
+
+
 def http_get(url: str) -> bytes:
     """Fetch url; a 429/5xx answer or a network error is retried after a wait.
 
     Other HTTP errors (404, 410) fail at once. Retry waiting across the whole run
-    is capped by RETRY_BUDGET, after which a refused feed fails on its first try.
+    is capped by RETRY_BUDGET, and the whole fetch, requests included, by
+    FETCH_DEADLINE: past it a feed is skipped without a request.
     """
-    global _retry_spent
+    global _retry_spent, _started
+    if _started is None:
+        _started = _now()
     attempt = 0
     while True:
+        if past_deadline():
+            raise TimeoutError(f'fetch deadline of {FETCH_DEADLINE}s used; feed skipped')
         try:
             return _open(url)
         except Exception as exc:  # noqa: BLE001 - re-raised below when not retryable
@@ -161,7 +176,8 @@ def http_get(url: str) -> bytes:
             if not retryable or attempt >= len(RETRY_WAITS):
                 raise
             wait = min(max(RETRY_WAITS[attempt], _retry_after(exc) or 0), 60)
-            if _retry_spent + wait > RETRY_BUDGET:
+            if _retry_spent + wait > RETRY_BUDGET or \
+                    _now() - _started + wait + TIMEOUT > FETCH_DEADLINE:
                 raise
             print(f'  ↻ {exc}; trying again in {wait:.0f}s', file=sys.stderr)
             _retry_spent += wait
@@ -324,7 +340,7 @@ def main() -> int:
     last_host = None
     for feed_url in feeds:
         host = urllib.parse.urlparse(feed_url).netloc
-        if host == last_host and FEED_SPACING > 0:
+        if host == last_host and FEED_SPACING > 0 and not past_deadline():
             _sleep(FEED_SPACING)
         last_host = host
         print(f'  Fetching: {feed_url}')

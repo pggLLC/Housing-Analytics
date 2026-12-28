@@ -96,3 +96,23 @@ def test_retry_budget_caps_waiting(tmp_path, monkeypatch):
     for _ in range(40):
         fga.parse_feed(FEEDS[0])
     assert sum(waits) <= fga.RETRY_BUDGET
+
+
+def test_timeouts_cannot_outrun_the_job(tmp_path, monkeypatch):
+    """32 searches that each time out after 20s must leave the fetch inside FETCH_DEADLINE."""
+    fga, _ = load(tmp_path, monkeypatch)
+    clock = [0.0]
+    monkeypatch.setattr(fga, '_now', lambda: clock[0])
+    monkeypatch.setattr(fga, '_sleep', lambda s: clock.__setitem__(0, clock[0] + s))
+    requests = []
+
+    def fake_open(url):
+        requests.append(url)
+        clock[0] += fga.TIMEOUT
+        raise TimeoutError('timed out')
+    monkeypatch.setattr(fga, '_open', fake_open)
+    feeds = [f'https://news.google.com/rss/search?q={i}' for i in range(32)]
+    monkeypatch.setenv('ALERT_FEEDS', ','.join(feeds))
+    assert fga.main() == 1
+    assert clock[0] <= fga.FETCH_DEADLINE + fga.TIMEOUT + fga.FEED_SPACING
+    assert len(requests) < 32
