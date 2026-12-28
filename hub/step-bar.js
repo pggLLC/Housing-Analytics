@@ -277,11 +277,13 @@
     var step = hereAt > -1 ? '<span class="sp-of">Step ' + (hereAt + 1) + ' of ' + PATH.length + ' · <strong>' + esc(hereName || PATH[hereAt][0]) + '</strong></span>' : '';
     // Viewing a place while the member's site is kept elsewhere: both are named, with one tap to switch.
     var keep = w && w.viewing ? ' · Your site: <strong>' + esc(w.site.label) + '</strong> <button type="button" class="sp-keep" data-sp-keep="' + esc(w.geoid) + '" data-sp-label="' + esc(w.label) + '">Make ' + esc(w.label) + ' my site</button>' : '';
-    var place = '<span class="sp-place">' + (w && w.viewing ? 'Viewing: <strong>' + esc(w.label) + '</strong>' + keep : w ? 'Working on: <strong>' + esc(w.label) + '</strong> · <a href="' + esc(go('#/places')) + '">Change</a>'
+    var place = '<span class="sp-place">' + (w && w.viewing ? 'Viewing: <strong>' + esc(w.label) + '</strong>' + keep : w ? 'Working on: <strong>' + esc(w.label) + '</strong> · <a href="' + esc(go('#/places')) + '" data-sp-pick="1">Change</a>'
       : '<span class="sp-none">No place picked yet.</span> <a class="sp-need" data-sp-need="1" href="' + esc(go('#/places')) + '">' + NEED + '</a>') + '</span>';
+    // Change takes the cursor to this page's town search when it has one (paul, 28 Dec 2026: on Pick a place it
+    // linked to the page it was on and did nothing), and otherwise opens Places with its search box ready.
     var where = step + place;
     var named = w && title && String(title).indexOf(w.label) > -1;
-    var top = named ? step + '<span class="sp-place">' + (keep ? keep.slice(3) : '<a class="sp-change" href="' + esc(go('#/places')) + '">Change place</a>') + '</span>' : where;
+    var top = named ? step + '<span class="sp-place">' + (keep ? keep.slice(3) : '<a class="sp-change" href="' + esc(go('#/places')) + '" data-sp-pick="1">Change place</a>') + '</span>' : where;
     // The next step as a button on a phone (UX review, 6 Dec 2026): the step after this one, or the first step not
     // done when no step is marked here.
     var ni = hereAt > -1 ? hereAt + 1 : PATH.map(function (x, i) { return i; }).filter(function (i) { return done.indexOf(i) < 0; })[0];
@@ -404,7 +406,7 @@
     }
     // The same words as the step bar's line: the place, with a way to change it.
     line.innerHTML = 'Working on: <a href="' + esc(go('#/place/' + encodeURIComponent(w.geoid))) + '"><strong>' + esc(w.label) + '</strong></a>' +
-      ' <a class="hdr-place-change" href="' + esc(go('#/places')) + '">Change</a>';
+      ' <a class="hdr-place-change" href="' + esc(go('#/places')) + '" data-sp-pick="1">Change</a>';
     line.hidden = false;
   }
   headerPlace.bind = function () {
