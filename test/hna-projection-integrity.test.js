@@ -78,7 +78,9 @@ function assertProjectionData() {
   const leadville = places['0844320'];
   assert(leadville, 'Leadville projection row should exist');
   assert.equal(leadville.shares.permit, null, 'Leadville zero-permit row should use household-only allocation');
-  assert.equal(leadville.shares.blended, leadville.shares.household, 'Leadville blended share should equal household share');
+  // paul 28 Dec 2026 ("Build with 190", then "go"): half household share, half the 2010-2024 growth share
+  // (data/hna/rental-strain.json town_split), or the household share where there is none.
+  closeEnough(leadville.shares.blended, leadville.shares.growth_2010_2024 == null ? leadville.shares.household : 0.5 * leadville.shares.household + 0.5 * leadville.shares.growth_2010_2024, 'Leadville share is half household share, half growth share');
   closeEnough(leadville.shares.household, 0.397682, 'Leadville household share');
 
   const milliken = places['0850480'];
@@ -95,8 +97,10 @@ function assertProjectionData() {
     closeEnough(milliken.shares.household, 0.024131, 'Milliken household share remains pinned (ACS 2025 1-year county households)');
   }
   closeEnough(milliken.shares.permit, 0.014352, 'Milliken permit share remains pinned');
-  // paul 24 Dec 2026 ("Household share + what-if"): the place share is the household share; the permit share stays for reference.
-  closeEnough(milliken.shares.blended, milliken.shares.household, 'Milliken share is its household share (permit weight 0 since 24 Dec 2026)');
+  // The permit share stays for reference (weight 0 since 24 Dec 2026).
+  // paul 28 Dec 2026 ("Build with 190", then "go"): half household share, half the 2010-2024 growth share
+  // (data/hna/rental-strain.json town_split), or the household share where there is none.
+  closeEnough(milliken.shares.blended, milliken.shares.growth_2010_2024 == null ? milliken.shares.household : 0.5 * milliken.shares.household + 0.5 * milliken.shares.growth_2010_2024, 'Milliken share is half household share, half growth share');
 
   const exactZeroPermitCount = Object.values(places).filter((row) => row && row.shares && row.shares.permit === 0).length;
   assert.equal(exactZeroPermitCount, 0, 'No place projection row should retain shares.permit === 0');
@@ -788,8 +792,8 @@ async function assertRealDataReconciliation() {
   const mShares = placeDoc.places['0850480'].shares;
   const p3 = (x) => (x * 100).toFixed(3) + '%';
   assert(placeTrace.includes(p3(mShares.household)) && placeTrace.includes(p3(mShares.permit)), `Real place trace displays both stored allocation shares to three decimals (${p3(mShares.household)}, ${p3(mShares.permit)})`);
-  // Real data is household share only since 24 Dec 2026 (PERMIT_WEIGHT 0): the trace says so, and never claims a 50/50 blend.
-  assert(placeTrace.includes('ACS household share only (permit share shown, not used)'), 'Real place trace labels the household-share allocation');
+  // Real data is half household share, half 2010-2024 growth share since 28 Dec 2026: the trace says so.
+  assert(placeTrace.includes('Half ACS household share + half 2010–2024 growth share (permit share shown, not used)') && placeTrace.includes(p3(mShares.growth_2010_2024)), 'Real place trace labels the household-and-growth allocation');
   assert(!placeTrace.includes('50% ACS household share + 50% BPS permit share'), 'Real place trace does not claim the removed 50/50 blend');
   assert(placeTrace.includes('Stored share used: ' + p3(mShares.blended)), 'Real place trace displays the stored share to three decimals');
   return { countyHeadline, placeHeadline };

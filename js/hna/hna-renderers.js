@@ -4287,9 +4287,24 @@
           'Rounded to the nearest ten: a town estimate is not precise to the single home.');
       }
       rows += row('ACS household share', pct(trace.householdShare, 3), 'ACS DP02 household counts.');
+      // paul 28 Dec 2026: half household share, half the town's 2010-2024 share of county household growth.
+      const growthBlend = trace.growthShare != null && trace.blendedShare != null && trace.householdShare != null &&
+        Math.abs(trace.blendedShare - (0.5 * trace.householdShare + 0.5 * trace.growthShare)) < 1e-5;
+      if (trace.growthShare != null) rows += row('Share of county household growth, 2010\u20132024', pct(trace.growthShare, 3), 'Census 2010 and State Demography Office July 2024 households.');
       if (trace.permitShare == null) {
         rows += row('Census BPS permit share', 'not available',
-          'The place result uses household share.');
+          growthBlend ? 'The place result uses half household share and half growth share.' : 'The place result uses household share.');
+        if (growthBlend) rows += row('Allocation', 'Half ACS household share + half 2010\u20132024 growth share', 'Stored share used: ' + pct(trace.blendedShare, 3) + '.');
+      } else if (growthBlend) {
+        rows += row('Census BPS permit share', pct(trace.permitShare, 3), trace.permitWindow + ' permit series.');
+        rows += row('Allocation', 'Half ACS household share + half 2010\u20132024 growth share (permit share shown, not used)',
+          'Stored share used: ' + pct(trace.blendedShare, 3) + '.');
+        const range = U().placeShareRange ? U().placeShareRange(trace.growthUnits != null ? trace.growthUnits : trace.incrementalUnits,
+          { household: trace.householdShare, permit: trace.permitShare, blended: trace.blendedShare }) : null;
+        if (range) {
+          rows += row('Resident growth on household share alone', num(range.householdOnly), 'Same county growth × ACS household share.');
+          rows += row('Resident growth on permit share alone', num(range.permitOnly), 'Same county growth × BPS permit share.');
+        }
       } else {
         rows += row('Census BPS permit share', pct(trace.permitShare, 3), trace.permitWindow + ' permit series.');
         // The label follows the stored shares: household share alone since 24 Dec 2026 (PERMIT_WEIGHT 0), the old
