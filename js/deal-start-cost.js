@@ -68,7 +68,7 @@
       base: quantile(per, 0.5), baseLow: quantile(per, 0.25), baseHigh: quantile(per, 0.75), n: per.length, growth: g, years: yrs };
   }
 
-  var api = { startCost: startCost, costGrowth: costGrowth, COST_DEALS: COST_DEALS, COST_FROM: COST_FROM, COST_INDEX: COST_INDEX, DEFAULT_YEAR: DEFAULT_YEAR };
+  var api = { startCost: startCost, costGrowth: costGrowth, COST_DEALS: COST_DEALS, COST_RURAL: COST_RURAL, COST_TRIBAL: COST_TRIBAL, COST_FROM: COST_FROM, COST_INDEX: COST_INDEX, DEFAULT_YEAR: DEFAULT_YEAR };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   global.DealStartCost = api;
 })(typeof window !== 'undefined' ? window : globalThis);
