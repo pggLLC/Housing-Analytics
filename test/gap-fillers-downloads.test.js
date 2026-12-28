@@ -61,6 +61,20 @@ async function pdfText(p, picture) {
     assert(/3\.M\.1/.test(ss.rules) && /3\.B\.9/.test(ss.rules), 'rules named');
   });
 
+  await check('the sources and uses show "Gap if these come through" beside the funding gap, not in it', () => {
+    const row = p.d.getElementById('dc-su-gap-ifawarded-row');
+    assert(row, 'row shown');
+    const gapRow = p.d.getElementById('dc-su-gap').parentNode;
+    let r = gapRow.nextElementSibling; if (r && r.id === 'dc-su-gap-committed-row') r = r.nextElementSibling;
+    assert.equal(r, row, 'right after the funding gap (and any committed-money row)');
+    const ss = snap.suggestedSources, want = Math.abs(ss.gapWithFits) < 1000 ? 0 : Math.max(ss.gapWithFits, 0);
+    assert.equal(p.d.getElementById('dc-su-gap-ifawarded').textContent, '$' + Math.round(want).toLocaleString('en-US'));
+    const note = p.d.getElementById('dc-su-gap-ifawarded-note').textContent;
+    ss.rows.filter(x => x.fit === 'yes').forEach(x => assert(note.includes(x.source), 'note names ' + x.source));
+    assert(/Not counted in the gap above/.test(note));
+    assert.equal(snap.outputs.fundingGap.value, result.fundingGap, 'the funding gap itself is unchanged');
+  });
+
   await check('the CSV says not counted on every suggested row', () => {
     const csv = p.w.__DealCalcShare.buildCsv(snap);
     const rows = csv.trim().split('\r\n').filter(l => /^"suggested\./.test(l));
@@ -86,6 +100,7 @@ async function pdfText(p, picture) {
       assert(/Usual gap fillers \(suggested, not counted\)/.test(text), 'section heading');
       snap.suggestedSources.rows.forEach(r => assert(text.includes(r.source), 'names ' + r.source));
       if (!picture) assert(/Usual gap fillers that fit this deal, not counted in these figures/.test(text), 'one line by the gap');
+      if (!picture) assert(/Gap if these come through \(not counted\)/.test(text), 'the if-awarded gap beside the funding gap');
     });
   }
 
@@ -98,6 +113,7 @@ async function pdfText(p, picture) {
     setField(p, reg.id, opt.value); await sleep(1200);
     const s2 = p.w.__DealCalcShare.buildSnapshot();
     assert.equal(s2.suggestedSources, null);
+    assert(!p.d.getElementById('dc-su-gap-ifawarded-row'), 'no if-awarded row');
     assert(!/"suggested\./.test(p.w.__DealCalcShare.buildCsv(s2)));
     setField(p, reg.id, old); await sleep(1200);
     assert(p.w.__DealCalcShare.buildSnapshot().suggestedSources, 'back with tax credit rents');
