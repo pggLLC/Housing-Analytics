@@ -141,7 +141,7 @@
           <span>Constants extracted from source at commit <code data-figure="methods.extracted_at_commit">60ba519cd4</code></span>
           <span>Companion to the <a href="working-paper.html">working paper</a></span>
           <span>COHO Analytics, by pggLLC; <a href="about.html#who-built-coho">who we are and any conflicts</a></span>
-          <span>Every section last read against its code on <time data-spec-reviewed>2026-10-10</time></span>
+          <span>Every section last read against its code on <time data-spec-reviewed>2026-12-27</time></span>
         </p>
       </header>
 
@@ -225,6 +225,7 @@
           <li><a href="#m-capture">Capture rate: one definition, named counts</a></li>
           <li><a href="#m-screen-cuts">The rental and ownership screen: its cut points</a></li>
           <li><a href="#m-need-demand">Homes needed, market demand and what gets built</a></li>
+          <li><a href="#m-retired">Retired and replaced</a></li>
         </ol>
       </nav>
 
@@ -603,6 +604,19 @@
           <p><strong>Why need is not demand.</strong> The capture rate divides a project&rsquo;s homes by renters who qualify today by CHFA&rsquo;s rule. It leaves out owners, every income outside the project&rsquo;s levels, households yet to form, and, in its headline, in-commuters and renters priced out of nearby towns; CHFA counts in-migration only where comparable properties show it. So the two answer different questions and can point different ways: a fast-growing place can need far more homes than one project&rsquo;s qualified renters, and a slow-growing place, or a market area wider than the town, can have more qualified renters than homes needed. Neither order is an error.</p>
           <p><strong>What none of these counts.</strong> No figure here says how many homes a place&rsquo;s land, water, sewer, builders and money allow. The State Demography Office forecast also carries past limits on building, so where land, water or money held growth back it can count low. And forecasts miss: when simple trend forecasts were run on the State Demography Office&rsquo;s own county counts from 1980 on, two in three missed what happened by no more than 8% to 18% of the forecast at 10 years and 16% to 32% at 20, wider for smaller counties (<code>data/hna/forecast-error.json</code>). That tests trend forecasts, not the State&rsquo;s own, for which no track record is published.</p>
           <p><strong>Other studies.</strong> A local housing needs assessment may count differently, for example by splitting a county total by each town&rsquo;s share of jobs where COHO splits by households, and it may add surveys, a building pipeline and council input that these counts lack. Where a local study exists, its count is the one a town files.</p>
+        </div>
+      </section>
+
+      <!-- Methods section 16 (paul 27 Dec 2026, "Retiring needs a superior method"). paul approved these exact words on
+           28 Dec 2026; change them only with his approval. Each row's id is the methods_anchor of its entry in
+           scripts/audit/nothing-lost/retired-methods.json, in the order paul approved. -->
+      <section aria-labelledby="m-retired">
+        <h2 id="m-retired"><span class="num">16</span> Retired and replaced</h2>
+        <div class="col">
+          <p>COHO retires a method only when a test against what happened shows a better one. Each row says what the test found and what replaced it. Retired methods are tested again on each new data release, by December 2027 at the latest, and come back only if they clearly do better.</p>
+          <p id="m-retired-presets-2026-12"><strong>26 Dec 2026: migration what-ifs at half and 1.5 times the forecast.</strong> In the middle half of 551 ten-year spans for Colorado counties, migration came in at 0.30 to 1.42 times the decade before (State Demography Office, spans from 1980 to 2015). The page now has a slider from 0% to 200% of the forecast, with 30% and 140% as quick picks. Old links open at their old settings.</p>
+          <p id="m-retired-movers-2026-12"><strong>26 Dec 2026: the renter share of growth from recent movers.</strong> Tested on 2010 to 2020, splitting growth like households that moved in within two years gave 63% renters statewide; the actual was 43%. Growth is now split the way households at each income rent or own today (HUD CHAS 2019 to 2023), with the two rules in section 15. The old split is shown as the high end.</p>
+          <p id="m-retired-town-split-2026-12"><strong>28 Dec 2026: a town&rsquo;s share of county growth by its share of households alone.</strong> In 6 county tests (2010 to 2020 and 2020 to 2024), half the household share and half the town&rsquo;s share of county growth since 2010 placed growth better in 5. That split is now the count; the household share alone is shown beside it.</p>
         </div>
       </section>
 
