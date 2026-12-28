@@ -382,3 +382,4 @@ deal-calculator.html|390|menu-open	field	total development cost worked examplea 
 deal-calculator.html|390|menu-open	link	continue in financials	moved	same link and page; it carries the new start total ($30.9M at 60 homes, methods.html #m-quick-cost) instead of $20M	3513
 *	link	find a siteevery site finding tool and record set on one page	moved	same menu item and page; label now matches the page title Opportunities (lab #706, paul "fix how-to problems" 28 Dec)	3518
 *	link	find a siteyou are hereevery site finding tool and record set on one page	moved	same menu item and page; label now matches the page title Opportunities (lab #706, paul "fix how-to problems" 28 Dec)	3518
+*	link	test a lihtc deal	moved	Next now opens the full Deal Calculator, which sizes MIHTC; the quick calculator stays in the menu and step bar (lab #708, paul "Fix the middle-income page" 28 Dec)	3518

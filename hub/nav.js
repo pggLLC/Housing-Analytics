@@ -797,3 +797,19 @@
     }).observe(document.body, { childList: true, subtree: true });
   }
 }());
+
+// Back button for the home-screen app (paul, 28 Dec 2026: "when added to home page on iphone there is no back
+// button"). Since iOS 26 every site added to the Home Screen opens as a web app with no Safari bar. The public site's
+// js/app-back.js draws the button in front of the logo; it is loaded only in that mode, so a browser tab never
+// fetches it. The public pages outside the hubs load the same file from js/navigation.js.
+(function () {
+  try {
+    if (!(window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches ||
+      window.matchMedia('(display-mode: fullscreen)').matches)) return;
+  } catch (e) { return; }
+  if (document.querySelector('script[src*="js/app-back.js"]')) return;
+  var s = document.createElement('script');
+  s.src = (window.LAB_VENDOR || '') + 'js/app-back.js';
+  s.defer = true;
+  document.head.appendChild(s);
+}());
