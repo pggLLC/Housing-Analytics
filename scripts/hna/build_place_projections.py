@@ -249,8 +249,10 @@ def main() -> int:
         # methods-spec:begin place-share
         blended_share = household_share if permit_share is None else ((1 - PERMIT_WEIGHT) * household_share + PERMIT_WEIGHT * permit_share)
         growth_share = ((strain_places.get(geoid) or {}).get("town_split") or {}).get("growth_share_2010_2024")
+        share_basis = "household"
         if growth_share is not None and not is_cross:
             blended_share = (1 - GROWTH_WEIGHT) * blended_share + GROWTH_WEIGHT * growth_share
+            share_basis = "household_growth_blend"
         blended_share = min(MAX_SHARE, max(0.0, blended_share))
         # methods-spec:end place-share
 
@@ -273,6 +275,9 @@ def main() -> int:
                 "permit": permit_share,
                 "growth": growth_share if not is_cross else None,
                 "blended": blended_share,
+                "basis": share_basis,
+                "before_scaling": blended_share,
+                "scale": 1.0,
             },
         }
 
@@ -290,6 +295,7 @@ def main() -> int:
             ]
             if factors:
                 rec["shares"]["blended"] *= min(factors)
+                rec["shares"]["scale"] = min(factors)
 
     post_ledger: dict[str, float] = {fips: 0.0 for fips in county_geoids if fips}
     for rec in draft.values():
@@ -338,6 +344,12 @@ def main() -> int:
                 "permit": rounded(rec["shares"]["permit"]),
                 "growth_2010_2024": rounded(rec["shares"].get("growth")),
                 "blended": rounded(share),
+                # Which split the stored share uses, and the county scale-down (towns' shares may not pass 100% of
+                # the county); before_scaling x scale = blended. The page labels the split from basis, not by matching
+                # the blended number (Codex on HA #3517).
+                "basis": rec["shares"]["basis"],
+                "before_scaling": rounded(rec["shares"]["before_scaling"]),
+                "scale": rounded(rec["shares"]["scale"]),
                 "permit_window": PERMIT_WINDOW_LABEL,
             },
             "household_inputs": rec["household_inputs"],

@@ -3629,17 +3629,19 @@
         usedPlaceProjection = true;
         const sh = placeProjectionRec.shares || {};
         if (sh.permit == null) {
-          projectionMethodNote = sh.growth_2010_2024 != null && sh.blended != null && sh.household != null && Math.abs(sh.blended - (0.5 * sh.household + 0.5 * sh.growth_2010_2024)) < 1e-5
+          projectionMethodNote = (sh.basis === 'household_growth_blend' && sh.growth_2010_2024 != null && sh.household != null)
             ? ` Place-level projection uses half its ACS household share (${(sh.household * 100).toFixed(1)}%) and half its share of county household growth 2010\u20132024 (${(sh.growth_2010_2024 * 100).toFixed(1)}%); Census BPS permit data unavailable for this place.`
             : ` Place-level projection uses ACS household share only (${((sh.household || 0) * 100).toFixed(1)}%); Census BPS permit data unavailable for this place.`;
         } else {
           // Household share only since 24 Dec 2026 (paul, Fruita, "Household share + what-if"): the permit share is
           // shown, not used. The note follows the stored shares, so a record that still carries the old 50/50 blend says so.
-          const hhOnly = sh.blended != null && sh.household != null && Math.abs(sh.blended - sh.household) < 1e-6;
+          // The split is read from the record's basis (Codex on HA #3517): a county scale-down changes the stored
+          // number, so matching it against the shares mislabels towns in counties whose towns pass 100%.
+          const hhOnly = sh.basis ? sh.basis === 'household'
+            : (sh.blended != null && sh.household != null && Math.abs(sh.blended - sh.household) < 1e-6);
           // paul 28 Dec 2026 ("Build with 190", then "go"): half household share, half the town's 2010-2024 share of
           // county household growth, where the record carries one.
-          const growthBlend = sh.growth_2010_2024 != null && sh.blended != null && sh.household != null &&
-            Math.abs(sh.blended - (0.5 * sh.household + 0.5 * sh.growth_2010_2024)) < 1e-5;
+          const growthBlend = sh.basis === 'household_growth_blend' && sh.growth_2010_2024 != null && sh.household != null;
           const range = window.HNAUtils.placeShareRange ? window.HNAUtils.placeShareRange(growthUnits, sh) : null;
           const fmtN = (v) => window.HNAUtils.fmtNum(Math.round(v));
           if (growthBlend) {
@@ -3658,6 +3660,9 @@
               projectionMethodNote += ` Resident growth: about ${fmtN(range.blended)} homes with the blend, ${fmtN(range.householdOnly)} on household share alone, ${fmtN(range.permitOnly)} on permit share alone.`;
             }
           }
+        }
+        if (sh.scale != null && sh.scale < 0.99995) {
+          projectionMethodNote += ` The share is then scaled by ${sh.scale.toFixed(4)} so the county's towns together do not pass 100% of county growth.`;
         }
       }
     } else if (selection && selection.geoType !== 'county' && selection.geoType !== 'state' && !_isMultiJurisdictionSelection(selection)) {
@@ -3737,6 +3742,8 @@
           permitShare: placeShares.permit,
           blendedShare: placeShares.blended,
           growthShare: placeShares.growth_2010_2024 != null ? placeShares.growth_2010_2024 : null,
+          shareBasis: placeShares.basis || null,
+          shareScale: placeShares.scale != null ? placeShares.scale : null,
           permitWindow: placeShares.permit_window || '2020-2024',
           crossCounty: placeProjectionRec.cross_county === true,
         });

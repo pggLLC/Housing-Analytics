@@ -796,6 +796,26 @@ async function assertRealDataReconciliation() {
   assert(placeTrace.includes('Half ACS household share + half 2010–2024 growth share (permit share shown, not used)') && placeTrace.includes(p3(mShares.growth_2010_2024)), 'Real place trace labels the household-and-growth allocation');
   assert(!placeTrace.includes('50% ACS household share + 50% BPS permit share'), 'Real place trace does not claim the removed 50/50 blend');
   assert(placeTrace.includes('Stored share used: ' + p3(mShares.blended)), 'Real place trace displays the stored share to three decimals');
+
+  // Eagle County towns pass 100% of county growth together, so their shares are scaled down a little. The label
+  // must come from the record's basis, not from matching the scaled number (Codex on HA #3517, Gypsum).
+  const gShares = placeDoc.places['0833695'].shares;
+  assert.equal(gShares.basis, 'household_growth_blend', 'Gypsum record says it uses the household-and-growth split');
+  assert(gShares.scale < 1, 'Gypsum record carries the Eagle County scale-down');
+  closeEnough(gShares.before_scaling, 0.5 * gShares.household + 0.5 * gShares.growth_2010_2024, 'Gypsum share before scaling is half household, half growth');
+  closeEnough(gShares.blended, gShares.before_scaling * gShares.scale, 'Gypsum stored share is the split times the county scale');
+  const eagleCountyProjection = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/hna/projections/08037.json'), 'utf8'));
+  dom = new JSDOM(makeHtml(), { url: 'about:blank' });
+  installBrowserStubs(dom, placeDoc);
+  loadHnaModules();
+  selection = { geoType: 'place', geoid: '0833695', label: 'Gypsum', contextCounty: '08037',
+    profile: { DP02_0001E: 3000, DP04_0001E: 3200, DP05_0001E: 8000 } };
+  window.HNAState.state.currentSelection = selection;
+  await window.HNAController.applyAssumptions(eagleCountyProjection, selection);
+  const gTrace = document.getElementById('projectionCalculationTraceBody').textContent;
+  assert(gTrace.includes('Half ACS household share + half 2010–2024 growth share'), 'Scaled Gypsum trace labels the household-and-growth split');
+  assert(!gTrace.includes('50% ACS household share + 50% BPS permit share'), 'Scaled Gypsum trace does not claim the removed permit blend');
+  assert(gTrace.includes('Scaled by ' + gShares.scale.toFixed(4)), 'Scaled Gypsum trace discloses the county scale-down');
   return { countyHeadline, placeHeadline };
 }
 
