@@ -68,6 +68,16 @@ ok(Math.abs(r3.components.tax - r0.components.tax) < 1e-9, 'an unknown county ge
 ok(OF.computeBuyerCapacity(100000, 0.8, { modelId: 'conservative_screening', countyFips: '08097' }).assumptions.insuranceRate === doc.counties['08097'].insurance_rate,
   'a model id with countyFips uses the county\u2019s rates');
 
+// compareModels with a county in its overrides agrees with the direct calculation (Codex on #3551:
+// the model's own state rates used to block the county swap).
+const direct = OF.computeBuyerCapacity(100000, 0.8, { modelId: 'conservative_screening', countyFips: '08067' });
+const cmp = OF.compareModels(100000, 0.8, ['conservative_screening'], { overrides: { countyFips: '08067' } })[0];
+ok(cmp.maxPrice === direct.maxPrice && direct.maxPrice !== OF.computeBuyerCapacity(100000, 0.8, 'conservative_screening').maxPrice,
+  'compareModels with countyFips matches computeBuyerCapacity (' + cmp.maxPrice + ')');
+const cmpTax = OF.compareModels(100000, 0.8, ['conservative_screening'], { overrides: { countyFips: '08067', propertyTaxRate: 0.01 } })[0];
+const directTax = OF.computeBuyerCapacity(100000, 0.8, { modelId: 'conservative_screening', countyFips: '08067', propertyTaxRate: 0.01 });
+ok(cmpTax.maxPrice === directTax.maxPrice, 'compareModels keeps a caller\u2019s own tax rate over the county\u2019s');
+
 // Sabotage: a typed default that drifts from the file fails the kernel check above.
 const broken = src.replace('propertyTaxRate: ' + st.property_tax_rate + ',', 'propertyTaxRate: 0.0065,');
 ok(broken !== src && !broken.includes('propertyTaxRate: ' + st.property_tax_rate + ','), 'sabotage: a drifted default is caught');

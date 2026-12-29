@@ -474,7 +474,9 @@
     return ids.map(function (id) {
       var model = getModel(id);
       if (!model) return { modelId: id, error: 'unknown model' };
-      var params = Object.assign({}, modelParams(model), overrides || {});
+      // County costs apply unless the CALLER's overrides set a rate: the
+      // model's own (state) rates must not block the swap (Codex on #3551).
+      var params = withCountyCosts(Object.assign({}, modelParams(model), overrides || {}), overrides || {});
       var resolved = resolveAssumptions(params);
       var capacity = computeBuyerCapacity(ami4Person, amiPct, params);
       var rank = permissivenessRankResolved(resolved);
