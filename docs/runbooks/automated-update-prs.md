@@ -24,3 +24,12 @@ boundary. Run `python3 test/update-pr-publication.test.py`. It checks unchanged
 inputs, candidate content, unchanged main, skip-marker removal, required-workflow
 dispatch and fail-closed dispatch errors. The existing real-Git derived and
 inventory retry tests remain applicable.
+
+Ordinary candidates omit README/AGENTS inventory lines, paper outputs, Methods,
+working-paper and both data manifests. CI rebuilds them while checking each PR.
+After a reviewed data merge, the archive job regenerates them from main and opens
+or updates the single `automation/generated-reconciliation` PR, using an explicit
+lease on its observed branch tip. Owners review and merge that reconciliation PR.
+Generated-only refreshes outside that job create no PR. This avoids unrelated
+source updates competing over shared manifest timestamps. Reconciliation merges
+still follow normal owner approval and required checks.

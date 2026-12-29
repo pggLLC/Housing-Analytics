@@ -140,7 +140,7 @@ jobs:
               exit 0
             fi
             git commit -m "Automated quarantine, audit, and documentation after merge"
-            if bash scripts/push-update-pr.sh origin HEAD:main; then
+            if AUTOMATION_GENERATED_RECONCILIATION=true bash scripts/push-update-pr.sh origin HEAD:main; then
               echo "changed=true" >> "$GITHUB_OUTPUT"
               exit 0
             fi

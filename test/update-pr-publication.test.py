@@ -22,6 +22,8 @@ class UpdatePublication(unittest.TestCase):
             run('git', 'config', 'user.name', 'Fixture')
             run('git', 'config', 'user.email', 'fixture@example.invalid')
             (work / 'source.txt').write_text('base\n')
+            (work / 'data').mkdir()
+            (work / 'data/manifest.json').write_text('base manifest\n')
             run('git', 'add', '.')
             run('git', 'commit', '-m', 'base')
             run('git', 'push', '-u', 'origin', 'main')
@@ -37,8 +39,16 @@ class UpdatePublication(unittest.TestCase):
 import json, os, subprocess, sys
 args=sys.argv[1:]
 with open(os.environ['CALLS'], 'a') as f: f.write(json.dumps(args)+'\\n')
-if args[:2]==['pr','list']: print('')
-elif args[:2]==['pr','create']: print('https://fixture.localhost/pr/1')
+state = os.environ['CALLS'] + '.prs'
+try:
+    with open(state) as f: prs = json.load(f)
+except FileNotFoundError: prs = {}
+if args[:2]==['pr','list']:
+    print(prs.get(args[args.index('--head')+1], ''))
+elif args[:2]==['pr','create']:
+    prs[args[args.index('--head')+1]] = 1
+    with open(state, 'w') as f: json.dump(prs, f)
+    print('https://fixture.localhost/pr/1')
 elif args[0]=='api': print(subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip())
 if os.environ.get('REFUSE') and args[:2]==['workflow','run']: sys.exit(1)
 ''')
@@ -54,12 +64,14 @@ if os.environ.get('REFUSE') and args[:2]==['workflow','run']: sys.exit(1)
             publish()
             self.assertFalse(calls.exists(), 'unchanged input must not open a PR')
             (work/'source.txt').write_text('updated\n')
-            run('git','add','source.txt')
+            (work/'data/manifest.json').write_text('generated candidate manifest\n')
+            run('git','add','source.txt','data/manifest.json')
             run('git','commit','-m','fixture update [skip ci]')
             publish()
             self.assertEqual(run('git','--git-dir',str(remote),'rev-parse','main').stdout.strip(), base)
             branch='automation/update-123-refresh-1'
             self.assertEqual(run('git','--git-dir',str(remote),'show',branch+':source.txt').stdout, 'updated\n')
+            self.assertEqual(run('git','--git-dir',str(remote),'show',branch+':data/manifest.json').stdout, 'base manifest\n')
             self.assertNotIn('[skip ci]',run('git','log','-1','--format=%B').stdout)
             seen=[json.loads(x) for x in calls.read_text().splitlines()]
             self.assertEqual(sum(x[:2]==['pr','create'] for x in seen),1)
@@ -78,6 +90,26 @@ if os.environ.get('REFUSE') and args[:2]==['workflow','run']: sys.exit(1)
             run('git', 'checkout', 'main')
             env['REFUSE']='1'
             self.assertNotEqual(publish(check=False).returncode,0,'dispatch refusal must fail')
+            self.assertEqual(run('git','--git-dir',str(remote),'rev-parse','main').stdout.strip(),base)
+            env.pop('REFUSE')
+            run('git', 'reset', '--hard', base)
+            before_calls = calls.read_text()
+            (work/'data/manifest.json').write_text('generated only\n')
+            run('git','add','data/manifest.json')
+            run('git','commit','-m','generated only')
+            publish()
+            self.assertEqual(calls.read_text(), before_calls, 'ordinary generated-only changes make no PR')
+            run('git','reset','--hard',base)
+            env['AUTOMATION_GENERATED_RECONCILIATION']='true'
+            for value in ['first reconciliation\n', 'next reconciliation\n']:
+                run('git','reset','--hard',base)
+                (work/'data/manifest.json').write_text(value)
+                run('git','add','data/manifest.json')
+                run('git','commit','-m','reconcile generated files')
+                publish()
+                self.assertEqual(run('git','--git-dir',str(remote),'show','automation/generated-reconciliation:data/manifest.json').stdout,value)
+            seen=[json.loads(x) for x in calls.read_text().splitlines()]
+            self.assertEqual(sum(x[:2]==['pr','create'] for x in seen),2, 'one data PR and one reused reconciliation PR')
             self.assertEqual(run('git','--git-dir',str(remote),'rev-parse','main').stdout.strip(),base)
 
 if __name__ == '__main__':

@@ -18,6 +18,10 @@ export GH_TOKEN="${GH_TOKEN:-${GITHUB_TOKEN:-}}"
 : "${GH_TOKEN:?actions token required}"
 base=main
 git fetch origin "$base"
+# All main-bound update paths wait for review, including a generated-only no-op.
+if [ -n "${GITHUB_ENV:-}" ]; then
+  echo "AUTOMATION_UPDATE_PR=true" >> "$GITHUB_ENV"
+fi
 if git diff --quiet "origin/$base" HEAD; then
   echo "Update already present on main."
   exit 0
@@ -26,6 +30,24 @@ git merge-base --is-ancestor "origin/$base" HEAD || {
   echo "::error::main moved. Regenerate the update from its current tip before opening a PR."
   exit 1
 }
+# Ordinary update PRs carry source data and its specific derived outputs, not
+# repo-wide generated files. CI regenerates these for verification. The post-
+# merge reconciliation job owns their separate, single review branch.
+if [ "${AUTOMATION_GENERATED_RECONCILIATION:-}" != true ]; then
+  shared=(AGENTS.md README.md data/paper methods.html working-paper.html data/_manifest.json data/manifest.json)
+  for path in "${shared[@]}"; do
+    if [ -n "$(git ls-files -- "$path")" ]; then
+      git restore --source="origin/$base" --staged --worktree -- "$path"
+    fi
+  done
+  if git diff --cached --quiet "origin/$base"; then
+    echo "Only shared generated changes remain; reconciliation owns them."
+    exit 0
+  fi
+  if ! git diff --cached --quiet; then
+    BOT_PR_BRANCH=1 git -c core.hooksPath=/dev/null commit --amend --no-edit --no-gpg-sign
+  fi
+fi
 # Older callers and the deploy-key commit hook may have added a skip marker.
 # Remove it from the candidate tip so explicitly dispatched checks can run.
 msg=$(mktemp)
@@ -38,7 +60,13 @@ if ! cmp -s "$msg" "$body"; then
 fi
 branch="automation/update-${GITHUB_RUN_ID}-${GITHUB_JOB:-update}-${GITHUB_RUN_ATTEMPT:-1}"
 git check-ref-format --branch "$branch" >/dev/null
-git push origin "HEAD:refs/heads/$branch"
+if [ "${AUTOMATION_GENERATED_RECONCILIATION:-}" = true ]; then
+  branch=automation/generated-reconciliation
+  previous=$(git ls-remote origin "refs/heads/$branch" | awk '{print $1}')
+  git push --force-with-lease="refs/heads/$branch:$previous" origin "HEAD:refs/heads/$branch"
+else
+  git push origin "HEAD:refs/heads/$branch"
+fi
 sha=$(git rev-parse HEAD)
 number=$(gh pr list --repo "$GITHUB_REPOSITORY" --base "$base" --head "$branch" --state open --json number --jq '.[0].number // empty')
 if [ -z "$number" ]; then
@@ -50,10 +78,6 @@ Review the data and generated outputs together. Required checks are dispatched o
 Candidate branch: $branch
 EOF
   gh pr create --repo "$GITHUB_REPOSITORY" --base "$base" --head "$branch" --title "$(git log -1 --format=%s)" --body-file "$body"
-fi
-# Stop all caller-specific publication steps. main is published after review/merge.
-if [ -n "${GITHUB_ENV:-}" ]; then
-  echo "AUTOMATION_UPDATE_PR=true" >> "$GITHUB_ENV"
 fi
 if [ -n "${GITHUB_OUTPUT:-}" ]; then
   printf 'update_branch=%s\nupdate_sha=%s\n' "$branch" "$sha" >> "$GITHUB_OUTPUT"
