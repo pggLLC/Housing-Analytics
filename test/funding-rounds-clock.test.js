@@ -41,7 +41,16 @@ const cases = [
   ['prop123-ahff-equity', '2026-12-16T17:00:00-07:00', 'closed'],
   ['prop123-ahff-lihtc-gap', '2026-11-10T16:59:00-07:00', 'open'],
   ['prop123-ahff-lihtc-gap', '2026-11-30T12:00:00-07:00', 'closed'],
-  ['chfa-mihtc', '2026-11-02T17:00:00-07:00', 'closed'],
+  // The 2027 MIHTC plan (adopted 19 Nov 2026) adds the next round, so after the last 2026 date the program reads
+  // scheduled, not closed; letters of intent close 15 Mar 2027 at 5 pm MT (plan read 29 Dec 2026).
+  ['chfa-mihtc', '2026-11-02T17:00:00-07:00', 'scheduled'],
+  ['chfa-mihtc', '2026-12-29T12:00:00-07:00', 'open'],
+  ['chfa-mihtc', '2027-03-15T16:59:00-06:00', 'open'],
+  ['chfa-mihtc', '2027-03-15T17:00:00-06:00', 'closed'],
+  // USDA 515 FY2027 new construction pre-applications: 7 Dec 2026 to 22 Feb 2027, 11:59 pm Eastern (notice read 29 Dec 2026).
+  ['usda-515', '2026-12-06T12:00:00-07:00', 'scheduled'],
+  ['usda-515', '2027-02-22T21:58:00-07:00', 'open'],
+  ['usda-515', '2027-02-22T21:59:00-07:00', 'closed'],
 ];
 cases.forEach(([id, when, want]) => {
   const p = byId(id);
