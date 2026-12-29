@@ -2660,7 +2660,7 @@ nav.step-path ol > li.sp-current > .sp-box::before { margin: 0 0 8px; height: 6p
 @media (max-width: 640px) {
   .page-head.has-lead:not(.has-side) { display: flex; flex-direction: column; }
   .page-head.has-lead:not(.has-side) > * { order: 3; }
-  .page-head.has-lead:not(.has-side) > :is(.crumbs, .page-kind, h1, .page-lead) { order: 0; }
+  .page-head.has-lead:not(.has-side) > :is(.crumbs, .page-kind, h1, .page-lead, .page-other) { order: 0; }
   .page-head.has-lead:not(.has-side) > :is(.fact-strip, .first-strip) { order: 1; }
   .page-head.has-lead:not(.has-side) > :is(.mk-mix, .mk-range-why, .mk-not-counted) { order: 2; }
 }
@@ -2766,3 +2766,7 @@ section.quick #quick-result > div[data-out="gapIfAwarded"] { order: -1; border-s
   nav.step-path.sp-has-here:not(.sp-open):has(.sp-ten-pick) .sp-next-link { pointer-events: auto; }
   nav.step-path.sp-has-here:not(.sp-open):has(.sp-ten-pick) .sp-next-to { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
+
+/* One plain link to the same check for the other kind of home, under the page's answer (paul, 29 Dec 2026). */
+.page-other { margin: 0 0 .75rem; font-size: 16px; font-weight: 600; }
+.page-other a { display: inline-flex; align-items: center; min-height: 44px; }
