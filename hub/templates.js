@@ -130,6 +130,9 @@
       // 25 Nov: the menu said "Money and deals", the page only "Build a deal").
       '<p class="page-kind">' + esc(o.kindLabel || KINDS[o.kind]) + '</p>' +
       '<h1>' + esc(o.title) + '</h1>' + lead(o) +
+      // o.other: one plain link to the same check for the other kind of home, right under the answer, so a visitor who
+      // wants the other check sees it without the Building choice (paul, 29 Dec 2026: he could not find the buyer check).
+      (o.other ? '<p class="page-other"><a href="' + esc(o.other.href) + '" data-page-other="1">' + esc(o.other.label) + ' →</a></p>' : '') +
       (o.answer ? '<p class="page-answer">' + o.answer + '</p>' : '') + firstTerms(o.title + ' ' + (o.answer || '')) + whoFor(o) +
       // Gemini round 10, pick A (paul 11-05): a graphic strip under 200 px, after the sentence that says what the page is for.
       (o.strip ? '<div class="first-strip">' + o.strip + '</div>' : '') +
@@ -460,7 +463,7 @@
     if (!main || !main.querySelector('h1')) return;
     // Guides keep their side contents list until they are served from the live pages (format review F3).
     if (/^#\/guide\//.test(location.hash)) { var g = main.querySelector('.page-tabs'); if (g) g.remove(); return; }
-    // The Deal Calculator's sticky result strip owns that spot; a page with its own tab row keeps it, and so does the
+    // The Deal calculator's sticky result strip owns that spot; a page with its own tab row keeps it, and so does the
     // deal workspace, whose chapter menu and progress row are its contents (site/fin-chapters.js).
     var own = main.querySelector('.tabs:not(.page-tabs), .quick-live, .fc-work');
     var old = main.querySelector('.page-tabs');
@@ -932,5 +935,12 @@
     }).join('') + '</ul>';
   }
 
-  global.LabTpl = { TEMPLATES: TEMPLATES, summary: summary, ownerGap: ownerGap, short: short, B25119_URL: B25119_URL, newest: newest, stamp: stamp, means: means, terms: terms, firstTerms: firstTerms, whoFor: whoFor, alt: alt, ALT_MAX: ALT_MAX, gapTone: gapTone, toneBadge: toneBadge, crumbs: crumbs, trail: trail, head: head, withLead: withLead, factStrip: factStrip, onThisPage: onThisPage, pageTabs: pageTabs, next: next, seg: seg, source: source, fold: fold, foldHtml: foldHtml, openAround: openAround, printBar: printBar, loadPdfTools: loadPdfTools, loadBrand: loadBrand, brandCsv: brandCsv, foldSources: foldSources, sortable: sortable, flow: flow, dots: dots, choices: choices, tel: tel, telLinks: telLinks };
+  // "An 85-home project", "an 11-home project", "a 60-home project": the article as the number is said aloud
+  // (how-to walk, 28 Dec 2026: the capture answer read "A 85-home project").
+  function aAn(n) {
+    var d = String(Math.round(Math.abs(+n) || 0));
+    var an = d.charAt(0) === '8' || ((d.length === 2 || d.length === 5) && /^1[18]/.test(d));
+    return an ? 'An' : 'A';
+  }
+  global.LabTpl = { TEMPLATES: TEMPLATES, summary: summary, ownerGap: ownerGap, short: short, B25119_URL: B25119_URL, newest: newest, stamp: stamp, means: means, terms: terms, firstTerms: firstTerms, whoFor: whoFor, alt: alt, ALT_MAX: ALT_MAX, gapTone: gapTone, toneBadge: toneBadge, crumbs: crumbs, trail: trail, head: head, withLead: withLead, factStrip: factStrip, onThisPage: onThisPage, pageTabs: pageTabs, next: next, seg: seg, source: source, fold: fold, foldHtml: foldHtml, openAround: openAround, printBar: printBar, loadPdfTools: loadPdfTools, loadBrand: loadBrand, brandCsv: brandCsv, foldSources: foldSources, sortable: sortable, flow: flow, dots: dots, choices: choices, tel: tel, telLinks: telLinks, aAn: aAn };
 })(window);

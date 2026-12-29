@@ -988,7 +988,7 @@
       '<h2 id="cc-events" tabindex="-1">What happened along the way</h2>' + list +
       '<p class="note">' + esc(tl.meta.note) + ' Events checked ' + esc(tl.meta.as_of) + '. A marker shows when an event happened, not that it moved prices.</p>' +
       materials(s.data.fred) + labor(s.data) +
-      T.next('What to do next', [{ href: '#/deal-calculator', label: 'Test costs in the Deal Calculator →' }, { href: '#/places/incentives', label: 'See which towns offer fee relief', secondary: true }, { href: '#/places/economy', label: 'Rates, permits and jobs', secondary: true }]);
+      T.next('What to do next', [{ href: '#/deal-calculator', label: 'Test costs in the Quick tax credit estimate →' }, { href: '#/places/incentives', label: 'See which towns offer fee relief', secondary: true }, { href: '#/places/economy', label: 'Rates, permits and jobs', secondary: true }]);
   }
 
   // Colorado construction pay, jobs, openings, trade wages and input prices month by month. These were drawn only on

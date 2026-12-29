@@ -1,0 +1,203 @@
+#!/usr/bin/env node
+// codex-clean: one commit status ("codex-clean") on a PR's head, so main's ruleset
+// can require Codex's review the way it requires ci-checks (self-updating plan,
+// stop 3, approved by paul 29 Dec 2026: "make the checks block").
+//
+// Green when either
+//   - the PR changes only wording, layout or docs (*.html, css/, *.md, docs/,
+//     images, fonts): those merge on green CI without Codex, as the merge rules
+//     already say; or
+//   - Codex finished a review of the PR's current head, no review thread Codex
+//     started is still unresolved, and no open codex-review issue names the PR.
+// Pending while Codex has not reviewed the head (or is still running); red while
+// a Codex finding is open. It reads GitHub and writes only the status: it never
+// asks Codex, comments, dispatches or merges.
+//
+// Env: GITHUB_TOKEN, GITHUB_REPOSITORY, GITHUB_EVENT_NAME, GITHUB_EVENT_PATH,
+//      CODEX_PR (a PR number) or CODEX_BRANCH (a bot PR's branch) for a manual run, CODEX_DRY=1 to print only.
+import fs from 'node:fs';
+
+export const CONTEXT = 'codex-clean';
+export const CODEX_LOGIN = 'chatgpt-codex-connector[bot]';
+const API = 'https://api.github.com';
+
+// Paths a wording, layout or docs PR touches. Anything else (js/, data/, scripts/,
+// workflows, tests, package files) needs Codex.
+const NO_CODEX = [
+  /\.html$/i, /^css\//, /\.md$/i, /^docs\//, /\.(png|jpe?g|gif|svg|webp|ico|avif)$/i, /\.(woff2?|ttf|otf)$/i,
+];
+export const needsCodex = (files) => files.some((f) => !NO_CODEX.some((re) => re.test(f)));
+
+/** The Codex review state Codex keeps in its summary comment, or null. */
+export function codexState(comments) {
+  const mine = (comments || []).filter((c) => c.user && c.user.login === CODEX_LOGIN);
+  for (const c of mine.slice().reverse()) {
+    const m = String(c.body || '').match(/<!--\s*codex-review-state:v1\s+([\s\S]*?)\s*-->/);
+    if (!m) continue;
+    const raw = m[1].replace(/&#123;/g, '{').replace(/&#125;/g, '}').replace(/&quot;/g, '"');
+    try { return JSON.parse(raw); } catch { /* try an older one */ }
+  }
+  return null;
+}
+
+/** PR numbers an issue's title or body names ("#3536" or a pulls URL). */
+export function namedPrs(text, repo) {
+  const out = new Set();
+  const s = String(text || '');
+  for (const m of s.matchAll(/(?:^|[^\w/&])#(\d{2,6})\b/g)) out.add(Number(m[1]));
+  const esc = repo.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  for (const m of s.matchAll(new RegExp(`github\\.com/${esc}/pull/(\\d+)`, 'gi'))) out.add(Number(m[1]));
+  return [...out];
+}
+
+/**
+ * Decide the status from what GitHub says about one PR.
+ * { files, headSha, state (codexState), openThreads (unresolved Codex threads), issues (open codex-review issues naming it) }
+ */
+export function judge({ files, headSha, state, openThreads, issues }) {
+  if (!needsCodex(files)) return { state: 'success', description: 'Wording, layout or docs only: Codex not required.' };
+  if (issues.length) return { state: 'failure', description: `Open codex-review issue #${issues[0]} names this PR.` };
+  if (openThreads > 0) return { state: 'failure', description: `${openThreads} Codex finding(s) not resolved.` };
+  const cr = state && state.code_review;
+  if (!cr || cr.commit_sha !== headSha) return { state: 'pending', description: 'Codex has not reviewed this head yet: comment "@codex review".' };
+  if (cr.status !== 'completed') return { state: 'pending', description: 'Codex review still running.' };
+  return { state: 'success', description: `Codex reviewed ${headSha.slice(0, 7)} with no open findings.` };
+}
+
+/** Which PRs this event is about. */
+export function prsForEvent(name, ev, repo) {
+  if (!ev) return [];
+  if (name === 'workflow_run') {
+    // Marked by codex-clean-trigger.yml; the PR is on the run (same-repository PRs).
+    return ((ev.workflow_run && ev.workflow_run.pull_requests) || []).map((p) => p.number);
+  }
+  if (name === 'issue_comment') return ev.issue && ev.issue.pull_request ? [ev.issue.number] : [];
+  if (name === 'issues') {
+    const i = ev.issue || {};
+    // An edit can drop a PR reference: rejudge the PRs the old title and body named too,
+    // or the dropped PR keeps a stale red status (Codex, #3539).
+    const c = ev.changes || {};
+    const was = `${(c.title && c.title.from) || ''}\n${(c.body && c.body.from) || ''}`;
+    return [...new Set([...namedPrs(`${i.title || ''}\n${i.body || ''}`, repo), ...namedPrs(was, repo)])];
+  }
+  return [];
+}
+
+function client(token, fetchImpl = globalThis.fetch) {
+  const headers = { authorization: `Bearer ${token}`, accept: 'application/vnd.github+json', 'x-github-api-version': '2022-11-28' };
+  const rest = async (p, opts = {}) => {
+    const res = await fetchImpl(`${API}${p}`, { ...opts, headers: { ...headers, ...(opts.headers || {}) } });
+    if (!res.ok) throw new Error(`${opts.method || 'GET'} ${p}: HTTP ${res.status}`);
+    return res.status === 204 ? null : res.json();
+  };
+  // Every page, or an error: a partial list must never be judged (Codex, #3539).
+  const all = async (p, maxPages = 30) => {
+    const out = [];
+    for (let page = 1; page <= maxPages; page += 1) {
+      const sep = p.includes('?') ? '&' : '?';
+      const batch = await rest(`${p}${sep}per_page=100&page=${page}`);
+      out.push(...batch);
+      if (batch.length < 100) return out;
+    }
+    throw new Error(`${p}: more than ${maxPages * 100} items; not judged`);
+  };
+  const graphql = async (query, variables) => {
+    const res = await fetchImpl(`${API}/graphql`, { method: 'POST', headers, body: JSON.stringify({ query, variables }) });
+    const j = await res.json();
+    if (!res.ok || j.errors) throw new Error(`graphql: ${res.status} ${JSON.stringify(j.errors || '').slice(0, 200)}`);
+    return j.data;
+  };
+  return { rest, all, graphql };
+}
+
+const THREADS = `query($owner:String!,$name:String!,$n:Int!,$after:String){repository(owner:$owner,name:$name){pullRequest(number:$n){
+  reviewThreads(first:100,after:$after){pageInfo{hasNextPage endCursor} nodes{isResolved comments(first:1){nodes{author{login}}}}}}}}`;
+
+export async function evaluate(gh, repo, number) {
+  const [owner, name] = repo.split('/');
+  const pr = await gh.rest(`/repos/${repo}/pulls/${number}`);
+  if (pr.state !== 'open') return null;
+  // A rename counts on both sides: moving code into docs/ still needs Codex (Codex, #3539).
+  const listed = await gh.all(`/repos/${repo}/pulls/${number}/files`);
+  if (listed.length >= 3000) throw new Error(`#${number}: GitHub lists at most 3000 changed files; not judged`);
+  const files = listed.flatMap((f) => (f.previous_filename ? [f.filename, f.previous_filename] : [f.filename]));
+  const comments = await gh.all(`/repos/${repo}/issues/${number}/comments`);
+  let openThreads = 0;
+  let after = null;
+  let complete = false;
+  for (let i = 0; i < 30; i += 1) {
+    const d = await gh.graphql(THREADS, { owner, name, n: number, after });
+    const t = d.repository.pullRequest.reviewThreads;
+    for (const node of t.nodes) {
+      const who = node.comments.nodes[0] && node.comments.nodes[0].author && node.comments.nodes[0].author.login;
+      if (!node.isResolved && who && who.replace(/\[bot\]$/, '') === CODEX_LOGIN.replace(/\[bot\]$/, '')) openThreads += 1;
+    }
+    if (!t.pageInfo.hasNextPage) { complete = true; break; }
+    after = t.pageInfo.endCursor;
+  }
+  if (!complete) throw new Error(`#${number}: review threads not fully read; not judged`);
+  const open = await gh.all(`/repos/${repo}/issues?state=open&labels=codex-review`);
+  const issues = open.filter((i) => !i.pull_request && namedPrs(`${i.title}\n${i.body || ''}`, repo).includes(number)).map((i) => i.number);
+  const verdict = judge({ files, headSha: pr.head.sha, state: codexState(comments), openThreads, issues });
+  return { number, sha: pr.head.sha, ...verdict };
+}
+
+async function judgeOne(gh, repo, n, sweep) {
+  const r = await evaluate(gh, repo, n);
+  if (!r) { console.log(`#${n}: not open, skipped.`); return; }
+  console.log(`#${n} ${r.sha.slice(0, 7)}: ${r.state} (${r.description})`);
+  if (process.env.CODEX_DRY === '1') return;
+  if (sweep) {
+    // Write only a change, so the timer does not pile up identical statuses.
+    const now = (await gh.rest(`/repos/${repo}/commits/${r.sha}/status`)).statuses.find((st) => st.context === CONTEXT);
+    if (now && now.state === r.state && now.description === r.description.slice(0, 140)) return;
+  }
+  await gh.rest(`/repos/${repo}/statuses/${r.sha}`, {
+    method: 'POST',
+    body: JSON.stringify({ state: r.state, context: CONTEXT, description: r.description.slice(0, 140), target_url: `https://github.com/${repo}/pull/${n}` }),
+  });
+}
+
+/** Judges each PR; one PR's error (a file or page limit) must not stop the rest (Codex, #3543). */
+export async function judgeAll(gh, repo, numbers, sweep = false, judge1 = judgeOne) {
+  const failed = [];
+  for (const n of numbers) {
+    try {
+      await judge1(gh, repo, n, sweep);
+    } catch (e) {
+      failed.push(n);
+      console.error(`::error::codex-clean #${n}: ${e.message}`);
+    }
+  }
+  return failed;
+}
+
+async function main() {
+  const token = process.env.GITHUB_TOKEN;
+  const repo = process.env.GITHUB_REPOSITORY;
+  if (!token || !repo) { console.error('::error::codex-clean needs GITHUB_TOKEN and GITHUB_REPOSITORY'); process.exit(1); }
+  const gh = client(token);
+  const name = process.env.GITHUB_EVENT_NAME || '';
+  let ev = null;
+  try { ev = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8')); } catch { /* manual */ }
+  let numbers = prsForEvent(name, ev, repo);
+  if (process.env.CODEX_PR) numbers = [Number(process.env.CODEX_PR)];
+  // A bot PR's branch (.github/actions/dispatch-ci-checks dispatches this on main with
+  // the branch), or a workflow_run whose PR list GitHub left empty.
+  const branch = process.env.CODEX_BRANCH || (name === 'workflow_run' && ev && ev.workflow_run && ev.workflow_run.head_branch);
+  if (!numbers.length && branch && branch !== 'main') {
+    const [owner] = repo.split('/');
+    const prs = await gh.rest(`/repos/${repo}/pulls?state=open&head=${owner}:${encodeURIComponent(branch)}`);
+    numbers = prs.map((p) => p.number);
+  }
+  // On the timer, every open PR: a resolved review thread starts no event.
+  const sweep = name === 'schedule' && !numbers.length;
+  if (sweep) numbers = (await gh.all(`/repos/${repo}/pulls?state=open`, 5)).map((p) => p.number);
+  if (!numbers.length) { console.log('codex-clean: no open PR for this event.'); return; }
+  const failed = await judgeAll(gh, repo, numbers, sweep);
+  if (failed.length) throw new Error(`could not judge ${failed.map((n) => `#${n}`).join(', ')}`);
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  main().catch((e) => { console.error(`::error::codex-clean: ${e.message}`); process.exit(1); });
+}

@@ -589,26 +589,22 @@ def affordability_by_industry(
 # Full PITI ownership affordability model
 # ---------------------------------------------------------------------------
 
-# Colorado county-level property tax rates (effective rate as decimal).
-# Source: Colorado Division of Property Taxation annual report (approximate FY2024 rates).
-# Review and update these annually when the Division publishes new certified levies:
-#   https://cdola.colorado.gov/property-taxation
-# Keys are 5-digit FIPS codes; fallback to CO_PROPERTY_TAX_DEFAULT if missing.
-CO_PROPERTY_TAX_DEFAULT = 0.0065  # 0.65% statewide average
+# Colorado county property tax rates (effective rate as a decimal): ACS 2020-2024 median real
+# estate taxes paid / median value, from data/hna/county-owner-costs.json (built by
+# scripts/hna/build_owner_costs.py; drift review 27 Dec 2026). The default is the state row.
+def _load_owner_costs():
+    import json as _json
+    import os as _os
+    p = _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))),
+                      "data", "hna", "county-owner-costs.json")
+    with open(p, encoding="utf-8") as f:
+        return _json.load(f)
 
+
+_OWNER_COSTS = _load_owner_costs()
+CO_PROPERTY_TAX_DEFAULT = _OWNER_COSTS["state"]["property_tax_rate"]
 _COUNTY_TAX_RATES: dict[str, float] = {
-    "08001": 0.0059,  # Adams
-    "08005": 0.0055,  # Arapahoe
-    "08013": 0.0047,  # Boulder
-    "08014": 0.0052,  # Broomfield
-    "08031": 0.0054,  # Denver
-    "08035": 0.0052,  # Douglas
-    "08041": 0.0063,  # El Paso
-    "08059": 0.0048,  # Jefferson
-    "08069": 0.0060,  # Larimer
-    "08077": 0.0064,  # Mesa
-    "08101": 0.0067,  # Pueblo
-    "08123": 0.0058,  # Weld
+    fips: row["property_tax_rate"] for fips, row in _OWNER_COSTS["counties"].items()
 }
 
 
@@ -655,7 +651,7 @@ def compute_ownership_affordability(
     down_payment_pct: float = 0.20,
     interest_rate: float = 0.065,
     county_fips: str | None = None,
-    insurance_rate: float = 0.0085,
+    insurance_rate: float | None = None,
     hoa_monthly: float = 0.0,
     max_dti_ratio: float = 0.43,
 ) -> dict[str, Any]:
@@ -675,7 +671,8 @@ def compute_ownership_affordability(
         5-digit FIPS code used for county-specific property tax lookup.
         Falls back to Colorado statewide average when None or unknown.
     insurance_rate : float
-        Annual homeowner insurance as a fraction of home value (default 0.85%).
+        Annual homeowner insurance as a fraction of home value (default: the county's measured
+        rate from data/hna/county-owner-costs.json, else the state's).
     hoa_monthly : float
         Monthly HOA fee in dollars (default 0).
     max_dti_ratio : float
@@ -698,6 +695,8 @@ def compute_ownership_affordability(
         raise ValueError("median_income must be non-negative")
 
     tax_rate = _COUNTY_TAX_RATES.get(county_fips or "", CO_PROPERTY_TAX_DEFAULT)
+    if insurance_rate is None:
+        insurance_rate = _OWNER_COSTS["counties"].get(county_fips or "", _OWNER_COSTS["state"])["insurance_rate"]
     monthly_tax = (median_price * tax_rate) / 12.0
     monthly_insurance = (median_price * insurance_rate) / 12.0
 

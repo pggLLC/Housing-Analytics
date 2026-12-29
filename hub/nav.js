@@ -20,7 +20,7 @@
         { placed: true, placePage: true, label: 'Housing needs', lab: '#/place/0828745', desc: 'Need by income level. Summary free; chapters for members.', also: [
           { label: 'Pick a place', lab: '#/places', desc: 'Find any Colorado town, county or CDP.' },
           { label: 'Free report', lab: '#/report', desc: 'A printable needs and market summary for any place.' },
-          { label: 'Scenarios', lab: '#/places/scenario', desc: 'Change the state forecast and see the homes needed.' },
+          { label: 'Growth scenarios', lab: '#/places/scenario', desc: 'Change the state forecast and see the homes needed.' },
           { label: 'Walking and biking', lab: '#/places/walk-bike', desc: 'How many homes can walk or bike to groceries, schools, care and jobs.' }] },
         { label: 'Prop 123 and housing plan', lab: '#/places/plan', desc: 'State deadlines, what is on record, and next moves.' },
         { label: 'What towns can do', lab: '#/places/attract-housing', desc: 'Local tools to get homes built, most useful first.', also: [
@@ -45,14 +45,18 @@
       { title: 'Rentals', about: 'Tax credit and other rental homes: market and deal.', items: [
         { placed: true, label: 'Rental market check', lab: '#/market', desc: 'Renters, rents and the share a project needs.' },
         { placed: true, members: true, label: 'Full market study', path: 'deal-market-analysis.html', desc: 'The full rental market study for one site.' },
-        { placed: true, label: 'Deal calculator', lab: '#/deal-calculator', desc: 'Sources, uses, credits, debt and the gap.' }] },
+        // Named for the kind of deal (paul, 28 Dec 2026, "Rename the calculators"), as the for-sale entry below is.
+        // The path strip above links this and the Quick tax credit estimate under it, so the menu leaves them out (one
+        // home per link, qa/one-home.test.js); middle income has its own entry.
+        { placed: true, label: 'Tax credit deal calculator', path: 'deal-calculator.html', desc: 'Sources, uses, credits, debt and the gap.' },
+        { placed: true, label: 'Middle-income deal calculator', path: 'deal-calculator.html?kind=mid', desc: 'The full calculator with its middle-income tax credit section open.' }] },
       { title: 'Homes for sale', about: 'Deed-restricted, land trust and shared-equity homes.', items: [
         { placed: true, label: 'Buyer market check', lab: '#/for-sale', desc: 'Free: who can buy here, recent sales and resale rules.', also: [
           { members: true, label: 'Full for-sale market study', path: 'for-sale-market-study.html', desc: 'The full study for one project: buyer demand, capture and resale.' }] },
         { label: 'For-sale deal calculator', path: 'for-sale-calculator.html', desc: 'What buyers can pay, cost per home, and the gap.', also: [
           { label: 'Quick for-sale estimate', lab: '#/sale-deal', desc: 'A first look at the gap per home, with a link to the full calculator.' }] }] },
       { title: 'Find a site', about: 'Where to build: towns, land and workers.', items: [
-        { label: 'Find a site', lab: '#/opportunities', desc: 'Every site-finding tool and record set on one page.' },
+        { label: 'Opportunities', lab: '#/opportunities', desc: 'Every site-finding tool and record set on one page.' },
         // The free finder first; the members' scored finder is its Ranked view (UX review, paul 6 Dec 2026).
         { label: 'Opportunity finder', lab: '#/finder', desc: 'Every town on the facts for 4% and 9% deals. Free.', also: [
           { members: true, label: 'Ranked view', path: 'lihtc-opportunity-finder.html', desc: 'One weighted score per town, with weights you set.' }] },
@@ -119,7 +123,7 @@
     { step: 0, label: 'Pick a place', lab: '#/places', desc: 'A town or county.', sub: { label: 'Opportunity finder', lab: '#/finder' } },
     { step: 1, placed: true, placePage: true, label: 'Housing needs', lab: '#/place/0828745', desc: 'Need by income level. Summary free; chapters for members.', sub: { label: 'Growth scenarios', lab: '#/places/scenario', placed: true } },
     { step: 2, placed: true, label: 'Market check', lab: '#/market', desc: 'Renters, rents and the share a project needs.', sub: { label: 'Full market study', path: 'deal-market-analysis.html', members: true, placed: true } },
-    { step: 3, placed: true, label: 'Deal calculator', lab: '#/deal-calculator', desc: 'Sources, uses and the gap.' },
+    { step: 3, placed: true, label: 'Tax credit deal calculator', path: 'deal-calculator.html', desc: 'Sources, uses and the gap.', sub: { label: 'Quick tax credit estimate', lab: '#/deal-calculator', placed: true } },
     { step: 4, placed: true, label: 'Recommendation', lab: '#/recommendation', desc: 'What the steps add up to, and how sure.' }];
   // Members, the fifth menu (paul picked option A, 4 Dec 2026: "Members becomes the fifth top menu"). Signed out it is one
   // link, "Member sign in". Signed in, it opens the member tools in the member menu's five groups, under the member
@@ -151,7 +155,7 @@
       { label: 'Commuters', mem: 'developer-commuters.html', desc: 'Who drives in, out and through a town or county' },
       { label: 'Full market study', mem: 'deal-market-analysis.html', desc: 'Market area, capture, rents and comparables for one site' },
       { label: 'For-sale study', mem: 'for-sale-market-study.html', desc: 'Buyer demand, capture and resale for one project' },
-      { run: 'Deal', label: 'Deal calculator', mem: 'deal-calculator.html', desc: 'Build a deal and save it to your workbook' },
+      { run: 'Deal', label: 'Tax credit deal calculator', mem: 'deal-calculator.html', desc: 'Build a deal and save it to your workbook' },
       { label: 'Investor returns', mem: 'developer-investor-returns.html', desc: 'Credits, depreciation, exit taxes and the investor’s yield' },
       { label: 'State credit price', mem: 'developer-state-credit-price.html', desc: 'What Colorado deals expect per dollar of state credit' },
       { label: 'My partners', mem: 'developer-my-partners.html', desc: 'Your own list of lenders, investors and consultants' }] },
@@ -796,4 +800,20 @@
       (window.requestAnimationFrame || setTimeout)(function () { queued = false; run(document); });
     }).observe(document.body, { childList: true, subtree: true });
   }
+}());
+
+// Back button for the home-screen app (paul, 28 Dec 2026: "when added to home page on iphone there is no back
+// button"). Since iOS 26 every site added to the Home Screen opens as a web app with no Safari bar. The public site's
+// js/app-back.js draws the button in front of the logo; it is loaded only in that mode, so a browser tab never
+// fetches it. The public pages outside the hubs load the same file from js/navigation.js.
+(function () {
+  try {
+    if (!(window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches ||
+      window.matchMedia('(display-mode: fullscreen)').matches)) return;
+  } catch (e) { return; }
+  if (document.querySelector('script[src*="js/app-back.js"]')) return;
+  var s = document.createElement('script');
+  s.src = (window.LAB_VENDOR || '') + 'js/app-back.js';
+  s.defer = true;
+  document.head.appendChild(s);
 }());

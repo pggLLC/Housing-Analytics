@@ -29,6 +29,7 @@ const mime = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/jav
 // A page still working: a loading line, or Land value's own "Looking up sales near the site…".
 const BUSY = /Loading|Looking up/;
 const MISS = /has this address\. Rural and county roads|did not answer|address lookup is not available/;
+// The step bar's phone menu (data-sp-tenure-pick, lab #705) is a select in main too: the page's own picker is the one meant.
 const CASES = [
   ['home', 'index.html', [['pick', '#home-place', 'Bayfield']], /Bayfield[\s\S]*renter households/],
   ['home', 'index.html', [['pick', '#home-place', 'Mineral County']], /Mineral County[\s\S]*renter households/],
@@ -47,7 +48,7 @@ const CASES = [
   ['walk-bike', 'places-hub.html#/places/walk-bike', [['fill', '#wb-q', '448 E 1st St, Salida, CO'], ['click', 'Show']], /Around this address, \d+% of homes/, true],
   ['plan', 'places-hub.html#/places/plan', [['pick', '#plan-pick-q', 'Salida']], /Housing plan: Salida/],
   ['plan', 'places-hub.html#/places/plan', [['pick', '#plan-pick-q', 'Hinsdale County']], /Housing plan: Hinsdale County/],
-  ['attract', 'places-hub.html#/places/attract-housing', [['select', 'main select', 'San Juan County']], /DOLA/],
+  ['attract', 'places-hub.html#/places/attract-housing', [['select', 'main select:not([data-sp-tenure-pick])', 'San Juan County']], /DOLA/],
   ['incentives', 'places-hub.html#/places/incentives', [['fill', '#incentives-q', 'Fruita']], /1 of [\d,]+ jurisdictions/],
   ['finder', 'opportunities-hub.html#/finder', [['fill', '#finder-q', 'Hinsdale County']], /Lake City/],
   ['market', 'deal-hub.html#/market', [['fill', '#mk-site-q', 'Bayfield'], ['click', 'Check']], /Rental market check: Bayfield/],
@@ -55,12 +56,12 @@ const CASES = [
   ['market', 'deal-hub.html#/market', [['fill', '#mk-site-q', '317 Henson St, Lake City, CO'], ['click', 'Check']], /Rental market check: 317 Henson St[\s\S]*Capture rate/, true],
   ['market', 'deal-hub.html#/market', [['fill', '#mk-site-q', 'K 1/2 Rd, Fruita, CO'], ['click', 'Check']], /Rental market check: K 1\/2/, true, /I 1\/2 Road/],
   ['market', 'deal-hub.html#/market', [['fill', '#mk-site-q', 'County Road 501, Bayfield, CO'], ['click', 'Check']], /Rental market check: County Road 501/, true],
-  ['deal-calc', 'deal-hub.html#/deal-calculator', [['select', 'main select', 'Hinsdale County']], /Working on: Hinsdale County/],
+  ['deal-calc', 'deal-hub.html#/deal-calculator', [['select', 'main select:not([data-sp-tenure-pick])', 'Hinsdale County']], /Working on: Hinsdale County/],
   ['recommendation', 'deal-hub.html#/recommendation', [['pick', '#recommendation-q', 'Bayfield']], /Recommendation: Bayfield[\s\S]*(homes for every 100|homes short for renters up to \d+% AMI[\s\S]*per 100)/], // the strip's title gives HUD's and Census's counts since lab #620
   ['recommendation', 'deal-hub.html#/recommendation', [['pick', '#recommendation-q', 'Mineral County']], /Recommendation: Mineral County/],
   ['for-sale', 'deal-hub.html#/for-sale', [['pick', '#for-sale-q', 'Salida']], /Buyer market check: Salida/],
   ['for-sale', 'deal-hub.html#/for-sale', [['pick', '#for-sale-q', 'San Juan County']], /Buyer market check: San Juan County/],
-  ['sale-deal', 'deal-hub.html#/sale-deal', [['select', 'main select', 'Mineral County']], /Price a buyer at 80% can pay\s*\$[\d,]+/],
+  ['sale-deal', 'deal-hub.html#/sale-deal', [['select', 'main select:not([data-sp-tenure-pick])', 'Mineral County']], /Price a buyer at 80% can pay\s*\$[\d,]+/],
   ['land-value', 'opportunities-hub.html#/opportunity/land-value', [['fill', 'main input[type=text]', '325 E Aspen Ave, Fruita, CO'], ['fill', 'main input[type=number]', '3'], ['click', 'Find sales near this site']], /vacant-land sales within [\d.]+ miles|sold for a middle of \$[\d,]+ an acre/, true],
   // Find pressed before the acres: the status under the button must say the acres are missing, not stay blank.
   ['land-value', 'opportunities-hub.html#/opportunity/land-value', [['fill', 'main input[type=text]', '250 N 5th St, Grand Junction, CO'], ['click', 'Find sales near this site']], null, false, null,
@@ -69,7 +70,7 @@ const CASES = [
       const t = await page.evaluate(() => { const e = document.querySelector('[data-lv-status]'); return e ? e.textContent.trim() : null; });
       return t == null ? 'no status line under Find' : !t ? 'Find without acres leaves the status blank' : /acre/i.test(t) ? '' : 'status does not ask for the acres: ' + t;
     }],
-  ['commuting', 'opportunities-hub.html#/opportunity/commuting', [['select', 'main select', 'Fruita']], /Fruita \(city\): [\d,]+ of its [\d,]+ jobs/],
+  ['commuting', 'opportunities-hub.html#/opportunity/commuting', [['select', 'main select:not([data-sp-tenure-pick])', 'Fruita']], /Fruita \(city\): [\d,]+ of its [\d,]+ jobs/],
   ['ic-summary', 'deal-hub.html#/ic-summary', [['select', '#ic-g', 'Hinsdale County']], /one-page view of Hinsdale County/],
   ['data-map', 'data-hub.html#/data/map', [['fill', '#dm-q', 'Salida'], ['click', 'Find']], /around Salida/],
   ['data-map', 'data-hub.html#/data/map', [['fill', '#dm-q', '1199 Bayfield Pkwy, Bayfield, CO'], ['click', 'Find']], /around 1199 Bayfield/i, true],

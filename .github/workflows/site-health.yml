@@ -1,0 +1,45 @@
+name: Site Health Inbox
+# One issue that lists everything needing a person (self-updating plan, stops 1 and 5;
+# paul 28 Dec 2026, "do the self-updating plan with the fixes"). Rewritten daily, which
+# sends no email; a comment each Monday with the exceptions only, and on the day the
+# live site falls behind main, which emails the assignee. Reads GitHub and the live
+# version.json only. It never dispatches, re-runs or cancels anything.
+#
+# A dispatch from a feature branch prints the report and touches no issue.
+on:
+  schedule:
+    - cron: '43 11 * * *'   # daily 11:43 UTC; lands about 7-8 am MT after GitHub's usual delay. Monday's run (UTC) is the weekly one.
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'daily or weekly (weekly always posts a comment)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+  actions: read
+  issues: write
+  pull-requests: read
+
+concurrency:
+  group: site-health
+  cancel-in-progress: false
+
+jobs:
+  inbox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Write the site health inbox
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          HEALTH_MODE: ${{ inputs.mode }}
+          HEALTH_ASSIGNEE: paulglasow
+          HEALTH_MUTATE: ${{ github.ref == 'refs/heads/main' && 'true' || 'false' }}
+        run: node scripts/monitoring/site-health.mjs

@@ -85,12 +85,12 @@
     // own defaults are the same, so a draft saved before these existed gives the same split.
   var WF_INPUTS = [
     { id: 'dc-wf-lp-equity', group: 'waterfall', label: 'Investor equity paid in ($)', value: '', step: '50000', min: '0', placeholder: 'automatic', note: 'Blank uses what the investor pays for the credits. Enter an amount to model a different buy-in.' },
-    { id: 'dc-wf-pref', group: 'waterfall', label: 'Investor preferred return (%)', value: '8', step: '0.25', min: '0', max: '15', note: 'Accrues until paid. Set by the partnership agreement.' },
-    { id: 'dc-wf-gp-residual', group: 'waterfall', label: 'Sponsor share of what is left (%)', value: '30', step: '5', min: '0', max: '100', note: 'After every tier above it is paid; the investor gets the rest. Set by the partnership agreement.' },
+    { id: 'dc-wf-pref', group: 'waterfall', label: 'Investor preferred return (%)', value: '8', step: '0.25', min: '0', max: '15', note: 'Used only when the investor exits by a sale. Accrues until paid. Set by the partnership agreement.' },
+    { id: 'dc-wf-gp-residual', group: 'waterfall', label: 'Sponsor share of what is left (%)', value: '90', step: '5', min: '0', max: '100', note: 'Of the value left after the loans and the deferred fee; the investor gets the rest. Agreements typically give the sponsor 80 to 90% (Tax Credit Advisor, 10 Jul 2024). Set by the partnership agreement.' },
     { id: 'dc-wf-catchup', group: 'waterfall', label: 'Sponsor catch-up', options: [['none', 'No catch-up'], ['full', 'Full catch-up']], value: 'none', note: 'Most tax credit deals skip it, because the investor\u2019s return is the credits, not cash.' },
-    { id: 'dc-wf-lp-ops-share', group: 'waterfall', label: 'Investor share of yearly cash (%)', value: '99.99', step: '0.01', min: '0', max: '100', note: 'Cash left after loan payments and the deferred fee. Set by the partnership agreement.' },
-    { id: 'dc-wf-exit', group: 'waterfall', label: 'How the investor exits', options: [['sale', 'Sale, split by the waterfall'], ['buyout', 'Sponsor buys the investor out']], value: 'sale' },
-    { id: 'dc-wf-buyout', group: 'waterfall', label: 'Buyout price paid to the investor ($)', value: '', step: '1000', min: '0', placeholder: 'needed for a buyout', note: 'Under a \u00a742(i)(7) right of first refusal the property price can be as low as the debt plus the investor\u2019s exit taxes. Use the price your agreement sets.' }
+    { id: 'dc-wf-lp-ops-share', group: 'waterfall', label: 'Investor share of yearly cash (%)', value: '10', step: '0.01', min: '0', max: '100', note: 'Cash left after loan payments and the deferred fee. The investor owns 99.99% for the credits, but agreements typically give the sponsor 80 to 90% of the cash (Tax Credit Advisor, 10 Jul 2024). Enter 99.99 to split by ownership. Set by the partnership agreement.' },
+    { id: 'dc-wf-exit', group: 'waterfall', label: 'How the investor exits', options: [['buyout', 'Sponsor buys the investor out'], ['sale', 'Sale, split by the waterfall']], value: 'buyout', note: 'Most investors leave after year 15, once the credits are safe from recapture. A sale pays the investor its capital back and the preferred return first.' },
+    { id: 'dc-wf-buyout', group: 'waterfall', label: 'Buyout price paid to the investor ($)', value: '', step: '1000', min: '0', placeholder: 'automatic', note: 'Blank uses the investor\u2019s share of the value left (100% minus the sponsor\u2019s share above). Under a \u00a742(i)(7) right of first refusal the property price can be as low as the debt plus the investor\u2019s exit taxes. Use the price your agreement sets.' }
   ];
 
   // Every control on the screen: the deal inputs, then the partnership terms (checked in qa/financials-3l.test.js).
@@ -204,7 +204,7 @@
     { id: 'dc-state-standard-annual', group: 'state', label: 'Round Two only: paired standard state credit, annual ($)', value: '', step: '1000', min: '0', placeholder: 'none' },
     // Paul's decision (1 November 2026): $0.72 stays an explicit, editable COHO starting assumption here.
     { id: 'dc-state-price', group: 'state', label: 'Price per $1 of state credit', value: '0.72', step: '0.01', min: '0', max: '1.5',
-      note: 'Starts at $0.72, COHO\u2019s own starting assumption from Colorado tax credit applications. No public source prices the Colorado state credit; replace it with a syndicator\u2019s quote. The full Deal Calculator starts blank.' },
+      note: 'Starts at $0.72, COHO\u2019s own starting assumption from Colorado tax credit applications. No public source prices the Colorado state credit; replace it with a syndicator\u2019s quote. The full deal calculator starts blank.' },
     { id: 'dc-state-fees', group: 'state', label: 'State credit investor fees, total ($)', value: '', step: '1000', min: '0', placeholder: 'none' },
     { id: 'dc-state-awarded', group: 'state', type: CHECK, label: 'CHFA has awarded this state credit (a proposed amount does not count: CHFA sizes it with a three-test calculation this calculator does not model)', value: '' },
     { id: 'dc-state-qb-increase', group: 'state', type: CHECK, label: 'CHFA approved a state credit above 30% of qualified basis. Without it, the six-year state credit is held to 30% of qualified basis (2027-2028 QAP 3.P.1).', value: '' },
@@ -213,7 +213,7 @@
     { id: 'dc-state-payin-stabilization', group: 'state-payin', label: 'At stabilization', value: '', step: '1', min: '0', max: '100', placeholder: '\u2014' },
     { id: 'dc-add-kind', group: 'added', label: 'Added credit', value: '', options: [['', 'None'], ['tz', 'Colorado Transit Zone credit (HB26-1065)'],
       ['designation', 'Another location- or designation-based credit'], ['other', 'Another credit, not tied to location']],
-      note: 'The Transit Zone credit counts only when the full market study places the site inside a zone on OEDIT\u2019s map, as on the full Deal Calculator; this page has no map test, so it stays uncounted here.' },
+      note: 'The Transit Zone credit counts only when the full market study places the site inside a zone on OEDIT\u2019s map, as on the full deal calculator; this page has no map test, so it stays uncounted here.' },
     { id: 'dc-add-evidence', group: 'added', type: 'text', label: 'Eligibility evidence (the designation, map or letter showing the site qualifies)', value: '', placeholder: 'not entered' },
     { id: 'dc-add-annual', group: 'added', label: 'Annual credit ($)', value: '', step: '1000', min: '1', placeholder: 'none' },
     { id: 'dc-add-years', group: 'added', label: 'Years claimed', value: '', step: '1', min: '1', placeholder: 'not entered' },
@@ -234,7 +234,7 @@
   // ranges. Rent burden stays at 30%: the live page disables it for published CHFA rents, which a saved schedule uses.
   var NOI_INPUTS = [
     { id: 'dc-auto-noi', group: 'noi', label: 'Net operating income', options: [['yes', 'Compute from the rents and the operating budget'], ['no', 'Enter it myself']], value: 'yes',
-      note: 'The full Deal Calculator computes it by default. An entered figure replaces the rents, vacancy and budget in every result, so its breakdown is not shown.' },
+      note: 'The full deal calculator computes it by default. An entered figure replaces the rents, vacancy and budget in every result, so its breakdown is not shown.' },
     { id: 'dc-noi', group: 'noi', label: 'Net operating income you entered ($ a year)', value: '0', step: '1000', min: '0', note: 'Used only when you enter it yourself.' }
   ];
   var CONST_INPUTS = [
@@ -254,11 +254,11 @@
   }
   var CHECKBOX_IDS = INPUTS.concat(CREDIT_INPUTS).filter(function (i) { return i.type === CHECK; }).map(function (i) { return i.id; });
   // The live page's soft-funding programs (Soft Funding Stack). Retired labels stay so saved deals load; never offered new.
-  var SOFT_PROGRAMS = [['chfa_htf', 'CHFA HTF (retired label; use CHFA HOF or CMF)', true], ['prop123', 'Prop 123'], ['local_pha', 'Local PHA / Housing Trust'],
-    ['chfa_cmf', 'CHFA Capital Magnet Fund'], ['dola_htf', 'DOLA HTF (retired label; use DOH HDG or HDLF)', true], ['home', 'HOME'], ['cdbg', 'CDBG'], ['nhtf', 'NHTF'],
+  var SOFT_PROGRAMS = [['chfa_htf', 'CHFA HTF (retired label; use CHFA HOF or CMF)', true], ['prop123', 'Prop 123'], ['doh_hdg', 'DOH gap award or Housing Development Grant'], ['local_pha', 'Local PHA / Housing Trust'],
+    ['chfa_cmf', 'CHFA Capital Magnet Fund'], ['chfa_hof', 'CHFA Housing Opportunity Fund'], ['dola_htf', 'DOLA HTF (retired label; use DOH HDG or HDLF)', true], ['home', 'HOME'], ['cdbg', 'CDBG'], ['nhtf', 'NHTF'],
     ['impact_fee_loan', 'Impact Fee Loan / Waiver'], ['sponsor_loan', 'Sponsor / Affiliate Loan'], ['historic_tc', 'Historic Tax Credit (cash equiv.)'],
     ['nmtc', 'NMTC (cash equiv.)'], ['seller_carry', 'Seller-carry note'], ['other', 'Other / custom']];
-  var FEDERAL_FUND_DEFAULTS = { home: 'federal', cdbg: 'federal', nhtf: 'federal', chfa_cmf: 'federal', prop123: 'nonfederal' };
+  var FEDERAL_FUND_DEFAULTS = { home: 'federal', cdbg: 'federal', nhtf: 'federal', chfa_cmf: 'federal', prop123: 'nonfederal', doh_hdg: 'nonfederal' };
   var MAX_TRANCHES = 5;
   // Which record in data/policy/soft-funding-status.json each program option reads, as the live page's program
   // reference (F197, SOFT_REFERENCE) maps them. A program with no record has no verified terms.
@@ -268,6 +268,7 @@
   var AMOUNT_SOURCE = {
     home: { text: 'DOH publishes no HOME cap. Each award is sized project by project in a competitive round, based on timing, availability and department priorities. Cities and counties that get HOME directly from HUD award their own, so ask them first.', url: DOH_RESOURCES, label: 'Colorado Division of Housing funding resources', checked: '2026-11-01' },
     nhtf: { text: 'DOH publishes no Housing Trust Fund cap. Awards are sized project by project in a DOH round, for units at 30% of area median income or below. Ask DOH for the next round.', url: DOH_RESOURCES, label: 'Colorado Division of Housing funding resources', checked: '2026-11-01' },
+    doh_hdg: { text: 'DOH publishes no Housing Development Grant cap. It is awarded as a grant or a loan, sized project by project with award-specific terms. Ask DOH for the next round.', url: 'https://doh.colorado.gov/housing-development-grant-funds-hdg', label: 'Colorado Division of Housing, Housing Development Grant', checked: '2026-10-26' },
     cdbg: { text: 'No published CDBG cap. Cities and counties that get CDBG directly from HUD award their own; elsewhere, DOH funds projects one at a time when money is available.', url: 'https://doh.colorado.gov/community-development-block-grant-cdbg', label: 'Colorado Division of Housing CDBG', checked: '2026-11-01' },
     nmtc: { text: 'The amount is set by a Community Development Entity that holds an allocation, not by the CDFI Fund. Ask a CDE with a current allocation for a term sheet.', url: 'https://www.cdfifund.gov/programs-training/programs/new-markets-tax-credit', label: 'CDFI Fund, New Markets Tax Credit', checked: '2026-10-26' },
     historic_tc: { text: 'The federal credit is 20 percent of qualified rehabilitation expenditures. Enter its cash value: the credit times the price your investor quotes.', url: 'https://www.law.cornell.edu/uscode/text/26/47', label: '26 U.S.C. 47(a)(2)', checked: '2026-11-01' },
@@ -292,7 +293,7 @@
     if (!how) return '<p data-program-cap data-cap-source="none">No published project cap. Use the funder\u2019s term sheet or award letter for the amount.</p>';
     return '<p data-program-cap data-cap-source="how">' + esc(how.text) + link(how.url, how.label, how.checked) + '</p>';
   }
-  var SOFT_REFERENCE = { chfa_htf: 'CHFA-HTF', prop123: 'PROP123-LIHTC-GAP', chfa_cmf: 'CHFA-CMF', dola_htf: 'DOLA-HTF', home: 'HOME-CO', nhtf: 'NHTF-CO', nmtc: 'NMTC-CO' };
+  var SOFT_REFERENCE = { chfa_htf: 'CHFA-HTF', prop123: 'PROP123-LIHTC-GAP', doh_hdg: 'DOH-HDG', chfa_cmf: 'CHFA-CMF', chfa_hof: 'CHFA-HOF', dola_htf: 'DOLA-HTF', home: 'HOME-CO', nhtf: 'NHTF-CO', nmtc: 'NMTC-CO' };
   var IMPACT_FEE_NOTE = 'C.R.S. 29-20-104.5(5): a local government \"may waive\" an impact fee on low- or moderate-income or affordable employee housing as it defines it — permitted, not required. Subsection (6) allows deferring collection to building permit or certificate of occupancy. Water/sewer taps are often charged by a separate district.';
   // The live page's first row and the row its "Add" button makes.
   function seedTranche() { return { program: 'other', amount: '0', mode: 'loan', loanType: 'amortizing', rate: '3', term: '30', maturity: '30', ioYears: '2', cashflowPayPct: '100', priority: '5', fundSource: '' }; }
@@ -304,8 +305,8 @@
   // a partnership agreement, investor letter, management agreement, construction contract or lender sets. No range is
   // added that a source does not give.
   var KIND_TEXT = {
-    tool: 'Tool default from the full Deal Calculator, for screening. Not a Colorado benchmark.',
-    example: 'Illustration from the full Deal Calculator. Replace it with your own figure.',
+    tool: 'Tool default from the full deal calculator, for screening. Not a Colorado benchmark.',
+    example: 'Illustration from the full deal calculator. Replace it with your own figure.',
     agreement: 'Set by your partnership agreement, investor letter or management agreement.',
     lender: 'Set by your lender\u2019s term sheet or construction contract.'
   };
@@ -611,7 +612,7 @@
   }
 
   // Sources and uses, stress, exit and the year-by-year projection: each is the engine's own result, laid out
-  // the way the live Deal Calculator shows it. Nothing here adds, rounds into, or re-derives a figure.
+  // the way the live Deal calculator shows it. Nothing here adds, rounds into, or re-derives a figure.
   var dash = function (v, f) { return v == null || !isFinite(v) ? '\u2014' : f(v); };
   // The rows of the sources and uses table, from the engine's own result. The table below and the lender
   // download (site/lender-export.js) both read them, so the two never disagree. Each source is
@@ -692,7 +693,7 @@
         return '<tr' + (v.dscr != null && v.dscr < 1 ? ' class="below-one"' : '') + '><th scope="row">' + esc(x[0]) + (x[2] ? '<small class="why">' + esc(x[2]) + '</small>' : '') + '</th>' +
           '<td class="num">' + esc(dash(v.noi, money)) + '</td><td class="num">' + esc(dscr) + '</td><td class="num">' + esc(m) + '</td></tr>';
       }).join('') + '</tbody></table></div>' +
-      '<p class="note">NOI is net operating income. Coverage is NOI over every required loan payment: the first mortgage plus any must-pay soft loan. The loan stays at its sized amount in each case. Below 1.00x the property does not cover its required payments. The full Deal Calculator\u2019s defaults are tool settings for screening, not a lender\u2019s or CHFA\u2019s required cases; change them under Stress case settings.</p></section>';
+      '<p class="note">NOI is net operating income. Coverage is NOI over every required loan payment: the first mortgage plus any must-pay soft loan. The loan stays at its sized amount in each case. Below 1.00x the property does not cover its required payments. The full deal calculator\u2019s defaults are tool settings for screening, not a lender\u2019s or CHFA\u2019s required cases; change them under Stress case settings.</p></section>';
   }
   function exitSummary(r, inputs) {
     var e = r.exit || {};
@@ -749,7 +750,7 @@
           '<td class="num">' + esc(dash(x.dscr, function (v) { return v.toFixed(2) + 'x'; })) + '</td></tr>';
       }).join('') + '</tbody></table></div>' +
       (reasons.length ? '<p class="note">' + esc(reasons.join(' ')) + '</p>' : '') + coverageCheck(r) +
-      '<p class="note">Cash left after the must-pay loans goes to any bridge-loan payment, then the asset management fee, then the deferred developer fee, then cash-flow loans, as on the full Deal Calculator (the order of CHFA\u2019s 2027 Common Application DOH proforma).</p></section>';
+      '<p class="note">Cash left after the must-pay loans goes to any bridge-loan payment, then the asset management fee, then the deferred developer fee, then cash-flow loans, as on the full deal calculator (the order of CHFA\u2019s 2027 Common Application DOH proforma).</p></section>';
   }
 
   // The loan stack the visitor enters: the first mortgage's terms, up to five soft sources, then the bridge loan
@@ -848,9 +849,9 @@
     var tr = d.tranches && d.tranches.length ? d.tranches : [seedTranche()];
     return '<h2>Loans and other sources</h2>' +
       '<h3>First mortgage</h3><p class="note">The rate, amortization and coverage are under Assumptions.</p>' + fieldGrid(d, 'senior') +
-      '<h3>Soft funding</h3><p class="note">Up to five sources below the first mortgage. A loan is paid by the repayment you pick; a grant fills the gap at closing, and a grant with federal money reduces eligible basis (<a href="https://www.law.cornell.edu/uscode/text/26/42">26 U.S.C. 42(d)(5)(A) ↗</a>). The federal-money answer starts at the full Deal Calculator\u2019s default for the program: HOME, CDBG, the National Housing Trust Fund and the Capital Magnet Fund are federal; Prop 123 is state money; any other program is left for you to answer.</p>' +
+      '<h3>Soft funding</h3><p class="note">Up to five sources below the first mortgage. A loan is paid by the repayment you pick; a grant fills the gap at closing, and a grant with federal money reduces eligible basis (<a href="https://www.law.cornell.edu/uscode/text/26/42">26 U.S.C. 42(d)(5)(A) ↗</a>). The federal-money answer starts at the full deal calculator\u2019s default for the program: HOME, CDBG, the National Housing Trust Fund and the Capital Magnet Fund are federal; Prop 123 is state money; any other program is left for you to answer.</p>' +
       '<div class="tranches">' + tr.map(function (t, i) { return trancheRow(t, i, tr.length); }).join('') + '</div>' +
-      (tr.length < MAX_TRANCHES ? '<button type="button" class="button-link secondary" data-action="add-tranche">Add a source</button>' : '<p class="note">Five sources is the most the Deal Calculator takes.</p>') +
+      (tr.length < MAX_TRANCHES ? '<button type="button" class="button-link secondary" data-action="add-tranche">Add a source</button>' : '<p class="note">Five sources is the most the deal calculator takes.</p>') +
       '<h3>Construction loan and tax-exempt bonds</h3><p class="note">Blank until you have a lender\u2019s quote. The bond test, the interest check and the draw schedule under Lender schedules read these.</p>' + fieldGrid(d, 'constr') +
       '<h4>Federal equity pay-in (% of federal equity)</h4><p class="note">From the investor\u2019s letter of intent; the three should add to 100%. The draw schedule needs them.</p>' + fieldGrid(d, 'payin') +
       '<h3>Bridge loan and asset management fee</h3>' + fieldGrid(d, 'bridge') +
@@ -925,10 +926,13 @@
       '</tbody><tfoot><tr><th scope="row">Sale value</th><td class="num">' + esc(money(wf.grossProceeds)) + '</td><td colspan="2">Before the payoffs above, and before selling costs</td></tr></tfoot></table></div>' +
       '<dl class="exit-list" data-role="waterfall"><div><dt>Investor cash received</dt><dd>' + esc(dash(wf.lpTotal, money)) + '</dd></div>' +
       '<div><dt>Investor cash multiple</dt><dd>' + esc(multiple(wf.lpMultiple, 'waterfall.lpMultiple')) + '</dd></div>' +
+      // The cash-only figure stays (nothing lost, Codex P1 on HA #3513); the return with its credits is the member
+      // investor tool's (deep dive stage 1, 28 Dec 2026).
       '<div><dt>Investor cash return a year (credits not counted)</dt><dd>' + esc(rate(wf.lpCashIrr, 'waterfall.lpCashIrr')) + '</dd></div>' +
+      '<div><dt>Investor return with the credits</dt><dd><a href="https://members.cohoanalytics.com/developer-investor-returns.html">Member investor tool</a></dd></div>' +
       '<div><dt>Sponsor cash received</dt><dd>' + esc(dash(wf.gpTotal, money)) + '</dd></div>' +
       '<div><dt>Sponsor\u2019s own return a year on the deferred fee</dt><dd>' + esc(rate(wf.sponsorIrr, 'waterfall.sponsorIrr')) + '</dd></div></dl>' +
-      '<p class="note">The investor\u2019s main return is the tax credits (' + esc(dash(wf.annualCredits, money)) + ' a year for 10 years), not cash. This shows only the cash side.</p>' +
+      '<p class="note">The investor\u2019s main return is the tax credits (' + esc(dash(wf.annualCredits, money)) + ' a year for 10 years), not cash. This shows only the cash side; the member investor tool counts the credits.</p>' +
       (annual ? '<details class="wf-annual"><summary>Year by year: investor and sponsor cash</summary><div class="table-scroll" role="region" aria-label="Year-by-year investor and sponsor cash" tabindex="0"><table><thead><tr><th scope="col">Year</th><th scope="col" class="num">Investor</th><th scope="col" class="num">Sponsor</th><th scope="col" class="num">Investor to date</th><th scope="col" class="num">Sponsor to date</th></tr></thead><tbody>' +
         '<tr><th scope="row">Year 0</th><td class="num">' + esc(money(-wf.lpEquity)) + '</td><td class="num">$0</td><td class="num">' + esc(money(-wf.lpEquity)) + '</td><td class="num">$0</td></tr>' + annual + '</tbody></table></div>' +
         '<p class="note">Yearly cash after loan payments and the deferred fee, split ' + esc(String(+(wf.terms.lpOpsShare * 100).toFixed(2))) + '% investor, ' + esc(String(+((1 - wf.terms.lpOpsShare) * 100).toFixed(2))) + '% sponsor. The sale year adds the waterfall above.</p></details>' : '') +
@@ -956,7 +960,7 @@
       : 'This deal\u2019s sources cover its ' + money(r.tdc) + ' cost';
     // Gemini round 15, pick 1 (paul 11-05): the card's colour matches the news. Under 5% of cost is a small gap.
     var tone = global.LabTpl.gapTone(r.gap, r.tdc);
-    var bar = whole > 0 ? '<div class="stack-bar ans-bar" role="img" aria-label="' + esc((gapKnown ? finding + '. ' : '') + parts.map(function (x) { return x[0] + ' ' + money(x[1]); }).join(', ') + '. Source: the Deal Calculator\u2019s engine.') + '">' +
+    var bar = whole > 0 ? '<div class="stack-bar ans-bar" role="img" aria-label="' + esc((gapKnown ? finding + '. ' : '') + parts.map(function (x) { return x[0] + ' ' + money(x[1]); }).join(', ') + '. Source: the deal calculator\u2019s engine.') + '">' +
       parts.map(function (x) { return '<span class="seg seg-' + x[2] + '" style="width:' + (x[1] / whole * 100).toFixed(2) + '%"></span>'; }).join('') + '</div>' +
       '<ul class="ans-legend">' + parts.map(function (x) { return '<li><i class="seg seg-' + x[2] + '" aria-hidden="true"></i><span>' + esc(x[0]) + '</span><b>' + esc(money(x[1])) + '</b></li>'; }).join('') + '</ul>' : '';
     var rule = data.rules && data.rules.rules && data.rules.rules.min_debt_coverage;
@@ -1097,7 +1101,7 @@
       'dc-stress-dscr-floor': dcrMin > 0 ? { band: [dcrMin, 1.40], text: 'Target: CHFA’s minimum, ' + dcrMin.toFixed(2) + 'x, or higher (source below).' } : null
     };
     return '<section class="fin-section" aria-labelledby="fin-sliders"><h2 id="fin-sliders">Stress sliders</h2>' +
-      '<p class="note">The Deal Calculator’s five stress controls. Move a slider and its line redraws. Each line shows what its setting does to this deal; no loan is resized.</p>' +
+      '<p class="note">The deal calculator’s five stress controls. Move a slider and its line redraws. Each line shows what its setting does to this deal; no loan is resized.</p>' +
       '<div class="stress-sliders">' + STRESS_INPUTS.map(function (i) {
         var raw = d.fields[i.id] === '' || d.fields[i.id] == null ? inputs.fields[i.id] : d.fields[i.id], v = Number(raw);
         return '<div class="stress-slider"><label for="' + i.id + '"><span>' + esc(i.label) + '</span> <output for="' + i.id + '">' + esc(isFinite(v) ? i.fmt(v) : '—') + '</output></label>' +
@@ -1263,7 +1267,7 @@
     return '<div class="field-grid" data-role="rent-regime"><label class="field"><span>Rent limits</span><select name="dc-rent-limit-regime" disabled aria-describedby="rent-regime-why">' +
       RENT_REGIMES.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === 'chfa_lihtc' ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select>' +
       '<small class="note" id="rent-regime-why">Fixed at CHFA LIHTC because the homes and rents come from a saved rent schedule, which the shared engine prices only under CHFA limits. ' +
-      'Rent burden stays at 30%, as on the full Deal Calculator for published CHFA rents. Market-rate homes use the rent and source entered on the schedule. HOME, Prop 123 (with its program and rural resort petition), other AMI formulas and market-rate pricing use the unit grid: <a href="#/convert/' + esc(p.projectId) + '/' + esc(s.scenarioId) + '">copy these homes into the unit grid</a>, or change the rents in <a href="#/homes/' + esc(p.projectId) + '/' + esc(s.scenarioId) + '">Homes and affordability</a>.</small></label></div>';
+      'Rent burden stays at 30%, as on the full deal calculator for published CHFA rents. Market-rate homes use the rent and source entered on the schedule. HOME, Prop 123 (with its program and rural resort petition), other AMI formulas and market-rate pricing use the unit grid: <a href="#/convert/' + esc(p.projectId) + '/' + esc(s.scenarioId) + '">copy these homes into the unit grid</a>, or change the rents in <a href="#/homes/' + esc(p.projectId) + '/' + esc(s.scenarioId) + '">Homes and affordability</a>.</small></label></div>';
   }
 
   // The live page's cost table (costTableHtml): one closed group per DOH category with its subtotal, each line with its
@@ -1309,10 +1313,10 @@
 
   // Member tools on this page (paul, 25 Nov 2026, "approve the member moves", batch B): the six-chapter workspace,
   // the lender schedules and lender download, and the scenario comparison (deal-extras.js). Shell.memberOnly() is
-  // true on the public site only; the lab and the member site show everything. The free Deal Calculator and the
+  // true on the public site only; the lab and the member site show everything. The free Deal calculator and the
   // rest of this page stay open: the same engine, the same figures.
   function gated() { return !!(Shell.memberOnly && Shell.memberOnly()); }
-  var FREE_CALC = { href: '#/deal-calculator', label: 'Open the free Deal Calculator' };
+  var FREE_CALC = { href: '#/deal-calculator', label: 'Open the free Deal calculator' };
   function workspaceCard(p, s) {
     return Shell.memberCard({ title: 'The deal workspace is a member tool', what: 'The same deal in six chapters, with a status for each and a check of how the deal is doing.',
       gets: ['Project, homes, costs, operations, funding and results, one chapter at a time', 'How this deal is doing: the checks that need an answer', 'Lender schedules and a lender download'],
@@ -1375,7 +1379,7 @@
       answerPanel(r, inputs) +
       '<form class="homes" data-action="financials" novalidate>' +
       (G ? stepOpen('fin-step-homes', 'Homes and rents', global.LabCalcGrid.sub(r, G), global.LabCalcGrid.section(p, s, G, inputs, r, data)).replace('<details ', r.units > 0 ? '<details ' : '<details open ') : '') +
-      stepOpen('fin-step-costs', 'Costs', costSub, '<h2>Costs</h2><p class="note">Every line on the full Deal Calculator, in the Colorado Division of Housing\u2019s nine groups. Open a group to enter its lines. A blank line carries no cost; anything not itemized is treated as outside eligible basis, as on the full Deal Calculator. Each line starts at that calculator\u2019s basis choice; change it where your deal differs. A line partly in basis needs its part in basis before the engine will price basis. The developer fee is its own line under Developer fee; the engine tests it against CHFA\u2019s limit.</p>' +
+      stepOpen('fin-step-costs', 'Costs', costSub, '<h2>Costs</h2><p class="note">Every line on the full deal calculator, in the Colorado Division of Housing\u2019s nine groups. Open a group to enter its lines. A blank line carries no cost; anything not itemized is treated as outside eligible basis, as on the full deal calculator. Each line starts at that calculator\u2019s basis choice; change it where your deal differs. A line partly in basis needs its part in basis before the engine will price basis. The developer fee is its own line under Developer fee; the engine tests it against CHFA\u2019s limit.</p>' +
       costGroups + '<div class="actions"><button type="button" class="button-link secondary" data-action="use-cost-total">Make total development cost match the cost lines</button>' +
       '<button type="button" class="button-link secondary" data-action="clear-costs">Clear the cost lines</button></div>' + fieldGrid(d, 'costs') +
       '<h3>Developer fee, building purchase and federal grants</h3><p class="note">These answers set CHFA\u2019s fee limits and what a building purchase and a federal grant do to basis.</p>' + fieldGrid(d, 'devfee') +
@@ -1390,12 +1394,12 @@
       stepOpen('fin-step-budget', 'Operating budget', r.annualOpex != null ? money(r.annualOpex) + ' a year' : '', operatingBudget(d, inputs, r)) +
       stepOpen('fin-step-assumptions', 'Loans, credits and terms', r.interestRate != null ? r.interestRate + '% loan, $' + Number(inputs.fields['dc-equity-price']).toFixed(2) + ' equity' : '',
         '<h2>Assumptions</h2>' + (G ? '' : rentLimitsFixed(p, s)) + rentCapInputs(d, r) + (global.LabCalcTax ? global.LabCalcTax.callout(p, d) : '') + fieldGrid(d, null) + (SITE() ? SITE().area(d, inputs, G) : '') + creditInputs(d) + loanStackInputs(d) + '<h2>Exit and projection</h2>' + fieldGrid(d, 'exit')) +
-      stepOpen('fin-step-stress', 'Stress settings', combinedLabel(inputs.constants), '<h2>Stress case settings</h2><p class="note">How far each stress case moves rent, vacancy and operating cost. The full Deal Calculator\u2019s defaults are tool settings for screening, not a lender\u2019s or CHFA\u2019s required cases. The sliders under Full result test one change at a time.</p>' + fieldGrid(d, 'stressconst') + '<div class="actions"><button type="button" class="button-link secondary" data-action="reset-stress-settings">Reset to the Deal Calculator\u2019s defaults</button></div>') +
+      stepOpen('fin-step-stress', 'Stress settings', combinedLabel(inputs.constants), '<h2>Stress case settings</h2><p class="note">How far each stress case moves rent, vacancy and operating cost. The full deal calculator\u2019s defaults are tool settings for screening, not a lender\u2019s or CHFA\u2019s required cases. The sliders under Full result test one change at a time.</p>' + fieldGrid(d, 'stressconst') + '<div class="actions"><button type="button" class="button-link secondary" data-action="reset-stress-settings">Reset to the deal calculator\u2019s defaults</button></div>') +
       '<h2 id="fin-result">Full result</h2><p class="note jump-links">Jump to <a href="' + esc(location.hash.split('?')[0]) + '" data-jump="fin-sliders">Stress sliders</a> · <a href="' + esc(location.hash.split('?')[0]) + '" data-jump="fin-ls">Lender schedules</a></p>' + resultCards(r, inputs) +
       basisSection(r, inputs.fields) + creditChecks(r) + captureSection(p, s, cm) + (global.LabCalcGrid ? global.LabCalcGrid.tables(r, inputs, G, data) : '') + (global.LabCalcComps ? global.LabCalcComps.render(inputs) : '') +
       mostLikely(d, inputs, r) + sourcesUses(r) + loanTable(r) + (DOH() ? DOH().sections(r, d.fields, inputs.fields, p.jurisdiction && p.jurisdiction.name) : '') + stressTable(r, inputs.constants) + stressSliders(d, inputs, r) + rateGrid(inputs, r) + exitSummary(r, inputs) + projectionTable(r) +
       (gated() ? lenderCard(p, s) : (global.LabLenderExport ? global.LabLenderExport.remember(r, s.name) : '') + (global.LabLenderSchedules ? (Shell.memberMark || String)(global.LabLenderSchedules.render(d, r, fieldGrid)) : '')) + waterfallSection(d, r) + (SITE() ? SITE().concept(d, inputs, r) : '') + (global.LabCalcOutcome ? global.LabCalcOutcome.render(p, d, inputs, r, G) : '') +
-      '<p class="note">Calculated by the COHO Deal Calculator. CHFA ' + esc(data.chfa.meta.fiscal_year) + ' rent table effective ' + esc(data.chfa.meta.effective_date) + '; HUD ' + esc(data.hud.meta && data.hud.meta.fiscal_year ? 'FY' + data.hud.meta.fiscal_year + ' ' : '') + 'Fair Market Rents; equity pricing Novogradac national average as of ' + esc(data.equity.meta.as_of || '') + '. Screening only, not underwriting.</p>' +
+      '<p class="note">Calculated by the COHO deal calculator. CHFA ' + esc(data.chfa.meta.fiscal_year) + ' rent table effective ' + esc(data.chfa.meta.effective_date) + '; HUD ' + esc(data.hud.meta && data.hud.meta.fiscal_year ? 'FY' + data.hud.meta.fiscal_year + ' ' : '') + 'Fair Market Rents; equity pricing Novogradac national average as of ' + esc(data.equity.meta.as_of || '') + '. Screening only, not underwriting.</p>' +
       '<div class="actions"><button type="submit">Save to ' + esc(s.name) + '</button>' +
       '<a class="button-link secondary" href="#/project/' + esc(p.projectId) + '">Back to the project</a></div></form>' +
       (global.LabDealFile ? global.LabDealFile.panel(p, s) : '') +
@@ -1440,7 +1444,7 @@
         '<div><dt>Other income</dt><dd>' + perYear(sum.otherIncomePerUnitYear) + ' per home a year, added to rent before vacancy</dd></div></dl></div>';
     return '<h2>Operating budget</h2>' + fieldGrid(d, 'noi') +
       (d.fields['dc-auto-noi'] === 'no' ? '<p class="callout">Net operating income is the figure you entered. The rents, vacancy and budget below do not change the results until you switch back to computing it.</p>' : '') +
-      '<p class="note">Dollars per home per year, in the Colorado Division of Housing\u2019s operating pro forma lines, as on the full Deal Calculator. A blank line is nothing budgeted on it; a budget with every line blank is unknown, not $0.</p>' +
+      '<p class="note">Dollars per home per year, in the Colorado Division of Housing\u2019s operating pro forma lines, as on the full deal calculator. A blank line is nothing budgeted on it; a budget with every line blank is unknown, not $0.</p>' +
       (d.opExample ? '<p class="callout">These amounts are an invented example ($5,400 a home a year). They are not a benchmark: replace them with your own budget.</p>' : '') +
       (d.opMoved ? '<p class="callout">This draft was saved with one monthly operating figure. It now sits in \u201cOther expenses, Other\u201d at 12 times that figure, so its results are unchanged. Spread it across the lines when you can.</p>' : '') +
       '<div class="table-scroll op-table" role="region" aria-label="Operating budget" tabindex="0"><table><thead><tr><th scope="col">Line</th><th scope="col" class="num">$ per home per year</th></tr></thead>' +

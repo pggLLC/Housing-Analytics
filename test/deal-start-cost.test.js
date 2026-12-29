@@ -101,6 +101,82 @@ function ruleBlock(src) {
     assert.ok(!page.errors.length, page.errors.join(' | '));
   });
 
+  await test('the start has no size or building-type step: neither passed the year-by-year test (paul, 28 Dec 2026)', () => {
+    const per = S.startCost(60, '2027', fred).perHome;
+    assert.equal(S.startCost(20, '2027', fred).perHome, per, '20 homes cost the same a home as 60');
+    assert.equal(S.startCost(150, '2027', fred).perHome, per, '150 homes too');
+    assert.equal(S.sizeFactor, undefined, 'no size shape');
+  });
+
+  const working = { 'coho-lab-working': { geoid: '08077', label: 'Mesa County', at: Date.now() } };
+  const scenario = mx => ({ 'coho-market-scenario-v1': Object.assign({ v: 1, g: '08077', u: 24, t: 60, at: Date.now() }, mx ? { mx } : {}) });
+  await test('it opens at the homes and mix set in the Market check for the same place, and the start follows them', async () => {
+    const page = await openPage('', null, { startTdc: null, storage: { local: working, session: scenario({ 30: 4, 40: 0, 50: 8, 60: 12 }) } });
+    await sleep(400);
+    const v = id => page.d.getElementById(id).value;
+    assert.equal(v('dc-units'), '24');
+    assert.deepEqual([30, 40, 50, 60].map(t => v('dc-units-' + t)), ['4', '0', '8', '12']);
+    assert.equal(page.d.getElementById('dc-chk-40').checked, false);
+    assert.equal(v('dc-tdc'), String(S.startCost(24, '2027', fred).total), 'the start is for 24 homes');
+    const note = page.d.getElementById('dc-market-homes');
+    assert.ok(note && /From your Market check: 24 homes \(4 at 30%, 8 at 50%, 12 at 60% AMI\)/.test(note.textContent), note && note.textContent);
+    assert.ok(page.d.getElementById('dq-homes'), 'the quick start renders');
+    assert.equal(note.previousElementSibling && note.previousElementSibling.id, 'dq-homes', 'the note sits in the quick start, under its homes line');
+    note.querySelector('button').click();
+    await sleep(200);
+    assert.equal(v('dc-units'), '60', 'the undo puts the 60-home start back');
+    assert.equal(v('dc-tdc'), String(S.startCost(60, '2027', fred).total));
+    assert.equal(JSON.parse(page.w.sessionStorage.getItem('coho-market-scenario-v1')).undone, true, 'and it does not come back');
+    assert.ok(!page.errors.length, page.errors.join(' | '));
+  });
+
+  await test('editing the homes after the Market check removes its note, so the note never describes other homes', async () => {
+    const page = await openPage('', null, { startTdc: null, storage: { local: working, session: scenario() } });
+    await sleep(400);
+    assert.ok(page.d.getElementById('dc-market-homes'), 'the note shows first');
+    const q = page.d.getElementById('dq-units');
+    q.value = '36'; q.dispatchEvent(new page.w.Event('input', { bubbles: true })); q.dispatchEvent(new page.w.Event('change', { bubbles: true }));
+    await sleep(300);
+    assert.equal(page.d.getElementById('dc-units').value, '36', 'the calculator follows the new homes');
+    assert.equal(page.d.getElementById('dc-market-homes'), null, 'and the Market check note is gone');
+    assert.ok(!page.errors.length, page.errors.join(' | '));
+  });
+
+  await test('the Market check homes are not used for another place, a link, or on the for-sale page', async () => {
+    const other = await openPage('', null, { startTdc: null, storage: { local: working, session: Object.assign(scenario(), { 'coho-market-scenario-v1': { v: 1, g: '08031', u: 24, t: 60 } }) } });
+    await sleep(300);
+    assert.equal(other.d.getElementById('dc-units').value, '60', 'another place');
+    const link = await openPage('#v=1&units=60', null, { startTdc: null, storage: { local: working, session: scenario() } });
+    await sleep(300);
+    assert.equal(link.d.getElementById('dc-units').value, '60', 'a share link');
+    const placed = await openPage('?geoid=08077', null, { startTdc: null, storage: { local: working, session: scenario() } });
+    await sleep(300);
+    assert.equal(placed.d.getElementById('dc-units').value, '24', 'a place-only address is navigation, not a share link (Codex, #3525)');
+    const placedLink = await openPage('?geoid=08077&units=60', null, { startTdc: null, storage: { local: working, session: scenario() } });
+    await sleep(300);
+    assert.equal(placedLink.d.getElementById('dc-units').value, '60', 'a link with a deal setting beside the place keeps its homes');
+    const limits = require('../js/chfa-rent-limits.js'), chfa = require('../data/chfa-income-rent-limits-2026.json');
+    const row = (tier, bedrooms, count) => ({ ami_tier: tier, bedrooms, count, utility_allowance: 150, fees: 10,
+      proposed_gross_rent: limits.maxGrossRent(chfa, '08077', tier, bedrooms).grossRent - 37 });
+    const saved = { county_fips: '08077', total_units: 10, vacancy_rate: 0.04,
+      utility_allowance_basis: { method: 'pha', reference: 'County PHA schedule', effective_date: '2026-01-01', resident_paid: ['heat'], bound_county_fips: '08077' },
+      unit_mix: [row(60, '2BR', 6), row(50, '1BR', 4)] };
+    const sched = await openPage('?geoid=08077', saved, { startTdc: null, storage: { local: working, session: scenario() } });
+    await sleep(500);
+    const sc = sched.d.getElementById('dc-county-select');
+    if (![...sc.options].some((o) => o.value === '08077')) sc.add(new sched.w.Option('08077', '08077'));
+    setField(sched, 'dc-county-select', '08077');
+    await sleep(500);
+    assert.equal(sched.d.getElementById('dc-units').value, '10', 'a saved rent schedule sets the homes');
+    assert.equal(sched.d.getElementById('dc-market-homes'), null, 'and no Market check note describes other homes (Codex, #3525)');
+    const one = await openPage('', null, { startTdc: null, storage: { local: working, session: scenario() } });
+    await sleep(300);
+    assert.equal(one.d.getElementById('dc-units').value, '24', 'one level, 24 homes at 60%');
+    assert.equal(one.d.getElementById('dc-units-30').value, '0');
+    const src = fs.readFileSync(path.join(root, 'js/deal-calculator.js'), 'utf8');
+    assert.match(src, /if \(forSalePage\(\) \|\| deal\.toString\(\)\) return false;/, 'for-sale page and links skip it');
+  });
+
   await test('without the price index it opens at the 2025-26 median, labelled as not grown', async () => {
     const page = await openPage('', null, { startTdc: null, missing: ['fred-data.json'] });
     const tdc = page.d.getElementById('dc-tdc');

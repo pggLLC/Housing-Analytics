@@ -58,8 +58,8 @@
         + '</div><div id="dc-ls-draw-out" role="status" aria-live="polite"></div>'
         + '<h4 style="font-size:var(--small);margin:var(--sp2) 0 .2rem;">What could go wrong at conversion</h4>'
         + '<div style="' + GRID + '">'
-        + field(['dc-conv-rate-bp', 'Permanent rate rise (basis points)', 'If the rate is not locked, a higher rate sizes a smaller loan.', 'number', 'min="0" max="300" step="5"', '50'])
-        + field(['dc-conv-noi-cut', 'Income below plan (%)', 'Lower rents or higher costs at stabilization.', 'number', 'min="0" max="30" step="1"', '5'])
+        + field(['dc-conv-rate-bp', 'Permanent rate rise (basis points)', 'If the rate is not locked, a higher rate sizes a smaller loan. 50 is COHO\'s stress, not a lender rule.', 'number', 'min="0" max="300" step="5"', '50'])
+        + field(['dc-conv-noi-cut', 'Income below plan (%)', 'Lower rents or higher costs at stabilization. 5% is COHO\'s stress, not a lender rule.', 'number', 'min="0" max="30" step="1"', '5'])
         + field(['dc-conv-credit-delivered', 'Credits delivered (%)', 'Below 100% triggers the investor\'s downward adjuster.', 'number', 'min="50" max="100" step="1"', '100'])
         + '</div><div id="dc-ls-conv-out" role="status" aria-live="polite"></div>')
       + section('dc-ls-budget', '15-year operating budget and stress tests', 'Year 1 matches the operating budget above; each line then grows at its own rate. CHFA asks for 1.15x coverage on all amortizing debt in every one of the 15 years.',
@@ -79,8 +79,8 @@
         + field(['dc-after-refi-rate', 'Refinance rate (%)', '', 'number', 'min="0" max="15" step="0.05"', ''])
         + field(['dc-after-refi-term', 'Refinance amortization (years)', '', 'number', 'min="5" max="40" step="1"', '35'])
         + field(['dc-after-refi-dcr', 'Refinance coverage (x)', '', 'number', 'min="1" max="2" step="0.05"', '1.15'])
-        + field(['dc-after-refi-cost', 'Refinance costs (% of loan)', '', 'number', 'min="0" max="10" step="0.25"', '2'])
-        + field(['dc-after-land-pct', 'Land share of the price (%)', 'Land earns no acquisition credit.', 'number', 'min="0" max="60" step="1"', '10'])
+        + field(['dc-after-refi-cost', 'Refinance costs (% of loan)', '2% is CHFA\'s 1% origination fee (CHFA rate matrix, June 2026) plus 1% for appraisal, legal and title, COHO\'s estimate.', 'number', 'min="0" max="10" step="0.25"', '2'])
+        + field(['dc-after-land-pct', 'Land share of the price (%)', 'Land earns no acquisition credit. 10% is COHO\'s starting point, not a sourced share: use the appraisal\'s land value.', 'number', 'min="0" max="60" step="1"', '10'])
         + field(['dc-after-rehab-per-home', 'Rehabilitation per home ($)', 'For a resyndication.', 'number', 'min="0" max="400000" step="1000"', ''])
         + field(['dc-after-rehab-rate', 'Rehabilitation credit rate (%)', 'About 4% with bonds.', 'number', 'min="3" max="10" step="0.05"', '4'])
         + field(['dc-after-resyn-price', 'Credit price, resyndication ($ per $1)', '', 'number', 'min="0.5" max="1.2" step="0.01"', ''])

@@ -224,7 +224,7 @@
     var limits = { chfa_lihtc: 'CHFA rent and income limits', home_high: 'HUD High HOME rents', home_low: 'HUD Low HOME rents',
       prop123: 'Prop 123 rent limits', ami_formula: 'a non-CHFA AMI rent formula', market: 'unrestricted market rents' }[rv] ||
       (reg && reg.selectedIndex >= 0 ? reg.options[reg.selectedIndex].text : 'the rent limits chosen below');
-    put(src, 'textContent', 'From the pro forma below, with ' + limits + (county ? ' for ' + county : '') + '. This page works every line of the pro forma, so its credit and loan can differ from the quick estimate on the Deal calculator page. Screening estimate, not underwriting.');
+    put(src, 'textContent', 'From the pro forma below, with ' + limits + (county ? ' for ' + county : '') + '. This page works every line of the pro forma, so its credit and loan can differ from the Quick tax credit estimate. Screening estimate, not underwriting.');
     put(box, 'hidden', false);
   }
 
@@ -458,6 +458,9 @@
     var host = $('dcQuick');
     if (!host || !$('dealCalcMount')) return;
     render(host);
+    // "From your Market check: N homes" (js/deal-calculator.js applyMarketHomes) sits under the homes it set.
+    var marketNote = $('dc-market-homes'), homesLine = $('dq-homes');
+    if (marketNote && homesLine) homesLine.insertAdjacentElement('afterend', marketNote);
     host.addEventListener('change', push);
     host.addEventListener('click', onClick);
     // Homes update as they are typed. The total waits for the reader to finish (change), since scaling

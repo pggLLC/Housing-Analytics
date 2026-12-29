@@ -640,9 +640,12 @@
       if (!t || !t.parts.growth) return null;
       // The second town figure starts from the share the count actually used (projections/places.json shares.blended,
       // ACS 2024 households) and blends it half and half with where county growth landed, 2010-2024 (Codex, HA #3492).
-      var used = rec && rec.shares ? rec.shares.blended : null;
+      // Since 28 Dec 2026 (paul, "Build with 190", then "go") the count itself uses the half-and-half share
+      // (shares.growth_2010_2024 present); the second figure is then the household share alone.
+      var used = rec && rec.shares ? rec.shares.blended : null, inCount = !!(rec && rec.shares && (rec.shares.basis ? rec.shares.basis === 'household_growth_blend' : rec.shares.growth_2010_2024 != null));
       t.townSplit = srec && srec.town_split && srec.town_split.growth_share_2010_2024 != null && used > 0 ?
-        { used: used, growth: srec.town_split.growth_share_2010_2024, blend: 0.5 * used + 0.5 * srec.town_split.growth_share_2010_2024, period: (rec.household_inputs || {}).period || null } : null;
+        { used: used, growth: srec.town_split.growth_share_2010_2024, household: rec.shares.household, inCount: inCount,
+          blend: inCount ? rec.shares.household : 0.5 * used + 0.5 * srec.town_split.growth_share_2010_2024, period: (rec.household_inputs || {}).period || null } : null;
       t.moverArea = mrec ? { pumas: mrec.pumas, county: countyName } : null;
       // The forecast check DOLA asks for (guide p. 45): this place's own 2020-2025 household gain at the same pace.
       var hs = isCounty ? (scr && scr.households ? scr.households : null) : null, hrec = null;
@@ -650,6 +653,9 @@
       else if (!isCounty && !extraFailed(SDO_MUNI)) hrec = ((sm.towns || {})[geoid] || {}).occupiedhousingunits || null;
       var lastEst = hs ? hs.last_estimate_year : 2025;
       t.pace = D.paceCheck(hrec, 2020, lastEst, o.ownerShare);
+      // The town's own pace since the 2010 Census (paul 28 Dec 2026, "Build with 190"): the high end beside the count.
+      var h10 = srec && srec.town_split ? srec.town_split.households_2010 : null;
+      t.pace10 = !isCounty && hrec && h10 > 0 ? D.paceCheck(Object.assign({ 2010: h10 }, hrec), 2010, lastEst, o.ownerShare) : null;
       // This place's own study, where its 10-year figures are on file (data/hna/local-studies.json ten_year_need).
       var own = extraFailed(EXTRA.studies) ? [] : (stf.documents || []).filter(function (d) { return d.ten_year_need && (d.covers || []).indexOf(geoid) !== -1; });
       t.study = own[0] || null;
@@ -807,14 +813,20 @@
       var ts = t.townSplit, blend = !isCounty && ts ? g.total * ts.blend / ts.used : null;
       var rows = [['State forecast, 2026\u20132036 (used)', r10(g.total)]];
       if (g.range) { rows.push(['High end of past forecasts (1.38\u00d7)', r10(g.range.high)]); rows.push(['Low end of past forecasts (0.07\u00d7)', r10(g.range.low)]); }
-      if (blend != null && Math.abs(blend - g.total) >= 10) rows.push(['By where county growth landed since 2010', r10(blend)]);
+      if (blend != null && Math.abs(blend - g.total) >= 10) rows.push([ts.inCount ? 'By today\u2019s household share alone' : 'By where county growth landed since 2010', r10(blend)]);
+      var p10 = t.pace10;
+      if (p10) rows.push([nm + '\u2019s ' + p10.from + '\u2013' + p10.to + ' pace, 10 years', r10(p10.tenYear)]);
       if (pc) rows.push([nm + '\u2019s ' + pc.from + '\u2013' + pc.to + ' pace, 10 years', r10(pc.tenYear)]);
       if (q) { rows.push([nm + '\u2019s study, high, ' + q.from + '\u2013' + q.to, q.high]); rows.push([nm + '\u2019s study, low, ' + q.from + '\u2013' + q.to, q.low]); }
       var answer = 'The 10-year count uses the State Demography Office forecast: ' + num(r10(g.total)) + ' homes for growth.' +
         (g.range ? ' Two in three past 10-year forecasts for Colorado counties landed between ' + num(r10(g.range.low)) + ' and ' + num(r10(g.range.high)) + ' on that scale.' : '') +
+        (p10 ? ' At ' + nm + '\u2019s own pace since ' + p10.from + ' (about ' + num(Math.round(p10.perYear)) + ' households a year) it would be about ' + num(r10(p10.tenYear)) + '.' : '') +
         (pc ? ' At ' + nm + '\u2019s own pace since ' + pc.from + ' (about ' + num(Math.round(pc.perYear)) + ' households a year) it would be about ' + num(r10(pc.tenYear)) + '.' : '');
       var note = (g.range ? 'Range: across 1,177 county trend forecasts launched 1980\u20132015, actual 10-year growth came in at 0.07 to 1.38 times the forecast in two of three cases, more often over than under (COHO backtest, 26 Dec 2026, State Demography Office estimates 1970\u20132025). ' : '') +
-        (blend != null && Math.abs(blend - g.total) >= 10 ? nm + ' holds ' + (ts.used * 100).toFixed(1) + '% of ' + countyName + '\u2019s households (Census ACS 2020\u20132024), the share the count uses, and took ' + (ts.growth * 100).toFixed(1) + '% of its household growth from 2010 to 2024 (Census 2010, State Demography Office 2024). The count gives it county growth by its household share; split half by that and half by where growth landed, it would get the figure shown. Where growth lands follows where homes get built, so the count keeps the household share. ' : '') +
+        (blend != null && Math.abs(blend - g.total) >= 10 ? (ts.inCount
+          ? nm + ' holds ' + (ts.household * 100).toFixed(1) + '% of ' + countyName + '\u2019s households (Census ACS 2020\u20132024) and took ' + (ts.growth * 100).toFixed(1) + '% of its household growth from 2010 to 2024 (Census 2010, State Demography Office 2024). The count gives it county growth half by each, ' + (ts.used * 100).toFixed(1) + '%: tested on 2010\u20132020 and 2020\u20132024, that split beat the household share alone in 5 of 6 county tests (COHO backtest, 26 Dec 2026). By the household share alone it would get the figure shown. '
+          : nm + ' holds ' + (ts.used * 100).toFixed(1) + '% of ' + countyName + '\u2019s households (Census ACS 2020\u20132024), the share the count uses, and took ' + (ts.growth * 100).toFixed(1) + '% of its household growth from 2010 to 2024 (Census 2010, State Demography Office 2024). The count gives it county growth by its household share; split half by that and half by where growth landed, it would get the figure shown. Where growth lands follows where homes get built, so the count keeps the household share. ') : '') +
+        (p10 ? 'Pace since ' + p10.from + ': Census ' + p10.from + ' households and the State Demography Office\u2019s ' + p10.to + ' estimate. ' : '') +
         (pc ? 'Pace: State Demography Office household estimates, ' + pc.from + ' and ' + pc.to + ', carried ten years with the same 5% rental and 2% owner room for homes to stand empty. DOLA asks that any other count be set beside the state forecast and the difference explained (guide p. 45). ' : '') +
         (q ? nm + '\u2019s own study' + (d.author ? ' (' + d.author + ', ' + mo(d.date) + (d.dola_approved ? '; approved by DOLA ' + mo(d.dola_approved) : '') + ')' : '') + ' gives its whole count, ' + q.from + '\u2013' + q.to + ', ' + (q.scenarios ? q.scenarios.toLowerCase() : 'two scenarios') + ' (' + q.pages + ').' + (d.vs_coho ? ' ' + d.vs_coho : '') : '');
       var src = [['State Demography Office', LINKS.dola], ['DOLA Housing Needs Assessment Guide, p. 45', DOLA_GUIDE]];
@@ -868,8 +880,10 @@
       // Audit F4 (paul 20 Dec, "fixes now"): each need card says what it counts and what it leaves out.
       // paul 24 Dec 2026 ("Household share + what-if"): the in-commuter what-if leads the card, labelled, never added.
       var wi = whatIfText(t), g = P.growth, rng = rangeText(total, shown.growth || 0, g);
+      var p10 = t.pace10, hi = p10 && !g.decline && p10.tenYear > g.total ? total - (shown.growth || 0) + (isCounty ? Math.round(p10.tenYear) : round10(p10.tenYear)) : null;
       var lead = 'About ' + num(split[0]) + ' rentals and ' + num(split[1]) + ' owner homes.' +
-        (rng ? ' If growth lands as past forecasts have, the total would be about ' + rng.replace(/^.*the total would be about /, '') : '');
+        (rng ? ' If growth lands as past forecasts have, the total would be about ' + rng.replace(/^.*the total would be about /, '') : '') +
+        (hi != null && hi > total ? ' High end, not the count: about ' + num(hi) + ' at ' + placeShort + '\u2019s own pace since ' + p10.from + '.' : '');
       var commute = wi ? commuteLead(t) || wi.split(/(?<=\.) /)[0] : '';
       notes.push(['What it counts', 'Includes growth, today\u2019s shortage, homes that wear out and rent limits that may end; leaves out workers who commute in, and renters already here who pay more than they can afford (the price gap counts them).' +
         (g.decline ? ' Growth adds none: the State Demography Office\u2019s forecast has about ' + needNum(g.decline) + ' fewer homes\u2019 worth of households by ' + TEN_TO + '.' : '') +
@@ -2053,7 +2067,7 @@
     // inputs: the place's CHAS (the town's estimate or the county's), its AMI gap row, and its home value.
     // The live chapter's developer decision chain, as far as it goes on that page: the price context (shown above) and
     // demand by price band, from the same screen (js/hna/hna-ownership-need.js priceBandDemandScreen). The per-home
-    // subsidy gap and resale steps are worked in the Deal Calculator and the for-sale page.
+    // subsidy gap and resale steps are worked in the Deal calculator and the for-sale page.
     function takeFurther(r, src) {
       var rows = (r.priceBandScreen && r.priceBandScreen.rows) || [];
       var NAME = { lte80: '80% AMI or less', '81to100': '81–100% AMI', '101to120': '101–120% AMI' };
@@ -2071,7 +2085,7 @@
         : '<p class="note">No price bands here: there is no four-person AMI to set them.</p>';
       return '<h3>If you are taking this further</h3>' +
         '<p>Renter households who could afford to buy in each price band, against owner homes valued in that band. A buyer pool to test, not buyers ready to purchase.</p>' + table +
-        '<p>Next, for a for-sale project: the per-home subsidy gap is worked in the <a href="' + Pl.LIVE + 'deal-calculator.html?geoid=' + esc(geoid) + '" target="_blank" rel="noopener">Deal Calculator’s for-sale mode ↗</a>, and how deed-restricted resale formulas play out is on <a href="#/for-sale?g=' + esc(geoid) + '">For-sale and ownership</a>.</p>';
+        '<p>Next, for a for-sale project: the per-home subsidy gap is worked in the <a href="' + Pl.LIVE + 'for-sale-calculator.html?geoid=' + esc(geoid) + '" target="_blank" rel="noopener">For-sale deal calculator ↗</a>, and how deed-restricted resale formulas play out is on <a href="#/for-sale?g=' + esc(geoid) + '">For-sale and ownership</a>.</p>';
     }
     function ownershipNeed() {
       var O = global.HNAOwnershipNeed, U = global.HNAUtils;
@@ -3337,8 +3351,8 @@
           if (!(hs.short > 0)) return 'HUD counts no shortfall of rental homes renters can get up to ' + hs.band + '% AMI.' + cbLine;
           return 'Closing the gap takes homes that renters at or below ' + hs.band + '% AMI can get and higher earners cannot take: rentals with rents and incomes held to that level. ' +
             (+hs.band <= 30 ? 'At 30% AMI rents that needs deep subsidy, such as project-based vouchers on top of tax credits.'
-              : +hs.band <= 50 ? 'Tax credit rentals with some homes held at 30 to 50% AMI can reach them, if a site and the funding work; test one in the Deal Calculator.'
-              : 'Tax credit rentals at 60% AMI and below can reach them, if a site and the funding work; test one in the Deal Calculator.') + cbLine;
+              : +hs.band <= 50 ? 'Tax credit rentals with some homes held at 30 to 50% AMI can reach them, if a site and the funding work; test one in the deal calculator.'
+              : 'Tax credit rentals at 60% AMI and below can reach them, if a site and the funding work; test one in the deal calculator.') + cbLine;
         }
         // Lead with where the gap is widest and what kind of homes meet it. The need rank stays in the scorecard.
         var bs = place && place.bands ? place.bands.filter(function (x) { return x.shortfall != null; }) : [];
@@ -3358,7 +3372,7 @@
         var wide = short.reduce(function (a, x) { return x.shortfall > a.shortfall ? x : a; }), top = (own.length ? own : short)[(own.length ? own : short).length - 1], b30 = bs[0];
         var reach = top === bs[bs.length - 1] ? 'at every income up to ' + top.band + '% AMI' : 'up to ' + top.band + '% AMI';
         var fit = +wide.band <= 30 ? ' Closing it takes homes at 30% AMI rents, which need deep subsidy such as project-based vouchers on top of tax credits.'
-          : +wide.band <= 60 ? ' Tax credit rentals with rents set at or below ' + wide.band + '% AMI could help close it, if a site and the funding work; test one in the Deal Calculator.'
+          : +wide.band <= 60 ? ' Tax credit rentals with rents set at or below ' + wide.band + '% AMI could help close it, if a site and the funding work; test one in the deal calculator.'
           : ' That is above the usual 60% AMI tax credit limit, where workforce rentals and ownership fit.';
         return name + ' is short of homes renters can afford ' + reach + '. The gap is widest at or below ' + wide.band + '% AMI: ' + num(wide.households) + (wide.households === 1 ? ' renter household and ' : ' renter households and ') + num(wide.homes) +
           (wide.homes === 1 ? ' home at ' : ' homes at ') + money(wide.rent) + ' a month or less, ' + num(wide.shortfall) + ' short.' + fit +

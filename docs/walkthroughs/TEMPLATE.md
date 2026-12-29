@@ -33,7 +33,7 @@ and any word you did not know.
 
 <what you expected, what you did, where you hesitated>
 
-### 4. Deal calculator — `deal-calculator.html`
+### 4. Tax credit deal calculator — `deal-calculator.html`
 
 <what you expected, what you did, where you hesitated>
 

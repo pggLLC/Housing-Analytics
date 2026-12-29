@@ -14,7 +14,7 @@
         {
           "file": "scripts/hna/build_place_chas.py",
           "function": "aggregate_place",
-          "sha": "26f9dea55efacbc0"
+          "sha": "095d3e0bcf389340"
         },
         {
           "file": "scripts/hna/build_place_chas.py",
@@ -22,7 +22,7 @@
           "sha": "9bfd2c8c74b71722"
         }
       ],
-      "reviewed": "2026-10-14"
+      "reviewed": "2026-12-28"
     },
     {
       "section": "m-anchor",
@@ -44,7 +44,7 @@
           "sha": "a2de6af6b48cca2b"
         }
       ],
-      "reviewed": "2026-12-01"
+      "reviewed": "2026-12-28"
     },
     {
       "section": "m-burden",
@@ -66,7 +66,7 @@
           "sha": "4205d580a2880cee"
         }
       ],
-      "reviewed": "2026-12-01"
+      "reviewed": "2026-12-28"
     },
     {
       "section": "m-affordability",
@@ -119,8 +119,23 @@
         },
         {
           "file": "js/hna/ownership-finance.js",
+          "function": "ownerCostsFor",
+          "sha": "3a6d4ef990029af5"
+        },
+        {
+          "file": "js/hna/ownership-finance.js",
+          "function": "withCountyCosts",
+          "sha": "bbaa375c3e0f85d5"
+        },
+        {
+          "file": "scripts/hna/build_owner_costs.py",
+          "function": "main",
+          "sha": "72fc636ec67f4781"
+        },
+        {
+          "file": "js/hna/ownership-finance.js",
           "function": "resolveInput",
-          "sha": "7a0ac7fd0f18dadd"
+          "sha": "9da379b2f915e0a8"
         },
         {
           "file": "js/hna/ownership-finance.js",
@@ -130,10 +145,10 @@
         {
           "file": "js/hna/ownership-finance.js",
           "region": "affordability-defaults",
-          "sha": "51f95128673246e9"
+          "sha": "fae613bf5c9bd830"
         }
       ],
-      "reviewed": "2026-10-31"
+      "reviewed": "2026-12-29"
     },
     {
       "section": "m-score",
@@ -155,7 +170,7 @@
           "sha": "8e2aa94c65522627"
         }
       ],
-      "reviewed": "2026-11-05"
+      "reviewed": "2026-12-28"
     },
     {
       "section": "m-absence",
@@ -182,7 +197,7 @@
           "sha": "4edd25268415d269"
         }
       ],
-      "reviewed": "2026-10-10"
+      "reviewed": "2026-12-28"
     },
     {
       "section": "m-repro",
@@ -225,7 +240,7 @@
           "sha": "fdf7ca75bc92909b"
         }
       ],
-      "reviewed": "2026-12-16"
+      "reviewed": "2026-12-28"
     },
     {
       "section": "m-alternatives",
@@ -239,7 +254,7 @@
         {
           "file": "scripts/hna/build_place_chas.py",
           "function": "aggregate_place",
-          "sha": "26f9dea55efacbc0"
+          "sha": "095d3e0bcf389340"
         },
         {
           "file": "scripts/hna/build_ranking_index.py",
@@ -282,7 +297,7 @@
           "sha": "e16719c5d9a3048a"
         }
       ],
-      "reviewed": "2026-12-03"
+      "reviewed": "2026-12-28"
     },
     {
       "section": "m-footprint",
@@ -294,7 +309,7 @@
           "sha": "0a74aa53c94b203d"
         }
       ],
-      "reviewed": "2026-11-05"
+      "reviewed": "2026-12-28"
     },
     {
       "section": "m-conventions",
@@ -355,12 +370,17 @@
           "sha": "32dd2982b68fadd5"
         },
         {
+          "file": "hub/home.js",
+          "function": "homeFigures",
+          "sha": "fb6f461c393a8db0"
+        },
+        {
           "file": "scripts/hna/build_place_projections.py",
           "region": "place-share",
           "sha": "49c65c30394d9463"
         }
       ],
-      "reviewed": "2026-12-28"
+      "reviewed": "2026-12-29"
     },
     {
       "section": "m-site-score",
@@ -382,7 +402,7 @@
           "sha": "8ced53f8940216e0"
         }
       ],
-      "reviewed": "2026-12-05"
+      "reviewed": "2026-12-28"
     },
     {
       "section": "m-quick-cost",
@@ -419,6 +439,11 @@
           "sha": "c297051d3f6002ee"
         },
         {
+          "file": "js/deal-calculator.js",
+          "function": "applyMarketHomes",
+          "sha": "db6ffa03712bf837"
+        },
+        {
           "file": "js/deal-cost-basis.js",
           "function": "exampleLines",
           "sha": "bffdc286a9e71d85"
@@ -430,6 +455,11 @@
       "section": "m-quick-fill",
       "title": "Quick estimate gap suggestion (Deal calculator)",
       "sources": [
+        {
+          "file": "hub/deal-quick.js",
+          "function": "ifAwardedCard",
+          "sha": "111e674f0193faa6"
+        },
         {
           "file": "hub/deal-quick.js",
           "function": "fillPlan",
@@ -480,7 +510,7 @@
         {
           "file": "js/deal-calculator.js",
           "function": "renderGapFillers",
-          "sha": "ae7d0306b506a9b8"
+          "sha": "2d6456c91552330f"
         },
         {
           "file": "js/deal-calculator-share.js",
@@ -538,6 +568,12 @@
         }
       ],
       "reviewed": "2026-12-28"
+    },
+    {
+      "section": "m-retired",
+      "title": "Retired and replaced",
+      "no_sources": "Records method changes already specified in their own sections (m-need-demand and the growth scenarios); each row matches an entry of scripts/audit/nothing-lost/retired-methods.json, whose wording paul approves before it goes in.",
+      "sources": []
     }
   ]
 }

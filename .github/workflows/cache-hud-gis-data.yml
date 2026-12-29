@@ -38,6 +38,11 @@ concurrency:
 
 jobs:
   cache-hud-gis:
+    # The deploy key lives in the data-bots environment, which only main can use, so a
+    # branch cannot read it to push past main's checks (docs/OWNER-MANUAL.md).
+    environment:
+      name: ${{ github.ref == 'refs/heads/main' && 'data-bots' || '' }}
+      deployment: false
     runs-on: ubuntu-latest
     # The HUD fetches plus rebuild:derived (~6 minutes measured, #2063).
     timeout-minutes: 40
@@ -48,6 +53,10 @@ jobs:
         with:
           # rebuild:derived runs paper:build, which refuses a shallow clone.
           fetch-depth: 0
+      - name: Push with the data bots' deploy key (when set)
+        uses: ./.github/actions/bot-push-key
+        with:
+          key: ${{ secrets.BOT_DEPLOY_KEY }}
 
       - name: Set up Node.js
         uses: actions/setup-node@v7
@@ -288,6 +297,13 @@ jobs:
         if: steps.fetch_dda.outputs.written == 'true'
         run: node scripts/normalize-dda.js
 
+      - name: Keep a copy of each overlay named for its designation year
+        # The quick estimate reads the list for a deal's credit year
+        # (data/qct-colorado-<year>.json, data/dda-colorado-<year>.json), so a
+        # January switch to the new year's lists keeps last year's for the deals
+        # that use it. Writes only a changed copy and never removes one.
+        run: node scripts/hud/keep-year-copies.js
+
       - name: Build Colorado county boundaries
         run: python scripts/boundaries/build_counties_co.py
 
@@ -334,7 +350,7 @@ jobs:
         run: |
           node scripts/sync-hud-vintage-labels.mjs
           LABEL_FILES=$(node --input-type=module -e "import('./scripts/sync-hud-vintage-labels.mjs').then(m => console.log([...new Set(m.RULES.flatMap(r => r.files))].join(' ')))")
-          scripts/commit-with-derived-chain.sh "chore: update HUD QCT/DDA overlay cache and county boundaries [$(date -u '+%Y-%m-%d')]" -- data/qct-colorado.json data/dda-colorado.json data/co-county-boundaries.json data/boundaries/counties_co.geojson $LABEL_FILES
+          scripts/commit-with-derived-chain.sh "chore: update HUD QCT/DDA overlay cache and county boundaries [$(date -u '+%Y-%m-%d')]" -- data/qct-colorado.json data/dda-colorado.json $(ls data/qct-colorado-20[0-9][0-9].json data/dda-colorado-20[0-9][0-9].json) data/co-county-boundaries.json data/boundaries/counties_co.geojson $LABEL_FILES
 
       - name: Dispatch Pages deploy for this run's commit
         # A workflow-token push does not trigger deploy.yml (#1875).

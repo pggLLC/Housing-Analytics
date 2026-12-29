@@ -501,7 +501,7 @@
       '<details class="counted"><summary>Every quarter as a table</summary>' +
       UI.table('eqq', 'National price per dollar of credit, by quarter', [{ key: 'quarter', label: 'Quarter' }, { key: 'nine', label: '9%', num: true, fmt: cents, tip: 'Average of the quarter’s three monthly 9% figures' }, { key: 'four', label: '4%', num: true, fmt: cents, tip: 'Average of the quarter’s three monthly 4% figures' }], q.slice().reverse(), { noun: 'quarters', placeholder: 'Year or quarter' }) +
       '</details>' + T.source(h.meta.source, h.meta.source_url, 'captured ' + h.meta.captured) +
-      '<p>To see what a different price does to a project, change the equity price in the <a href="#/deal-calculator">Deal Calculator</a>. These figures are context for a project-specific quote.</p></section>' +
+      '<p>To see what a different price does to a project, change the equity price in the <a href="#/deal-calculator">Quick tax credit estimate</a>. These figures are context for a project-specific quote.</p></section>' +
       '<section id="eq-drivers" tabindex="-1"><h2>What moves LIHTC pricing</h2>' +
       (a ? '<p>Monthly 9% and 4% prices set against the interest rates on the Economic Dashboard. Every figure here is worked out from the data files when the page opens.</p>' + findings(a) + driverCharts(a, s.data.fred) +
         '<h3>Each rate compared with pricing</h3>' + rateTable(a) + T.source('Worked out from Novogradac monthly pricing and FRED rate series', FILES_SRC.novo, 'pricing to ' + monthLabel(a.last) + (s.data.fred && s.data.fred.updated ? ', FRED updated ' + String(s.data.fred.updated).slice(0, 10) : '')) +

@@ -24,11 +24,20 @@ concurrency:
 
 jobs:
   fetch-census:
+    # The deploy key lives in the data-bots environment, which only main can use, so a
+    # branch cannot read it to push past main's checks (docs/OWNER-MANUAL.md).
+    environment:
+      name: ${{ github.ref == 'refs/heads/main' && 'data-bots' || '' }}
+      deployment: false
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
       - name: Checkout repo
         uses: actions/checkout@v7
+      - name: Push with the data bots' deploy key (when set)
+        uses: ./.github/actions/bot-push-key
+        with:
+          key: ${{ secrets.BOT_DEPLOY_KEY }}
 
       - name: Build data/census-acs-state.json from Census API (ACS 5-year)
         env:
@@ -160,6 +169,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Feed self-check (self-updating plan, stop 2): fail before committing
+          # when the fetch got nothing (scripts/audit/feed-guard.json).
+          node scripts/audit/feed-guard.mjs -- data/census-acs-state.json
           python3 scripts/rebuild_manifest.py
           git add data/census-acs-state.json data/manifest.json
           if git diff --cached --quiet; then

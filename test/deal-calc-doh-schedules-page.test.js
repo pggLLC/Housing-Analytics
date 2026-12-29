@@ -51,8 +51,26 @@ async function test(name, fn) {
 
   await test('a source\'s activity, status and state flag move its dollars on the table', async () => {
     const p = await openPage('', null, { jurisdiction: fruta });
+    const wrap = () => p.d.querySelectorAll('[data-tranche-id]')[0].querySelector('.dc-tr-p123path-wrap');
+    // Rendered visibility, not only the attribute: an inline display would override [hidden] (Codex on #3534).
+    const shown = () => p.w.getComputedStyle(wrap()).display !== 'none';
+    assert.equal(wrap().hidden, true, 'the Prop 123 route is hidden for another program');
+    assert.equal(shown(), false, 'and not drawn');
     setRow(p, 0, '.dc-tr-prog', 'prop123');
     assert.equal(rowField(p, 0, '.dc-tr-state'), 'yes', 'Prop 123 is a state request by default');
+    // Codex on #3534: the route decides which limits apply; the pilot award is the default.
+    assert.equal(wrap().hidden, false, 'a Prop 123 row asks its route');
+    assert.equal(shown(), true, 'and draws it');
+    assert.equal(rowField(p, 0, '.dc-tr-p123path'), 'pilot', 'the QAP 3.B.9 pilot award by default');
+    setRow(p, 0, '.dc-tr-amount', '2250000');
+    const checks = () => p.w.DealEngine.dealChecks(p.w.__DealCalc.getResult()).items.filter(x => /^p123_/.test(x.id)).length;
+    assert.equal(checks(), 0, 'a pilot award is not held to the open-round limits');
+    setRow(p, 0, '.dc-tr-p123path', 'open_round');
+    assert.equal(checks(), 2, 'the open-round loan gets both limit checks');
+    setRow(p, 0, '.dc-tr-p123path', 'pilot');
+    setRow(p, 0, '.dc-tr-prog', 'chfa_htf');
+    assert.equal(shown(), false, 'switching away hides the route again');
+    setRow(p, 0, '.dc-tr-prog', 'prop123');
     setRow(p, 0, '.dc-tr-amount', '400000');
     assert.equal(cell(p, 'general', 'state'), money(400000), 'unassigned, it pays for the whole project');
     setRow(p, 0, '.dc-tr-activity', 'construction');
@@ -168,7 +186,18 @@ async function test(name, fn) {
     assert.equal(rowField(oldRecipient, 0, '.dc-tr-status'), 'pending');
     assert.equal(rowField(oldRecipient, 0, '.dc-tr-state'), 'no', 'and takes the program default');
     assert.equal(oldRecipient.d.getElementById('dc-asset-mgmt-fee').value, '0');
-    assert.deepEqual(sender.errors.concat(recipient.errors, oldRecipient.errors), []);
+    // The Prop 123 route travels with a Prop 123 row (Codex on #3534); a link from before it opens on the pilot.
+    setRow(sender, 0, '.dc-tr-prog', 'prop123');
+    setRow(sender, 0, '.dc-tr-p123path', 'open_round');
+    const p123 = new URLSearchParams(sender.w.__DealCalcShare.serialize());
+    assert.equal(p123.get('tr').split(':')[16], 'open_round');
+    assert.equal(sender.w.__DealCalcShare.buildSnapshot().tranches[0].pathway, 'open_round');
+    const p123Recipient = await openPage('?' + p123.toString(), null, { jurisdiction: fruta });
+    assert.equal(rowField(p123Recipient, 0, '.dc-tr-p123path'), 'open_round');
+    p123.set('tr', p123.get('tr').split(':').slice(0, 16).join(':'));
+    const p123Old = await openPage('?' + p123.toString(), null, { jurisdiction: fruta });
+    assert.equal(rowField(p123Old, 0, '.dc-tr-p123path'), 'pilot');
+    assert.deepEqual(sender.errors.concat(recipient.errors, oldRecipient.errors, p123Recipient.errors, p123Old.errors), []);
   });
 
   close();

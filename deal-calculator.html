@@ -6,6 +6,10 @@
   <meta name="coho-place-order" content="kept-first">
   <script>/* Light or dark, before the page paints (the site's own key and classes). */
   try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' || s === 'light') document.documentElement.classList.add(s + '-mode'); } catch (e) {}</script>
+  <script>/* A middle-income link (?kind=mid, e.g. the Middle-income rental guide's Next) makes middle income this browser's
+  choice before the step bar draws, so the bar, the title and the open MIHTC section agree (paul, 28 Dec 2026, "Rename
+  the calculators"; applyKindTitle in the calculator script). */
+  try { if (new URLSearchParams(location.search).get('kind') === 'mid') localStorage.setItem('coho:guided-product', 'middle-income-rental'); } catch (e) {}</script>
   <script>/* Rent or own (paul, 4 Dec 2026): rentals and homes for sale are two calculator pages running one script.
   A for-sale address, share link or deal file opened on the rental page goes to the for-sale page, and a rental one
   opened on the for-sale page comes back, with the whole address (every value) kept. */
@@ -28,9 +32,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#096e65" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0fd4cf" media="(prefers-color-scheme: dark)">
-  <title>Deal calculator | COHO Analytics</title>
+  <title>Tax credit deal calculator | COHO Analytics</title>
   <meta name="description" content="LIHTC pro forma and capital stack calculator for Colorado affordable housing development. Model eligible basis, tax credit equity, gap financing, and debt service." />
-  <meta property="og:title" content="Deal calculator | COHO Analytics">
+  <meta property="og:title" content="Tax credit deal calculator | COHO Analytics">
   <meta property="og:description" content="LIHTC pro forma and capital stack tool for Colorado affordable housing development.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/og-image.png">
@@ -227,7 +231,7 @@
        every other step page (deal-market-analysis.html). The step bar above is the page's one strip, so no breadcrumb. -->
   <header class="page-head page-tool page-step ma-page-head has-lead" data-template="tool">
     <p class="page-kind">Tool</p>
-    <h1><span data-dc-mode="rental">Deal calculator</span><span data-dc-mode="ownership" hidden>For-sale ownership feasibility</span></h1>
+    <h1><span data-dc-mode="rental" id="dcRentalTitle">Tax credit deal calculator</span><span data-dc-mode="ownership" hidden>For-sale ownership feasibility</span></h1>
     <!-- Redesign (23 Dec 2026): the answer under the name once a county is set, read from the pro forma's own gap line
          (js/deal-calculator-quick.js fills it). -->
     <div class="page-lead" id="dcLead" hidden><p class="lead-answer" role="heading" aria-level="2" id="dcLeadAnswer"></p><p class="lead-src" id="dcLeadSrc"></p></div>
@@ -557,6 +561,7 @@
               </label>
               <input id="dc-stress-leaseup" type="range" min="6" max="36" step="3" value="12" style="width:100%;">
               <div id="dc-stress-leaseup-impact" style="font-size:.8125rem;color:var(--muted);margin-top:2px;">—</div>
+              <div style="font-size:.8125rem;color:var(--muted);margin-top:2px;">12 months is COHO's stress starting point, not a measured Colorado lease-up pace.</div>
             </div>
             <!-- 5. DSCR floor -->
             <div>
