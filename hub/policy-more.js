@@ -976,7 +976,7 @@
     var key = a.getAttribute('data-flow'), y = global.scrollY;
     history.replaceState(null, '', a.getAttribute('href'));
     Shell.render();
-    var again = Array.prototype.filter.call(document.querySelectorAll('.money-flow a[data-flow="' + (key || '').replace(/"/g, '\\"') + '"]'), function (x) { return x.getClientRects().length; })[0] ||
+    var again = Array.prototype.filter.call(document.querySelectorAll('.money-flow a[data-flow="' + (global.CSS && CSS.escape ? CSS.escape(key || '') : String(key || '').replace(/[\\"]/g, '\\$&')) + '"]'), function (x) { return x.getClientRects().length; })[0] ||
       document.querySelector('.money-flow .flow-pick a, .money-flow a[data-flow]');
     if (again) again.focus({ preventScroll: true });
     global.scrollTo(0, y);
