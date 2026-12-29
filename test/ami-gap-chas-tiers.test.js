@@ -26,14 +26,44 @@ F.forEach((f) => T.forEach((k) => {
   const sum = county.counties.reduce((a, r) => a + r[f][k], 0);
   ok(sum === st[f][k], 'statewide ' + f + ' ' + k + ' = sum of counties (' + st[f][k] + ' vs ' + sum + ')');
 }));
-// Codex on #3552: readers of the CHAS counts say so. The FY four-person rent is labelled as a reference figure
-// (CHAS did not count homes against it), and the export picture and narrative name CHAS and homes vacant for rent.
-const src = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
-const gapJs = src('js/co-ami-gap.js'), exp = src('js/hna/hna-export.js');
-ok(/onChas \? "Reference rent \(FY four-person limit; CHAS counts homes/.test(gapJs), 'CSV rent column is a reference rent on CHAS');
-ok(/amiGapRentHeadNote/.test(gapJs) && /id="amiGapRentHeadNote"/.test(src('colorado-deep-dive.html')), 'table rent header says it is for reference on CHAS');
-ok(/CHAS did not count homes against them/.test(exp) && /homes rented or vacant for rent/.test(exp), 'export picture note names CHAS and vacant-for-rent homes');
-ok((exp.match(/\(Census ACS 2020–2024; HUD FY2026 income limits\)/g) || []).length === 1 && /var gSrc = gChas/.test(exp), 'export narrative source follows the file (CHAS or ACS)');
+// Codex on #3552: readers of the counts say the source the file's meta names. The table's rent header and the CSV's
+// rent column are rendered from the real js/co-ami-gap.js against the committed file, then against the same file with
+// meta.demand_source set to ACS: the CHAS words follow the meta, not the code. (The HNA export picture and narrative
+// get the same check in test/hna-export-matches-screen.test.js.)
+const { JSDOM } = require('jsdom');
+const disclosure = (payload) => {
+  const dom = new JSDOM('<table><thead><tr><th>Rent <span id="amiGapRentHeadNote"></span></th></tr></thead><tbody id="amiGapTableBody"></tbody></table>', { runScripts: 'outside-only' });
+  const w = dom.window;
+  let csv = null;
+  w.Blob = function (parts) { csv = parts.join(''); };
+  w.URL.createObjectURL = () => 'blob:x'; w.URL.revokeObjectURL = () => {};
+  w.HTMLAnchorElement.prototype.click = () => {};
+  w.eval(fs.readFileSync(path.join(ROOT, 'js/co-ami-gap.js'), 'utf8'));
+  const item = payload.counties.find((r) => r.fips === '08077');
+  w.CoAmiGap._renderTable(payload, item);
+  w.CoAmiGap._exportCsv(payload, item, 'Mesa County');
+  return { head: w.document.getElementById('amiGapRentHeadNote').textContent, csvHead: csv.split('\r\n')[0] };
+};
+const onChasFile = county.meta.demand_source === 'chas_renter_by_hamfi';
+ok(onChasFile, 'the committed county file says it is on CHAS (meta.demand_source)');
+const asAcs = JSON.parse(JSON.stringify(county)); asAcs.meta.demand_source = 'acs_b25118_four_person_limit';
+const dc = disclosure(county), da = disclosure(asAcs);
+ok(/CHAS/.test(dc.head) && /reference/.test(dc.head), 'CHAS file: the table rent header says the rent is for reference (' + dc.head + ')');
+ok(/CHAS/.test(dc.csvHead) && /Reference rent/.test(dc.csvHead), 'CHAS file: the CSV rent column says the rent is for reference');
+ok(!/CHAS/.test(da.head) && !/CHAS/.test(da.csvHead), 'ACS file: neither the table nor the CSV names CHAS');
+
+// Codex on #3552: a rerun that loses CHAS for a record it had moved puts back the ACS counts and every figure derived
+// from them (gap, coverage, matched shortfall, no-cash count), the same as before the move (origin of the _acs fields).
+const { execFileSync } = require('child_process');
+const back = JSON.parse(execFileSync('python3', ['-c', [
+  'import json,sys', "sys.path.insert(0,'scripts/hna')", 'import apply_chas_renter_demand as m',
+  "d=json.load(open(m.COUNTY_FILE)); r=[c for c in d['counties'] if c['fips']=='08001'][0]",
+  "m.apply(r,None,'units_minus_households',None); print(json.dumps(r))"].join('\n')], { cwd: ROOT }));
+const acsGap = (k) => back.units_priced_affordable_le_ami_pct_acs[k] - back.households_le_ami_pct_acs[k];
+ok(back.demand_source !== 'chas_renter_by_hamfi' && T.every((k) => back.gap_units_minus_households_le_ami_pct[k] === acsGap(k)),
+  'Adams fallback: the gap is the ACS homes minus ACS households at every tier (30%: ' + back.gap_units_minus_households_le_ami_pct['30'] + ' vs ' + acsGap('30') + ')');
+ok(T.every((k) => back.households_le_ami_pct[k] === back.households_le_ami_pct_acs[k]), 'Adams fallback: households are the ACS counts');
+ok(!('renter_units_no_cash_rent_acs' in back), 'Adams fallback: the ACS no-cash count is put back');
 
 // Sabotage: a falling tier is caught.
 const bad = JSON.parse(JSON.stringify(g)); bad.households_le_ami_pct['100'] = bad.households_le_ami_pct['80'] - 1;

@@ -641,6 +641,7 @@
     });
   }
 
-  window.CoAmiGap = { init };
+  // renderTable and exportCsv are read by test/ami-gap-chas-tiers.test.js against the file's meta (Codex on #3552).
+  window.CoAmiGap = { init, _renderTable: renderTable, _exportCsv: exportCsv };
 
 })();

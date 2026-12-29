@@ -2864,6 +2864,8 @@
   // ---------------------------------------------------------------------------
 
   window.__HNA_buildReportData = buildReportData;
+  // Tests read the AMI gap picture's lead, note and source against the gap file's meta (Codex on #3552).
+  window.__HNA_gapPicture = _gapPicture;
   window.__HNA_neverFallsCensusShort = _neverFallsCensusShort; // pure, for the agreement test
   window.__HNA_amiGapRows = _amiGapRows;
   window.__HNA_readableSheet = _readableSheet; // for the workbook layout test

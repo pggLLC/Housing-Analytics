@@ -99,7 +99,8 @@ def split_within_groups(cum, acs):
 
 def apply(rec, chas, sign, homes=None, not_split=None):
     """sign: 'units_minus_households' (county file) or 'households_minus_units' (place file)."""
-    if rec.get('demand_source') == METHOD:  # already applied: work from the kept ACS counts
+    migrated = rec.get('demand_source') == METHOD
+    if migrated:  # already applied: work from the kept ACS counts
         acs = rec['households_le_ami_pct_acs']
         acs_units = rec['units_priced_affordable_le_ami_pct_acs']
     else:
@@ -111,6 +112,14 @@ def apply(rec, chas, sign, homes=None, not_split=None):
         rec['households_le_ami_pct'] = dict(acs)
         rec['units_priced_affordable_le_ami_pct'] = dict(acs_units)
         rec.pop('tier_source', None)
+        if migrated:
+            # A rerun that loses CHAS for a record it had moved: put back the
+            # ACS no-cash count and recompute every derived field from the
+            # ACS counts, so no CHAS gap, coverage or shortfall stays beside
+            # them (Codex on #3552: Adams County).
+            if 'renter_units_no_cash_rent_acs' in rec:
+                rec['renter_units_no_cash_rent'] = rec.pop('renter_units_no_cash_rent_acs')
+            finish(rec, dict(acs), dict(acs_units), sign, None, method='acs_b25118_four_person_limit')
         rec['demand_source'] = 'acs_b25118_four_person_limit'
         return False
     chas = split_within_groups(chas, acs)
@@ -129,10 +138,10 @@ def apply(rec, chas, sign, homes=None, not_split=None):
     return True
 
 
-def finish(rec, hh, units, sign, not_split=None):
+def finish(rec, hh, units, sign, not_split=None, method=METHOD):
     rec['households_le_ami_pct'] = hh
     rec['units_priced_affordable_le_ami_pct'] = units
-    rec['demand_source'] = METHOD
+    rec['demand_source'] = method
     gap, cov = {}, {}
     for t in AMI_TIERS:
         k = str(t)
