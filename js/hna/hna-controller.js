@@ -3656,6 +3656,13 @@
             projectionMethodNote = ` Place-level projection uses four fifths of a split, half its ACS household share (${(sh.household * 100).toFixed(1)}%) and half its share of county household growth 2010\u20132024 (${(sh.growth_2010_2024 * 100).toFixed(1)}%, Census 2010 and State Demography Office 2024), and one fifth the middle of its recent shares of county change (${(sh.recent * 100).toFixed(1)}%: State Demography Office households 2020\u20132025, Census BPS permits in full-report years, Census LODES workers living there). Its share of county permits, ${(sh.permit * 100).toFixed(1)}% from Census BPS ${sh.permit_window || '2020-2024'}, is shown for comparison.`;
           } else if (builtOut) {
             projectionMethodNote = ` Place-level projection uses its share of county household growth 2010\u20132024 (${(sh.growth_2010_2024 * 100).toFixed(1)}%, Census 2010 and State Demography Office 2024) alone: since 2020 it has added almost none of the county's households or permits, so its household share (${((sh.household || 0) * 100).toFixed(1)}%) would give it growth it is not getting. Its share of county permits, ${(sh.permit * 100).toFixed(1)}% from Census BPS ${sh.permit_window || '2020-2024'}, is shown for comparison and not used.`;
+          }
+          if ((recentBlend || builtOut) && range && range.householdOnly != null) {
+            const half = range.blended / sh.blended * (0.5 * sh.household + 0.5 * sh.growth_2010_2024) * (sh.scale != null ? sh.scale : 1);
+            projectionMethodNote += ` Resident growth: about ${fmtN(range.blended)} homes with this share, ${fmtN(range.householdOnly)} on household share alone${range.permitOnly != null ? `, ${fmtN(range.permitOnly)} on permit share alone` : ''}, ${fmtN(half)} on the half-and-half split used until 29 Dec 2026.`;
+          }
+          if (recentBlend || builtOut) {
+            // the note above already names the split and its comparisons
           } else if (growthBlend) {
             projectionMethodNote = ` Place-level projection uses half its ACS household share (${(sh.household * 100).toFixed(1)}%) and half its share of county household growth 2010\u20132024 (${(sh.growth_2010_2024 * 100).toFixed(1)}%, Census 2010 and State Demography Office 2024). Its share of county permits, ${(sh.permit * 100).toFixed(1)}% from Census BPS ${sh.permit_window || '2020-2024'}, is shown for comparison and not used.`;
             if (range && range.householdOnly != null) {

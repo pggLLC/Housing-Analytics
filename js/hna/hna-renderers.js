@@ -4304,6 +4304,16 @@
       if (allocLabel) {
         if (trace.permitShare != null) rows += row('Census BPS permit share', pct(trace.permitShare, 3), trace.permitWindow + ' permit series.');
         rows += row('Allocation', allocLabel, 'Stored share used: ' + pct(trace.blendedShare, 3) + '.' + scaleNote);
+        // The comparison rows stay with the new bases (Codex on HA #3560, "nothing is lost"), plus the half-and-half
+        // split the count used until 29 Dec 2026.
+        const range = U().placeShareRange ? U().placeShareRange(trace.growthUnits != null ? trace.growthUnits : trace.incrementalUnits,
+          { household: trace.householdShare, permit: trace.permitShare, blended: trace.blendedShare }) : null;
+        if (range) {
+          rows += row('Resident growth on household share alone', num(range.householdOnly), 'Same county growth × ACS household share.');
+          if (range.permitOnly != null) rows += row('Resident growth on permit share alone', num(range.permitOnly), 'Same county growth × BPS permit share.');
+          const halfShare = (0.5 * trace.householdShare + 0.5 * trace.growthShare) * (trace.shareScale != null ? trace.shareScale : 1);
+          rows += row('Resident growth on half household share + half growth share', num(range.blended / trace.blendedShare * halfShare), 'The split the count used until 29 Dec 2026.');
+        }
       } else if (trace.permitShare == null) {
         rows += row('Census BPS permit share', 'not available',
           growthBlend ? 'The place result uses half household share and half growth share.' : 'The place result uses household share.');

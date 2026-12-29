@@ -817,6 +817,10 @@ async function assertRealDataReconciliation() {
   // 2026 four fifths of that plus a fifth of the middle recent share, or growth share alone for a built-out town).
   assert(placeTrace.includes(allocationLabel(mShares.basis)) && placeTrace.includes(p3(mShares.growth_2010_2024)), `Real place trace labels the allocation its basis names (${mShares.basis})`);
   if (mShares.basis === 'household_growth_recent') assert(placeTrace.includes(p3(mShares.recent)), 'Real place trace shows the middle recent share');
+  // The comparison rows stay with every basis (Codex on HA #3560): household alone, permit alone, and the half-and-half
+  // split the count used until 29 Dec 2026.
+  assert(placeTrace.includes('Resident growth on household share alone') && placeTrace.includes('Resident growth on permit share alone'), 'Real place trace keeps the household-only and permit-only comparisons');
+  if (mShares.basis !== 'household_growth_blend') assert(placeTrace.includes('Resident growth on half household share + half growth share'), 'Real place trace shows the retired half-and-half split beside the count');
   assert(!placeTrace.includes('50% ACS household share + 50% BPS permit share'), 'Real place trace does not claim the removed 50/50 blend');
   assert(placeTrace.includes('Stored share used: ' + p3(mShares.blended)), 'Real place trace displays the stored share to three decimals');
 
