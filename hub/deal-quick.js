@@ -1,4 +1,4 @@
-// Quick estimate on the Deal Calculator's front page: county, total development cost, the credit rate and homes
+// Quick estimate on the Deal calculator's front page: county, total development cost, the credit rate and homes
 // by income limit, with no project to set up. It answers the live page's "could this deal pencil?" panel with the
 // public site's own Deal Engine at the pin, fed the way deal-calculator.html feeds it before anyone itemizes:
 // its example cost budget scaled to the total (each line keeps its share), its example operating budget, its
@@ -656,7 +656,7 @@
     var w = global.LabHna && global.LabHna.working ? global.LabHna.working() : null;
     return w && GEO.test(String(w.geoid || '')) ? String(w.geoid) : '';
   }
-  // The full Deal Calculator opens on the estimate typed here, not on its own example (functionality audit F1, 19 Nov
+  // The full deal calculator opens on the estimate typed here, not on its own example (functionality audit F1, 19 Nov
   // 2026: "Next" opened a $20M rental deal whatever was entered, and a for-sale estimate as a 9% rental). The scenario
   // goes in the full calculator's own share-link format, read by its own hydrate (js/deal-calculator-share.js): the
   // fragment "#v=1&...", each box by its id less "dc-", a ticked box as 1 or 0, a radio group under its first member's
@@ -1179,7 +1179,7 @@
       (q.state.on ? card('stateEquity', 'State credit equity', r.stateEquity, why('stateEquity'), 'If CHFA awards it, in credit year ' + esc(String(q.year)) + ', at $' + Number(q.state.price).toFixed(2) + (Number(q.state.price) === STATE_PRICE ? ' (COHO starting assumption)' : '') + '.') : '') +
       card('mortgage', 'First mortgage', r.mortgage, why('mortgage')) +
       (soft > 0 ? card('soft', 'Gap funding', soft) : '') +
-      card('deferredDevFee', 'Deferred developer fee', r.deferredDevFee, why('deferredDevFee'), 'Up to 40% of the fee, as the full Deal Calculator defers.') +
+      card('deferredDevFee', 'Deferred developer fee', r.deferredDevFee, why('deferredDevFee'), 'Up to 40% of the fee, as the full deal calculator defers.') +
       card('gap', 'Funding gap', r.gap, why('gap'), gapExtra) +
       committedGapCard(r, soft) + ifAwardedCard(lastFill);
     // What pays for the project, as shares of the cost.
@@ -1206,7 +1206,7 @@
     // what the estimate is and is not.
     return '<dl class="quick-out" id="quick-result" tabindex="-1" aria-live="polite">' + cards + '</dl>' + fillBox(lastFill) + bar + NEXT_SLOT + DISCLAIMER +
       '<p class="quick-back"><button type="button" class="linklike" data-quick-jump="inputs">↑ Back to the inputs</button></p>' + proForma(r, units) + sourcesUses(r, soft) + assumptionsList(r, units) +
-      (missing ? '<p class="note">An answer the quick estimate does not ask for, such as floor space when some homes are above the credit limits, goes in the <a href="' + esc(fullTool()) + '">full Deal Calculator ↗</a>.</p>' : '');
+      (missing ? '<p class="note">An answer the quick estimate does not ask for, such as floor space when some homes are above the credit limits, goes in the <a href="' + esc(fullTool()) + '">full deal calculator ↗</a>.</p>' : '');
   }
 
   function basicFields(units) {
@@ -1398,9 +1398,9 @@
     var tabs = global.LabDealQuickSale ? global.LabTpl.seg('Kind of deal', [['rental', 'Rental tax credit'], ['sale', 'Homes for sale']].map(function (k) {
       return { label: k[1], attrs: ' data-quick-kind="' + k[0] + '"', current: (sale ? 'sale' : 'rental') === k[0] };
     }), '', 'quick-kind') : '';
-    if (sale) return '<section class="tool-section quick" aria-labelledby="quick-title"><h2 id="quick-title">Quick estimate: homes for sale</h2>' + tabs +
+    if (sale) return '<section class="tool-section quick" aria-labelledby="quick-title"><h2 id="quick-title">Five answers: homes for sale</h2>' + tabs +
       '<p>Can buyers afford what the homes cost to build? Pick a county, a cost, the homes and the buyers’ income. No project needed.</p>' + global.LabDealQuickSale.view() + '</section>';
-    var head = '<section class="tool-section quick" aria-labelledby="quick-title"><h2 id="quick-title">Quick estimate: rental tax credit deal</h2>' + tabs +
+    var head = '<section class="tool-section quick" aria-labelledby="quick-title"><h2 id="quick-title">Five answers: rental tax credit deal</h2>' + tabs +
       '<p>Could a rental tax credit deal pencil? Pick a county, a cost and the homes, then add the boost, state credit and gap funding a deal would use. No project needed.</p>';
     if (failed) return head + '<p class="note" role="status">The data did not load (' + esc(failed) + ').</p></section>';
     if (!data) return head + '<p class="note" role="status">Loading the rent limits and pricing…</p></section>';
@@ -1456,7 +1456,7 @@
         return '<label class="field">' + t + '%<input name="quick:tier:' + t + '" type="number" min="0" step="1" inputmode="numeric" value="' + esc(String(q.tiers[t] || 0)) + '"></label>';
       }).join('') + '</div><p class="note">' + units + ' homes in all.' + (TIERS.every(function (t) { return (q.tiers[t] || 0) === START.tiers[t]; }) ? ' Starting mix, not yours: 15 homes at each of 30, 40, 50 and 60%.' : '') + '</p>' +
       (mk ? '<p class="callout quick-from-market" data-from-market="' + esc(mk.g) + '"><strong>From your market check:</strong> ' + esc(marketWords(mk)) + ', as you set them under Capture rate. <button type="button" class="linklike" data-quick-undo-market="1">Use the starting mix instead</button></p>' : '') +
-      (TIERS.every(function (t) { return (q.tiers[t] || 0) === START.tiers[t]; }) ? '<details class="quick-help" data-quick-fold="tiers-why"' + (folds['tiers-why'] ? ' open' : '') + '><summary>Why this mix?</summary><p>An even example that meets the federal test every tax credit rental must pass: here every home is at 60% of area median income or less, more than the 40% the usual election requires. The 60 homes match the full Deal Calculator’s starting count. Replace the mix with your plan.</p><p class="quick-help-src">Source: <a href="' + IRC + '">26 U.S.C. 42(g)(1)</a>.</p></details>' : '') +
+      (TIERS.every(function (t) { return (q.tiers[t] || 0) === START.tiers[t]; }) ? '<details class="quick-help" data-quick-fold="tiers-why"' + (folds['tiers-why'] ? ' open' : '') + '><summary>Why this mix?</summary><p>An even example that meets the federal test every tax credit rental must pass: here every home is at 60% of area median income or less, more than the 40% the usual election requires. The 60 homes match the full deal calculator’s starting count. Replace the mix with your plan.</p><p class="quick-help-src">Source: <a href="' + IRC + '">26 U.S.C. 42(g)(1)</a>.</p></details>' : '') +
       help('tiers', 'How many homes rent at each income limit, as a percent of the area’s median income. A home at 60% can only go to a household earning 60% or less, and its rent, with utilities, is capped at 30% of that income. Under the usual election at least 40% of the homes must be at 60% or less.',
         '<a href="' + IRC + '">26 U.S.C. 42(g)(1) and 42(g)(2)(A)</a>.') + '</fieldset>' +
       (q.county ? grp('Size, rents and running costs') + basicFields(units) + grp('Fine-tune (optional)', 'quick-grp-opt') + foldedExtras(units) + termsField() : '') + '</form>' +
@@ -1542,7 +1542,7 @@
     Shell.render();
   });
 
-  global.LabDealQuick = { view: view, lead: function () { return kind === 'sale' ? null : lastLead; }, build: build, pilotCap: pilotCap, pilotAward: pilotAward, softCtx: softCtx, tranches: tranches, scaledLines: scaledLines, scaledOpex: scaledOpex, splitHomes: splitHomes, marketMix: marketMix, allowanceFor: allowanceFor, sizeTotals: sizeTotals, permRate: permRate, boostFor: boostFor, designations: designations, stateCap: stateCap, stateGone: stateGone, YEARS: YEARS, softCap: softCap, SOFT: SOFT, TIERS: TIERS, START: START,
+  global.LabDealQuick = { view: view, kind: function () { return kind; }, lead: function () { return kind === 'sale' ? null : lastLead; }, build: build, pilotCap: pilotCap, pilotAward: pilotAward, softCtx: softCtx, tranches: tranches, scaledLines: scaledLines, scaledOpex: scaledOpex, splitHomes: splitHomes, marketMix: marketMix, allowanceFor: allowanceFor, sizeTotals: sizeTotals, permRate: permRate, boostFor: boostFor, designations: designations, stateCap: stateCap, stateGone: stateGone, YEARS: YEARS, softCap: softCap, SOFT: SOFT, TIERS: TIERS, START: START,
     place: pagePlace, fullTool: fullTool, handoff: handoff, rentalParams: rentalParams, saleParams: saleParams, landProblem: landProblem, adopt: adopt,
     kind: function () { return kind; }, committedGapCard: committedGapCard,
     _inputs: function () { return data && q.county ? build(q, data, mods()) : null; },

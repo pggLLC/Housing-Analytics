@@ -17,7 +17,7 @@
     projects: [
       { label: 'Prototype: guided project analysis', href: '../index.html', status: 'lab', note: 'The recovered Version 8 prototype, with sample data. Used as an interaction reference only.' },
       { label: 'Homes and affordability schedule', href: null, status: 'unfinished', note: 'Step 4. Includes the handoff review and manual mix conversion.' },
-      { label: 'Financials on the real Deal Engine', href: '#/projects', status: 'lab', note: 'Open a project, set the homes and rents, then run the Deal Calculator on it.' }
+      { label: 'Financials on the real Deal Engine', href: '#/projects', status: 'lab', note: 'Open a project, set the homes and rents, then run the deal calculator on it.' }
     ],
     // Member pages that live only on the member site (coho-backend gated/), so they are not in
     // route-catalog.json, which lists the public repo's pages. Linked, never copied.
@@ -35,7 +35,7 @@
       { label: 'Where money goes furthest', href: 'https://members.cohoanalytics.com/developer-frontier.html', status: 'members', note: 'Where a 9% deal meets the most need for the least credit requested, with signs of local gap money. An illustration, not an award schedule.' },
       { label: 'Preservation first', href: 'https://members.cohoanalytics.com/developer-preservation-first.html', status: 'members', note: 'Affordable rentals whose HUD contract, USDA restriction or tax credit use period ends soon, with the most homes at risk first.' },
       { label: 'Prop 123 strategy', href: 'https://members.cohoanalytics.com/developer-prop123.html', status: 'members', note: 'How a nonprofit holding land, a developer and the housing authority work together with Prop 123 money: each step, who carries which risk, property tax, and who in each place already holds land-banked land.' },
-      { label: 'Where a deal pencils', href: 'https://members.cohoanalytics.com/developer-deal-pencil.html', status: 'members', note: 'A standard 9% and 4% family deal run through the Deal Calculator\u2019s engine in every Colorado town, with the most a deal can cost per home and still close.' },
+      { label: 'Where a deal pencils', href: 'https://members.cohoanalytics.com/developer-deal-pencil.html', status: 'members', note: 'A standard 9% and 4% family deal run through the deal calculator\u2019s engine in every Colorado town, with the most a deal can cost per home and still close.' },
       { label: 'My partners', href: 'https://members.cohoanalytics.com/developer-my-partners.html', status: 'members', note: 'The firms you work with, shown in the Local players section of every dossier. Only you see them.' },
       // Member tools whose public address now shows a short page with the free alternative (paul, 26 Oct, 30 Oct and
       // 25 Nov). Members open the full tool at the same address on the member site.
@@ -270,7 +270,7 @@
     { kind: 'site-reference', title: 'Site', step: null },
     { kind: 'rent-schedule', title: 'Homes and affordability', step: null },
     { kind: 'financials', title: 'Financials', step: null },
-    { kind: 'quick-estimate', title: 'Deal calculator: quick estimate', step: null }
+    { kind: 'quick-estimate', title: 'Quick tax credit estimate', step: null }
   ];
   var STATE = { 'not attached': 'Not added', attached: 'Added, not reviewed', reviewed: 'Reviewed', stale: 'Out of date' };
 
@@ -438,8 +438,8 @@
   // open the for-sale tools for homes for sale. Before this only the old New project page could set it. An open
   // project's own choice still wins there (step-bar.js product()).
   var RENT_OWN = [
-    ['lihtc-rental', 'Rental homes', 'Tax credit rentals for households earning up to 80% of area median income (AMI).', [['#/market', 'Rental market check'], ['#/deal-calculator', 'Deal Calculator']]],
-    ['middle-income-rental', 'Middle-income rental', 'Rentals for households earning 80% to 120% of area median income (AMI), up to 140% in rural resort counties. The rental market check counts renters only up to 80%.', [['#/middle-income', 'the Middle-income rental guide'], ['deal-calculator.html', 'the full Deal Calculator, which sizes the middle-income credit']]],
+    ['lihtc-rental', 'Rental homes', 'Tax credit rentals for households earning up to 80% of area median income (AMI).', [['#/market', 'Rental market check'], ['deal-calculator.html', 'Tax credit deal calculator']]],
+    ['middle-income-rental', 'Middle-income rental', 'Rentals for households earning 80% to 120% of area median income (AMI), up to 140% in rural resort counties. The rental market check counts renters only up to 80%.', [['#/middle-income', 'the Middle-income rental guide'], ['deal-calculator.html?kind=mid', 'the Middle-income deal calculator']]],
     ['for-sale', 'Homes for sale', 'Deed-restricted, land trust or shared-equity homes.', [['#/for-sale', 'Buyer market check'], ['for-sale-calculator.html', 'For-sale deal calculator']]],
     ['mixed', 'Some of each', 'Rental steps first, with the for-sale tools listed under the step bar.', [['#/market', 'Rental market check'], ['#/for-sale', 'Buyer market check']]]];
   var RENT_OWN_KEY = 'coho:guided-product';

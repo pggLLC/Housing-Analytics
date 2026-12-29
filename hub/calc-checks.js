@@ -1,4 +1,4 @@
-// Calculator move, piece E: the live Deal Calculator's Development Realism Checklists on the Deal hub's
+// Calculator move, piece E: the live Deal calculator's Development Realism Checklists on the Deal hub's
 // Financials page. The three panels the live page shows (public-private partnerships, Colorado-specific
 // factors, project type guidance) are drawn by the live page's own module, js/components/development-realism.js,
 // so every item, note and source link is that file's wording. The module is loaded when Financials opens,

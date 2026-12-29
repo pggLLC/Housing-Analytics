@@ -10,7 +10,7 @@
   var VENDOR = global.LAB_VENDOR;
   var BEDROOMS = ['efficiency', '1BR', '2BR', '3BR', '4BR'];
   var BR_LABEL = { efficiency: 'Studio', '1BR': '1 bedroom', '2BR': '2 bedrooms', '3BR': '3 bedrooms', '4BR': '4 bedrooms' };
-  // The Deal Calculator's manual grid (js/deal-calculator.js DEAL_AMI_BANDS, SPLIT_BR_TYPES, RENT_BEDROOMS).
+  // The Deal calculator's manual grid (js/deal-calculator.js DEAL_AMI_BANDS, SPLIT_BR_TYPES, RENT_BEDROOMS).
   // qa/homes.test.js fails if these drift from the pinned copy.
   var DEAL_AMI_BANDS = [20, 30, 40, 50, 60, 70, 80, 100, 110, 120];
   var RENT_BEDROOMS = { studio: 'efficiency', '1br': '1BR', '2br': '2BR', '3br': '3BR', '4br': '4BR' };
@@ -166,7 +166,7 @@
       (saved ? '<a class="button-link secondary" href="#/handoff/' + esc(p.projectId) + '/' + esc(s.scenarioId) + '">Review handoff to Financials</a>' +
         '<a class="button-link secondary" href="#/convert/' + esc(p.projectId) + '/' + esc(s.scenarioId) + '">Copy these homes into the unit grid</a>' : '') +
       '</div></form>' +
-      '<form class="cg-start" data-action="start-grid"><p class="note">Pricing with HOME, Prop 123, another income-limit formula or market rents, or want the Deal Calculator’s own grid of income level by size? ' +
+      '<form class="cg-start" data-action="start-grid"><p class="note">Pricing with HOME, Prop 123, another income-limit formula or market rents, or want the deal calculator’s own grid of income level by size? ' +
       esc(s.name) + ' stays as it is.</p><button type="submit" class="link-button">Start a scenario in the unit grid</button></form>';
   }
 
@@ -252,7 +252,7 @@
       '<div><dt>County and table</dt><dd>' + esc(c ? c.county_name + ' County' : meta.countyFips) + ', CHFA ' + esc(meta.tableYear) + ' table effective ' + esc(meta.effectiveDate) + '</dd></div>' +
       '<div><dt>Utility allowance</dt><dd>' + esc(meta.allowanceBasis.method || 'not set') + (meta.allowanceBasis.reference ? ', ' + esc(meta.allowanceBasis.reference) : '') + (meta.allowanceBasis.effectiveDate ? ', effective ' + esc(meta.allowanceBasis.effectiveDate) : '') + '</dd></div>' +
       '<div><dt>Vacancy</dt><dd>' + (meta.vacancyRate == null ? 'Not set' : (meta.vacancyRate * 100).toFixed(1) + '%') + '</dd></div>' +
-      '<div><dt>Goes to</dt><dd>Financials, on the COHO Deal Calculator</dd></div></dl>' +
+      '<div><dt>Goes to</dt><dd>Financials, on the COHO deal calculator</dd></div></dl>' +
       scheduleRows(att) +
       (mix.available ? '<p class="callout">Ready: ' + mix.restrictedRows.length + ' restricted row(s) and ' + mix.marketRows.length + ' market row(s), ' + mix.totalUnits + ' homes.</p>'
         : '<p class="callout"><strong>Not ready:</strong> ' + esc(ChfaRentLimits.unavailableMessage(mix.reason.replace(/^schedule_unavailable:/, '')) || mix.reason) + '</p>') +
@@ -281,7 +281,7 @@
     var back = '<a class="back-link" href="#/homes/' + esc(p.projectId) + '/' + esc(s.scenarioId) + '">← Back without changing anything</a>';
     if (!att) return back + '<h1>Nothing to convert</h1><p class="lede">Save a schedule first.</p>';
     var plan = conversionPlan(att);
-    var head = back + '<h1>Copy these homes into the unit grid</h1><p class="lede">This copies the homes in ' + esc(s.name) + ' into a new scenario that is priced from the Deal Calculator’s unit grid: income level by size, with the rent limits you choose (CHFA, HOME, Prop 123, another formula or market). ' + esc(s.name) + ' keeps its linked schedule.</p>';
+    var head = back + '<h1>Copy these homes into the unit grid</h1><p class="lede">This copies the homes in ' + esc(s.name) + ' into a new scenario that is priced from the deal calculator’s unit grid: income level by size, with the rent limits you choose (CHFA, HOME, Prop 123, another formula or market). ' + esc(s.name) + ' keeps its linked schedule.</p>';
     if (plan.blocked.length) {
       return head + '<div class="callout"><strong>Can’t convert yet.</strong> ' + plan.blocked.length + ' row(s) would be lost, and this page never drops homes silently.</div>' +
         '<ul class="route-list">' + plan.blocked.map(function (b) {
