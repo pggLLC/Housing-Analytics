@@ -40,6 +40,8 @@
   var memPrivate = {}, kept = true;
   function store() { try { return global.sessionStorage || null; } catch (e) { return null; } }
   function readPrivate() {
+    // After a refused write the stored copy is older than the one in memory (Codex on HA #3545), so memory wins.
+    if (!kept) return memPrivate;
     var s = store();
     try { var o = s ? JSON.parse(s.getItem(STORE) || 'null') : null; if (o && typeof o === 'object') return o; } catch (e) { /* fall back to memory */ }
     return memPrivate;
@@ -48,7 +50,7 @@
     var s = store(), o = {};
     PRIVATE.forEach(function (k) { if (p.has(k) && p.get(k) !== '') o[k] = p.get(k); });
     memPrivate = o; kept = false;
-    if (s) try { s.setItem(STORE, JSON.stringify(o)); kept = true; } catch (e) { /* refused: memory only, until the page is left */ }
+    if (s) try { s.setItem(STORE, JSON.stringify(o)); kept = true; } catch (e) { try { s.removeItem(STORE); } catch (e2) { /* refused: memory only, until the page is left */ } }
   }
   // The address part of a full set of inputs: everything but the private figures.
   function publicPart(p) { var q = new URLSearchParams(String(p)); PRIVATE.forEach(function (k) { q.delete(k); }); return q; }
