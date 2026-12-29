@@ -2415,9 +2415,9 @@
       "name": "CHFA Small-scale Housing Permanent Loan (5 to 19 units)",
       "category": "chfa-debt",
       "administrator": "Colorado Housing and Finance Authority (CHFA), funded through CHFA HOF",
-      "official_url": "https://www.chfainfo.com/rental-housing/multifamily-lending/project-example/project-example-small-scale-permanent-loan-program",
+      "official_url": "https://www.chfainfo.com/rental-housing/multifamily-lending/partnership-ship",
       "funding_type": "loan",
-      "status": "watch",
+      "status": "open",
       "what_it_funds": "Uninsured permanent loan up to $2.5 million for new construction, acq/rehab or refinance of 5- to 19-unit rental properties.",
       "award_size": "Up to $2.5 million; lesser of 85% LTV or 90% of development costs; 1.20 DSCR.",
       "rate": "Low fixed rate, not published.",
@@ -2426,13 +2426,17 @@
       "affordability_period": null,
       "eligible_applicants": "Owners of small rental properties; non-recourse.",
       "eligible_projects": "Rental properties with 5 to 19 units.",
-      "application_cycle": "Not confirmed as offered: CHFA's permanent loan programs page lists only SMART and SIMPLE (checked December 29, 2026). The April 2025 flyer said 60 to 90 days from complete application to commitment.",
+      "application_cycle": "Open: CHFA's Small-scale Housing Program page offers permanent loan financing for projects with fewer than 20 units (checked December 29, 2026). The April 2025 flyer said 60 to 90 days from complete application to commitment.",
       "key_considerations": [
-        "CHFA's permanent loan programs page lists only SMART and SIMPLE (checked December 29, 2026); this product appears only as a project example and an April 2025 flyer. Ask CHFA whether it is still offered before planning on it.",
+        "CHFA's Small-scale Housing Program page still offers permanent financing for projects with fewer than 20 units (checked December 29, 2026), though the permanent loan programs table lists only SMART and SIMPLE. Loan terms here come from the April 2025 flyer, so confirm them with CHFA.",
         "A market study or housing needs assessment must show demand.",
         "Fees: 1% origination (minimum $5,000), 1% lock for 12 months or 2% for 24 months, $1,000 LOI/application fee."
       ],
       "sources": [
+        {
+          "label": "chfainfo.com: Small-scale Housing Program",
+          "url": "https://www.chfainfo.com/rental-housing/multifamily-lending/partnership-ship"
+        },
         {
           "label": "chfainfo.com/rental-housing/multifamily-lending/project-example/proje...",
           "url": "https://www.chfainfo.com/rental-housing/multifamily-lending/project-example/project-example-small-scale-permanent-loan-program"
@@ -2511,6 +2515,16 @@
           "field": "key_considerations",
           "quote": "LOI/Application Fee: $1,000",
           "url": "https://www.chfainfo.com/getmedia/7127e8e1-c3ee-4258-aebd-ad292fdb16f6/SHIP_SmallScaleHousingPermLoan_ProgramFlyer.pdf"
+        },
+        {
+          "field": "application_cycle",
+          "quote": "CHFA is able to provide permanent loan financing or partner with a bank for collateral shortfalls.",
+          "url": "https://www.chfainfo.com/rental-housing/multifamily-lending/partnership-ship"
+        },
+        {
+          "field": "key_considerations",
+          "quote": "provide financing for multifamily projects with less than 20 units",
+          "url": "https://www.chfainfo.com/rental-housing/multifamily-lending/partnership-ship"
         }
       ],
       "unverified": [
@@ -2520,7 +2534,7 @@
         },
         {
           "field": "application_cycle",
-          "reason": "No live CHFA program page for this product; the only dated terms are the April 2025 flyer (04/25.v6)."
+          "reason": "The live program page confirms the program but not its terms; terms are from the April 2025 flyer (04/25.v6)."
         }
       ],
       "last_checked": "2026-12-29",
@@ -5855,7 +5869,7 @@
       "application_cycle": "FY2027 new construction notice (USDA-RD-HCFP-515-NEW-2027, published November 25, 2026): pre-applications accepted December 7, 2026 through February 22, 2027, 11:59 p.m. Eastern Time; the CloudVault email step is due February 10, 2027, 11:59 p.m. Eastern Time. $100,000,000 available nationally; maximum award $10 million.",
       "key_considerations": [
         "The FY2027 notice is national and competitive, scored out of 135 points, including 10 points for land donation and 5 for leveraging other funds.",
-        "Applicants not receiving LIHTC benefits get a tie-break preference, so a deal without tax credits is not at a disadvantage.",
+        "Tied scores go first to federally recognized Tribes, then to local nonprofits or public bodies that meet 7 CFR 3560.55(c), which includes receiving no LIHTC benefits. A for-profit applicant without tax credits gets no tie-break preference.",
         "Applicants must show they cannot get commercial credit at terms that allow affordable rents.",
         "LIHTC applicants must contribute equity of 5% of the Agency loan.",
         "Section 521 Rental Assistance can be paired when the Agency loan is at least 25% of total development cost; the FY2027 notice itself does not mention rental assistance, so confirm with USDA's Colorado office."
@@ -5986,6 +6000,11 @@
         {
           "field": "key_considerations",
           "quote": "Not receiving direct or indirect Low Income Housing Tax Credit Program (LIHTC) benefits.",
+          "url": "https://www.rd.usda.gov/media/file/download/mfh-section515-nofo-fy27.pdf"
+        },
+        {
+          "field": "key_considerations",
+          "quote": "federally recognized Indian tribes; local nonprofits or public bodies meeting 7 CFR 3560.55(c)",
           "url": "https://www.rd.usda.gov/media/file/download/mfh-section515-nofo-fy27.pdf"
         }
       ],
