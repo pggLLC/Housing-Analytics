@@ -336,6 +336,8 @@
     // Renters against homes priced for them.
     var amiRec = isCounty ? d.amiCounty.counties.filter(function (c) { return c.fips === g; })[0] : d.amiPlace.places[g];
     var bands = (d.amiPlace.bands || []).map(String).filter(function (b) { return +b <= 100; });
+    // On CHAS the dollar rent is a reference, not the cutoff that counted the homes (Codex on HA #3552).
+    var amiOnChas = amiRec && amiRec.demand_source ? amiRec.demand_source === 'chas_renter_by_hamfi' : !!(d.amiPlace.meta && d.amiPlace.meta.demand_source === 'chas_renter_by_hamfi');
     var amiRows = amiRec ? bands.map(function (b) {
       var hh = amiRec.households_le_ami_pct[b], u = amiRec.units_priced_affordable_le_ami_pct[b];
       return { band: b + '% AMI', rent: amiRec.affordable_rent_monthly[b], hh: hh, units: u, short: hh != null && u != null ? hh - u : null };
@@ -452,7 +454,7 @@
         { key: 'band', label: 'Income band' },
         { key: 'gap', label: 'Short, everyone up to this income', num: true, fmt: gapText, tip: 'Renter households up to the band’s top income less the homes priced for them. It never falls as the band widens: homes priced above what lower incomes can pay do not close their shortfall.' },
         { key: 'hh', label: 'Renters in this band', num: true, fmt: num }, { key: 'units', label: 'Homes priced for this band', num: true, fmt: num },
-        { key: 'rent', label: 'Rent the top of the band can pay', num: true, fmt: money }
+        { key: 'rent', label: amiOnChas ? 'Reference rent at the top of the band (HUD four-person)' : 'Rent the top of the band can pay', num: true, fmt: money }
       ], bandRows, { noun: 'income bands', placeholder: 'Income' }) + '<p class="note metric-source">' + esc(survey) + ' with HUD ' + esc(d.amiPlace.meta.hud_income_limits_year) + ' income limits for ' + esc(cname) + '. ' +
         'Renters and homes are counted in each band. Short counts everyone up to the band’s top income and never falls as the band widens: homes priced above what lower incomes can pay do not close their shortfall. ' +
         'A home priced for a band may be rented by someone who earns more, so short is a minimum.</p>' :

@@ -581,6 +581,7 @@
     if (!s.data) return waiting(title, s);
     var fvn = s.data.fvn, ami = s.data.ami, st = ami.statewide, sw = fvn.statewide;
     var bands = ami.bands.filter(function (b) { return b <= 80; });
+    var onChas = st && st.demand_source ? st.demand_source === 'chas_renter_by_hamfi' : ami.meta.demand_source === 'chas_renter_by_hamfi';
     var quadOn = params.get('quad');
     var amiRows = bands.map(function (b) {
       return { band: b + '% AMI', rent: st.affordable_rent_monthly[b], hh: st.households_le_ami_pct[b], units: st.units_priced_affordable_le_ami_pct[b], gap: st.gap_units_minus_households_le_ami_pct[b] };
@@ -612,9 +613,12 @@
         ' homes priced for them. The shortfall shrinks with income and turns to a surplus near 70% AMI.') +
       '<h2>Renters and the homes priced for them, statewide</h2>' +
       UI.bars('Renter households at or below each income', 'Cumulative: each band includes the ones below it', amiRows.map(function (r) { return [r.band, r.hh]; }), num, 'households') +
-      UI.bars('Homes renting at a price each band can pay', 'Rent at or below 30% of the band’s income', amiRows.map(function (r) { return [r.band + ' (' + money(r.rent) + ' a month)', r.units]; }), num, 'homes') +
+      (onChas
+        // On CHAS the dollar rent is a HUD four-person reference, not the cutoff that counted the homes (Codex on HA #3552).
+        ? UI.bars('Homes priced for each band', 'HUD CHAS rent groups; the dollar figure is a HUD FY' + ami.meta.hud_income_limits_year + ' four-person reference rent, not the cutoff', amiRows.map(function (r) { return [r.band + ' (reference ' + money(r.rent) + ' a month)', r.units]; }), num, 'homes')
+        : UI.bars('Homes renting at a price each band can pay', 'Rent at or below 30% of the band’s income', amiRows.map(function (r) { return [r.band + ' (' + money(r.rent) + ' a month)', r.units]; }), num, 'homes')) +
       UI.table('dd-ami', 'Renters against homes priced for them, by income', [
-        { key: 'band', label: 'Income' }, { key: 'rent', label: 'Rent they can pay', num: true, fmt: money },
+        { key: 'band', label: 'Income' }, { key: 'rent', label: onChas ? 'Reference rent (HUD FY' + ami.meta.hud_income_limits_year + ', 4 people)' : 'Rent they can pay', num: true, fmt: money },
         { key: 'hh', label: 'Renter households', num: true, fmt: num }, { key: 'units', label: 'Homes priced for them', num: true, fmt: num },
         { key: 'gap', label: 'Homes minus households', num: true, fmt: function (v) { return (v > 0 ? '+' : '') + num(v); }, tip: 'Negative means more households than homes' }
       ], amiRows, { noun: 'income bands', placeholder: 'Income' }) +

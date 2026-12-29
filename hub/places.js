@@ -371,7 +371,7 @@
           if (h && !first) seen[h.g.key] = label(b);
           notes.push('<li class="gap-surplus"><b class="gap-band">' + esc(label(b)) + '</b> ' + esc(surplusNote(h, first, name)) + (h && !first ? ' ' + hudSrc : '') + '</li>');
         }
-        return '<div class="gap-row"><p class="gap-band">' + esc(label(b)) + '<span class="note">Rent ' + esc(b.fromRent == null ? 'up to ' + money(b.rent) : money(b.fromRent + 1) + '\u2013' + money(b.rent)) + '</span>' +
+        return '<div class="gap-row"><p class="gap-band">' + esc(label(b)) + '<span class="note">' + (gapChas(f.rec) ? 'Reference rent ' : 'Rent ') + esc(b.fromRent == null ? 'up to ' + money(b.rent) : money(b.fromRent + 1) + '\u2013' + money(b.rent)) + '</span>' +
           '<span class="note gap-cum">At or below: ' + esc(num(b.cumHouseholds)) + (b.cumHouseholds === 1 ? ' renter, ' : ' renters, ') + esc(num(b.cumHomes)) + (b.cumHomes === 1 ? ' home' : ' homes') + '</span></p>' +
           '<div class="gap-bars">' + bar('households', b.households, 'Renter households', b) + bar('homes', b.homes, 'Homes priced for the band', b) + '</div></div>';
       }).join('') + '</div>' +
