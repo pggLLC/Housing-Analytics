@@ -35,6 +35,10 @@ jobs:
           # The generator counts commits. A shallow clone would count the
           # fetch depth instead and publish it as the project's history.
           fetch-depth: 0
+      - name: Push with the data bots' deploy key (when set)
+        uses: ./.github/actions/bot-push-key
+        with:
+          key: ${{ secrets.BOT_DEPLOY_KEY }}
 
       - uses: actions/setup-node@v7
         with:

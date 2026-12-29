@@ -30,6 +30,10 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
+      - name: Push with the data bots' deploy key (when set)
+        uses: ./.github/actions/bot-push-key
+        with:
+          key: ${{ secrets.BOT_DEPLOY_KEY }}
 
       - name: Download Zillow Research bulk CSVs
         run: |
@@ -140,6 +144,10 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
+      - name: Push with the data bots' deploy key (when set)
+        uses: ./.github/actions/bot-push-key
+        with:
+          key: ${{ secrets.BOT_DEPLOY_KEY }}
 
       - name: Fetch Bridge assessments — all 13 Colorado regions
         env:

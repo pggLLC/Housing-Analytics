@@ -52,6 +52,10 @@ jobs:
         with:
           # paper:build in the derived chain measures repo history
           fetch-depth: 0
+      - name: Push with the data bots' deploy key (when set)
+        uses: ./.github/actions/bot-push-key
+        with:
+          key: ${{ secrets.BOT_DEPLOY_KEY }}
 
       - name: Set up Node.js
         uses: actions/setup-node@v7

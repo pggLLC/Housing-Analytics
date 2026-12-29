@@ -72,6 +72,10 @@ jobs:
           # own commit history. actions/checkout defaults to fetch-depth: 1, and
           # a shallow clone made it publish repo.first_commit = the build date.
           fetch-depth: 0
+      - name: Push with the data bots' deploy key (when set)
+        uses: ./.github/actions/bot-push-key
+        with:
+          key: ${{ secrets.BOT_DEPLOY_KEY }}
 
       - name: Set up Python
         uses: actions/setup-python@v7

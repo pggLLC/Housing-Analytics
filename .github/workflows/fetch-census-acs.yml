@@ -29,6 +29,10 @@ jobs:
     steps:
       - name: Checkout repo
         uses: actions/checkout@v7
+      - name: Push with the data bots' deploy key (when set)
+        uses: ./.github/actions/bot-push-key
+        with:
+          key: ${{ secrets.BOT_DEPLOY_KEY }}
 
       - name: Build data/census-acs-state.json from Census API (ACS 5-year)
         env:

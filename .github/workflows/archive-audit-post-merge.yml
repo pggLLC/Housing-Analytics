@@ -41,6 +41,10 @@ jobs:
           # publish the fetch depth as the project's history.
           fetch-depth: 0
           ref: main
+      - name: Push with the data bots' deploy key (when set)
+        uses: ./.github/actions/bot-push-key
+        with:
+          key: ${{ secrets.BOT_DEPLOY_KEY }}
 
       - name: Setup Node.js
         uses: actions/setup-node@v7

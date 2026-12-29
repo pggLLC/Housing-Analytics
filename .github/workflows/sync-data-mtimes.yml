@@ -84,6 +84,10 @@ jobs:
           # history" while this was unset — i.e. shallow.
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Push with the data bots' deploy key (when set)
+        uses: ./.github/actions/bot-push-key
+        with:
+          key: ${{ secrets.BOT_DEPLOY_KEY }}
 
       - name: Set up Node.js
         uses: actions/setup-node@v7

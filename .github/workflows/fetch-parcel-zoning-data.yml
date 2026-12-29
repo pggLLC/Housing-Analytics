@@ -81,6 +81,10 @@ jobs:
           # which measures the repo's own commit history. A shallow clone made
           # it publish repo.first_commit = the build date (rebuild-bps-permits.yml).
           fetch-depth: 0
+      - name: Push with the data bots' deploy key (when set)
+        uses: ./.github/actions/bot-push-key
+        with:
+          key: ${{ secrets.BOT_DEPLOY_KEY }}
 
       - name: Set up Python
         uses: actions/setup-python@v7
