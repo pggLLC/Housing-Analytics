@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 const yaml = createRequire(import.meta.url)('js-yaml');
 import {
-  needsCodex, codexState, namedPrs, judge, prsForEvent, evaluate, CODEX_LOGIN,
+  needsCodex, codexState, namedPrs, judge, prsForEvent, evaluate, judgeAll, CODEX_LOGIN,
 } from '../scripts/audit/codex-clean.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -50,6 +50,13 @@ check(prsForEvent('workflow_run', { workflow_run: { pull_requests: [{ number: 9 
 {
   const ed = prsForEvent('issues', { issue: { title: 'Codex finding on #3531', body: '' }, changes: { title: { from: 'Codex finding on #3530' } } }, 'o/r');
   check(ed.includes(3531) && ed.includes(3530), 'an edited issue rejudges the PR it used to name');
+}
+
+// One PR's error does not stop the others (Codex, #3543).
+{
+  const seen = [];
+  const failed = await judgeAll(null, 'o/r', [1, 2, 3], true, async (_gh, _r, n) => { seen.push(n); if (n === 1) throw new Error('3000-file cap'); });
+  check(seen.join() === '1,2,3' && failed.join() === '1', 'a PR that cannot be judged is reported, and the sweep goes on to the rest');
 }
 
 // evaluate() against a fake GitHub.
