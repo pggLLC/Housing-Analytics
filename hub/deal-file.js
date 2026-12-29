@@ -131,7 +131,7 @@
   }
   Shell.views['open-deal'] = openView;
 
-  // ---------- the old Deal Calculator's own link (#/open-calc?v=1&...) ----------
+  // ---------- the old Deal calculator's own link (#/open-calc?v=1&...) ----------
   // deal-calculator.html's "Copy link" carries every dc- and pf- box by its id (dc- dropped), a ticked box as 1 or 0,
   // a radio group under its first member's id, the soft sources in tr, and its homes in rentSchedule
   // (js/deal-calculator-share.js _serialize). The Market Analysis page's calculator sends the same, plus subject: the
@@ -252,7 +252,7 @@
     if (manualMix) overrides.manualMix = manualMix;
     return {
       pkg: { format: P.PACKAGE, version: P.PACKAGE_VERSION, exportedAt: '',
-        project: { name: 'Deal from the Deal Calculator' + (name ? ', ' + name : ''), kind: 'development', jurisdiction: geoid ? { geoid: geoid, name: geoid === fips && name ? name : (name || geoid) } : null },
+        project: { name: 'Deal from the deal calculator' + (name ? ', ' + name : ''), kind: 'development', jurisdiction: geoid ? { geoid: geoid, name: geoid === fips && name ? name : (name || geoid) } : null },
         scenario: { name: scheduled ? 'Rent schedule' : 'Unit grid', site: null }, attachments: attachments, overrides: overrides },
       homes: scheduled ? (subject ? 'schedule' : 'none') : 'grid', linkRows: scheduled ? schedule.rows || [] : null, notes: notes, unread: unread
     };
@@ -278,8 +278,8 @@
   var registry = null;
   function calcView(params) {
     var back = '<a class="back-link" href="#/projects">← Projects</a>';
-    var head = back + '<h1>Open a deal from the Deal Calculator</h1><p class="lede">See what the calculator’s link holds before anything is saved.</p>';
-    if (!params.toString() || params.get('v') !== '1') return head + '<p class="callout" role="alert">This address holds no Deal Calculator deal. Use the calculator’s “Copy link”, or “Continue in Financials” on the full market study.</p>' + picker();
+    var head = back + '<h1>Open a deal from the deal calculator</h1><p class="lede">See what the calculator’s link holds before anything is saved.</p>';
+    if (!params.toString() || params.get('v') !== '1') return head + '<p class="callout" role="alert">This address holds no deal calculator deal. Use the calculator’s “Copy link”, or “Continue in Financials” on the full market study.</p>' + picker();
     // A for-sale deal goes to the for-sale screen with the same link, which fills the boxes it has and names the rest.
     if (params.get('mode-rental') === 'ownership') return head + '<p class="callout" role="alert">This link is a for-sale deal. Financials works rental deals, so it opens in the Quick for-sale estimate, with the same inputs.</p>' +
       '<div class="actions"><a class="button-link" href="#/sale-deal?' + esc(params.toString()) + '">Open it in the Quick for-sale estimate</a></div>';
@@ -298,7 +298,7 @@
       }
       return head + '<p role="status">Loading the calculator’s list of boxes…</p>';
     }
-    if (registry === 'failed') return head + '<p class="callout">The Deal Calculator’s list of boxes did not load, so the link cannot be read.</p>';
+    if (registry === 'failed') return head + '<p class="callout">The deal calculator’s list of boxes did not load, so the link cannot be read.</p>';
     var key = 'calc:' + params.toString();
     if (!waiting[key]) {
       try {
@@ -311,7 +311,7 @@
     var c = w.calc;
     var homes = c.homes === 'grid' ? 'Homes: the unit grid from the link.' : c.homes === 'schedule' ? 'Homes: the full market study rent schedule, rerun on the site’s CHFA rent code when you open it.' : 'Homes: none set.';
     var extra = '<p>' + esc(homes) + '</p>' + c.notes.map(function (n) { return '<p class="callout">' + esc(n) + '</p>'; }).join('') +
-      (c.unread.length ? '<details class="calc-unread"><summary>' + esc(String(c.unread.length)) + ' boxes in the link that Financials does not use</summary><p class="note">They stay on the Deal Calculator. ' + esc(c.unread.join(', ')) + '.</p></details>' : '');
+      (c.unread.length ? '<details class="calc-unread"><summary>' + esc(String(c.unread.length)) + ' boxes in the link that Financials does not use</summary><p class="note">They stay on the deal calculator. ' + esc(c.unread.join(', ')) + '.</p></details>' : '');
     return head + preview(w, key).replace('<div class="actions">', extra + '<div class="actions">');
   }
   Shell.views['open-calc'] = calcView;
@@ -341,7 +341,7 @@
     Array.prototype.forEach.call(main.querySelectorAll('details'), function (el) { if (!el.open) { shut.push(el); el.open = true; } });
     var stamp = document.createElement('p');
     stamp.className = 'print-stamp';
-    stamp.textContent = 'Printed ' + today() + '. Calculated by the cohoanalytics.com Deal Calculator (public code ' + (global.LAB_PIN || '') + '). Screening figures, not a lender’s or investor’s underwriting.';
+    stamp.textContent = 'Printed ' + today() + '. Calculated by the cohoanalytics.com deal calculator (public code ' + (global.LAB_PIN || '') + '). Screening figures, not a lender’s or investor’s underwriting.';
     main.insertBefore(stamp, main.firstChild);
     document.body.classList.add('print-full');
     var done = function () {
@@ -389,7 +389,7 @@
         try {
           var pkgCopy = JSON.parse(JSON.stringify(w.pkg));
           var rerun = rerunSchedule(pkgCopy);
-          // A Deal Calculator link carries the old page's priced rows, not a schedule result: compare with those.
+          // A Deal calculator link carries the old page's priced rows, not a schedule result: compare with those.
           if (w.calc && rerun.has) rerun.matched = w.calc.linkRows ? sameRows(w.calc.linkRows, scheduleRows(pkgCopy)) : undefined;
           var made = P.importScenario(pkgCopy, w.how, rerun.has ? rerun.matched : undefined);
           delete waiting[b.dataset.key];

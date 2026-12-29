@@ -350,7 +350,7 @@
       return { band: (lo ? lo + '–' : 'Up to ') + r.band, rent: r.rent, hh: hh, units: u, gap: r.short };
     });
     // Short counts everyone at or below the band's top income and never falls as the band widens (the site's rule, as
-    // on the Deal Calculator): homes priced above what lower incomes can pay do not close their shortfall, and a band's
+    // on the Deal calculator): homes priced above what lower incomes can pay do not close their shortfall, and a band's
     // own count difference is not a shortage when cheaper homes are left over (Codex on #2997).
     var most = null;
     bandRows.forEach(function (r) { if (r.gap != null) { most = most == null ? r.gap : Math.max(most, r.gap); r.gap = most; } });

@@ -54,9 +54,12 @@ function ownershipNeedKernel() {
 }
 const HNAOwnershipNeed = ownershipNeedKernel();
 
+// Colorado's measured owner costs (data/hna/county-owner-costs.json state row), the kernels' shared defaults
+// since 29 Dec 2026 (they replaced the flat 0.65% tax and 0.35% insurance).
+const STATE_COSTS = OwnershipFinance.ownerCostsFor('08');
 const SHARED = {
-  rateAnnual: OwnershipFinance.MORTGAGE_RATE.rateAnnual, termYears: 30, propertyTaxRate: 0.0065,
-  insuranceRate: 0.0035, pmiRate: 0.005, frontEndRatio: 0.30
+  rateAnnual: OwnershipFinance.MORTGAGE_RATE.rateAnnual, termYears: 30, propertyTaxRate: STATE_COSTS.propertyTaxRate,
+  insuranceRate: STATE_COSTS.insuranceRate, pmiRate: 0.005, frontEndRatio: 0.30
 };
 
 let failures = 0;
@@ -111,7 +114,8 @@ test('nothing published today changes, because everything puts 10% down', () => 
     Object.assign({}, SHARED, { downPaymentRate: 0.10, pmiLtvGate: false }));
   assert.strictEqual(Math.round(gated), Math.round(ungated));
   // The golden fixture the whole engine is pinned to.
-  assert.strictEqual(OwnershipFinance.maxAffordablePrice(100000, 0.80, { rateAnnual: 0.065 }), 289983,
+  // 289983 at the flat 0.65% tax and 0.35% insurance; 284315 at Colorado's measured rates (29 Dec 2026).
+  assert.strictEqual(OwnershipFinance.maxAffordablePrice(100000, 0.80, { rateAnnual: 0.065 }), 284315,
     'the backward-compatible kernel output moved');
 });
 

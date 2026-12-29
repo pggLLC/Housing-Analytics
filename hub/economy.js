@@ -578,7 +578,7 @@
       '<h2 class="econ-more">More indicators</h2><p class="note">Context for the four questions above: households, mortgage credit, market odds and the dates that moved them.</p>' +
       census(got('census')) + credit(got('hmda')) + odds + timeline(got('timeline')) + about(fred) +
       T.source('Federal Reserve Bank of St. Louis (FRED), BLS, Census, AAMD, FHFA, CFPB, Kalshi and Polymarket, as gathered by COHO', LIVE_PAGE, String(fred.updated || '').slice(0, 10)) +
-      T.next('What to do next', [{ href: '#/deal-calculator', label: 'Test today\u2019s rates in the Deal Calculator →' }, { href: '#/places/costs', label: 'See costs since 2020', secondary: true }, { href: '#/equity-pricing', label: 'Check tax credit prices', secondary: true }]);
+      T.next('What to do next', [{ href: '#/deal-calculator', label: 'Test today\u2019s rates in the Quick tax credit estimate →' }, { href: '#/places/costs', label: 'See costs since 2020', secondary: true }, { href: '#/equity-pricing', label: 'Check tax credit prices', secondary: true }]);
   }
 
   global.LabEconomy = { view: view, FILES: FILES, US: US, yearAgoIndex: yearAgoIndex, change: change, ladderChecked: ladderChecked, parse: parse };

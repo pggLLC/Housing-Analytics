@@ -195,7 +195,7 @@ function affordability() {
   // (#1841), and test:paper-model-divergence fails on it.
   const EXPECTED_DIVERGENCE = [{
     parameter: 'property tax rate',
-    registry_default: 0.0065,
+    registry_default: 0.00482,
     constants_file: 0.006,
     reason: 'the deal-calculator and HNA ownership surfaces answer different '
       + 'questions and are documented as deliberately differing — see the SCOPE '

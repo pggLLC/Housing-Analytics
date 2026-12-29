@@ -50,8 +50,10 @@
     rateSource: MORTGAGE_RATE ? MORTGAGE_RATE.source : null,
     termYears: 30,
     downPaymentPct: 0.10,
-    propertyTaxPctAnnual: 0.0065,
-    insurancePctAnnual: 0.0035,
+    // Colorado's measured owner costs (data/hna/county-owner-costs.json state row), the same as
+    // OwnershipFinance's defaults; opts.countyFips in computeIncomeNeeded uses the county's own.
+    propertyTaxPctAnnual: 0.00482,
+    insurancePctAnnual: 0.00683,
     pmiPctAnnual: 0.005,
     // underwriting rule-of-thumb
     paymentToIncome: 0.30,
@@ -1153,12 +1155,14 @@
     // an engine without incomeRequiredForPrice.
     const engine = typeof window !== 'undefined' && window.OwnershipFinance;
     if (engine && typeof engine.incomeRequiredForPrice === 'function') {
+      const county = opts && opts.countyFips != null ? opts.countyFips : null;
       const r = engine.incomeRequiredForPrice(V, {
         rateAnnual: rateAnnual,
         termYears: AFFORD.termYears,
         downPaymentRate: AFFORD.downPaymentPct,
-        propertyTaxRate: AFFORD.propertyTaxPctAnnual,
-        insuranceRate: AFFORD.insurancePctAnnual,
+        countyFips: county,
+        propertyTaxRate: county != null ? null : AFFORD.propertyTaxPctAnnual,
+        insuranceRate: county != null ? null : AFFORD.insurancePctAnnual,
         pmiRate: AFFORD.pmiPctAnnual,
         frontEndRatio: AFFORD.paymentToIncome,
         pmiLtvGate: true,

@@ -119,8 +119,23 @@
         },
         {
           "file": "js/hna/ownership-finance.js",
+          "function": "ownerCostsFor",
+          "sha": "3a6d4ef990029af5"
+        },
+        {
+          "file": "js/hna/ownership-finance.js",
+          "function": "withCountyCosts",
+          "sha": "bbaa375c3e0f85d5"
+        },
+        {
+          "file": "scripts/hna/build_owner_costs.py",
+          "function": "main",
+          "sha": "72fc636ec67f4781"
+        },
+        {
+          "file": "js/hna/ownership-finance.js",
           "function": "resolveInput",
-          "sha": "7a0ac7fd0f18dadd"
+          "sha": "9da379b2f915e0a8"
         },
         {
           "file": "js/hna/ownership-finance.js",
@@ -130,10 +145,10 @@
         {
           "file": "js/hna/ownership-finance.js",
           "region": "affordability-defaults",
-          "sha": "51f95128673246e9"
+          "sha": "fae613bf5c9bd830"
         }
       ],
-      "reviewed": "2026-12-28"
+      "reviewed": "2026-12-29"
     },
     {
       "section": "m-score",
@@ -355,12 +370,17 @@
           "sha": "32dd2982b68fadd5"
         },
         {
+          "file": "hub/home.js",
+          "function": "homeFigures",
+          "sha": "fb6f461c393a8db0"
+        },
+        {
           "file": "scripts/hna/build_place_projections.py",
           "region": "place-share",
           "sha": "49c65c30394d9463"
         }
       ],
-      "reviewed": "2026-12-28"
+      "reviewed": "2026-12-29"
     },
     {
       "section": "m-site-score",
@@ -514,6 +534,18 @@
         }
       ],
       "reviewed": "2026-12-28"
+    },
+    {
+      "section": "m-calc-rate",
+      "title": "First mortgage rate hint (Deal calculator)",
+      "sources": [
+        {
+          "file": "js/deal-calculator.js",
+          "function": "_initFreddieBenchmark",
+          "sha": "7700de768c2039ad"
+        }
+      ],
+      "reviewed": "2026-12-29"
     },
     {
       "section": "m-price-pace",

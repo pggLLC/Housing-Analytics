@@ -26,7 +26,9 @@
   // is left as a dash, never a 0.
   var HOME_FILES = {
     snap: 'data/home-snapshot.json', aa: 'data/hna/chas_affordable_available.json', gap: 'data/co_ami_gap_by_county.json',
-    proj: 'data/hna/projections/08.json', burden: 'data/hna/chas_affordability_gap.json'
+    proj: 'data/hna/projections/08.json', burden: 'data/hna/chas_affordability_gap.json',
+    // How far past statewide 10-year growth landed from a trend forecast (statewideGrowth10): the coverage card's range.
+    fe: 'data/hna/forecast-error.json'
   };
   // The statewide ACS profile (data/hna/summary/08.json). The hosted preview packs the per-place summary files
   // into bundles (LAB_HNA_LOAD), so it is read on its own, the way places-state.js reads one; until it arrives
@@ -80,6 +82,13 @@
     f.lihtcCount = Number(v.lihtc_property_count); f.lihtcPerYr = Number(v.average_lihtc_units_per_year);
     f.newPerYr = Number(v.average_lihtc_new_construction_units_per_year); f.presPerYr = measured(v.average_lihtc_preservation_units_per_year);
     f.renterGrowth = Number(v.annual_le60_renter_household_growth); f.coverage = Number(v.lihtc_new_construction_coverage_of_le60_renter_growth);
+    // The share at the forecast pace, then as it would be had growth missed as two in three past statewide trend
+    // forecasts did (drift review 27 Dec 2026: the card gave one figure with no range). More growth than forecast
+    // lowers the share, less raises it.
+    var g = d.fe && d.fe.statewideGrowth10;
+    f.covLow = g && g.high > 0 && fin(f.coverage) ? f.coverage / g.high : NaN; f.covHigh = g && g.low > 0 && fin(f.coverage) ? f.coverage / g.low : NaN;
+    f.growthLow = g ? g.low : NaN; f.growthHigh = g ? g.high : NaN; f.growthN = g && g.launches ? g.launches.length : 0;
+    f.growthFirst = g && g.launches && g.launches.length ? g.launches[0].launch : null; f.growthLast = g && g.launches && g.launches.length ? g.launches[g.launches.length - 1].launch : null;
     // Owners and renters together who pay 30% or more (HUD CHAS), summed over the 64 counties: the live page's
     // "nearly 1 in 3 Colorado households, about 720,000" (CHAS 2019-2023).
     // Split by tenure (paul, 16 Nov: renters and owners side by side wherever the data allows).
@@ -145,14 +154,18 @@
         how: 'Additional homes Colorado needs by ' + f.needYear + ' to house projected household growth at a healthy vacancy rate, all incomes. Counts growth only: not today’s shortfall, and not reduced by existing affordable or naturally affordable homes. Base year 2024.',
         src: 'COHO estimate from the <a href="' + HSRC.dola + '">State Demography Office household forecast' + (f.sdoVintage ? ', Vintage ' + esc(f.sdoVintage) : '') + '</a>' }),
       glanceCard({ title: 'New tax-credit homes against new low-income renters', value: cov ? Math.round(f.coverage * 100) + '% covered' : '—',
-        plain: 'How much of each year’s growth in renters at or below 60% AMI new tax-credit construction keeps up with.',
+        plain: 'How much of each year’s growth in renters at or below 60% AMI new tax-credit construction keeps up with, at the forecast pace.' +
+          (fin(f.covLow) && fin(f.covHigh) ? ' If growth misses the forecast as past ones did, about ' + Math.round(f.covLow * 100) + '% to ' + Math.round(f.covHigh * 100) + '%.' : ''),
         graphic: cov ? per100Bar(f.coverage * 100, Math.round(f.coverage * 100) + '% of new low-income renter households covered by new tax-credit homes').replace('homes</span><span>per <b>100</b> households', 'covered</span><span>of each year’s <b>100</b> new renters') : '',
         how: 'New LIHTC construction (' + (cov ? num(f.newPerYr) : '—') + ' homes a year, 10-year average) covers this share of projected new ≤60% AMI renter households (' + (cov ? num(f.renterGrowth) : '—') +
-          ' a year: DOLA household growth × the share of all households that are renters at ≤60% AMI, from ACS 2020–2024), before any losses from the existing affordable stock, which no source here measures. Acquisition and rehab (' + (fin(f.presPerYr) ? num(f.presPerYr) : '—') + ' a year) preserves homes; it does not add to them.',
+          ' a year: DOLA household growth × the share of all households that are renters at ≤60% AMI, from ACS 2020–2024), before any losses from the existing affordable stock, which no source here measures.' +
+          (fin(f.covLow) && fin(f.covHigh) ? ' The range: in two of three of ' + f.growthN + ' ten-year spans launched ' + f.growthFirst + ' to ' + f.growthLast + ', Colorado grew ' + f.growthLow.toFixed(2) + ' to ' + f.growthHigh.toFixed(2) +
+            ' times what a trend forecast gave (State Demography Office estimates); faster growth than forecast gives the low end. It tests trend forecasts, not the State’s own, for which no track record is published.' : '') + ' Acquisition and rehab (' + (fin(f.presPerYr) ? num(f.presPerYr) : '—') + ' a year) preserves homes; it does not add to them.',
         src: '<a href="' + HSRC.b25118 + '">ACS 2020–2024 (B25118)</a> · <a href="' + HSRC.dola + '">State Demography Office household forecast' + (f.sdoVintage ? ', Vintage ' + esc(f.sdoVintage) : '') + ', from 2024</a> · <a href="' + HSRC.chfa + '">CHFA tax credit properties</a>' })
     ];
     return '<section class="home-glance" aria-labelledby="h-glance"><h2 id="h-glance">A closer look at Colorado’s numbers</h2><p class="hg-lede">Three of these are the figures at the top, with how each is counted and where it comes from. Two are new: owners who pay too much, and how far new tax-credit homes keep up with new low-income renters.</p><div class="hg-grid">' + cards.join('') + '</div>' +
-      '<div class="hg-read"><p><strong>Why this matters.</strong> The shortfall is deepest for the lowest-income renters, and new tax-credit homes cover only part of each year’s growth in low-income renters, so building at today’s pace does not keep up with new demand, let alone the existing shortfall.</p>' +
+      '<div class="hg-read"><p><strong>Why this matters.</strong> The shortfall is deepest for the lowest-income renters. At the forecast pace, new tax-credit homes cover only part of each year’s growth in low-income renters' +
+        (fin(f.covLow) && fin(f.covHigh) ? ' (about ' + Math.round(f.covLow * 100) + '% to ' + Math.round(f.covHigh * 100) + '% if growth misses the forecast as past ones did)' : '') + ', and none of the existing shortfall.</p>' +
       '<p><strong>What to decide.</strong> Which income band a project should serve, and whether to add new homes or keep existing affordable ones. Statewide figures hide wide local differences, so check your town’s numbers before you decide.</p></div>' +
       '<p class="hg-burden">Across Colorado, roughly half of <strong>renters</strong> pay 30% or more of their income for housing (' + (fin(f.burden) ? f.burden.toFixed(1) + '% in ' : '') + '<a href="' + HSRC.b25070 + '">ACS 2020–2024</a>' +
         (fin(f.renterBurdenChas) ? '; ' + f.renterBurdenChas.toFixed(1) + '% in HUD CHAS ' + esc(f.chasVintage) : '') + '). Counting <strong>homeowners</strong> too, the state’s housing needs assessment counts <strong>' + num(STATE_HNA.households) + '</strong> cost-burdened households in ' + STATE_HNA.year +
@@ -176,7 +189,7 @@
   // the lab pages its next steps point to.
   var DOORS = [
     ['council', 'I work for a town or county', [['Pick your town: full needs assessment', '#/places'], ['Compare with other Colorado places', '#/places/ranking'], ['What other Colorado towns offer builders', '#/places/incentives'], ['How to get affordable homes built here', '#/places/attract-housing']]],
-    ['build', 'I develop housing', [['Where tax credit housing fits: Opportunity finder', '#/finder'], ['Test a project: Deal calculator', '#/deal-calculator'], ['Funding programs that fit', '#/places/deep-dive?tab=funding'], ['Pick your town: full needs assessment', '#/places']]],
+    ['build', 'I develop housing', [['Where tax credit housing fits: Opportunity finder', '#/finder'], ['Test a project: Quick tax credit estimate', '#/deal-calculator'], ['Funding programs that fit', '#/places/deep-dive?tab=funding'], ['Pick your town: full needs assessment', '#/places']]],
     ['operate', 'I run a housing authority or nonprofit', [['What a housing authority can do', '#/guide/housing-authority'], ['Homes at risk of losing affordability', '#/opportunity/preservation'], ['Resident services', '#/guide/resident-services'], ['Pick your town: full needs assessment', '#/places']]],
     ['fund', 'I fund, lend or invest', [['Where housing money goes', '#/money'], ['Colorado tax credit awards by year', '#/tax-credit-history'], ['Funded deals, one page each', '#/deals'], ['Pick your town: full needs assessment', '#/places']]],
     ['analyze', 'I research or report on housing', [['Pick your town: full needs assessment', '#/places'], ['Compare with other Colorado places', '#/places/ranking'], ['Sources and how we check them', '#/data/trust'], ['Every data source', '#/data/sources']]],
@@ -342,7 +355,7 @@
     if (!w) return cleared ? '<p class="hh-resume" id="hh-cleared" tabindex="-1">Place cleared. Pick a town or county to start again.</p>' : '';
     var g = w.geoid;
     return '<p class="hh-resume"><span>Continue where you left off:</span> <a href="#/place/' + esc(g) + '"><strong>' + esc(w.label) + '</strong>’s needs assessment</a> · ' +
-      '<a href="' + esc(onPlace('#/market', g)) + '">Rental market check</a> · <a href="' + esc(onPlace('#/deal-calculator', g)) + '">Deal calculator</a> · ' +
+      '<a href="' + esc(onPlace('#/market', g)) + '">Rental market check</a> · <a href="' + esc(onPlace('#/deal-calculator', g)) + '">Quick tax credit estimate</a> · ' +
       '<a href="' + esc(homeHref(params, { town: g })) + '">Its headline figures</a> · ' + clearButton(params, w.label) + '</p>';
   }
   function firstMatch(q) {
@@ -574,7 +587,7 @@
 
   // The tools the old home page listed as quick links, each at its rebuilt page.
   var QUICK = [['Needs assessment', '#/places'], ['Compare', '#/places/ranking'], ['Opportunity finder', '#/finder'], ['Preservation', '#/opportunity/preservation'],
-    ['Ownership need', '#/for-sale'], ['Buyer market check', '#/for-sale'], ['Rental market check', '#/market'], ['Deal calculator', '#/deal-calculator'],
+    ['Ownership need', '#/for-sale'], ['Buyer market check', '#/for-sale'], ['Rental market check', '#/market'], ['Quick tax credit estimate', '#/deal-calculator'],
     ['Scenario builder', '#/places/scenario'], ['Recommendation', '#/recommendation'], ['Land value', '#/opportunity/land-value'], ['Data map', '#/data/map'], ['Data trust center', '#/data/trust']];
   function quick(g) {
     var seen = {};
@@ -590,7 +603,9 @@
     ['Pick a place', 'Set the place for the analysis. It decides the income limits, HUD Fair Market Rents, QCT and DDA areas, Census figures and CHFA history used everywhere else. No place in mind yet? The Opportunity finder compares Colorado places on need, recent CHFA investment, basis boost, size and local capacity, for a 4% bond or a 9% competitive deal.', '#/places', 'Pick a place', null, ['Find one with the opportunity finder', '#/finder']],
     ['Housing needs', 'Who needs housing: incomes, cost burden, renters and owners, the gap between what exists and what is needed, 10-year demand, and a recommended income mix. Growth scenarios compare 20-year forecasts under baseline, low and high growth; in Colorado, tax credit homes stay affordable for at least 30 years, 40 for 9% deals, so lenders and CHFA look for demand that lasts.', '#/place/0828745', 'Open Fruita’s assessment', ['CHFA 2027–28 QAP', 'https://www.chfainfo.com/getContentAsset/fc0028b4-7a54-457d-9a68-050da03ffb89/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-2028-QAP.pdf?language=en-US'], ['Change the forecast', '#/places/scenario']],
     ['Rental market check', 'Renters and the homes priced for them, rents against the tax credit limit, tax credit supply and a capture rate, with a market area you can draw. CHFA requires a market study with every application. The full market study, which scores a site, is a member tool.', '#/market', 'Run a market check'],
-    ['Deal calculator', 'Size the capital stack: credit equity, the permanent loan from net operating income, and the gap soft funding must fill. Compare 9% and 4% side by side, or size an ownership subsidy.', '#/deal-calculator', 'Open the deal calculator'],
+    // Step 4 under the step bar's name (paul, 28 Dec 2026, "Rename the calculators"): the card opens the full page it is
+    // named for, and offers the quick estimate second.
+    ['Tax credit deal calculator', 'Size the capital stack: credit equity, the permanent loan from net operating income, and the gap soft funding must fill. Compare 9% and 4% side by side, or size an ownership subsidy.', LIVE + 'deal-calculator.html', 'Open the Tax credit deal calculator', null, ['Or start with the Quick tax credit estimate', '#/deal-calculator']],
     ['Recommendation', 'The earlier steps on one page: what the public data says the place needs, what you recorded, and what the data cannot answer. Prints for a council or a board.', '#/recommendation', 'See the recommendation']
   ];
   // A dated public source after a card's figures: [link text with its date, url].
@@ -1215,7 +1230,9 @@
     '#/opportunity/preservation': 'preservation preservation inventory expiring affordability',
     '#/data/trust': 'where the data comes from how current data freshness',
     '#/guide/lihtc-basics': 'what is lihtc tax credit basics how tax credits work',
-    '#/guide/housing-authority': 'start create a housing authority'
+    '#/guide/housing-authority': 'start create a housing authority',
+    // The quick estimate's old name (paul, 28 Dec 2026, "Rename the calculators"): a search for it still finds it first.
+    '#/deal-calculator': 'deal calculator rental deal calculator lihtc calculator'
   };
   // Colorado's 64 counties in FIPS order: odd codes from 001 (Adams) to 125 (Yuma), with Broomfield (014)
   // added in 2001. The order is the Census's own, so Lake (065) comes before La Plata (067).
@@ -1235,6 +1252,8 @@
     // Keyed by link and kind: the menu's Housing Needs Assessment opens Fruita as its sample, and Fruita's
     // own place record must still be found by its name.
     function add(r) { var key = r.u + ' ' + (r.kind || ''); if (!r.u || seen[key] || SEARCH_HIDDEN.indexOf(r.u) > -1) return; seen[key] = true; r.a = SEARCH_WORDS[r.u] || ''; out.push(r); }
+    // The quick estimate sits under step 4 on the path strip, not in a menu column (one home per link).
+    add({ t: 'Quick tax credit estimate', u: '#/deal-calculator', d: 'A first look at a rental tax credit deal\u2019s funding gap from five answers.' });
     add({ t: 'Housing help', u: '#/assistance', d: 'Help to rent, buy or keep a home in Colorado: rent help, eviction and legal help, vouchers and homebuyer programs.' });
     // Every menu entry and every page it folds in, so a page that left the menu is still found by its name.
     var N = global.LabNav, titles = {};
@@ -1363,7 +1382,7 @@
   var SITEMAP = [
     ['Analysis tools', [['Housing needs assessment', 'County and town needs assessment', '#/places'], ['Select a jurisdiction', 'Choose a county, town or CDP', '#/places'], ['Place profiles', 'One page for every Colorado city, town and CDP', '#/places'],
       ['Opportunity finder', 'Rank places for tax credit opportunity (free version; full Finder for members)', '#/finder'], ['Compare places', 'Side-by-side comparison', '#/places/compare'], ['Rental market check', 'Market area and feasibility, free (the full market study is for members)', '#/market'],
-      ['Scenario builder', '20-year population and housing forecasts', '#/places/scenario'], ['Deal calculator', 'Tax credit pro forma and capital stack', '#/deal-calculator'], ['Land value and negotiation', 'Market comps and residual land bid', '#/opportunity/land-value'],
+      ['Scenario builder', '20-year population and housing forecasts', '#/places/scenario'], ['Quick tax credit estimate', 'Tax credit pro forma and capital stack', '#/deal-calculator'], ['Land value and negotiation', 'Market comps and residual land bid', '#/opportunity/land-value'],
       ['Colorado deep dive', 'Market signals, construction labor and costs, tax credit history, counties', '#/places/deep-dive']]],
     ['Dashboards', [['Economic dashboard', 'FRED economic indicators', '#/places/economy'], ['CHFA portfolio', 'CHFA tax credit projects', '#/opportunity/portfolio'], ['Where Colorado’s housing money goes', 'State housing awards by place and developer', '#/money'],
       ['Prop 123 land banking awards', 'Where Prop 123 has paid for land', '#/opportunity/land-banking'], ['Commuting and jobs', 'Who drives in to work, and the largest employers', '#/opportunity/commuting'], ['Preservation tracking', 'Federal subsidy contracts ending', '#/opportunity/preservation']]],

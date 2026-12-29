@@ -317,8 +317,11 @@ test('affordability test classifies cheap, stretch, expensive, and missing home 
 test('max-price math matches hand-computed PITI case', () => {
   // Hand-computed at an explicit 6.5% so the case does not move with the
   // dated mortgage rate the kernel defaults to.
-  const max80 = Ownership.maxAffordablePrice(100000, 0.80, { pmms30YearRate: 0.065 });
+  // The hand case keeps its own tax and insurance; the kernel's defaults are Colorado's measured
+  // rates (0.482% tax, 0.683% insurance, data/hna/county-owner-costs.json, 29 Dec 2026).
+  const max80 = Ownership.maxAffordablePrice(100000, 0.80, { pmms30YearRate: 0.065, propertyTaxRate: 0.0065, insuranceRate: 0.0035 });
   assert.equal(max80, 289983);
+  assert.equal(Ownership.maxAffordablePrice(100000, 0.80, { pmms30YearRate: 0.065 }), 284315);
 });
 
 test('B25075 owner-value supply series is non-vacuous and labeled', () => {
