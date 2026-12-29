@@ -268,7 +268,7 @@
   METHODOLOGY_REGISTRY['rental-shortfall-band'] = {
     title: 'Rental shortfall within one income band', what: 'Renter households without enough units priced for their income band in this screening estimate.',
     how: 'Shortfall uses households minus priced-affordable units. First difference the cumulative counts to isolate this band, then subtract its units from its households and floor a surplus at zero. Higher-rent supply cannot offset a lower-income band’s shortfall.',
-    source: 'ACS B25118 renter households and B25063 gross-rent distributions, matched to HUD AMI thresholds for the selected geography; source dates appear below.',
+    source: 'HUD CHAS renter households and rental homes by income, each household matched to the limit for its own size (30–80% AMI; 100% from ACS B25118 and B25063 at HUD limits) for the selected geography; source dates appear below.',
     next: 'Investigate rents, occupancy and household needs locally before choosing a project’s income targets.',
     compute: shortfallNumbers
   };
@@ -297,6 +297,11 @@
         ' · source vintages are not attached to this combined record';
     }
     var meta = source.meta || {}, record = source.record || {};
+    if (source.kind === 'acs' && meta.demand_source === 'chas_renter_by_hamfi') return 'HUD CHAS ' + (meta.chas_vintage || '2019–2023') +
+      ' at 30–80% AMI · 100% from Census ACS ' + (meta.acs_year ? (meta.acs_year - 4) + '–' + meta.acs_year : 'vintage unavailable') +
+      ' at HUD income limits FY' + (meta.hud_income_limits_year || 'unavailable') + ' · ' +
+      (source.isPlace ? 'place ' + (record.place_name || '') : 'county ' + (record.county_name || '')) +
+      ' (' + (record.fips || source.countyFips || 'geography unavailable') + ')';
     if (source.kind === 'acs') return 'Census ACS ' +
       (meta.acs_year ? (meta.acs_year - 4) + '–' + meta.acs_year : 'vintage unavailable') +
       ' · HUD income limits FY' + (meta.hud_income_limits_year || 'unavailable') + ' · ' +

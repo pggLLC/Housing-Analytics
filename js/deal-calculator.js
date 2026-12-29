@@ -7062,6 +7062,14 @@
   function _gapTrioFromRecord(rec, kind) {
     var bands = ['30', '50', '60'];
     var out = {};
+    // The unit-mix prefill stays on the ACS count (four-person limit) that the
+    // file keeps beside the CHAS tiers since 29 Dec 2026, so its label
+    // (ACS year, HUD FY) stays true. Moving it is a separate calculator change.
+    if (rec.households_le_ami_pct_acs && rec.units_priced_affordable_le_ami_pct_acs) {
+      var ha = rec.households_le_ami_pct_acs, ua = rec.units_priced_affordable_le_ami_pct_acs;
+      bands.forEach(function (b) { out[b] = Math.max(0, (Number(ha[b]) || 0) - (Number(ua[b]) || 0)); });
+      return out;
+    }
     if (kind === 'place') {
       var hh = rec.households_le_ami_pct || {};
       var un = rec.units_priced_affordable_le_ami_pct || {};

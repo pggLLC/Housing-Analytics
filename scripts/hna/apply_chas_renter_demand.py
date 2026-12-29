@@ -22,7 +22,9 @@ affordable-and-available count is short (Pitkin at or below 30%: 169 "to
 spare" against HUD's 330 short). 30, 50 and 80 are exact; 40, 60 and 70 split
 CHAS's 31-50 and 51-80 groups by the same place's ACS shape. Tier 100 has no CHAS rent
 group and stays on ACS (tier_source says so per record). The ACS counts stay
-as households_le_ami_pct_acs and units_priced_affordable_le_ami_pct_acs. Gap,
+as households_le_ami_pct_acs and units_priced_affordable_le_ami_pct_acs
+(and ACS no-cash-rent homes as renter_units_no_cash_rent_acs; the matched
+shortfall now allows for CHAS's homes not split by rent). Gap,
 coverage and matched shortfall are recomputed. Statewide is the sum of the
 64 counties (170,494 at or below 30%), as chas_affordable_available.json
 builds it, not CHAS's own state row (170,372).
@@ -94,7 +96,7 @@ def split_within_groups(cum, acs):
     return {str(t): (int(round(out[str(t)])) if str(t) in out else None) for t in AMI_TIERS}
 
 
-def apply(rec, chas, sign, homes=None):
+def apply(rec, chas, sign, homes=None, not_split=None):
     """sign: 'units_minus_households' (county file) or 'households_minus_units' (place file)."""
     if rec.get('demand_source') == METHOD:  # already applied: work from the kept ACS counts
         acs = rec['households_le_ami_pct_acs']
@@ -125,9 +127,14 @@ def apply(rec, chas, sign, homes=None):
     rec['gap_units_minus_households_le_ami_pct'] = gap
     if sign == 'units_minus_households':
         rec['coverage_le_ami_pct'] = cov
-    # Homes with no cash rent (ACS) still count as housing someone at every
-    # tier, as in build_place_ami_gap.py: the most generous assumption, so the
-    # result stays a minimum.
+    # Occupied rental homes that CHAS does not split by rent (no cash rent,
+    # mostly) house renter households counted at every tier, so they count as
+    # housing someone at every tier, as build_place_ami_gap.py does with ACS's
+    # no-cash-rent homes: the most generous assumption, so it stays a minimum.
+    # CHAS's own count is used so both sides stay on one source.
+    if not_split is not None:
+        rec['renter_units_no_cash_rent_acs'] = rec.get('renter_units_no_cash_rent_acs', rec.get('renter_units_no_cash_rent'))
+        rec['renter_units_no_cash_rent'] = int(not_split)
     rec['min_shortfall_matched_le_ami_pct'] = matched_shortfall_le(hh, units, int(rec.get('renter_units_no_cash_rent') or 0))
     return True
 
@@ -141,6 +148,26 @@ NOTE = ('Since 29 Dec 2026, tiers 30 to 80 use HUD CHAS 2019-2023 on both sides:
         '(data/hna/chas_affordable_available.json) also subtract homes rented by higher-income households.')
 
 
+V3_LINE = ('Methodology v3 (29 Dec 2026): tiers 30 to 80 use HUD CHAS 2019-2023 for both sides. Renter households are '
+           'matched to the income limit for their own household size; rental homes (rented or vacant for rent) are '
+           'counted at or below the rent affordable at the same limit. 40, 60 and 70 split CHAS\'s 31-50 and 51-80 groups '
+           'by the same geography\'s ACS shape. Tier 100 has no CHAS rent group and stays on ACS (the v2 method below). '
+           'v2 held every household to the four-person FY2026 limit against 2020-2024 incomes, which counted about 1.4 '
+           'times as many renter households at or below 30% as CHAS (median of 64 counties). The v2 counts stay as '
+           'households_le_ami_pct_acs and units_priced_affordable_le_ami_pct_acs. Methods section 16, '
+           'm-retired-ami-gap-acs-four-person-2026-12.')
+CHAS_SOURCE = {'name': 'HUD CHAS 2019-2023 (Tables 15C, 14B and 7), tiers 30-80',
+               'url': 'https://www.huduser.gov/portal/datasets/cp.html'}
+
+
+def stamp(doc):
+    doc['meta']['methodology_version'] = 3
+    m = [l for l in doc.get('methodology', []) if not str(l).startswith('Methodology v3')]
+    doc['methodology'] = [V3_LINE] + m
+    src = [x for x in doc.get('sources', []) if x.get('url') != CHAS_SOURCE['url']]
+    doc['sources'] = src + [CHAS_SOURCE]
+
+
 def main():
     aa = load(CHAS_AA)
 
@@ -148,14 +175,16 @@ def main():
     n = 0
     for rec in county['counties']:
         a = aa['counties'].get(rec['fips'])
-        n += apply(rec, chas_households_cumulative(a), 'units_minus_households', chas_homes_cumulative(a))
+        n += apply(rec, chas_households_cumulative(a), 'units_minus_households', chas_homes_cumulative(a),
+                   (a or {}).get('renter_homes_not_split_by_rent'))
     # Statewide = the sum of the 64 counties (as chas_affordable_available.json
     # builds it), not CHAS's own state row (170,372 at or below 30%).
     apply(county['statewide'], chas_households_cumulative(aa['statewide']), 'units_minus_households',
-          chas_homes_cumulative(aa['statewide']))
+          chas_homes_cumulative(aa['statewide']), aa['statewide'].get('renter_homes_not_split_by_rent'))
     county['meta']['demand_source'] = METHOD
     county['meta']['demand_note'] = NOTE
     county['meta']['chas_vintage'] = (aa.get('meta') or {}).get('vintage') or '2019-2023'
+    stamp(county)
     write(COUNTY_FILE, county)
 
     place = load(PLACE_FILE)
@@ -164,9 +193,12 @@ def main():
     items = places.items() if isinstance(places, dict) else ((r.get('fips'), r) for r in places)
     for geoid, rec in items:
         pa = aa['places'].get(str(geoid))
-        m += apply(rec, chas_households_cumulative(pa), 'households_minus_units', chas_homes_cumulative(pa))
+        m += apply(rec, chas_households_cumulative(pa), 'households_minus_units', chas_homes_cumulative(pa),
+                   (pa or {}).get('renter_homes_not_split_by_rent'))
     place.setdefault('meta', {})['demand_source'] = METHOD
     place['meta']['demand_note'] = NOTE
+    place['meta']['chas_vintage'] = county['meta']['chas_vintage']
+    stamp(place)
     write(PLACE_FILE, place)
     print('counties on CHAS demand: %d of %d; places: %d of %d' % (n, len(county['counties']), m, len(places)))
     st = county['statewide']
