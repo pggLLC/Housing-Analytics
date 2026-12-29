@@ -379,12 +379,12 @@
         {
           "file": "hub/market.js",
           "function": "renterReach",
-          "sha": "f1bf7b8ad63c66ca"
+          "sha": "ff43cc345cbf14c0"
         },
         {
           "file": "hub/market.js",
           "function": "buyingHereLine",
-          "sha": "6f906c3037739f65"
+          "sha": "cd038cdfc8691b75"
         },
         {
           "file": "hub/finder.js",

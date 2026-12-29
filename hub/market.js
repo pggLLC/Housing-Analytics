@@ -433,23 +433,29 @@
   function renterReach(s, ami, price) {
     var OF = global.OwnershipFinance, rec = s.place && s.place.rec, hh = rec && rec.households_le_ami_pct;
     if (!OF || !hh || !ami || !(price > 0)) return null;
-    var total = BUY_FLOORS.reduce(function (t, b) {
-      var lo = +hh[b[0]], hi = +hh[b[1]], pay = OF.maxAffordablePrice(ami, b[2]);
-      return isFinite(lo) && isFinite(hi) && pay != null && pay >= price ? t + Math.max(0, hi - lo) : t;
-    }, 0);
+    // edge: households in a band whose floor can't pay the price but whose top can, so some of them could
+    // (Codex on HA #3547: Aurora read "none" though 95% AMI could pay its $463,000 home).
+    var total = 0, edge = 0;
+    BUY_FLOORS.forEach(function (b) {
+      var lo = +hh[b[0]], hi = +hh[b[1]], n = isFinite(lo) && isFinite(hi) ? Math.max(0, hi - lo) : 0;
+      var pay = OF.maxAffordablePrice(ami, b[2]), top = OF.maxAffordablePrice(ami, +b[1] / 100);
+      if (pay != null && pay >= price) total += n;
+      else if (top != null && top >= price) edge += n;
+    });
     var all = +rec.renter_households_total, upTo = +hh['100'];
     if (!(all > 0) || !isFinite(upTo)) return null;
-    return { total: Math.round(total), upTo100: Math.round(upTo), above: Math.max(0, Math.round(all - upTo)), all: Math.round(all) };
+    return { total: Math.round(total), edge: Math.round(edge), upTo100: Math.round(upTo), above: Math.max(0, Math.round(all - upTo)), all: Math.round(all) };
   }
   // The Rental market check's line on buying here (paul 27 Dec 2026, plan step 2, with the QA fixes): who could pay the
   // typical home from income alone, the renters over 100% AMI it leaves unpriced, and that the capture rate is unchanged.
   function buyingHereLine(s, g) {
     var r = s.place ? reachPart(s) : null, n = r && r.home ? renterReach(s, r.ami, r.home) : null;
     if (!n) return '';
-    return '<strong>Buying here:</strong> ' + (n.total === 0 ? 'none of the ' : esc(num(n.total)) + ' of the ') + esc(num(n.upTo100)) +
+    return '<strong>Buying here:</strong> counting each income band at its lowest income, ' + (n.total === 0 ? 'none of the ' : esc(num(n.total)) + ' of the ') + esc(num(n.upTo100)) +
       ' renter households earning up to 100% AMI could pay the typical home ($' + esc(num(r.home)) + ', ' + esc(r.homeSrc[0]) + ') from income alone.' +
+      (n.edge > 0 ? ' Another ' + esc(num(n.edge)) + ' are in a band whose top could pay it, so some of them could.' : '') +
       (n.above > 0 ? ' The ' + esc(num(n.above)) + ' earning more were not priced, and some could.' : '') +
-      (n.total > 0 ? ' Being able to pay doesn’t mean they will buy: many renters who could keep renting, for example to avoid upkeep.' : '') +
+      (n.total + n.edge > 0 ? ' Being able to pay doesn’t mean they will buy: many renters who could keep renting, for example to avoid upkeep.' : '') +
       ' The capture rate above does not change. <a href="#/for-sale?g=' + esc(encodeURIComponent(g)) + '">Buyer market check →</a>';
   }
   function buyerPart(s, r, price, sold) {
