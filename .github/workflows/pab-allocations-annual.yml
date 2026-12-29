@@ -26,12 +26,21 @@ concurrency:
 
 jobs:
   refresh:
+    # The deploy key lives in the data-bots environment, which only main can use, so a
+    # branch cannot read it to push past main's checks (docs/OWNER-MANUAL.md).
+    environment:
+      name: ${{ github.ref == 'refs/heads/main' && 'data-bots' || '' }}
+      deployment: false
     name: Fetch + reconcile + commit
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+      - name: Push with the data bots' deploy key (when set)
+        uses: ./.github/actions/bot-push-key
+        with:
+          key: ${{ secrets.BOT_DEPLOY_KEY }}
 
       - name: Set up Node.js
         uses: actions/setup-node@v7

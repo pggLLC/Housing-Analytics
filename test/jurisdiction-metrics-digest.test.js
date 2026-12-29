@@ -64,11 +64,11 @@ const OWNERSHIP_AFFORD = {
   rateAnnual: require('../js/hna/ownership-finance.js').MORTGAGE_RATE.rateAnnual,
   termYears: 30,
   downPaymentPct: 0.10,
-  propertyTaxPctAnnual: 0.0065,
-  insurancePctAnnual: 0.0035,
   pmiPctAnnual: 0.005,
   paymentToIncome: 0.30,
 };
+// Property tax and insurance are the county's measured rates (data/hna/county-owner-costs.json, 29 Dec 2026).
+const OWNER_COSTS = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data/hna/county-owner-costs.json'), 'utf8'));
 
 function readJson(file) {
   return JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -89,7 +89,8 @@ function placeAmiGap(geoid) {
   return readJson(path.join(ROOT, 'data/co_ami_gap_by_place.json')).places[String(geoid)];
 }
 
-function maxAffordablePrice(ami4Person, amiPct) {
+function maxAffordablePrice(ami4Person, amiPct, countyFips) {
+  const costs = OWNER_COSTS.counties[countyFips] || OWNER_COSTS.state;
   const income = Number(ami4Person) * amiPct;
   const monthlyBudget = income * OWNERSHIP_AFFORD.paymentToIncome / 12;
   const r = OWNERSHIP_AFFORD.rateAnnual / 12;
@@ -97,7 +98,7 @@ function maxAffordablePrice(ami4Person, amiPct) {
   const mortgageFactor = r ? r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1) : 1 / n;
   const loanShare = 1 - OWNERSHIP_AFFORD.downPaymentPct;
   const monthlyCostPerDollar = (loanShare * mortgageFactor)
-    + ((OWNERSHIP_AFFORD.propertyTaxPctAnnual + OWNERSHIP_AFFORD.insurancePctAnnual) / 12)
+    + ((costs.property_tax_rate + costs.insurance_rate) / 12)
     + (loanShare * OWNERSHIP_AFFORD.pmiPctAnnual / 12);
   return Math.round(monthlyBudget / monthlyCostPerDollar);
 }
@@ -340,10 +341,10 @@ test('regional BIPOC household source fields are cached for normal profile geogr
 
 test('regional owner-stock affordability recomputes from raw B25075 fields', () => {
   const fixtures = [
-    ['08045', countyAmiGap('08045')],
-    ['0803620', placeAmiGap('0803620')],
+    ['08045', countyAmiGap('08045'), '08045'],
+    ['0803620', placeAmiGap('0803620'), '08097'],
   ];
-  for (const [geoid, amiGap] of fixtures) {
+  for (const [geoid, amiGap, countyFips] of fixtures) {
     const digest = readJson(path.join(DIGEST_DIR, `${geoid}.json`));
     const summary = readJson(path.join(ROOT, 'data/hna/summary', `${geoid}.json`));
     const acs = summary.acsProfile || {};
@@ -354,7 +355,7 @@ test('regional owner-stock affordability recomputes from raw B25075 fields', () 
       [1.00, 'pct_owner_stock_affordable_100ami'],
       [1.20, 'pct_owner_stock_affordable_120ami'],
     ]) {
-      const expected = ownerStockAffordablePct(acs, maxAffordablePrice(amiGap.ami_4person, amiPct));
+      const expected = ownerStockAffordablePct(acs, maxAffordablePrice(amiGap.ami_4person, amiPct, countyFips));
       assert.strictEqual(digest.metrics[key].value, expected, `${geoid} ${key} raw B25075 recompute`);
     }
   }

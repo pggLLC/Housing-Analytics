@@ -75,6 +75,7 @@ test:run-ci-suite
 test:site-health
 test:feed-guard
 test:codex-clean
+test:bot-push-key
 test:hna-ownership-strategy
 test:ownership-finance
 test:mortgage-rate-one-source
@@ -536,6 +537,7 @@ test:forsale-jurisdiction
 test:recommendation
 test:recommendation-burden-vintages
 test:pmi-gate
+test:owner-costs
 test:paper-author
 test:keyless-census
 test:decision-tiles-loading

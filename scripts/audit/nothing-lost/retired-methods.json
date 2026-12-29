@@ -61,6 +61,47 @@
       "methods_text_approved": true,
       "rechecks": [],
       "methods_text_approved_on": "2026-12-28 (paul card, 'Approve as written')"
+    },
+    {
+      "id": "ownership-flat-property-tax",
+      "what": "A flat 0.65% property tax rate of home value for every Colorado county in the ownership affordability engine (js/hna/ownership-finance.js, hna-utils, hna-ownership-need, the model registry, the digest builder).",
+      "why": "Drift review 27 Dec 2026: against ACS 2020-2024 median real estate taxes paid over median value (B25103/B25077), 0.65% was above all 64 counties; state 0.482%, middle county 0.386%.",
+      "analysis": "data/hna/county-owner-costs.json from data/hna/source/owner-costs/acs_b25103_b25077_county.csv; why-doc for the drift choices, 29 Dec 2026, reproduced by its QA.",
+      "replaced_by": "The county's measured rate (countyFips), else the state's 0.482%.",
+      "might_return_if": "Never as a flat rate; a recheck on ACS 2021-2025 compares the measured rates again.",
+      "recheck_on": [
+        "ACS 2021-2025 5-year (21 Jan 2027)"
+      ],
+      "methods_anchor": "#m-retired-flat-tax-2026-12",
+      "status": "retired",
+      "retired": "2026-12-29",
+      "pr": "HA #3551; member Methods coho-backend #329; lab callers after re-pin",
+      "rerun": "python3 scripts/hna/build_owner_costs.py on new sources; compare the flat rate with each county's measured rate (test/owner-costs.test.js).",
+      "next_recheck": "2027-12-29",
+      "methods_text_approved": true,
+      "rechecks": [],
+      "methods_text_approved_on": "2026-12-29"
+    },
+    {
+      "id": "ownership-flat-insurance",
+      "what": "Homeowners insurance at a flat 0.35% of home value (0.85% in the first_time_buyer, conventional_dti, fha_insured and usda_rd models).",
+      "why": "Drift review 27 Dec 2026: Treasury FIO 2022 premiums per policy, owner-weighted, carried to Nov 2026 by BLS PPI PCU5241265241262 (+33.2%), give about $3,680 a year on the state median home ($539,400), against $1,888 at 0.35%.",
+      "analysis": "data/hna/county-owner-costs.json from data/hna/source/owner-costs/ (FIO ZIP premiums, ACS B25003 by ZCTA, Census ZCTA-county file, FRED PPI); why-doc for the drift choices, 29 Dec 2026, reproduced by its QA.",
+      "replaced_by": "The county's FIO premium carried forward by the PPI, over its ACS median value (countyFips), else the state's 0.683%.",
+      "might_return_if": "Never as a flat rate; a new FIO release or a year of PPI moves the measured rates.",
+      "recheck_on": [
+        "new Treasury FIO homeowners data",
+        "ACS 2021-2025 5-year"
+      ],
+      "methods_anchor": "#m-retired-flat-insurance-2026-12",
+      "status": "retired",
+      "retired": "2026-12-29",
+      "pr": "HA #3551; member Methods coho-backend #329; lab callers after re-pin",
+      "rerun": "python3 scripts/hna/build_owner_costs.py on new sources; compare the flat rate with each county's measured rate (test/owner-costs.test.js).",
+      "next_recheck": "2027-12-29",
+      "methods_text_approved": true,
+      "rechecks": [],
+      "methods_text_approved_on": "2026-12-29"
     }
   ]
 }

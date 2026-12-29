@@ -52,6 +52,11 @@ concurrency:
 
 jobs:
   fetch-parcel-zoning:
+    # The deploy key lives in the data-bots environment, which only main can use, so a
+    # branch cannot read it to push past main's checks (docs/OWNER-MANUAL.md).
+    environment:
+      name: ${{ github.ref == 'refs/heads/main' && 'data-bots' || '' }}
+      deployment: false
     runs-on: ubuntu-latest
     # Was 30. Recent runs take 11-12 min (runs 28-29, 2026-09-20/27), of which
     # the network fetches vary most (parcel fetch 1-5 min, zoning ~5 min). The
@@ -81,6 +86,10 @@ jobs:
           # which measures the repo's own commit history. A shallow clone made
           # it publish repo.first_commit = the build date (rebuild-bps-permits.yml).
           fetch-depth: 0
+      - name: Push with the data bots' deploy key (when set)
+        uses: ./.github/actions/bot-push-key
+        with:
+          key: ${{ secrets.BOT_DEPLOY_KEY }}
 
       - name: Set up Python
         uses: actions/setup-python@v7
