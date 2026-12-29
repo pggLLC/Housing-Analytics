@@ -12,9 +12,10 @@
    "data/hna/ranking-index.json",
    "data/hna/permits.json",
    "data/chfa-income-rent-limits-2026.json",
-   "data/chfa-lihtc.json"
+   "data/chfa-lihtc.json",
+   "data/hna/chas_affordable_available.json"
   ],
-  "need_measure": "housing_gap_units from the ranking index: renter households at or below 30% AMI minus rental homes priced affordable to them (ACS 5-year B25118 and B25063, with HUD income limits; data/co_ami_gap_by_county.json). Priced-affordable, not HUD CHAS affordable-and-available.",
+  "need_measure": "Homes short at or below 30% AMI: HUD CHAS 2019-2023 affordable and available count (homes_short, data/hna/chas_affordable_available.json). Renter households at or below 30% of HUD area median family income minus rental homes that are affordable to them and vacant or rented by a household at or below that income, floored at 0. A home rented by a higher earner is not counted as available. Small counties carry wide margins (gap_units_30ami_moe_90). The price-only count (gap_units_30ami_price_only, from the ranking index) is kept for reference.",
   "coverage_measure": "LIHTC units awarded in the window per 100 households in the ≤30% AMI gap. Units are round award units (restricted units where the report prints them, else total units) plus the low-income units of 4% bond deals on CHFA's property list that no round award accounts for. LIHTC mostly serves 60% AMI, so this is a scale comparison, not a claim that each unit closes a ≤30% gap.",
   "bond_deal_method": "CHFA's round award reports leave out most 4% credits paired with private activity bonds, which CHFA awards outside the rounds. Every 4% property on CHFA's tax credit property list (data/chfa-lihtc.json) with an award year from 2016 to 2026 is matched to the round award ledger: same county, award within two years, and alike names (or partly alike names with the same number of homes, or one building of a larger award, or the same homes and year when a deal was renamed). The 122 properties no round award accounts for add their low-income units (LI_UNITS) to their county. Matching errs toward a match, so a doubtful pair is not counted twice. From 2021 CHFA also prints bond-only deals in its federal 4% award report, which the ledger reads, so most added deals are from 2016 to 2022. The property list runs through 2025.",
   "bond_feed_last_year": 2025,
@@ -1250,10 +1251,10 @@
    }
   ],
   "quadrant_split": {
-   "gap_per_1000_residents": 2.4,
-   "lihtc_units_per_100_gap": 49.1
+   "gap_per_1000_residents": 15.4,
+   "lihtc_units_per_100_gap": 24.1
   },
-  "quadrant_method": "Counties split at the median of need per 1,000 residents (2.4) and of LIHTC units per 100 gap households (49.1).",
+  "quadrant_method": "Counties split at the median of need per 1,000 residents (15.4) and of LIHTC units per 100 gap households (24.1).",
   "flag_method": "high-vacancy: active-market vacancy (ACS B25004 for-rent plus for-sale-only, over all units) at or above the county 75th percentile, 2.4%. building-ahead: permits over the last five years at least 2× DOLA's projected annual household growth. Flags describe the market; they are not a judgment that any project was wasted.",
   "credit_note": "Credit amounts are the ANNUAL credit CHFA awards (claimed over 10 years federally); Prop 123 amounts are dollars awarded, or requested where a preliminary selection list prints only the request.",
   "unplaced_awards": 7,
@@ -1290,11 +1291,11 @@
   "prop123_mixed_income_share_pct": 24.6,
   "prop123_homeownership_share_pct": 4.1,
   "quadrants": {
-   "underserved": 16,
-   "aligned": 16,
-   "not-computable": 25,
-   "funded-above-need": 4,
-   "low-need-low-funding": 3
+   "aligned": 18,
+   "underserved": 14,
+   "funded-above-need": 13,
+   "low-need-low-funding": 17,
+   "not-computable": 2
   },
   "counties_soft_and_funded": [
    "Summit County",
@@ -1424,12 +1425,14 @@
    "region": "Front Range",
    "population": 328961,
    "need": {
-    "gap_units_30ami": 10665,
+    "gap_units_30ami": 12380,
+    "gap_units_30ami_moe_90": 896,
+    "gap_units_30ami_price_only": 10665,
     "gap_units_50ami": 10335,
     "overall_need_score": 86.2,
     "pct_renter_severe_burdened": 31.6,
-    "gap_per_1000_residents": 32.4,
-    "share_of_state_gap": 11.76
+    "gap_per_1000_residents": 37.6,
+    "share_of_state_gap": 10.05
    },
    "market": {
     "active_market_vacancy_pct": 2.1,
@@ -1459,7 +1462,7 @@
     "prop123_units": 458,
     "prop123_mixed_income_dollars": 0,
     "prop123_homeownership_dollars": 1558333,
-    "lihtc_units_per_100_gap": 31.7,
+    "lihtc_units_per_100_gap": 27.4,
     "federal_9pct_credit_per_unit_annual": 24449,
     "share_of_state_lihtc_units": 8.38
    },
@@ -1470,7 +1473,7 @@
      "tax_credit_share_of_permits_pct": 9.7
     }
    ],
-   "quadrant": "underserved"
+   "quadrant": "aligned"
   },
   {
    "fips": "08005",
@@ -1478,12 +1481,14 @@
    "region": "Front Range",
    "population": 659844,
    "need": {
-    "gap_units_30ami": 13025,
+    "gap_units_30ami": 15415,
+    "gap_units_30ami_moe_90": 1245,
+    "gap_units_30ami_price_only": 13025,
     "gap_units_50ami": 15915,
     "overall_need_score": 79.3,
     "pct_renter_severe_burdened": 24.7,
-    "gap_per_1000_residents": 19.7,
-    "share_of_state_gap": 14.36
+    "gap_per_1000_residents": 23.4,
+    "share_of_state_gap": 12.52
    },
    "market": {
     "active_market_vacancy_pct": 2.3,
@@ -1513,7 +1518,7 @@
     "prop123_units": 955,
     "prop123_mixed_income_dollars": 0,
     "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": 28.4,
+    "lihtc_units_per_100_gap": 24,
     "federal_9pct_credit_per_unit_annual": 26023,
     "share_of_state_lihtc_units": 9.14
    },
@@ -1532,12 +1537,14 @@
    "region": "Front Range",
    "population": 579377,
    "need": {
-    "gap_units_30ami": 8625,
+    "gap_units_30ami": 10970,
+    "gap_units_30ami_moe_90": 911,
+    "gap_units_30ami_price_only": 8625,
     "gap_units_50ami": 8860,
     "overall_need_score": 79.3,
     "pct_renter_severe_burdened": 24.1,
-    "gap_per_1000_residents": 14.9,
-    "share_of_state_gap": 9.51
+    "gap_per_1000_residents": 18.9,
+    "share_of_state_gap": 8.91
    },
    "market": {
     "active_market_vacancy_pct": 1.8,
@@ -1567,12 +1574,12 @@
     "prop123_units": 823,
     "prop123_mixed_income_dollars": 1881360,
     "prop123_homeownership_dollars": 5450000,
-    "lihtc_units_per_100_gap": 36.7,
+    "lihtc_units_per_100_gap": 28.9,
     "federal_9pct_credit_per_unit_annual": 24421,
     "share_of_state_lihtc_units": 7.83
    },
    "flags": [],
-   "quadrant": "underserved"
+   "quadrant": "aligned"
   },
   {
    "fips": "08037",
@@ -1580,12 +1587,14 @@
    "region": "Mountains",
    "population": 55135,
    "need": {
-    "gap_units_30ami": 550,
+    "gap_units_30ami": 850,
+    "gap_units_30ami_moe_90": 368,
+    "gap_units_30ami_price_only": 550,
     "gap_units_50ami": 955,
     "overall_need_score": 78.3,
     "pct_renter_severe_burdened": 29.1,
-    "gap_per_1000_residents": 10,
-    "share_of_state_gap": 0.61
+    "gap_per_1000_residents": 15.4,
+    "share_of_state_gap": 0.69
    },
    "market": {
     "active_market_vacancy_pct": 4.6,
@@ -1615,7 +1624,7 @@
     "prop123_units": 0,
     "prop123_mixed_income_dollars": 0,
     "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": 49.1,
+    "lihtc_units_per_100_gap": 31.8,
     "federal_9pct_credit_per_unit_annual": null,
     "federal_9pct_credit_per_unit_unavailable_reason": "no 9% awards in the window",
     "share_of_state_lihtc_units": 0.67
@@ -1634,12 +1643,14 @@
    "region": "Mountains",
    "population": 31017,
    "need": {
-    "gap_units_30ami": 0,
+    "gap_units_30ami": 90,
+    "gap_units_30ami_moe_90": 207,
+    "gap_units_30ami_price_only": 0,
     "gap_units_50ami": 0,
     "overall_need_score": 78.3,
     "pct_renter_severe_burdened": 19.3,
-    "gap_per_1000_residents": 0,
-    "share_of_state_gap": 0
+    "gap_per_1000_residents": 2.9,
+    "share_of_state_gap": 0.07
    },
    "market": {
     "active_market_vacancy_pct": 8.7,
@@ -1669,8 +1680,7 @@
     "prop123_units": 139,
     "prop123_mixed_income_dollars": 0,
     "prop123_homeownership_dollars": 2050000,
-    "lihtc_units_per_100_gap": null,
-    "lihtc_units_per_100_gap_unavailable_reason": "the measured ≤30% AMI gap is zero",
+    "lihtc_units_per_100_gap": 295.6,
     "federal_9pct_credit_per_unit_annual": 24237,
     "share_of_state_lihtc_units": 0.66
    },
@@ -1685,8 +1695,7 @@
      "tax_credit_share_of_permits_pct": 8.4
     }
    ],
-   "quadrant": null,
-   "quadrant_unavailable_reason": "the measured ≤30% AMI gap is zero"
+   "quadrant": "funded-above-need"
   },
   {
    "fips": "08001",
@@ -1694,12 +1703,14 @@
    "region": "Front Range",
    "population": 530225,
    "need": {
-    "gap_units_30ami": 8780,
+    "gap_units_30ami": 11155,
+    "gap_units_30ami_moe_90": 1053,
+    "gap_units_30ami_price_only": 8780,
     "gap_units_50ami": 8240,
     "overall_need_score": 75.9,
     "pct_renter_severe_burdened": 24.8,
-    "gap_per_1000_residents": 16.6,
-    "share_of_state_gap": 9.68
+    "gap_per_1000_residents": 21,
+    "share_of_state_gap": 9.06
    },
    "market": {
     "active_market_vacancy_pct": 1.5,
@@ -1729,7 +1740,7 @@
     "prop123_units": 745,
     "prop123_mixed_income_dollars": 3000000,
     "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": 56.2,
+    "lihtc_units_per_100_gap": 44.2,
     "federal_9pct_credit_per_unit_annual": 23400,
     "share_of_state_lihtc_units": 12.21
    },
@@ -1742,12 +1753,14 @@
    "region": "Front Range",
    "population": 367368,
    "need": {
-    "gap_units_30ami": 7485,
+    "gap_units_30ami": 10085,
+    "gap_units_30ami_moe_90": 945,
+    "gap_units_30ami_price_only": 7485,
     "gap_units_50ami": 6340,
     "overall_need_score": 75.5,
     "pct_renter_severe_burdened": 26.1,
-    "gap_per_1000_residents": 20.4,
-    "share_of_state_gap": 8.25
+    "gap_per_1000_residents": 27.5,
+    "share_of_state_gap": 8.19
    },
    "market": {
     "active_market_vacancy_pct": 1.6,
@@ -1777,12 +1790,12 @@
     "prop123_units": 375,
     "prop123_mixed_income_dollars": 7000000,
     "prop123_homeownership_dollars": 890000,
-    "lihtc_units_per_100_gap": 32.5,
+    "lihtc_units_per_100_gap": 24.1,
     "federal_9pct_credit_per_unit_annual": 24613,
     "share_of_state_lihtc_units": 6.01
    },
    "flags": [],
-   "quadrant": "underserved"
+   "quadrant": "aligned"
   },
   {
    "fips": "08031",
@@ -1790,12 +1803,14 @@
    "region": "Front Range",
    "population": 718877,
    "need": {
-    "gap_units_30ami": 18965,
+    "gap_units_30ami": 23755,
+    "gap_units_30ami_moe_90": 1580,
+    "gap_units_30ami_price_only": 18965,
     "gap_units_50ami": 18455,
     "overall_need_score": 74.4,
     "pct_renter_severe_burdened": 20.8,
-    "gap_per_1000_residents": 26.4,
-    "share_of_state_gap": 20.91
+    "gap_per_1000_residents": 33,
+    "share_of_state_gap": 19.29
    },
    "market": {
     "active_market_vacancy_pct": 3.3,
@@ -1825,7 +1840,7 @@
     "prop123_units": 3326,
     "prop123_mixed_income_dollars": 32699545,
     "prop123_homeownership_dollars": 1975000,
-    "lihtc_units_per_100_gap": 56.3,
+    "lihtc_units_per_100_gap": 45,
     "federal_9pct_credit_per_unit_annual": 21396,
     "share_of_state_lihtc_units": 26.44
    },
@@ -1843,12 +1858,14 @@
    "region": "Mountains",
    "population": 24825,
    "need": {
-    "gap_units_30ami": 15,
+    "gap_units_30ami": 140,
+    "gap_units_30ami_moe_90": 121,
+    "gap_units_30ami_price_only": 15,
     "gap_units_50ami": 201,
     "overall_need_score": 71.5,
     "pct_renter_severe_burdened": 25.4,
-    "gap_per_1000_residents": 0.6,
-    "share_of_state_gap": 0.02
+    "gap_per_1000_residents": 5.6,
+    "share_of_state_gap": 0.11
    },
    "market": {
     "active_market_vacancy_pct": 1.3,
@@ -1878,7 +1895,7 @@
     "prop123_units": 140,
     "prop123_mixed_income_dollars": 0,
     "prop123_homeownership_dollars": 756000,
-    "lihtc_units_per_100_gap": 240,
+    "lihtc_units_per_100_gap": 25.7,
     "federal_9pct_credit_per_unit_annual": 50000,
     "share_of_state_lihtc_units": 0.09
    },
@@ -1897,12 +1914,14 @@
    "region": "Mountains",
    "population": 25084,
    "need": {
-    "gap_units_30ami": 5,
+    "gap_units_30ami": 220,
+    "gap_units_30ami_moe_90": 146,
+    "gap_units_30ami_price_only": 5,
     "gap_units_50ami": 0,
     "overall_need_score": 71.4,
     "pct_renter_severe_burdened": 24.5,
-    "gap_per_1000_residents": 0.2,
-    "share_of_state_gap": 0.01
+    "gap_per_1000_residents": 8.8,
+    "share_of_state_gap": 0.18
    },
    "market": {
     "active_market_vacancy_pct": 5.3,
@@ -1932,7 +1951,7 @@
     "prop123_units": 0,
     "prop123_mixed_income_dollars": 0,
     "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": 2460,
+    "lihtc_units_per_100_gap": 55.9,
     "federal_9pct_credit_per_unit_annual": 28125,
     "share_of_state_lihtc_units": 0.3
    },
@@ -1955,12 +1974,14 @@
    "region": "Front Range",
    "population": 377150,
    "need": {
-    "gap_units_30ami": 2320,
+    "gap_units_30ami": 2945,
+    "gap_units_30ami_moe_90": 473,
+    "gap_units_30ami_price_only": 2320,
     "gap_units_50ami": 4855,
     "overall_need_score": 71,
     "pct_renter_severe_burdened": 21.2,
-    "gap_per_1000_residents": 6.2,
-    "share_of_state_gap": 2.56
+    "gap_per_1000_residents": 7.8,
+    "share_of_state_gap": 2.39
    },
    "market": {
     "active_market_vacancy_pct": 1.4,
@@ -1990,12 +2011,12 @@
     "prop123_units": 333,
     "prop123_mixed_income_dollars": 0,
     "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": 74.5,
+    "lihtc_units_per_100_gap": 58.7,
     "federal_9pct_credit_per_unit_annual": 20943,
     "share_of_state_lihtc_units": 4.28
    },
    "flags": [],
-   "quadrant": "aligned"
+   "quadrant": "funded-above-need"
   },
   {
    "fips": "08041",
@@ -2003,12 +2024,14 @@
    "region": "Front Range",
    "population": 742999,
    "need": {
-    "gap_units_30ami": 10035,
+    "gap_units_30ami": 12985,
+    "gap_units_30ami_moe_90": 1073,
+    "gap_units_30ami_price_only": 10035,
     "gap_units_50ami": 12005,
     "overall_need_score": 69.6,
     "pct_renter_severe_burdened": 23.6,
-    "gap_per_1000_residents": 13.5,
-    "share_of_state_gap": 11.06
+    "gap_per_1000_residents": 17.5,
+    "share_of_state_gap": 10.55
    },
    "market": {
     "active_market_vacancy_pct": 1.9,
@@ -2038,7 +2061,7 @@
     "prop123_units": 1278,
     "prop123_mixed_income_dollars": 12818096,
     "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": 40.7,
+    "lihtc_units_per_100_gap": 31.5,
     "federal_9pct_credit_per_unit_annual": 24838,
     "share_of_state_lihtc_units": 10.11
    },
@@ -2049,7 +2072,7 @@
      "tax_credit_share_of_permits_pct": 6.9
     }
    ],
-   "quadrant": "underserved"
+   "quadrant": "aligned"
   },
   {
    "fips": "08014",
@@ -2057,12 +2080,14 @@
    "region": "Front Range",
    "population": 76304,
    "need": {
-    "gap_units_30ami": 1015,
+    "gap_units_30ami": 1215,
+    "gap_units_30ami_moe_90": 255,
+    "gap_units_30ami_price_only": 1015,
     "gap_units_50ami": 1400,
     "overall_need_score": 68.4,
     "pct_renter_severe_burdened": 18.7,
-    "gap_per_1000_residents": 13.3,
-    "share_of_state_gap": 1.12
+    "gap_per_1000_residents": 15.9,
+    "share_of_state_gap": 0.99
    },
    "market": {
     "active_market_vacancy_pct": 1.6,
@@ -2092,7 +2117,7 @@
     "prop123_units": 82,
     "prop123_mixed_income_dollars": 0,
     "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": 65.7,
+    "lihtc_units_per_100_gap": 54.9,
     "federal_9pct_credit_per_unit_annual": 28659,
     "share_of_state_lihtc_units": 1.65
    },
@@ -2105,12 +2130,14 @@
    "region": "Southwest",
    "population": 56331,
    "need": {
-    "gap_units_30ami": 625,
+    "gap_units_30ami": 1235,
+    "gap_units_30ami_moe_90": 353,
+    "gap_units_30ami_price_only": 625,
     "gap_units_50ami": 55,
     "overall_need_score": 67.8,
     "pct_renter_severe_burdened": 23,
-    "gap_per_1000_residents": 11.1,
-    "share_of_state_gap": 0.69
+    "gap_per_1000_residents": 21.9,
+    "share_of_state_gap": 1
    },
    "market": {
     "active_market_vacancy_pct": 2,
@@ -2140,7 +2167,7 @@
     "prop123_units": 27,
     "prop123_mixed_income_dollars": 0,
     "prop123_homeownership_dollars": 1550000,
-    "lihtc_units_per_100_gap": 50.7,
+    "lihtc_units_per_100_gap": 25.7,
     "federal_9pct_credit_per_unit_annual": 24302,
     "share_of_state_lihtc_units": 0.78
    },
@@ -2153,12 +2180,14 @@
    "region": "Front Range",
    "population": 350396,
    "need": {
-    "gap_units_30ami": 2210,
+    "gap_units_30ami": 4185,
+    "gap_units_30ami_moe_90": 540,
+    "gap_units_30ami_price_only": 2210,
     "gap_units_50ami": 1295,
     "overall_need_score": 66,
     "pct_renter_severe_burdened": 25.4,
-    "gap_per_1000_residents": 6.3,
-    "share_of_state_gap": 2.44
+    "gap_per_1000_residents": 11.9,
+    "share_of_state_gap": 3.4
    },
    "market": {
     "active_market_vacancy_pct": 2.1,
@@ -2188,12 +2217,12 @@
     "prop123_units": 412,
     "prop123_mixed_income_dollars": 8049671,
     "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": 46.3,
+    "lihtc_units_per_100_gap": 24.5,
     "federal_9pct_credit_per_unit_annual": 24095,
     "share_of_state_lihtc_units": 2.53
    },
    "flags": [],
-   "quadrant": "underserved"
+   "quadrant": "funded-above-need"
   },
   {
    "fips": "08097",
@@ -2201,12 +2230,14 @@
    "region": "Mountains",
    "population": 16985,
    "need": {
-    "gap_units_30ami": 145,
+    "gap_units_30ami": 330,
+    "gap_units_30ami_moe_90": 205,
+    "gap_units_30ami_price_only": 145,
     "gap_units_50ami": 45,
     "overall_need_score": 64.5,
     "pct_renter_severe_burdened": 14.3,
-    "gap_per_1000_residents": 8.5,
-    "share_of_state_gap": 0.16
+    "gap_per_1000_residents": 19.4,
+    "share_of_state_gap": 0.27
    },
    "market": {
     "active_market_vacancy_pct": 2.1,
@@ -2236,7 +2267,7 @@
     "prop123_units": 66,
     "prop123_mixed_income_dollars": 5000000,
     "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": 75.2,
+    "lihtc_units_per_100_gap": 33,
     "federal_9pct_credit_per_unit_annual": 24369,
     "share_of_state_lihtc_units": 0.27
    },
@@ -2255,12 +2286,14 @@
    "region": "Western Slope",
    "population": 7968,
    "need": {
-    "gap_units_30ami": 87,
+    "gap_units_30ami": 201,
+    "gap_units_30ami_moe_90": 110,
+    "gap_units_30ami_price_only": 87,
     "gap_units_50ami": 0,
     "overall_need_score": 63.8,
     "pct_renter_severe_burdened": 23.7,
-    "gap_per_1000_residents": 10.9,
-    "share_of_state_gap": 0.1
+    "gap_per_1000_residents": 25.2,
+    "share_of_state_gap": 0.16
    },
    "market": {
     "active_market_vacancy_pct": 2.3,
@@ -2304,12 +2337,14 @@
    "region": "Western Slope",
    "population": 5087,
    "need": {
-    "gap_units_30ami": 60,
+    "gap_units_30ami": 105,
+    "gap_units_30ami_moe_90": 80,
+    "gap_units_30ami_price_only": 60,
     "gap_units_50ami": 56,
     "overall_need_score": 62.1,
     "pct_renter_severe_burdened": 27.7,
-    "gap_per_1000_residents": 11.8,
-    "share_of_state_gap": 0.07
+    "gap_per_1000_residents": 20.6,
+    "share_of_state_gap": 0.09
    },
    "market": {
     "active_market_vacancy_pct": 3.7,
@@ -2339,7 +2374,7 @@
     "prop123_units": 13,
     "prop123_mixed_income_dollars": 0,
     "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": 50,
+    "lihtc_units_per_100_gap": 28.6,
     "federal_9pct_credit_per_unit_annual": 26667,
     "share_of_state_lihtc_units": 0.07
    },
@@ -2362,12 +2397,14 @@
    "region": "Western Slope",
    "population": 62479,
    "need": {
-    "gap_units_30ami": 786,
+    "gap_units_30ami": 960,
+    "gap_units_30ami_moe_90": 298,
+    "gap_units_30ami_price_only": 786,
     "gap_units_50ami": 0,
     "overall_need_score": 60.5,
     "pct_renter_severe_burdened": 19.5,
-    "gap_per_1000_residents": 12.6,
-    "share_of_state_gap": 0.87
+    "gap_per_1000_residents": 15.4,
+    "share_of_state_gap": 0.78
    },
    "market": {
     "active_market_vacancy_pct": 1.7,
@@ -2397,7 +2434,7 @@
     "prop123_units": 260,
     "prop123_mixed_income_dollars": 0,
     "prop123_homeownership_dollars": 720000,
-    "lihtc_units_per_100_gap": 55.7,
+    "lihtc_units_per_100_gap": 45.6,
     "federal_9pct_credit_per_unit_annual": 25790,
     "share_of_state_lihtc_units": 1.08
    },
@@ -2410,12 +2447,14 @@
    "region": "Western Slope",
    "population": 158601,
    "need": {
-    "gap_units_30ami": 990,
+    "gap_units_30ami": 2505,
+    "gap_units_30ami_moe_90": 491,
+    "gap_units_30ami_price_only": 990,
     "gap_units_50ami": 0,
     "overall_need_score": 59.1,
     "pct_renter_severe_burdened": 22.1,
-    "gap_per_1000_residents": 6.2,
-    "share_of_state_gap": 1.09
+    "gap_per_1000_residents": 15.8,
+    "share_of_state_gap": 2.03
    },
    "market": {
     "active_market_vacancy_pct": 1.3,
@@ -2445,7 +2484,7 @@
     "prop123_units": 936,
     "prop123_mixed_income_dollars": 18997474,
     "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": 70.2,
+    "lihtc_units_per_100_gap": 27.7,
     "federal_9pct_credit_per_unit_annual": 24893,
     "share_of_state_lihtc_units": 1.72
    },
@@ -2458,12 +2497,14 @@
    "region": "Front Range",
    "population": 169356,
    "need": {
-    "gap_units_30ami": 2790,
+    "gap_units_30ami": 4305,
+    "gap_units_30ami_moe_90": 526,
+    "gap_units_30ami_price_only": 2790,
     "gap_units_50ami": 0,
     "overall_need_score": 56.5,
     "pct_renter_severe_burdened": 25.8,
-    "gap_per_1000_residents": 16.5,
-    "share_of_state_gap": 3.08
+    "gap_per_1000_residents": 25.4,
+    "share_of_state_gap": 3.5
    },
    "market": {
     "active_market_vacancy_pct": 1.3,
@@ -2493,7 +2534,7 @@
     "prop123_units": 139,
     "prop123_mixed_income_dollars": 0,
     "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": 19.8,
+    "lihtc_units_per_100_gap": 12.8,
     "federal_9pct_credit_per_unit_annual": 23083,
     "share_of_state_lihtc_units": 1.37
    },
@@ -2506,12 +2547,14 @@
    "region": "Western Slope",
    "population": 17241,
    "need": {
-    "gap_units_30ami": 290,
+    "gap_units_30ami": 445,
+    "gap_units_30ami_moe_90": 238,
+    "gap_units_30ami_price_only": 290,
     "gap_units_50ami": 0,
     "overall_need_score": 55.4,
     "pct_renter_severe_burdened": 29.7,
-    "gap_per_1000_residents": 16.8,
-    "share_of_state_gap": 0.32
+    "gap_per_1000_residents": 25.8,
+    "share_of_state_gap": 0.36
    },
    "market": {
     "active_market_vacancy_pct": 2.5,
@@ -2541,7 +2584,7 @@
     "prop123_units": 107,
     "prop123_mixed_income_dollars": 0,
     "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": 24.1,
+    "lihtc_units_per_100_gap": 15.7,
     "federal_9pct_credit_per_unit_annual": 30811,
     "share_of_state_lihtc_units": 0.17
    },
@@ -2564,11 +2607,13 @@
    "region": "San Luis Valley",
    "population": 729,
    "need": {
-    "gap_units_30ami": 22,
+    "gap_units_30ami": 30,
+    "gap_units_30ami_moe_90": 38,
+    "gap_units_30ami_price_only": 22,
     "gap_units_50ami": 0,
     "overall_need_score": 55.4,
     "pct_renter_severe_burdened": 32.2,
-    "gap_per_1000_residents": 30.2,
+    "gap_per_1000_residents": 41.2,
     "share_of_state_gap": 0.02
    },
    "market": {
@@ -2613,12 +2658,14 @@
    "region": "Mountains",
    "population": 20178,
    "need": {
-    "gap_units_30ami": 186,
+    "gap_units_30ami": 300,
+    "gap_units_30ami_moe_90": 187,
+    "gap_units_30ami_price_only": 186,
     "gap_units_50ami": 276,
     "overall_need_score": 54.4,
     "pct_renter_severe_burdened": 21.1,
-    "gap_per_1000_residents": 9.2,
-    "share_of_state_gap": 0.21
+    "gap_per_1000_residents": 14.9,
+    "share_of_state_gap": 0.24
    },
    "market": {
     "active_market_vacancy_pct": 0.6,
@@ -2648,7 +2695,7 @@
     "prop123_units": 170,
     "prop123_mixed_income_dollars": 0,
     "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": 70.4,
+    "lihtc_units_per_100_gap": 43.7,
     "federal_9pct_credit_per_unit_annual": 22629,
     "share_of_state_lihtc_units": 0.32
    },
@@ -2659,7 +2706,7 @@
      "tax_credit_share_of_permits_pct": 0
     }
    ],
-   "quadrant": "aligned"
+   "quadrant": "funded-above-need"
   },
   {
    "fips": "08029",
@@ -2667,12 +2714,14 @@
    "region": "Western Slope",
    "population": 31598,
    "need": {
-    "gap_units_30ami": 115,
+    "gap_units_30ami": 490,
+    "gap_units_30ami_moe_90": 169,
+    "gap_units_30ami_price_only": 115,
     "gap_units_50ami": 0,
     "overall_need_score": 52.8,
     "pct_renter_severe_burdened": 23.3,
-    "gap_per_1000_residents": 3.6,
-    "share_of_state_gap": 0.13
+    "gap_per_1000_residents": 15.5,
+    "share_of_state_gap": 0.4
    },
    "market": {
     "active_market_vacancy_pct": 1.9,
@@ -2702,12 +2751,12 @@
     "prop123_units": 0,
     "prop123_mixed_income_dollars": 0,
     "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": 87,
+    "lihtc_units_per_100_gap": 20.4,
     "federal_9pct_credit_per_unit_annual": 27963,
     "share_of_state_lihtc_units": 0.25
    },
    "flags": [],
-   "quadrant": "aligned"
+   "quadrant": "underserved"
   },
   {
    "fips": "08019",
@@ -2715,12 +2764,14 @@
    "region": "Front Range",
    "population": 9262,
    "need": {
-    "gap_units_30ami": 91,
+    "gap_units_30ami": 130,
+    "gap_units_30ami_moe_90": 91,
+    "gap_units_30ami_price_only": 91,
     "gap_units_50ami": 0,
     "overall_need_score": 52.6,
     "pct_renter_severe_burdened": 18.9,
-    "gap_per_1000_residents": 9.8,
-    "share_of_state_gap": 0.1
+    "gap_per_1000_residents": 14,
+    "share_of_state_gap": 0.11
    },
    "market": {
     "active_market_vacancy_pct": 1,
@@ -2750,7 +2801,7 @@
     "prop123_units": 196,
     "prop123_mixed_income_dollars": 8500000,
     "prop123_homeownership_dollars": 1820000,
-    "lihtc_units_per_100_gap": 51.6,
+    "lihtc_units_per_100_gap": 36.2,
     "federal_9pct_credit_per_unit_annual": 24630,
     "share_of_state_lihtc_units": 0.12
    },
@@ -2761,7 +2812,7 @@
      "tax_credit_share_of_permits_pct": 0
     }
    ],
-   "quadrant": "aligned"
+   "quadrant": "funded-above-need"
   },
   {
    "fips": "08085",
@@ -2769,12 +2820,14 @@
    "region": "Western Slope",
    "population": 43807,
    "need": {
-    "gap_units_30ami": 120,
+    "gap_units_30ami": 475,
+    "gap_units_30ami_moe_90": 206,
+    "gap_units_30ami_price_only": 120,
     "gap_units_50ami": 0,
     "overall_need_score": 47,
     "pct_renter_severe_burdened": 24.6,
-    "gap_per_1000_residents": 2.7,
-    "share_of_state_gap": 0.13
+    "gap_per_1000_residents": 10.8,
+    "share_of_state_gap": 0.39
    },
    "market": {
     "active_market_vacancy_pct": 1.5,
@@ -2804,12 +2857,12 @@
     "prop123_units": 172,
     "prop123_mixed_income_dollars": 8000000,
     "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": 223.3,
+    "lihtc_units_per_100_gap": 56.4,
     "federal_9pct_credit_per_unit_annual": 29688,
     "share_of_state_lihtc_units": 0.66
    },
    "flags": [],
-   "quadrant": "aligned"
+   "quadrant": "funded-above-need"
   },
   {
    "fips": "08049",
@@ -2817,12 +2870,14 @@
    "region": "Mountains",
    "population": 15895,
    "need": {
-    "gap_units_30ami": 20,
+    "gap_units_30ami": 205,
+    "gap_units_30ami_moe_90": 156,
+    "gap_units_30ami_price_only": 20,
     "gap_units_50ami": 0,
     "overall_need_score": 46.4,
     "pct_renter_severe_burdened": 23.7,
-    "gap_per_1000_residents": 1.3,
-    "share_of_state_gap": 0.02
+    "gap_per_1000_residents": 12.9,
+    "share_of_state_gap": 0.17
    },
    "market": {
     "active_market_vacancy_pct": 3.3,
@@ -2852,7 +2907,7 @@
     "prop123_units": 295,
     "prop123_mixed_income_dollars": 0,
     "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": 630,
+    "lihtc_units_per_100_gap": 61.5,
     "federal_9pct_credit_per_unit_annual": 22500,
     "share_of_state_lihtc_units": 0.31
    },
@@ -2875,12 +2930,14 @@
    "region": "Eastern Plains",
    "population": 5549,
    "need": {
-    "gap_units_30ami": 0,
+    "gap_units_30ami": 70,
+    "gap_units_30ami_moe_90": 60,
+    "gap_units_30ami_price_only": 0,
     "gap_units_50ami": 0,
     "overall_need_score": 46.3,
     "pct_renter_severe_burdened": 15.7,
-    "gap_per_1000_residents": 0,
-    "share_of_state_gap": 0
+    "gap_per_1000_residents": 12.6,
+    "share_of_state_gap": 0.06
    },
    "market": {
     "active_market_vacancy_pct": 1.1,
@@ -2910,15 +2967,13 @@
     "prop123_units": 0,
     "prop123_mixed_income_dollars": 0,
     "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": null,
-    "lihtc_units_per_100_gap_unavailable_reason": "the measured ≤30% AMI gap is zero",
+    "lihtc_units_per_100_gap": 0,
     "federal_9pct_credit_per_unit_annual": null,
     "federal_9pct_credit_per_unit_unavailable_reason": "no 9% awards in the window",
     "share_of_state_lihtc_units": 0
    },
    "flags": [],
-   "quadrant": null,
-   "quadrant_unavailable_reason": "the measured ≤30% AMI gap is zero"
+   "quadrant": "low-need-low-funding"
   },
   {
    "fips": "08083",
@@ -2926,12 +2981,14 @@
    "region": "Southwest",
    "population": 26412,
    "need": {
-    "gap_units_30ami": 165,
+    "gap_units_30ami": 445,
+    "gap_units_30ami_moe_90": 201,
+    "gap_units_30ami_price_only": 165,
     "gap_units_50ami": 0,
     "overall_need_score": 46,
     "pct_renter_severe_burdened": 19,
-    "gap_per_1000_residents": 6.2,
-    "share_of_state_gap": 0.18
+    "gap_per_1000_residents": 16.8,
+    "share_of_state_gap": 0.36
    },
    "market": {
     "active_market_vacancy_pct": 0.7,
@@ -2961,7 +3018,7 @@
     "prop123_units": 0,
     "prop123_mixed_income_dollars": 0,
     "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": 90.3,
+    "lihtc_units_per_100_gap": 33.5,
     "federal_9pct_credit_per_unit_annual": 28663,
     "share_of_state_lihtc_units": 0.37
    },
@@ -2974,12 +3031,14 @@
    "region": "San Luis Valley",
    "population": 16581,
    "need": {
-    "gap_units_30ami": 190,
+    "gap_units_30ami": 510,
+    "gap_units_30ami_moe_90": 199,
+    "gap_units_30ami_price_only": 190,
     "gap_units_50ami": 0,
     "overall_need_score": 43.9,
     "pct_renter_severe_burdened": 18.2,
-    "gap_per_1000_residents": 11.5,
-    "share_of_state_gap": 0.21
+    "gap_per_1000_residents": 30.8,
+    "share_of_state_gap": 0.41
    },
    "market": {
     "active_market_vacancy_pct": 1.6,
@@ -3009,7 +3068,7 @@
     "prop123_units": 0,
     "prop123_mixed_income_dollars": 0,
     "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": 71.6,
+    "lihtc_units_per_100_gap": 26.7,
     "federal_9pct_credit_per_unit_annual": 31878,
     "share_of_state_lihtc_units": 0.34
    },
@@ -3028,12 +3087,14 @@
    "region": "Mountains",
    "population": 7380,
    "need": {
-    "gap_units_30ami": 70,
+    "gap_units_30ami": 105,
+    "gap_units_30ami_moe_90": 89,
+    "gap_units_30ami_price_only": 70,
     "gap_units_50ami": 66,
     "overall_need_score": 43.5,
     "pct_renter_severe_burdened": 23.8,
-    "gap_per_1000_residents": 9.5,
-    "share_of_state_gap": 0.08
+    "gap_per_1000_residents": 14.2,
+    "share_of_state_gap": 0.09
    },
    "market": {
     "active_market_vacancy_pct": 0.5,
@@ -3075,7 +3136,7 @@
      "tax_credit_share_of_permits_pct": 0
     }
    ],
-   "quadrant": "underserved"
+   "quadrant": "low-need-low-funding"
   },
   {
    "fips": "08099",
@@ -3083,12 +3144,14 @@
    "region": "Eastern Plains",
    "population": 11910,
    "need": {
-    "gap_units_30ami": 0,
+    "gap_units_30ami": 185,
+    "gap_units_30ami_moe_90": 131,
+    "gap_units_30ami_price_only": 0,
     "gap_units_50ami": 0,
     "overall_need_score": 42.7,
     "pct_renter_severe_burdened": 15.6,
-    "gap_per_1000_residents": 0,
-    "share_of_state_gap": 0
+    "gap_per_1000_residents": 15.5,
+    "share_of_state_gap": 0.15
    },
    "market": {
     "active_market_vacancy_pct": 1.4,
@@ -3118,15 +3181,13 @@
     "prop123_units": 0,
     "prop123_mixed_income_dollars": 0,
     "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": null,
-    "lihtc_units_per_100_gap_unavailable_reason": "the measured ≤30% AMI gap is zero",
+    "lihtc_units_per_100_gap": 0,
     "federal_9pct_credit_per_unit_annual": null,
     "federal_9pct_credit_per_unit_unavailable_reason": "no 9% awards in the window",
     "share_of_state_lihtc_units": 0
    },
    "flags": [],
-   "quadrant": null,
-   "quadrant_unavailable_reason": "the measured ≤30% AMI gap is zero"
+   "quadrant": "underserved"
   },
   {
    "fips": "08093",
@@ -3134,12 +3195,14 @@
    "region": "Mountains",
    "population": 17907,
    "need": {
-    "gap_units_30ami": 80,
+    "gap_units_30ami": 130,
+    "gap_units_30ami_moe_90": 121,
+    "gap_units_30ami_price_only": 80,
     "gap_units_50ami": 20,
     "overall_need_score": 41.9,
     "pct_renter_severe_burdened": 19.7,
-    "gap_per_1000_residents": 4.5,
-    "share_of_state_gap": 0.09
+    "gap_per_1000_residents": 7.3,
+    "share_of_state_gap": 0.11
    },
    "market": {
     "active_market_vacancy_pct": 1.8,
@@ -3181,7 +3244,7 @@
      "tax_credit_share_of_permits_pct": 0
     }
    ],
-   "quadrant": "underserved"
+   "quadrant": "low-need-low-funding"
   },
   {
    "fips": "08087",
@@ -3189,12 +3252,14 @@
    "region": "Eastern Plains",
    "population": 29520,
    "need": {
-    "gap_units_30ami": 25,
+    "gap_units_30ami": 510,
+    "gap_units_30ami_moe_90": 198,
+    "gap_units_30ami_price_only": 25,
     "gap_units_50ami": 0,
     "overall_need_score": 39.9,
     "pct_renter_severe_burdened": 17.3,
-    "gap_per_1000_residents": 0.8,
-    "share_of_state_gap": 0.03
+    "gap_per_1000_residents": 17.3,
+    "share_of_state_gap": 0.41
    },
    "market": {
     "active_market_vacancy_pct": 2.9,
@@ -3224,7 +3289,7 @@
     "prop123_units": 45,
     "prop123_mixed_income_dollars": 0,
     "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": 660,
+    "lihtc_units_per_100_gap": 32.4,
     "federal_9pct_credit_per_unit_annual": 28722,
     "share_of_state_lihtc_units": 0.41
    },
@@ -3234,7 +3299,7 @@
      "text": "Active-market vacancy 2.9%, in the loosest quarter of Colorado counties (≥ 2.4%)"
     }
    ],
-   "quadrant": "funded-above-need"
+   "quadrant": "aligned"
   },
   {
    "fips": "08047",
@@ -3242,12 +3307,14 @@
    "region": "Mountains",
    "population": 5901,
    "need": {
-    "gap_units_30ami": 75,
+    "gap_units_30ami": 180,
+    "gap_units_30ami_moe_90": 166,
+    "gap_units_30ami_price_only": 75,
     "gap_units_50ami": 77,
     "overall_need_score": 39.8,
     "pct_renter_severe_burdened": 29.8,
-    "gap_per_1000_residents": 12.7,
-    "share_of_state_gap": 0.08
+    "gap_per_1000_residents": 30.5,
+    "share_of_state_gap": 0.15
    },
    "market": {
     "active_market_vacancy_pct": 3.7,
@@ -3301,12 +3368,14 @@
    "region": "Eastern Plains",
    "population": 20892,
    "need": {
-    "gap_units_30ami": 0,
+    "gap_units_30ami": 195,
+    "gap_units_30ami_moe_90": 99,
+    "gap_units_30ami_price_only": 0,
     "gap_units_50ami": 0,
     "overall_need_score": 39.6,
     "pct_renter_severe_burdened": 8.8,
-    "gap_per_1000_residents": 0,
-    "share_of_state_gap": 0
+    "gap_per_1000_residents": 9.3,
+    "share_of_state_gap": 0.16
    },
    "market": {
     "active_market_vacancy_pct": 1.7,
@@ -3336,14 +3405,12 @@
     "prop123_units": 54,
     "prop123_mixed_income_dollars": 0,
     "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": null,
-    "lihtc_units_per_100_gap_unavailable_reason": "the measured ≤30% AMI gap is zero",
+    "lihtc_units_per_100_gap": 53.3,
     "federal_9pct_credit_per_unit_annual": 27000,
     "share_of_state_lihtc_units": 0.26
    },
    "flags": [],
-   "quadrant": null,
-   "quadrant_unavailable_reason": "the measured ≤30% AMI gap is zero"
+   "quadrant": "funded-above-need"
   },
   {
    "fips": "08007",
@@ -3351,12 +3418,14 @@
    "region": "Southwest",
    "population": 13900,
    "need": {
-    "gap_units_30ami": 0,
+    "gap_units_30ami": 30,
+    "gap_units_30ami_moe_90": 104,
+    "gap_units_30ami_price_only": 0,
     "gap_units_50ami": 26,
     "overall_need_score": 39.5,
     "pct_renter_severe_burdened": 13,
-    "gap_per_1000_residents": 0,
-    "share_of_state_gap": 0
+    "gap_per_1000_residents": 2.2,
+    "share_of_state_gap": 0.02
    },
    "market": {
     "active_market_vacancy_pct": 3.2,
@@ -3386,8 +3455,7 @@
     "prop123_units": 61,
     "prop123_mixed_income_dollars": 0,
     "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": null,
-    "lihtc_units_per_100_gap_unavailable_reason": "the measured ≤30% AMI gap is zero",
+    "lihtc_units_per_100_gap": 280,
     "federal_9pct_credit_per_unit_annual": 32407,
     "share_of_state_lihtc_units": 0.21
    },
@@ -3402,8 +3470,7 @@
      "tax_credit_share_of_permits_pct": 6.7
     }
    ],
-   "quadrant": null,
-   "quadrant_unavailable_reason": "the measured ≤30% AMI gap is zero"
+   "quadrant": "funded-above-need"
   },
   {
    "fips": "08109",
@@ -3411,12 +3478,14 @@
    "region": "San Luis Valley",
    "population": 6580,
    "need": {
-    "gap_units_30ami": 0,
+    "gap_units_30ami": 160,
+    "gap_units_30ami_moe_90": 104,
+    "gap_units_30ami_price_only": 0,
     "gap_units_50ami": 0,
     "overall_need_score": 39,
     "pct_renter_severe_burdened": 29.4,
-    "gap_per_1000_residents": 0,
-    "share_of_state_gap": 0
+    "gap_per_1000_residents": 24.3,
+    "share_of_state_gap": 0.13
    },
    "market": {
     "active_market_vacancy_pct": 1.1,
@@ -3446,8 +3515,7 @@
     "prop123_units": 0,
     "prop123_mixed_income_dollars": 0,
     "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": null,
-    "lihtc_units_per_100_gap_unavailable_reason": "the measured ≤30% AMI gap is zero",
+    "lihtc_units_per_100_gap": 57.5,
     "federal_9pct_credit_per_unit_annual": 41901,
     "share_of_state_lihtc_units": 0.23
    },
@@ -3458,8 +3526,7 @@
      "tax_credit_share_of_permits_pct": 7.8
     }
    ],
-   "quadrant": null,
-   "quadrant_unavailable_reason": "the measured ≤30% AMI gap is zero"
+   "quadrant": "aligned"
   },
   {
    "fips": "08125",
@@ -3467,12 +3534,14 @@
    "region": "Eastern Plains",
    "population": 9979,
    "need": {
-    "gap_units_30ami": 0,
+    "gap_units_30ami": 205,
+    "gap_units_30ami_moe_90": 135,
+    "gap_units_30ami_price_only": 0,
     "gap_units_50ami": 0,
     "overall_need_score": 38.1,
     "pct_renter_severe_burdened": 17.9,
-    "gap_per_1000_residents": 0,
-    "share_of_state_gap": 0
+    "gap_per_1000_residents": 20.5,
+    "share_of_state_gap": 0.17
    },
    "market": {
     "active_market_vacancy_pct": 0,
@@ -3502,8 +3571,7 @@
     "prop123_units": 0,
     "prop123_mixed_income_dollars": 0,
     "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": null,
-    "lihtc_units_per_100_gap_unavailable_reason": "the measured ≤30% AMI gap is zero",
+    "lihtc_units_per_100_gap": 0,
     "federal_9pct_credit_per_unit_annual": null,
     "federal_9pct_credit_per_unit_unavailable_reason": "no 9% awards in the window",
     "share_of_state_lihtc_units": 0
@@ -3515,8 +3583,7 @@
      "tax_credit_share_of_permits_pct": 0
     }
    ],
-   "quadrant": null,
-   "quadrant_unavailable_reason": "the measured ≤30% AMI gap is zero"
+   "quadrant": "underserved"
   },
   {
    "fips": "08115",
@@ -3524,12 +3591,14 @@
    "region": "Eastern Plains",
    "population": 2304,
    "need": {
-    "gap_units_30ami": 7,
+    "gap_units_30ami": 81,
+    "gap_units_30ami_moe_90": 46,
+    "gap_units_30ami_price_only": 7,
     "gap_units_50ami": 0,
     "overall_need_score": 37.6,
     "pct_renter_severe_burdened": 20.4,
-    "gap_per_1000_residents": 3,
-    "share_of_state_gap": 0.01
+    "gap_per_1000_residents": 35.2,
+    "share_of_state_gap": 0.07
    },
    "market": {
     "active_market_vacancy_pct": 3,
@@ -3578,12 +3647,14 @@
    "region": "Eastern Plains",
    "population": 27874,
    "need": {
-    "gap_units_30ami": 0,
+    "gap_units_30ami": 50,
+    "gap_units_30ami_moe_90": 51,
+    "gap_units_30ami_price_only": 0,
     "gap_units_50ami": 0,
     "overall_need_score": 35.9,
     "pct_renter_severe_burdened": 12.9,
-    "gap_per_1000_residents": 0,
-    "share_of_state_gap": 0
+    "gap_per_1000_residents": 1.8,
+    "share_of_state_gap": 0.04
    },
    "market": {
     "active_market_vacancy_pct": 1.2,
@@ -3613,15 +3684,13 @@
     "prop123_units": 0,
     "prop123_mixed_income_dollars": 0,
     "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": null,
-    "lihtc_units_per_100_gap_unavailable_reason": "the measured ≤30% AMI gap is zero",
+    "lihtc_units_per_100_gap": 0,
     "federal_9pct_credit_per_unit_annual": null,
     "federal_9pct_credit_per_unit_unavailable_reason": "no 9% awards in the window",
     "share_of_state_lihtc_units": 0
    },
    "flags": [],
-   "quadrant": null,
-   "quadrant_unavailable_reason": "the measured ≤30% AMI gap is zero"
+   "quadrant": "low-need-low-funding"
   },
   {
    "fips": "08081",
@@ -3629,12 +3698,14 @@
    "region": "Western Slope",
    "population": 13207,
    "need": {
-    "gap_units_30ami": 26,
+    "gap_units_30ami": 105,
+    "gap_units_30ami_moe_90": 92,
+    "gap_units_30ami_price_only": 26,
     "gap_units_50ami": 0,
     "overall_need_score": 35.9,
     "pct_renter_severe_burdened": 16.7,
-    "gap_per_1000_residents": 2,
-    "share_of_state_gap": 0.03
+    "gap_per_1000_residents": 8,
+    "share_of_state_gap": 0.09
    },
    "market": {
     "active_market_vacancy_pct": 2.4,
@@ -3683,12 +3754,14 @@
    "region": "Eastern Plains",
    "population": 18321,
    "need": {
-    "gap_units_30ami": 0,
+    "gap_units_30ami": 280,
+    "gap_units_30ami_moe_90": 200,
+    "gap_units_30ami_price_only": 0,
     "gap_units_50ami": 0,
     "overall_need_score": 35.5,
     "pct_renter_severe_burdened": 21.6,
-    "gap_per_1000_residents": 0,
-    "share_of_state_gap": 0
+    "gap_per_1000_residents": 15.3,
+    "share_of_state_gap": 0.23
    },
    "market": {
     "active_market_vacancy_pct": 4.5,
@@ -3718,8 +3791,7 @@
     "prop123_units": 30,
     "prop123_mixed_income_dollars": 0,
     "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": null,
-    "lihtc_units_per_100_gap_unavailable_reason": "the measured ≤30% AMI gap is zero",
+    "lihtc_units_per_100_gap": 10.7,
     "federal_9pct_credit_per_unit_annual": 31000,
     "share_of_state_lihtc_units": 0.07
    },
@@ -3729,8 +3801,7 @@
      "text": "Active-market vacancy 4.5%, in the loosest quarter of Colorado counties (≥ 2.4%)"
     }
    ],
-   "quadrant": null,
-   "quadrant_unavailable_reason": "the measured ≤30% AMI gap is zero"
+   "quadrant": "low-need-low-funding"
   },
   {
    "fips": "08057",
@@ -3739,6 +3810,8 @@
    "population": 1372,
    "need": {
     "gap_units_30ami": 0,
+    "gap_units_30ami_moe_90": 29,
+    "gap_units_30ami_price_only": 0,
     "gap_units_50ami": 0,
     "overall_need_score": 32.7,
     "pct_renter_severe_burdened": 14.2,
@@ -3774,7 +3847,7 @@
     "prop123_mixed_income_dollars": 0,
     "prop123_homeownership_dollars": 0,
     "lihtc_units_per_100_gap": null,
-    "lihtc_units_per_100_gap_unavailable_reason": "the measured ≤30% AMI gap is zero",
+    "lihtc_units_per_100_gap_unavailable_reason": "HUD counts no homes short at or below 30% AMI here",
     "federal_9pct_credit_per_unit_annual": null,
     "federal_9pct_credit_per_unit_unavailable_reason": "no 9% awards in the window",
     "share_of_state_lihtc_units": 0
@@ -3786,7 +3859,7 @@
     }
    ],
    "quadrant": null,
-   "quadrant_unavailable_reason": "the measured ≤30% AMI gap is zero"
+   "quadrant_unavailable_reason": "HUD counts no homes short at or below 30% AMI here"
   },
   {
    "fips": "08105",
@@ -3794,12 +3867,14 @@
    "region": "San Luis Valley",
    "population": 11321,
    "need": {
-    "gap_units_30ami": 0,
+    "gap_units_30ami": 215,
+    "gap_units_30ami_moe_90": 255,
+    "gap_units_30ami_price_only": 0,
     "gap_units_50ami": 0,
     "overall_need_score": 31,
     "pct_renter_severe_burdened": 19.3,
-    "gap_per_1000_residents": 0,
-    "share_of_state_gap": 0
+    "gap_per_1000_residents": 19,
+    "share_of_state_gap": 0.17
    },
    "market": {
     "active_market_vacancy_pct": 2.3,
@@ -3829,15 +3904,13 @@
     "prop123_units": 29,
     "prop123_mixed_income_dollars": 0,
     "prop123_homeownership_dollars": 60000,
-    "lihtc_units_per_100_gap": null,
-    "lihtc_units_per_100_gap_unavailable_reason": "the measured ≤30% AMI gap is zero",
+    "lihtc_units_per_100_gap": 0,
     "federal_9pct_credit_per_unit_annual": null,
     "federal_9pct_credit_per_unit_unavailable_reason": "no 9% awards in the window",
     "share_of_state_lihtc_units": 0
    },
    "flags": [],
-   "quadrant": null,
-   "quadrant_unavailable_reason": "the measured ≤30% AMI gap is zero"
+   "quadrant": "underserved"
   },
   {
    "fips": "08025",
@@ -3845,12 +3918,14 @@
    "region": "Eastern Plains",
    "population": 5647,
    "need": {
-    "gap_units_30ami": 15,
+    "gap_units_30ami": 80,
+    "gap_units_30ami_moe_90": 64,
+    "gap_units_30ami_price_only": 15,
     "gap_units_50ami": 0,
     "overall_need_score": 29.8,
     "pct_renter_severe_burdened": 18.3,
-    "gap_per_1000_residents": 2.7,
-    "share_of_state_gap": 0.02
+    "gap_per_1000_residents": 14.2,
+    "share_of_state_gap": 0.06
    },
    "market": {
     "active_market_vacancy_pct": 1.4,
@@ -3886,7 +3961,7 @@
     "share_of_state_lihtc_units": 0
    },
    "flags": [],
-   "quadrant": "underserved"
+   "quadrant": "low-need-low-funding"
   },
   {
    "fips": "08043",
@@ -3894,12 +3969,14 @@
    "region": "Mountains",
    "population": 49634,
    "need": {
-    "gap_units_30ami": 0,
+    "gap_units_30ami": 635,
+    "gap_units_30ami_moe_90": 224,
+    "gap_units_30ami_price_only": 0,
     "gap_units_50ami": 0,
     "overall_need_score": 29.6,
     "pct_renter_severe_burdened": 19.2,
-    "gap_per_1000_residents": 0,
-    "share_of_state_gap": 0
+    "gap_per_1000_residents": 12.8,
+    "share_of_state_gap": 0.52
    },
    "market": {
     "active_market_vacancy_pct": 1.5,
@@ -3929,14 +4006,12 @@
     "prop123_units": 0,
     "prop123_mixed_income_dollars": 0,
     "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": null,
-    "lihtc_units_per_100_gap_unavailable_reason": "the measured ≤30% AMI gap is zero",
+    "lihtc_units_per_100_gap": 11.3,
     "federal_9pct_credit_per_unit_annual": 34767,
     "share_of_state_lihtc_units": 0.18
    },
    "flags": [],
-   "quadrant": null,
-   "quadrant_unavailable_reason": "the measured ≤30% AMI gap is zero"
+   "quadrant": "low-need-low-funding"
   },
   {
    "fips": "08095",
@@ -3944,12 +4019,14 @@
    "region": "Eastern Plains",
    "population": 4496,
    "need": {
-    "gap_units_30ami": 15,
+    "gap_units_30ami": 60,
+    "gap_units_30ami_moe_90": 49,
+    "gap_units_30ami_price_only": 15,
     "gap_units_50ami": 0,
     "overall_need_score": 29.6,
     "pct_renter_severe_burdened": 12.5,
-    "gap_per_1000_residents": 3.3,
-    "share_of_state_gap": 0.02
+    "gap_per_1000_residents": 13.3,
+    "share_of_state_gap": 0.05
    },
    "market": {
     "active_market_vacancy_pct": 3.7,
@@ -3990,7 +4067,7 @@
      "text": "Active-market vacancy 3.7%, in the loosest quarter of Colorado counties (≥ 2.4%)"
     }
    ],
-   "quadrant": "underserved"
+   "quadrant": "low-need-low-funding"
   },
   {
    "fips": "08071",
@@ -3998,12 +4075,14 @@
    "region": "Eastern Plains",
    "population": 14413,
    "need": {
-    "gap_units_30ami": 0,
+    "gap_units_30ami": 315,
+    "gap_units_30ami_moe_90": 138,
+    "gap_units_30ami_price_only": 0,
     "gap_units_50ami": 0,
     "overall_need_score": 28.9,
     "pct_renter_severe_burdened": 22,
-    "gap_per_1000_residents": 0,
-    "share_of_state_gap": 0
+    "gap_per_1000_residents": 21.9,
+    "share_of_state_gap": 0.26
    },
    "market": {
     "active_market_vacancy_pct": 0.2,
@@ -4033,14 +4112,12 @@
     "prop123_units": 74,
     "prop123_mixed_income_dollars": 0,
     "prop123_homeownership_dollars": 750000,
-    "lihtc_units_per_100_gap": null,
-    "lihtc_units_per_100_gap_unavailable_reason": "the measured ≤30% AMI gap is zero",
+    "lihtc_units_per_100_gap": 44.8,
     "federal_9pct_credit_per_unit_annual": 33890,
     "share_of_state_lihtc_units": 0.35
    },
    "flags": [],
-   "quadrant": null,
-   "quadrant_unavailable_reason": "the measured ≤30% AMI gap is zero"
+   "quadrant": "aligned"
   },
   {
    "fips": "08111",
@@ -4048,12 +4125,14 @@
    "region": "Southwest",
    "population": 724,
    "need": {
-    "gap_units_30ami": 1,
+    "gap_units_30ami": 21,
+    "gap_units_30ami_moe_90": 37,
+    "gap_units_30ami_price_only": 1,
     "gap_units_50ami": 0,
     "overall_need_score": 27.3,
     "pct_renter_severe_burdened": 18.2,
-    "gap_per_1000_residents": 1.4,
-    "share_of_state_gap": 0
+    "gap_per_1000_residents": 29,
+    "share_of_state_gap": 0.02
    },
    "market": {
     "active_market_vacancy_pct": 2.6,
@@ -4094,7 +4173,7 @@
      "text": "Active-market vacancy 2.6%, in the loosest quarter of Colorado counties (≥ 2.4%)"
     }
    ],
-   "quadrant": "low-need-low-funding"
+   "quadrant": "underserved"
   },
   {
    "fips": "08023",
@@ -4102,12 +4181,14 @@
    "region": "San Luis Valley",
    "population": 3607,
    "need": {
-    "gap_units_30ami": 5,
+    "gap_units_30ami": 70,
+    "gap_units_30ami_moe_90": 57,
+    "gap_units_30ami_price_only": 5,
     "gap_units_50ami": 0,
     "overall_need_score": 26.7,
     "pct_renter_severe_burdened": 27.9,
-    "gap_per_1000_residents": 1.4,
-    "share_of_state_gap": 0.01
+    "gap_per_1000_residents": 19.4,
+    "share_of_state_gap": 0.06
    },
    "market": {
     "active_market_vacancy_pct": 1.8,
@@ -4143,7 +4224,7 @@
     "share_of_state_lihtc_units": 0
    },
    "flags": [],
-   "quadrant": "low-need-low-funding"
+   "quadrant": "underserved"
   },
   {
    "fips": "08033",
@@ -4151,12 +4232,14 @@
    "region": "Southwest",
    "population": 2432,
    "need": {
-    "gap_units_30ami": 0,
+    "gap_units_30ami": 11,
+    "gap_units_30ami_moe_90": 32,
+    "gap_units_30ami_price_only": 0,
     "gap_units_50ami": 0,
     "overall_need_score": 26.7,
     "pct_renter_severe_burdened": 5,
-    "gap_per_1000_residents": 0,
-    "share_of_state_gap": 0
+    "gap_per_1000_residents": 4.5,
+    "share_of_state_gap": 0.01
    },
    "market": {
     "active_market_vacancy_pct": 0.6,
@@ -4186,15 +4269,13 @@
     "prop123_units": 0,
     "prop123_mixed_income_dollars": 0,
     "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": null,
-    "lihtc_units_per_100_gap_unavailable_reason": "the measured ≤30% AMI gap is zero",
+    "lihtc_units_per_100_gap": 0,
     "federal_9pct_credit_per_unit_annual": null,
     "federal_9pct_credit_per_unit_unavailable_reason": "no 9% awards in the window",
     "share_of_state_lihtc_units": 0
    },
    "flags": [],
-   "quadrant": null,
-   "quadrant_unavailable_reason": "the measured ≤30% AMI gap is zero"
+   "quadrant": "low-need-low-funding"
   },
   {
    "fips": "08103",
@@ -4203,6 +4284,8 @@
    "population": 6544,
    "need": {
     "gap_units_30ami": 0,
+    "gap_units_30ami_moe_90": 104,
+    "gap_units_30ami_price_only": 0,
     "gap_units_50ami": 0,
     "overall_need_score": 26.4,
     "pct_renter_severe_burdened": 13.5,
@@ -4238,7 +4321,7 @@
     "prop123_mixed_income_dollars": 0,
     "prop123_homeownership_dollars": 240000,
     "lihtc_units_per_100_gap": null,
-    "lihtc_units_per_100_gap_unavailable_reason": "the measured ≤30% AMI gap is zero",
+    "lihtc_units_per_100_gap_unavailable_reason": "HUD counts no homes short at or below 30% AMI here",
     "federal_9pct_credit_per_unit_annual": null,
     "federal_9pct_credit_per_unit_unavailable_reason": "no 9% awards in the window",
     "share_of_state_lihtc_units": 0
@@ -4251,7 +4334,7 @@
     }
    ],
    "quadrant": null,
-   "quadrant_unavailable_reason": "the measured ≤30% AMI gap is zero"
+   "quadrant_unavailable_reason": "HUD counts no homes short at or below 30% AMI here"
   },
   {
    "fips": "08027",
@@ -4259,12 +4342,14 @@
    "region": "Mountains",
    "population": 5247,
    "need": {
-    "gap_units_30ami": 0,
+    "gap_units_30ami": 50,
+    "gap_units_30ami_moe_90": 45,
+    "gap_units_30ami_price_only": 0,
     "gap_units_50ami": 0,
     "overall_need_score": 25.3,
     "pct_renter_severe_burdened": 23.8,
-    "gap_per_1000_residents": 0,
-    "share_of_state_gap": 0
+    "gap_per_1000_residents": 9.5,
+    "share_of_state_gap": 0.04
    },
    "market": {
     "active_market_vacancy_pct": 0.2,
@@ -4294,8 +4379,7 @@
     "prop123_units": 0,
     "prop123_mixed_income_dollars": 0,
     "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": null,
-    "lihtc_units_per_100_gap_unavailable_reason": "the measured ≤30% AMI gap is zero",
+    "lihtc_units_per_100_gap": 0,
     "federal_9pct_credit_per_unit_annual": null,
     "federal_9pct_credit_per_unit_unavailable_reason": "no 9% awards in the window",
     "share_of_state_lihtc_units": 0
@@ -4307,8 +4391,7 @@
      "tax_credit_share_of_permits_pct": 0
     }
    ],
-   "quadrant": null,
-   "quadrant_unavailable_reason": "the measured ≤30% AMI gap is zero"
+   "quadrant": "low-need-low-funding"
   },
   {
    "fips": "08021",
@@ -4316,12 +4399,14 @@
    "region": "San Luis Valley",
    "population": 7530,
    "need": {
-    "gap_units_30ami": 0,
+    "gap_units_30ami": 90,
+    "gap_units_30ami_moe_90": 59,
+    "gap_units_30ami_price_only": 0,
     "gap_units_50ami": 0,
     "overall_need_score": 24.8,
     "pct_renter_severe_burdened": 12.9,
-    "gap_per_1000_residents": 0,
-    "share_of_state_gap": 0
+    "gap_per_1000_residents": 12,
+    "share_of_state_gap": 0.07
    },
    "market": {
     "active_market_vacancy_pct": 0.8,
@@ -4351,8 +4436,7 @@
     "prop123_units": 0,
     "prop123_mixed_income_dollars": 0,
     "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": null,
-    "lihtc_units_per_100_gap_unavailable_reason": "the measured ≤30% AMI gap is zero",
+    "lihtc_units_per_100_gap": 44.4,
     "federal_9pct_credit_per_unit_annual": null,
     "federal_9pct_credit_per_unit_unavailable_reason": "no 9% awards in the window",
     "share_of_state_lihtc_units": 0.1
@@ -4364,8 +4448,7 @@
      "tax_credit_share_of_permits_pct": 0
     }
    ],
-   "quadrant": null,
-   "quadrant_unavailable_reason": "the measured ≤30% AMI gap is zero"
+   "quadrant": "funded-above-need"
   },
   {
    "fips": "08063",
@@ -4373,12 +4456,14 @@
    "region": "Eastern Plains",
    "population": 7023,
    "need": {
-    "gap_units_30ami": 0,
+    "gap_units_30ami": 50,
+    "gap_units_30ami_moe_90": 85,
+    "gap_units_30ami_price_only": 0,
     "gap_units_50ami": 0,
     "overall_need_score": 24.1,
     "pct_renter_severe_burdened": 14.9,
-    "gap_per_1000_residents": 0,
-    "share_of_state_gap": 0
+    "gap_per_1000_residents": 7.1,
+    "share_of_state_gap": 0.04
    },
    "market": {
     "active_market_vacancy_pct": 2.4,
@@ -4408,8 +4493,7 @@
     "prop123_units": 0,
     "prop123_mixed_income_dollars": 0,
     "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": null,
-    "lihtc_units_per_100_gap_unavailable_reason": "the measured ≤30% AMI gap is zero",
+    "lihtc_units_per_100_gap": 0,
     "federal_9pct_credit_per_unit_annual": null,
     "federal_9pct_credit_per_unit_unavailable_reason": "no 9% awards in the window",
     "share_of_state_lihtc_units": 0
@@ -4420,8 +4504,7 @@
      "text": "Active-market vacancy 2.4%, in the loosest quarter of Colorado counties (≥ 2.4%)"
     }
    ],
-   "quadrant": null,
-   "quadrant_unavailable_reason": "the measured ≤30% AMI gap is zero"
+   "quadrant": "low-need-low-funding"
   },
   {
    "fips": "08009",
@@ -4429,12 +4512,14 @@
    "region": "Eastern Plains",
    "population": 3428,
    "need": {
-    "gap_units_30ami": 0,
+    "gap_units_30ami": 35,
+    "gap_units_30ami_moe_90": 56,
+    "gap_units_30ami_price_only": 0,
     "gap_units_50ami": 0,
     "overall_need_score": 21.3,
     "pct_renter_severe_burdened": 17.4,
-    "gap_per_1000_residents": 0,
-    "share_of_state_gap": 0
+    "gap_per_1000_residents": 10.2,
+    "share_of_state_gap": 0.03
    },
    "market": {
     "active_market_vacancy_pct": 2,
@@ -4464,15 +4549,13 @@
     "prop123_units": 0,
     "prop123_mixed_income_dollars": 0,
     "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": null,
-    "lihtc_units_per_100_gap_unavailable_reason": "the measured ≤30% AMI gap is zero",
+    "lihtc_units_per_100_gap": 0,
     "federal_9pct_credit_per_unit_annual": null,
     "federal_9pct_credit_per_unit_unavailable_reason": "no 9% awards in the window",
     "share_of_state_lihtc_units": 0
    },
    "flags": [],
-   "quadrant": null,
-   "quadrant_unavailable_reason": "the measured ≤30% AMI gap is zero"
+   "quadrant": "low-need-low-funding"
   },
   {
    "fips": "08061",
@@ -4480,12 +4563,14 @@
    "region": "Eastern Plains",
    "population": 1376,
    "need": {
-    "gap_units_30ami": 0,
+    "gap_units_30ami": 10,
+    "gap_units_30ami_moe_90": 30,
+    "gap_units_30ami_price_only": 0,
     "gap_units_50ami": 0,
     "overall_need_score": 21.3,
     "pct_renter_severe_burdened": 12.9,
-    "gap_per_1000_residents": 0,
-    "share_of_state_gap": 0
+    "gap_per_1000_residents": 7.3,
+    "share_of_state_gap": 0.01
    },
    "market": {
     "active_market_vacancy_pct": 1.5,
@@ -4515,15 +4600,13 @@
     "prop123_units": 0,
     "prop123_mixed_income_dollars": 0,
     "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": null,
-    "lihtc_units_per_100_gap_unavailable_reason": "the measured ≤30% AMI gap is zero",
+    "lihtc_units_per_100_gap": 0,
     "federal_9pct_credit_per_unit_annual": null,
     "federal_9pct_credit_per_unit_unavailable_reason": "no 9% awards in the window",
     "share_of_state_lihtc_units": 0
    },
    "flags": [],
-   "quadrant": null,
-   "quadrant_unavailable_reason": "the measured ≤30% AMI gap is zero"
+   "quadrant": "low-need-low-funding"
   },
   {
    "fips": "08055",
@@ -4531,11 +4614,13 @@
    "region": "Eastern Plains",
    "population": 6972,
    "need": {
-    "gap_units_30ami": 0,
+    "gap_units_30ami": 5,
+    "gap_units_30ami_moe_90": 39,
+    "gap_units_30ami_price_only": 0,
     "gap_units_50ami": 0,
     "overall_need_score": 21,
     "pct_renter_severe_burdened": 16.1,
-    "gap_per_1000_residents": 0,
+    "gap_per_1000_residents": 0.7,
     "share_of_state_gap": 0
    },
    "market": {
@@ -4566,15 +4651,13 @@
     "prop123_units": 15,
     "prop123_mixed_income_dollars": 0,
     "prop123_homeownership_dollars": 225000,
-    "lihtc_units_per_100_gap": null,
-    "lihtc_units_per_100_gap_unavailable_reason": "the measured ≤30% AMI gap is zero",
+    "lihtc_units_per_100_gap": 0,
     "federal_9pct_credit_per_unit_annual": null,
     "federal_9pct_credit_per_unit_unavailable_reason": "no 9% awards in the window",
     "share_of_state_lihtc_units": 0
    },
    "flags": [],
-   "quadrant": null,
-   "quadrant_unavailable_reason": "the measured ≤30% AMI gap is zero"
+   "quadrant": "low-need-low-funding"
   },
   {
    "fips": "08121",
@@ -4582,12 +4665,14 @@
    "region": "Eastern Plains",
    "population": 4831,
    "need": {
-    "gap_units_30ami": 0,
+    "gap_units_30ami": 70,
+    "gap_units_30ami_moe_90": 40,
+    "gap_units_30ami_price_only": 0,
     "gap_units_50ami": 0,
     "overall_need_score": 19.1,
     "pct_renter_severe_burdened": 14.9,
-    "gap_per_1000_residents": 0,
-    "share_of_state_gap": 0
+    "gap_per_1000_residents": 14.5,
+    "share_of_state_gap": 0.06
    },
    "market": {
     "active_market_vacancy_pct": 2.3,
@@ -4617,15 +4702,13 @@
     "prop123_units": 0,
     "prop123_mixed_income_dollars": 0,
     "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": null,
-    "lihtc_units_per_100_gap_unavailable_reason": "the measured ≤30% AMI gap is zero",
+    "lihtc_units_per_100_gap": 0,
     "federal_9pct_credit_per_unit_annual": null,
     "federal_9pct_credit_per_unit_unavailable_reason": "no 9% awards in the window",
     "share_of_state_lihtc_units": 0
    },
    "flags": [],
-   "quadrant": null,
-   "quadrant_unavailable_reason": "the measured ≤30% AMI gap is zero"
+   "quadrant": "low-need-low-funding"
   },
   {
    "fips": "08017",
@@ -4633,12 +4716,14 @@
    "region": "Eastern Plains",
    "population": 1741,
    "need": {
-    "gap_units_30ami": 0,
+    "gap_units_30ami": 27,
+    "gap_units_30ami_moe_90": 38,
+    "gap_units_30ami_price_only": 0,
     "gap_units_50ami": 0,
     "overall_need_score": 17.5,
     "pct_renter_severe_burdened": 17,
-    "gap_per_1000_residents": 0,
-    "share_of_state_gap": 0
+    "gap_per_1000_residents": 15.5,
+    "share_of_state_gap": 0.02
    },
    "market": {
     "active_market_vacancy_pct": 2.7,
@@ -4668,8 +4753,7 @@
     "prop123_units": 0,
     "prop123_mixed_income_dollars": 0,
     "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": null,
-    "lihtc_units_per_100_gap_unavailable_reason": "the measured ≤30% AMI gap is zero",
+    "lihtc_units_per_100_gap": 0,
     "federal_9pct_credit_per_unit_annual": null,
     "federal_9pct_credit_per_unit_unavailable_reason": "no 9% awards in the window",
     "share_of_state_lihtc_units": 0
@@ -4685,8 +4769,7 @@
      "tax_credit_share_of_permits_pct": 0
     }
    ],
-   "quadrant": null,
-   "quadrant_unavailable_reason": "the measured ≤30% AMI gap is zero"
+   "quadrant": "underserved"
   },
   {
    "fips": "08073",
@@ -4694,12 +4777,14 @@
    "region": "Eastern Plains",
    "population": 5550,
    "need": {
-    "gap_units_30ami": 0,
+    "gap_units_30ami": 40,
+    "gap_units_30ami_moe_90": 44,
+    "gap_units_30ami_price_only": 0,
     "gap_units_50ami": 0,
     "overall_need_score": 17.3,
     "pct_renter_severe_burdened": 16.7,
-    "gap_per_1000_residents": 0,
-    "share_of_state_gap": 0
+    "gap_per_1000_residents": 7.2,
+    "share_of_state_gap": 0.03
    },
    "market": {
     "active_market_vacancy_pct": 2,
@@ -4729,15 +4814,13 @@
     "prop123_units": 0,
     "prop123_mixed_income_dollars": 0,
     "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": null,
-    "lihtc_units_per_100_gap_unavailable_reason": "the measured ≤30% AMI gap is zero",
+    "lihtc_units_per_100_gap": 40,
     "federal_9pct_credit_per_unit_annual": null,
     "federal_9pct_credit_per_unit_unavailable_reason": "no 9% awards in the window",
     "share_of_state_lihtc_units": 0.04
    },
    "flags": [],
-   "quadrant": null,
-   "quadrant_unavailable_reason": "the measured ≤30% AMI gap is zero"
+   "quadrant": "funded-above-need"
   },
   {
    "fips": "08053",
@@ -4745,11 +4828,13 @@
    "region": "Western Slope",
    "population": 1005,
    "need": {
-    "gap_units_30ami": 0,
+    "gap_units_30ami": 6,
+    "gap_units_30ami_moe_90": 27,
+    "gap_units_30ami_price_only": 0,
     "gap_units_50ami": 0,
     "overall_need_score": 8.9,
     "pct_renter_severe_burdened": 4,
-    "gap_per_1000_residents": 0,
+    "gap_per_1000_residents": 6,
     "share_of_state_gap": 0
    },
    "market": {
@@ -4780,15 +4865,13 @@
     "prop123_units": 0,
     "prop123_mixed_income_dollars": 0,
     "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": null,
-    "lihtc_units_per_100_gap_unavailable_reason": "the measured ≤30% AMI gap is zero",
+    "lihtc_units_per_100_gap": 0,
     "federal_9pct_credit_per_unit_annual": null,
     "federal_9pct_credit_per_unit_unavailable_reason": "no 9% awards in the window",
     "share_of_state_lihtc_units": 0
    },
    "flags": [],
-   "quadrant": null,
-   "quadrant_unavailable_reason": "the measured ≤30% AMI gap is zero"
+   "quadrant": "low-need-low-funding"
   }
  ]
 }
