@@ -39,7 +39,7 @@ check(judge({ ...base, files: ['index.html'], openThreads: 3 }).state === 'succe
 check(judge(base).description.length <= 140, 'the description fits a commit status');
 
 // PRs an issue names.
-check(JSON.stringify(namedPrs('Codex: #3536 rounds a figure; see https://github.com/pggLLC/Housing-Analytics/pull/3540', 'pggLLC/Housing-Analytics').sort()) === '[3536,3540]',
+check(JSON.stringify(namedPrs('Codex: #3536 rounds a figure; see https://github.com/pggLLC/Housing-Analytics/pull/3530', 'pggLLC/Housing-Analytics').sort()) === '[3530,3536]',
   'an issue names PRs by number and by link');
 check(namedPrs('rgb(#123abc) and color #fff', 'o/r').length === 0, 'colour codes are not PR numbers');
 
