@@ -9397,7 +9397,9 @@
           '</div>' +
           '<div style="margin-top:.2rem;font-size:.8125rem;color:var(--faint);">' +
             'Source: <a href="https://fred.stlouisfed.org/series/DGS10" target="_blank" rel="noopener" style="color:var(--accent);">FRED DGS10</a>. ' +
-            'The spread is ' + _escHtml(a.note || 'a COHO assumption') + ' Get a lender rate sheet before an LOI.' +
+            'The spread is ' + _escHtml(a.note || 'a COHO assumption.') +
+            (a.source_url && /^https:\/\//.test(a.source_url) ? ' <a href="' + _escHtml(a.source_url) + '" target="_blank" rel="noopener" style="color:var(--accent);">Rate sheet</a>.' : '') +
+            ' Get a lender rate sheet before an LOI.' +
           '</div>';
         var spreadEl = document.getElementById('dc-perm-spread');
         var hintEl = document.getElementById('dc-perm-hint');

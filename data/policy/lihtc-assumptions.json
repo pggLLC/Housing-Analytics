@@ -28,8 +28,13 @@
   "softCostPct": 0.22,
   "devFeePct": 0.15,
   "permRateSpreadOverTreasury": {
-    "spreadPct": 1.65,
-    "note": "a COHO screening assumption (percentage points over the 10-year Treasury) carried over from the retired Freddie Mac outlook snapshot; no published source is cited for it, so change it to your lender's quote.",
+    "spreadPct": 2.18,
+    "note": "2.18 points, the midpoint of this range: Agency forward loans priced 2.03 to 2.33 over the 10-year Treasury (Citi Community Capital rate sheet, 16 Dec 2026). Use your lender's quote.",
+    "range": [2.03, 2.33],
+    "source": "Citi Community Capital External Rate Sheet, 16 December 2026: 9% LIHTC Forward Funding Loan, lender Agency, spread 2.03% to 2.33% over the 10-year Treasury (4.89% that day), all-in 7.06% to 7.36% (the sheet's footnote dates the agency spread 3 Sep 2026). The same sheet's Immediate Funding Loan, which funds at closing, prices 1.54 to 1.79; a new building's permanent loan is committed forward and funds after construction. https://www.citibank.com/icg/sa/citicommunitycapital/assets/docs/rates/2026/ExternalRateSheet20261216.pdf",
+    "source_url": "https://www.citibank.com/icg/sa/citicommunitycapital/assets/docs/rates/2026/ExternalRateSheet20261216.pdf",
+    "as_of": "2026-12-16",
+    "replaced": "1.65 until 29 Dec 2026: a COHO screening figure carried over from the retired Freddie Mac outlook snapshot, with no published source (paul approved 2.18 on 29 Dec 2026).",
     "usedBy": "js/deal-calculator.js sets the perm rate to the latest FRED DGS10 plus this spread. It replaced a fixed permanentDebtRate of 6.5% that nothing read."
   },
   "permanentDebtAmortYears": 35,
