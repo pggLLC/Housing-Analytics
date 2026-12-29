@@ -46,7 +46,7 @@ check(namedPrs('rgb(#123abc) and color #fff', 'o/r').length === 0, 'colour codes
 // Which PRs an event is about.
 check(prsForEvent('issue_comment', { issue: { number: 7, pull_request: {} } }, 'o/r')[0] === 7, 'a PR comment');
 check(prsForEvent('issue_comment', { issue: { number: 7 } }, 'o/r').length === 0, 'an issue comment is not about a PR');
-check(prsForEvent('pull_request_review_thread', { pull_request: { number: 9 } }, 'o/r')[0] === 9, 'a resolved thread');
+check(prsForEvent('workflow_run', { workflow_run: { pull_requests: [{ number: 9 }] } }, 'o/r')[0] === 9, 'a PR or review change, through workflow_run');
 
 // evaluate() against a fake GitHub.
 {
@@ -67,6 +67,19 @@ check(prsForEvent('pull_request_review_thread', { pull_request: { number: 9 } },
   check(r.state === 'failure' && /#50/.test(r.description), 'a codex-review issue naming the PR turns it red (fake GitHub)');
   const noIssue = { ...fake, all: async (p) => (p.includes('labels=codex-review') ? [] : fake.all(p)) };
   check((await evaluate(noIssue, 'o/r', 12)).state === 'success', 'resolved Codex threads and a human thread leave it green');
+  // A rename counts on both sides (Codex, #3539).
+  const renamed = { ...noIssue, all: async (p) => (p.includes('/files') ? [{ filename: 'docs/old-calc.md', previous_filename: 'js/deal-calculator-math.js' }]
+    : p.includes('/comments') ? [] : noIssue.all(p)) };
+  check((await evaluate(renamed, 'o/r', 12)).state === 'pending', 'moving code into docs/ still needs Codex');
+  // An incomplete scan is never judged clean (Codex, #3539).
+  const endless = { ...noIssue, graphql: async () => ({ repository: { pullRequest: { reviewThreads: { pageInfo: { hasNextPage: true, endCursor: 'x' }, nodes: [] } } } }) };
+  let threw = false;
+  try { await evaluate(endless, 'o/r', 12); } catch { threw = true; }
+  check(threw, 'review threads that never finish paging are an error, not clean');
+  const huge = { ...noIssue, all: async (p) => (p.includes('/files') ? Array.from({ length: 3000 }, (_, i) => ({ filename: `docs/${i}.md` })) : noIssue.all(p)) };
+  threw = false;
+  try { await evaluate(huge, 'o/r', 12); } catch { threw = true; }
+  check(threw, 'a file list at GitHub\'s 3000 cap is an error, not wording-only');
 }
 
 // The workflow: least privilege, default-branch script, and a bot branch can run it.
@@ -74,7 +87,14 @@ const wf = yaml.load(fs.readFileSync(path.join(ROOT, '.github/workflows/codex-cl
 const perms = wf.permissions || {};
 check(Object.entries(perms).every(([k, v]) => v === 'read' || k === 'statuses'), 'it can write statuses and nothing else');
 const on = wf.on || wf[true];
-check(on && 'workflow_dispatch' in on && 'pull_request_review_thread' in on && 'issue_comment' in on, 'it re-judges on dispatch, thread resolution and Codex comments');
+check(on && 'workflow_dispatch' in on && 'workflow_run' in on && 'issue_comment' in on, 'it re-judges on dispatch, PR and review changes, and Codex comments');
+check(!Object.keys(on).some((k) => k.startsWith('pull_request')), 'no trigger runs a PR\'s own copy of the status writer (Codex, #3539)');
+check(on.workflow_run.workflows.includes('Codex clean trigger'), 'PR and review changes arrive through the trigger workflow');
+check(/refs\/heads\/main/.test(String(wf.jobs['codex-clean'].if)), 'a manual run judges only from main');
+const trig = yaml.load(fs.readFileSync(path.join(ROOT, '.github/workflows/codex-clean-trigger.yml'), 'utf8'));
+check(trig.name === 'Codex clean trigger' && JSON.stringify(trig.permissions) === '{}', 'the trigger workflow has no permissions');
+const ton = trig.on || trig[true];
+check(['pull_request', 'pull_request_review', 'pull_request_review_thread'].every((k) => k in ton), 'the trigger fires on PR, review and thread changes');
 const steps = wf.jobs['codex-clean'].steps;
 check(steps.some((s) => s.uses && s.uses.startsWith('actions/checkout') && /default_branch/.test(String(s.with && s.with.ref))), 'it runs main\'s copy of the script, never the PR\'s');
 const src = fs.readFileSync(path.join(ROOT, 'scripts/audit/codex-clean.mjs'), 'utf8');

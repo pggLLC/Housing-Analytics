@@ -95,8 +95,16 @@ jobs:
         env:
           BASE_REF: ${{ github.base_ref || 'main' }}
         run: |
-          git fetch --no-tags --depth=1 origin "$BASE_REF"
-          git show "FETCH_HEAD:scripts/audit/source-lines-baseline.json" > "$RUNNER_TEMP/base-source-lines.json" 2>/dev/null || : > "$RUNNER_TEMP/base-source-lines.json"
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            git fetch --no-tags --depth=1 origin "$BASE_REF"
+            base=FETCH_HEAD
+          else
+            # A dispatched bot branch is not merged with main, so compare with the
+            # main it branched from, not today's (Codex, #3539).
+            git fetch --no-tags --unshallow origin "$BASE_REF" 2>/dev/null || git fetch --no-tags origin "$BASE_REF"
+            base=$(git merge-base FETCH_HEAD HEAD)
+          fi
+          git show "$base:scripts/audit/source-lines-baseline.json" > "$RUNNER_TEMP/base-source-lines.json" 2>/dev/null || : > "$RUNNER_TEMP/base-source-lines.json"
           node scripts/audit/source-lines-baseline-guard.mjs "$RUNNER_TEMP/base-source-lines.json"
 
       - name: Run source-lines ratchet

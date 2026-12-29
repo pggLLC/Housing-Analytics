@@ -40,7 +40,13 @@ for i in $(seq 1 "$attempts"); do
     # can meet the ruleset: ci-checks, nothing-lost, site-audit and codex-clean.
     # ci-checks first: the existing contract, and the one a failure here names.
     for wf in $REQUIRED_WORKFLOWS; do
-      gh workflow run "$wf" --repo "$GITHUB_REPOSITORY" --ref "$branch" || {
+      if [ "$wf" = "codex-clean.yml" ]; then
+        # It writes a status, so it runs main's definition and is told the branch.
+        set -- --ref main -f "branch=$branch"
+      else
+        set -- --ref "$branch"
+      fi
+      gh workflow run "$wf" --repo "$GITHUB_REPOSITORY" "$@" || {
         echo "::error::Dispatching $wf failed. Does this workflow grant actions: write?"
         exit 1
       }

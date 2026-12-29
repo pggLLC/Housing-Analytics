@@ -14,7 +14,7 @@
 // asks Codex, comments, dispatches or merges.
 //
 // Env: GITHUB_TOKEN, GITHUB_REPOSITORY, GITHUB_EVENT_NAME, GITHUB_EVENT_PATH,
-//      GITHUB_REF_NAME, CODEX_PR (a PR number, for a manual run), CODEX_DRY=1 to print only.
+//      CODEX_PR (a PR number) or CODEX_BRANCH (a bot PR's branch) for a manual run, CODEX_DRY=1 to print only.
 import fs from 'node:fs';
 
 export const CONTEXT = 'codex-clean';
@@ -67,8 +67,9 @@ export function judge({ files, headSha, state, openThreads, issues }) {
 /** Which PRs this event is about. */
 export function prsForEvent(name, ev, repo) {
   if (!ev) return [];
-  if (name === 'pull_request' || name === 'pull_request_review' || name === 'pull_request_review_thread') {
-    return ev.pull_request ? [ev.pull_request.number] : [];
+  if (name === 'workflow_run') {
+    // Marked by codex-clean-trigger.yml; the PR is on the run (same-repository PRs).
+    return ((ev.workflow_run && ev.workflow_run.pull_requests) || []).map((p) => p.number);
   }
   if (name === 'issue_comment') return ev.issue && ev.issue.pull_request ? [ev.issue.number] : [];
   if (name === 'issues') {
@@ -85,15 +86,16 @@ function client(token, fetchImpl = globalThis.fetch) {
     if (!res.ok) throw new Error(`${opts.method || 'GET'} ${p}: HTTP ${res.status}`);
     return res.status === 204 ? null : res.json();
   };
-  const all = async (p) => {
+  // Every page, or an error: a partial list must never be judged (Codex, #3539).
+  const all = async (p, maxPages = 30) => {
     const out = [];
-    for (let page = 1; page <= 10; page += 1) {
+    for (let page = 1; page <= maxPages; page += 1) {
       const sep = p.includes('?') ? '&' : '?';
       const batch = await rest(`${p}${sep}per_page=100&page=${page}`);
       out.push(...batch);
-      if (batch.length < 100) break;
+      if (batch.length < 100) return out;
     }
-    return out;
+    throw new Error(`${p}: more than ${maxPages * 100} items; not judged`);
   };
   const graphql = async (query, variables) => {
     const res = await fetchImpl(`${API}/graphql`, { method: 'POST', headers, body: JSON.stringify({ query, variables }) });
@@ -111,20 +113,25 @@ export async function evaluate(gh, repo, number) {
   const [owner, name] = repo.split('/');
   const pr = await gh.rest(`/repos/${repo}/pulls/${number}`);
   if (pr.state !== 'open') return null;
-  const files = (await gh.all(`/repos/${repo}/pulls/${number}/files`)).map((f) => f.filename);
+  // A rename counts on both sides: moving code into docs/ still needs Codex (Codex, #3539).
+  const listed = await gh.all(`/repos/${repo}/pulls/${number}/files`);
+  if (listed.length >= 3000) throw new Error(`#${number}: GitHub lists at most 3000 changed files; not judged`);
+  const files = listed.flatMap((f) => (f.previous_filename ? [f.filename, f.previous_filename] : [f.filename]));
   const comments = await gh.all(`/repos/${repo}/issues/${number}/comments`);
   let openThreads = 0;
   let after = null;
-  for (let i = 0; i < 10; i += 1) {
+  let complete = false;
+  for (let i = 0; i < 30; i += 1) {
     const d = await gh.graphql(THREADS, { owner, name, n: number, after });
     const t = d.repository.pullRequest.reviewThreads;
     for (const node of t.nodes) {
       const who = node.comments.nodes[0] && node.comments.nodes[0].author && node.comments.nodes[0].author.login;
       if (!node.isResolved && who && who.replace(/\[bot\]$/, '') === CODEX_LOGIN.replace(/\[bot\]$/, '')) openThreads += 1;
     }
-    if (!t.pageInfo.hasNextPage) break;
+    if (!t.pageInfo.hasNextPage) { complete = true; break; }
     after = t.pageInfo.endCursor;
   }
+  if (!complete) throw new Error(`#${number}: review threads not fully read; not judged`);
   const open = await gh.all(`/repos/${repo}/issues?state=open&labels=codex-review`);
   const issues = open.filter((i) => !i.pull_request && namedPrs(`${i.title}\n${i.body || ''}`, repo).includes(number)).map((i) => i.number);
   const verdict = judge({ files, headSha: pr.head.sha, state: codexState(comments), openThreads, issues });
@@ -141,10 +148,12 @@ async function main() {
   try { ev = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8')); } catch { /* manual */ }
   let numbers = prsForEvent(name, ev, repo);
   if (process.env.CODEX_PR) numbers = [Number(process.env.CODEX_PR)];
-  if (!numbers.length && name === 'workflow_dispatch' && process.env.GITHUB_REF_NAME && process.env.GITHUB_REF_NAME !== 'main') {
-    // A bot PR's branch, dispatched by .github/actions/dispatch-ci-checks.
+  // A bot PR's branch (.github/actions/dispatch-ci-checks dispatches this on main with
+  // the branch), or a workflow_run whose PR list GitHub left empty.
+  const branch = process.env.CODEX_BRANCH || (name === 'workflow_run' && ev && ev.workflow_run && ev.workflow_run.head_branch);
+  if (!numbers.length && branch && branch !== 'main') {
     const [owner] = repo.split('/');
-    const prs = await gh.rest(`/repos/${repo}/pulls?state=open&head=${owner}:${encodeURIComponent(process.env.GITHUB_REF_NAME)}`);
+    const prs = await gh.rest(`/repos/${repo}/pulls?state=open&head=${owner}:${encodeURIComponent(branch)}`);
     numbers = prs.map((p) => p.number);
   }
   if (!numbers.length) { console.log('codex-clean: no open PR for this event.'); return; }

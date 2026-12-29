@@ -349,7 +349,9 @@ test('the dispatch action runs dispatch.sh with its ref and sha inputs, in that 
     const runs = r.calls.filter((c) => c.startsWith('workflow run '));
     assert.deepStrictEqual(runs.map((c) => c.split(' ')[2]),
       ['ci-checks.yml', 'nothing-lost.yml', 'site-audit.yml', 'codex-clean.yml']);
-    for (const c of runs) assert.match(c, /--ref chore\/x(\s|$)/);
+    for (const c of runs.slice(0, 3)) assert.match(c, /--ref chore\/x(\s|$)/);
+    // codex-clean writes a status, so it runs main's definition with the branch named.
+    assert.match(runs[3], /--ref main -f branch=chore\/x$/);
   });
 
   fs.rmSync(tmp, { recursive: true, force: true });

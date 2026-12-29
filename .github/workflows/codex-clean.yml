@@ -8,13 +8,15 @@ name: Codex clean
 # writes that status: no comment, dispatch or merge. Logic and tests:
 # scripts/audit/codex-clean.mjs, test/codex-clean.test.mjs.
 
+# Every trigger here runs main's definition of this workflow, never a PR's:
+# workflow_run (PR, review and review-thread changes, marked by
+# codex-clean-trigger.yml), issue_comment and issues (Codex's summary comment and
+# codex-review issues), and workflow_dispatch, which only judges when run on main
+# (Codex, #3539).
 on:
-  pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
-  pull_request_review:
-    types: [submitted, dismissed]
-  pull_request_review_thread:
-    types: [resolved, unresolved]
+  workflow_run:
+    workflows: [Codex clean trigger]
+    types: [completed]
   issue_comment:
     types: [created, edited]
   issues:
@@ -22,7 +24,10 @@ on:
   workflow_dispatch:
     inputs:
       pr:
-        description: PR number to judge (a bot branch dispatch finds its own PR)
+        description: PR number to judge
+        required: false
+      branch:
+        description: A bot PR's branch (the PR open from it is judged)
         required: false
 
 permissions:
@@ -32,7 +37,7 @@ permissions:
   statuses: write
 
 concurrency:
-  group: codex-clean-${{ github.event.pull_request.number || github.event.issue.number || github.ref }}
+  group: codex-clean-${{ github.event.workflow_run.head_branch || github.event.issue.number || inputs.pr || inputs.branch || github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -41,7 +46,8 @@ jobs:
     # own events get a read-only token, so its PRs are judged on the next Codex event.
     if: >-
       github.actor != 'dependabot[bot]' && (
-      github.event_name != 'issue_comment' && github.event_name != 'issues' ||
+      github.event_name == 'workflow_run' ||
+      github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' ||
       github.event_name == 'issue_comment' && github.event.issue.pull_request ||
       github.event_name == 'issues' && contains(github.event.issue.labels.*.name, 'codex-review') ||
       github.event_name == 'issues' && github.event.action == 'unlabeled' && github.event.label.name == 'codex-review' )
@@ -63,4 +69,5 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           CODEX_PR: ${{ inputs.pr }}
+          CODEX_BRANCH: ${{ inputs.branch }}
         run: node scripts/audit/codex-clean.mjs
