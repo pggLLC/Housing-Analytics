@@ -57,6 +57,14 @@ check(len(hot) == 1 and hot[0]['flag'] and hot[0]['gap_homes'] == 200 and hot[0]
 one, _ = rc.towns(synth(300, [10] * 10, 200))              # only one signal high: no agreement
 check(len(one) == 1 and not one[0]['flag'], f'one high signal alone must not flag: {one}')
 
+# the count's share is shares.blended when the projections carry it (HA #3517): a town whose growth part is 20% of
+# the county by the blend, with every signal at 20%, matches; read by its 10% household share it would look 2x low
+bl = synth(200, [20] * 10, 400)
+bl['places']['0800001']['shares'] = {'household': 0.10, 'blended': 0.20}
+bl['places']['0800001']['incremental_tenure_adjusted'] = [0, 200]
+b, _ = rc.towns(bl)
+check(b and b[0]['count_share'] == 0.20 and not b[0]['flag'] and abs(b[0]['gap_homes']) <= 1, f'blended share must be the count share: {b}')
+
 # missing permit years are left out, not read as 0
 gap_permits = [10] * 6 + [None] * 4
 m, _ = rc.towns(synth(100, gap_permits, 200, months=[12] * 6 + [0] * 4))

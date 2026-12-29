@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-29T00:49:05.365Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-29T04:19:12.970Z. Do not edit by hand.
 
 ---
 
@@ -37,7 +37,7 @@
 | `data-map-browser.html` | Data Map · Geographic Datasets · COHO Analytics | 85.4 KB |
 | `data-review-hub.html` | Data Trust Center | COHO Analytics | 39.8 KB |
 | `data-status.html` | Data Status | COHO Analytics | 25.3 KB |
-| `deal-calculator.html` | Deal calculator | COHO Analytics | 87.4 KB |
+| `deal-calculator.html` | Tax credit deal calculator | COHO Analytics | 87.9 KB |
 | `deal-hub.html` | Build a deal · COHO Analytics | 14.0 KB |
 | `deal-market-analysis.html` | Full market study | COHO Analytics | 9.5 KB |
 | `deal-reference.html` | Deal reference | COHO Analytics | 17.1 KB |
@@ -2101,7 +2101,7 @@
 
 ## Test Files
 
-846 test files found.
+847 test files found.
 
 | File | Size |
 |------|------|
@@ -2147,7 +2147,7 @@
 | `test/basemap-honours-tilelayer-contract.test.js` | 6.6 KB |
 | `test/basemap-provider-single-source.test.js` | 8.9 KB |
 | `test/boards-advocates-search-links.test.js` | 3.1 KB |
-| `test/bot-pr-dispatches-ci-checks.test.js` | 18.9 KB |
+| `test/bot-pr-dispatches-ci-checks.test.js` | 20.0 KB |
 | `test/both-surfaces-answer-the-same-question.test.mjs` | 6.9 KB |
 | `test/branded-404.test.js` | 3.5 KB |
 | `test/bridge-token-guidance.test.js` | 3.9 KB |
@@ -2188,6 +2188,7 @@
 | `test/co-developer-funding-guide.test.js` | 12.3 KB |
 | `test/co-historical-allocations.test.js` | 12.9 KB |
 | `test/co-lihtc-map.test.js` | 8.8 KB |
+| `test/codex-clean.test.mjs` | 8.1 KB |
 | `test/coho-brand-wait.test.mjs` | 2.5 KB |
 | `test/coho-reminders.test.mjs` | 15.7 KB |
 | `test/colorado-before-1940.test.mjs` | 3.3 KB |
@@ -2204,7 +2205,7 @@
 | `test/contrast-audit-settle.test.mjs` | 9.2 KB |
 | `test/contrast-audit-summary.test.js` | 8.3 KB |
 | `test/cost-per-sf-absence.test.js` | 7.0 KB |
-| `test/count-reality-check.test.py` | 6.0 KB |
+| `test/count-reality-check.test.py` | 6.5 KB |
 | `test/county-demographics-contract.test.js` | 23.3 KB |
 | `test/county-from-coords.test.js` | 6.2 KB |
 | `test/county-housing-indicators-sourced.test.mjs` | 12.9 KB |
@@ -2217,7 +2218,7 @@
 | `test/daily-audit-repo-health.test.js` | 37.7 KB |
 | `test/daily-audit-signal.test.js` | 18.2 KB |
 | `test/daily-audit-system.js` | 20.7 KB |
-| `test/data-commits-queue.test.js` | 12.7 KB |
+| `test/data-commits-queue.test.js` | 12.8 KB |
 | `test/data-freshness-v2.test.js` | 4.8 KB |
 | `test/data-map-coverage.test.js` | 3.4 KB |
 | `test/data-quality-check.test.js` | 7.8 KB |
@@ -2245,7 +2246,7 @@
 | `test/deal-calc-for-sale-feasibility.test.js` | 21.1 KB |
 | `test/deal-calc-lender-schedules-page.test.js` | 4.5 KB |
 | `test/deal-calc-manual-market-rent.test.js` | 17.6 KB |
-| `test/deal-calc-mihtc-page.test.js` | 3.7 KB |
+| `test/deal-calc-mihtc-page.test.js` | 7.8 KB |
 | `test/deal-calc-minimum-set-aside.test.js` | 7.5 KB |
 | `test/deal-calc-mortgage-math.test.js` | 1.4 KB |
 | `test/deal-calc-net-rent.test.js` | 26.4 KB |
@@ -2277,7 +2278,7 @@
 | `test/deal-calculator-page-forward.test.mjs` | 4.9 KB |
 | `test/deal-calculator-phone-quick.test.mjs` | 15.5 KB |
 | `test/deal-calculator-rent-link.test.js` | 5.8 KB |
-| `test/deal-calculator-shell.test.mjs` | 13.4 KB |
+| `test/deal-calculator-shell.test.mjs` | 13.7 KB |
 | `test/deal-calculator-working-place.test.mjs` | 19.6 KB |
 | `test/deal-cost-basis.test.js` | 61.3 KB |
 | `test/deal-credit-stack.test.js` | 8.5 KB |
@@ -2407,7 +2408,7 @@
 | `test/hamilton-perry-option.test.js` | 18.0 KB |
 | `test/headship-held-option.test.js` | 14.0 KB |
 | `test/helpers/ci-wiring.js` | 2.5 KB |
-| `test/helpers/deal-calculator-page.cjs` | 5.9 KB |
+| `test/helpers/deal-calculator-page.cjs` | 6.2 KB |
 | `test/helpers/deal-engine-b1-expected.cjs` | 3.7 KB |
 | `test/helpers/deal-engine-g-expected.cjs` | 1.7 KB |
 | `test/helpers/deal-engine-gc-expected.cjs` | 2.3 KB |
@@ -2846,7 +2847,7 @@
 | `test/website-monitor.test.js` | 7.4 KB |
 | `test/workflow-next-action-prerequisites.test.js` | 9.0 KB |
 | `test/workflow-outcome-monitor.test.js` | 57.9 KB |
-| `test/workflow-push-dispatches-deploy.test.js` | 7.0 KB |
+| `test/workflow-push-dispatches-deploy.test.js` | 7.1 KB |
 | `test/workflow-rail-circles.test.mjs` | 4.5 KB |
 | `test/workflow-state-set-jurisdiction.test.js` | 8.9 KB |
 | `test/workflows-rebuild-derived-chain.test.mjs` | 13.0 KB |
@@ -2956,7 +2957,7 @@
 
 ## GitHub Actions Workflows
 
-90 workflow files found.
+93 workflow files found.
 
 | File | Size |
 |------|------|
@@ -2979,6 +2980,8 @@
 | `.github/workflows/ci-checks.yml` | 24.1 KB |
 | `.github/workflows/cleanup-stale-branches.yml` | 3.8 KB |
 | `.github/workflows/codeql.yml` | 1.3 KB |
+| `.github/workflows/codex-clean-trigger.yml` | 802 B |
+| `.github/workflows/codex-clean.yml` | 3.0 KB |
 | `.github/workflows/coho-election-reminders.yml` | 1.6 KB |
 | `.github/workflows/console-error-audit.yml` | 7.7 KB |
 | `.github/workflows/contrast-audit.yml` | 13.6 KB |
@@ -3020,7 +3023,7 @@
 | `.github/workflows/market_data_build.yml` | 22.4 KB |
 | `.github/workflows/merge-ref-gate.yml` | 3.6 KB |
 | `.github/workflows/nhgis-county-pull.yml` | 2.7 KB |
-| `.github/workflows/nothing-lost.yml` | 7.6 KB |
+| `.github/workflows/nothing-lost.yml` | 8.2 KB |
 | `.github/workflows/pab-allocations-annual.yml` | 4.0 KB |
 | `.github/workflows/pages-deploy-watchdog.yml` | 652 B |
 | `.github/workflows/policy-review-reminders.yml` | 2.1 KB |
@@ -3031,9 +3034,10 @@
 | `.github/workflows/refresh-co-demographics.yml` | 3.8 KB |
 | `.github/workflows/refresh-state-trend-analysis.yml` | 3.8 KB |
 | `.github/workflows/refresh-working-paper.yml` | 3.5 KB |
+| `.github/workflows/ruleset-probe.yml` | 2.3 KB |
 | `.github/workflows/run-all-workflows.yml` | 17.7 KB |
 | `.github/workflows/scrape-agenda-items.yml` | 3.5 KB |
-| `.github/workflows/site-audit.yml` | 4.1 KB |
+| `.github/workflows/site-audit.yml` | 4.6 KB |
 | `.github/workflows/site-health.yml` | 1.5 KB |
 | `.github/workflows/source-liveness-weekly.yml` | 3.4 KB |
 | `.github/workflows/source-url-sweep.yml` | 2.4 KB |

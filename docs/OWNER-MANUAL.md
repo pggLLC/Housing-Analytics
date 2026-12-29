@@ -94,10 +94,47 @@ OEDIT) that show a human check. Those need a person with a browser.
   bot's commit.
 - Wording, layout and menu changes may merge on green checks. Anything with a figure,
   a calculator, member content or a retired method needs your own "merge".
-- Before you merge, the checks list should show "CI Checks — Critical Artifacts & Pages" and "Nothing lost (redesign gate)" green on
-  the latest commit. "Mergeable" alone does not mean the checks ran.
+- Once the "Required checks" ruleset is on (next section), GitHub refuses the merge until the four checks are green.
+  Look for `ci-checks`, `nothing-lost`, `site-audit` and `codex-clean` on the latest
+  commit; "Mergeable" alone does not mean the checks ran.
 - Don't merge while "Build HNA Data Cache" is running (Saturdays): its data commit
   would conflict.
+
+## Checks that block a merge
+
+Main requires four checks before anything merges (self-updating plan, stop 3):
+
+| Check | What it stops |
+|---|---|
+| `ci-checks` | broken pages, bad data shape, dead source links you added, shared parts that drift |
+| `nothing-lost` | a link, button, table or tool dropped from a page |
+| `site-audit` | a page that scrolls sideways on a phone, or new unsourced figures |
+| `codex-clean` | a code or data change Codex has not reviewed, or one with an open Codex finding (wording, layout and docs PRs pass it without Codex) |
+
+The rule lives in Settings, Rules, Rulesets, "Required checks". Data bots push to main
+with the built-in workflow token, so the rule must let that token past or the daily data
+stops. The bypass list holds "GitHub Actions" only.
+
+**Probe before any change to the targets or bypass list.** The probe only means
+something when the ruleset also covers its branch:
+
+1. In "Required checks", under Target branches, keep (or add back) "Include by pattern"
+   `ruleset-probe` next to the default branch, so both get the same rules and bypass list.
+2. Run the **Ruleset probe** workflow (Actions, "Ruleset probe (bot bypass test)",
+   "Run workflow"). It pushes an empty commit to `ruleset-probe` with the same token.
+3. Green "ACCEPTED" means the bots get past. Red "REFUSED" means they would stop: undo
+   the change (or set Enforcement to Disabled) before the next data run.
+
+If the ruleset does not cover `ruleset-probe`, the probe passes whatever the bypass
+list says, so check step 1 first.
+
+**Urgent fix while a check is broken:** open the ruleset, set Enforcement to Disabled,
+merge the fix, then set it back to Active. No person, admins included, is on the bypass
+list, so a red PR cannot slip in by accident, Claude's merges included.
+
+When a check is renamed or added, edit the list in the ruleset and in
+`.github/actions/dispatch-ci-checks/dispatch.sh`, which starts the same four checks on
+the data bots' own pull requests.
 
 ## If Claude is unavailable
 
