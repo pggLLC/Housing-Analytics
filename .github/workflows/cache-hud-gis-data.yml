@@ -38,6 +38,11 @@ concurrency:
 
 jobs:
   cache-hud-gis:
+    # The deploy key lives in the data-bots environment, which only main can use, so a
+    # branch cannot read it to push past main's checks (docs/OWNER-MANUAL.md).
+    environment:
+      name: ${{ github.ref == 'refs/heads/main' && 'data-bots' || '' }}
+      deployment: false
     runs-on: ubuntu-latest
     # The HUD fetches plus rebuild:derived (~6 minutes measured, #2063).
     timeout-minutes: 40
@@ -48,6 +53,10 @@ jobs:
         with:
           # rebuild:derived runs paper:build, which refuses a shallow clone.
           fetch-depth: 0
+      - name: Push with the data bots' deploy key (when set)
+        uses: ./.github/actions/bot-push-key
+        with:
+          key: ${{ secrets.BOT_DEPLOY_KEY }}
 
       - name: Set up Node.js
         uses: actions/setup-node@v7
