@@ -55,8 +55,6 @@ jobs:
             base=$(git merge-base origin/main HEAD)
             echo "base=$base" >> "$GITHUB_OUTPUT"
             git diff --name-only "$base" HEAD > changed.txt
-          elif [ "${{ github.ref_name }}" != "main" ]; then
-            git diff --name-only origin/main HEAD > changed.txt
           else
             echo "hub/" > changed.txt   # a manual run on main checks every route
           fi
@@ -107,8 +105,6 @@ jobs:
             git diff --name-only "${{ github.event.pull_request.base.sha }}" HEAD > ../changed.txt
           elif [ -n "${{ needs.plan.outputs.base }}" ]; then
             git diff --name-only "${{ needs.plan.outputs.base }}" HEAD > ../changed.txt
-          elif [ "${{ github.ref_name }}" != "main" ]; then
-            git diff --name-only origin/main HEAD > ../changed.txt
           else
             echo "hub/" > ../changed.txt   # a manual run checks every route
           fi
