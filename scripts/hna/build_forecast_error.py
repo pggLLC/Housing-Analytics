@@ -60,15 +60,17 @@ def read_estimates():
         lines = f.read().splitlines()
     header = next(i for i, l in enumerate(lines) if l.startswith('id,'))
     vintage = lines[0].split(',')[0].strip() if header else None
-    pop = {}
+    pop, state = {}, {}
     for r in csv.DictReader(io.StringIO('\n'.join(lines[header:]))):
+        if r['datatype'] == 'Estimate' and r['countyfips'] == '0':
+            state[int(r['year'])] = float(r['estimate'])
         if r['datatype'] != 'Estimate' or r['countyfips'] == '0':
             continue
         area = 'broomfield-and-parents' if r['countyfips'] in BROOMFIELD_PARENTS else r['countyfips']
         year = int(r['year'])
         pop.setdefault(area, {})
         pop[area][year] = pop[area].get(year, 0.0) + float(r['estimate'])
-    return vintage, pop
+    return vintage, pop, state
 
 
 def size_class(p):
@@ -88,7 +90,7 @@ def main():
     out_path = OUT
     if '--out' in sys.argv:
         out_path = sys.argv[sys.argv.index('--out') + 1]
-    vintage, pop = read_estimates()
+    vintage, pop, state = read_estimates()
     first = min(min(s) for s in pop.values())
     last = max(max(s) for s in pop.values())
     if len(pop) != 60 or first != 1970:
@@ -123,6 +125,20 @@ def main():
         error_pct.append(row)
         counts.append([len(e) for e in by_h])
 
+    # Statewide 10-year growth against the same trend forecast, every launch year with ten years on each side: the
+    # range a statewide growth figure (the Home page's coverage card) carries. A ratio is actual growth over forecast
+    # growth; two in three launches fell between the two cut-offs (nearest rank, one in six off each end).
+    ratios = []
+    for launch in range(first + BASE_PERIOD, last - BASE_PERIOD + 1):
+        p0, pb, actual = state.get(launch), state.get(launch - BASE_PERIOD), state.get(launch + BASE_PERIOD)
+        if not (p0 and pb and actual):
+            continue
+        forecast = ((p0 + (p0 - pb)) + p0 * (p0 / pb)) / 2
+        ratios.append({'launch': launch, 'ratio': round((actual - p0) / (forecast - p0), 3)})
+    if len(ratios) < 30:
+        raise SystemExit(f'only {len(ratios)} statewide 10-year launches; nothing written')
+    rv = [r['ratio'] for r in ratios]
+
     out = {
         'about': ('Miss, as a percent of the forecast, that two in three past trend forecasts of Colorado '
                   'county population stayed within, by population at launch and years out.'),
@@ -140,6 +156,14 @@ def main():
         'yearsOut': list(range(1, MAX_HORIZON + 1)),
         'errorPct': error_pct,
         'forecasts': counts,
+        'statewideGrowth10': {
+            'about': ('Colorado\'s actual 10-year population growth over the growth the same trend forecast gave, for each launch '
+                      'year; low and high bound the middle two in three.'),
+            'launches': ratios,
+            'low': percentile(rv, 1 / 6),
+            'high': percentile(rv, 5 / 6),
+            'median': percentile(rv, 0.5),
+        },
     }
     with open(out_path, 'w') as f:
         json.dump(out, f, indent=1)
