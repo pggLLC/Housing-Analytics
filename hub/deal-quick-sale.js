@@ -1,5 +1,5 @@
 // Quick estimate, homes for sale: county, total development cost, homes and the buyer's income target, with no
-// project to set up. It answers what the live Deal Calculator's for-sale mode answers before anyone itemizes:
+// project to set up. It answers what the live Deal calculator's for-sale mode answers before anyone itemizes:
 // the price a buyer at the target can pay (js/hna/ownership-finance.js at the pin, its default 30-year,
 // 10%-down kernel), the cost per home, and the gap the Deal Engine's computeForSaleFeasibility finds between
 // them. Inputs are built the way deal-calculator.js readOwnershipSources builds them. This file adds no arithmetic.
@@ -110,7 +110,7 @@
       return '<p class="note" data-not-counted="' + esc(p.id) + '"><a href="' + esc(p.sourceUrl) + '">' + esc(p.name) + ' ↗</a>: ' + esc(p.displayAmount) + '.</p>';
     }).join('');
     var verify = (stack.verifySources || []).filter(function (v) { return ruled.indexOf(v) === -1; });
-    if (gap && verify.length) out += '<p class="note">' + verify.length + ' more sources (Prop 123, FHLBank, USDA, local fee waivers and others) have no screening amount; the <a href="' + esc(global.LabDealQuick && global.LabDealQuick.fullTool ? global.LabDealQuick.fullTool() : LIVE_TOOL) + '">full Deal Calculator ↗</a> lists them.</p>';
+    if (gap && verify.length) out += '<p class="note">' + verify.length + ' more sources (Prop 123, FHLBank, USDA, local fee waivers and others) have no screening amount; the <a href="' + esc(global.LabDealQuick && global.LabDealQuick.fullTool ? global.LabDealQuick.fullTool() : LIVE_TOOL) + '">full deal calculator ↗</a> lists them.</p>';
     return out;
   }
 

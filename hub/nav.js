@@ -45,7 +45,11 @@
       { title: 'Rentals', about: 'Tax credit and other rental homes: market and deal.', items: [
         { placed: true, label: 'Rental market check', lab: '#/market', desc: 'Renters, rents and the share a project needs.' },
         { placed: true, members: true, label: 'Full market study', path: 'deal-market-analysis.html', desc: 'The full rental market study for one site.' },
-        { placed: true, label: 'Deal calculator', lab: '#/deal-calculator', desc: 'Sources, uses, credits, debt and the gap.' }] },
+        // Named for the kind of deal (paul, 28 Dec 2026, "Rename the calculators"), as the for-sale entry below is.
+        // The path strip above links this and the Quick tax credit estimate under it, so the menu leaves them out (one
+        // home per link, qa/one-home.test.js); middle income has its own entry.
+        { placed: true, label: 'Tax credit deal calculator', path: 'deal-calculator.html', desc: 'Sources, uses, credits, debt and the gap.' },
+        { placed: true, label: 'Middle-income deal calculator', path: 'deal-calculator.html?kind=mid', desc: 'The full calculator with its middle-income tax credit section open.' }] },
       { title: 'Homes for sale', about: 'Deed-restricted, land trust and shared-equity homes.', items: [
         { placed: true, label: 'Buyer market check', lab: '#/for-sale', desc: 'Free: who can buy here, recent sales and resale rules.', also: [
           { members: true, label: 'Full for-sale market study', path: 'for-sale-market-study.html', desc: 'The full study for one project: buyer demand, capture and resale.' }] },
@@ -119,7 +123,7 @@
     { step: 0, label: 'Pick a place', lab: '#/places', desc: 'A town or county.', sub: { label: 'Opportunity finder', lab: '#/finder' } },
     { step: 1, placed: true, placePage: true, label: 'Housing needs', lab: '#/place/0828745', desc: 'Need by income level. Summary free; chapters for members.', sub: { label: 'Growth scenarios', lab: '#/places/scenario', placed: true } },
     { step: 2, placed: true, label: 'Market check', lab: '#/market', desc: 'Renters, rents and the share a project needs.', sub: { label: 'Full market study', path: 'deal-market-analysis.html', members: true, placed: true } },
-    { step: 3, placed: true, label: 'Deal calculator', lab: '#/deal-calculator', desc: 'Sources, uses and the gap.' },
+    { step: 3, placed: true, label: 'Tax credit deal calculator', path: 'deal-calculator.html', desc: 'Sources, uses and the gap.', sub: { label: 'Quick tax credit estimate', lab: '#/deal-calculator', placed: true } },
     { step: 4, placed: true, label: 'Recommendation', lab: '#/recommendation', desc: 'What the steps add up to, and how sure.' }];
   // Members, the fifth menu (paul picked option A, 4 Dec 2026: "Members becomes the fifth top menu"). Signed out it is one
   // link, "Member sign in". Signed in, it opens the member tools in the member menu's five groups, under the member
@@ -151,7 +155,7 @@
       { label: 'Commuters', mem: 'developer-commuters.html', desc: 'Who drives in, out and through a town or county' },
       { label: 'Full market study', mem: 'deal-market-analysis.html', desc: 'Market area, capture, rents and comparables for one site' },
       { label: 'For-sale study', mem: 'for-sale-market-study.html', desc: 'Buyer demand, capture and resale for one project' },
-      { run: 'Deal', label: 'Deal calculator', mem: 'deal-calculator.html', desc: 'Build a deal and save it to your workbook' },
+      { run: 'Deal', label: 'Tax credit deal calculator', mem: 'deal-calculator.html', desc: 'Build a deal and save it to your workbook' },
       { label: 'Investor returns', mem: 'developer-investor-returns.html', desc: 'Credits, depreciation, exit taxes and the investor’s yield' },
       { label: 'State credit price', mem: 'developer-state-credit-price.html', desc: 'What Colorado deals expect per dollar of state credit' },
       { label: 'My partners', mem: 'developer-my-partners.html', desc: 'Your own list of lenders, investors and consultants' }] },
