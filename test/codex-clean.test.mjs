@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 const yaml = createRequire(import.meta.url)('js-yaml');
 import {
-  needsCodex, codexState, namedPrs, judge, prsForEvent, evaluate, CODEX_LOGIN,
+  needsCodex, codexState, namedPrs, judge, prsForEvent, evaluate, judgeAll, CODEX_LOGIN,
 } from '../scripts/audit/codex-clean.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -50,6 +50,13 @@ check(prsForEvent('workflow_run', { workflow_run: { pull_requests: [{ number: 9 
 {
   const ed = prsForEvent('issues', { issue: { title: 'Codex finding on #3531', body: '' }, changes: { title: { from: 'Codex finding on #3530' } } }, 'o/r');
   check(ed.includes(3531) && ed.includes(3530), 'an edited issue rejudges the PR it used to name');
+}
+
+// One PR's error does not stop the others (Codex, #3543).
+{
+  const seen = [];
+  const failed = await judgeAll(null, 'o/r', [1, 2, 3], true, async (_gh, _r, n) => { seen.push(n); if (n === 1) throw new Error('3000-file cap'); });
+  check(seen.join() === '1,2,3' && failed.join() === '1', 'a PR that cannot be judged is reported, and the sweep goes on to the rest');
 }
 
 // evaluate() against a fake GitHub.
@@ -98,7 +105,15 @@ check(/refs\/heads\/main/.test(String(wf.jobs['codex-clean'].if)), 'a manual run
 const trig = yaml.load(fs.readFileSync(path.join(ROOT, '.github/workflows/codex-clean-trigger.yml'), 'utf8'));
 check(trig.name === 'Codex clean trigger' && JSON.stringify(trig.permissions) === '{}', 'the trigger workflow has no permissions');
 const ton = trig.on || trig[true];
-check(['pull_request', 'pull_request_review', 'pull_request_review_thread'].every((k) => k in ton), 'the trigger fires on PR, review and thread changes');
+check(['pull_request', 'pull_request_review'].every((k) => k in ton), 'the trigger fires on PR and review changes');
+// Only events GitHub Actions accepts: one webhook-only event (pull_request_review_thread)
+// made GitHub reject the whole file, a red run on every push (29 Dec 2026).
+const ACTIONS_EVENTS = new Set(['branch_protection_rule', 'check_run', 'check_suite', 'create', 'delete', 'deployment', 'deployment_status', 'discussion', 'discussion_comment', 'fork', 'gollum', 'image_version', 'issue_comment', 'issues', 'label', 'merge_group', 'milestone', 'page_build', 'public', 'pull_request', 'pull_request_review', 'pull_request_review_comment', 'pull_request_target', 'push', 'registry_package', 'release', 'repository_dispatch', 'schedule', 'status', 'watch', 'workflow_call', 'workflow_dispatch', 'workflow_run']);
+for (const [file, keys] of [['codex-clean.yml', Object.keys(on)], ['codex-clean-trigger.yml', Object.keys(ton)]]) {
+  check(keys.every((k) => ACTIONS_EVENTS.has(k)), `${file} names only events GitHub Actions runs (${keys.join(', ')})`);
+}
+check(on.schedule && /\*/.test(on.schedule[0].cron) && /schedule/.test(String(wf.jobs['codex-clean'].if)), 'it re-judges open PRs on a timer, since a resolved thread starts no event');
+check(/name === 'schedule'/.test(fs.readFileSync(path.join(ROOT, 'scripts/audit/codex-clean.mjs'), 'utf8')), 'the timer run sweeps every open PR and writes only changes');
 const steps = wf.jobs['codex-clean'].steps;
 check(steps.some((s) => s.uses && s.uses.startsWith('actions/checkout') && /default_branch/.test(String(s.with && s.with.ref))), 'it runs main\'s copy of the script, never the PR\'s');
 const src = fs.readFileSync(path.join(ROOT, 'scripts/audit/codex-clean.mjs'), 'utf8');

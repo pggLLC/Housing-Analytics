@@ -142,6 +142,36 @@ export async function evaluate(gh, repo, number) {
   return { number, sha: pr.head.sha, ...verdict };
 }
 
+async function judgeOne(gh, repo, n, sweep) {
+  const r = await evaluate(gh, repo, n);
+  if (!r) { console.log(`#${n}: not open, skipped.`); return; }
+  console.log(`#${n} ${r.sha.slice(0, 7)}: ${r.state} (${r.description})`);
+  if (process.env.CODEX_DRY === '1') return;
+  if (sweep) {
+    // Write only a change, so the timer does not pile up identical statuses.
+    const now = (await gh.rest(`/repos/${repo}/commits/${r.sha}/status`)).statuses.find((st) => st.context === CONTEXT);
+    if (now && now.state === r.state && now.description === r.description.slice(0, 140)) return;
+  }
+  await gh.rest(`/repos/${repo}/statuses/${r.sha}`, {
+    method: 'POST',
+    body: JSON.stringify({ state: r.state, context: CONTEXT, description: r.description.slice(0, 140), target_url: `https://github.com/${repo}/pull/${n}` }),
+  });
+}
+
+/** Judges each PR; one PR's error (a file or page limit) must not stop the rest (Codex, #3543). */
+export async function judgeAll(gh, repo, numbers, sweep = false, judge1 = judgeOne) {
+  const failed = [];
+  for (const n of numbers) {
+    try {
+      await judge1(gh, repo, n, sweep);
+    } catch (e) {
+      failed.push(n);
+      console.error(`::error::codex-clean #${n}: ${e.message}`);
+    }
+  }
+  return failed;
+}
+
 async function main() {
   const token = process.env.GITHUB_TOKEN;
   const repo = process.env.GITHUB_REPOSITORY;
@@ -160,17 +190,12 @@ async function main() {
     const prs = await gh.rest(`/repos/${repo}/pulls?state=open&head=${owner}:${encodeURIComponent(branch)}`);
     numbers = prs.map((p) => p.number);
   }
+  // On the timer, every open PR: a resolved review thread starts no event.
+  const sweep = name === 'schedule' && !numbers.length;
+  if (sweep) numbers = (await gh.all(`/repos/${repo}/pulls?state=open`, 5)).map((p) => p.number);
   if (!numbers.length) { console.log('codex-clean: no open PR for this event.'); return; }
-  for (const n of numbers) {
-    const r = await evaluate(gh, repo, n);
-    if (!r) { console.log(`#${n}: not open, skipped.`); continue; }
-    console.log(`#${n} ${r.sha.slice(0, 7)}: ${r.state} (${r.description})`);
-    if (process.env.CODEX_DRY === '1') continue;
-    await gh.rest(`/repos/${repo}/statuses/${r.sha}`, {
-      method: 'POST',
-      body: JSON.stringify({ state: r.state, context: CONTEXT, description: r.description.slice(0, 140), target_url: `https://github.com/${repo}/pull/${n}` }),
-    });
-  }
+  const failed = await judgeAll(gh, repo, numbers, sweep);
+  if (failed.length) throw new Error(`could not judge ${failed.map((n) => `#${n}`).join(', ')}`);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
