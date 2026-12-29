@@ -5085,8 +5085,6 @@
     }
     window.HNARenderers.renderBlsLabourMarket(contextCounty, geoType, window.HNAState.state.blsEconData);
 
-    // Prop 123 compliance section (uses ACS profile + geoType + county FIPS for regional factor)
-    window.HNARenderers.renderProp123Section(profile, geoType, contextCounty);
 
     // Prop 123 filing relationship is a direct lookup. A geography absent
     // from DOLA's filing list is intentionally rendered as "Not committed".
@@ -5128,6 +5126,10 @@
     // Prop 123 baseline + fast-track eligibility cards. These containers
     // shipped with "Select a geography…" placeholders and no renderer —
     // even after the user picked one they sat on the placeholder text.
+    // Prop 123 goal charts: DOLA's own figure for this jurisdiction, never a COHO estimate (drift review 27 Dec 2026).
+    window.HNARenderers.renderProp123Section(profile, geoType, contextCounty,
+      typeof prop123Relationship !== 'undefined' && prop123Relationship ? prop123Relationship.record : null);
+
     if (window.HNARenderers.renderProp123BaselineAndFastTrack) {
       window.HNARenderers.renderProp123BaselineAndFastTrack(profile, geoType, label,
         typeof prop123Relationship !== 'undefined' && prop123Relationship ? prop123Relationship.record : null);
