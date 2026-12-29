@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29T08:35:34.385Z",
+  "generated": "2026-12-29T09:05:01.777Z",
   "values": {
     "renter_cost_burden_pct": 52.9,
     "lihtc_property_count": 926,
@@ -16,6 +16,7 @@
       2044
     ],
     "le60_households_renter": 367438,
+    "le60_source": "HUD CHAS 2019-2023",
     "total_households_acs": 2374218,
     "le60_renter_share_of_all_households": 0.1548,
     "tenure": "renter",
@@ -35,7 +36,7 @@
   },
   "source_vintages": {
     "data/hna/ranking-index.json": {
-      "updated": "2026-12-29T08:30:55Z",
+      "updated": "2026-12-29T09:00:40Z",
       "source": "metadata.generatedAt"
     },
     "data/market/acs_tract_metrics_co.json": {
