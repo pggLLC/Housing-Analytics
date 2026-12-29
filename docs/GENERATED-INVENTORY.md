@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-29T14:22:54.905Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-29T15:59:32.444Z. Do not edit by hand.
 
 ---
 
@@ -14,7 +14,7 @@
 | `LIHTC-dashboard.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
 | `about.html` | About | COHO Analytics | 15.3 KB |
 | `affordable-deal-team.html` | Who Does What in a Colorado Affordable Deal | COHO Analytics | 57.9 KB |
-| `apa-white-paper.html` | Deciding About Housing With Public Data: A White Paper for Planners | COHO Analytics | 12.8 KB |
+| `apa-white-paper.html` | Deciding About Housing With Public Data: A White Paper for Planners | COHO Analytics | 13.0 KB |
 | `article-co-housing-costs.html` | Colorado Housing Costs: County-Level Analysis | COHO Analytics | 44.7 KB |
 | `article-fair-housing-rollback.html` | Fair housing without the rulebook | COHO Analytics | 23.5 KB |
 | `article-federal-rule-changes.html` | Federal rule changes that would help affordable housing | COHO Analytics | 87.0 KB |
@@ -93,7 +93,7 @@
 | `sunday-digest.html` | Sunday Digest | COHO Analytics | 4.2 KB |
 | `terms-of-use.html` | Terms of Use | COHO Analytics | 9.9 KB |
 | `where-housing-money-goes.html` | Where Colorado's Housing Money Goes | COHO Analytics | 3.6 KB |
-| `working-paper.html` | Instrumenting Housing Need | COHO Analytics | 18.4 KB |
+| `working-paper.html` | Instrumenting Housing Need | COHO Analytics | 18.7 KB |
 
 ---
 
@@ -1888,7 +1888,7 @@
 | `data/market/fmr_tract_map_co.json` | 101.2 KB | ✅ | — |
 | `data/market/food_access_co.json` | 431.7 KB | ✅ | — |
 | `data/market/hud_assisted_occupancy_co.json` | 203.1 KB | ✅ | — |
-| `data/market/hud_s8_contracts_co.json` | 188.1 KB | ✅ | — |
+| `data/market/hud_s8_contracts_co.json` | 188.2 KB | ✅ | — |
 | `data/market/hud_zip_tract_crosswalk_co.json` | 775.8 KB | ✅ | — |
 | `data/market/inclusionary_zoning_co.json` | 6.8 KB | ✅ | — |
 | `data/market/lihtc-equity-pricing-history.json` | 5.4 KB | ✅ | — |
@@ -2077,7 +2077,7 @@
 | `data/policy/vacancy-tax.json` | 45.8 KB | ✅ | — |
 | `data/policy/where-to-build-context.json` | 34.0 KB | ✅ | — |
 | `data/policy_briefs.json` | 1.02 MB | ✅ | — |
-| `data/policy_briefs_curated.json` | 458.8 KB | ✅ | — |
+| `data/policy_briefs_curated.json` | 459.7 KB | ✅ | — |
 | `data/polymarket-curated.json` | 6.1 KB | ✅ | — |
 | `data/polymarket-data.json` | 18.7 KB | ✅ | — |
 | `data/polymarket-history.json` | 309.0 KB | ✅ | — |
@@ -2093,7 +2093,7 @@
 | `data/reports/data-source-health.json` | 7.6 KB | ✅ | — |
 | `data/reports/developer-url-health.json` | 19.5 KB | ✅ | — |
 | `data/reports/repo-link-audit.json` | 1.92 MB | ✅ | — |
-| `data/research-journal.json` | 86.8 KB | ✅ | — |
+| `data/research-journal.json` | 90.2 KB | ✅ | — |
 | `data/resort-workforce-housing-programs.json` | 158.8 KB | ✅ | — |
 | `data/schema/semantic-label-evidence.json` | 6.0 KB | ✅ | — |
 | `data/source-registry.json` | 6.2 KB | ✅ | — |
@@ -2106,7 +2106,7 @@
 
 ## Test Files
 
-851 test files found.
+852 test files found.
 
 | File | Size |
 |------|------|
@@ -2582,6 +2582,7 @@
 | `test/member-short-pages.test.mjs` | 10.2 KB |
 | `test/member-sign-in.test.mjs` | 8.9 KB |
 | `test/messaging-need-not-erased.test.js` | 10.4 KB |
+| `test/method-drift.test.mjs` | 7.4 KB |
 | `test/methodology-registry.test.js` | 2.7 KB |
 | `test/metric-semantics-wording.test.js` | 5.4 KB |
 | `test/metric-trust-map-metadata.test.js` | 1.7 KB |
