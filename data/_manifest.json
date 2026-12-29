@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-29T14:23:35.220Z",
+    "generated_at": "2026-12-29T14:55:30.196Z",
     "root": "data/",
     "file_count": 2051,
-    "total_size_bytes": 255611658,
+    "total_size_bytes": 255616122,
     "kinds": {
       "json": 1997,
       "geojson": 35,
@@ -38630,7 +38630,7 @@
       "path": "market/fhfa_hpi_subcounty_co.json",
       "kind": "json",
       "size_bytes": 579148,
-      "mtime": "2026-10-05T12:08:59.432Z",
+      "mtime": "2026-12-29T14:55:28.407Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -38882,8 +38882,8 @@
     {
       "path": "market/hud_s8_contracts_co.json",
       "kind": "json",
-      "size_bytes": 192632,
-      "mtime": "2026-10-30T02:28:40.742Z",
+      "size_bytes": 192676,
+      "mtime": "2026-12-29T14:55:28.408Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -39078,8 +39078,8 @@
     {
       "path": "market/market-direction.json",
       "kind": "json",
-      "size_bytes": 788459,
-      "mtime": "2026-12-28T16:08:44.480Z",
+      "size_bytes": 788449,
+      "mtime": "2026-12-29T14:55:28.409Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -43638,8 +43638,8 @@
     {
       "path": "policy_briefs_curated.json",
       "kind": "json",
-      "size_bytes": 469783,
-      "mtime": "2026-12-29T05:38:25.778Z",
+      "size_bytes": 470754,
+      "mtime": "2026-12-29T14:55:28.411Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -43691,8 +43691,8 @@
     {
       "path": "polymarket-data.json",
       "kind": "json",
-      "size_bytes": 19119,
-      "mtime": "2026-12-29T13:00:24.387Z",
+      "size_bytes": 19116,
+      "mtime": "2026-12-29T14:55:28.429Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -43711,8 +43711,8 @@
     {
       "path": "polymarket-history.json",
       "kind": "json",
-      "size_bytes": 316441,
-      "mtime": "2026-12-29T13:00:24.433Z",
+      "size_bytes": 316440,
+      "mtime": "2026-12-29T14:55:28.430Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -44027,8 +44027,8 @@
     {
       "path": "research-journal.json",
       "kind": "json",
-      "size_bytes": 88931,
-      "mtime": "2026-12-20T15:16:04.039Z",
+      "size_bytes": 92394,
+      "mtime": "2026-12-29T14:55:28.413Z",
       "shape": "object",
       "keys": [
         "schema",

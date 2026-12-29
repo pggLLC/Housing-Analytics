@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29T14:23:38.847548Z",
+  "generated": "2026-12-29T14:55:33.879224Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -9034,7 +9034,7 @@
     "data/market/hud_s8_contracts_co.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 192632
+      "bytes": 192676
     },
     "data/market/hud_zip_tract_crosswalk_co.json": {
       "featureCount": 0,
@@ -9079,7 +9079,7 @@
     "data/market/market-direction.json": {
       "featureCount": 64,
       "placeholder": false,
-      "bytes": 788459
+      "bytes": 788449
     },
     "data/market/market-types.json": {
       "featureCount": 0,
@@ -10039,7 +10039,7 @@
     "data/policy_briefs_curated.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 469783
+      "bytes": 470754
     },
     "data/polymarket-curated.json": {
       "featureCount": 0,
@@ -10049,12 +10049,12 @@
     "data/polymarket-data.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 19119
+      "bytes": 19116
     },
     "data/polymarket-history.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 316441
+      "bytes": 316440
     },
     "data/processed/co_county_housing_indicators.geojson": {
       "featureCount": 64,
@@ -10124,7 +10124,7 @@
     "data/research-journal.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 88931
+      "bytes": 92394
     },
     "data/resort-workforce-housing-programs.json": {
       "featureCount": 0,
