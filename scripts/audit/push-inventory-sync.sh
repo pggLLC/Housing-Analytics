@@ -84,7 +84,7 @@ git add -- "${FILES[@]}"
 git commit -F "$msg"
 
 if [ "$BRANCH" != "main" ]; then
-  git push
+  bash scripts/push-update-pr.sh
   emit "pushed=true"
   exit 0
 fi
@@ -118,7 +118,7 @@ while :; do
     exit 0
   fi
 
-  if git push; then
+  if bash scripts/push-update-pr.sh; then
     break
   fi
 

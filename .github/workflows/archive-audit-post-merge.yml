@@ -17,6 +17,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  pull-requests: write
   contents: write
   actions: write
   issues: write
@@ -28,6 +29,9 @@ permissions:
 concurrency:
   group: paper-figures-refresh
   cancel-in-progress: false
+
+env:
+  GH_TOKEN: ${{ github.token }}
 
 jobs:
   audit-and-docs:
@@ -136,7 +140,7 @@ jobs:
               exit 0
             fi
             git commit -m "Automated quarantine, audit, and documentation after merge"
-            if git push origin HEAD:main; then
+            if bash scripts/push-update-pr.sh origin HEAD:main; then
               echo "changed=true" >> "$GITHUB_OUTPUT"
               exit 0
             fi
@@ -190,7 +194,7 @@ jobs:
           fi
 
       - name: Dispatch Pages deploy for automation commit
-        if: steps.commit_docs.outputs.changed == 'true'
+        if: ${{ env.AUTOMATION_UPDATE_PR != 'true' && (steps.commit_docs.outputs.changed == 'true') }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

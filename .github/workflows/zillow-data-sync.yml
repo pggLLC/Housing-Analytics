@@ -17,6 +17,9 @@ concurrency:
   # group and silently cancels the others (10 dropped data runs, Aug-Oct 2026).
   queue: max
 
+env:
+  GH_TOKEN: ${{ github.token }}
+
 jobs:
   # ──────────────────────────────────────────────────────────────────────────
   # 1. Zillow Research Data  — public bulk CSVs, no auth, no scraping
@@ -30,6 +33,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
+      pull-requests: write
       actions: write   # dispatch deploy.yml after the data push
       contents: write
 
@@ -123,10 +127,11 @@ jobs:
               git add data/
               git commit --amend --no-edit
             fi
-            git push
+            bash scripts/push-update-pr.sh
           fi
       - name: Dispatch Pages deploy for this run's commit
         # A workflow-token push does not trigger deploy.yml (#1875).
+        if: env.AUTOMATION_UPDATE_PR != 'true'
         uses: ./.github/actions/dispatch-pages-deploy
 
   # ──────────────────────────────────────────────────────────────────────────
@@ -149,6 +154,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
+      pull-requests: write
       actions: write   # dispatch deploy.yml after the data push
       contents: write
 
@@ -360,10 +366,11 @@ jobs:
               git add data/
               git commit --amend --no-edit
             fi
-            git push
+            bash scripts/push-update-pr.sh
           fi
       - name: Dispatch Pages deploy for this run's commit
         # A workflow-token push does not trigger deploy.yml (#1875).
+        if: env.AUTOMATION_UPDATE_PR != 'true'
         uses: ./.github/actions/dispatch-pages-deploy
 
   bridge-skipped:

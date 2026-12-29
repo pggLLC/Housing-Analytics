@@ -15,8 +15,12 @@ on:
         type: string
 
 permissions:
+  pull-requests: write
   actions: write   # dispatch deploy.yml after the data push
   contents: write
+
+env:
+  GH_TOKEN: ${{ github.token }}
 
 jobs:
   backfill:
@@ -64,8 +68,9 @@ jobs:
               git fetch origin main
               git rebase --autostash origin/main
             fi
-            git push
+            bash scripts/push-update-pr.sh
           fi
       - name: Dispatch Pages deploy for this run's commit
         # A workflow-token push does not trigger deploy.yml (#1875).
+        if: env.AUTOMATION_UPDATE_PR != 'true'
         uses: ./.github/actions/dispatch-pages-deploy

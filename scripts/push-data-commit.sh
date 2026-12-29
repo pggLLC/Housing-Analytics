@@ -63,7 +63,7 @@ for attempt in 1 2 3; do
   if ! git diff --cached --quiet; then
     git commit -q --amend --no-edit
   fi
-  if git push origin "HEAD:$branch"; then
+  if bash scripts/push-update-pr.sh origin "HEAD:$branch"; then
     echo "pushed=true" >> "$out"
     exit 0
   fi

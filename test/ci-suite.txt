@@ -12,6 +12,7 @@
 # two PRs that each add a guard from editing the same line.
 
 [part-1]
+test:update-pr-publication
 validate
 validate:data
 validate:rosters

@@ -49,6 +49,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  pull-requests: write
   contents: write
   actions: write
   issues: write          # the "News picks to review" issue
@@ -59,6 +60,9 @@ concurrency:
   # Hold every waiting run. Without this GitHub keeps one pending run per
   # group and silently cancels the others (10 dropped data runs, Aug-Oct 2026).
   queue: max
+
+env:
+  GH_TOKEN: ${{ github.token }}
 
 jobs:
   gate:
@@ -278,7 +282,7 @@ jobs:
               node scripts/validate-schemas.js
               git add data/_manifest.json data/manifest.json
               git commit --amend --no-edit
-              if git push; then pushed=true; break; fi
+              if bash scripts/push-update-pr.sh; then pushed=true; break; fi
               echo "Push rejected on attempt $attempt: main moved. Retrying."
               git reset --hard "$news_only"
               sleep $((attempt * 10))
@@ -295,7 +299,7 @@ jobs:
       # data-only commit. The watchdog (pages-deploy-watchdog.yml) fails if
       # deploy.yml has no run for the latest main SHA.
       - name: Trigger Pages deploy
-        if: env.PUSHED == 'true'
+        if: ${{ env.AUTOMATION_UPDATE_PR != 'true' && (env.PUSHED == 'true') }}
         uses: actions/github-script@v9
         with:
           script: |

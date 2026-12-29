@@ -1,0 +1,26 @@
+# Automated update pull requests
+
+Generated updates use `scripts/push-update-pr.sh` after their existing rebuild,
+validation and rebase steps. Each workflow run/job/attempt gets its own branch.
+The helper publishes that candidate, opens a ready PR against main, then dispatches
+all workflows in `.github/actions/dispatch-ci-checks/dispatch.sh` after the API
+reports the expected candidate SHA. Existing open PRs for that branch are reused.
+No-change runs create nothing. A moved base or failed API/check dispatch fails the
+job. A published candidate remains available for diagnosis when dispatch fails.
+
+Production deploy steps skip candidates marked `AUTOMATION_UPDATE_PR`. Normal
+publication follows the reviewed merge to main. Existing documentation and market
+PR workflows retain their branch processes. Cleanup and the manual ruleset probe
+retain their separate purposes.
+
+Review each generated PR, check its exact candidate SHA and required checks, then
+merge through the owner review process. This migration changes no repository
+rulesets, environment restrictions, deploy-key secrets or bypass actors. Keep the
+existing bypass until this PR has been reviewed and a real scheduled update PR
+has passed its required checks and been merged by the owner.
+
+The local regression uses a real disposable Git remote and a recording GitHub API
+boundary. Run `python3 test/update-pr-publication.test.py`. It checks unchanged
+inputs, candidate content, unchanged main, skip-marker removal, required-workflow
+dispatch and fail-closed dispatch errors. The existing real-Git derived and
+inventory retry tests remain applicable.

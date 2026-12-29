@@ -224,7 +224,7 @@ while :; do
     if ! git diff --cached --quiet; then
       git commit -q --amend --no-edit
     fi
-    if git push origin "HEAD:$target_branch"; then
+    if bash scripts/push-update-pr.sh origin "HEAD:$target_branch"; then
       echo "pushed=true" >> "$out"
       exit 0
     fi

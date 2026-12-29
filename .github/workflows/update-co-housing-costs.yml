@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  pull-requests: write
   contents: write
   actions: write
   issues: write   # notify-failure opens an issue when the refresh breaks
@@ -16,6 +17,9 @@ concurrency:
   # Hold every waiting run. Without this GitHub keeps one pending run per
   # group and silently cancels the others (10 dropped data runs, Aug-Oct 2026).
   queue: max
+
+env:
+  GH_TOKEN: ${{ github.token }}
 
 jobs:
   build-co-housing-costs:
@@ -107,7 +111,7 @@ jobs:
       # a verification run from a feature branch commits to that branch, and
       # without this it would still dispatch a production deploy of main.
       - name: Trigger Pages deploy
-        if: steps.data-commit.outputs.pushed == 'true' && github.ref == 'refs/heads/main'
+        if: ${{ env.AUTOMATION_UPDATE_PR != 'true' && (steps.data-commit.outputs.pushed == 'true' && github.ref == 'refs/heads/main') }}
         uses: actions/github-script@v9
         with:
           script: |

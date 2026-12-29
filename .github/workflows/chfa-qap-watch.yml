@@ -28,6 +28,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  pull-requests: write
   contents: write
   actions: write   # dispatch deploy.yml after workflow-token push
   issues: write
@@ -35,6 +36,9 @@ permissions:
 concurrency:
   group: chfa-qap-watch
   cancel-in-progress: false
+
+env:
+  GH_TOKEN: ${{ github.token }}
 
 jobs:
   watch:
@@ -193,12 +197,12 @@ jobs:
             git add data/_manifest.json data/manifest.json
             git commit --amend --no-edit
           fi
-          git push
+          bash scripts/push-update-pr.sh
           echo "pushed=true" >> "$GITHUB_OUTPUT"
           echo "pushed_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Trigger Pages deploy
-        if: steps.watch-commit.outputs.pushed == 'true'
+        if: ${{ env.AUTOMATION_UPDATE_PR != 'true' && (steps.watch-commit.outputs.pushed == 'true') }}
         uses: actions/github-script@v9
         env:
           PUSHED_SHA: ${{ steps.watch-commit.outputs.pushed_sha }}
@@ -474,7 +478,8 @@ jobs:
           node scripts/validate-schemas.js
           git add data/_manifest.json data/manifest.json
           git commit --amend --no-edit
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          bash scripts/push-update-pr.sh origin "HEAD:${GITHUB_REF_NAME}"
 
       - name: Trigger Pages deploy
+        if: env.AUTOMATION_UPDATE_PR != 'true'
         uses: ./.github/actions/dispatch-pages-deploy
