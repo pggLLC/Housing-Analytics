@@ -22,7 +22,7 @@ function makeDom() {
   return dom;
 }
 
-const bands = [20, 30, 40, 50, 60, 70, 80, 100, 110, 120];
+const bands = [20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140];
 makeDom();
 delete require.cache[require.resolve('../js/deal-calculator.js')];
 require('../js/deal-calculator.js');

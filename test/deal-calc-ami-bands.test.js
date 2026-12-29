@@ -11,7 +11,7 @@ const shareSrc = fs.readFileSync(path.join(root, 'js', 'deal-calculator-share.js
 const html = fs.readFileSync(path.join(root, 'deal-calculator.html'), 'utf8');
 const hudData = JSON.parse(fs.readFileSync(path.join(root, 'data', 'hud-fmr-income-limits.json'), 'utf8'));
 
-const EXPECTED_BANDS = [20, 30, 40, 50, 60, 70, 80, 100, 110, 120];
+const EXPECTED_BANDS = [20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140];
 
 function dollarsToNumber(text) {
   return Number(String(text || '').replace(/[^0-9.-]/g, ''));
@@ -136,7 +136,7 @@ async function main() {
   console.log('\nDeal Calculator 110%/120% AMI band tests');
   console.log('='.repeat(52));
 
-  assertIncludes(dcSrc, 'var DEAL_AMI_BANDS = [20, 30, 40, 50, 60, 70, 80, 100, 110, 120]', 'central AMI band list guard');
+  assertIncludes(dcSrc, 'var DEAL_AMI_BANDS = [20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140]', 'central AMI band list guard');
   checkMihtcDisclosure(dcSrc, mihtcRange);
   // The guard must accept a reworded disclosure and refuse one that states a
   // band the rule does not hold.
@@ -155,7 +155,7 @@ async function main() {
   // The JSON save lives in the setup script both calculator pages load.
   assertIncludes(html, 'src="js/components/dc-page-setup.js"', 'calculator page loads the shared setup script');
   assertIncludes(fs.readFileSync(path.join(root, 'js/components/dc-page-setup.js'), 'utf8'),
-    '[20, 30, 40, 50, 60, 70, 80, 100, 110, 120].reduce', 'JSON export band-list guard');
+    '[20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140].reduce', 'JSON export band-list guard');
 
   let dom = makeDom();
   window.safeFetchJSON = function (assetPath) {
@@ -179,7 +179,7 @@ async function main() {
   document.dispatchEvent(new Event('DOMContentLoaded', { bubbles: true }));
 
   const dc = window.__DealCalc;
-  assert.deepStrictEqual(dc.getAmiBands(), EXPECTED_BANDS, 'runtime AMI bands expose all ten federal designation tiers');
+  assert.deepStrictEqual(dc.getAmiBands(), EXPECTED_BANDS, 'runtime AMI bands expose every federal and middle-income tier');
   assert.strictEqual(dc.isLihtcCreditEligiblePct(100), false, '100% AMI is not LIHTC-credit-eligible');
   assert.strictEqual(dc.isLihtcCreditEligiblePct(110), false, '110% AMI is not LIHTC-credit-eligible');
   assert.strictEqual(dc.isLihtcCreditEligiblePct(120), false, '120% AMI is not LIHTC-credit-eligible');
@@ -213,6 +213,20 @@ async function main() {
   });
   dc.recalculate();
   const baseline = readOutputs();
+
+  // Middle-income levels follow CHFA's 2027 MIHTC plan (pp. 38-39): 80-120%, and 130/140% only in rural resort counties.
+  const label = (pct) => document.getElementById('dc-ami-label-' + pct).textContent;
+  assert(/middle-income/.test(label(80)) && /Average Income Test/.test(label(80)), '80% AMI: middle-income, federal only under AIT: ' + label(80));
+  for (const pct of [90, 100]) assert(/middle-income/.test(label(pct)) && !/market\/workforce/.test(label(pct)), pct + '% AMI is a middle-income row: ' + label(pct));
+  assert(/market\/workforce/.test(label(70)), '70% AMI stays a workforce row');
+  assert(/rural resort counties only/.test(label(130)), '130% AMI says rural resort counties only');
+  assert.strictEqual(document.getElementById('dc-ami-row-130').style.display, 'none', '130% AMI row hidden outside a rural resort county');
+  assert.strictEqual(document.getElementById('dc-ami-row-140').style.display, 'none', '140% AMI row hidden outside a rural resort county');
+  setInput('dc-units-130', 2);
+  dc.recalculate();
+  assert.strictEqual(document.getElementById('dc-ami-row-130').style.display, 'contents', 'a 130% row that holds homes stays visible');
+  setInput('dc-units-130', 0);
+  dc.recalculate();
 
   setChecked('dc-chk-120', true);
   setInput('dc-units-120', 10);

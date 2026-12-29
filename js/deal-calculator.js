@@ -60,8 +60,11 @@
   var _resaleSelection = { subsidyType: 'none', selectedConventionId: null };
   var _pabByGeoid = null;   // F25: PAB direct allocations (county FIPS / place geoid)
   var _pabMeta = null;      // F25: PAB allocations metadata
-  var DEAL_AMI_BANDS = [20, 30, 40, 50, 60, 70, 80, 100, 110, 120];
-  var MIDDLE_INCOME_AMI_BANDS = { 110: true, 120: true };
+  var DEAL_AMI_BANDS = [20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140];
+  // Middle-income credit (MIHTC) levels, as CHFA's 2027 MIHTC plan lists them in its market study tables (pp. 38-39):
+  // 80% to 120% of AMI, and 130% and 140% only in the 12 rural resort counties (C.R.S. 39-22-5402(9)).
+  var MIDDLE_INCOME_AMI_BANDS = { 80: true, 90: true, 100: true, 110: true, 120: true, 130: true, 140: true };
+  var RURAL_RESORT_ONLY_AMI_BANDS = { 130: true, 140: true };
   var DEFAULT_MINIMUM_SET_ASIDE_ELECTION = '40-60';
   var MINIMUM_SET_ASIDE_ELECTIONS = {
     // Under 20-50 only units at 50% AMI or below are low-income units (26 U.S.C. 42(g)(1)(A), 42(i)(3)(A)).
@@ -83,7 +86,7 @@
   var _subjectProjectSubscription = null;
   var _unsubscribeSubjectProject = null;
   // Q5: Zillow ZORI market-rent index (smoothed, seasonally-adjusted, monthly).
-  // Used for the "achievable-rent cap" toggle that under-writes 70%-120% AMI
+  // Used for the "achievable-rent cap" toggle that under-writes 70% AMI and up
   // units at min(planning ceiling, market rent) in weak markets where higher-AMI
   // ceilings exceed what the local market will actually
   // pay. See docs/MARKET-RENT-AND-KALSHI.md for the rationale.
@@ -1380,7 +1383,12 @@
       return pct + '% AMI';
     }
     if (MIDDLE_INCOME_AMI_BANDS[pct]) {
-      return pct + '% AMI <span style="font-size:.8125rem;color:var(--muted);font-weight:400;overflow-wrap:anywhere;">(middle-income: Colorado Middle Income Housing Tax Credit (MIHTC) + Prop 123; not LIHTC-credit-eligible)</span>';
+      var miNote = RURAL_RESORT_ONLY_AMI_BANDS[pct]
+        ? 'middle-income, rural resort counties only: Colorado Middle Income Housing Tax Credit (MIHTC) + Prop 123; not LIHTC-credit-eligible'
+        : Number(pct) === 80
+          ? 'middle-income: Colorado Middle Income Housing Tax Credit (MIHTC) + Prop 123; a federal LIHTC home only under the Average Income Test'
+          : 'middle-income: Colorado Middle Income Housing Tax Credit (MIHTC) + Prop 123; not LIHTC-credit-eligible';
+      return pct + '% AMI <span style="font-size:.8125rem;color:var(--muted);font-weight:400;overflow-wrap:anywhere;">(' + miNote + ')</span>';
     }
     if (normalized === '20-50' && Number(pct) <= 60) {
       return pct + '% AMI <span style="font-size:.8125rem;color:var(--muted);font-weight:400;overflow-wrap:anywhere;">(not a low-income unit under the 20-50 election; choose 40-60 to count it)</span>';
@@ -1388,7 +1396,27 @@
     return pct + '% AMI <span style="font-size:.8125rem;color:var(--muted);font-weight:400;overflow-wrap:anywhere;">(market/workforce; not counted under this election — select Average Income Test to designate 70/80% units)</span>';
   }
 
+  // 130% and 140% AMI rows show only in CHFA's rural resort counties, or when a row already holds homes
+  // (a shared link, a saved deal, or a county change), so nothing entered is hidden.
+  function countyIsRuralResort() {
+    var counties = _chfaRentTable && Array.isArray(_chfaRentTable.counties) ? _chfaRentTable.counties : [];
+    var row = counties.filter(function (c) { return c.fips === _countyFips; })[0];
+    return !!(row && row.rural_resort);
+  }
+  function syncRuralResortRows() {
+    var resort = countyIsRuralResort();
+    Object.keys(RURAL_RESORT_ONLY_AMI_BANDS).forEach(function (pct) {
+      var wrap = document.getElementById('dc-ami-row-' + pct);
+      if (!wrap) return;
+      var chk = document.getElementById('dc-chk-' + pct);
+      var held = (chk && chk.checked) || ['dc-units-' + pct].concat(SPLIT_BR_TYPES.map(function (br) { return 'dc-units-' + pct + '-' + br; }))
+        .some(function (id) { var el = document.getElementById(id); return el && Number(el.value) > 0; });
+      wrap.style.display = (resort || held) ? 'contents' : 'none';
+    });
+  }
+
   function renderMinimumSetAsideStatus(result) {
+    syncRuralResortRows();
     var help = document.getElementById('dc-minimum-set-aside-help');
     var status = document.getElementById('dc-minimum-set-aside-status');
     DEAL_AMI_BANDS.forEach(function (pct) {
@@ -2620,7 +2648,8 @@
                 var sel = b[0] === '2br' ? ' selected' : '';
                 return '<option value="' + b[0] + '"' + sel + '>' + b[1] + '</option>';
               }).join('');
-              return `
+              var resortOnly = !!RURAL_RESORT_ONLY_AMI_BANDS[pct];
+              return (resortOnly ? '<div id="dc-ami-row-' + pct + '" data-rural-resort-only style="display:none;">' : '') + `
               <label style="display:flex;flex-wrap:wrap;align-items:center;gap:0.4rem;min-height:44px;font-size:var(--small);white-space:normal;min-width:0;">
                 <input id="dc-chk-${pct}" type="checkbox" ${lihtcEligible ? 'checked' : ''} style="width:16px;height:16px;">
                 <span id="dc-ami-label-${pct}">${tierLabel}</span>
@@ -2642,14 +2671,15 @@
                   '</label>';
                 }).join('')}
               </div>
-            `;}).join('')}
+            ` + (resortOnly ? '</div>' : '');}).join('')}
           </div>
           <div style="font-size:var(--tiny);color:var(--muted);margin:.4rem 0;line-height:1.45;">
-            Credit-eligible tiers depend on the elected minimum set-aside; 100%, 110%, and 120%
-            AMI never generate federal LIHTC equity in this screening model.
-            110% and 120% AMI are middle-income bands: count those homes, and any other
-            80%&ndash;120% homes that carry Colorado's Middle Income Housing Tax Credit (MIHTC), under
-            "Middle-income credit (MIHTC)" below, which sizes it. Mixed-income deals use IRC §42(c)(1)(B)
+            Credit-eligible tiers depend on the elected minimum set-aside; 90% AMI and up
+            never generate federal LIHTC equity in this screening model.
+            80%&ndash;120% AMI are middle-income bands (130% and 140% show only in the 12 rural resort counties):
+            count the homes that carry Colorado's Middle Income Housing Tax Credit (MIHTC) under
+            "Middle-income credit (MIHTC)" below, which sizes it. An 80% home is one or the other,
+            a federal average-income home or a middle-income home, never both. Mixed-income deals use IRC §42(c)(1)(B)
             applicable fraction: the lower of the LIHTC unit share and the floor-space share.
             See live calculation below.
           </div>
@@ -2684,10 +2714,10 @@
             style="font-size:var(--tiny);line-height:1.45;margin:.55rem 0;padding:.5rem .65rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);"></div>
 
           <!-- Q5: Achievable-rent cap toggle (CHFA QAP "min(ceiling, market)" rule)
-               In weak markets, the planning ceiling for 70%-120% AMI tiers
+               In weak markets, the planning ceiling for tiers at 70% AMI and up
                often exceeds what the local market will actually pay. CHFA's
                QAP requires underwriting at min(ceiling, market). When ON,
-               this caps the 70%-120% AMI per-unit rents at the per-BR
+               this caps per-unit rents at 70% AMI and up at the per-BR
                ZORI estimate so the proforma doesn't overstate revenue. -->
           <div id="dc-achievable-cap-wrap"
             style="margin-top:.65rem;padding:.55rem .65rem;border:1px solid var(--border);
@@ -2697,11 +2727,11 @@
                 style="width:1rem;height:1rem;margin-top:.18rem;flex:0 0 auto;cursor:pointer;"
                 aria-describedby="dc-achievable-cap-help">
               <span style="flex:1 1 auto;min-width:0;">
-                <strong>Cap 70%-120% AMI rents at market (ZORI)</strong>
+                <strong>Cap rents at 70% AMI and up at market (ZORI)</strong>
                 <span id="dc-achievable-cap-help"
                   style="display:block;font-size:var(--tiny);color:var(--muted);line-height:1.45;margin-top:.15rem;">
                   In soft markets the ceiling on workforce and middle-income tiers often exceeds achievable
-                  rent. When checked, 70%-120% AMI rents underwrite at
+                  rent. When checked, rents at 70% AMI and up underwrite at
                   <strong>min(ceiling, ZORI market rent)</strong> per CHFA QAP. ≤60% AMI tiers
                   are unaffected — those ceilings rarely exceed market.
                 </span>
@@ -3426,8 +3456,8 @@
               The pro forma below uses gross rent as a conservative ceiling;
               real underwriting subtracts UA.
               <br>
-              <strong>Middle-income bands:</strong> 110% and 120% AMI serve Colorado's Middle Income
-              Housing Tax Credit (MIHTC, 80–120% AMI) and Prop 123. They are not federal LIHTC-credit-eligible
+              <strong>Middle-income bands:</strong> 80% to 120% AMI (130% and 140% in rural resort counties) serve Colorado's Middle Income
+              Housing Tax Credit (MIHTC, 80–120% AMI) and Prop 123. Except an 80% home designated under the Average Income Test, they are not federal LIHTC-credit-eligible
               and are excluded from the federal qualified basis and annual credit; the MIHTC is sized separately
               under "Middle-income credit (MIHTC)".
             </p>
@@ -3436,7 +3466,7 @@
           <div style="margin-bottom:var(--sp3);">
             <strong style="display:block;margin-bottom:0.25rem;">2. Annual gross rents</strong>
             <code style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82rem;background:var(--card);padding:0.15rem 0.45rem;border-radius:3px;display:inline-block;">
-              gross_rents = Σ<sub>tier ∈ {30,40,50,60,70,80,100,110,120}</sub> ( units_at_tier × ceiling<sub>tier</sub> × 12 )
+              gross_rents = Σ<sub>tier ∈ {30,40,50,60,70,80,90,100,110,120,130,140}</sub> ( units_at_tier × ceiling<sub>tier</sub> × 12 )
             </code>
             <p style="font-size:var(--tiny);color:var(--muted);margin:0.4rem 0 0;">
               Sums the rent rolls for each AMI-tier checkbox you've enabled. Driven by the unit-mix inputs above.
@@ -3515,7 +3545,7 @@
             </code>
             <p style="font-size:var(--tiny);color:var(--muted);margin:0.4rem 0 0;">
               Credit rate: 9 % (competitive) or ≈ 4 % (4-percent / PAB-backed). Equity price ($/credit) is an input — confirm with your syndicator. Standard amortization over 10 years.
-              Units at 70%, 80%, 100%, 110%, and 120% AMI can contribute rent in the pro forma, but only ≤60% AMI rows contribute federal LIHTC qualified basis in this screening model.
+              Units at 70% AMI and up can contribute rent in the pro forma, but only ≤60% AMI rows contribute federal LIHTC qualified basis in this screening model.
             </p>
           </div>
 
@@ -6227,7 +6257,7 @@
           if (capChk && !capChk.checked) {
             levers.push(
               '<strong>Workforce / market-rate units in the mix.</strong> ' +
-              'The planning ceiling for 70%-120% AMI often exceeds achievable market rent — toggle "Cap 70%-120% AMI rents at market (ZORI)" above to underwrite at min(ceiling, market) per CHFA QAP guidance.'
+              'The planning ceiling at 70% AMI and up often exceeds achievable market rent — toggle "Cap rents at 70% AMI and up at market (ZORI)" above to underwrite at min(ceiling, market) per CHFA QAP guidance.'
             );
           }
         }
@@ -6380,6 +6410,7 @@
       };
       achBody.innerHTML = DEAL_AMI_BANDS.map(function (tier) {
         var t = achResult.tiers.find(function (entry) { return entry.pct === tier; });
+        if (!t && RURAL_RESORT_ONLY_AMI_BANDS[tier] && !countyIsRuralResort()) return '';
         if (!t) return '<tr><td>' + tier + '% AMI</td><td colspan="4">' + rentLimitText(rentCeilingFor(tier, '2br')) + '</td></tr>';
         var gapSign = t.gap > 0 ? '+' : (t.gap < 0 ? '' : '');
         var gapColor = t.gap <= 0 ? 'var(--good, #047857)'
@@ -7112,7 +7143,7 @@
   // F257 — "Pre-fill from local need" handler. Allocates the LIHTC-eligible
   // tier inputs (30/50/60% AMI) proportionally to the documented gap counts
   // for the selected jurisdiction. Prefers place-level gap when available,
-  // falls back to county-level. Workforce/middle-income tiers (70%-120% AMI) are
+  // falls back to county-level. Workforce/middle-income tiers (70% AMI and up) are
   // left untouched — the prefill targets the LIHTC pool only.
   // The local-need record the pre-fill and the mix comparison both use: the place record when a place is
   // picked, else the county's; its shortfalls at 30, 50 and 60% AMI, its label and its source.
@@ -7248,7 +7279,7 @@
         ' proportional to the documented gap in ' + label +
         ' (' + (kind === 'place' ? 'place-level' : 'county-level') + '): ' +
         pct30 + '% at 30% AMI · ' + pct50 + '% at 50% AMI · ' + pct60 + '% at 60% AMI. ' + setLine + ' ' +
-        'Workforce/middle-income tiers (70%-120%) left unchanged — adjust manually for mixed-income deals.';
+        'Workforce/middle-income tiers (70% AMI and up) left unchanged — adjust manually for mixed-income deals.';
       changed.forEach(function (pct) {
         var inp = document.getElementById('dc-units-' + pct);
         if (!inp) return;
@@ -8156,7 +8187,7 @@
   }
 
   /**
-   * Q5: After recalculate() runs, surface which 70%-120% AMI rows actually
+   * Q5: After recalculate() runs, surface which rows at 70% AMI and up actually
    * had their rents reduced by the market cap. Empty array → cap not binding.
    */
   function _renderAchievableCapStatus(capOn, perBrMarket, bindings) {
@@ -8182,7 +8213,7 @@
     }
     if (!bindings || bindings.length === 0) {
       el.innerHTML = headBits.join(' ') +
-        '. <span style="color:var(--accent,#096e65);">Cap not binding</span> — planning ceilings on 70%-120% AMI ' +
+        '. <span style="color:var(--accent,#096e65);">Cap not binding</span> — planning ceilings on 70% AMI and up ' +
         'are already at or below ZORI market for the selected BR types. Rent roll unchanged.';
       el.style.color = 'var(--muted)';
       return;
