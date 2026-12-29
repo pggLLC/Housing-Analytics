@@ -514,7 +514,7 @@
               var fits = false;
               for (var i = 0; i < tiers.length; i++) {
                 var t = tiers[i], part = floors[t][s][u];
-                if (part.floor != null && pct <= t && pct >= part.floor && pct >= incomeFloor) { perTier[t] += w * part.share; fits = true; }
+                if (part.floor != null && pct <= (mihtc ? Math.min(t, MIHTC_MAX_PCT) : t) && pct >= part.floor && pct >= incomeFloor) { perTier[t] += w * part.share; fits = true; }
               }
               if (fits) {
                 anyTier += w * parts[u].share;

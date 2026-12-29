@@ -37,7 +37,7 @@ test('PROV-1 does not modify PMA scoring constants/helper', () => {
   // Re-pinned for #3546 (MIHTC renter count option); a scoring change must update this pin on purpose.
   const scoringPath = path.resolve(__dirname, '..', 'js', 'market-analysis-scoring.js');
   const hash = crypto.createHash('sha256').update(fs.readFileSync(scoringPath)).digest('hex');
-  assert(hash === '9fa143abd2a202fde3f42fe70e663ceaf59d5e23245072de14950a5d23e7e0df',
+  assert(hash === '4a5778767dca7f6d5dc072790261dd4a4d3e9d9c9723ea45476b5c257e0516e8',
     'js/market-analysis-scoring.js remains byte-identical for provenance-only work');
 });
 

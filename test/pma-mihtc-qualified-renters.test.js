@@ -105,6 +105,15 @@ test('a tier above 120% is refused outside rural resort counties', () => {
   assert.notStrictEqual(S.chfaQualifiedRenters(d, real, county('08097'), [140], null, { program: 'mihtc' }).reason, 'middle-income credit homes above 120% of AMI are allowed only in rural resort counties', 'Pitkin is rural resort');
 });
 
+test('a 140% tier in a rural resort county still stops at 120% of the county AMI', () => {
+  const real = {}; read('data/chfa-income-rent-limits-2026.json').counties.forEach((c) => { real[c.fips] = c; });
+  const d = read('data/market/chfa_renter_demand_co.json');
+  const grand = Object.keys(d.tracts).filter((g) => g.startsWith('08049')).map((g) => ({ geoid: g, _bufferShare: 1 }));
+  const v = (t) => S.chfaQualifiedRenters(d, real, grand, t, null, { program: 'mihtc' }).value;
+  // Same 120% ceiling, a higher rent floor: never more than the 120% count (Codex #3546: was 125 vs 174).
+  assert.ok(v([140]) > 0 && v([140]) <= v([120]), 'Grand 140% ' + v([140]) + ' vs 120% ' + v([120]));
+});
+
 test('real data, Mesa County: middle-income renters for 100% and 120% homes are counted and bounded', () => {
   const d = read('data/market/chfa_renter_demand_co.json');
   const lim = {}; read('data/chfa-income-rent-limits-2026.json').counties.forEach((c) => { lim[c.fips] = c; });

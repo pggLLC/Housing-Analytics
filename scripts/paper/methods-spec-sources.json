@@ -310,7 +310,7 @@
         {
           "file": "js/market-analysis-scoring.js",
           "function": "chfaQualifiedRenters",
-          "sha": "860888ad496eb456"
+          "sha": "2bd3409d5defbcf7"
         },
         {
           "file": "hub/tract-capture.js",
