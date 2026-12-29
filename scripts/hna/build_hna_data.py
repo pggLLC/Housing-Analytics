@@ -2849,8 +2849,23 @@ def build_dola_projections_by_county():
         # Housing need conversion
         prof = profiles.get(cf, {}).get(base_year)
         base_units = prof['units'] if prof else None
-        base_households = prof['households'] if prof else None
+        profile_households = prof['households'] if prof else None
         base_vac = prof.get('vacancy_rate') if prof else None
+        # Base-year households come from the SDO household file when it has the
+        # base year: it is the same edition as the population (components of
+        # change) and the forecast, so the base headship rate and the series
+        # agree. The county profile can lag an edition behind (Vintage 2024 vs
+        # 2025 in Dec 2026: Colorado 2024 households 2,429,420 vs 2,383,058;
+        # drift review 27 Dec, paul "Do the six waiting items" 29 Dec 2026).
+        # The profile's count is kept as households_profile, beside the units
+        # and vacancy it describes.
+        hh_fc_base = (household_forecast.get(cf) or {}).get(base_year)
+        if isinstance(hh_fc_base, (int, float)) and hh_fc_base > 0:
+            base_households = hh_fc_base
+            base_households_source = 'sdo_household_file'
+        else:
+            base_households = profile_households
+            base_households_source = 'county_profile' if profile_households else None
 
         headship = (base_households / popb) if (base_households and popb) else None
 
@@ -3029,9 +3044,12 @@ def build_dola_projections_by_county():
             'net_migration_20y': netmig_20y,
             'base': {
                 'population': popb,
-                # The county profile's count, the one its housing_units and vacancy_rate describe;
-                # households_dola[0] is SDO's household file for the same year and can differ from it.
+                # SDO's household file for the base year (the same edition as the population and
+                # households_dola), else the county profile's count. households_profile is the
+                # profile's own count, the one its housing_units and vacancy_rate describe.
                 'households': base_households,
+                'households_source': base_households_source,
+                'households_profile': profile_households,
                 'housing_units': base_units,
                 'vacancy_rate': base_vac,
                 'headship_rate': headship,
@@ -3084,10 +3102,11 @@ def build_dola_projections_by_county():
                 'components_vintage': comp_vintage,
                 'households_vintage': hh_vintage,
                 'notes': ('Population and net migration from county components-of-change; '
-                          'base-year households/units/vacancy from county profiles; households_dola '
+                          'base-year households from the SDO county household file (the same edition '
+                          'as the population; households_profile keeps the county profile\'s count), '
+                          'units and vacancy from county profiles; households_dola '
                           'is the SDO county household file\'s own estimate or forecast for every year '
-                          '(household_method "sdo_household_forecast"), which can differ from the '
-                          'profile\'s base count, falling back to population x the constant '
+                          '(household_method "sdo_household_forecast"), falling back to population x the constant '
                           'base-year headship rate ("constant_headship") where the forecast has no value.')
             }
         }
@@ -3202,7 +3221,11 @@ def _build_state_projection_aggregate():
     # Compute from the rounded aggregate base totals used in payload, and keep
     # 5 decimal places so housing_units ~= households / (1 - vacancy_rate/100)
     # remains within tolerance after serialization/rounding.
-    profile_hh = rounded_total_base_hh
+    # The profile's own households describe its units, so the vacancy rate uses them,
+    # not the SDO household file's count that base.households now carries.
+    profile_hh = round(sum(
+        (d['base'].get('households_profile') or d['base'].get('households') or 0)
+        for d in county_data if d.get('base')), 2)
     state_vacancy_rate = round(
         (1 - profile_hh / rounded_total_base_units) * 100, 5
     ) if rounded_total_base_units else 0.0
@@ -3252,6 +3275,8 @@ def _build_state_projection_aggregate():
         'base': {
             'population': round(total_base_pop, 2),
             'households': rounded_total_base_hh,
+            'households_source': 'sum of county base households (SDO household file where it has the base year)',
+            'households_profile': profile_hh,
             'housing_units': statewide_housing_units,
             'vacancy_rate': state_vacancy_rate,
             'headship_rate': base_headship,
@@ -3279,7 +3304,8 @@ def _build_state_projection_aggregate():
             'notes': (
                 'Colorado statewide aggregate: sum of all 64 county projections. '
                 'Population and net migration from county components-of-change; '
-                'base-year households/units/vacancy from county profiles; '
+                'base-year households from the SDO county household file (same edition as the '
+                'population), units and vacancy from county profiles; '
                 'households after the base year follow the SDO county household '
                 'forecast (household_method "sdo_household_forecast"), with population x '
                 'the constant base-year headship rate as the fallback ("constant_headship"); '

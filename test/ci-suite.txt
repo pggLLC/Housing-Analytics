@@ -456,6 +456,7 @@ test:pma-barrier-data
 test:colorado-elections
 test:research-brief
 test:research-journal
+test:method-drift
 test:livability-brief
 test:neuro-inclusive-brief
 test:shared-equity-brief
