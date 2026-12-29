@@ -125,7 +125,7 @@ function runSync(cwd) {
 }
 
 function runPush(cwd, branch = 'main') {
-  const r = spawnSync('bash', [PUSH_SCRIPT, branch], { cwd, encoding: 'utf8' });
+  const r = spawnSync('bash', [PUSH_SCRIPT, branch], { cwd, encoding: 'utf8', env: { ...process.env, GITHUB_ACTIONS: 'false' } });
   return { ...r, output: `${r.stdout}${r.stderr}` };
 }
 

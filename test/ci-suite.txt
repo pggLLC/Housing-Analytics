@@ -12,7 +12,6 @@
 # two PRs that each add a guard from editing the same line.
 
 [part-1]
-test:update-pr-publication
 validate
 validate:data
 validate:rosters
@@ -77,6 +76,7 @@ test:site-health
 test:feed-guard
 test:codex-clean
 test:bot-push-key
+test:update-pr-publication
 test:hna-ownership-strategy
 test:ownership-finance
 test:mortgage-rate-one-source

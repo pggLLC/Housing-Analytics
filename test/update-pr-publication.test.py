@@ -38,7 +38,7 @@ import json, os, subprocess, sys
 args=sys.argv[1:]
 with open(os.environ['CALLS'], 'a') as f: f.write(json.dumps(args)+'\\n')
 if args[:2]==['pr','list']: print('')
-elif args[:2]==['pr','create']: print('https://example.invalid/pr/1')
+elif args[:2]==['pr','create']: print('https://fixture.localhost/pr/1')
 elif args[0]=='api': print(subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip())
 if os.environ.get('REFUSE') and args[:2]==['workflow','run']: sys.exit(1)
 ''')
