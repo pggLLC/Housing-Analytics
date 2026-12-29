@@ -90,7 +90,7 @@
   // no record (a list across places), the file's basis.
   function gapChas(r) { return r && r.demand_source ? r.demand_source === 'chas_renter_by_hamfi' : GAPSRC !== null; }
   function gapSrcs(r) {
-    return gapChas(r) ? (GAPSRC || [['HUD CHAS 2019\u20132023', SRC.chas], ['100% AMI: Census ACS 2020\u20132024', SRC.acsGap]])
+    return gapChas(r) ? (GAPSRC || [['HUD CHAS 2019\u20132023', SRC.chas], ['100% AMI adds the Census ACS 2020\u20132024 step from 80% to 100%', SRC.acsGap]])
       : [['Census ACS 2020\u20132024', SRC.acsGap], ['HUD FY2026 income limits', SRC.hudIl]];
   }
   function load() {
@@ -104,7 +104,7 @@
       keys.forEach(function (k, i) { data[k] = all[i]; });
       var gm = data.gapPlace && data.gapPlace.meta;
       // Since 29 Dec 2026 the AMI gap's 30-80% tiers are HUD CHAS on both sides (HA apply_chas_renter_demand.py).
-      if (gm && gm.demand_source === 'chas_renter_by_hamfi') GAPSRC = [['HUD CHAS ' + String(gm.chas_vintage || '2019-2023').replace('-', '\u2013'), SRC.chas], ['100% AMI: Census ACS 2020\u20132024', SRC.acsGap]];
+      if (gm && gm.demand_source === 'chas_renter_by_hamfi') GAPSRC = [['HUD CHAS ' + String(gm.chas_vintage || '2019-2023').replace('-', '\u2013'), SRC.chas], ['100% AMI adds the Census ACS 2020\u20132024 step from 80% to 100%', SRC.acsGap]];
       Shell.render();
     }).catch(function (e) {
       error = 'The data did not load (' + e.message + '). Reload the page to try again.';

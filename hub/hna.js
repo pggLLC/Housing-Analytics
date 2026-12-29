@@ -950,7 +950,7 @@
         rows: place.bands.map(function (b) { return ['\u2264' + b.band + '% AMI', b.households]; }),
         tiles: tilesFor(place.rec.renter_households_total, first && first.households),
         note: 'Running totals: each level includes the ones below it.',
-        source: Pl.srcLine(Pl.gapSrcs ? Pl.gapSrcs() : [['Census ACS 2020\u20132024', 'https://data.census.gov/table/ACSDT5Y2024.B25118'], ['HUD FY2026 income limits', 'https://www.huduser.gov/portal/datasets/il.html']])
+        source: Pl.srcLine(Pl.gapSrcs ? Pl.gapSrcs(place.rec) : [['Census ACS 2020\u20132024', 'https://data.census.gov/table/ACSDT5Y2024.B25118'], ['HUD FY2026 income limits', 'https://www.huduser.gov/portal/datasets/il.html']])
       });
     }
 
