@@ -13,7 +13,8 @@
    "new": "something new from a source",
    "change": "a status or rule changed",
    "recheck": "a recheck; nothing new unless the text says so"
-  }
+  },
+  "depends_on_methods": "Methods sections (their ids on methods.html) a record's text relies on. When one of them changes (its reviewed date in scripts/paper/methods-spec-sources.json, or a method retired in scripts/audit/nothing-lost/retired-methods.json) after the record's last_verified, the record falls due 7 days later (scripts/audit/method-drift/check.mjs)."
  },
  "entries": [
   {
@@ -1070,11 +1071,31 @@
    "type": "brief",
    "page": "research-brief.html?id=co-state-housing-study-2026",
    "title": "What Colorado's first statewide housing study found",
-   "last_verified": "2026-12-04",
+   "last_verified": "2026-12-28",
    "review_by": "2027-01-04",
    "cadence": "monthly",
+   "depends_on_methods": [
+    "m-need-demand"
+   ],
    "source_url": "https://drive.google.com/uc?export=download&id=1T9pIRab6usCUyPfg7C3n-D9YSDTD3IS4",
    "journal": [
+    {
+     "date": "2026-12-28",
+     "kind": "recheck",
+     "text": "Checked the brief against Methods section 15 as of 28 December, after adding the forecast range line. The State's report itself was not re-read today.",
+     "source": "COHO Analytics, Methods",
+     "link": "https://cohoanalytics.com/methods.html#m-need-demand",
+     "read": "2026-12-28"
+    },
+    {
+     "date": "2026-12-28",
+     "kind": "change",
+     "text": "Added a line on how sure the 314,350 is: ten-year growth forecasts miss in both directions, by COHO's test of county trend forecasts. The state report itself is unchanged.",
+     "quote": "The range past forecasts landed in: 0.07 to 1.38 times the forecast in two of three of 1,177 county trend forecasts launched 1980–2015 (State Demography Office estimates, 1970–2025).",
+     "source": "COHO Analytics, Methods section 15",
+     "link": "https://cohoanalytics.com/methods.html#m-need-demand",
+     "read": "2026-12-28"
+    },
     {
      "date": "2026-12-04",
      "kind": "recheck",
@@ -1646,11 +1667,23 @@
    "type": "article",
    "page": "working-paper.html",
    "title": "Instrumenting Housing Need",
-   "last_verified": "2026-12-05",
-   "review_by": "2027-03-05",
+   "last_verified": "2026-12-28",
+   "review_by": "2027-03-28",
    "cadence": "quarterly",
+   "depends_on_methods": [
+    "m-need-demand",
+    "m-retired"
+   ],
    "source_url": "https://www.huduser.gov/portal/datasets/cp.html",
    "journal": [
+    {
+     "date": "2026-12-28",
+     "kind": "recheck",
+     "text": "Read the working paper against Methods as of 28 December: the town split, the renter share of growth and the migration what-ifs. The paper now says the need counts are tested against what happened and points to Methods for each test and what replaced it.",
+     "source": "COHO Analytics, Methods",
+     "link": "https://cohoanalytics.com/methods.html#m-need-demand",
+     "read": "2026-12-28"
+    },
     {
      "date": "2026-12-05",
      "kind": "recheck",
@@ -1689,11 +1722,23 @@
    "type": "article",
    "page": "apa-white-paper.html",
    "title": "Deciding About Housing With Public Data",
-   "last_verified": "2026-12-05",
-   "review_by": "2027-03-05",
+   "last_verified": "2026-12-28",
+   "review_by": "2027-03-28",
    "cadence": "quarterly",
+   "depends_on_methods": [
+    "m-need-demand",
+    "m-retired"
+   ],
    "source_url": "https://www.chfainfo.com/getContentAsset/fc0028b4-7a54-457d-9a68-050da03ffb89/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-2028-QAP.pdf?language=en-US",
    "journal": [
+    {
+     "date": "2026-12-28",
+     "kind": "recheck",
+     "text": "Read the white paper against Methods as of 28 December. Its summary now says the need counts are tested against what happened and that a method changes only when a test shows a better one.",
+     "source": "COHO Analytics, Methods",
+     "link": "https://cohoanalytics.com/methods.html#m-need-demand",
+     "read": "2026-12-28"
+    },
     {
      "date": "2026-12-05",
      "kind": "recheck",
@@ -1735,11 +1780,23 @@
    "type": "article",
    "page": "methods.html",
    "title": "What the numbers actually do",
-   "last_verified": "2026-12-05",
-   "review_by": "2027-03-05",
+   "last_verified": "2026-12-28",
+   "review_by": "2027-03-28",
    "cadence": "quarterly",
+   "depends_on_methods": [
+    "m-need-demand",
+    "m-retired"
+   ],
    "source_url": "https://www.census.gov/programs-surveys/acs",
    "journal": [
+    {
+     "date": "2026-12-28",
+     "kind": "recheck",
+     "text": "Read the Other studies line against section 15 as it stands on 28 December: a town now gets county growth half by its share of households and half by its share of household growth since 2010, and the line says so.",
+     "source": "COHO Analytics, Methods",
+     "link": "https://cohoanalytics.com/methods.html#m-need-demand",
+     "read": "2026-12-28"
+    },
     {
      "date": "2026-12-05",
      "kind": "recheck",

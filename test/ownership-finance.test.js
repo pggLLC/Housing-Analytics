@@ -5,7 +5,7 @@
  * Phase 1 — shared homeownership affordability engine.
  *
  * Contract under test (internal/docs/audits/SCOPING-FRUITA-COMMONS-REVISION-2-2026-08.md §10):
- *  - golden backward-compat: maxAffordablePrice(100000, 0.80) === 289983
+ *  - golden backward-compat: maxAffordablePrice(100000, 0.80) === 289983 at 0.65%/0.35%, 284315 at the measured defaults
  *  - parity: hna-ownership-need.js with and without the engine present
  *    returns identical values across a grid (soft-delegation correctness)
  *  - model registry loads; exactly one default; implications present
@@ -56,8 +56,9 @@ console.log('='.repeat(50));
 // The golden math is pinned at an explicit 6.5% so it never moves when the
 // dated MORTGAGE_RATE is refreshed; the default call must equal the same call
 // made at MORTGAGE_RATE.rateAnnual.
-test('golden fixture: maxAffordablePrice(100000, 0.80) at 6.5% === 289983', () => {
-  assert.equal(engine.maxAffordablePrice(100000, 0.80, { rateAnnual: 0.065 }), 289983);
+test('golden fixture: maxAffordablePrice(100000, 0.80) at 6.5% === 289983 at the old flat rates, 284315 at Colorado\'s measured ones', () => {
+  assert.equal(engine.maxAffordablePrice(100000, 0.80, { rateAnnual: 0.065, propertyTaxRate: 0.0065, insuranceRate: 0.0035 }), 289983);
+  assert.equal(engine.maxAffordablePrice(100000, 0.80, { rateAnnual: 0.065 }), 284315);
 });
 
 test('the default call uses the one dated MORTGAGE_RATE', () => {

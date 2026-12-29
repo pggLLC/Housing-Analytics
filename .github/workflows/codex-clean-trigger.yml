@@ -1,0 +1,30 @@
+name: Codex clean trigger
+
+# No permissions and no steps of substance: it only marks that a PR or a review
+# changed, so "Codex clean" (codex-clean.yml) runs from
+# main's own workflow definition through workflow_run and judges the PR there.
+# These events run a PR's own copy of a workflow, which must never be the one that
+# writes the codex-clean status (Codex, #3539). Resolving a review thread starts
+# no Actions event (pull_request_review_thread is webhook-only, and naming it here
+# made GitHub reject this file on every push), so codex-clean.yml also re-judges
+# open PRs every 30 minutes.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  pull_request_review:
+    types: [submitted, dismissed]
+
+permissions: {}
+
+# One lane per PR: a newer push or review replaces a waiting mark.
+concurrency:
+  group: codex-clean-trigger-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  mark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo "PR ${{ github.event.pull_request.number }} changed; codex-clean re-judges it from main."

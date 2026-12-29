@@ -28,7 +28,9 @@
     // On the member site this step opens the full study, and the free Rental market check (#/market) is the same step
     // when a member opens it (paul, 24 Dec 2026: the member market check "doesn't have progress bar").
     ['Market check', 'The full market study for a site (members)', null, 'deal-market-analysis.html', ['#/market']],
-    ['Deal calculator', 'Sources, uses and the gap', '#/deal-calculator'],
+    // Named for the kind of deal (paul, 28 Dec 2026, "Rename the calculators"): the full page, as on the for-sale path,
+    // with the Quick tax credit estimate (#/deal-calculator) counted as this step too. rentalCalc names it for the product.
+    ['Tax credit deal calculator', 'Sources, uses and the gap', null, 'deal-calculator.html', ['#/deal-calculator']],
     ['Recommendation', 'What the data says, and how sure', '#/recommendation']];
   // The product a developer chose on the live site (js/components/workflow-progress.js getProduct: the open
   // project's choice, else this browser's). For-sale homes walk the same slots, but two of them are rental
@@ -137,7 +139,7 @@
   }
   // A step's lab route on the working place w ({geoid, label}). The bar and the menus (site/nav.js) both open a step
   // here, so the two cannot drift. The place goes as g on every lab step, so a page that forwards to the live site
-  // opens on it (QA/QC F01, 12 Nov: the Deal Calculator step opened on a county saved earlier in the browser).
+  // opens on it (QA/QC F01, 12 Nov: the Deal calculator step opened on a county saved earlier in the browser).
   // placedStep takes and returns a step [name, line, route]; placed takes and returns a route.
   function placedStep(s, w) {
     if (!w) return s;
@@ -173,7 +175,7 @@
       hint.textContent = 'Type a town or county name, then tap it in the list.';
     }
   }
-  // An empty-state card's button (the Deal Calculator's quick estimate) goes to the same picker, bar or no bar.
+  // An empty-state card's button (the Deal calculator's quick estimate) goes to the same picker, bar or no bar.
   if (global.document && global.document.addEventListener) global.document.addEventListener('click', function (ev) {
     var t = ev.target.closest && ev.target.closest('[data-to-picker]'), p = t && pagePicker();
     if (p) { ev.preventDefault(); toPicker(p); }
@@ -288,7 +290,19 @@
     var w = stepPath.w || working(), g = w ? encodeURIComponent(w.geoid) : '';
     // On the public site the full studies are for members: open the free check for that kind of home instead.
     if (memberOnlyHere() && (to === OWN[2][2] || to === 'deal-market-analysis.html')) to = k === 'own' ? '#/for-sale' : '#/market';
+    // Middle income opens the full page with its credit section open (paul, 28 Dec 2026, "Rename the calculators").
+    if (to === 'deal-calculator.html' && k === 'mid') to += '?kind=mid';
     return to.charAt(0) === '#' ? go(placed(to, w)) : LIVE() + withPlace(to, g);
+  }
+  // Step 4 on the rental path (paul, 28 Dec 2026, "Rename the calculators"): a middle-income rental opens the full page
+  // with its Middle-income credit section open (?kind=mid; HA js/deal-calculator.js applyKindTitle). The quick page
+  // (#/deal-calculator off the full page) is the Quick tax credit estimate, as #/sale-deal is the Quick for-sale estimate:
+  // it sizes the tax credit only. The full page mounts the bar with '#/deal-calculator' (HA js/components/dc-step-bar.js).
+  function rentalCalc(prod, at) {
+    var mid = prod === 'middle-income-rental';
+    var full = /deal-calculator\.html$/.test(String((global.location && global.location.pathname) || ''));
+    var name = at === '#/deal-calculator' && !full ? 'Quick tax credit estimate' : mid ? 'Middle-income deal calculator' : PATH[3][0];
+    return [name, mid ? 'The gap and the middle-income credit' : PATH[3][1], null, mid ? 'deal-calculator.html?kind=mid' : PATH[3][3], PATH[3][4]];
   }
   function stepPath(away, at, geoid, title) {
     var w = geoid ? viewing(geoid) || { geoid: geoid, label: geoid } : working();
@@ -308,6 +322,7 @@
     var free = memberOnlyHere();
     var hereAt = -1, hereName = '', done = doneSteps(w && w.geoid, prod !== 'for-sale'), hrefs = [], names = [];
     var items = PATH.map(function (s, i) {
+      if (i === 3) s = rentalCalc(prod, at);
       // Named for the tool it opens (nav review, 4 Dec 2026), under the menu's names (one menu, 4 Dec 2026): the free
       // Rental market check, or the members' Market study. On the public site the bar never says "live site": it is one.
       if (free && !s[2] && s[3] === 'deal-market-analysis.html') s = ['Market check', 'Free rental market check: renters, rents, capture', '#/market'];
@@ -389,7 +404,9 @@
   // One handler for the pills and the phone drop-down: store the kind, then open the other kind's step or redraw.
   function pickTenure(k, refocus) {
     var dest = tenureHref(k, stepPath.at);
-    setTenure(k);
+    var want = setTenure(k);
+    // A page that names itself by the kind (the full rental calculator's title) hears the new choice.
+    try { global.dispatchEvent(new global.CustomEvent('coho:product', { detail: want })); } catch (e) { /* old browser: the bar still redraws */ }
     if (dest) { global.location.href = dest; return; }
     if (global.LabShell && global.LabShell.render) global.LabShell.render(); else if (mount.el) mount(mount.el, mount.at);
     var again = global.document.querySelector('.step-path ' + refocus);

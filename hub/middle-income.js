@@ -1,5 +1,5 @@
 // Middle-income rental in Colorado (#/middle-income): who each program serves, how its rent and money work,
-// and what the Deal Calculator does with it today. A lab addition to port (there is no live page yet; paul chose
+// and what the Deal calculator does with it today. A lab addition to port (there is no live page yet; paul chose
 // "Guide now, MIHTC model later" on 3 Nov 2026). Program rules are written here with a dated primary source each.
 // Two parts come from the live site's own files at the pin: the CHFA property layer's MIHTC awards
 // (data/chfa-lihtc.json) and the Prop 123 rural resort petitions (data/policy/prop123-rental-rules.json).
@@ -8,7 +8,7 @@
 
   var Shell = global.LabShell, T = global.LabTpl, UI = global.LabUI;
   var esc = Shell.esc;
-  // The full Deal Calculator is a live-site page: it sizes MIHTC, the quick calculator (#/deal-calculator) does not.
+  // The full deal calculator is a live-site page: it sizes MIHTC, the quick calculator (#/deal-calculator) does not.
   var LIVE = global.LAB_LIVE != null ? global.LAB_LIVE : 'https://cohoanalytics.com/';
   var FILES = { chfa: 'data/chfa-lihtc.json', p123: 'data/policy/prop123-rental-rules.json' };
 
@@ -95,9 +95,9 @@
       '<h3>How much there is</h3>' +
       '<p>$5 million of annual credit a year in 2025 and 2026, and $10 million a year in 2027 to 2029. Credit left after 2029 moves to the state affordable housing credit. In 2026 there is one competitive round (letters of intent 20 April, applications 18 May), then rolling applications while credit remains.</p>' +
       src(['law', ['plan26', 'p. 13']]) +
-      '<h3>Rents: not yet written down</h3>' +
-      '<p>Neither the law nor the 2026 plan sets a rent formula for MIHTC units. Rents go on CHFA’s Unit Mix and Rents worksheet. The plan’s market study rules assume a household pays up to 40% of income for the maximum MIHTC rent, gross of utilities. CHFA publishes 110% and 120% AMI rent tiers in its 2026 limits, but no plan names them as the MIHTC cap. Confirm the rent with CHFA before you underwrite.</p>' +
-      src([['plan26', 'p. 40'], 'chfaLimits']) +
+      '<h3>Rents: capped by the law</h3>' +
+      '<p>A MIHTC home’s gross rent, utilities included, can be no more than 30% of the income limit at the AMI level the owner picks. The limit is counted at one person for a studio and one and a half people for each bedroom. That is the formula behind CHFA’s published 80% to 120% AMI rents, so a 120% AMI two-bedroom’s cap is CHFA’s 120% two-bedroom rent. The homes are for households earning 80% to 120% AMI (140% in rural resort counties). The market study counts a household that pays up to 40% of its income for the maximum rent. Check CHFA’s current table before you underwrite.</p>' +
+      src([['law', 'C.R.S. 39-22-5402(8), (9) and (14)'], ['draft27', 'Appendix A, p. 52'], 'chfaLimits']) +
       '<h3>Awards so far</h3>' +
       (rows ? '<div class="table-wrap mi-table-wrap"><table class="mi-table"><caption>MIHTC properties in CHFA’s property records</caption><thead><tr><th scope="col">Property</th><th scope="col">City</th><th scope="col">Year</th><th scope="col">Homes</th><th scope="col">At 80% AMI</th><th scope="col">At 100% AMI</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
         '<p class="metric-source">Source: <a href="https://services3.arcgis.com/gSW3qyxbcpEXSMfe/arcgis/rest/services/HousingTaxCreditProperties_view/FeatureServer/layers">CHFA tax credit property records</a>, as copied by COHO' + (fetched ? ', fetched ' + esc(String(fetched).slice(0, 10)) : '') + '.</p>' : '<p class="callout">CHFA’s property records list no MIHTC award yet.</p>') +
@@ -133,11 +133,11 @@
   }
 
   function calcSection() {
-    return sec('mi-calc', 'What the Deal Calculator does today',
+    return sec('mi-calc', 'What the deal calculator does today',
       '<ul class="mi-list">' +
       '<li>Homes at 110% and 120% AMI are planning bands: their rents come from CHFA’s published tiers, and they earn no credit.</li>' +
-      '<li>The full Deal Calculator sizes MIHTC under CHFA’s adopted 2027 plan. Open “Middle-income credit (MIHTC)” and enter the MIHTC homes. It takes the lower of two tests: the basis limit (30% of qualified basis, up to 40%, claimed over five years) and the funding gap. It does not run CHFA’s third test, its per-home cost limits, because CHFA lists those only in its application, so check that test with CHFA. The credit price is left blank for you to enter. Financials here does not size MIHTC yet, so use the full Deal Calculator for a MIHTC deal.' + src(['draft27']) + '</li>' +
-      '<li>For Prop 123, choose the Prop 123 rent setting on the full Deal Calculator, with the program and any approved petition. Saved rent schedules use CHFA limits only.</li>' +
+      '<li>The full deal calculator sizes MIHTC under CHFA’s adopted 2027 plan. Open “Middle-income credit (MIHTC)” and enter the MIHTC homes. It takes the lower of two tests: the basis limit (30% of qualified basis, up to 40%, claimed over five years) and the funding gap. It does not run CHFA’s third test, its per-home cost limits, because CHFA lists those only in its application, so check that test with CHFA. The credit price is left blank for you to enter. Financials here does not size MIHTC yet, so use the full deal calculator for a MIHTC deal.' + src(['draft27']) + '</li>' +
+      '<li>For Prop 123, choose the Prop 123 rent setting on the full deal calculator, with the program and any approved petition. Saved rent schedules use CHFA limits only.</li>' +
       '</ul>');
   }
 
@@ -160,7 +160,7 @@
       T.onThisPage([{ id: 'mi-who', title: 'Who each serves' }, { id: 'mi-credit', title: 'MIHTC' }, { id: 'mi-p123', title: 'Prop 123' }, { id: 'mi-local', title: 'Deed restrictions' }, { id: 'mi-stack', title: 'Together' }, { id: 'mi-calc', title: 'In the calculator' }], true) +
       sec('mi-who', 'Who each program serves', '<p>The chart at the top of the page shows each program\u2019s income band.</p><details class="kit-fold"><summary>The rule behind each band</summary>' + bandNotes() + '</details>') +
       mihtcSection(awards, s.data.chfa && s.data.chfa.fetchedAt) + p123Section(pets) + localSection() + stackSection() + calcSection() +
-      T.next('Next', [{ href: LIVE + 'deal-calculator.html', label: 'Size the middle-income credit in the full Deal Calculator →' }, { href: '#/tax-credit-history', label: 'How tax credit deals have changed', secondary: true }]);
+      T.next('Next', [{ href: LIVE + 'deal-calculator.html?kind=mid', label: 'Size the middle-income credit in the Middle-income deal calculator →' }, { href: '#/tax-credit-history', label: 'How tax credit deals have changed', secondary: true }]);
   }
 
   Shell.views['middle-income'] = view;

@@ -1,10 +1,10 @@
 {
-  "generated_from_commit": "fafd1a87e5",
+  "generated_from_commit": "5040194e06",
   "repo": {
     "ref": "origin/main",
     "first_commit": "2026-02-20",
     "last_commit": "2026-12-29",
-    "total_commits": 11395,
+    "total_commits": 11435,
     "partial_month": "2026-12",
     "commits_by_month": [
       {
@@ -59,8 +59,8 @@
       },
       {
         "month": "2026-12",
-        "commits": 990,
-        "pct_of_peak": 63.3
+        "commits": 1030,
+        "pct_of_peak": 65.9
       }
     ]
   },
@@ -68,17 +68,17 @@
     "places_with_chas": 482,
     "html_pages_toplevel": 84,
     "html_pages_total": 579,
-    "workflows": 90,
-    "scripts": 450,
+    "workflows": 93,
+    "scripts": 455,
     "docs": 509,
-    "data_files": 2091,
+    "data_files": 2101,
     "geographies": 546,
     "counties": 64,
     "incorporated_places": 272,
     "cdps": 210,
     "place_pages": 484,
-    "scheduled_workflows": 76,
-    "test_files": 760,
+    "scheduled_workflows": 77,
+    "test_files": 767,
     "absence_test_cases": 303,
     "absence_tests": 120,
     "lihtc_features": 926
@@ -256,11 +256,11 @@
     ]
   },
   "scope": {
-    "hand_written_lines": 492788,
-    "generated_place_page_lines": 291335,
+    "hand_written_lines": 495070,
+    "generated_place_page_lines": 291355,
     "top_level_pages": 84,
-    "html_nonblank_lines": 44955,
-    "html_distinct_lines": 14463,
+    "html_nonblank_lines": 44970,
+    "html_distinct_lines": 14476,
     "html_distinct_share": 0.322,
     "substantial_tools": 20,
     "declared_data_sources": 96,
@@ -325,7 +325,7 @@
     }
   },
   "methods": {
-    "extracted_at_commit": "fafd1a87e5",
+    "extracted_at_commit": "5040194e06",
     "ranking": {
       "source_file": "scripts/hna/build_ranking_index.py",
       "axis_weights": {
@@ -406,8 +406,8 @@
           "down_payment_rate": null,
           "interest_rate": null,
           "term_years": 30,
-          "property_tax_rate": 0.0065,
-          "insurance_rate": 0.0035,
+          "property_tax_rate": 0.00482,
+          "insurance_rate": 0.00683,
           "pmi_rate": 0.005,
           "pmi_ltv_gate": true
         },
@@ -421,8 +421,8 @@
           "down_payment_rate": null,
           "interest_rate": null,
           "term_years": 30,
-          "property_tax_rate": 0.0065,
-          "insurance_rate": 0.0085,
+          "property_tax_rate": 0.00482,
+          "insurance_rate": 0.00683,
           "pmi_rate": 0.005,
           "pmi_ltv_gate": true
         },
@@ -436,8 +436,8 @@
           "down_payment_rate": null,
           "interest_rate": null,
           "term_years": 30,
-          "property_tax_rate": 0.0065,
-          "insurance_rate": 0.0085,
+          "property_tax_rate": 0.00482,
+          "insurance_rate": 0.00683,
           "pmi_rate": 0,
           "pmi_ltv_gate": true
         },
@@ -451,8 +451,8 @@
           "down_payment_rate": null,
           "interest_rate": null,
           "term_years": 30,
-          "property_tax_rate": 0.0065,
-          "insurance_rate": 0.0085,
+          "property_tax_rate": 0.00482,
+          "insurance_rate": 0.00683,
           "pmi_rate": null,
           "pmi_ltv_gate": false
         },
@@ -466,8 +466,8 @@
           "down_payment_rate": null,
           "interest_rate": null,
           "term_years": 30,
-          "property_tax_rate": 0.0065,
-          "insurance_rate": 0.0085,
+          "property_tax_rate": 0.00482,
+          "insurance_rate": 0.00683,
           "pmi_rate": null,
           "pmi_ltv_gate": null
         },
@@ -481,8 +481,8 @@
           "down_payment_rate": null,
           "interest_rate": null,
           "term_years": 30,
-          "property_tax_rate": 0.0065,
-          "insurance_rate": 0.0035,
+          "property_tax_rate": 0.00482,
+          "insurance_rate": 0.00683,
           "pmi_rate": 0.005,
           "pmi_ltv_gate": true
         },
@@ -515,7 +515,7 @@
       "divergence": [
         {
           "parameter": "property tax rate",
-          "registry_default": 0.0065,
+          "registry_default": 0.00482,
           "constants_file": 0.006,
           "expected": true,
           "reason": "the deal-calculator and HNA ownership surfaces answer different questions and are documented as deliberately differing — see the SCOPE block in js/config/financial-constants.js, pinned by test/affordability-defaults-inventory.test.js"

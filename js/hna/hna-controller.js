@@ -5085,8 +5085,6 @@
     }
     window.HNARenderers.renderBlsLabourMarket(contextCounty, geoType, window.HNAState.state.blsEconData);
 
-    // Prop 123 compliance section (uses ACS profile + geoType + county FIPS for regional factor)
-    window.HNARenderers.renderProp123Section(profile, geoType, contextCounty);
 
     // Prop 123 filing relationship is a direct lookup. A geography absent
     // from DOLA's filing list is intentionally rendered as "Not committed".
@@ -5128,9 +5126,27 @@
     // Prop 123 baseline + fast-track eligibility cards. These containers
     // shipped with "Select a geography…" placeholders and no renderer —
     // even after the user picked one they sat on the placeholder text.
+    // Prop 123 goal charts: DOLA's own figure for this jurisdiction, never a COHO estimate (drift review 27 Dec 2026).
+    // Whether DOLA's list loaded, and which county filing covers a CDP, so the
+    // goal cards neither call a failed load "no filing" nor give a county's
+    // goal as the CDP's own (Codex on #3550: Clifton, Mesa County).
+    var prop123GoalContext = {
+      geoLabel: label,
+      sourceLoaded: !!(window.HNAState.state && window.HNAState.state.prop123Jurisdictions),
+      coveredBy: typeof prop123Relationship !== 'undefined' && prop123Relationship ? prop123Relationship.coveredBy || null : null,
+      coveredCounty: typeof prop123Relationship !== 'undefined' && prop123Relationship ? prop123Relationship.coveredCounty || null : null,
+      countyCount: typeof prop123Relationship !== 'undefined' && prop123Relationship && prop123Relationship.countyRecords ? prop123Relationship.countyRecords.length : 0
+    };
+    window.HNARenderers.renderProp123Section(profile, geoType, contextCounty,
+      typeof prop123Relationship !== 'undefined' && prop123Relationship ? prop123Relationship.record : null,
+      typeof prop123Relationship !== 'undefined' && prop123Relationship ? prop123Relationship.nextCycle : null,
+      prop123GoalContext);
+
     if (window.HNARenderers.renderProp123BaselineAndFastTrack) {
       window.HNARenderers.renderProp123BaselineAndFastTrack(profile, geoType, label,
-        typeof prop123Relationship !== 'undefined' && prop123Relationship ? prop123Relationship.record : null);
+        typeof prop123Relationship !== 'undefined' && prop123Relationship ? prop123Relationship.record : null,
+        typeof prop123Relationship !== 'undefined' && prop123Relationship ? prop123Relationship.nextCycle : null,
+        prop123GoalContext);
     }
 
     // Stash profile + contextCounty for Phase 2 panels (scorecard,

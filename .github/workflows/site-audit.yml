@@ -5,6 +5,12 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+# A new push to a PR cancels this check on the PR's older version (paul, 29 Dec
+# 2026, queue stuck at 172). Other events each keep their own run.
+concurrency:
+  group: site-audit-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || format('run-{0}', github.run_id) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 permissions:
   contents: read
 
@@ -90,12 +96,21 @@ jobs:
       - name: Source-lines baseline only goes down
         # --update writes today's counts, so a PR could add unsourced figures
         # and raise the baseline to pass. Compare with the base branch's copy.
-        if: github.event_name == 'pull_request'
+        # Also on a bot PR branch dispatched by .github/actions/dispatch-ci-checks, against main.
+        if: github.event_name == 'pull_request' || github.ref != 'refs/heads/main'
         env:
-          BASE_REF: ${{ github.base_ref }}
+          BASE_REF: ${{ github.base_ref || 'main' }}
         run: |
-          git fetch --no-tags --depth=1 origin "$BASE_REF"
-          git show "FETCH_HEAD:scripts/audit/source-lines-baseline.json" > "$RUNNER_TEMP/base-source-lines.json" 2>/dev/null || : > "$RUNNER_TEMP/base-source-lines.json"
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            git fetch --no-tags --depth=1 origin "$BASE_REF"
+            base=FETCH_HEAD
+          else
+            # A dispatched bot branch is not merged with main, so compare with the
+            # main it branched from, not today's (Codex, #3539).
+            git fetch --no-tags --unshallow origin "$BASE_REF" 2>/dev/null || git fetch --no-tags origin "$BASE_REF"
+            base=$(git merge-base FETCH_HEAD HEAD)
+          fi
+          git show "$base:scripts/audit/source-lines-baseline.json" > "$RUNNER_TEMP/base-source-lines.json" 2>/dev/null || : > "$RUNNER_TEMP/base-source-lines.json"
           node scripts/audit/source-lines-baseline-guard.mjs "$RUNNER_TEMP/base-source-lines.json"
 
       - name: Run source-lines ratchet

@@ -33,6 +33,7 @@ const NOT_DEPLOYED = {
   'docs-sync.yml': 'pushes a PR branch; the merge deploys',
   'market_data_build.yml': 'pushes a PR branch; the merge deploys',
   'external-references-check.yml': '"git push" is text in an issue body it writes, not a command',
+  'ruleset-probe.yml': 'pushes an empty commit to the ruleset-probe branch only, to test the bot bypass; never main',
 };
 
 let passed = 0;

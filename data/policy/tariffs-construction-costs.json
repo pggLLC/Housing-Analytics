@@ -2,18 +2,18 @@
   "schema": "tariffs-construction-costs/1",
   "meta": {
     "title": "Tariffs and the cost of building homes: tariffs in force, price changes and production",
-    "as_of": "2026-11-17",
-    "last_verified": "2026-11-17",
-    "review_by": "2026-12-20",
+    "as_of": "2026-12-29",
+    "last_verified": "2026-12-29",
+    "review_by": "2027-01-22",
     "method": "Curated, not a feed. Each tariff and production record was read from its own source on the check date, and its quote is copied from that source. verification.level \"primary\" means a government notice or agency data release; \"reported\" means a named law-firm, trade-association or news page. Price changes are not quotes: they are computed by scripts/policy/build_tariffs_brief.mjs from the Bureau of Labor Statistics Producer Price Index values stored in prices[].index (not seasonally adjusted, read from FRED on the check date). The baseline month is the last month before the 2025 tariffs began.",
     "cost_note": {
       "about": "The lines the construction cost pages show under the material prices. The caution is written by hand; the other lines are built from the prices and production records below.",
       "title": "Tariffs and material prices",
       "caution": "Tariffs of up to 50% on steel, aluminum and copper and war-driven fuel costs are both in force. The price data does not show how much of the rise is tariffs.",
       "fuel_series": "WPU057303",
-   "fuel_name": "diesel",
-   "cause_split": false,
-   "contract": "fuel_name is the word the ranking line uses for the fuel series, which its label must carry. cause_split false records that the price data does not split the rise between tariffs and fuel, so no line of the note may say which caused it.",
+      "fuel_name": "diesel",
+      "cause_split": false,
+      "contract": "fuel_name is the word the ranking line uses for the fuel series, which its label must carry. cause_split false records that the price data does not split the rise between tariffs and fuel, so no line of the note may say which caused it.",
       "production_ids": [
         "raw-steel",
         "sawmills",
@@ -34,13 +34,13 @@
     },
     "months": {
       "baseline": "2025-01",
-      "year_ago": "2025-10",
-      "latest": "2026-10"
+      "year_ago": "2025-11",
+      "latest": "2026-11"
     },
     "month_labels": {
       "2025-01": "January 2025",
-      "2025-10": "October 2025",
-      "2026-10": "October 2026"
+      "2025-11": "November 2025",
+      "2026-11": "November 2026"
     },
     "illustration": {
       "materials_share_low": 0.4,
@@ -49,11 +49,11 @@
       "rise_low_pct": 5.8,
       "rise_low_label": "Building materials without energy, one year (NAHB from BLS data)",
       "rise_low_source": {
-        "url": "https://eyeonhousing.org/2026/11/building-material-price-inflation-remains-high-despite-energy-price-declines/",
-        "title": "Building Material Price Inflation Remains High Despite Energy Price Declines",
+        "url": "https://eyeonhousing.org/2026/12/energy-prices-fall-while-building-material-prices-continue-to-climb/",
+        "title": "Energy Prices Fall While Building Material Prices Continue to Climb",
         "publisher": "National Association of Home Builders, Eye On Housing",
-        "quote": "Building material prices were up 0.5% in October and up 5.8% compared to one year ago.",
-        "date": "2026-11-13"
+        "quote": "Removing the energy component, prices for goods used in residential construction continued to rise, up 0.2% in November and up 5.8% from a year ago.",
+        "date": "2026-12-15"
       },
       "rise_high_series": "WPUIP2311201",
       "rise_high_label": "Goods used in apartment construction, with fuel, one year (BLS)"
@@ -275,8 +275,8 @@
       "metal": true,
       "index": {
         "2025-01": 261.563,
-        "2025-10": 300.665,
-        "2026-10": 399.645
+        "2025-11": 291.556,
+        "2026-11": 404.979
       },
       "outlook": "Likely to last. The 50% tariff has no end date.",
       "source": {
@@ -292,8 +292,8 @@
       "metal": true,
       "index": {
         "2025-01": 645.99,
-        "2025-10": 669.846,
-        "2026-10": 829.703
+        "2025-11": 691.209,
+        "2026-11": 820.251
       },
       "outlook": "Likely to last. Tariff plus heavy demand from power projects.",
       "source": {
@@ -309,8 +309,8 @@
       "metal": true,
       "index": {
         "2025-01": 246.908,
-        "2025-10": 301.541,
-        "2026-10": 371.703
+        "2025-11": 311.964,
+        "2026-11": 362.45
       },
       "outlook": "Likely to last. The 50% tariff has no end date.",
       "source": {
@@ -326,8 +326,8 @@
       "metal": true,
       "index": {
         "2025-01": 367.566,
-        "2025-10": 408.56,
-        "2026-10": 488.486
+        "2025-11": 410.038,
+        "2026-11": 486.836
       },
       "outlook": "Likely to last. Follows copper and aluminum.",
       "source": {
@@ -343,8 +343,8 @@
       "metal": false,
       "index": {
         "2025-01": 265.565,
-        "2025-10": 267.163,
-        "2026-10": 312.362
+        "2025-11": 268.966,
+        "2026-11": 311.019
       },
       "outlook": "Unclear. Most of the rise came after June 2026.",
       "source": {
@@ -360,8 +360,8 @@
       "metal": true,
       "index": {
         "2025-01": 351.358,
-        "2025-10": 385.76,
-        "2026-10": 434.664
+        "2025-11": 385.731,
+        "2026-11": 436.088
       },
       "outlook": "Likely to last. Long waits as well as high prices.",
       "source": {
@@ -377,8 +377,8 @@
       "metal": false,
       "index": {
         "2025-01": 267.542,
-        "2025-10": 251.036,
-        "2026-10": 277.612
+        "2025-11": 251.402,
+        "2026-11": 263.396
       },
       "outlook": "Easing. Mill prices have fallen since July 2026.",
       "source": {
@@ -394,8 +394,8 @@
       "metal": true,
       "index": {
         "2025-01": 320.099,
-        "2025-10": 338.736,
-        "2026-10": 365.2
+        "2025-11": 337.399,
+        "2026-11": 369.461
       },
       "outlook": "Likely to last. Follows steel and aluminum.",
       "source": {
@@ -411,8 +411,8 @@
       "metal": true,
       "index": {
         "2025-01": 441.332,
-        "2025-10": 492.91,
-        "2026-10": 528.896
+        "2025-11": 504.426,
+        "2026-11": 522.584
       },
       "outlook": "Likely to last. Follows steel and aluminum.",
       "source": {
@@ -428,8 +428,8 @@
       "metal": true,
       "index": {
         "2025-01": 397.011,
-        "2025-10": 419.045,
-        "2026-10": 442.392
+        "2025-11": 416.679,
+        "2026-11": 441.364
       },
       "outlook": "Likely to last. The temporary 15% rate ends in 2027.",
       "source": {
@@ -445,8 +445,8 @@
       "metal": true,
       "index": {
         "2025-01": 410.669,
-        "2025-10": 431.266,
-        "2026-10": 453.198
+        "2025-11": 431.266,
+        "2026-11": 453.198
       },
       "outlook": "Probably lasts. Follows copper and brass.",
       "source": {
@@ -462,8 +462,8 @@
       "metal": false,
       "index": {
         "2025-01": 297.704,
-        "2025-10": 313.016,
-        "2026-10": 325.907
+        "2025-11": 313.331,
+        "2026-11": 329.836
       },
       "outlook": "Probably lasts. The temporary 15% rate ends in 2027.",
       "source": {
@@ -475,14 +475,14 @@
     {
       "id": "WPU1333",
       "label": "Ready-mix concrete",
-      "group": "flat",
+      "group": "up",
       "metal": false,
       "index": {
         "2025-01": 390.311,
-        "2025-10": 385.591,
-        "2026-10": 394.843
+        "2025-11": 383.902,
+        "2026-11": 397.341
       },
-      "outlook": "Made near where it is used. Delivery fuel costs more.",
+      "outlook": "Likely to ease if fuel does. Made near where it is used, so the rise is mostly delivery fuel and cement, not tariffs.",
       "source": {
         "url": "https://fred.stlouisfed.org/series/WPU1333",
         "title": "Producer Price Index series WPU1333",
@@ -496,8 +496,8 @@
       "metal": false,
       "index": {
         "2025-01": 267.98,
-        "2025-10": 270.097,
-        "2026-10": 273.654
+        "2025-11": 270.097,
+        "2026-11": 273.637
       },
       "outlook": "Made near where it is used.",
       "source": {
@@ -513,8 +513,8 @@
       "metal": false,
       "index": {
         "2025-01": 479.793,
-        "2025-10": 482.281,
-        "2026-10": 486.546
+        "2025-11": 480.76,
+        "2026-11": 486.546
       },
       "outlook": "Made near where it is used.",
       "source": {
@@ -530,8 +530,8 @@
       "metal": false,
       "index": {
         "2025-01": 143.874,
-        "2025-10": 147.816,
-        "2026-10": 147.468
+        "2025-11": 147.619,
+        "2026-11": 147.321
       },
       "outlook": "Cause not established. Tariffs have not shown up in this price.",
       "source": {
@@ -547,8 +547,8 @@
       "metal": false,
       "index": {
         "2025-01": 356.916,
-        "2025-10": 357.867,
-        "2026-10": 356.434
+        "2025-11": 356.024,
+        "2026-11": 356.34
       },
       "outlook": "Made near where it is used.",
       "source": {
@@ -564,8 +564,8 @@
       "label": "Goods used in apartment construction, with fuel",
       "index": {
         "2025-01": 153.624,
-        "2025-10": 156.701,
-        "2026-10": 171.243
+        "2025-11": 157.131,
+        "2026-11": 169.595
       },
       "source": {
         "url": "https://fred.stlouisfed.org/series/WPUIP2311201",
@@ -578,8 +578,8 @@
       "label": "No. 2 diesel fuel",
       "index": {
         "2025-01": 305.53,
-        "2025-10": 298.93,
-        "2026-10": 643.175
+        "2025-11": 331.58,
+        "2026-11": 590.362
       },
       "source": {
         "url": "https://fred.stlouisfed.org/series/WPU057303",
@@ -593,8 +593,8 @@
       "unit": "thousand jobs",
       "index": {
         "2025-01": 363.9,
-        "2025-10": 362.6,
-        "2026-10": 373.6
+        "2025-11": 362.7,
+        "2026-11": 375.5
       },
       "source": {
         "url": "https://fred.stlouisfed.org/series/CES3133100001",
@@ -608,8 +608,8 @@
       "unit": "thousand jobs",
       "index": {
         "2025-01": 409.1,
-        "2025-10": 399.8,
-        "2026-10": 393.9
+        "2025-11": 397.5,
+        "2026-11": 395.6
       },
       "source": {
         "url": "https://fred.stlouisfed.org/series/CES3132100001",
@@ -619,11 +619,11 @@
     }
   ],
   "colorado_permits": {
-    "label": "Homes permitted in Colorado, January through September",
-    "months": "01-09",
+    "label": "Homes permitted in Colorado, January through November",
+    "months": "01-11",
     "units": {
-      "2025": 23979,
-      "2026": 23181
+      "2025": 30017,
+      "2026": 26193
     },
     "source": {
       "url": "https://fred.stlouisfed.org/series/COBPPRIV",
@@ -640,7 +640,9 @@
         2748,
         2218,
         2830,
-        2389
+        2389,
+        2998,
+        3040
       ],
       "2026": [
         1652,
@@ -651,7 +653,9 @@
         2374,
         2740,
         1900,
-        1949
+        1949,
+        1808,
+        1204
       ]
     }
   },
@@ -659,16 +663,16 @@
     {
       "id": "raw-steel",
       "title": "Raw steel made in the US",
-      "result": "Up 5.9% this year through November 14, 2026. Mills ran at 79.5% of capacity, against 76.9% a year earlier.",
+      "result": "Up 6.3% this year through December 19, 2026. Mills ran at 80.7% of capacity, against 76.7% a year earlier.",
       "direction": "up",
       "source": {
-        "url": "https://www.steelorbis.com/steel-news/latest-news/us-raw-steel-production-increases-by-60-percent-week-46-2026-1491317.htm",
-        "title": "US raw steel production increases by 6.0 percent - week 46, 2026",
+        "url": "https://www.steelorbis.com/steel-news/latest-news/us-raw-steel-production-decreases-by-07-percent-week-51-2026-1499567.htm",
+        "title": "US raw steel production decreases by 0.7 percent - week 51, 2026",
         "publisher": "SteelOrbis, reporting American Iron and Steel Institute data",
-        "quote": "Adjusted year-to-date production through November 14, 2026, was 83.423 million net tons, at a capacity utilization rate of 79.5 percent. That is up 5.9 percent from 78.748 million net tons during the same period last year, when the capacity utilization rate was 76.9 percent."
+        "quote": "Adjusted year-to-date production through December 19, 2026, was 92.915 million net tons, at a capacity utilization rate of 80.7 percent. That is up 6.3 percent from 87.382 million net tons during the same period last year, when the capacity utilization rate was 76.7 percent."
       },
       "verification": {
-        "checked": "2026-11-17",
+        "checked": "2026-12-29",
         "level": "reported"
       },
       "review_by": "2027-02-15"
@@ -694,56 +698,56 @@
     {
       "id": "single-family-starts",
       "title": "Single-family homes started (US)",
-      "result": "Down 4.0% this year through September 2026.",
+      "result": "Down 5.6% this year through November 2026.",
       "direction": "down",
       "source": {
-        "url": "https://eyeonhousing.org/2026/10/single-family-starts-down-as-affordability-challenges-persist/",
-        "title": "Single-Family Starts Down as Affordability Challenges Persist",
+        "url": "https://eyeonhousing.org/2026/12/single-family-starts-fall-to-six-year-low-as-affordability-challenges-persist/",
+        "title": "Single-Family Starts Fall to Six-Year Low as Affordability Challenges Persist",
         "publisher": "National Association of Home Builders, Eye On Housing, from Census Bureau and HUD data",
-        "quote": "On a year-to-date basis, single-family starts are down 4.0%, reflecting continued challenges facing home builders",
-        "date": "2026-10-20"
+        "date": "2026-12-17",
+        "quote": "On a year-to-date basis, single-family starts were down 5.6%."
       },
       "verification": {
-        "checked": "2026-11-17",
+        "checked": "2026-12-29",
         "level": "reported"
       },
-      "review_by": "2026-12-20"
+      "review_by": "2027-01-22"
     },
     {
       "id": "multifamily-starts",
       "title": "Apartments and condos started (US)",
-      "result": "A pace of 362,000 a year in September 2026. Activity is 24.9% lower than a year earlier.",
-      "direction": "down",
+      "result": "A pace of 405,000 a year in November 2026. The three-month average is 3.8% higher than a year earlier.",
+      "direction": "up",
       "source": {
-        "url": "https://eyeonhousing.org/2026/10/single-family-starts-down-as-affordability-challenges-persist/",
-        "title": "Single-Family Starts Down as Affordability Challenges Persist",
+        "url": "https://eyeonhousing.org/2026/12/single-family-starts-fall-to-six-year-low-as-affordability-challenges-persist/",
+        "title": "Single-Family Starts Fall to Six-Year Low as Affordability Challenges Persist",
         "publisher": "National Association of Home Builders, Eye On Housing, from Census Bureau and HUD data",
-        "quote": "Multifamily starts, which include apartment buildings and condominiums, decreased 6.7% from August to September to an annualized 362,000 pace. The three-month moving average for multifamily construction has trended lower to 415,000 units, and activity is 24.9% lower compared to year-earlier levels.",
-        "date": "2026-10-20"
+        "date": "2026-12-17",
+        "quote": "Multifamily starts, which include apartment buildings and condominiums, declined 8.2% from October to November to an annualized 405,000 pace. The three-month moving average for multifamily construction has edged up to 403,000 units, and activity is 3.8% higher compared to year-earlier levels."
       },
       "verification": {
-        "checked": "2026-11-17",
+        "checked": "2026-12-29",
         "level": "reported"
       },
-      "review_by": "2026-12-20"
+      "review_by": "2027-01-22"
     },
     {
       "id": "completions",
       "title": "Homes finished (US)",
-      "result": "Down 12.5% this year through September 2026.",
+      "result": "Down 13.2% this year through November 2026.",
       "direction": "down",
       "source": {
-        "url": "https://eyeonhousing.org/2026/10/single-family-starts-down-as-affordability-challenges-persist/",
-        "title": "Single-Family Starts Down as Affordability Challenges Persist",
+        "url": "https://eyeonhousing.org/2026/12/single-family-starts-fall-to-six-year-low-as-affordability-challenges-persist/",
+        "title": "Single-Family Starts Fall to Six-Year Low as Affordability Challenges Persist",
         "publisher": "National Association of Home Builders, Eye On Housing, from Census Bureau and HUD data",
-        "quote": "On a year-to-date basis, total completions across both sectors was down 12.5%.",
-        "date": "2026-10-20"
+        "date": "2026-12-17",
+        "quote": "On a year-to-date basis, total completions across both sectors were down 13.2%."
       },
       "verification": {
-        "checked": "2026-11-17",
+        "checked": "2026-12-29",
         "level": "reported"
       },
-      "review_by": "2026-12-20"
+      "review_by": "2027-01-22"
     }
   ]
 }

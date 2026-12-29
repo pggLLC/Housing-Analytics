@@ -5885,7 +5885,7 @@
       heading('Middle-income credit (MIHTC)');
       if (mi.applicableFraction !== null) row('MIHTC homes’ share of all homes', pct(mi.applicableFraction), mi.mihtcUnits + ' of ' + mi.units + ' homes (' + mi.citations.fraction + ').');
       if (mi.incomeRange) row('Who the homes serve', mi.incomeRange.min + '% to ' + mi.incomeRange.max + '% of area income (' + mi.incomeRange.maxRuralResort + '% in rural resort counties)',
-        'CHFA sets no MIHTC rent cap; the market study assumes a tenant pays up to 40% of income (' + mi.incomeRange.citation + ').');
+        'Gross rent, utilities included, is capped by law at 30% of the income limit at the AMI level the owner elects, counted at 1 person for a studio and 1.5 people a bedroom otherwise (HB24-1316, C.R.S. 39-22-5402(14)): CHFA’s published rent for that level. The market study assumes a tenant pays up to 40% of income (' + mi.incomeRange.citation + ').');
       row('Test 1, basis: eligible costs × share × rate ÷ 5', mi.methodOne === null ? (mi.reason || 'Not available') : fmt(mi.methodOne) + ' a year',
         mi.rate !== null ? 'Rate ' + (mi.rate * 100).toFixed(1).replace(/\.0$/, '') + '% of eligible costs over ' + mi.years + ' years (' + mi.citations.rate + ').' : null);
       row('Test 2, gap: what is left after other sources ÷ price ÷ 5', mi.methodTwo === null ? (mi.reason || 'Not available') : fmt(mi.methodTwo) + ' a year',
@@ -7629,11 +7629,56 @@
     var other = document.getElementById('dc-mode-other');
     if (other) {
       other.innerHTML = lock === 'ownership'
-        ? 'Building rental homes? Open the <a href="deal-calculator.html">Deal calculator</a> for rentals.'
+        ? 'Building rental homes? Open the <a href="deal-calculator.html">Tax credit deal calculator</a>, which also sizes the middle-income credit.'
         : 'Building homes for sale? Open the <a href="for-sale-calculator.html">For-sale deal calculator</a>.';
       other.hidden = false;
     }
   }
+
+  /* Calculator names follow the kind of deal (paul, 28 Dec 2026, "Rename the calculators"): this page is the Tax credit
+   * deal calculator; opened for a middle-income rental (?kind=mid from the step bar, or that choice in this browser,
+   * coho:guided-product) it is the Middle-income deal calculator, with its Middle-income credit (MIHTC) section open.
+   * Names and that one fold only: every input and result stays the same. */
+  function applyKindTitle(want) {
+    if (document.documentElement.getAttribute('data-dc-lock') === 'ownership') return;
+    var mid = false;
+    if (want) mid = want === 'middle-income-rental';
+    else {
+      var asked = false;
+      try { asked = new URLSearchParams(window.location.search).get('kind') === 'mid'; } catch (e) { /* no URL API */ }
+      // The address's choice is also the open project's (Codex P2 on HA #3537): the project's product wins over this
+      // browser's in WorkflowProgress.getProduct and the step bar, so it is set through the one product setter.
+      var WP = window.WorkflowProgress;
+      if (asked && WP && typeof WP.setProduct === 'function' && (typeof WP.getProduct !== 'function' || WP.getProduct() !== 'middle-income-rental')) {
+        try { WP.setProduct('middle-income-rental'); } catch (e) { /* the page still shows middle income */ }
+      }
+      mid = asked;
+      if (!mid) { try { mid = (WP && typeof WP.getProduct === 'function' ? WP.getProduct() : window.localStorage.getItem('coho:guided-product')) === 'middle-income-rental'; } catch (e) { /* storage off */ } }
+    }
+    // A tap on the step bar's Tax credit choice drops ?kind=mid, so a reload keeps the visitor's choice.
+    if (want && !mid) {
+      try {
+        var q = new URLSearchParams(window.location.search);
+        if (q.get('kind') === 'mid') { q.delete('kind'); var qs = q.toString(); window.history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : '') + window.location.hash); }
+      } catch (e) { /* old browser */ }
+    }
+    if (!mid && !want) return;
+    var h = document.getElementById('dcRentalTitle');
+    // The page's own heading is the tax credit name, kept from before any change.
+    if (h && !applyKindTitle.taxName) applyKindTitle.taxName = h.textContent;
+    var name = mid ? 'Middle-income deal calculator' : (applyKindTitle.taxName || 'Tax credit deal calculator');
+    if (h) h.textContent = name;
+    document.title = name + ' | COHO Analytics';
+    // Middle income opens its credit section; going back to tax credit leaves it as the visitor has it.
+    var wrap = document.getElementById('dc-mihtc-wrap');
+    if (wrap && mid) wrap.open = true;
+  }
+  // The step bar's Tax credit | Middle income | For sale choice says which kind is now picked: through
+  // WorkflowProgress.setProduct (js/components/workflow-progress.js, 'workflow:product-changed' on document, Codex P2 on
+  // HA #3537), or, where that is not loaded, hub/step-bar.js pickTenure ('coho:product' on window).
+  function onKind(want) { if (want === 'lihtc-rental' || want === 'middle-income-rental') applyKindTitle(want); }
+  document.addEventListener('workflow:product-changed', function (ev) { onKind(ev && ev.detail && ev.detail.product); });
+  window.addEventListener('coho:product', function (ev) { onKind(ev && ev.detail); });
 
   function init() {
     var mount = document.getElementById('dealCalcMount');
@@ -7641,6 +7686,7 @@
     render(mount);
     applyModeFromUrl();
     applyPageLock();
+    applyKindTitle();
     _renderSoftFundingReference();
     var chfaLoad = window.__DealCalcChfaTablePromise || fetch('data/chfa-income-rent-limits-2026.json').then(function (r) {
       return r.ok ? r.json() : null;
@@ -9341,7 +9387,7 @@
             '<span><strong style="color:var(--accent);">🏦 Perm-rate hint:</strong> ' +
               '10Y Treasury ' + t10.value.toFixed(2) + '% (FRED, ' + _escHtml(t10.date || '—') + ') + ' +
               '<label>spread <input type="number" id="dc-perm-spread" min="0" max="5" step="0.05" value="' + spread.toFixed(2) + '" ' +
-                'style="width:4.2em;font-size:.8125rem;" aria-label="Assumed perm-loan spread over the 10-year Treasury, percentage points"> pts</label> = ' +
+                'style="width:5.2em;font-size:.8125rem;" aria-label="Assumed perm-loan spread over the 10-year Treasury, percentage points"> pts</label> = ' +
               '<strong id="dc-perm-hint">' + (t10.value + spread).toFixed(2) + '%</strong>' +
             '</span>' +
             '<button type="button" id="dc-freddie-apply" ' +
@@ -9351,7 +9397,9 @@
           '</div>' +
           '<div style="margin-top:.2rem;font-size:.8125rem;color:var(--faint);">' +
             'Source: <a href="https://fred.stlouisfed.org/series/DGS10" target="_blank" rel="noopener" style="color:var(--accent);">FRED DGS10</a>. ' +
-            'The spread is ' + _escHtml(a.note || 'a COHO assumption') + ' Get a lender rate sheet before an LOI.' +
+            'The spread is ' + _escHtml(a.note || 'a COHO assumption.') +
+            (a.source_url && /^https:\/\//.test(a.source_url) ? ' <a href="' + _escHtml(a.source_url) + '" target="_blank" rel="noopener" style="color:var(--accent);">Rate sheet</a>.' : '') +
+            ' Get a lender rate sheet before an LOI.' +
           '</div>';
         var spreadEl = document.getElementById('dc-perm-spread');
         var hintEl = document.getElementById('dc-perm-hint');

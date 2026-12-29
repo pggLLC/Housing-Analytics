@@ -7,9 +7,13 @@ name: Fetch CO Market Rents
 # existed with no workflow, so the files sat at their May 2026 fetch while the
 # Deal Calculator, Opportunity Finder and Deep Dive read them as current.
 #
-# Also checks whether AAMD has published the next quarter's Vacancy & Rent
-# report, which data/market/aamd-denver-vacancy.json is captured from by hand,
-# and opens an issue (label aamd-vacancy) when it has.
+# Also checks whether AAMD's next quarterly Vacancy & Rent report should be
+# out, which data/market/aamd-denver-vacancy.json is captured from by hand,
+# and opens an issue (label aamd-vacancy) when it is due. Since the 2026 Q3
+# report AAMD posts the PDF only behind its member login
+# (aamdhq.org/file/secure/vr{q}q{yyyy}final.pdf) and its page sits behind a
+# browser check, so a runner can't see it: the issue opens by date (60 days
+# after the quarter ends) unless the old public summary URL answers first.
 #
 # Schedule: Zillow posts ZORI and Apartment List its rent report around
 # mid-month, so the 20th is after both. GitHub starts crons ~3 hours late
@@ -38,6 +42,11 @@ concurrency:
 
 jobs:
   fetch-rents:
+    # The deploy key lives in the data-bots environment, which only main can use, so a
+    # branch cannot read it to push past main's checks (docs/OWNER-MANUAL.md).
+    environment:
+      name: ${{ github.ref == 'refs/heads/main' && 'data-bots' || '' }}
+      deployment: false
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
@@ -46,6 +55,10 @@ jobs:
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
+      - name: Push with the data bots' deploy key (when set)
+        uses: ./.github/actions/bot-push-key
+        with:
+          key: ${{ secrets.BOT_DEPLOY_KEY }}
 
       - name: Set up Node.js
         uses: actions/setup-node@v7
@@ -114,7 +127,7 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v7
 
-      - name: Open an issue when the next quarter's report is published
+      - name: Open an issue when the next quarter's report is due
         uses: actions/github-script@v9
         with:
           script: |
@@ -124,29 +137,42 @@ jobs:
             if (!m) { core.setFailed(`aamd-denver-vacancy.json vintage is not YYYY-Qn: ${meta.vintage}`); return; }
             let year = Number(m[1]), q = Number(m[2]) + 1;
             if (q === 5) { q = 1; year += 1; }
-            const url = meta.report_url_pattern.replace('{q}', q).replace('{yyyy}', year);
-            const res = await fetch(url, { method: 'HEAD', redirect: 'follow' });
-            console.log(`${url} -> ${res.status}`);
-            if (res.status === 404 || res.status === 403) return;   // not published yet
-            if (!res.ok) { core.warning(`Unexpected ${res.status} from ${url}`); return; }
+            // The old public summary URL (still answers for 2026 Q2 and earlier).
+            const publicUrl = meta.public_summary_url_pattern.replace('{q}', q).replace('{yyyy}', year);
+            const memberUrl = meta.member_report_url_pattern.replace('{q}', q).replace('{yyyy}', year);
+            let isPublic = false;
+            try {
+              const res = await fetch(publicUrl, { method: 'HEAD', redirect: 'follow' });
+              console.log(`${publicUrl} -> ${res.status}`);
+              isPublic = res.ok;
+            } catch (err) { core.warning(`HEAD ${publicUrl} failed: ${err.message}`); }
+            // Due 60 days after the quarter ends (AAMD's summaries have come out four to eight weeks after).
+            const quarterEnd = new Date(Date.UTC(year, q * 3, 0));
+            const due = new Date(quarterEnd.getTime() + 60 * 86400000);
+            const now = new Date();
+            console.log(`${year} Q${q}: quarter ends ${quarterEnd.toISOString().slice(0, 10)}, due ${due.toISOString().slice(0, 10)}`);
+            if (!isPublic && now < due) return;   // not due yet
             const label = 'aamd-vacancy';
-            const title = `AAMD ${year} Q${q} Vacancy & Rent report is published — update the vacancy file`;
+            const title = `AAMD ${year} Q${q} Vacancy & Rent report — update the vacancy file`;
             const open = await github.rest.issues.listForRepo({ owner: context.repo.owner, repo: context.repo.repo, state: 'open', labels: label });
             if (open.data.some((i) => i.title === title)) { console.log('Issue already open.'); return; }
+            const where = isPublic
+              ? `AAMD's ${year} Q${q} executive summary is public at ${publicUrl}.`
+              : `AAMD's ${year} Q${q} report is due (quarter ended ${quarterEnd.toISOString().slice(0, 10)}). AAMD now posts it for members only: ${meta.report_page} links ${memberUrl} (sign-in needed). Someone with an AAMD login saves the PDF; the file can't be fetched by a runner.`;
             await github.rest.issues.create({
               owner: context.repo.owner,
               repo: context.repo.repo,
               title,
               labels: [label],
               body: [
-                `AAMD's ${year} Q${q} executive summary is now at ${url}.`,
+                where,
                 '',
                 '`data/market/aamd-denver-vacancy.json` still holds ' + meta.vintage + '. Update from the PDF\'s first two pages:',
-                '- `meta.vintage`, `meta.as_of` (quarter end), `meta.source_url`, `meta.last_verified`, `meta.next_expected_update`',
+                '- `meta.vintage`, `meta.as_of` (quarter end), `meta.source_url`, `meta.last_verified`, `meta.next_expected_update`; drop `meta.vintage_note` ("latest public") once the newest quarter is in',
                 '- `metro`: stabilized vacancy this quarter, last quarter and a year ago; overall vacancy; average rent; total units',
                 '- `counties`: the County Overview table',
                 '',
-                'The Insights page Risk Indicators card reads this file.',
+                'Until then the site shows ' + meta.vintage + ', labelled with its quarter. The Insights page Risk Indicators card reads this file.',
               ].join('\n'),
             });
 

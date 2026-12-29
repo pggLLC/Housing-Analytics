@@ -42,7 +42,7 @@ assert(/await\s+window\.HNAUtils\.ensureGeographyRegistry\(\)/.test(ctl),
   'controller awaits ensureGeographyRegistry()');
 
 console.log('\n[test] #2 renderProp123BaselineAndFastTrack exists and is wired up');
-assert(/function renderProp123BaselineAndFastTrack\(profile, geoType, geoLabel, record\)/.test(rend),
+assert(/function renderProp123BaselineAndFastTrack\(profile, geoType, geoLabel, record, nextCycle, ctx\)/.test(rend),
   'renderer accepts (profile, geoType, geoLabel)');
 assert(/renderProp123BaselineAndFastTrack,/.test(rend),
   'renderer is exported on HNARenderers');

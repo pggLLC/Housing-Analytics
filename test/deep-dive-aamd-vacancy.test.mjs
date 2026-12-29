@@ -22,7 +22,8 @@ const json = (rel) => JSON.parse(read(rel));
 const BASE = 'https://pggllc.github.io/Housing-Analytics/';
 const VAC = json('data/market/aamd-denver-vacancy.json');
 const M = VAC.metro;
-const Q = VAC.meta.vintage.replace('-', ' ');
+// Q2 2026 style, with the file's vintage_note ("latest public") while newer quarters are members-only.
+const Q = VAC.meta.vintage.replace(/^(\d{4})-(Q\d)$/, '$2 $1') + (VAC.meta.vintage_note ? ', ' + VAC.meta.vintage_note : '');
 
 function render(override = {}) {
   const dom = new JSDOM(read('colorado-deep-dive.html'), {

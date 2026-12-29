@@ -33,7 +33,7 @@ const VIEWPORTS = [
 
 // The calculator's own title and first input group, read from their sources, so the smoke check follows a rename.
 const DC_READ = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
-const DC_TITLE = (/<h1><span data-dc-mode="rental">([^<]+)<\/span>/.exec(DC_READ('deal-calculator.html')) || [])[1];
+const DC_TITLE = (/<h1><span data-dc-mode="rental"[^>]*>([^<]+)<\/span>/.exec(DC_READ('deal-calculator.html')) || [])[1];
 const DC_FIRST_GROUP = (/id="dc-inputs-col"[\s\S]*?<legend[^>]*>([^<]+)<\/legend>/.exec(DC_READ('js/deal-calculator.js')) || [])[1];
 if (!DC_TITLE || !DC_FIRST_GROUP) throw new Error('core-rendered-smoke: the Deal calculator title or first input group was not found in its source');
 
