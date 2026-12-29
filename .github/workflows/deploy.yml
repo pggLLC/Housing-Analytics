@@ -17,8 +17,12 @@ permissions:
   id-token: write
 
 concurrency:
+  # A running deploy always finishes (paul, 29 Dec 2026, "the deploy can't be
+  # cancelled over and over"). GitHub keeps one waiting run, the newest, and
+  # cancels older waiting ones, so a burst of bot commits makes two deploys and
+  # the last one carries the newest main. A stuck deploy ends at timeout-minutes.
   group: "pages"
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:

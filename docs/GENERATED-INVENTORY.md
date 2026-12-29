@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-29T15:59:32.444Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-29T18:07:10.375Z. Do not edit by hand.
 
 ---
 
@@ -21,7 +21,7 @@
 | `article-pricing.html` | Tax Credit Equity Markets | COHO Analytics | 13.7 KB |
 | `census-dashboard.html` | Multifamily Lens | COHO Analytics | 17.5 KB |
 | `chfa-portfolio.html` | CHFA Multifamily Portfolio | COHO Analytics | 43.1 KB |
-| `colorado-deep-dive.html` | Colorado Deep Dive | COHO Analytics | 230.0 KB |
+| `colorado-deep-dive.html` | Colorado Deep Dive | COHO Analytics | 230.2 KB |
 | `colorado-elections.html` | Colorado Elections &amp; Housing Policy | COHO Analytics | 21.1 KB |
 | `colorado-market.html` | Colorado Deep Dive | COHO Analytics | 1000 B |
 | `commuting.html` | Commuting and Jobs | COHO Analytics | 10.5 KB |
@@ -58,7 +58,7 @@
 | `housing-authority-guide.html` | Starting a Housing Authority | COHO Analytics | 53.4 KB |
 | `housing-help.html` | If you need housing now | COHO Analytics | 17.5 KB |
 | `housing-legislation-2026.html` | Policy &amp; legislation | COHO Analytics | 25.8 KB |
-| `housing-needs-assessment.html` | Housing Needs Assessment | COHO Analytics | 271.1 KB |
+| `housing-needs-assessment.html` | Housing Needs Assessment | COHO Analytics | 271.2 KB |
 | `ic-summary.html` | IC Summary — COHO Analytics | 18.5 KB |
 | `index.html` | COHO Analytics · Colorado affordable housing data | 12.9 KB |
 | `insights.html` | Research &amp; Analysis | COHO Analytics | 20.4 KB |
@@ -72,7 +72,7 @@
 | `market-analysis.html` | Full market study | COHO Analytics | 9.5 KB |
 | `market-intelligence.html` | Colorado Deep Dive | COHO Analytics | 1.1 KB |
 | `member-sign-in.html` | Member sign in | COHO Analytics | 9.9 KB |
-| `methods.html` | Computational Methods | COHO Analytics | 74.7 KB |
+| `methods.html` | Computational Methods | COHO Analytics | 76.2 KB |
 | `og-card.html` | Share card — COHO Analytics | 2.1 KB |
 | `opportunities-hub.html` | Opportunities · COHO Analytics | 12.3 KB |
 | `pipeline.html` | How Affordable Housing Gets Built in Colorado | COHO Analytics | 2.2 KB |
@@ -1839,7 +1839,7 @@
 | `data/kalshi/prediction-market.json` | 8.7 KB | ✅ | — |
 | `data/lihtc-trends-by-county.json` | 13.9 KB | ✅ | — |
 | `data/manifest.json` | 253.9 KB | ✅ | — |
-| `data/market/aamd-denver-vacancy.json` | 2.2 KB | ✅ | — |
+| `data/market/aamd-denver-vacancy.json` | 2.9 KB | ✅ | — |
 | `data/market/acs_median_rent_co.json` | 133.0 KB | ✅ | — |
 | `data/market/acs_older_rentals_co.json` | 836.4 KB | ✅ | — |
 | `data/market/acs_rent_by_bedrooms_co.json` | 417.3 KB | ✅ | — |
@@ -2047,7 +2047,7 @@
 | `data/policy/jurisdiction-housing-progress.json` | 39.6 KB | ✅ | — |
 | `data/policy/land-disposition-models.json` | 20.5 KB | ✅ | — |
 | `data/policy/leading-signals.json` | 216.3 KB | ✅ | — |
-| `data/policy/lihtc-assumptions.json` | 4.9 KB | ✅ | — |
+| `data/policy/lihtc-assumptions.json` | 5.7 KB | ✅ | — |
 | `data/policy/lihtc-underwriting-rules.json` | 32.3 KB | ✅ | — |
 | `data/policy/local-commitment.json` | 67.1 KB | ✅ | — |
 | `data/policy/local-housing-funds.json` | 152.3 KB | ✅ | — |
@@ -2106,7 +2106,7 @@
 
 ## Test Files
 
-852 test files found.
+853 test files found.
 
 | File | Size |
 |------|------|
@@ -2320,7 +2320,7 @@
 | `test/deal-workbook-checks.test.js` | 4.3 KB |
 | `test/deal-workbook-fill.test.js` | 5.1 KB |
 | `test/decision-tiles-never-rest-on-loading.test.mjs` | 8.2 KB |
-| `test/deep-dive-aamd-vacancy.test.mjs` | 4.4 KB |
+| `test/deep-dive-aamd-vacancy.test.mjs` | 4.5 KB |
 | `test/deep-dive-hmda-loads-on-page-load.test.js` | 3.3 KB |
 | `test/deep-dive-label-accuracy.test.js` | 5.8 KB |
 | `test/denver-income-limits.test.js` | 2.6 KB |
@@ -2470,7 +2470,7 @@
 | `test/hna-mode-share.test.js` | 3.6 KB |
 | `test/hna-need-reconciliation.test.js` | 29.5 KB |
 | `test/hna-one-next-and-scope-words.test.js` | 10.4 KB |
-| `test/hna-orphan-charts-wired.test.js` | 5.4 KB |
+| `test/hna-orphan-charts-wired.test.js` | 5.6 KB |
 | `test/hna-ownership-need.test.js` | 38.4 KB |
 | `test/hna-ownership-strategy.test.js` | 14.5 KB |
 | `test/hna-pdf-charts-drawn.test.js` | 7.0 KB |
@@ -2625,7 +2625,7 @@
 | `test/page-consistency.test.js` | 8.9 KB |
 | `test/page-dates.test.mjs` | 11.3 KB |
 | `test/page-pdf.test.mjs` | 10.9 KB |
-| `test/pages-availability-check.js` | 19.5 KB |
+| `test/pages-availability-check.js` | 19.6 KB |
 | `test/pages-deploy-watchdog.test.js` | 10.7 KB |
 | `test/paper-figures-fresh.test.js` | 21.6 KB |
 | `test/paper-names-its-author.test.mjs` | 6.2 KB |
@@ -2687,7 +2687,8 @@
 | `test/projection-snapshots/baseline.json` | 2.9 KB |
 | `test/prop123-administration.test.js` | 7.9 KB |
 | `test/prop123-historical.test.js` | 15.6 KB |
-| `test/prop123-legal-claims.test.js` | 9.4 KB |
+| `test/prop123-legal-claims.test.js` | 9.1 KB |
+| `test/prop123-next-cycle-only.test.js` | 5.4 KB |
 | `test/prop123-rental-rules.test.js` | 7.0 KB |
 | `test/prop123.test.js` | 12.9 KB |
 | `test/property-websites.test.js` | 5.6 KB |
@@ -2967,12 +2968,12 @@
 
 ## GitHub Actions Workflows
 
-93 workflow files found.
+94 workflow files found.
 
 | File | Size |
 |------|------|
-| `.github/workflows/a11y-audit.yml` | 4.3 KB |
-| `.github/workflows/accessibility.yml` | 5.3 KB |
+| `.github/workflows/a11y-audit.yml` | 4.7 KB |
+| `.github/workflows/accessibility.yml` | 5.7 KB |
 | `.github/workflows/archive-audit-post-merge.yml` | 9.5 KB |
 | `.github/workflows/audit-endpoints.yml` | 14.6 KB |
 | `.github/workflows/backfill-hna-extended-acs-cache.yml` | 5.7 KB |
@@ -2985,16 +2986,16 @@
 | `.github/workflows/build-rent-burden-crosscheck.yml` | 4.1 KB |
 | `.github/workflows/cache-hud-gis-data.yml` | 17.5 KB |
 | `.github/workflows/car-data-update.yml` | 5.9 KB |
-| `.github/workflows/chart-audit.yml` | 2.9 KB |
+| `.github/workflows/chart-audit.yml` | 3.2 KB |
 | `.github/workflows/chfa-qap-watch.yml` | 27.9 KB |
 | `.github/workflows/ci-checks.yml` | 24.1 KB |
 | `.github/workflows/cleanup-stale-branches.yml` | 4.2 KB |
 | `.github/workflows/codeql.yml` | 1.3 KB |
-| `.github/workflows/codex-clean-trigger.yml` | 939 B |
-| `.github/workflows/codex-clean.yml` | 3.2 KB |
+| `.github/workflows/codex-clean-trigger.yml` | 1.1 KB |
+| `.github/workflows/codex-clean.yml` | 4.1 KB |
 | `.github/workflows/coho-election-reminders.yml` | 1.6 KB |
 | `.github/workflows/console-error-audit.yml` | 7.7 KB |
-| `.github/workflows/contrast-audit.yml` | 13.6 KB |
+| `.github/workflows/contrast-audit.yml` | 14.0 KB |
 | `.github/workflows/count-reality-check.yml` | 6.2 KB |
 | `.github/workflows/coverage-audit-nightly.yml` | 2.6 KB |
 | `.github/workflows/create-phase3-sub-issues.yml` | 21.8 KB |
@@ -3004,7 +3005,7 @@
 | `.github/workflows/data-refresh.yml` | 6.2 KB |
 | `.github/workflows/data-sentinels-check.yml` | 6.1 KB |
 | `.github/workflows/data-source-monitoring.yml` | 14.1 KB |
-| `.github/workflows/deploy.yml` | 6.5 KB |
+| `.github/workflows/deploy.yml` | 6.8 KB |
 | `.github/workflows/developer-url-health.yml` | 3.8 KB |
 | `.github/workflows/discover-agenda-urls.yml` | 4.0 KB |
 | `.github/workflows/discover-local-resources-weekly.yml` | 7.0 KB |
@@ -3025,7 +3026,7 @@
 | `.github/workflows/fetch-hmda-data.yml` | 4.7 KB |
 | `.github/workflows/fetch-hud-cpd-allocations.yml` | 2.6 KB |
 | `.github/workflows/fetch-kalshi.yml` | 5.9 KB |
-| `.github/workflows/fetch-market-rents.yml` | 9.0 KB |
+| `.github/workflows/fetch-market-rents.yml` | 10.4 KB |
 | `.github/workflows/fetch-parcel-zoning-data.yml` | 22.9 KB |
 | `.github/workflows/fetch-polymarket-data.yml` | 9.5 KB |
 | `.github/workflows/funding-awards.yml` | 6.3 KB |
@@ -3040,20 +3041,21 @@
 | `.github/workflows/qa-status.yml` | 10.4 KB |
 | `.github/workflows/rebuild-bps-permits.yml` | 8.6 KB |
 | `.github/workflows/rebuild-place-od-flows.yml` | 3.9 KB |
-| `.github/workflows/redeploy-zip.yml` | 2.2 KB |
+| `.github/workflows/redeploy-zip.yml` | 2.6 KB |
 | `.github/workflows/refresh-co-demographics.yml` | 4.3 KB |
+| `.github/workflows/refresh-cross-county-places.yml` | 4.7 KB |
 | `.github/workflows/refresh-state-trend-analysis.yml` | 3.8 KB |
 | `.github/workflows/refresh-working-paper.yml` | 4.0 KB |
 | `.github/workflows/ruleset-probe.yml` | 3.1 KB |
 | `.github/workflows/run-all-workflows.yml` | 17.7 KB |
 | `.github/workflows/scrape-agenda-items.yml` | 3.9 KB |
-| `.github/workflows/site-audit.yml` | 4.6 KB |
+| `.github/workflows/site-audit.yml` | 5.0 KB |
 | `.github/workflows/site-health.yml` | 1.5 KB |
 | `.github/workflows/source-liveness-weekly.yml` | 3.4 KB |
 | `.github/workflows/source-url-sweep.yml` | 2.4 KB |
 | `.github/workflows/source-watch.yml` | 3.5 KB |
 | `.github/workflows/sync-data-mtimes.yml` | 8.1 KB |
-| `.github/workflows/test-sentinel-normalization.yml` | 2.1 KB |
+| `.github/workflows/test-sentinel-normalization.yml` | 2.4 KB |
 | `.github/workflows/thiz-zones-watch.yml` | 1.2 KB |
 | `.github/workflows/triage-open-issues.yml` | 21.9 KB |
 | `.github/workflows/update-co-housing-costs.yml` | 7.8 KB |
