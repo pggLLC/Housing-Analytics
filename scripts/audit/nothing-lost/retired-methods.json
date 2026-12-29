@@ -137,11 +137,12 @@
       "methods_anchor": "#m-retired-concept-cost-2026-12",
       "status": "retired",
       "retired": "2026-12-29",
-      "pr": "HA (this PR); member Methods coho-backend",
+      "pr": "HA #3568; member Methods coho-backend #337",
       "rerun": "node test/lihtc-deal-predictor-backtest.test.js; mountain factor: leave-one-out of a mountain ratio over applications in the old factor counties.",
       "next_recheck": "2027-12-29",
-      "methods_text_approved": false,
-      "rechecks": []
+      "methods_text_approved": true,
+      "rechecks": [],
+      "methods_text_approved_on": "2026-12-29 (paul card, 'Approve as written')"
     }
   ]
 }
