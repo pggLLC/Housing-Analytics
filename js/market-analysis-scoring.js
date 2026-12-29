@@ -194,7 +194,7 @@
   // 3BR up to 5: Appendix A, p. 52) but sets no capture ceiling and no
   // penetration rate. The federal student rule (IRC 42(i)(3)(D)) is not in
   // the MIHTC law or plan, so all-student households are not left out.
-  var MIHTC_INCOME_FLOOR_PCT = 80;
+  var MIHTC_MIN_PCT = 80;
   var MIHTC_MAX_PCT = 120, MIHTC_MAX_PCT_RURAL_RESORT = 140;
   // PUMS bins run 0-120% of AMI plus one bin above 120%, so a cut above 120%
   // cannot be counted from the file.
@@ -289,8 +289,11 @@
    * @param {Array<string>} [bedrooms] - unit sizes offered ('0br'..'3br');
    *   default 1-3BR. Household sizes no offered unit fits are left out, as
    *   CHFA's guide says (no one-bedroom units: no one-person households).
-   *  - opts.program 'mihtc': middle-income credit homes. Households count
-   *    only from 80% of AMI up (the law's floor), all-student households are
+   *  - opts.program 'mihtc': middle-income credit homes. The law's 80% to
+   *    120% range limits the home's AMI level, not the household (paul,
+   *    29 Dec 2026, matching CHFA's plan, which lists 80% homes): a tier
+   *    under 80% is refused, a household counts from the rent floor up to
+   *    the tier's limit, all-student households are
    *    kept, a tier above 120% is refused unless every county in the area
    *    is a rural resort county, and such a tier is counted only to 120% and
    *    flagged (the PUMS bins stop there).
@@ -303,7 +306,6 @@
     var rule = opts.rule === BEDROOM_RULES.smallest ? BEDROOM_RULES.smallest : BEDROOM_RULES.shared;
     var acsIdx = opts.acsIdx || null;
     var mihtc = opts.program === 'mihtc';
-    var incomeFloor = mihtc ? MIHTC_INCOME_FLOOR_PCT : 0;
     var empty = function (reason) {
       return { value: null, byTier: {}, source: 'unavailable', tractsUsed: 0, tractsMissing: 0, reason: reason };
     };
@@ -312,7 +314,7 @@
     if (!bufTracts || !bufTracts.length) return empty('no tracts in the market area');
     tiers = (tiers || []).filter(function (t) { return t > 0; });
     if (!tiers.length) return empty('no AMI tier was given');
-    if (mihtc && tiers.some(function (t) { return t < MIHTC_INCOME_FLOOR_PCT || t > MIHTC_MAX_PCT_RURAL_RESORT; })) {
+    if (mihtc && tiers.some(function (t) { return t < MIHTC_MIN_PCT || t > MIHTC_MAX_PCT_RURAL_RESORT; })) {
       return empty('middle-income credit homes serve 80% to 120% of AMI (140% in rural resort counties)');
     }
     // Above 120% only in a rural resort county (C.R.S. 39-22-5402(9)): every
@@ -514,7 +516,7 @@
               var fits = false;
               for (var i = 0; i < tiers.length; i++) {
                 var t = tiers[i], part = floors[t][s][u];
-                if (part.floor != null && pct <= (mihtc ? Math.min(t, MIHTC_MAX_PCT) : t) && pct >= part.floor && pct >= incomeFloor) { perTier[t] += w * part.share; fits = true; }
+                if (part.floor != null && pct <= (mihtc ? Math.min(t, MIHTC_MAX_PCT) : t) && pct >= part.floor) { perTier[t] += w * part.share; fits = true; }
               }
               if (fits) {
                 anyTier += w * parts[u].share;
@@ -568,7 +570,8 @@
         sizeMatched: !!tilt,
         // Middle-income credit rules, when opts.program is 'mihtc'.
         program: mihtc ? 'mihtc' : 'lihtc',
-        incomeFloorPct: mihtc ? MIHTC_INCOME_FLOOR_PCT : null,
+        // The lowest AMI level a middle-income credit home may have; it limits the home, not the household.
+        levelMinPct: mihtc ? MIHTC_MIN_PCT : null,
         // Tiers above 120% counted only to 120% (PUMS bins stop there).
         tiersCappedAt120: tiers.filter(function (t) { return t > PUMS_TOP_BIN_PCT; }),
         // Qualified households left out because everyone in them attends college.

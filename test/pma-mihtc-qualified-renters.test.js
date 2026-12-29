@@ -2,7 +2,7 @@
 //
 // Renters who could rent a middle-income credit (MIHTC) home, counted with
 // chfaQualifiedRenters(..., { program: 'mihtc' }). The law reserves MIHTC
-// homes for households earning 80% to 120% of AMI, 140% in rural resort
+// homes at AMI levels from 80% to 120%, 140% in rural resort
 // counties (HB24-1316, C.R.S. 39-22-5402(9)); its rent cap is 30% of the
 // income limit at 1.5 people a bedroom (39-22-5402(14)), which is CHFA's
 // tier rent. CHFA's 2027 MIHTC Market Study Guide counts demand at 40% of
@@ -31,12 +31,13 @@ function test(name, fn) {
 const lim50 = { '1p': 50000, '2p': 55000, '3p': 60000, '4p': 65000, '5p': 70000, '6p': 75000, '7p': 80000, '8p': 85000 };
 const limits = { '08001': { regular_tiers: {
   '50': { income_limits: lim50, max_rents: { '1br': 1300, '2br': 1500, '3br': 1700 } },
+  '80': { income_limits: {}, max_rents: { '1br': 2080, '2br': 2400, '3br': 2720 } },
   '100': { income_limits: {}, max_rents: { '1br': 2600, '2br': 3000, '3br': 3400 } },
   '120': { income_limits: {}, max_rents: { '1br': 3120, '2br': 3600, '3br': 4080 } }
 } } };
 const bins = () => new Array(122).fill(0);
 const mix = [bins(), bins(), bins(), bins(), bins(), bins()];
-mix[2][77] = 100;   // 3p at 77.5%: over the 75% rent floor, under the law's 80% floor
+mix[2][77] = 100;   // 3p at 77.5%: over the 75% rent floor of a 100% home, and an 80% home's own band
 mix[2][90] = 100;   // 3p at 90.5%: a 100% home and a 120% home
 mix[2][110] = 100;  // 3p at 110.5%: a 120% home only
 mix[2][121] = 100;  // 3p above 120%: neither
@@ -45,24 +46,31 @@ const demand = { pumas: { P1: mix }, tracts: { '08001000100': ['P1', 0, 0, 100, 
 const tracts = [{ geoid: '08001000100', _bufferShare: 1 }];
 const br = ['2br'];
 
-test('the law\'s 80% floor: a household under 80% AMI does not count for a MIHTC home', () => {
+test('the 80% to 120% range limits the home, not the household (paul, 29 Dec 2026)', () => {
   const tax = S.chfaQualifiedRenters(demand, limits, tracts, [100], br);
   const mi = S.chfaQualifiedRenters(demand, limits, tracts, [100], br, { program: 'mihtc' });
-  // Without the floor the 77.5% household (51to80 tier, 100 renters) counts too.
+  // The 77.5% household is over a 100% home's 75% rent floor, so it counts for both.
   assert.strictEqual(Math.round(tax.value), 200);
-  assert.strictEqual(Math.round(mi.value), 100);
+  assert.strictEqual(Math.round(mi.value), 200);
   assert.strictEqual(mi.assumptions.program, 'mihtc');
-  assert.strictEqual(mi.assumptions.incomeFloorPct, 80);
+  assert.strictEqual(mi.assumptions.levelMinPct, 80);
   assert.strictEqual(tax.assumptions.program, 'lihtc');
-  assert.strictEqual(tax.assumptions.incomeFloorPct, null);
+  assert.strictEqual(tax.assumptions.levelMinPct, null);
+});
+
+test('an 80% home finds renters: from its 60% rent floor up to 80% of AMI', () => {
+  // 2BR 80% rent 2,400: 2,400*12/0.4 = 72,000 = 60% AMI. Only the 77.5% household fits.
+  const r = S.chfaQualifiedRenters(demand, limits, tracts, [80], br, { program: 'mihtc' });
+  assert.strictEqual(Math.round(r.value), 100);
 });
 
 test('100% and 120% homes: each tier its own band, a household in both counted once', () => {
   const r = S.chfaQualifiedRenters(demand, limits, tracts, [100, 120], br, { program: 'mihtc' });
-  // 81to100 tier: the 90.5% household (100). 100plus tier (200 renters) holds 110.5% and >120%: 110.5% qualifies, 100.
-  assert.strictEqual(Math.round(r.byTier[100]), 100);
+  // 100% home: the 77.5% and 90.5% households (200). 120% home (90% rent floor): 90.5% and 110.5% (200).
+  // Either: 77.5%, 90.5% once, 110.5% = 300; the >120% household fits neither.
+  assert.strictEqual(Math.round(r.byTier[100]), 200);
   assert.strictEqual(Math.round(r.byTier[120]), 200);
-  assert.strictEqual(Math.round(r.value), 200);
+  assert.strictEqual(Math.round(r.value), 300);
 });
 
 test('all-student households are kept for MIHTC, dropped for tax credit homes', () => {
@@ -70,7 +78,7 @@ test('all-student households are kept for MIHTC, dropped for tax credit homes', 
   const d = Object.assign({}, demand, { student_share: student });
   assert.strictEqual(Math.round(S.chfaQualifiedRenters(d, limits, tracts, [100], br).value), 100, 'tax credit: the 81to100 student cell drops, the 77.5% household stays');
   const mi = S.chfaQualifiedRenters(d, limits, tracts, [100], br, { program: 'mihtc' });
-  assert.strictEqual(Math.round(mi.value), 100);
+  assert.strictEqual(Math.round(mi.value), 200, 'MIHTC: the student cell stays, with the 77.5% household');
   assert.strictEqual(mi.assumptions.studentsRemoved, null);
 });
 
@@ -122,9 +130,10 @@ test('real data, Mesa County: middle-income renters for 100% and 120% homes are 
   const a = at([100]), b = at([120]), both = at([100, 120]);
   assert.ok(a.value > 0 && b.value > 0, 'both tiers have renters');
   assert.ok(both.value >= Math.max(a.value, b.value) && both.value <= a.value + b.value, 'either-tier count lies between the larger tier and the sum');
-  // Renters 81% and up in CHAS bound the count from above.
-  const chas81up = tr.reduce((s, t) => s + d.tracts[t.geoid][4] + d.tracts[t.geoid][5], 0);
-  assert.ok(both.value <= chas81up, 'no more than the CHAS renters over 80% AMI');
+  // A home's rent floor is over 50% of AMI at every level from 80% up, so renters 51% and up in CHAS bound the count.
+  const chas51up = tr.reduce((s, t) => s + d.tracts[t.geoid][3] + d.tracts[t.geoid][4] + d.tracts[t.geoid][5], 0);
+  assert.ok(both.value <= chas51up, 'no more than the CHAS renters over 50% AMI');
+  assert.ok(at([80]).value > 0, 'an 80% home has renters in Mesa County');
 });
 
 if (failures) { console.log('\n' + failures + ' failure(s)'); process.exit(1); }
