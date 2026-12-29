@@ -327,8 +327,18 @@
       steps.map(function (st) {
         return '<li class="' + (st.shared ? 'sg-shared' : 'sg-fork') + '"><span class="g-card-n" aria-hidden="true">' + esc(st.n) + '</span><strong>' + esc(st.name) + '</strong>' +
           (st.shared ? '<span class="sg-note">' + esc(firstSentence(st.text.split(';')[0])) + '</span>'
-            : '<ul>' + st.each.map(function (e, i) { return '<li class="sg-k-' + K[i] + '"><span class="visually-hidden">' + esc(kinds[i]) + ': </span>' + esc(e) + '</li>'; }).join('') + '</ul>') + '</li>';
+            : '<ul>' + sgJoin(st.each).map(function (g) {
+              // Kinds that use the same tool share one box, with a stripe for each kind (paul 29 Dec: "two rental market checks").
+              return '<li class="sg-k-n' + g.at.length + '" style="' + g.at.map(function (k, n) { return '--k' + n + ':var(--kc-' + K[k] + ')'; }).join(';') + '">' + esc(g.name) +
+                '<span class="sg-for">' + esc(g.at.map(function (k) { return kinds[k]; }).join(' and ')) + '</span></li>';
+            }).join('') + '</ul>') + '</li>';
       }).join('') + '</ol><figcaption>From the table below. Pick the kind on the step bar beside <strong>Building:</strong> from step 3 on.</figcaption></figure>';
+  }
+  // Neighbouring kinds that use the same tool: [{ name, at: [kind indexes] }].
+  function sgJoin(each) {
+    var out = [];
+    each.forEach(function (e, i) { var last = out[out.length - 1]; if (last && last.name === e) last.at.push(i); else out.push({ name: e, at: [i] }); });
+    return out;
   }
   // A how-to's steps as a path of numbered stops, from the bold first words of each step in its list.
   function sgPath(html) {
