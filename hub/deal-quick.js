@@ -213,9 +213,9 @@
   // and its QCT count. HUD's lists for a year apply to credit allocated in that year (91 FR 63573, section VII.A), so the
   // estimate reads the list for its credit year: data/dda-colorado-<year>.json and data/qct-colorado-<year>.json, kept by
   // the public site's HUD cache (scripts/hud/keep-year-copies.js). A credit year with no list of its own (later than
-  // HUD has published) reads the latest list and says to confirm the site on HUD's list for that year. Without year
-  // files it reads the file in effect, and a 2027 or later credit year takes the 2027 county DDAs from CHFA's 2027
-  // Common Application (Archuleta and Chaffee in, San Miguel out), as before.
+  // HUD has published) reads the latest list and says to confirm the site on HUD's list for that year. When the list
+  // it reads predates 2027 (no year files, or only the 2026 copy loaded), a 2027 or later credit year takes the 2027
+  // county DDAs from CHFA's 2027 Common Application (Archuleta and Chaffee in, San Miguel out), as before.
   function yearList(src, kind, cy) {
     var years = Object.keys(src).map(function (k) { var m = new RegExp('^' + kind + '(\\d{4})$').exec(k); return m && src[k] ? Number(m[1]) : null; })
       .filter(function (y) { return y; }).sort(function (a, b) { return a - b; });
@@ -225,7 +225,7 @@
   }
   function designations(src, fips, creditYear) {
     var cy = Number(creditYear) || 0;
-    var dda = yearList(src, 'dda', cy), qct = yearList(src, 'qct', cy), byYear = !!dda;
+    var dda = yearList(src, 'dda', cy), qct = yearList(src, 'qct', cy);
     dda = dda || src.dda; qct = qct || src.qct;
     var feats = (dda && dda.features || []).map(function (f) { return f.properties || {}; });
     var listYear = dda && dda.designationYear || null;
@@ -234,7 +234,9 @@
     var qcts = (qct && qct.features || []).filter(function (f) { return f.properties && fips && ('08' + f.properties.COUNTY) === fips; }).length;
     var qctYear = qct && qct.designationYear || listYear;
     var app = src.apptables && src.apptables.counties, zipYear = listYear, fromApp = false;
-    if (!byYear && cy >= 2027 && app && (!listYear || listYear < 2027)) {
+    // Whenever the list read predates 2027 (no year files, or the 2027 copy failed to load and 2026 did), a 2027 or
+    // later credit year takes the county DDAs from CHFA's 2027 table (Codex on HA #3549).
+    if (cy >= 2027 && app && (!listYear || listYear < 2027)) {
       var c = app[fips];
       county = c && c.chfa_dda ? { NAME: c.name + ' County', GEOID: fips } : null;
       listYear = 2027; fromApp = true;
