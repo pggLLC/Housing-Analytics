@@ -1,0 +1,83 @@
+name: Refresh cross-county places
+
+# data/hna/cross-county-places.json lists the Colorado towns that sit in more
+# than one county, with each county's share of the town's people, from the
+# Census ACS 5-year "county (or part)" table (scripts/hna/build_cross_county_places.py).
+# The Deal Calculator and market tools use it to warn when a town's AMI depends
+# on which side of a county line a site is. It had no workflow, so it sat at
+# ACS 2019-2023 while the rest of the site moved to 2020-2024.
+#
+# Runs on demand, and each 1 February (after the ACS 5-year release in
+# December or January). It opens a PR for review; nothing is pushed to main.
+
+on:
+  schedule:
+    - cron: '41 15 1 2 *'   # 1 Feb 15:41 UTC (08:41 MST)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write         # dispatch ci-checks.yml on the PR branch
+
+concurrency:
+  group: cross-county-places
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PR_BRANCH: chore/cross-county-places
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+
+      - name: Build the list from the Census API
+        id: build
+        env:
+          CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
+        run: |
+          if [ -z "$CENSUS_API_KEY" ]; then echo "::error::CENSUS_API_KEY is not set"; exit 1; fi
+          python3 scripts/hna/build_cross_county_places.py
+          python3 -c "import json;json.load(open('data/hna/cross-county-places.json'))"
+          if git diff --quiet -- data/hna/cross-county-places.json; then
+            echo "No change."
+          else
+            echo "HAS_CHANGES=1" >> "$GITHUB_ENV"
+            echo "vintage=$(python3 -c "import json;print(json.load(open('data/hna/cross-county-places.json'))['meta']['vintage'])")" >> "$GITHUB_OUTPUT"
+            echo "count=$(python3 -c "import json;print(json.load(open('data/hna/cross-county-places.json'))['meta']['count_cross_county'])")" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open PR
+        if: env.HAS_CHANGES == '1'
+        id: cpr
+        uses: peter-evans/create-pull-request@v8
+        with:
+          commit-message: "data(hna): cross-county places, ACS ${{ steps.build.outputs.vintage }} 5-year"
+          title: "data(hna): cross-county places, ACS ${{ steps.build.outputs.vintage }} 5-year"
+          branch: ${{ env.PR_BRANCH }}
+          add-paths: data/hna/cross-county-places.json
+          body: |
+            data/hna/cross-county-places.json rebuilt from the Census ACS
+            ${{ steps.build.outputs.vintage }} 5-year county (or part) table by
+            scripts/hna/build_cross_county_places.py: ${{ steps.build.outputs.count }}
+            towns in more than one county.
+
+            Figure change: the county shares shown for towns that cross a county
+            line move to the newer survey. Check two or three (Aurora, Erie,
+            Longmont) against data.census.gov before merging.
+          delete-branch: true
+
+      - name: Dispatch ci-checks on the PR branch
+        if: steps.cpr.outputs.pull-request-operation == 'created' || steps.cpr.outputs.pull-request-operation == 'updated'
+        uses: ./.github/actions/dispatch-ci-checks
+        with:
+          ref: ${{ env.PR_BRANCH }}
+          sha: ${{ steps.cpr.outputs.pull-request-head-sha }}
