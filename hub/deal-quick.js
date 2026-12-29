@@ -210,23 +210,42 @@
       byCost: !!(r.max_project_cost_pct && caps.length > 1 && tdc * r.max_project_cost_pct / 100 < (r.max_amount || p && p.maxPerProject)) };
   }
   // The county's place on HUD's lists for the credit year: a nonmetro county DDA, its Small Area DDA ZIP codes (metro),
-  // and its QCT count. HUD's 2027 lists apply to credit allocated after 31 Dec 2026, so a 2027 or later credit year reads
-  // the 2027 nonmetro county DDAs from CHFA's 2027 Common Application (Archuleta and Chaffee in, San Miguel out). The
-  // Small Area DDA ZIP list on file is HUD's 2026 list; for a later year the site must be confirmed on HUD's 2027 map.
+  // and its QCT count. HUD's lists for a year apply to credit allocated in that year (91 FR 63573, section VII.A), so the
+  // estimate reads the list for its credit year: data/dda-colorado-<year>.json and data/qct-colorado-<year>.json, kept by
+  // the public site's HUD cache (scripts/hud/keep-year-copies.js). A credit year with no list of its own (later than
+  // HUD has published) reads the latest list and says to confirm the site on HUD's list for that year. When the list
+  // it reads predates 2027 (no year files, or only the 2026 copy loaded), a 2027 or later credit year takes the 2027
+  // county DDAs from CHFA's 2027 Common Application (Archuleta and Chaffee in, San Miguel out), as before.
+  function yearList(src, kind, cy) {
+    var years = Object.keys(src).map(function (k) { var m = new RegExp('^' + kind + '(\\d{4})$').exec(k); return m && src[k] ? Number(m[1]) : null; })
+      .filter(function (y) { return y; }).sort(function (a, b) { return a - b; });
+    if (!years.length) return null;
+    // No copy for this year or earlier (say the 2026 copy failed and only 2027 loaded): read none, so the file in
+    // effect is used rather than a later year's list (Codex on HA #3549).
+    var pick = years.filter(function (y) { return !cy || y <= cy; }).pop();
+    return pick ? src[kind + pick] : null;
+  }
   function designations(src, fips, creditYear) {
-    var feats = (src.dda && src.dda.features || []).map(function (f) { return f.properties || {}; });
-    var listYear = src.dda && src.dda.designationYear || null;
+    var cy = Number(creditYear) || 0;
+    var dda = yearList(src, 'dda', cy), qct = yearList(src, 'qct', cy);
+    dda = dda || src.dda; qct = qct || src.qct;
+    var feats = (dda && dda.features || []).map(function (f) { return f.properties || {}; });
+    var listYear = dda && dda.designationYear || null;
     var county = feats.filter(function (p) { return p.DDA_KIND === 'county' && p.GEOID === fips; })[0] || null;
     var zips = feats.filter(function (p) { return p.DDA_KIND === 'zip' && p.ZCTA5; }).map(function (p) { return String(p.ZCTA5); });
-    var qcts = (src.qct && src.qct.features || []).filter(function (f) { return f.properties && fips && ('08' + f.properties.COUNTY) === fips; }).length;
-    var app = src.apptables && src.apptables.counties, cy = Number(creditYear) || 0, zipYear = listYear;
-    if (cy >= 2027 && app) {
+    var qcts = (qct && qct.features || []).filter(function (f) { return f.properties && fips && ('08' + f.properties.COUNTY) === fips; }).length;
+    var qctYear = qct && qct.designationYear || listYear;
+    var app = src.apptables && src.apptables.counties, zipYear = listYear, fromApp = false;
+    // Whenever the list read predates 2027 (no year files, or the 2027 copy failed to load and 2026 did), a 2027 or
+    // later credit year takes the county DDAs from CHFA's 2027 table (Codex on HA #3549).
+    if (cy >= 2027 && app && (!listYear || listYear < 2027)) {
       var c = app[fips];
       county = c && c.chfa_dda ? { NAME: c.name + ' County', GEOID: fips } : null;
-      listYear = 2027;
+      listYear = 2027; fromApp = true;
     }
-    return { year: listYear, zipYear: zipYear, zipStale: !!(cy && zipYear && cy > zipYear), county: county, zips: zips, qcts: qcts,
-      countySource: cy >= 2027 && app ? 'CHFA 2027 Common Application county table' : 'HUD ' + (zipYear || '') + ' DDA file' };
+    return { year: listYear, zipYear: zipYear, qctYear: qctYear, zipStale: !!(cy && zipYear && cy > zipYear), qctStale: !!(cy && qctYear && cy > qctYear),
+      county: county, zips: zips, qcts: qcts,
+      countySource: fromApp ? 'CHFA 2027 Common Application county table' : 'HUD ' + (listYear || '') + ' DDA file' };
   }
   // The designation and evidence sent to the engine, or none with the reason.
   function boostFor(q, src) {
@@ -240,7 +259,7 @@
       return d.zips.indexOf(z) !== -1 ? { designation: 'sadda', evidence: 'HUD ' + zy + ' Small Area DDA list: ZIP ' + z + (d.zipStale ? '; confirm on HUD’s ' + (q.year || START.year) + ' list' : '') }
         : { designation: 'none', note: z ? 'ZIP ' + z + ' is not on HUD’s ' + zy + ' Small Area DDA list' + (d.zipStale ? '; check HUD’s ' + (q.year || START.year) + ' list.' : '.') : 'Enter the site’s ZIP code.' };
     }
-    if (pick === 'qct') return { designation: 'qct', evidence: 'Site in a HUD ' + (Number(q.year || START.year) >= 2027 ? q.year || START.year : year) + ' Qualified Census Tract (checked on HUD’s map)' };
+    if (pick === 'qct') return { designation: 'qct', evidence: 'Site in a HUD ' + (d.qctStale ? (q.year || START.year) : d.qctYear || year) + ' Qualified Census Tract (checked on HUD’s map)' };
     if (pick === 'chfa') return { designation: 'chfa', evidence: 'CHFA basis boost letter (assumed for screening)', pct: q.chfaPct };
     return { designation: 'none' };
   }
@@ -282,7 +301,11 @@
 
   var FILES = { chfa: 'data/chfa-income-rent-limits-2026.json', hud: 'data/hud-fmr-income-limits.json', equity: 'data/market/novogradac-equity-pricing.json',
     rules: 'data/policy/lihtc-underwriting-rules.json', fred: 'data/fred-data.json', assumptions: 'data/policy/lihtc-assumptions.json',
-    dda: 'data/dda-colorado.json', qct: 'data/qct-colorado.json', apptables: 'data/policy/chfa-common-app-tables.json', soft: 'data/policy/soft-funding-status.json',
+    dda: 'data/dda-colorado.json', qct: 'data/qct-colorado.json',
+    // HUD's lists by designation year (scripts/hud/keep-year-copies.js), read for the credit year. Optional: a pin
+    // without them reads the file in effect.
+    dda2026: 'data/dda-colorado-2026.json', dda2027: 'data/dda-colorado-2027.json', qct2026: 'data/qct-colorado-2026.json', qct2027: 'data/qct-colorado-2027.json',
+    apptables: 'data/policy/chfa-common-app-tables.json', soft: 'data/policy/soft-funding-status.json',
     demand: 'data/market/chfa_renter_demand_co.json',
     // Whether the town or county is a Prop 123 eligible jurisdiction (QAP 3.B.9 pilot): DOLA's commitment lists as the live
     // site keeps them, matched to a place by the site's own name rule (LocalIncentivesData.resolveFilingName).
@@ -301,7 +324,8 @@
     if (asked) return;
     asked = true;
     var keys = Object.keys(FILES);
-    Promise.all(keys.map(function (k) { return fetch(VENDOR + FILES[k]).then(function (r) { if (!r.ok) throw new Error(FILES[k] + ' ' + r.status); return r.json(); }); }))
+    var OPTIONAL = /^(dda|qct)\d{4}$/;
+    Promise.all(keys.map(function (k) { return fetch(VENDOR + FILES[k]).then(function (r) { if (!r.ok) { if (OPTIONAL.test(k)) return null; throw new Error(FILES[k] + ' ' + r.status); } return r.json(); }); }))
       .then(function (r) { data = {}; keys.forEach(function (k, i) { data[k] = r[i]; }); Shell.render(); })
       .catch(function (e) { failed = e.message; Shell.render(); });
   }
@@ -1441,7 +1465,7 @@
         nx += saveBlock();
         return out.indexOf(NEXT_SLOT) > -1 ? out.replace(NEXT_SLOT, nx) : nx + out;
       })() + '</div></div>' +
-      '<p class="note">Every assumption is listed under Assumptions used. Boost designations are HUD’s ' + esc(String(designations(data, q.county).year || '')) + ' lists.</p></section>';
+      '<p class="note">Every assumption is listed under Assumptions used. Boost designations are HUD’s ' + esc(String(designations(data, q.county, q.year || START.year).year || '')) + ' lists.</p></section>';
   }
 
   document.addEventListener('submit', function (ev) {

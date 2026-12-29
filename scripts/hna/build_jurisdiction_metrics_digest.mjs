@@ -133,8 +133,10 @@ const OWNERSHIP_AFFORDABILITY_ASSUMPTIONS = {
   rateAnnual: OwnershipFinance.MORTGAGE_RATE.rateAnnual,
   termYears: 30,
   downPaymentPct: 0.10,
-  propertyTaxPctAnnual: 0.0065,
-  insurancePctAnnual: 0.0035,
+  // Colorado's measured owner costs (data/hna/county-owner-costs.json state row); a jurisdiction gets its
+  // county's own rates through ownerCostAssumptions().
+  propertyTaxPctAnnual: OwnershipFinance.ownerCostsFor('08').propertyTaxRate,
+  insurancePctAnnual: OwnershipFinance.ownerCostsFor('08').insuranceRate,
   pmiPctAnnual: 0.005,
   paymentToIncome: 0.30,
 };
@@ -709,11 +711,18 @@ function amiGapForEntry(entry, amiGapSources) {
   return amiGapSources.place[String(entry.geoid)] || null;
 }
 
+function ownerCostAssumptions(entry) {
+  const fips = entry.type === 'county' ? entry.geoid : countyFipsForEntry(entry);
+  const c = fips ? OwnershipFinance.ownerCostsFor(fips) : null;
+  return c ? { ...OWNERSHIP_AFFORDABILITY_ASSUMPTIONS, propertyTaxPctAnnual: c.propertyTaxRate, insurancePctAnnual: c.insuranceRate }
+    : OWNERSHIP_AFFORDABILITY_ASSUMPTIONS;
+}
+
 function ownershipStockAffordabilityMetrics(entry, acs, amiGap) {
   const ami4Person = numberOrNull(amiGap?.ami_4person);
   const denominator = numberOrNull(acs?.B25075_001E);
   const metric = (amiPct) => acsRegionalMetric(
-    ownershipStockAffordablePct(acs, maxAffordableOwnershipPrice(ami4Person, amiPct)),
+    ownershipStockAffordablePct(acs, maxAffordableOwnershipPrice(ami4Person, amiPct, ownerCostAssumptions(entry))),
     entry,
     'acs-b25075',
     'owner_occupied_housing_units',

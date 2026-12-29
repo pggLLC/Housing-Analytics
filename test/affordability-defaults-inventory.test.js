@@ -17,11 +17,12 @@
  *                  finance, hna-ownership-need)  20 (rent-vs-buy — a WHOLE
  *                  NUMBER percentage, divided by 100 at its use site, so it is
  *                  not comparable to the others by inspection)
- *   property tax   0.006 (financial-constants)  0.0065 (everywhere else)
+ *   property tax   0.006 (financial-constants)  0.00482, Colorado's measured
+ *                  rate, or the county's own (everywhere else)
  *   insurance      $2,400 FLAT ANNUAL DOLLARS (financial-constants) against
- *                  0.0035 AS A RATE OF VALUE (everywhere else). These are not
+ *                  0.00683 AS A RATE OF VALUE (everywhere else). These are not
  *                  the same kind of quantity. On a $250,000 home the flat
- *                  figure is roughly 2.7x the rate-based one; near $686,000
+ *                  figure is roughly 1.4x the rate-based one; near $351,000
  *                  they cross. Any surface mixing them produces a monthly
  *                  payment that is wrong in a direction depending on price.
  *
@@ -70,13 +71,15 @@ const KNOWN = {
   'js/config/financial-constants.js:insuranceAnnual': 2400,
   'js/config/financial-constants.js:mortgageRate': 0.07,
   'js/hna/hna-utils.js:downPaymentPct': 0.10,
-  'js/hna/hna-utils.js:propertyTaxPctAnnual': 0.0065,
+  // Colorado's measured owner costs since 29 Dec 2026 (data/hna/county-owner-costs.json state row;
+  // test/owner-costs.test.js pins them to it). They replaced the flat 0.0065 tax and 0.0035 insurance.
+  'js/hna/hna-utils.js:propertyTaxPctAnnual': 0.00482,
   'js/hna/ownership-finance.js:downPaymentRate': 0.10,
-  'js/hna/ownership-finance.js:propertyTaxRate': 0.0065,
-  'js/hna/ownership-finance.js:insuranceRate': 0.0035,
+  'js/hna/ownership-finance.js:propertyTaxRate': 0.00482,
+  'js/hna/ownership-finance.js:insuranceRate': 0.00683,
   'js/hna/hna-ownership-need.js:downPaymentRate': 0.10,
-  'js/hna/hna-ownership-need.js:propertyTaxRate': 0.0065,
-  'js/hna/hna-ownership-need.js:insuranceRate': 0.0035,
+  'js/hna/hna-ownership-need.js:propertyTaxRate': 0.00482,
+  'js/hna/hna-ownership-need.js:insuranceRate': 0.00683,
   // The for-sale market study page is member code since 8 Dec 2026; its default is pinned only where the file is here.
   'js/project-market-study/market-study-page.js:insuranceRate': 0.0035,
   'js/rent-vs-buy-breakeven.js:downPaymentPct': 20,
