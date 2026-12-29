@@ -249,6 +249,8 @@ test:recommendation-transit-zone
 test:transit-zone-absence
 test:messaging-need-not-erased
 test:chfa-award-history-scope
+test:hud-year-copies
+test:allocations-next-year
 
 [part-5]
 test:ui-audit-clean

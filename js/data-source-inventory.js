@@ -1294,7 +1294,7 @@
       maxAgeDays: 30,
       geoUnit: 'N/A',
       coverage: 'All data files',
-      features: 2027,
+      features: 2031,
       description: 'Auto-generated manifest listing all data files with feature counts and timestamps.',
       tags: ['manifest', 'system', 'metadata'],
       apiEndpoint: null
@@ -1880,7 +1880,7 @@
       provider: 'Novogradac (federal LIHTC information by state)',
       url: 'https://www.novoco.com/resource-centers/affordable-housing-tax-credits/2026-federal-lihtc-information-by-state',
       localFile: 'data/allocations.json',
-      lastUpdated: '2026-10-20',
+      lastUpdated: '2026-12-29',
       maintenance: 'curated',
       maintenanceNote: 'Compiled by hand from Novogradac’s 2026 state-by-state LIHTC figures; no workflow refreshes it. The source notes that some states were estimated pending official confirmation. The allocations page draws the 2026 rows from js/state-allocations-2026.js, which holds the same figures as this file.',
       updateFrequency: 'Once per allocation year, by hand',

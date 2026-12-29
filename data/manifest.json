@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-29T04:20:03.941503Z",
+  "generated": "2026-12-29T05:39:23.105736Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 1030441
+      "bytes": 1032565
     },
     "data/_qa-status.json": {
       "featureCount": 0,
@@ -129,7 +129,7 @@
     "data/allocations.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 15979
+      "bytes": 16706
     },
     "data/amenities/grocery_co.geojson": {
       "featureCount": 2440,
@@ -375,6 +375,16 @@
       "featureCount": 64,
       "placeholder": false,
       "bytes": 228641
+    },
+    "data/dda-colorado-2026.json": {
+      "featureCount": 44,
+      "placeholder": false,
+      "bytes": 709323
+    },
+    "data/dda-colorado-2027.json": {
+      "featureCount": 42,
+      "placeholder": false,
+      "bytes": 716915
     },
     "data/dda-colorado.json": {
       "featureCount": 44,
@@ -1649,7 +1659,7 @@
     "data/hna/forecast-error.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 2679
+      "bytes": 4745
     },
     "data/hna/geo-config.json": {
       "featureCount": 64,
@@ -9969,12 +9979,12 @@
     "data/policy/tariffs-construction-costs.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 33025
+      "bytes": 33248
     },
     "data/policy/tariffs-cost-note.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 2031
+      "bytes": 2022
     },
     "data/policy/tax-credit-legislation.json": {
       "featureCount": 0,
@@ -10024,7 +10034,7 @@
     "data/policy_briefs_curated.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 469069
+      "bytes": 469783
     },
     "data/polymarket-curated.json": {
       "featureCount": 0,
@@ -10070,6 +10080,16 @@
       "featureCount": 0,
       "placeholder": false,
       "bytes": 2336
+    },
+    "data/qct-colorado-2026.json": {
+      "featureCount": 224,
+      "placeholder": false,
+      "bytes": 446715
+    },
+    "data/qct-colorado-2027.json": {
+      "featureCount": 217,
+      "placeholder": false,
+      "bytes": 401282
     },
     "data/qct-colorado.json": {
       "featureCount": 224,

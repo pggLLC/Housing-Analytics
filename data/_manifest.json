@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generated_at": "2026-12-29T04:19:59.928Z",
+    "generated_at": "2026-12-29T05:39:19.358Z",
     "root": "data/",
-    "file_count": 2041,
-    "total_size_bytes": 253156770,
+    "file_count": 2045,
+    "total_size_bytes": 255434726,
     "kinds": {
-      "json": 1992,
+      "json": 1996,
       "geojson": 35,
       "csv": 14
     }
@@ -505,8 +505,8 @@
     {
       "path": "allocations.json",
       "kind": "json",
-      "size_bytes": 15979,
-      "mtime": "2026-10-20T14:15:42.005Z",
+      "size_bytes": 16706,
+      "mtime": "2026-12-29T05:38:25.145Z",
       "shape": "object",
       "keys": [
         "year",
@@ -515,9 +515,10 @@
         "avgPerCapita",
         "lastUpdated",
         "source",
-        "states"
+        "states",
+        "next"
       ],
-      "key_count": 7,
+      "key_count": 8,
       "primary_array_key": null,
       "primary_array_length": null,
       "primary_array_first_keys": null
@@ -723,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-29T04:19:54.629Z",
+      "mtime": "2026-12-29T05:39:15.363Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -1643,6 +1644,54 @@
         "4",
         "5",
         "6"
+      ]
+    },
+    {
+      "path": "dda-colorado-2026.json",
+      "kind": "json",
+      "size_bytes": 709323,
+      "mtime": "2026-12-29T05:38:25.200Z",
+      "shape": "object",
+      "keys": [
+        "type",
+        "features",
+        "fetchedAt",
+        "designationYear",
+        "source",
+        "normalizedAt"
+      ],
+      "key_count": 6,
+      "primary_array_key": "features",
+      "primary_array_length": 44,
+      "primary_array_first_keys": [
+        "type",
+        "id",
+        "geometry",
+        "properties"
+      ]
+    },
+    {
+      "path": "dda-colorado-2027.json",
+      "kind": "json",
+      "size_bytes": 716915,
+      "mtime": "2026-12-29T05:38:25.201Z",
+      "shape": "object",
+      "keys": [
+        "type",
+        "features",
+        "fetchedAt",
+        "designationYear",
+        "source",
+        "normalizedAt"
+      ],
+      "key_count": 6,
+      "primary_array_key": "features",
+      "primary_array_length": 42,
+      "primary_array_first_keys": [
+        "type",
+        "id",
+        "geometry",
+        "properties"
       ]
     },
     {
@@ -8647,8 +8696,8 @@
     {
       "path": "hna/forecast-error.json",
       "kind": "json",
-      "size_bytes": 2679,
-      "mtime": "2026-11-12T12:38:46.818Z",
+      "size_bytes": 4745,
+      "mtime": "2026-12-29T05:38:25.243Z",
       "shape": "object",
       "keys": [
         "about",
@@ -8659,9 +8708,10 @@
         "sizeClasses",
         "yearsOut",
         "errorPct",
-        "forecasts"
+        "forecasts",
+        "statewideGrowth10"
       ],
-      "key_count": 9,
+      "key_count": 10,
       "primary_array_key": "yearsOut",
       "primary_array_length": 20,
       "primary_array_first_keys": null
@@ -39892,7 +39942,7 @@
       "path": "paper/figures.json",
       "kind": "json",
       "size_bytes": 16275,
-      "mtime": "2026-12-29T04:19:57.259Z",
+      "mtime": "2026-12-29T05:39:17.310Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39916,7 +39966,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-29T04:19:56.693Z",
+      "mtime": "2026-12-29T05:39:16.863Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
@@ -43226,8 +43276,8 @@
     {
       "path": "policy/tariffs-construction-costs.json",
       "kind": "json",
-      "size_bytes": 33025,
-      "mtime": "2026-11-17T14:38:40.217Z",
+      "size_bytes": 33248,
+      "mtime": "2026-12-29T05:38:25.768Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -43254,8 +43304,8 @@
     {
       "path": "policy/tariffs-cost-note.json",
       "kind": "json",
-      "size_bytes": 2031,
-      "mtime": "2026-11-17T14:38:40.217Z",
+      "size_bytes": 2022,
+      "mtime": "2026-12-29T05:38:25.768Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -43502,8 +43552,8 @@
     {
       "path": "policy_briefs_curated.json",
       "kind": "json",
-      "size_bytes": 469069,
-      "mtime": "2026-12-28T02:10:18.656Z",
+      "size_bytes": 469783,
+      "mtime": "2026-12-29T05:38:25.778Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -43723,6 +43773,52 @@
         "vintage",
         "type",
         "notes"
+      ]
+    },
+    {
+      "path": "qct-colorado-2026.json",
+      "kind": "json",
+      "size_bytes": 446715,
+      "mtime": "2026-12-29T05:38:25.782Z",
+      "shape": "object",
+      "keys": [
+        "type",
+        "features",
+        "fetchedAt",
+        "source",
+        "designationYear"
+      ],
+      "key_count": 5,
+      "primary_array_key": "features",
+      "primary_array_length": 224,
+      "primary_array_first_keys": [
+        "type",
+        "id",
+        "geometry",
+        "properties"
+      ]
+    },
+    {
+      "path": "qct-colorado-2027.json",
+      "kind": "json",
+      "size_bytes": 401282,
+      "mtime": "2026-12-29T05:38:25.782Z",
+      "shape": "object",
+      "keys": [
+        "type",
+        "features",
+        "fetchedAt",
+        "designationYear",
+        "source"
+      ],
+      "key_count": 5,
+      "primary_array_key": "features",
+      "primary_array_length": 217,
+      "primary_array_first_keys": [
+        "type",
+        "id",
+        "geometry",
+        "properties"
       ]
     },
     {
