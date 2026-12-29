@@ -33,36 +33,59 @@
   var APPR = { id: 'appr', help: 'From a certified appraisal. Shown beside the market value from sales; it does not change what the deal can pay.', label: 'Appraised value, if you have one', step: '50000', ex: '1100000', money: true };
   // The deal's own figures, and the appraisal, are kept out of the page address so a copied link cannot show a
   // seller what the deal can pay. They stay in this tab's sessionStorage, so Back and reload still work. The
-  // address keeps the site, the asking price (the seller already knows it) and the sales.
-  var PRIVATE = ['tdc', 'eq', 'soft', 'def', 'off', 'rem', 'disc', 'appr'], STORE = 'coho-lab-land-value-private';
-  // A copy in memory as well (Codex on HA #3545): where the browser refuses sessionStorage, moving to another view
-  // and back on the same page still finds the figures. kept says whether they also outlast a reload.
+  // address keeps the site, the asking price (the seller already knows it), the sales, and pv: an opaque id that
+  // names this entry's figures in the tab (Codex on HA #3545: two deals opened in one tab each keep their own, so
+  // Back to the first does not bring up the second's figures). In another browser the id finds nothing.
+  var PRIVATE = ['tdc', 'eq', 'soft', 'def', 'off', 'rem', 'disc', 'appr'], STORE = 'coho-lab-land-value-private', KEEP = 30;
+  // A copy in memory as well: where the browser refuses sessionStorage, moving to another view and back on the same
+  // page still finds the figures. kept says whether the last save also outlasts a reload; after a refused save the
+  // stored copy is older than memory's, so memory wins.
   var memPrivate = {}, kept = true;
   function store() { try { return global.sessionStorage || null; } catch (e) { return null; } }
-  function readPrivate() {
-    // After a refused write the stored copy is older than the one in memory (Codex on HA #3545), so memory wins.
-    if (!kept) return memPrivate;
-    var s = store();
-    try { var o = s ? JSON.parse(s.getItem(STORE) || 'null') : null; if (o && typeof o === 'object') return o; } catch (e) { /* fall back to memory */ }
-    return memPrivate;
+  function storedMap(s) { try { var o = s ? JSON.parse(s.getItem(STORE) || 'null') : null; return o && typeof o === 'object' && o.ids && typeof o.ids === 'object' ? o : { ids: {}, order: [] }; } catch (e) { return { ids: {}, order: [] }; } }
+  function newId() { return Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); }
+  function readPrivate(id) {
+    if (!id) return {};
+    if (!kept) return memPrivate[id] || {};
+    var o = storedMap(store()).ids[id];
+    return o && typeof o === 'object' ? o : memPrivate[id] || {};
   }
-  function savePrivate(p) {
+  function savePrivate(p, id) {
+    if (!id) return;
     var s = store(), o = {};
     PRIVATE.forEach(function (k) { if (p.has(k) && p.get(k) !== '') o[k] = p.get(k); });
-    memPrivate = o; kept = false;
-    if (s) try { s.setItem(STORE, JSON.stringify(o)); kept = true; } catch (e) { try { s.removeItem(STORE); } catch (e2) { /* refused: memory only, until the page is left */ } }
+    memPrivate[id] = o; kept = false;
+    if (!s) return;
+    try {
+      var m = storedMap(s);
+      m.ids[id] = o; m.order = (m.order || []).filter(function (x) { return x !== id; }).concat(id);
+      while (m.order.length > KEEP) delete m.ids[m.order.shift()];
+      s.setItem(STORE, JSON.stringify(m)); kept = true;
+    } catch (e) { try { s.removeItem(STORE); } catch (e2) { /* refused: memory only, until the page is left */ } }
   }
+  function hasPrivate(p) { return PRIVATE.some(function (k) { return p.has(k) && p.get(k) !== ''; }); }
+  // The id of the entry on screen, read from the address.
+  function currentId() { try { var h = String((global.location && global.location.hash) || ''), i = h.indexOf('?'); return i > -1 ? new URLSearchParams(h.slice(i + 1)).get('pv') || '' : ''; } catch (e) { return ''; } }
   // The address part of a full set of inputs: everything but the private figures.
   function publicPart(p) { var q = new URLSearchParams(String(p)); PRIVATE.forEach(function (k) { q.delete(k); }); return q; }
-  // The inputs to draw: the link's own, plus the private figures kept in this tab. A link that still carries
-  // private figures (made before they left the address) has them moved into the tab and taken out of the address.
+  // Saves the form's private figures under this entry's id (a new one the first time there are any) and returns
+  // the address to write.
+  function keepPrivate(p) {
+    var id = p.get('pv') || currentId() || (hasPrivate(p) ? newId() : '');
+    if (id) { p.set('pv', id); savePrivate(p, id); }
+    var pub = publicPart(p);
+    return '#/opportunity/land-value' + (String(pub) ? '?' + pub : '');
+  }
+  // The inputs to draw: the link's own, plus the private figures this tab keeps under the link's id. A link that
+  // still carries private figures (made before they left the address, or sent by Financials) has them moved into
+  // the tab under a new id and taken out of the address.
   function withPrivate(p) {
-    var full = new URLSearchParams(String(p)), had = PRIVATE.some(function (k) { return p.has(k); });
-    if (had) {
-      savePrivate(p);
-      try { if (global.history && global.history.replaceState) global.history.replaceState(null, '', '#/opportunity/land-value' + (String(publicPart(p)) ? '?' + publicPart(p) : '')); } catch (e) { /* no history: leave the address */ }
+    var full = new URLSearchParams(String(p));
+    if (PRIVATE.some(function (k) { return p.has(k); })) {
+      var id = newId(); full.set('pv', id); savePrivate(full, id);
+      try { if (global.history && global.history.replaceState) global.history.replaceState(null, '', '#/opportunity/land-value?' + publicPart(full)); } catch (e) { /* no history: leave the address */ }
     } else {
-      var o = readPrivate();
+      var o = readPrivate(p.get('pv'));
       PRIVATE.forEach(function (k) { if (o[k] != null && o[k] !== '') full.set(k, o[k]); });
     }
     return full;
@@ -562,9 +585,8 @@
   // the cursor stays where the reader put it: a full redraw sent it back to the field just edited, and typing
   // meant for the next field landed there.
   function update(form) {
-    var p = formParams(form), pub = publicPart(p);
-    savePrivate(p);
-    history.replaceState(null, '', '#/opportunity/land-value' + (String(pub) ? '?' + pub : ''));
+    var p = formParams(form);
+    history.replaceState(null, '', keepPrivate(p));
     var out = document.querySelector('.lv-out');
     if (out && global.LandValueTool) out.innerHTML = results(p);
     var box = document.querySelector('.lv-auto');
@@ -593,9 +615,8 @@
     var b = ev.target.closest && ev.target.closest('[data-lv-find]');
     var form = b && b.closest('[data-lv-form]');
     if (!form) return;
-    var p = formParams(form), pub = publicPart(p);
-    savePrivate(p);
-    history.replaceState(null, '', '#/opportunity/land-value' + (String(pub) ? '?' + pub : ''));
+    var p = formParams(form);
+    history.replaceState(null, '', keepPrivate(p));
     findSales(p);
   });
   document.addEventListener('click', function (ev) {
@@ -618,5 +639,5 @@
     if (first) first.focus();
   });
 
-  global.LabLandValue = { view: view, _reset: function () { memPrivate = {}; kept = true; }, PRIVATE: PRIVATE, publicPart: publicPart, withPrivate: withPrivate, stateFrom: stateFrom, result: result, dealFigures: dealFigures, savedDeals: savedDeals, foundComps: foundComps, results: results, ASSESSOR: ASSESSOR, rowCount: rowCount, autoPanel: autoPanel, findSales: findSales, findStatus: findStatus, countyOf: countyOf, PRICED: PRICED, _auto: function () { return auto; } };
+  global.LabLandValue = { view: view, _reset: function () { memPrivate = {}; kept = true; }, keepPrivate: keepPrivate, PRIVATE: PRIVATE, publicPart: publicPart, withPrivate: withPrivate, stateFrom: stateFrom, result: result, dealFigures: dealFigures, savedDeals: savedDeals, foundComps: foundComps, results: results, ASSESSOR: ASSESSOR, rowCount: rowCount, autoPanel: autoPanel, findSales: findSales, findStatus: findStatus, countyOf: countyOf, PRICED: PRICED, _auto: function () { return auto; } };
 })(window);
