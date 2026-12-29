@@ -78,8 +78,9 @@
       ],
       "next_recheck": "2027-12-29",
       "methods_anchor": "#m-retired-prop123-proxy-2026-12",
-      "methods_text_approved": false,
-      "rechecks": []
+      "methods_text_approved": true,
+      "rechecks": [],
+      "methods_text_approved_on": "2026-12-29 (paul card, 'Approve as written')"
     }
   ]
 }
