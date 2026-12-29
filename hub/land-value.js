@@ -39,14 +39,15 @@
   var PRIVATE = ['tdc', 'eq', 'soft', 'def', 'off', 'rem', 'disc', 'appr'], STORE = 'coho-lab-land-value-private', KEEP = 30;
   // A copy in memory as well: where the browser refuses sessionStorage, moving to another view and back on the same
   // page still finds the figures. kept says whether the last save also outlasts a reload; after a refused save the
-  // stored copy is older than memory's, so memory wins.
-  var memPrivate = {}, kept = true;
+  // entry is marked in failed: its stored copy (if any) is older than memory's, so memory wins for that entry only.
+  var memPrivate = {}, failed = {}, kept = true;
   function store() { try { return global.sessionStorage || null; } catch (e) { return null; } }
   function storedMap(s) { try { var o = s ? JSON.parse(s.getItem(STORE) || 'null') : null; return o && typeof o === 'object' && o.ids && typeof o.ids === 'object' ? o : { ids: {}, order: [] }; } catch (e) { return { ids: {}, order: [] }; } }
   function newId() { return Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); }
   function readPrivate(id) {
     if (!id) return {};
-    if (!kept) return memPrivate[id] || {};
+    // An entry whose last save was refused: the stored copy (if any) is older than memory's.
+    if (failed[id]) return memPrivate[id] || {};
     var o = storedMap(store()).ids[id];
     return o && typeof o === 'object' ? o : memPrivate[id] || {};
   }
@@ -54,14 +55,23 @@
     if (!id) return;
     var s = store(), o = {};
     PRIVATE.forEach(function (k) { if (p.has(k) && p.get(k) !== '') o[k] = p.get(k); });
-    memPrivate[id] = o; kept = false;
+    memPrivate[id] = o; kept = false; failed[id] = true;
     if (!s) return;
+    // A refused save marks only this entry as memory-only (Codex on HA #3545): the other entries' stored copies
+    // stay, so Back to an earlier deal still finds its figures.
     try {
       var m = storedMap(s);
       m.ids[id] = o; m.order = (m.order || []).filter(function (x) { return x !== id; }).concat(id);
       while (m.order.length > KEEP) delete m.ids[m.order.shift()];
-      s.setItem(STORE, JSON.stringify(m)); kept = true;
-    } catch (e) { try { s.removeItem(STORE); } catch (e2) { /* refused: memory only, until the page is left */ } }
+      s.setItem(STORE, JSON.stringify(m)); kept = true; delete failed[id];
+    } catch (e) {
+      // Refused: this entry lives in memory only, until the page is left. Drop its older stored copy if storage
+      // allows (a smaller write), so a reload never brings back figures older than what was typed.
+      try {
+        var m2 = storedMap(s);
+        if (m2.ids[id]) { delete m2.ids[id]; m2.order = (m2.order || []).filter(function (x) { return x !== id; }); s.setItem(STORE, JSON.stringify(m2)); }
+      } catch (e2) { /* storage refuses even that: memory still wins on this page */ }
+    }
   }
   function hasPrivate(p) { return PRIVATE.some(function (k) { return p.has(k) && p.get(k) !== ''; }); }
   // The id of the entry on screen, read from the address.
@@ -639,5 +649,5 @@
     if (first) first.focus();
   });
 
-  global.LabLandValue = { view: view, _reset: function () { memPrivate = {}; kept = true; }, keepPrivate: keepPrivate, PRIVATE: PRIVATE, publicPart: publicPart, withPrivate: withPrivate, stateFrom: stateFrom, result: result, dealFigures: dealFigures, savedDeals: savedDeals, foundComps: foundComps, results: results, ASSESSOR: ASSESSOR, rowCount: rowCount, autoPanel: autoPanel, findSales: findSales, findStatus: findStatus, countyOf: countyOf, PRICED: PRICED, _auto: function () { return auto; } };
+  global.LabLandValue = { view: view, _reset: function () { memPrivate = {}; failed = {}; kept = true; }, keepPrivate: keepPrivate, PRIVATE: PRIVATE, publicPart: publicPart, withPrivate: withPrivate, stateFrom: stateFrom, result: result, dealFigures: dealFigures, savedDeals: savedDeals, foundComps: foundComps, results: results, ASSESSOR: ASSESSOR, rowCount: rowCount, autoPanel: autoPanel, findSales: findSales, findStatus: findStatus, countyOf: countyOf, PRICED: PRICED, _auto: function () { return auto; } };
 })(window);
