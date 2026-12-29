@@ -575,6 +575,7 @@
     "test:recommendation-burden-vintages": "node test/recommendation-burden-vintages.test.js",
     "test:recommendation-transit-zone": "node test/recommendation-transit-zone.test.mjs",
     "test:pmi-gate": "node test/pmi-gate-is-one-rule.test.mjs",
+    "test:owner-costs": "node test/owner-costs.test.js",
     "test:basemap-contract": "node test/basemap-honours-tilelayer-contract.test.js",
     "test:a11y-audit-guard": "node test/a11y-audit-never-silently-skips.test.mjs && node test/aria-list-ownership.test.js",
     "test:audit-budgets": "node test/audit-budgets.test.mjs",

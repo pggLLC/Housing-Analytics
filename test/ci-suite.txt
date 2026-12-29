@@ -536,6 +536,7 @@ test:forsale-jurisdiction
 test:recommendation
 test:recommendation-burden-vintages
 test:pmi-gate
+test:owner-costs
 test:paper-author
 test:keyless-census
 test:decision-tiles-loading
