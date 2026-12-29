@@ -1,5 +1,5 @@
 // Land value (#/opportunity/land-value): the live tool's own arithmetic (js/components/land-value-tool.js,
-// window.LandValueTool) behind a Tool-template form. Inputs live in the hash, so a result can be shared and Back
+// window.LandValueTool) behind a Tool-template form. Site inputs live in the hash; the deal's own figures stay in this browser tab (see PRIVATE), so a shared link never shows what the deal can pay, and Back
 // restores it. The lab adds no arithmetic of its own: comps, residual, negotiation band and confidence are the
 // module's.
 (function (global) {
@@ -8,6 +8,8 @@
   var Shell = global.LabShell, T = global.LabTpl;
   var esc = Shell.esc;
   var LIVE = 'https://cohoanalytics.com/land-value.html';
+  // CHFA's Prop 123 Land Banking Program Guidelines, July 1, 2026 (09/26.v9): the award cap the reading guide quotes.
+  var LB_GUIDE = 'https://coloradoaffordablehousingfinancingfund.com/wp-content/uploads/2026/09/Prop123-CO-AHFF-LandBanking-ProgramGuidelines.pdf';
   // The sales table opens with four rows. "Add a sale" adds one at a time (rows= in the address), up to MAX_COMPS;
   // the live tool's own form adds rows the same way, and its arithmetic takes any number of sales.
   var COMPS = 4, MAX_COMPS = 20;
@@ -25,7 +27,36 @@
   ];
   // The live tool's "Asking price or land value" input (land-value.html, id lvtAsk), kept out of FIELDS so the
   // fieldset slices above stay as they are.
-  var ASK = { id: 'ask', help: 'The seller’s asking price, or an appraised value if you have one. Compared with nearby sales and with what the project can pay.', label: 'Asking price or land value', step: '50000', ex: '1200000', money: true };
+  var ASK = { id: 'ask', help: 'What the seller wants. Compared with nearby sales and with what the deal can pay.', label: 'Seller’s asking price', step: '50000', ex: '1200000', money: true };
+  // An appraisal is a second, separate number: shown beside the market value from sales, never fed into the
+  // residual or the asking price check.
+  var APPR = { id: 'appr', help: 'From a certified appraisal. Shown beside the market value from sales; it does not change what the deal can pay.', label: 'Appraised value, if you have one', step: '50000', ex: '1100000', money: true };
+  // The deal's own figures, and the appraisal, are kept out of the page address so a copied link cannot show a
+  // seller what the deal can pay. They stay in this tab's sessionStorage, so Back and reload still work. The
+  // address keeps the site, the asking price (the seller already knows it) and the sales.
+  var PRIVATE = ['tdc', 'eq', 'soft', 'def', 'off', 'rem', 'disc', 'appr'], STORE = 'coho-lab-land-value-private';
+  function store() { try { return global.sessionStorage || null; } catch (e) { return null; } }
+  function readPrivate() { var s = store(); try { return s ? JSON.parse(s.getItem(STORE) || '{}') || {} : {}; } catch (e) { return {}; } }
+  function savePrivate(p) {
+    var s = store(), o = {};
+    PRIVATE.forEach(function (k) { if (p.has(k) && p.get(k) !== '') o[k] = p.get(k); });
+    if (s) try { s.setItem(STORE, JSON.stringify(o)); } catch (e) { /* private browsing: the figures last until the page is left */ }
+  }
+  // The address part of a full set of inputs: everything but the private figures.
+  function publicPart(p) { var q = new URLSearchParams(String(p)); PRIVATE.forEach(function (k) { q.delete(k); }); return q; }
+  // The inputs to draw: the link's own, plus the private figures kept in this tab. A link that still carries
+  // private figures (made before they left the address) has them moved into the tab and taken out of the address.
+  function withPrivate(p) {
+    var full = new URLSearchParams(String(p)), had = PRIVATE.some(function (k) { return p.has(k); });
+    if (had) {
+      savePrivate(p);
+      try { if (global.history && global.history.replaceState) global.history.replaceState(null, '', '#/opportunity/land-value' + (String(publicPart(p)) ? '?' + publicPart(p) : '')); } catch (e) { /* no history: leave the address */ }
+    } else {
+      var o = readPrivate();
+      PRIVATE.forEach(function (k) { if (o[k] != null && o[k] !== '') full.set(k, o[k]); });
+    }
+    return full;
+  }
   var ZONING = [['', 'Not set'], ['mf-right', 'Multifamily by right'], ['mf-cup', 'Multifamily with a conditional use permit'], ['rezone', 'Needs rezoning'], ['mixed', 'Mixed use'], ['commercial', 'Commercial, to convert'], ['other', 'Other']];
   var CONF = { moderate: 'Moderate', low: 'Low', 'very-low': 'Very low' };
 
@@ -70,8 +101,8 @@
   // found: the sales came from the look-up. The module's "seller's likely ask" is its highest sale, which among
   // a dozen or more found sales is an outlier, not a likely ask, so that mark is left off (an entered price stays).
   // The public-discount mark shows only when a discount is entered; without one it repeats the market value.
-  function bandChart(b, ask, found) {
-    var pts = [ask ? ['Asking price you entered', ask.ask, 'lv-seller'] : found ? ['', 0, ''] : ['Seller’s likely ask', b.seller, 'lv-seller'], ['Market value', b.market, 'lv-market'], ['Most the deal can pay', b.developer, 'lv-dev'], ['Price with the public discount', b.publicPartner < b.market ? b.publicPartner : 0, 'lv-public']].filter(function (x) { return x[1] > 0; });
+  function bandChart(b, ask, found, appr) {
+    var pts = [ask ? ['Asking price you entered', ask.ask, 'lv-seller'] : found ? ['', 0, ''] : ['Seller’s likely ask', b.seller, 'lv-seller'], ['Market value', b.market, 'lv-market'], ['Appraised value you entered', appr > 0 ? appr : 0, 'lv-market'], ['Most the deal can pay', b.developer, 'lv-dev'], ['Price with the public discount', b.publicPartner < b.market ? b.publicPartner : 0, 'lv-public']].filter(function (x) { return x[1] > 0; });
     if (pts.length < 2) return '';
     var max = Math.max.apply(null, pts.map(function (x) { return x[1]; })) * 1.05;
     // With a price entered the title uses it after any public discount, the same figure as the asking price card.
@@ -89,18 +120,18 @@
   // How to read the two values and the band, from the live page's own guidance, in plain words. The example
   // is the live page's own (checked there by test/explanatory-diagrams.test.js): parts add to each total.
   var EX = { raise: [['Equity and first mortgage', 18.0], ['Soft sources', 2.0], ['Deferred developer fee', 0.8]],
-    cost: [['Hard costs', 14.0], ['Soft costs', 3.0], ['Developer fee', 2.3]], ask: 2.0 };
+    cost: [['Hard costs', 14.0], ['Soft costs', 3.0], ['Developer fee', 2.3]], ask: 2.0, market: 1.7 };
   // Gemini round 10, pick A, and round 16, page 10 (paul 11-06 "fix the gaps"): the first phone screen shows the
   // page's question as a picture, from the same worked example as the guide below: the seller's ask against the
   // most the deal can pay. Example figures, labelled as such.
   function exampleStrip() {
     var sum = function (a) { return a.reduce(function (t, x) { return t + x[1]; }, 0); };
-    var left = sum(EX.raise) - sum(EX.cost), max = Math.max(EX.ask, left, 0.1);
+    var left = sum(EX.raise) - sum(EX.cost), max = Math.max(EX.ask, EX.market, left, 0.1);
     var m = function (v) { return '$' + v.toFixed(1) + 'M'; };
-    var finding = 'Example: the seller asks ' + m(EX.ask) + ', the deal can pay ' + m(left) + (EX.ask > left ? ', ' + m(EX.ask - left) + ' short' : '');
+    var finding = 'Example: the seller asks ' + m(EX.ask) + ', nearby sales point to ' + m(EX.market) + ', the deal can pay ' + m(left);
     var row = function (label, v, cls) { return '<li><span class="lv-label">' + esc(label) + '</span><span class="lv-track"><span class="lv-bar ' + cls + '" style="width:' + (Math.max(0, v) / max * 100).toFixed(1) + '%"></span></span><span class="lv-v"><b>' + m(v) + '</b></span></li>'; };
     return '<figure class="lv-band lv-strip" data-no-source="example: figures labelled as an example, not a real deal" aria-label="' + esc(T.alt(finding, 'COHO Land value worked example')) + '"><figcaption><strong>' + esc(finding) + '</strong></figcaption>' +
-      '<ul class="lv-rows" aria-hidden="true">' + row('What the seller asks', EX.ask, 'lv-seller') + row('Most the deal can pay', left, 'lv-dev') + '</ul>' +
+      '<ul class="lv-rows" aria-hidden="true">' + row('What the seller asks', EX.ask, 'lv-seller') + row('Market value from nearby sales', EX.market, 'lv-market') + row('Most the deal can pay (an estimate)', left, 'lv-dev') + '</ul>' +
       '<p class="note">Example figures, not a real deal. Enter your site below to see your own.</p></figure>';
   }
 
@@ -129,9 +160,10 @@
       '<p class="note">The seller asks ' + m(EX.ask) + ', so this deal is ' + m(EX.ask - left) + ' short. It needs a land discount, public land, a seller carry-back note or more soft money.</p></figure>' +
       '<p>"Equity and first mortgage" is whatever funds your deal: tax credit equity plus a first mortgage, conventional debt for workforce housing, or housing authority or land trust capital. Soft sources are grants and soft loans (CHFA, DOH, HOME or a local fund). The deferred fee is the part of the developer fee paid later from cash flow; enter $0 if none.</p>' +
       '<p>Where resort land prices are set by luxury demand, the residual often sits below market. The usual fixes are housing authority land, a long ground lease, the <a href="https://coloradoaffordablehousingfinancingfund.com/land-banking/">Prop 123 land banking program</a>, an employer’s land, or a negotiated community benefit.</p>' +
+      '<p>Prop 123 land banking gives local and tribal governments and nonprofits a grant or forgivable loan to buy land for affordable homes. The award is the lowest of the land cost, the appraised value CHFA accepts, or $5 million. The applicant sends a certified commercial appraisal no older than 12 months, and CHFA can cut the award after its review. This limits the award, not the price: anything paid above the appraisal comes from other money. <a href="' + LB_GUIDE + '">Program guidelines, July 1, 2026</a>.</p>' +
       '<h3>Negotiation band interpretation</h3><ul class="lv-reading">' +
-      '<li><strong>Most the deal can pay is at or above market value.</strong> The project can afford market land. Negotiate from strength.</li>' +
-      '<li><strong>Between the public-discount price and market value.</strong> It needs a below-market deal; housing authority or Prop 123 land banking help can close it.</li>' +
+      '<li><strong>Most the deal can pay is at or above market value.</strong> The project can afford market land. Offer from the sales and the appraisal, not from what the deal can pay: the room is the project’s, not the seller’s.</li>' +
+      '<li><strong>Between the public-discount price and market value.</strong> It needs a below-market deal. Housing authority land or Prop 123 land banking can help; land banking pays no more than the appraised value.</li>' +
       '<li><strong>Above zero but below the public-discount price.</strong> A big gap. Expect a ground lease, donated land or a seller carry-back note.</li>' +
       '<li><strong>Zero.</strong> The deal can pay nothing for land. It works only with donated or public land.</li>' +
       '<li><strong>Below zero.</strong> Even free land leaves a gap: the deal is short on costs other than land by that amount. It needs lower costs, more income or more funding as well as free land.</li></ul>' +
@@ -142,12 +174,20 @@
       '<li><a href="https://coloradoaffordablehousingfinancingfund.com/land-banking/">Prop 123 land banking</a>: Colorado money to buy land for future affordable homes, for tax credit and other deals.</li></ul></section>';
   }
 
+  // An appraisal the reader has, set beside the market value from sales. It feeds nothing else.
+  function apprCard(v, market) {
+    if (!(v > 0)) return '';
+    var d = market > 0 ? v - market : null;
+    return '<div class="metric lv-appr"><p class="metric-title">Appraised value you entered</p><p class="metric-value">' + esc(money(v)) + '</p><p class="metric-detail">' +
+      esc((d == null ? 'Add nearby sales to compare it with what land like it sells for.' : Math.abs(d) < 1 ? 'The same as the market value from sales.' : money(Math.abs(d)) + (d > 0 ? ' above' : ' below') + ' the market value from sales.') + ' It does not change what the deal can pay. Prop 123 land banking pays no more than the appraised value CHFA accepts.') + '</p></div>';
+  }
+
   // The asking price check, in the live tool's own words (js/components/land-value-tool.js, _renderResults).
   function askCard(a, units) {
     if (!a) return '';
     var per = a.perUnit != null && units > 0 ? ' (' + money(a.perUnit) + ' a home)' : '';
     var say = a.verdict === 'free' ? 'With the discount the land costs nothing, so the deal can take the site.'
-      : a.verdict === 'fits' ? 'The deal can pay this price, with ' + money(a.room) + ' to spare' + per + '.'
+      : a.verdict === 'fits' ? 'The deal can pay this price, with ' + money(a.room) + ' to spare' + per + '. Don’t share this with the seller or the seller’s broker.'
       : a.verdict === 'short' ? 'The deal is ' + money(-a.room) + ' short of this price' + per + '. It covers ' + Math.round(a.covered * 100) + '% of it.'
       : a.verdict === 'unknown' ? 'Enter the development cost and the sources to check this price.'
       : 'The deal cannot pay anything for land, so it cannot pay this price.';
@@ -410,20 +450,21 @@
       var s0 = auto.summary, a = val(p, 'ask');
       s0.ask = a > 0 && st.siteAcres > 0 && s0.ppaSorted ? { ppa: a / st.siteAcres, above: s0.ppaSorted.filter(function (v) { return v < a / st.siteAcres; }).length, of: s0.count } : null;
     }
-    return '<h2>Land value negotiation support</h2>' + '<div class="metrics">' +
+    // The privacy line sits under the heading, before any figure, so it is read before a result is shared.
+    return '<h2>Land value negotiation support</h2>' + '<p class="note lv-private">Keep these results to yourself. If a seller learns the deal can pay more than the ask, the price can go up. The page link holds the site and the sales only; your deal figures stay in this browser tab and are never sent anywhere.</p>' + '<div class="metrics">' +
       '<div class="metric"><p class="metric-title">' + (found ? 'Market value from sales found nearby' : 'Market value from your sales') + '</p><p class="metric-value">' + esc(r.comps && st.siteAcres > 0 ? money(r.comps.estimatedValue) : '—') + '</p><p class="metric-detail">' + esc(r.comps ? 'Median ' + money(r.comps.medianPerAcre) + ' an acre from ' + r.comps.count + (r.comps.count === 1 ? ' sale' : ' sales') + (found ? ' of vacant land near the site' : '') + (st.siteAcres > 0 ? ', times ' + st.siteAcres + ' acres. At the lowest and highest price an acre, the site comes to ' + money(r.comps.rangeValue.low) + ' to ' + money(r.comps.rangeValue.high) + '.' : '. Enter the site’s acres to put a value on the site.') + (found ? (short || ' Type ' + MIN + ' or more sales below to use your own instead.') : '') : 'Enter at least ' + MIN + ' sales with acres and price, or use Find sales near this site.' + short) + '</p></div>' +
-      '<div class="metric"><p class="metric-title">Most the deal can pay for land</p><p class="metric-value">' + esc(r.res ? money(r.res.adjustedResidual) : '—') + '</p><p class="metric-detail">' + esc(r.res ? (st.totalUnits > 0 ? money(r.res.perUnit) + ' a home. ' : '') + (st.siteAcres > 0 ? money(r.res.perAcre) + ' an acre. ' : '') + (r.res.adjustedResidual > 0 ? 'Sources minus cost, less off-site and cleanup costs.' : 'As entered, the sources ' + (r.res.grossResidual > 0 ? 'leave ' + money(r.res.grossResidual) + ', which off-site and cleanup costs use up' : 'do not cover the cost before land') + ', so nothing is left for land.') : 'Enter development cost and equity and first mortgage.') + '</p></div>' +
+      '<div class="metric"><p class="metric-title">Most the deal can pay for land</p><p class="metric-value">' + esc(r.res ? money(r.res.adjustedResidual) : '—') + '</p><p class="metric-detail">' + esc(r.res ? (st.totalUnits > 0 ? money(r.res.perUnit) + ' a home. ' : '') + (st.siteAcres > 0 ? money(r.res.perAcre) + ' an acre. ' : '') + (r.res.adjustedResidual > 0 ? 'Sources minus cost, less off-site and cleanup costs. An estimate: it moves when rents, building costs, interest rates, tax credit prices or grants change.' : 'As entered, the sources ' + (r.res.grossResidual > 0 ? 'leave ' + money(r.res.grossResidual) + ', which off-site and cleanup costs use up' : 'do not cover the cost before land') + ', so nothing is left for land.') : 'Enter development cost and equity and first mortgage.') + '</p></div>' +
+      apprCard(val(p, 'appr'), r.comps && st.siteAcres > 0 ? r.comps.estimatedValue : null) +
       askCard(r.ask, st.totalUnits) +
       (r.conf.pts ? '<div class="metric"><p class="metric-title">How complete the inputs are</p><p class="metric-value">' + esc(CONF[r.conf.level] + ', ' + r.conf.score + ' of 100') + '</p><p class="metric-detail">The tool’s own completeness check: sales, project figures and site details. It is not a measure of accuracy.</p></div>' : '') +
-      '</div>' + bandChart(r.band, r.ask, !!found) +
-      bestUsePanel(st, r, autoKey(p)) +
-      '<p class="note">This page keeps your figures in its link, so you can copy the address to share it. Nothing is saved anywhere else.</p>';
+      '</div>' + bandChart(r.band, r.ask, !!found, val(p, 'appr')) +
+      bestUsePanel(st, r, autoKey(p));
   }
 
   function hasComps(p) { var any = false; p.forEach(function (v, k) { if (/^c\d+[ap]$/.test(k) && v !== '') any = true; }); return any; }
   function view(params) {
     if (!global.LandValueTool) return '<h1>Land value</h1><p class="callout">The Land value tool’s module did not load.</p>';
-    var p = params;
+    var p = withPrivate(params);
     var input = function (f) {
       return '<label class="lv-field"><span>' + esc(f.label) + '</span><input type="number"' + (f.money ? ' data-money' : '') + ' inputmode="decimal" min="0" step="' + f.step + '" data-lv="' + f.id + '" value="' + esc(p.get(f.id) || '') + '" placeholder="For example ' + esc(f.money ? money(Number(f.ex)) : f.ex) + '">' + (f.help ? '<span class="hint">' + esc(f.help) + '</span>' : '') + '</label>';
     };
@@ -432,7 +473,7 @@
     for (var i = 1; i <= rows; i++) compRows += compRow(i, p);
     return T.head({
       kind: 'tool', crumbs: T.trail('opportunities', 'Land value'), title: 'Land value',
-      answer: 'What a site is worth on the market, the most an affordable project can pay for it, and the room between the two.',
+      answer: 'Three numbers for a site: what the seller asks, what land like it sells for, and the most an affordable deal can pay. For buyers: keep your results to yourself.',
       strip: exampleStrip(),
       meta: '<span class="scope-tag">Not an appraisal</span> For an offer letter or financing, use an MAI or state-certified appraiser.'
     }) +
@@ -441,7 +482,7 @@
       '<label class="lv-field"><span>Site address</span><input type="text" autocomplete="off" data-geo-suggest="fill" data-lv="addr" value="' + esc(p.get('addr') || '') + '" placeholder="For example 1200 Main St, Durango"><span class="hint">Finds recorded land sales near the site, in the ' + PRICED.length + ' counties that send sale prices to the state. Needs the site’s acres too.</span></label>' + input(FIELDS[0]) +
       '<p class="lv-add"><button type="button" class="button-link" data-lv-find="1">Find sales near this site</button></p><p class="note lv-find-status" role="status" data-lv-status="1">' + findStatus(p) + '</p>' +
         countyFold() + '</fieldset>' : '') +
-      '<fieldset><legend>The site</legend>' + (global.LandComps && global.CohoGeocode ? '' : input(FIELDS[0])) + input(FIELDS[1]) + input(ASK) +
+      '<fieldset><legend>The site</legend>' + (global.LandComps && global.CohoGeocode ? '' : input(FIELDS[0])) + input(FIELDS[1]) + input(ASK) + input(APPR) +
       '<label class="lv-field"><span>Zoning</span><select data-lv="zoning">' + ZONING.map(function (z) { return '<option value="' + z[0] + '"' + (p.get('zoning') === z[0] ? ' selected' : '') + '>' + esc(z[1]) + '</option>'; }).join('') + '</select><span class="hint">What the zoning allows today. Rezoning or a use permit adds time and risk; it shapes the questions below, not a dollar figure.</span></label>' +
       '</fieldset>' +
       '<fieldset><legend>Recent land sales nearby</legend><p class="note">Three or more sales of similar zoning within about five miles. County assessor records and local brokers are the usual sources.' + (hasComps(p) ? '' : ' No sales entered yet: use Find sales near this site, or type them from the assessor’s records.') + '</p>' +
@@ -511,8 +552,9 @@
   // the cursor stays where the reader put it: a full redraw sent it back to the field just edited, and typing
   // meant for the next field landed there.
   function update(form) {
-    var p = formParams(form);
-    history.replaceState(null, '', '#/opportunity/land-value' + (String(p) ? '?' + p : ''));
+    var p = formParams(form), pub = publicPart(p);
+    savePrivate(p);
+    history.replaceState(null, '', '#/opportunity/land-value' + (String(pub) ? '?' + pub : ''));
     var out = document.querySelector('.lv-out');
     if (out && global.LandValueTool) out.innerHTML = results(p);
     var box = document.querySelector('.lv-auto');
@@ -541,8 +583,9 @@
     var b = ev.target.closest && ev.target.closest('[data-lv-find]');
     var form = b && b.closest('[data-lv-form]');
     if (!form) return;
-    var p = formParams(form);
-    history.replaceState(null, '', '#/opportunity/land-value' + (String(p) ? '?' + p : ''));
+    var p = formParams(form), pub = publicPart(p);
+    savePrivate(p);
+    history.replaceState(null, '', '#/opportunity/land-value' + (String(pub) ? '?' + pub : ''));
     findSales(p);
   });
   document.addEventListener('click', function (ev) {
@@ -565,5 +608,5 @@
     if (first) first.focus();
   });
 
-  global.LabLandValue = { view: view, stateFrom: stateFrom, result: result, dealFigures: dealFigures, savedDeals: savedDeals, foundComps: foundComps, results: results, ASSESSOR: ASSESSOR, rowCount: rowCount, autoPanel: autoPanel, findSales: findSales, findStatus: findStatus, countyOf: countyOf, PRICED: PRICED, _auto: function () { return auto; } };
+  global.LabLandValue = { view: view, PRIVATE: PRIVATE, publicPart: publicPart, withPrivate: withPrivate, stateFrom: stateFrom, result: result, dealFigures: dealFigures, savedDeals: savedDeals, foundComps: foundComps, results: results, ASSESSOR: ASSESSOR, rowCount: rowCount, autoPanel: autoPanel, findSales: findSales, findStatus: findStatus, countyOf: countyOf, PRICED: PRICED, _auto: function () { return auto; } };
 })(window);
