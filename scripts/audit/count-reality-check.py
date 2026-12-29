@@ -113,7 +113,9 @@ def towns(inputs):
         if r.get('too_small'):
             skipped['too_small'] += 1; continue
         c = r['containing_county']; yrs = r['years']; ita = r['incremental_tenure_adjusted']
-        own = r['shares']['household']
+        # The share the count gives the town: shares.blended since HA #3517 (half household share, half
+        # 2010-2024 growth share), else the household share. The county's growth is the town's growth part over it.
+        own = r['shares'].get('blended') or r['shares']['household']
         if not own or 2026 not in yrs or 2036 not in yrs:
             skipped['county_not_growing'] += 1; continue
         grow = ita[yrs.index(2036)] - ita[yrs.index(2026)]

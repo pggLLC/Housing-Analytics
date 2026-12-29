@@ -152,7 +152,7 @@
   "js/money-input.js": "6701d0d5ea6e22f9826a8a962ad8b790ad40d1e97001f7b71c81a85c246c781c",
   "js/deal-calculator-math.js": "305fc93936feecf0756732ccf52046adfc2af113ab232abe4769b7ff83701612",
   "js/chfa-rent-limits.js": "1df51b28817a6a76cda4e47c76297aa9daaae7a59fb2f0574df6fe4b11b9e17e",
-  "js/deal-cost-basis.js": "46d596b68d8bb8e4d0ece379dbf87ad7a6e35547a5fd8ea66826f287ffc26668",
+  "js/deal-cost-basis.js": "d05ef07d84bd8d224933d78f9ab3bd8cc6ff7dc4cd822c52bafcda8b12e61c76",
   "js/deal-operating-budget.js": "c52148ef395522b78dc32ef141c5848904d26eedfb4fa3e1ae1630edd8f320df",
   "js/deal-lender-schedules.js": "4549d310502c9ab2057a2ab730201bf3993394cf15a75a92a059fd3f58bc84d1",
   "js/deal-permanent-financing.js": "cee83b10e901ca6148efeffdc7fd7b51486210584807ecc265641a652bae74c7",

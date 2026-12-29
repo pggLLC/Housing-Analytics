@@ -1,0 +1,52 @@
+name: Ruleset probe (bot bypass test)
+
+# Run by hand only. Answers one question before main's required-checks ruleset is
+# switched on (self-updating plan, stop 3): can the data bots, which push to main
+# with the built-in workflow token, still push once checks are required? The ruleset
+# must also target the branch "ruleset-probe" (checked first); this job then pushes one
+# empty commit there with the same token the data bots use, and fails if GitHub
+# refuses it. main is never touched. Steps: docs/OWNER-MANUAL.md, "Checks that
+# block a merge".
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ruleset-probe
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+      - name: The ruleset must cover ruleset-probe, or the push proves nothing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          types=$(gh api "repos/${GITHUB_REPOSITORY}/rules/branches/ruleset-probe" --jq '.[].type')
+          echo "Rules on ruleset-probe: ${types:-none}"
+          if ! grep -qx required_status_checks <<<"$types"; then
+            echo "::error::NOT TESTED: no required-checks rule covers ruleset-probe. Add the pattern ruleset-probe to the ruleset's targets first (docs/OWNER-MANUAL.md, step 1)."
+            exit 1
+          fi
+      - name: Push one empty commit to ruleset-probe with the workflow token
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch --depth=1 origin ruleset-probe 2>/dev/null; then git checkout -q -B ruleset-probe FETCH_HEAD; else git checkout -q -B ruleset-probe; fi
+          git commit -q --allow-empty -m "ruleset probe ${GITHUB_RUN_ID}: can the workflow token push past required checks?"
+          if out=$(git push origin HEAD:refs/heads/ruleset-probe 2>&1); then
+            echo "$out"
+            echo "::notice::ACCEPTED: the workflow token pushed past the ruleset on ruleset-probe. The data bots can keep pushing to main."
+          else
+            echo "$out"
+            echo "::error::REFUSED: the ruleset blocked the workflow token. The data bots need their own identity (a GitHub App) before main's checks can be required."
+            exit 1
+          fi
