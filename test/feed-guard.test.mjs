@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { run, countOf } from '../scripts/audit/feed-guard.mjs';
+import { run, countOf, checkFeed } from '../scripts/audit/feed-guard.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 let failures = 0;
@@ -95,6 +95,21 @@ for (const [file, before] of [
   const g = src.indexOf('scripts/audit/feed-guard.mjs');
   const a = src.indexOf(before);
   g !== -1 && a !== -1 && g < a ? ok(`${file} runs the guard before it commits`) : fail(`${file} does not run the guard before "${before}"`);
+}
+
+// Vintage (29 Dec 2026): a refresh that fell back to an older ACS year must not commit.
+{
+  const vr = { count: 'keys:counties', min: 2, maxDrop: 0, vintage: { path: 'meta.dataset', sameYear: ['counties.*.acs_year', 'statewide.acs_year'] } };
+  const doc = (y, rowY, stY) => ({ meta: { dataset: `${y}/acs/acs5` }, statewide: { acs_year: stY }, counties: { A: { acs_year: rowY }, B: { acs_year: rowY } } });
+  const same = checkFeed('co.json', doc(2024, 2024, 2024), doc(2024, 2024, 2024), vr);
+  same.length === 0 ? ok('vintage: the same year passes') : fail(`vintage: the same year failed (${same.join('; ')})`);
+  const newer = checkFeed('co.json', doc(2025, 2025, 2025), doc(2024, 2024, 2024), vr);
+  newer.length === 0 ? ok('vintage: a newer year passes') : fail(`vintage: a newer year failed (${newer.join('; ')})`);
+  const older = checkFeed('co.json', doc(2023, 2023, 2024), doc(2024, 2024, 2024), vr);
+  older.some((p) => /went back from 2024 to 2023/.test(p)) ? ok('vintage: falling back to an older year fails') : fail('vintage: an older year passed');
+  older.some((p) => /statewide\.acs_year are not 2023/.test(p)) ? ok('vintage: a statewide year that differs from the rows fails') : fail('vintage: mixed statewide year passed');
+  const realRule = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/audit/feed-guard.json'), 'utf8')).rules['data/co-county-demographics.json'];
+  realRule && realRule.vintage ? ok('data/co-county-demographics.json has a vintage rule') : fail('data/co-county-demographics.json has no vintage rule');
 }
 
 fs.rmSync(tmp, { recursive: true, force: true });
