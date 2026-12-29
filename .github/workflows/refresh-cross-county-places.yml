@@ -33,11 +33,23 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          # rebuild:derived runs paper:build, which refuses a shallow clone.
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
           python-version: '3.11'
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install Node dependencies
+        run: npm ci
 
       - name: Build the list from the Census API
         id: build
@@ -55,6 +67,23 @@ jobs:
             echo "count=$(python3 -c "import json;print(json.load(open('data/hna/cross-county-places.json'))['meta']['count_cross_county'])")" >> "$GITHUB_OUTPUT"
           fi
 
+      # The place pages (build_place_pages.py) embed each town's county
+      # records and development-activity.json joins on them and stamps the
+      # list's generated_at, so the PR must carry those rebuilt too, or it
+      # opens stale and fails the freshness tests on its own head
+      # (AGENTS.md: a workflow that commits a chain input runs the chain).
+      # The paper, methods page, inventory line and both manifests are left
+      # out, as in market_data_build.yml: ci-checks regenerates them on the
+      # PR and carrying them conflicts with every other PR.
+      - name: Rebuild derived outputs
+        if: env.HAS_CHANGES == '1'
+        run: |
+          npm run rebuild:derived
+          git checkout -- data/paper working-paper.html methods.html AGENTS.md README.md
+          git restore --source=HEAD --staged --worktree -- data/_manifest.json data/manifest.json
+          node scripts/validate-schemas.js
+          git status --short
+
       - name: Open PR
         if: env.HAS_CHANGES == '1'
         id: cpr
@@ -63,12 +92,12 @@ jobs:
           commit-message: "data(hna): cross-county places, ACS ${{ steps.build.outputs.vintage }} 5-year"
           title: "data(hna): cross-county places, ACS ${{ steps.build.outputs.vintage }} 5-year"
           branch: ${{ env.PR_BRANCH }}
-          add-paths: data/hna/cross-county-places.json
           body: |
             data/hna/cross-county-places.json rebuilt from the Census ACS
             ${{ steps.build.outputs.vintage }} 5-year county (or part) table by
             scripts/hna/build_cross_county_places.py: ${{ steps.build.outputs.count }}
-            towns in more than one county.
+            towns in more than one county, plus the outputs npm run
+            rebuild:derived rewrites from it (place pages, development activity).
 
             Figure change: the county shares shown for towns that cross a county
             line move to the newer survey. Check two or three (Aurora, Erie,
