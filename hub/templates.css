@@ -2770,3 +2770,54 @@ section.quick #quick-result > div[data-out="gapIfAwarded"] { order: -1; border-s
 /* One plain link to the same check for the other kind of home, under the page's answer (paul, 29 Dec 2026). */
 .page-other { margin: 0 0 .75rem; font-size: 16px; font-weight: 600; }
 .page-other a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Site guide drawings (paul 29 Dec 2026, "more graphic / have flow charts"): the four menus as doors, the five
+   steps as a flow chart that forks for the three kinds of building, and a path of stops on each how-to. */
+.sg-menus, .sg-steps { margin: 1.25rem 0 1.5rem; }
+.sg-menus ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) { .sg-menus ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sg-menus a { display: grid; grid-template-columns: 3rem minmax(0, 1fr); column-gap: .8rem; row-gap: .2rem; align-content: start; height: 100%; box-sizing: border-box; padding: .9rem 1rem 1rem; background: var(--card); border: 1px solid var(--line-strong); border-top: 4px solid var(--pine); border-radius: 12px; color: var(--ink); text-decoration: none; }
+.sg-menus a:hover .sg-menu-t { text-decoration: underline; }
+.sg-menus a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.sg-menus .kit-ic { grid-row: 1 / 4; width: 3rem; height: 3rem; padding: .55rem; box-sizing: border-box; border-radius: 50%; background: var(--tint); color: var(--pine); stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sg-menu-t { font-weight: 700; font-size: 1.05rem; color: var(--pine); }
+.sg-menu-who { font-size: 14px; font-weight: 600; }
+.sg-menu-what { font-size: 14px; color: var(--ink-soft); line-height: 1.45; }
+.sg-kinds { list-style: none; margin: 0 0 .75rem; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-size: 14px; font-weight: 600; }
+.sg-kinds li::before { content: ""; display: inline-block; width: .8rem; height: .8rem; border-radius: 3px; margin-right: .4rem; vertical-align: -1px; background: var(--k); }
+.sg-k-tc { --k: var(--pine); } .sg-k-mid { --k: var(--c-purple); } .sg-k-sale { --k: var(--own); }
+.sg-flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.4rem; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr) repeat(3, minmax(0, 1.15fr)); align-items: stretch; }
+.sg-flow > li { position: relative; min-width: 0; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--pine); border-radius: 10px; padding: .8rem .7rem .9rem; display: flex; flex-direction: column; gap: .35rem; }
+.sg-flow > li > strong { font-size: 1rem; line-height: 1.3; }
+.sg-flow .sg-note { font-size: 14px; color: var(--ink-soft); line-height: 1.4; }
+.sg-flow > li:not(:last-child)::after { content: "\2192"; position: absolute; right: -1.15rem; top: 50%; transform: translateY(-50%); font-weight: 700; font-size: 1.1rem; color: var(--pine); line-height: 1; }
+.sg-flow > li.sg-fork { background: var(--tint); }
+.sg-flow > li ul { list-style: none; margin: .15rem 0 0; padding: 0; display: grid; gap: .4rem; }
+.sg-steps { --kc-tc: var(--pine); --kc-mid: var(--c-purple); --kc-sale: var(--own); }
+/* Each box's stripe: one colour per kind that uses it (sg-s<n>-<kind>). */
+.sg-flow > li ul li { --k0: var(--kc-tc); --k1: var(--kc-mid); --k2: var(--kc-sale); }
+.sg-flow li.sg-s0-tc { --k0: var(--kc-tc); }
+.sg-flow li.sg-s0-mid { --k0: var(--kc-mid); }
+.sg-flow li.sg-s0-sale { --k0: var(--kc-sale); }
+.sg-flow li.sg-s1-tc { --k1: var(--kc-tc); }
+.sg-flow li.sg-s1-mid { --k1: var(--kc-mid); }
+.sg-flow li.sg-s1-sale { --k1: var(--kc-sale); }
+.sg-flow li.sg-s2-tc { --k2: var(--kc-tc); }
+.sg-flow li.sg-s2-mid { --k2: var(--kc-mid); }
+.sg-flow li.sg-s2-sale { --k2: var(--kc-sale); }
+.sg-flow > li ul li { font-size: 14px; line-height: 1.3; font-weight: 600; background: linear-gradient(var(--k0), var(--k0)) left top / 5px 100% no-repeat, var(--card); border: 1px solid var(--line); border-radius: 6px; padding: .4rem .5rem .4rem .8rem; display: flex; flex-direction: column; gap: .15rem; }
+.sg-flow > li ul li.sg-k-n2 { background: linear-gradient(var(--k0) 50%, var(--k1) 50%) left top / 5px 100% no-repeat, var(--card); }
+.sg-flow > li ul li.sg-k-n3 { background: linear-gradient(var(--k0) 33.3%, var(--k1) 33.3% 66.6%, var(--k2) 66.6%) left top / 5px 100% no-repeat, var(--card); }
+.sg-for { font-size: 13px; font-weight: 400; color: var(--ink-soft); }
+.sg-steps figcaption { margin-top: .75rem; font-size: 14px; color: var(--ink-soft); }
+@media (max-width: 767px) {
+  .sg-flow { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+  .sg-flow > li { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: .6rem; }
+  .sg-flow > li > .sg-note, .sg-flow > li > ul { flex-basis: 100%; }
+  .sg-flow > li ul { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-auto-flow: column; }
+  .sg-flow > li:not(:last-child)::after { content: "\2193"; right: auto; left: 50%; top: auto; bottom: -1.45rem; transform: translateX(-50%); }
+}
+.sg-path { list-style: none; margin: .5rem 0 1rem; padding: 0 1.6rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.6rem; }
+.sg-path li { position: relative; display: inline-flex; align-items: center; gap: .45rem; padding: .35rem .8rem .35rem .35rem; background: var(--tint); border: 1px solid var(--line); border-radius: 999px; font-size: 14px; font-weight: 600; line-height: 1.25; }
+.sg-path .g-card-n { width: 1.5rem; height: 1.5rem; font-size: 13px; flex: none; }
+.sg-path li:not(:last-child)::after { content: "\2192"; position: absolute; right: -1.2rem; font-weight: 700; color: var(--pine); }
