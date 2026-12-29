@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29T13:00:31.171587Z",
+  "generated": "2026-12-29T13:42:01.969258Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -1224,7 +1224,7 @@
     "data/fred-data.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 1321535
+      "bytes": 1321942
     },
     "data/glossary.json": {
       "featureCount": 0,
@@ -5154,327 +5154,327 @@
     "data/hna/projections/08.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 3775
+      "bytes": 3982
     },
     "data/hna/projections/08001.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5666
+      "bytes": 5823
     },
     "data/hna/projections/08003.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5623
+      "bytes": 5680
     },
     "data/hna/projections/08005.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5621
+      "bytes": 5779
     },
     "data/hna/projections/08007.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5679
+      "bytes": 5740
     },
     "data/hna/projections/08009.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5501
+      "bytes": 5657
     },
     "data/hna/projections/08011.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5419
+      "bytes": 5575
     },
     "data/hna/projections/08013.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5752
+      "bytes": 5764
     },
     "data/hna/projections/08014.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5498
+      "bytes": 5654
     },
     "data/hna/projections/08015.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5489
+      "bytes": 5644
     },
     "data/hna/projections/08017.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5487
+      "bytes": 5642
     },
     "data/hna/projections/08019.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5487
+      "bytes": 5763
     },
     "data/hna/projections/08021.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5415
+      "bytes": 5571
     },
     "data/hna/projections/08023.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5488
+      "bytes": 5645
     },
     "data/hna/projections/08025.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5541
+      "bytes": 5742
     },
     "data/hna/projections/08027.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5454
+      "bytes": 5608
     },
     "data/hna/projections/08029.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5610
+      "bytes": 5767
     },
     "data/hna/projections/08031.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5598
+      "bytes": 5756
     },
     "data/hna/projections/08033.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5561
+      "bytes": 5564
     },
     "data/hna/projections/08035.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5728
+      "bytes": 5807
     },
     "data/hna/projections/08037.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5568
+      "bytes": 5724
     },
     "data/hna/projections/08039.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5509
+      "bytes": 5665
     },
     "data/hna/projections/08041.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5558
+      "bytes": 5715
     },
     "data/hna/projections/08043.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5522
+      "bytes": 5677
     },
     "data/hna/projections/08045.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5601
+      "bytes": 5747
     },
     "data/hna/projections/08047.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5623
+      "bytes": 5596
     },
     "data/hna/projections/08049.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5596
+      "bytes": 5679
     },
     "data/hna/projections/08051.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5493
+      "bytes": 5648
     },
     "data/hna/projections/08053.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5436
+      "bytes": 5591
     },
     "data/hna/projections/08055.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5453
+      "bytes": 5608
     },
     "data/hna/projections/08057.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5456
+      "bytes": 5777
     },
     "data/hna/projections/08059.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5628
+      "bytes": 5784
     },
     "data/hna/projections/08061.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5458
+      "bytes": 5612
     },
     "data/hna/projections/08063.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5630
+      "bytes": 5784
     },
     "data/hna/projections/08065.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5446
+      "bytes": 5601
     },
     "data/hna/projections/08067.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5607
+      "bytes": 5762
     },
     "data/hna/projections/08069.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5611
+      "bytes": 5769
     },
     "data/hna/projections/08071.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5512
+      "bytes": 5666
     },
     "data/hna/projections/08073.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5473
+      "bytes": 5629
     },
     "data/hna/projections/08075.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5676
+      "bytes": 5638
     },
     "data/hna/projections/08077.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5565
+      "bytes": 5721
     },
     "data/hna/projections/08079.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5644
+      "bytes": 5576
     },
     "data/hna/projections/08081.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5531
+      "bytes": 5687
     },
     "data/hna/projections/08083.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5705
+      "bytes": 5767
     },
     "data/hna/projections/08085.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5544
+      "bytes": 5699
     },
     "data/hna/projections/08087.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5689
+      "bytes": 5699
     },
     "data/hna/projections/08089.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5547
+      "bytes": 5701
     },
     "data/hna/projections/08091.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5433
+      "bytes": 5589
     },
     "data/hna/projections/08093.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5569
+      "bytes": 5725
     },
     "data/hna/projections/08095.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5510
+      "bytes": 5666
     },
     "data/hna/projections/08097.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5526
+      "bytes": 5681
     },
     "data/hna/projections/08099.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5506
+      "bytes": 5662
     },
     "data/hna/projections/08101.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5668
+      "bytes": 5824
     },
     "data/hna/projections/08103.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5581
+      "bytes": 5686
     },
     "data/hna/projections/08105.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5691
+      "bytes": 5731
     },
     "data/hna/projections/08107.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5754
+      "bytes": 5692
     },
     "data/hna/projections/08109.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5569
+      "bytes": 5618
     },
     "data/hna/projections/08111.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5421
+      "bytes": 5574
     },
     "data/hna/projections/08113.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5620
+      "bytes": 5645
     },
     "data/hna/projections/08115.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5583
+      "bytes": 5738
     },
     "data/hna/projections/08117.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5729
+      "bytes": 5720
     },
     "data/hna/projections/08119.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5469
+      "bytes": 5624
     },
     "data/hna/projections/08121.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5574
+      "bytes": 5730
     },
     "data/hna/projections/08123.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5672
+      "bytes": 5831
     },
     "data/hna/projections/08125.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5513
+      "bytes": 5721
     },
     "data/hna/projections/places.json": {
       "featureCount": 0,
