@@ -515,6 +515,7 @@ test:incommuter-where-they-live
 test:housing-need-face-validity
 test:deal-calc-absence
 test:deal-tornado-gap-credit
+test:tornado-sensitivity-equity
 test:deal-p123-gap-limits
 test:deal-calc-permit-cost-context
 test:ranking-augmentation
