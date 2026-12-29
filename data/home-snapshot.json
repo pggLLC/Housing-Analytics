@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-28T11:54:08.861Z",
+  "generated": "2026-12-29T10:16:05.110Z",
   "values": {
     "renter_cost_burden_pct": 52.9,
     "lihtc_property_count": 926,
@@ -47,7 +47,7 @@
       "source": "fetchedAt"
     },
     "data/hna/projections/08.json": {
-      "updated": "2026-12-26T14:22:14Z",
+      "updated": "2026-12-29T09:24:56Z",
       "source": "updated"
     },
     "data/co_ami_gap_by_county.json": {
