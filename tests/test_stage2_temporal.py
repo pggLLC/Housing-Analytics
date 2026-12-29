@@ -561,10 +561,13 @@ class TestProjectionBaseYear:
         )
 
     def test_base_housing_units_consistent_with_vacancy(self, sample_projection):
-        """base.housing_units must be consistent with households / (1 - vacancy)."""
+        """base.housing_units must be consistent with the profile's households / (1 - vacancy).
+
+        Since 29 Dec 2026 base.households is the SDO household file's count; the county
+        profile's own count, the one its units and vacancy describe, is households_profile."""
         base = sample_projection['base']
         vacancy = base['vacancy_rate'] / 100.0
-        expected_units = base['households'] / (1 - vacancy)
+        expected_units = base.get('households_profile', base['households']) / (1 - vacancy)
         assert abs(base['housing_units'] - expected_units) < 1.0, (
             f'base.housing_units {base["housing_units"]} != '
             f'expected {expected_units}'
@@ -578,7 +581,7 @@ class TestProjectionBaseYear:
         base = proj['base']
         assert 'vacancy_rate' in base, 'Statewide 08.json is missing vacancy_rate in base'
         vacancy = base['vacancy_rate'] / 100.0
-        expected_units = base['households'] / (1 - vacancy)
+        expected_units = base.get('households_profile', base['households']) / (1 - vacancy)
         assert abs(base['housing_units'] - expected_units) < 1.0, (
             f'Statewide housing_units {base["housing_units"]} != '
             f'expected {expected_units} (vacancy_rate={base["vacancy_rate"]})'
