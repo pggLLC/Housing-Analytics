@@ -317,6 +317,7 @@
     "test:acs-vintage-labels": "node test/acs-vintage-label-integrity.test.js",
     "test:co-demographics-fresh": "python3 scripts/build_co_demographics.py --check",
     "test:county-demographics-contract": "node test/county-demographics-contract.test.js",
+    "test:county-demographics-no-downgrade": "node test/county-demographics-no-downgrade.test.js",
     "test:acs-etl": "node test/acs-etl.test.js",
     "test:xss-projection-surfaces": "node test/xss-projection-surfaces.test.js",
     "test:tax-credit-insights-data": "node test/tax-credit-insights-data.test.js",

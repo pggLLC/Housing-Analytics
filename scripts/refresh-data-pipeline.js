@@ -246,11 +246,27 @@ function parseAcsRows(rows, year) {
   return counties;
 }
 
+// The ACS year of the committed county file (meta.dataset "2024/acs/acs5"), or null.
+function committedAcsYear(file = OUT_FILE) {
+  try {
+    const m = String(JSON.parse(fs.readFileSync(file, 'utf8')).meta.dataset || '').match(/^(\d{4})\//);
+    return m ? Number(m[1]) : null;
+  } catch (_) { return null; }
+}
+
 async function fetchCensusCountyData() {
   console.log('\n[pipeline] Step: Fetch Census ACS county data for Colorado');
 
   let lastErr = null;
+  // Never replace the committed file with an older vintage: when the Census API times out on the newest
+  // year (HTTP 524 on 29 Dec 2026), falling back a year overwrote 2024 counties with 2023 and left
+  // statewide at 2024, which county-demographics-contract rejects. Older years are skipped instead.
+  const committedYear = committedAcsYear();
   for (const year of candidateYears) {
+    if (committedYear && year < committedYear) {
+      console.warn(`  ✗ ACS ${year} skipped: the committed file is already ACS ${committedYear}`);
+      continue;
+    }
     const url = buildCensusAcsUrl(year, ACS_VARS);
     // Log URL without key for security
     const safeUrl = url.replace(/key=[^&]+/, 'key=REDACTED');
@@ -359,7 +375,7 @@ async function main() {
   console.log('\n[pipeline] Refresh complete.');
 }
 
-module.exports = { parseAcsRows };
+module.exports = { parseAcsRows, committedAcsYear };
 
 if (require.main === module) {
   main().catch(function (err) {
