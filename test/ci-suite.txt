@@ -169,6 +169,7 @@ test:deal-calc-cost-limit-plan
 test:site-figures
 test:acs-vintage-labels
 test:county-demographics-contract
+test:county-demographics-no-downgrade
 test:acs-etl
 test:xss-projection-surfaces
 test:tax-credit-insights-data
