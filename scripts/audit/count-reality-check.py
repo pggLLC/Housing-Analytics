@@ -52,6 +52,9 @@ import os
 import statistics
 import sys
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'hna'))
+from town_recent_signals import town_signals  # noqa: E402
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 
@@ -70,14 +73,7 @@ def load(rel):
         return json.load(fh)
 
 
-def share(a, b, min_b):
-    if a is None or b is None or b < min_b:
-        return None
-    return a / b
-
-
 FUNDED_EVENT_STAGES = ('funded', 'under_construction', 'land_funded')
-MIN_PERMIT_YEARS = 5
 
 
 def band(project):
@@ -103,9 +99,6 @@ def band(project):
 
 def towns(inputs):
     P, SDO, SC, PM, LW = (inputs[k] for k in ('places', 'sdo_towns', 'sdo_counties', 'permits', 'workers'))
-    years = PM['years']
-    wy = sorted(int(y) for y in LW['meta']['years'])
-    w0, w1 = str(wy[0]), str(wy[-1])
     out, skipped = [], {'cross_county': 0, 'too_small': 0, 'county_not_growing': 0, 'under_two_signals': 0}
     for g, r in sorted(P.items()):
         if r.get('cross_county'):
@@ -122,30 +115,7 @@ def towns(inputs):
         county_grow = grow / own
         if county_grow < MIN_COUNTY_GROWTH:
             skipped['county_not_growing'] += 1; continue
-        sig = {}
-        t = SDO.get(g); ch = (SC.get(c) or {}).get('households')
-        if t and ch:
-            cy = dict(zip(ch['years'], ch['values']))
-            th = t.get('occupiedhousingunits') or {}
-            if th.get('2020') is not None and th.get('2025') is not None and 2020 in cy and 2025 in cy:
-                sig['households_2020_25'] = share(th['2025'] - th['2020'], cy[2025] - cy[2020], 100)
-        pp = PM['places'].get(g); pc = PM['counties'].get(c)
-        gaps, permit_years = [], []
-        if pp and pc:
-            # Same years on both sides: only years the town reported in full (12 months) and the
-            # county has a figure. A missing year is left out, never read as 0 homes.
-            months = pp.get('months_reported') or [None] * len(years)
-            ok = [i for i, y in enumerate(years)
-                  if pp['units_total'][i] is not None and pc['units_total'][i] is not None and months[i] == 12]
-            key = 'permits_%d_%d' % (years[0] % 100, years[-1] % 100)
-            sig[key] = share(sum(pp['units_total'][i] for i in ok), sum(pc['units_total'][i] for i in ok), 100) \
-                if len(ok) >= MIN_PERMIT_YEARS else None
-            permit_years = [years[i] for i in ok]
-            gaps = [y for y, m in zip(years, months) if (m is None or m < 12) and y >= 2019]
-        lp = LW['places'].get(g); lc = LW['counties'].get(c)
-        if lp and lc and lp['workers'].get(w0) is not None and lp['workers'].get(w1) is not None:
-            sig['workers_%s_%s' % (w0[2:], w1[2:])] = share(
-                lp['workers'][w1] - lp['workers'][w0], (lc['workers'].get(w1) or 0) - (lc['workers'].get(w0) or 0), 200)
+        sig, permit_years, gaps = town_signals(g, c, SDO, SC, PM, LW)
         vals = [v for v in sig.values() if v is not None]
         if len(vals) < 2:
             skipped['under_two_signals'] += 1; continue
