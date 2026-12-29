@@ -380,7 +380,13 @@ def main() -> int:
             "cross_county": bool(rec["member_counties"] and len(rec["member_counties"]) > 1),
             "years": years,
             "incremental_units_needed": scaled_incremental,
-            "replacement_cumulative": scale_series(replacement, share),
+            # Wear-out follows the town's existing homes (its household share), not where growth lands: a town that
+            # has stopped growing still loses old homes (Codex on HA #3560). Household share is not county-scaled:
+            # towns' household shares cannot pass the county's households.
+            "replacement_cumulative": scale_series(
+                replacement,
+                rec["shares"]["household"] if rec["shares"]["household"] is not None else share,
+            ),
             "incremental_tenure_adjusted": scale_series(tenure, share),
             "shares": {
                 "household": rounded(rec["shares"]["household"]),
@@ -410,6 +416,9 @@ def main() -> int:
                 "cross_county_places": sum(1 for rec in outputs.values() if rec["cross_county"]),
                 "counties_in_ledger": len(post_ledger),
             },
+            "replacement_rule": (
+                "replacement_cumulative = county replacement x household_share (the town's existing homes; since 2026-12-29, was x blended_share from 2026-12-28); growth series use blended_share."
+            ),
             "formula": (
                 "blended_share = 0.8 x (0.5 x household_share + 0.5 x the town's 2010-2024 share of county household growth) "
                 "+ 0.2 x the median of the town's recent signals (SDO households 2020-25, BPS permits 2016-25 full-report years, "

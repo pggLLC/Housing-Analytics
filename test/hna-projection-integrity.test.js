@@ -993,8 +993,23 @@ function assertPermitNeedFollowsPlaceProjections() {
   assert.deepEqual(stale, [], 'permits.json need block matches places.json; rerun scripts/hna/build_permits.py');
 }
 
+// Wear-out follows a town's existing homes (household share), not the growth split: a built-out town with a zero
+// growth share still loses old homes (Codex on HA #3560). Manitou Springs, El Paso County.
+function assertWearOutFollowsHouseholdShare() {
+  const places = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/hna/projections/places.json'), 'utf8')).places;
+  const county = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/hna/projections/08041.json'), 'utf8'));
+  const m = places['0848445'];
+  assert(m && m.shares.blended === 0 && m.shares.basis === 'growth_built_out', 'Manitou Springs is a built-out town with a zero growth share');
+  const i = m.years.indexOf(2036), j = county.years.indexOf(2036);
+  const want = county.housing_need.replacement.cumulative_units[j] * m.shares.household;
+  assert(m.replacement_cumulative[i] > 0, 'Manitou Springs still has homes that wear out');
+  assert(Math.abs(m.replacement_cumulative[i] - want) < 0.5 + 0.001 * want,
+    `Manitou Springs wear-out ${m.replacement_cumulative[i]} = county ${county.housing_need.replacement.cumulative_units[j]} x household share ${m.shares.household}`);
+}
+
 (async function main() {
   assertProjectionData();
+  assertWearOutFollowsHouseholdShare();
   assertPermitNeedFollowsPlaceProjections();
   assertRankingUsesTheSameLedgerAsThePage();
   await assertCountyReconciliationNote();
