@@ -9395,7 +9395,7 @@
             '<span><strong style="color:var(--accent);">🏦 Perm-rate hint:</strong> ' +
               '10Y Treasury ' + t10.value.toFixed(2) + '% (FRED, ' + _escHtml(t10.date || '—') + ') + ' +
               '<label>spread <input type="number" id="dc-perm-spread" min="0" max="5" step="0.05" value="' + spread.toFixed(2) + '" ' +
-                'style="width:4.2em;font-size:.8125rem;" aria-label="Assumed perm-loan spread over the 10-year Treasury, percentage points"> pts</label> = ' +
+                'style="width:5.2em;font-size:.8125rem;" aria-label="Assumed perm-loan spread over the 10-year Treasury, percentage points"> pts</label> = ' +
               '<strong id="dc-perm-hint">' + (t10.value + spread).toFixed(2) + '%</strong>' +
             '</span>' +
             '<button type="button" id="dc-freddie-apply" ' +
@@ -9405,7 +9405,9 @@
           '</div>' +
           '<div style="margin-top:.2rem;font-size:.8125rem;color:var(--faint);">' +
             'Source: <a href="https://fred.stlouisfed.org/series/DGS10" target="_blank" rel="noopener" style="color:var(--accent);">FRED DGS10</a>. ' +
-            'The spread is ' + _escHtml(a.note || 'a COHO assumption') + ' Get a lender rate sheet before an LOI.' +
+            'The spread is ' + _escHtml(a.note || 'a COHO assumption.') +
+            (a.source_url && /^https:\/\//.test(a.source_url) ? ' <a href="' + _escHtml(a.source_url) + '" target="_blank" rel="noopener" style="color:var(--accent);">Rate sheet</a>.' : '') +
+            ' Get a lender rate sheet before an LOI.' +
           '</div>';
         var spreadEl = document.getElementById('dc-perm-spread');
         var hintEl = document.getElementById('dc-perm-hint');

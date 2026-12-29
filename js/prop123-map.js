@@ -225,6 +225,9 @@
     return {
       record: record,
       coveredBy: coveredBy,
+      // The one county whose filing covers this CDP, by name (also when that
+      // county filed only for 2027–2029, Alamosa County).
+      coveredCounty: countyRecords.length === 1 && (coveredBy || coveredNext) ? countyRecords[0].county : null,
       countyRecords: countyRecords.length > 1 ? countyRecords : [],
       status: status,
       fastTrack: fastTrack,

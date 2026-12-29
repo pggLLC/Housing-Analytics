@@ -293,7 +293,7 @@
 
   function setChartScopeNote(canvasId, message) {
     const canvas = document.getElementById(canvasId);
-    const box = canvas && canvas.closest ? canvas.closest('.chart-box') : null;
+    const box = canvas && canvas.closest ? canvas.closest('.chart-box, .timeline-chart') : null;
     const parent = box && box.parentElement;
     if (!parent) return;
     let note = parent.querySelector('[data-hna-chart-scope-note="' + canvasId + '"]');
@@ -7711,79 +7711,107 @@
   // Prop 123 / compliance (stubs)
   // ---------------------------------------------------------------------------
 
-  function renderProp123Section(profile, geoType, countyFips) {
-    // Renders the two Prop 123 charts:
-    //   chartProp123Growth      — required 3% annual affordable-unit growth
-    //                              trajectory from a baseline derived from
-    //                              the current housing stock (DP04_0001E)
-    //   chartProp123Historical  — placeholder when historical compliance
-    //                              data isn't yet available; shows the
-    //                              jurisdiction's commitment status from
-    //                              data/policy/prop123_jurisdictions.json
-    //
-    // Pre-fix: this function was a stub. Both canvases existed in the HTML
-    // but no JS rendered them. Audit pass 2026-05-10 wired them.
+  // The goal from one DOLA record: its verified requirement, else the homes its filing projects.
+  function prop123GoalOf(r, safeNum) {
+    var v = r && r.compliance_verified;
+    if (v && v.required_units_met != null) return safeNum(v.required_units_met);
+    return r && r.proposed_units != null ? safeNum(r.proposed_units) : null;
+  }
+
+  // What the goal cards may say when this place has no filing of its own:
+  // 'unavailable' (DOLA's list did not load), 'county' (one county's filing
+  // covers this CDP: its goals are county-wide, not the CDP's), 'counties'
+  // (a CDP across county lines), or null. Codex on #3550 (Clifton, Durango).
+  function prop123NoOwnFiling(record, ctx) {
+    if (record) return null;
+    if (ctx && ctx.sourceLoaded === false) return 'unavailable';
+    if (ctx && ctx.coveredCounty) return 'county';
+    if (ctx && ctx.countyCount > 1) return 'counties';
+    return null;
+  }
+
+  function prop123CountyLine(placeLabel, ctx, nextCycle, safeNum, fmtNum, esc) {
+    esc = esc || escHtml;
+    var county = ctx.coveredCounty;
+    var first = prop123GoalOf(ctx.coveredBy, safeNum);
+    var next = nextCycle && nextCycle.filing && nextCycle.filing.unit_goal != null ? safeNum(nextCycle.filing.unit_goal) : null;
+    var parts = [];
+    if (first != null) parts.push('its 2024–2026 goal is ' + fmtNum(first) + ' homes');
+    if (next != null) parts.push('its 2027–2029 goal is ' + fmtNum(next) + ' homes');
+    return esc(placeLabel || 'This place') + ' is unincorporated, so ' + esc(county) + '’s filing covers it. '
+      + (parts.length ? 'The goals are county-wide, not split by place: ' + parts.join(', and ') + '.'
+        : 'DOLA lists no goal for that filing.');
+  }
+
+  function renderProp123Section(profile, geoType, countyFips, record, nextCycle, ctx) {
+    // Renders the two Prop 123 charts from DOLA's own figure for the
+    // jurisdiction: its verified requirement where DOLA has one, else the
+    // homes its filing projects (data/policy/prop123_jurisdictions.json).
+    //   chartProp123Growth      — the 2024–2026 goal added a third a year
+    //   chartProp123Historical  — the same goal, with an "Actual" series
+    //                              left empty until DOLA publishes counts
+    // No COHO estimate of the baseline (drift review 27 Dec 2026; paul
+    // 29 Dec, "Do the six waiting items"): the old 6%-of-all-homes proxy
+    // ran low against every DOLA filing tested (Durango 52 vs DOLA's 184).
+    // For 2024–2026 the goal is 3% of the baseline a year, 9% over the
+    // cycle, simple (C.R.S. § 29-32-105(1)(a)); from 2027 HB26-1313 sets it
+    // from building permits, so the charts stop at 2026.
     if (!profile) return;
     const t = chartTheme();
     const safeNum = U().safeNum;
     const fmtNum  = U().fmtNum;
+    const verified = record && record.compliance_verified;
+    const required = verified && verified.required_units_met != null ? safeNum(verified.required_units_met) : null;
+    const proposed = record && record.proposed_units != null ? safeNum(record.proposed_units) : null;
+    const goal = required != null ? required : proposed;
+    const goalWhat = required != null ? 'DOLA’s verified requirement' : 'the homes the DOLA filing projects';
+    const years = ['2023', '2024', '2025', '2026'];
+    const added = goal == null ? null : years.map((y, k) => Math.round(goal * k / 3));
 
-    // ── chartProp123Growth — the 2024–2026 cycle's unit goal ────────────
-    // For 2024–2026, a committed jurisdiction's goal was 3% of its baseline
-    // per year in new or newly affordable homes — 9% over the cycle, simple
-    // not compound (C.R.S. § 29-32-105(1)(a)). From 2027 HB26-1313 sets the
-    // goal from building permits, so the chart stops at 2026. The "baseline" is the
-    // jurisdiction's current affordable-housing inventory; we estimate
-    // it from total occupied housing units × LIHTC participation share.
-    // Real baselines come from CDOLA jurisdictional filings — until those
-    // are wired in, we show the REQUIRED-GROWTH trajectory at the assumed
-    // baseline so analysts can see the magnitude of the commitment.
+    // No goal (no DOLA filing): clear both charts, so the last place's goal
+    // does not stay on screen beside "no filing" (Codex on #3550).
+    if (!added) {
+      const charts = S().charts;
+      ['chartProp123Growth', 'chartProp123Historical'].forEach(function (id) {
+        if (charts[id]) { charts[id].destroy(); delete charts[id]; }
+      });
+    }
+    // A place with only a 2027–2029 filing: the 2024–2026 charts stay empty, and
+    // say where its goal is (Codex on #3550: Alamosa County, Northglenn).
+    const noOwn = prop123NoOwnFiling(record, ctx);
+    const laterGoal = !added && !noOwn && nextCycle && nextCycle.filing && nextCycle.filing.unit_goal != null
+      ? safeNum(nextCycle.filing.unit_goal) : null;
+    const placeName = ctx && ctx.geoLabel ? ctx.geoLabel : 'This place';
+    setChartScopeNote('chartProp123Growth', noOwn === 'unavailable'
+      ? 'DOLA’s filing list did not load, so the goal cannot be shown. Try again later.'
+      : noOwn === 'county'
+      ? 'No filing of its own to chart. ' + prop123CountyLine(placeName, ctx, nextCycle, safeNum, fmtNum, function (v) { return String(v); })
+      : noOwn === 'counties'
+      ? 'No filing of its own to chart. It spans more than one county; each county’s filing covers its part (see the filing card).'
+      : laterGoal != null
+      ? 'No 2024–2026 filing on DOLA’s list, so no 2024–2026 goal to chart. The 2027–2029 filing’s goal is '
+        + fmtNum(laterGoal) + ' homes.'
+      : null);
     const growthCanvas = document.getElementById('chartProp123Growth');
-    if (growthCanvas) {
-      const totalUnits  = safeNum(profile.DP04_0001E) || 0;
-      // Heuristic: assume ~6% of total housing stock is currently the
-      // "affordable" baseline (mix of LIHTC, HOME, vouchers, NHTF). Real
-      // jurisdiction-specific baselines come from CDOLA filings.
-      const baseline = Math.round(totalUnits * 0.06);
-      const years = [];
-      const required = [];
-      for (let y = U().PROP123_FIRST_CYCLE_START - 1; y <= U().PROP123_FIRST_CYCLE_END; y++) {
-        years.push(String(y));
-        required.push(U().calculateGrowthTarget(baseline, U().prop123CycleYears(y)));
-      }
+    if (growthCanvas && added) {
       makeChart(growthCanvas.getContext('2d'), {
         type: 'line',
         data: {
           labels: years,
           datasets: [{
-            label: 'Goal on COHO’s estimated baseline: + 3% a year (2024–2026)',
-            data: required,
+            label: 'Homes added toward the 2024–2026 goal (' + goalWhat + ')',
+            data: added,
             borderColor: t.c1,
-            backgroundColor: t.c1 + '22',
-            fill: true,
+            backgroundColor: 'transparent',
             borderWidth: 2,
             pointRadius: 3,
-            tension: 0.25,
-          }, {
-            label: 'COHO’s estimated baseline (6% of all homes, not a DOLA figure)',
-            data: years.map(() => baseline),
-            borderColor: t.muted,
-            borderWidth: 1,
-            borderDash: [4, 4],
-            pointRadius: 0,
+            tension: 0,
           }],
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          plugins: {
-            legend: { labels: { color: t.text } },
-            tooltip: {
-              callbacks: {
-                label: ctx => `${ctx.dataset.label}: ${fmtNum(ctx.parsed.y)} units`,
-              },
-            },
-          },
+          plugins: { legend: { labels: { color: t.text } } },
           scales: {
             x: { ticks: { color: t.muted }, grid: { display: false } },
             y: { ticks: { color: t.muted, callback: v => fmtNum(v) }, grid: { color: t.border } },
@@ -7792,33 +7820,22 @@
       });
     }
 
-    // ── chartProp123Historical — compliance tracking placeholder ───────
-    // Homes are documented to DOLA by the end of each three-year cycle
-    // (Dec 31, 2026 for 2024–2026); annual reports are not required. Until
-    // those filings are aggregated, we show the baseline year and the
-    // 2024–2026 goal.
     const histCanvas = document.getElementById('chartProp123Historical');
-    if (histCanvas) {
-      const totalUnits  = safeNum(profile.DP04_0001E) || 0;
-      const baseline = Math.round(totalUnits * 0.06);
-      const years = ['2023', '2024', '2025', '2026'];
-      // Show baseline (2023) + the cycle goal + an "actual" line that's
-      // null until real reporting data lands.
-      const required = years.map(y => U().calculateGrowthTarget(baseline, U().prop123CycleYears(Number(y))));
+    if (histCanvas && added) {
       makeChart(histCanvas.getContext('2d'), {
         type: 'line',
         data: {
           labels: years,
           datasets: [{
-            label: 'Goal on COHO’s estimated baseline (3% a year, 2024–2026)',
-            data: required,
+            label: 'Goal (' + goalWhat + ', a third a year)',
+            data: added,
             borderColor: t.c1,
             backgroundColor: 'transparent',
             borderWidth: 2,
             pointRadius: 3,
-            tension: 0.25,
+            tension: 0,
           }, {
-            label: 'Actual (CDOLA filings — not yet aggregated)',
+            label: 'Actual (DOLA publishes no yearly count)',
             data: years.map(() => null),
             borderColor: t.c5,
             borderWidth: 2,
@@ -7842,29 +7859,33 @@
           },
         },
       });
+    }
 
-      // Update the inline status text above the chart
-      const statusEl = document.getElementById('prop123HistoricalStatus');
-      if (statusEl) {
-        statusEl.textContent = `COHO’s estimated baseline (6% of all homes, not a DOLA figure): ${fmtNum(baseline)} affordable units. ` +
-          `Goal by the end of 2026 (3% of baseline per year, 9% in all): ${fmtNum(required[3])} units. ` +
-          `From 2027 the goal is set from building permits (HB26-1313). ` +
-          `DOLA cycle filings will populate the "Actual" series once aggregated.`;
-      }
+    const statusEl = document.getElementById('prop123HistoricalStatus');
+    if (statusEl) {
+      const next = record && record.next_cycle && record.next_cycle.unit_goal != null ? safeNum(record.next_cycle.unit_goal) : null;
+      statusEl.textContent = goal == null && noOwn === 'unavailable'
+        ? 'DOLA’s filing list did not load, so there is no goal to show. Try again later.'
+        : goal == null && noOwn === 'county'
+        ? prop123CountyLine(placeName, ctx, nextCycle, safeNum, fmtNum, function (v) { return String(v); }) + ' From 2027 the goal is set from building permits (HB26-1313).'
+        : goal == null && noOwn === 'counties'
+        ? 'No filing of its own. It spans more than one county; each county’s filing covers its part. From 2027 the goal is set from building permits (HB26-1313).'
+        : goal == null
+        ? 'No commitment filing on DOLA’s list, so there is no goal to show. From 2027 the goal is set from building permits (HB26-1313).'
+        : `The 2024–2026 goal: ${fmtNum(goal)} homes (${goalWhat}). ` +
+          (next != null ? `For 2027–2029 the filing’s goal is ${fmtNum(next)} homes. ` : '') +
+          'From 2027 the goal is set from building permits (HB26-1313). DOLA publishes no yearly count of homes added, so "Actual" stays empty.';
     }
   }
 
   /**
    * Populate the Prop 123 baseline / fast-track cards on HNA. The HTML
    * ships these with "Select a geography…" placeholders that never
-   * cleared because no renderer touched them. With a profile in hand
-   * we can derive a directional baseline (6% of housing stock) and
-   * surface who runs fast-track review here (the law sets no population
-   * threshold; a CDP is covered by its county).
-   *
-   * The baseline is intentionally a directional estimate — the
-   * jurisdiction-specific number comes from CDOLA Prop 123
-   * commitment filings. Labelled so the user knows it's an estimate.
+   * cleared because no renderer touched them. The goal card shows DOLA's
+   * own figure for the jurisdiction (its verified requirement, else the
+   * homes its filing projects, plus the 2027–2029 goal), never a COHO
+   * estimate; the fast-track card says who runs fast-track review here
+   * (the law sets no population threshold; a CDP is covered by its county).
    */
   // CDPs are selected as geoType 'place' and marked by their label; a CDP
   // that has since incorporated files and reviews on its own.
@@ -7876,64 +7897,62 @@
   }
 
   // record: this jurisdiction's own DOLA commitment filing, if it has one.
-  function renderProp123BaselineAndFastTrack(profile, geoType, geoLabel, record) {
+  function renderProp123BaselineAndFastTrack(profile, geoType, geoLabel, record, nextCycle, ctx) {
     var safeNum = U().safeNum;
     var fmtNum  = U().fmtNum;
 
     // ── Baseline: 60% AMI rentals (directional) ─────────────────────
     var baselineEl = document.getElementById('prop123BaselineContent');
     if (baselineEl) {
-      var totalUnits = safeNum(profile && profile.DP04_0001E) || 0;
-      if (totalUnits > 0) {
-        // Heuristic: ~6% of total housing stock is the directional
-        // affordable baseline (mix of LIHTC, HOME, vouchers, NHTF).
-        // Jurisdiction-specific numbers come from CDOLA filings;
-        // matches the estimator used by chartProp123Growth.
-        var baseline = Math.round(totalUnits * 0.06);
-        var required3yr = U().calculateGrowthTarget(baseline, 3);
-        // DOLA's own figure is the commitment; COHO's 6% estimate is only
-        // a stand-in where DOLA has none (integrity review #8).
-        var verified = record && record.compliance_verified;
-        var dolaRequired = verified && verified.required_units_met != null ? safeNum(verified.required_units_met) : null;
-        var dolaProposed = record && record.proposed_units != null ? safeNum(record.proposed_units) : null;
-        var cohoEstimate = 'COHO’s estimate (~6% of '
-            + fmtNum(totalUnits) + ' total housing units in '
-            + escHtml(geoLabel || 'this area')
-            + '), not a DOLA figure: a baseline of ' + fmtNum(baseline)
-            + ' affordable homes. 3% of it a year adds <strong style="color:var(--text)">'
-            + fmtNum(required3yr - baseline) + ' homes</strong> by the end of 2026 ('
-            + fmtNum(required3yr) + ' in all).';
-        var head, lead;
-        if (dolaRequired != null) {
-          head = fmtNum(dolaRequired) + ' homes required (DOLA)';
-          lead = 'DOLA counts ' + fmtNum(dolaRequired) + ' homes as '
-            + escHtml(geoLabel || 'this jurisdiction') + '’s required 2024–2026 commitment, verified '
-            + escHtml(verified.unit_commitment || '') + '. That is the commitment; the estimate that follows is not.'
-            + (dolaProposed != null ? ' The filing projected ' + fmtNum(dolaProposed) + ' homes.' : '')
-            + '<br>For comparison, ' + cohoEstimate;
-        } else if (dolaProposed != null) {
-          head = fmtNum(dolaProposed) + ' homes in the filing (DOLA)';
-          lead = escHtml(geoLabel || 'This jurisdiction') + '’s DOLA commitment filing projects '
-            + fmtNum(dolaProposed) + ' homes for 2024–2026'
-            + (record.filing_date ? ' (filed ' + escHtml(record.filing_date) + ')' : '')
-            + '. DOLA has not yet published a verified count.<br>For comparison, ' + cohoEstimate;
-        } else {
-          head = fmtNum(baseline) + ' units (COHO estimate)';
-          lead = '<strong>' + cohoEstimate.slice(0, 15) + '</strong>' + cohoEstimate.slice(15);
-        }
-        baselineEl.innerHTML =
-          '<div style="font-size:1.5rem;font-weight:800;color:var(--text);margin:0 0 .25rem">'
-            + head + '</div>'
-          + '<p style="margin:0;color:var(--muted);font-size:1.133rem;line-height:1.45">'
-            + lead + '<br>'
-            + 'Jurisdiction-specific figures come from CDOLA Prop 123 '
-            + 'commitment filings. From 2027 the goal is set from building '
-            + 'permits instead (HB26-1313).</p>';
+      // DOLA's own figures only (drift review 27 Dec 2026; paul 29 Dec, "Do the six waiting items"). The old
+      // 6%-of-all-homes baseline ran low against every DOLA filing tested (Durango: 52 homes vs DOLA's 184).
+      var verified = record && record.compliance_verified;
+      var dolaRequired = verified && verified.required_units_met != null ? safeNum(verified.required_units_met) : null;
+      var dolaProposed = record && record.proposed_units != null ? safeNum(record.proposed_units) : null;
+      var nextGoal = record && record.next_cycle && record.next_cycle.unit_goal != null ? safeNum(record.next_cycle.unit_goal)
+        : (nextCycle && nextCycle.filing && nextCycle.filing.unit_goal != null ? safeNum(nextCycle.filing.unit_goal) : null);
+      var nextLine = nextGoal != null ? ' For 2027–2029 the filing’s goal is ' + fmtNum(nextGoal) + ' homes.' : '';
+      var head, lead;
+      var noOwn = prop123NoOwnFiling(record, ctx);
+      if (noOwn === 'unavailable') {
+        head = 'Source unavailable';
+        lead = 'DOLA’s filing list did not load, so the goal cannot be shown. Try again later.';
+      } else if (noOwn === 'county') {
+        head = 'Covered by ' + escHtml(ctx.coveredCounty);
+        lead = prop123CountyLine(geoLabel, ctx, nextCycle, safeNum, fmtNum);
+      } else if (noOwn === 'counties') {
+        head = 'Covered by its counties';
+        lead = escHtml(geoLabel || 'This place') + ' is unincorporated and spans more than one county; each county’s filing covers its part. The filing card lists them.';
+      } else if (dolaRequired != null) {
+        head = fmtNum(dolaRequired) + ' homes required (DOLA)';
+        lead = 'DOLA counts ' + fmtNum(dolaRequired) + ' homes as '
+          + escHtml(geoLabel || 'this jurisdiction') + '’s required 2024–2026 commitment, verified '
+          + escHtml(verified.unit_commitment || '') + '.'
+          + (dolaProposed != null ? ' The filing projected ' + fmtNum(dolaProposed) + ' homes.' : '') + nextLine;
+      } else if (dolaProposed != null) {
+        head = fmtNum(dolaProposed) + ' homes in the filing (DOLA)';
+        lead = escHtml(geoLabel || 'This jurisdiction') + '’s DOLA commitment filing projects '
+          + fmtNum(dolaProposed) + ' homes for 2024–2026'
+          + (record.filing_date ? ' (filed ' + escHtml(record.filing_date) + ')' : '')
+          + '. DOLA has not yet published a verified count.' + nextLine;
+      } else if (nextGoal != null) {
+        // Only a 2027–2029 filing (Codex on #3550: Alamosa County and five others).
+        head = 'No 2024–2026 filing';
+        lead = escHtml(geoLabel || 'This jurisdiction') + ' has no 2024–2026 commitment filing on DOLA’s list. '
+          + 'Its 2027–2029 filing’s goal is ' + fmtNum(nextGoal) + ' homes.';
       } else {
-        baselineEl.innerHTML =
-          '<p style="margin:0;color:var(--muted);font-size:1.133rem">'
-          + 'Housing-stock data not available for this geography.</p>';
+        head = 'No DOLA filing';
+        lead = escHtml(geoLabel || 'This jurisdiction') + ' has no commitment filing on DOLA’s list, so there is no goal to show. '
+          + 'The baseline is a count only the filer can give.';
       }
+      baselineEl.innerHTML =
+        '<div style="font-size:1.5rem;font-weight:800;color:var(--text);margin:0 0 .25rem">'
+          + head + '</div>'
+        + '<p style="margin:0;color:var(--muted);font-size:1.133rem;line-height:1.45">'
+          + lead + '<br>'
+          + 'From DOLA’s Prop 123 commitment filings '
+          + '(<a href="https://cdola.colorado.gov/commitment-filings" target="_blank" rel="noopener">cdola.colorado.gov</a>). '
+          + 'From 2027 the goal is set from building permits instead (HB26-1313).</p>';
     }
 
     // ── Fast-track review (C.R.S. § 29-32-105(2)) ───────────────────
