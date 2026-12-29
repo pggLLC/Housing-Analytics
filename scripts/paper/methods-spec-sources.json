@@ -536,6 +536,18 @@
       "reviewed": "2026-12-28"
     },
     {
+      "section": "m-calc-rate",
+      "title": "First mortgage rate hint (Deal calculator)",
+      "sources": [
+        {
+          "file": "js/deal-calculator.js",
+          "function": "_initFreddieBenchmark",
+          "sha": "7700de768c2039ad"
+        }
+      ],
+      "reviewed": "2026-12-29"
+    },
+    {
       "section": "m-price-pace",
       "title": "Tax credit price panel (Deal calculator)",
       "sources": [
