@@ -155,6 +155,12 @@
         { value: '243 homes', label: 'Preserved by CHFA\u2019s CAHP fund as of Sept 2024', source: 'CHFA, CAHP', href: 'https://www.chfainfo.com/rental-housing/multifamily-lending/affordable-housing-preservation-fund' }
       ],
       next: [{ href: '#/opportunity/preservation', label: 'Preservation inventory \u2192' }, { href: '#/deal-calculator', label: 'Test an acquisition and rehab deal', secondary: true }]
+    },
+    // How to use this site (paul, 29 Dec 2026, "publish one guide"): its words are the site's own page (site-guide.html).
+    'site-guide': {
+      answer: 'Where each menu leads, the five steps from a town to a deal, and eight short how-tos, one task each.', ledeAsNote: true,
+      menu: 'policy', introTitle: 'Start here',
+      next: [{ href: '#/places', label: 'Pick a place \u2192' }, { href: '#/projects', label: 'Build a deal', secondary: true }]
     }
   };
 

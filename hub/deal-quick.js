@@ -1520,7 +1520,7 @@
 
   global.LabDealQuick = { view: view, kind: function () { return kind; }, lead: function () { return kind === 'sale' ? null : lastLead; }, build: build, pilotCap: pilotCap, pilotAward: pilotAward, softCtx: softCtx, tranches: tranches, scaledLines: scaledLines, scaledOpex: scaledOpex, splitHomes: splitHomes, marketMix: marketMix, allowanceFor: allowanceFor, sizeTotals: sizeTotals, permRate: permRate, boostFor: boostFor, designations: designations, stateCap: stateCap, stateGone: stateGone, YEARS: YEARS, softCap: softCap, SOFT: SOFT, TIERS: TIERS, START: START,
     place: pagePlace, fullTool: fullTool, handoff: handoff, rentalParams: rentalParams, saleParams: saleParams, landProblem: landProblem, adopt: adopt,
-    kind: function () { return kind; }, committedGapCard: committedGapCard,
+    committedGapCard: committedGapCard,
     _inputs: function () { return data && q.county ? build(q, data, mods()) : null; },
     _state: function () { return q; }, _basicFields: function (units) { return basicFields(units); }, _follow: follow, _data: function (d) { data = d; asked = true; },
     startCost: startCost, costGrowth: costGrowth, COST_DEALS: COST_DEALS, COST_RURAL: COST_RURAL, COST_TRIBAL: COST_TRIBAL,

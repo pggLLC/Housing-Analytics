@@ -94,6 +94,8 @@
           { label: 'Who holds housing posts', lab: '#/housing-posts', desc: 'State housing appointments at DOLA, CHFA, OEDIT and the State Housing Board.' }] },
         { label: 'Elections', lab: '#/elections', desc: 'Ballot measures and results that shape housing policy.' }] },
       { title: 'Research and data', about: 'Briefs and papers, methods, and every data file.', items: [
+        // How to use this site (paul, 29 Dec 2026, "publish one guide"): the one guide to the site, first in its group.
+        { label: 'How to use this site', lab: '#/guide/site-guide', desc: 'The four menus, the five deal steps, and eight short how-tos.' },
         { label: 'Data and methods', lab: '#/data', desc: 'Every data file, method and check, on one page.' },
         { label: 'Research library', lab: '#/research', desc: 'Every paper, brief and guide in one list: search, sort and filter.', also: [
           { label: 'Middle-income rental', lab: '#/middle-income', desc: 'The middle-income credit, Prop 123 Equity and town deed restrictions: who each serves.' },
