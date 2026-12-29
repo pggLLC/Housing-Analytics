@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-29T11:32:09.945Z",
+    "generated_at": "2026-12-29T11:43:05.744Z",
     "root": "data/",
     "file_count": 2051,
-    "total_size_bytes": 255537576,
+    "total_size_bytes": 255600904,
     "kinds": {
       "json": 1997,
       "geojson": 35,
@@ -400,8 +400,8 @@
     {
       "path": "alerts/alerts_archive.json",
       "kind": "json",
-      "size_bytes": 3866730,
-      "mtime": "2026-12-28T11:57:04.867Z",
+      "size_bytes": 3930571,
+      "mtime": "2026-12-29T11:43:04.250Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -409,7 +409,7 @@
       ],
       "key_count": 2,
       "primary_array_key": "alerts",
-      "primary_array_length": 7875,
+      "primary_array_length": 8005,
       "primary_array_first_keys": [
         "title",
         "date",
@@ -424,7 +424,7 @@
       "path": "alerts/outlet-decisions.json",
       "kind": "json",
       "size_bytes": 5909,
-      "mtime": "2026-12-28T11:57:06.374Z",
+      "mtime": "2026-12-29T11:43:04.250Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -466,8 +466,8 @@
     {
       "path": "alerts/outlet-review.json",
       "kind": "json",
-      "size_bytes": 46627,
-      "mtime": "2026-12-28T12:01:39.730Z",
+      "size_bytes": 46771,
+      "mtime": "2026-12-29T11:43:04.250Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -491,7 +491,7 @@
       "path": "alerts/owner-news.json",
       "kind": "json",
       "size_bytes": 324,
-      "mtime": "2026-12-28T11:57:05.905Z",
+      "mtime": "2026-12-29T11:43:04.250Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -37708,8 +37708,8 @@
     {
       "path": "manifest.json",
       "kind": "json",
-      "size_bytes": 259843,
-      "mtime": "2026-12-29T11:31:25.002Z",
+      "size_bytes": 259967,
+      "mtime": "2026-12-29T11:43:04.206Z",
       "shape": "object",
       "keys": [
         "generated",
@@ -42570,7 +42570,7 @@
       "path": "policy/housing-events.json",
       "kind": "json",
       "size_bytes": 147416,
-      "mtime": "2026-12-28T12:01:39.672Z",
+      "mtime": "2026-12-29T11:43:04.251Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -43606,8 +43606,8 @@
     {
       "path": "policy_briefs.json",
       "kind": "json",
-      "size_bytes": 1068084,
-      "mtime": "2026-12-28T12:01:12.937Z",
+      "size_bytes": 1067303,
+      "mtime": "2026-12-29T11:43:04.255Z",
       "shape": "object",
       "keys": [
         "meta",
