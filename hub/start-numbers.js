@@ -14,7 +14,7 @@
 //   bedrooms                      Census ACS B25042, renter homes by bedrooms (data/market/acs_renter_bedrooms_co.json)
 //   rent ceilings                 ChfaRentLimits.maxGrossRent on CHFA's 2026 table; HUD FY2027 Fair Market Rents
 //   vacancy                       CHFA's minimum (data/policy/lihtc-underwriting-rules.json, pro_forma_vacancy)
-//   cost lines                    the Deal Calculator's example budget scaled to the total (LabDealQuick.scaledLines),
+//   cost lines                    the Deal calculator's example budget scaled to the total (LabDealQuick.scaledLines),
 //                                 as the live quick estimate scales it
 // Two published figures that are not in the site's data yet are written below with their sources: the Division
 // of Housing's 2026 apartment utility allowance for its Area 1, and the project costs in Grand Junction's
@@ -531,7 +531,7 @@
         'The study’s own figure, ' + esc(money(GJ_COST.studyFigure)) + ', also counts market-rate and partly affordable projects. These are 2023 and 2024 costs, not brought forward. ' +
         '<a href="' + GJ_COST.url + '">Source</a>.</p>' +
         '<label class="check-line"><input type="checkbox" id="' + fid(at, 'cost') + '" name="cost"' + (r.wantCost ? ' checked' : '') + '> Also put ' + esc(money(total)) + ' (' + r.homes + ' homes at ' + esc(money(r.cost.perHome)) + ') on Financials</label>' +
-        '<p class="note">Financials needs the cost in lines to count tax credits. The total is split the way the Deal Calculator’s example budget splits it, which is a made-up example, not a local project. Replace the lines with your own budget.</p>';
+        '<p class="note">Financials needs the cost in lines to count tax credits. The total is split the way the deal calculator’s example budget splits it, which is a made-up example, not a local project. Replace the lines with your own budget.</p>';
     } else {
       costText = '<p>No public, local cost per home was found for ' + esc(r.countyName) + ', so costs stay blank. Financials then shows the rents, operating income and the loan they carry, but no credits or gap until you enter costs. A statewide average is not used.</p>';
     }

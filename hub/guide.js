@@ -72,7 +72,7 @@
         'investors/2': '2026 pricing: $0.82 national for 9%, $0.83 for 4%, $0.81 Colorado median (Novogradac 2026-Q2).',
         'resources/0': 'Related COHO pages and outside sources: Novogradac, HUD, NCSHA and others.'
       },
-      next: [{ href: '#/deal-calculator', label: 'Test a LIHTC deal in the Deal Calculator →' }, { href: '#/guide/deal-team', label: 'Who does what on a deal', secondary: true }]
+      next: [{ href: '#/deal-calculator', label: 'Test a LIHTC deal in the Quick tax credit estimate →' }, { href: '#/guide/deal-team', label: 'Who does what on a deal', secondary: true }]
     },
     // Article pages copied word for word by scripts/build-guide-pages.js (mode 'h2'). No facts strip: a fact
     // would have to quote the page, and these pages lead with their own short answer.
@@ -92,8 +92,8 @@
         ] });
       },
       inserts: { 'dt-cra': function (html, params) { return global.LabCra ? global.LabCra.insert(html, params) : html; } }, diagram: cardsFrom({ from: 'dt-team', rows: true, title: 'Who works for whom on a deal', max: 9 }), introTitle: 'In short', next: [{ href: '#/guide/lihtc-basics', label: 'LIHTC basics \u2192' }, { href: '#/deal-calculator', label: 'Test a LIHTC deal', secondary: true }] },
-    // Part of the live Deal Calculator page: its reading sections, below the calculator there.
-    'deal-reading': { menu: 'deal', diagram: cardsFrom({ from: 'what-makes-lihtc-deals-actually-hard', title: 'What makes LIHTC deals hard' }), introTitle: 'In short', next: [{ href: '#/deal-calculator', label: 'Back to the Deal Calculator \u2192' }, { href: '#/guide/lihtc-basics', label: 'LIHTC basics', secondary: true }] },
+    // Part of the live Deal calculator page: its reading sections, below the calculator there.
+    'deal-reading': { menu: 'deal', diagram: cardsFrom({ from: 'what-makes-lihtc-deals-actually-hard', title: 'What makes LIHTC deals hard' }), introTitle: 'In short', next: [{ href: '#/deal-calculator', label: 'Back to the Quick tax credit estimate \u2192' }, { href: '#/guide/lihtc-basics', label: 'LIHTC basics', secondary: true }] },
     'green-building': { answer: 'What CHFA asks of every tax credit building on energy and green design, what it costs, and what still earns points.', menu: 'deal', diagram: cardsFrom({ from: 'gb-requirements', title: 'What CHFA requires of every project' }), introTitle: 'In short', next: [{ href: '#/deal-calculator', label: 'Test a LIHTC deal \u2192' }, { href: '#/guide/lihtc-basics', label: 'LIHTC basics', secondary: true }] },
     'resident-services': { menu: 'deal', diagram: cardsFrom({ from: 'rs-how', kind: 'flow', title: 'How services help, step by step' }), introTitle: 'In short', next: [{ href: '#/guide/deal-team', label: 'Who does what on a deal \u2192' }, { href: '#/deal-calculator', label: 'Test a LIHTC deal', secondary: true }] },
     // The legislation watch reads the same record as Legislation: one card here, the full list one tap down
@@ -103,7 +103,7 @@
       if (!T || !E || !E.lawWatch || !global.LabUI) return html;
       var s = global.LabUI.load({ law: E.FILES.law });
       return (s.data ? E.lawWatch(s.data.law, ['cra', 'lihtc', 'nmtc', 'itc-ptc']) : '') + '<details class="counted"><summary>Every law and rule on this page</summary>' + html + '</details>';
-    } }, diagram: craBars, introTitle: 'In short', next: [{ href: '#/deal-calculator', label: 'Test equity prices in the Deal Calculator \u2192' }, { href: '#/guide/deal-team', label: 'Which banks invest', secondary: true }] },
+    } }, diagram: craBars, introTitle: 'In short', next: [{ href: '#/deal-calculator', label: 'Test equity prices in the Quick tax credit estimate \u2192' }, { href: '#/guide/deal-team', label: 'Which banks invest', secondary: true }] },
     'ahcia': { menu: 'policy', diagram: cardsFrom({ from: 'key-provisions-impacting-lihtc-productio', title: 'The key provisions for tax credit production' }), introTitle: 'In short', next: [{ href: '#/equity-pricing', label: 'What credits sell for now \u2192' }, { href: '#/guide/lihtc-basics', label: 'LIHTC basics', secondary: true }] },
     'fair-housing': { answer: 'What the 2025 to 2026 federal changes did to fair housing enforcement, and what still protects renters and buyers.', menu: 'policy', diagram: cardsFrom({ from: 'what-is-changing-and-what-is-not', title: 'What survives, and what has gone' }), introTitle: 'In short', next: [{ href: '#/places', label: 'See a place\u2019s needs \u2192' }, { href: '#/guide/housing-authority', label: 'Starting a housing authority', secondary: true }] },
     // Read from the live page at a newer commit than the pin (latest: true in the build); it has no intro before its first heading.

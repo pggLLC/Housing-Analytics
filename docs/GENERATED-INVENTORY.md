@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-29T05:38:40.459Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-29T11:31:42.865Z. Do not edit by hand.
 
 ---
 
@@ -72,7 +72,7 @@
 | `market-analysis.html` | Full market study | COHO Analytics | 9.5 KB |
 | `market-intelligence.html` | Colorado Deep Dive | COHO Analytics | 1.1 KB |
 | `member-sign-in.html` | Member sign in | COHO Analytics | 9.9 KB |
-| `methods.html` | Computational Methods | COHO Analytics | 73.2 KB |
+| `methods.html` | Computational Methods | COHO Analytics | 74.2 KB |
 | `og-card.html` | Share card — COHO Analytics | 2.1 KB |
 | `opportunities-hub.html` | Opportunities · COHO Analytics | 12.3 KB |
 | `pipeline.html` | How Affordable Housing Gets Built in Colorado | COHO Analytics | 2.2 KB |
@@ -99,11 +99,11 @@
 
 ## Data Files (`data/**/*.json`)
 
-1997 JSON files found.
+1998 JSON files found.
 
 | File | Size | Valid JSON | Notes |
 |------|------|-----------|-------|
-| `data/_manifest.json` | 1006.3 KB | ✅ | — |
+| `data/_manifest.json` | 1008.4 KB | ✅ | — |
 | `data/_qa-status.json` | 7.3 KB | ✅ | — |
 | `data/affordable-housing/chfa-awards/2026-round-one.json` | 15.8 KB | ✅ | — |
 | `data/affordable-housing/chfa-awards/2026-round-two.json` | 29.2 KB | ✅ | — |
@@ -353,6 +353,7 @@
 | `data/hna/chas_affordability_gap.json` | 162.8 KB | ✅ | — |
 | `data/hna/chas_affordable_available.json` | 1.21 MB | ✅ | — |
 | `data/hna/combined-regions.json` | 1.4 KB | ✅ | — |
+| `data/hna/county-owner-costs.json` | 21.3 KB | ✅ | — |
 | `data/hna/cross-county-places.json` | 9.7 KB | ✅ | — |
 | `data/hna/derived/geo-derived.json` | 6.2 KB | ✅ | — |
 | `data/hna/derived/place_county_lookup.json` | 11.6 KB | ✅ | — |
@@ -777,7 +778,7 @@
 | `data/hna/jurisdiction-metrics-digest/0847345.json` | 44.3 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0848060.json` | 45.7 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0848115.json` | 45.4 KB | ✅ | — |
-| `data/hna/jurisdiction-metrics-digest/0848445.json` | 45.9 KB | ✅ | — |
+| `data/hna/jurisdiction-metrics-digest/0848445.json` | 45.8 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0848500.json` | 45.4 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0848555.json` | 45.8 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0848940.json` | 44.3 KB | ✅ | — |
@@ -1112,7 +1113,7 @@
 | `data/hna/local-resources.json` | 146.1 KB | ✅ | — |
 | `data/hna/local-studies-additions.json` | 7.1 KB | ✅ | — |
 | `data/hna/local-studies.json` | 74.8 KB | ✅ | — |
-| `data/hna/ownership-need.json` | 807.5 KB | ✅ | — |
+| `data/hna/ownership-need.json` | 807.6 KB | ✅ | — |
 | `data/hna/permits.json` | 289.6 KB | ✅ | — |
 | `data/hna/place-chas-coverage-stats.json` | 11.7 KB | ✅ | — |
 | `data/hna/place-chas.json` | 1.28 MB | ✅ | — |
@@ -1837,7 +1838,7 @@
 | `data/jurisdiction-briefs/_lihtc-applications.json` | 438.9 KB | ✅ | — |
 | `data/kalshi/prediction-market.json` | 8.7 KB | ✅ | — |
 | `data/lihtc-trends-by-county.json` | 13.9 KB | ✅ | — |
-| `data/manifest.json` | 253.3 KB | ✅ | — |
+| `data/manifest.json` | 253.8 KB | ✅ | — |
 | `data/market/aamd-denver-vacancy.json` | 2.2 KB | ✅ | — |
 | `data/market/acs_median_rent_co.json` | 133.0 KB | ✅ | — |
 | `data/market/acs_older_rentals_co.json` | 836.4 KB | ✅ | — |
@@ -2105,7 +2106,7 @@
 
 ## Test Files
 
-849 test files found.
+850 test files found.
 
 | File | Size |
 |------|------|
@@ -2121,7 +2122,7 @@
 | `test/acs-tract-renter-income.test.js` | 4.3 KB |
 | `test/acs-tract-year-built.test.js` | 3.0 KB |
 | `test/acs-vintage-label-integrity.test.js` | 3.9 KB |
-| `test/affordability-defaults-inventory.test.js` | 6.9 KB |
+| `test/affordability-defaults-inventory.test.js` | 7.2 KB |
 | `test/affordable-housing-preservation-risk.test.js` | 8.4 KB |
 | `test/agency-funding.test.mjs` | 19.1 KB |
 | `test/ahcia-status.test.mjs` | 7.0 KB |
@@ -2426,7 +2427,7 @@
 | `test/helpers/jsdom-page.cjs` | 2.0 KB |
 | `test/helpers/jspdf-mock.cjs` | 3.1 KB |
 | `test/helpers/member-code.js` | 2.8 KB |
-| `test/helpers/render-home.js` | 11.7 KB |
+| `test/helpers/render-home.js` | 12.6 KB |
 | `test/helpers/share-link.cjs` | 655 B |
 | `test/historical-trends-real-data.test.js` | 16.6 KB |
 | `test/hmda-lookup.test.js` | 7.4 KB |
@@ -2469,7 +2470,7 @@
 | `test/hna-need-reconciliation.test.js` | 29.5 KB |
 | `test/hna-one-next-and-scope-words.test.js` | 10.4 KB |
 | `test/hna-orphan-charts-wired.test.js` | 5.4 KB |
-| `test/hna-ownership-need.test.js` | 38.0 KB |
+| `test/hna-ownership-need.test.js` | 38.4 KB |
 | `test/hna-ownership-strategy.test.js` | 14.5 KB |
 | `test/hna-pdf-charts-drawn.test.js` | 7.0 KB |
 | `test/hna-phase2-stubs-wired.test.js` | 8.0 KB |
@@ -2542,7 +2543,7 @@
 | `test/inventory-mtime-sync.test.js` | 26.5 KB |
 | `test/inventory-sync-push.test.js` | 15.7 KB |
 | `test/jurisdiction-boundaries.test.js` | 8.8 KB |
-| `test/jurisdiction-metrics-digest.test.js` | 44.7 KB |
+| `test/jurisdiction-metrics-digest.test.js` | 45.0 KB |
 | `test/jurisdiction-picker-hidden-card.test.js` | 3.8 KB |
 | `test/jurisdiction-return-trip.test.mjs` | 10.6 KB |
 | `test/jurisdiction-saved-on-pick.test.mjs` | 6.1 KB |
@@ -2611,9 +2612,10 @@
 | `test/one-step-bar.test.js` | 7.6 KB |
 | `test/orphan-nav-cleanup.test.js` | 3.7 KB |
 | `test/osm-buildings-not-zoning.test.js` | 2.7 KB |
+| `test/owner-costs.test.js` | 6.3 KB |
 | `test/ownership-answer-leads.test.js` | 6.4 KB |
 | `test/ownership-decision-chain.test.js` | 8.2 KB |
-| `test/ownership-finance.test.js` | 23.3 KB |
+| `test/ownership-finance.test.js` | 23.6 KB |
 | `test/ownership-funding-schema.test.js` | 6.1 KB |
 | `test/ownership-rental-separation.test.js` | 17.1 KB |
 | `test/ownership-resale.test.js` | 20.3 KB |
@@ -2664,7 +2666,7 @@
 | `test/pma-tract-display.test.js` | 8.7 KB |
 | `test/pma-transit-stops.test.js` | 32.0 KB |
 | `test/pma-transit.test.js` | 15.9 KB |
-| `test/pmi-gate-is-one-rule.test.mjs` | 11.2 KB |
+| `test/pmi-gate-is-one-rule.test.mjs` | 11.6 KB |
 | `test/policy-briefs-curated.test.js` | 71.2 KB |
 | `test/policy-data-currency.test.js` | 3.2 KB |
 | `test/policy-page-currency.test.mjs` | 6.3 KB |
@@ -2694,7 +2696,7 @@
 | `test/public-employers.test.mjs` | 3.2 KB |
 | `test/public-facing-numbers.test.js` | 12.5 KB |
 | `test/public-jobs.test.mjs` | 4.4 KB |
-| `test/public-land-contract.test.js` | 9.3 KB |
+| `test/public-land-contract.test.js` | 9.4 KB |
 | `test/qa-recent-changes.js` | 22.3 KB |
 | `test/qap-tod-points.test.js` | 17.0 KB |
 | `test/qct-dda-designation-unknown.test.js` | 10.2 KB |

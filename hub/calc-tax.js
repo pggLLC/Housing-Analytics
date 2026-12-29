@@ -1,4 +1,4 @@
-// The Deal Calculator's property tax callout on the Financials page (calculator move, piece C, 14 Nov 2026): for the
+// The Deal calculator's property tax callout on the Financials page (calculator move, piece C, 14 Nov 2026): for the
 // project's place, the local property tax exemption or PILOT on record, else the two statewide exemptions, with a
 // button that sets the exemption only when the program states a percentage, and the verified local fee measures as
 // context. It follows the live page's _dcEnsureAbatementBanner and _dcAppendFeeContext in js/deal-calculator.js and
