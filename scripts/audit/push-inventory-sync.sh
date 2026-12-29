@@ -84,7 +84,7 @@ git add -- "${FILES[@]}"
 git commit -F "$msg"
 
 if [ "$BRANCH" != "main" ]; then
-  bash scripts/push-update-pr.sh
+  bash scripts/push-update-pr.sh origin "HEAD:$BRANCH"
   emit "pushed=true"
   exit 0
 fi

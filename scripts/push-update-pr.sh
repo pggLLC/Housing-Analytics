@@ -4,7 +4,7 @@ set -euo pipefail
 # Local helper regression fixtures use disposable remotes without GitHub.
 if [ "${GITHUB_ACTIONS:-}" != true ]; then exec git push "$@"; fi
 # Preserve explicitly selected non-main branches, including local helper fixtures.
-target="${DATA_COMMIT_BRANCH:-${DERIVED_COMMIT_BRANCH:-main}}"
+target="${DATA_COMMIT_BRANCH:-${DERIVED_COMMIT_BRANCH:-${GITHUB_REF_NAME:-main}}}"
 for arg in "$@"; do
   case "$arg" in HEAD:*) target="${arg#HEAD:}" ;; esac
 done
