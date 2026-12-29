@@ -15,14 +15,35 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 const yaml = require('js-yaml');
 
+let passed = 0;
+function check(cond, msg) { assert.ok(cond, msg); passed += 1; console.log(`  ✓ ${msg}`); }
 const ROOT = path.resolve(__dirname, '..');
 const WF_DIR = path.join(ROOT, '.github', 'workflows');
 const SETUP = path.join(ROOT, '.github', 'actions', 'bot-push-key', 'setup.sh');
-const PUSHES = /git push|push-data-commit|commit-with-derived-chain|push-inventory-sync/;
+// Every script that pushes, directly or by calling one that does (found, not listed,
+// so a new wrapper such as commit-summary-backfill.sh cannot slip by: Codex, #3543).
+function pushingScripts() {
+  const all = [];
+  (function walk(d) {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) { if (e.name !== 'node_modules') walk(p); } else if (/\.(sh|js|mjs|cjs|py)$/.test(e.name)) all.push([p, fs.readFileSync(p, 'utf8')]);
+    }
+  })(path.join(ROOT, 'scripts'));
+  const found = new Set(all.filter(([, t]) => /\bgit push\b/.test(t)).map(([p]) => p));
+  for (let grew = true; grew;) {
+    grew = false;
+    for (const [p, t] of all) {
+      if (!found.has(p) && [...found].some((q) => t.includes(path.basename(q)))) { found.add(p); grew = true; }
+    }
+  }
+  return [...found].map((p) => path.basename(p));
+}
+const SCRIPTS = pushingScripts();
+const PUSHES = new RegExp(['git push', ...SCRIPTS].map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'));
+check(SCRIPTS.includes('commit-summary-backfill.sh') && SCRIPTS.includes('push-data-commit.sh'), `found ${SCRIPTS.length} pushing scripts, wrappers included`);
 const MARKER = `[${'skip'} ${'ci'}]`;
 
-let passed = 0;
-function check(cond, msg) { assert.ok(cond, msg); passed += 1; console.log(`  ✓ ${msg}`); }
 
 // 1. Every pushing job sets the key up right after its checkout.
 let jobs = 0;
@@ -87,9 +108,11 @@ function run(dir, env) {
   git('commit', '-q', '--allow-empty', '--amend', '--no-edit');
   const body = git('log', '-1', '--format=%B');
   check(body.split(MARKER).length === 2, 'amending does not add the marker twice');
-  git('checkout', '-q', '-b', 'chore/bot-pr');
-  git('commit', '-q', '--allow-empty', '-m', 'docs: sync');
-  check(!git('log', '-1', '--format=%B').includes(MARKER), 'a commit on a bot PR branch carries no marker (a squash merge would skip main\'s deploy)');
+  git('checkout', '-q', '-b', 'claude/some-branch');
+  git('commit', '-q', '--allow-empty', '-m', 'data: helper pushes HEAD:main from a named branch');
+  check(git('log', '-1', '--format=%B').includes(MARKER), 'a main-bound commit made on a named branch still carries the marker');
+  execFileSync('git', ['commit', '-q', '--allow-empty', '-m', 'docs: sync'], { cwd: dir, env: { ...GIT_ENV, BOT_PR_BRANCH: '1' } });
+  check(!git('log', '-1', '--format=%B').includes(MARKER), 'a commit for a bot PR branch carries no marker (a squash merge would skip main\'s deploy)');
   git('checkout', '-q', '--detach');
   execFileSync('git', ['commit', '-q', '--allow-empty', '-m', 'data: to a branch'], { cwd: dir, env: { ...GIT_ENV, DATA_COMMIT_BRANCH: 'feature' } });
   check(!git('log', '-1', '--format=%B').includes(MARKER), 'a data commit bound for a branch other than main carries no marker');

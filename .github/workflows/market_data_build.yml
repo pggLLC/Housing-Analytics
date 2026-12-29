@@ -381,7 +381,7 @@ jobs:
           # pull_request workflow at all), but it did suppress ci-checks when a
           # human later reopened or re-synced the PR on this head. #1925 ran
           # only CodeQL. ci-checks is now dispatched on this branch below.
-          git commit -m "chore(data): rebuild market data artifacts"
+          BOT_PR_BRANCH=1 git commit -m "chore(data): rebuild market data artifacts"
           if [ "${{ github.ref_name }}" = "main" ]; then
             git fetch origin main
             git rebase --autostash origin/main

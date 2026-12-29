@@ -23,17 +23,18 @@ git config core.sshCommand "ssh -i $key -o IdentitiesOnly=yes -o UserKnownHostsF
 git remote set-url --push origin "git@github.com:${GITHUB_REPOSITORY}.git"
 
 # Commits bound for main carry the skip-CI marker, so a bot commit starts nothing
-# there, as before. Commits on a bot's own PR branch (a named branch other than
-# main, or a DATA/DERIVED_COMMIT_BRANCH other than main) do not: a squash merge
-# of that PR would copy the marker into main and skip its deploy. The marker is
-# built here, never written out, so this file's own commits are not skipped.
+# there, as before. Commits for a bot's own PR branch do not: a squash merge of
+# that PR would copy the marker into main and skip its deploy. Those commits say
+# so with BOT_PR_BRANCH=1 (docs-sync, market_data_build), or name another branch
+# in DATA_COMMIT_BRANCH / DERIVED_COMMIT_BRANCH. The local branch name is not used:
+# the commit helpers push HEAD:main from whatever branch they run on (Codex, #3543).
+# The marker is built here, never written out, so this file's own commits are not skipped.
 marker=$(printf '[%s %s]' skip ci)
 hook="$(git rev-parse --git-path hooks)/commit-msg"
 mkdir -p "$(dirname "$hook")"
 cat > "$hook" <<HOOK
 #!/usr/bin/env bash
-branch=\$(git symbolic-ref -q --short HEAD || true)
-if [ -n "\$branch" ] && [ "\$branch" != main ]; then exit 0; fi
+[ "\${BOT_PR_BRANCH:-}" = 1 ] && exit 0
 for target in "\${DATA_COMMIT_BRANCH:-main}" "\${DERIVED_COMMIT_BRANCH:-main}"; do
   [ "\$target" = main ] || exit 0
 done
