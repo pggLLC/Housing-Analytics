@@ -1,4 +1,4 @@
-// The Deal Calculator's site and scale helpers on the Financials page (calculator move, piece D, 14 Nov 2026):
+// The Deal calculator's site and scale helpers on the Financials page (calculator move, piece D, 14 Nov 2026):
 //   1. Estimate gross area from the unit mix (the live page's dc-gsf-standard, dc-gsf-efficiency, dc-gsf-apply),
 //      on the live page's own module js/deal-calculator-unit-size.js and data/policy/unit-size-standards.json.
 //   2. Site coordinates, Detect and Use my location (dc-coords-lat, dc-coords-lon, dc-coords-detect, dc-coords-geo),

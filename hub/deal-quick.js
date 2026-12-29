@@ -1,4 +1,4 @@
-// Quick estimate on the Deal Calculator's front page: county, total development cost, the credit rate and homes
+// Quick estimate on the Deal calculator's front page: county, total development cost, the credit rate and homes
 // by income limit, with no project to set up. It answers the live page's "could this deal pencil?" panel with the
 // public site's own Deal Engine at the pin, fed the way deal-calculator.html feeds it before anyone itemizes:
 // its example cost budget scaled to the total (each line keeps its share), its example operating budget, its
@@ -210,23 +210,42 @@
       byCost: !!(r.max_project_cost_pct && caps.length > 1 && tdc * r.max_project_cost_pct / 100 < (r.max_amount || p && p.maxPerProject)) };
   }
   // The county's place on HUD's lists for the credit year: a nonmetro county DDA, its Small Area DDA ZIP codes (metro),
-  // and its QCT count. HUD's 2027 lists apply to credit allocated after 31 Dec 2026, so a 2027 or later credit year reads
-  // the 2027 nonmetro county DDAs from CHFA's 2027 Common Application (Archuleta and Chaffee in, San Miguel out). The
-  // Small Area DDA ZIP list on file is HUD's 2026 list; for a later year the site must be confirmed on HUD's 2027 map.
+  // and its QCT count. HUD's lists for a year apply to credit allocated in that year (91 FR 63573, section VII.A), so the
+  // estimate reads the list for its credit year: data/dda-colorado-<year>.json and data/qct-colorado-<year>.json, kept by
+  // the public site's HUD cache (scripts/hud/keep-year-copies.js). A credit year with no list of its own (later than
+  // HUD has published) reads the latest list and says to confirm the site on HUD's list for that year. When the list
+  // it reads predates 2027 (no year files, or only the 2026 copy loaded), a 2027 or later credit year takes the 2027
+  // county DDAs from CHFA's 2027 Common Application (Archuleta and Chaffee in, San Miguel out), as before.
+  function yearList(src, kind, cy) {
+    var years = Object.keys(src).map(function (k) { var m = new RegExp('^' + kind + '(\\d{4})$').exec(k); return m && src[k] ? Number(m[1]) : null; })
+      .filter(function (y) { return y; }).sort(function (a, b) { return a - b; });
+    if (!years.length) return null;
+    // No copy for this year or earlier (say the 2026 copy failed and only 2027 loaded): read none, so the file in
+    // effect is used rather than a later year's list (Codex on HA #3549).
+    var pick = years.filter(function (y) { return !cy || y <= cy; }).pop();
+    return pick ? src[kind + pick] : null;
+  }
   function designations(src, fips, creditYear) {
-    var feats = (src.dda && src.dda.features || []).map(function (f) { return f.properties || {}; });
-    var listYear = src.dda && src.dda.designationYear || null;
+    var cy = Number(creditYear) || 0;
+    var dda = yearList(src, 'dda', cy), qct = yearList(src, 'qct', cy);
+    dda = dda || src.dda; qct = qct || src.qct;
+    var feats = (dda && dda.features || []).map(function (f) { return f.properties || {}; });
+    var listYear = dda && dda.designationYear || null;
     var county = feats.filter(function (p) { return p.DDA_KIND === 'county' && p.GEOID === fips; })[0] || null;
     var zips = feats.filter(function (p) { return p.DDA_KIND === 'zip' && p.ZCTA5; }).map(function (p) { return String(p.ZCTA5); });
-    var qcts = (src.qct && src.qct.features || []).filter(function (f) { return f.properties && fips && ('08' + f.properties.COUNTY) === fips; }).length;
-    var app = src.apptables && src.apptables.counties, cy = Number(creditYear) || 0, zipYear = listYear;
-    if (cy >= 2027 && app) {
+    var qcts = (qct && qct.features || []).filter(function (f) { return f.properties && fips && ('08' + f.properties.COUNTY) === fips; }).length;
+    var qctYear = qct && qct.designationYear || listYear;
+    var app = src.apptables && src.apptables.counties, zipYear = listYear, fromApp = false;
+    // Whenever the list read predates 2027 (no year files, or the 2027 copy failed to load and 2026 did), a 2027 or
+    // later credit year takes the county DDAs from CHFA's 2027 table (Codex on HA #3549).
+    if (cy >= 2027 && app && (!listYear || listYear < 2027)) {
       var c = app[fips];
       county = c && c.chfa_dda ? { NAME: c.name + ' County', GEOID: fips } : null;
-      listYear = 2027;
+      listYear = 2027; fromApp = true;
     }
-    return { year: listYear, zipYear: zipYear, zipStale: !!(cy && zipYear && cy > zipYear), county: county, zips: zips, qcts: qcts,
-      countySource: cy >= 2027 && app ? 'CHFA 2027 Common Application county table' : 'HUD ' + (zipYear || '') + ' DDA file' };
+    return { year: listYear, zipYear: zipYear, qctYear: qctYear, zipStale: !!(cy && zipYear && cy > zipYear), qctStale: !!(cy && qctYear && cy > qctYear),
+      county: county, zips: zips, qcts: qcts,
+      countySource: fromApp ? 'CHFA 2027 Common Application county table' : 'HUD ' + (listYear || '') + ' DDA file' };
   }
   // The designation and evidence sent to the engine, or none with the reason.
   function boostFor(q, src) {
@@ -240,7 +259,7 @@
       return d.zips.indexOf(z) !== -1 ? { designation: 'sadda', evidence: 'HUD ' + zy + ' Small Area DDA list: ZIP ' + z + (d.zipStale ? '; confirm on HUD’s ' + (q.year || START.year) + ' list' : '') }
         : { designation: 'none', note: z ? 'ZIP ' + z + ' is not on HUD’s ' + zy + ' Small Area DDA list' + (d.zipStale ? '; check HUD’s ' + (q.year || START.year) + ' list.' : '.') : 'Enter the site’s ZIP code.' };
     }
-    if (pick === 'qct') return { designation: 'qct', evidence: 'Site in a HUD ' + (Number(q.year || START.year) >= 2027 ? q.year || START.year : year) + ' Qualified Census Tract (checked on HUD’s map)' };
+    if (pick === 'qct') return { designation: 'qct', evidence: 'Site in a HUD ' + (d.qctStale ? (q.year || START.year) : d.qctYear || year) + ' Qualified Census Tract (checked on HUD’s map)' };
     if (pick === 'chfa') return { designation: 'chfa', evidence: 'CHFA basis boost letter (assumed for screening)', pct: q.chfaPct };
     return { designation: 'none' };
   }
@@ -282,7 +301,11 @@
 
   var FILES = { chfa: 'data/chfa-income-rent-limits-2026.json', hud: 'data/hud-fmr-income-limits.json', equity: 'data/market/novogradac-equity-pricing.json',
     rules: 'data/policy/lihtc-underwriting-rules.json', fred: 'data/fred-data.json', assumptions: 'data/policy/lihtc-assumptions.json',
-    dda: 'data/dda-colorado.json', qct: 'data/qct-colorado.json', apptables: 'data/policy/chfa-common-app-tables.json', soft: 'data/policy/soft-funding-status.json',
+    dda: 'data/dda-colorado.json', qct: 'data/qct-colorado.json',
+    // HUD's lists by designation year (scripts/hud/keep-year-copies.js), read for the credit year. Optional: a pin
+    // without them reads the file in effect.
+    dda2026: 'data/dda-colorado-2026.json', dda2027: 'data/dda-colorado-2027.json', qct2026: 'data/qct-colorado-2026.json', qct2027: 'data/qct-colorado-2027.json',
+    apptables: 'data/policy/chfa-common-app-tables.json', soft: 'data/policy/soft-funding-status.json',
     demand: 'data/market/chfa_renter_demand_co.json',
     // Whether the town or county is a Prop 123 eligible jurisdiction (QAP 3.B.9 pilot): DOLA's commitment lists as the live
     // site keeps them, matched to a place by the site's own name rule (LocalIncentivesData.resolveFilingName).
@@ -301,7 +324,8 @@
     if (asked) return;
     asked = true;
     var keys = Object.keys(FILES);
-    Promise.all(keys.map(function (k) { return fetch(VENDOR + FILES[k]).then(function (r) { if (!r.ok) throw new Error(FILES[k] + ' ' + r.status); return r.json(); }); }))
+    var OPTIONAL = /^(dda|qct)\d{4}$/;
+    Promise.all(keys.map(function (k) { return fetch(VENDOR + FILES[k]).then(function (r) { if (!r.ok) { if (OPTIONAL.test(k)) return null; throw new Error(FILES[k] + ' ' + r.status); } return r.json(); }); }))
       .then(function (r) { data = {}; keys.forEach(function (k, i) { data[k] = r[i]; }); Shell.render(); })
       .catch(function (e) { failed = e.message; Shell.render(); });
   }
@@ -632,7 +656,7 @@
     var w = global.LabHna && global.LabHna.working ? global.LabHna.working() : null;
     return w && GEO.test(String(w.geoid || '')) ? String(w.geoid) : '';
   }
-  // The full Deal Calculator opens on the estimate typed here, not on its own example (functionality audit F1, 19 Nov
+  // The full deal calculator opens on the estimate typed here, not on its own example (functionality audit F1, 19 Nov
   // 2026: "Next" opened a $20M rental deal whatever was entered, and a for-sale estimate as a 9% rental). The scenario
   // goes in the full calculator's own share-link format, read by its own hydrate (js/deal-calculator-share.js): the
   // fragment "#v=1&...", each box by its id less "dc-", a ticked box as 1 or 0, a radio group under its first member's
@@ -863,6 +887,16 @@
     var extra = 'Without the ' + money(soft) + ' of gap funding entered here, which no program has awarded yet.' +
       (fills.length ? ' Left out, ' + fills.join(' and ') + '.' : '');
     return card('gapCommitted', 'Funding gap, committed money only', ok ? Math.max(v, 0) : null, 'Not available for these inputs.', esc(extra));
+  }
+  // Gap if these come through (paul, 28 Dec 2026, "add the if-awarded line"): beside the funding gap, the gap with the
+  // gap fillers that read Fits added, from the box's own engine rerun (fillPlan). Shown, never counted: the funding gap
+  // above stays the real one, since none of them is awarded until the program says so.
+  function ifAwardedCard(f) {
+    if (!f || !f.added || f.gap == null || !isFinite(f.gap)) return '';
+    var names = f.rows.filter(function (x) { return x.fit === 'yes'; }).map(function (x) { return x.label; });
+    var g = Math.abs(f.gap) < 1000 ? 0 : f.gap;
+    var extra = 'If ' + names.join(' and ') + (names.length > 1 ? ' are' : ' is') + ' awarded' + (g < 0 ? ', with ' + money(-g) + ' to spare' : '') + '. Not counted in the gap above.';
+    return card('gapIfAwarded', 'Gap if these come through', Math.max(g, 0), '', esc(extra));
   }
   function boostLine(r) {
     var b = r.costBasis && r.costBasis.basis && r.costBasis.basis.boost;
@@ -1139,14 +1173,15 @@
     lastRun = known(r.gap) && units > 0 ? { gap: r.gap, annualCredits: r.annualCredits, mortgage: r.mortgage, equity: r.equity, tdc: r.tdc, units: units,
       tiers: JSON.parse(JSON.stringify(q.tiers)), county: q.county, countyName: countyName(q.county), credit: q.credit, year: q.year, full: fullTool((global.LAB_LIVE != null ? global.LAB_LIVE : 'https://cohoanalytics.com/') + 'deal-calculator.html') } : null;
     var gapExtra = known(r.gap) ? (r.gap > 0 ? esc(money(r.gap / units)) + ' a home, ' + Math.round(r.gap / r.tdc * 100) + '% of the cost.' : r.gap < 0 ? 'Sources run ' + esc(money(-r.gap)) + ' above the cost.' : 'Sources cover the cost.') : '';
+    lastFill = known(r.gap) && r.gap > 0 ? fillPlan(r) : null;
     var cards = card('annualCredits', 'Annual federal credit', r.annualCredits, why('annualCredits'), boostLine(r)) +
       card('equity', 'Federal credit equity', r.equity, why('equity'), 'At $' + Number(r.equityPrice).toFixed(2) + ' a credit dollar.') +
       (q.state.on ? card('stateEquity', 'State credit equity', r.stateEquity, why('stateEquity'), 'If CHFA awards it, in credit year ' + esc(String(q.year)) + ', at $' + Number(q.state.price).toFixed(2) + (Number(q.state.price) === STATE_PRICE ? ' (COHO starting assumption)' : '') + '.') : '') +
       card('mortgage', 'First mortgage', r.mortgage, why('mortgage')) +
       (soft > 0 ? card('soft', 'Gap funding', soft) : '') +
-      card('deferredDevFee', 'Deferred developer fee', r.deferredDevFee, why('deferredDevFee'), 'Up to 40% of the fee, as the full Deal Calculator defers.') +
+      card('deferredDevFee', 'Deferred developer fee', r.deferredDevFee, why('deferredDevFee'), 'Up to 40% of the fee, as the full deal calculator defers.') +
       card('gap', 'Funding gap', r.gap, why('gap'), gapExtra) +
-      committedGapCard(r, soft);
+      committedGapCard(r, soft) + ifAwardedCard(lastFill);
     // What pays for the project, as shares of the cost.
     var parts = [['Federal credit equity', r.equity, 'equity'], ['State credit equity', r.stateEquity, 'equity state'], ['First mortgage', r.mortgage, 'mortgage'],
       ['Gap funding', soft, 'soft'], ['Deferred fee', r.deferredDevFee, 'fee'], ['Still to find', r.gap > 0 ? r.gap : 0, 'gap']].filter(function (x) { return known(x[1]) && x[1] > 0; });
@@ -1169,10 +1204,9 @@
       nextLink('quick-live-next', 'Full pro forma →') + '</p>';
     // The result card reads answer first (redesign, 22 Dec 2026): the figures and how the cost is paid, the way on, then
     // what the estimate is and is not.
-    lastFill = known(r.gap) && r.gap > 0 ? fillPlan(r) : null;
     return '<dl class="quick-out" id="quick-result" tabindex="-1" aria-live="polite">' + cards + '</dl>' + fillBox(lastFill) + bar + NEXT_SLOT + DISCLAIMER +
       '<p class="quick-back"><button type="button" class="linklike" data-quick-jump="inputs">↑ Back to the inputs</button></p>' + proForma(r, units) + sourcesUses(r, soft) + assumptionsList(r, units) +
-      (missing ? '<p class="note">An answer the quick estimate does not ask for, such as floor space when some homes are above the credit limits, goes in the <a href="' + esc(fullTool()) + '">full Deal Calculator ↗</a>.</p>' : '');
+      (missing ? '<p class="note">An answer the quick estimate does not ask for, such as floor space when some homes are above the credit limits, goes in the <a href="' + esc(fullTool()) + '">full deal calculator ↗</a>.</p>' : '');
   }
 
   function basicFields(units) {
@@ -1364,9 +1398,9 @@
     var tabs = global.LabDealQuickSale ? global.LabTpl.seg('Kind of deal', [['rental', 'Rental tax credit'], ['sale', 'Homes for sale']].map(function (k) {
       return { label: k[1], attrs: ' data-quick-kind="' + k[0] + '"', current: (sale ? 'sale' : 'rental') === k[0] };
     }), '', 'quick-kind') : '';
-    if (sale) return '<section class="tool-section quick" aria-labelledby="quick-title"><h2 id="quick-title">Quick estimate: homes for sale</h2>' + tabs +
+    if (sale) return '<section class="tool-section quick" aria-labelledby="quick-title"><h2 id="quick-title">Five answers: homes for sale</h2>' + tabs +
       '<p>Can buyers afford what the homes cost to build? Pick a county, a cost, the homes and the buyers’ income. No project needed.</p>' + global.LabDealQuickSale.view() + '</section>';
-    var head = '<section class="tool-section quick" aria-labelledby="quick-title"><h2 id="quick-title">Quick estimate: rental tax credit deal</h2>' + tabs +
+    var head = '<section class="tool-section quick" aria-labelledby="quick-title"><h2 id="quick-title">Five answers: rental tax credit deal</h2>' + tabs +
       '<p>Could a rental tax credit deal pencil? Pick a county, a cost and the homes, then add the boost, state credit and gap funding a deal would use. No project needed.</p>';
     if (failed) return head + '<p class="note" role="status">The data did not load (' + esc(failed) + ').</p></section>';
     if (!data) return head + '<p class="note" role="status">Loading the rent limits and pricing…</p></section>';
@@ -1422,7 +1456,7 @@
         return '<label class="field">' + t + '%<input name="quick:tier:' + t + '" type="number" min="0" step="1" inputmode="numeric" value="' + esc(String(q.tiers[t] || 0)) + '"></label>';
       }).join('') + '</div><p class="note">' + units + ' homes in all.' + (TIERS.every(function (t) { return (q.tiers[t] || 0) === START.tiers[t]; }) ? ' Starting mix, not yours: 15 homes at each of 30, 40, 50 and 60%.' : '') + '</p>' +
       (mk ? '<p class="callout quick-from-market" data-from-market="' + esc(mk.g) + '"><strong>From your market check:</strong> ' + esc(marketWords(mk)) + ', as you set them under Capture rate. <button type="button" class="linklike" data-quick-undo-market="1">Use the starting mix instead</button></p>' : '') +
-      (TIERS.every(function (t) { return (q.tiers[t] || 0) === START.tiers[t]; }) ? '<details class="quick-help" data-quick-fold="tiers-why"' + (folds['tiers-why'] ? ' open' : '') + '><summary>Why this mix?</summary><p>An even example that meets the federal test every tax credit rental must pass: here every home is at 60% of area median income or less, more than the 40% the usual election requires. The 60 homes match the full Deal Calculator’s starting count. Replace the mix with your plan.</p><p class="quick-help-src">Source: <a href="' + IRC + '">26 U.S.C. 42(g)(1)</a>.</p></details>' : '') +
+      (TIERS.every(function (t) { return (q.tiers[t] || 0) === START.tiers[t]; }) ? '<details class="quick-help" data-quick-fold="tiers-why"' + (folds['tiers-why'] ? ' open' : '') + '><summary>Why this mix?</summary><p>An even example that meets the federal test every tax credit rental must pass: here every home is at 60% of area median income or less, more than the 40% the usual election requires. The 60 homes match the full deal calculator’s starting count. Replace the mix with your plan.</p><p class="quick-help-src">Source: <a href="' + IRC + '">26 U.S.C. 42(g)(1)</a>.</p></details>' : '') +
       help('tiers', 'How many homes rent at each income limit, as a percent of the area’s median income. A home at 60% can only go to a household earning 60% or less, and its rent, with utilities, is capped at 30% of that income. Under the usual election at least 40% of the homes must be at 60% or less.',
         '<a href="' + IRC + '">26 U.S.C. 42(g)(1) and 42(g)(2)(A)</a>.') + '</fieldset>' +
       (q.county ? grp('Size, rents and running costs') + basicFields(units) + grp('Fine-tune (optional)', 'quick-grp-opt') + foldedExtras(units) + termsField() : '') + '</form>' +
@@ -1431,7 +1465,7 @@
         nx += saveBlock();
         return out.indexOf(NEXT_SLOT) > -1 ? out.replace(NEXT_SLOT, nx) : nx + out;
       })() + '</div></div>' +
-      '<p class="note">Every assumption is listed under Assumptions used. Boost designations are HUD’s ' + esc(String(designations(data, q.county).year || '')) + ' lists.</p></section>';
+      '<p class="note">Every assumption is listed under Assumptions used. Boost designations are HUD’s ' + esc(String(designations(data, q.county, q.year || START.year).year || '')) + ' lists.</p></section>';
   }
 
   document.addEventListener('submit', function (ev) {
@@ -1508,7 +1542,7 @@
     Shell.render();
   });
 
-  global.LabDealQuick = { view: view, lead: function () { return kind === 'sale' ? null : lastLead; }, build: build, pilotCap: pilotCap, pilotAward: pilotAward, softCtx: softCtx, tranches: tranches, scaledLines: scaledLines, scaledOpex: scaledOpex, splitHomes: splitHomes, marketMix: marketMix, allowanceFor: allowanceFor, sizeTotals: sizeTotals, permRate: permRate, boostFor: boostFor, designations: designations, stateCap: stateCap, stateGone: stateGone, YEARS: YEARS, softCap: softCap, SOFT: SOFT, TIERS: TIERS, START: START,
+  global.LabDealQuick = { view: view, kind: function () { return kind; }, lead: function () { return kind === 'sale' ? null : lastLead; }, build: build, pilotCap: pilotCap, pilotAward: pilotAward, softCtx: softCtx, tranches: tranches, scaledLines: scaledLines, scaledOpex: scaledOpex, splitHomes: splitHomes, marketMix: marketMix, allowanceFor: allowanceFor, sizeTotals: sizeTotals, permRate: permRate, boostFor: boostFor, designations: designations, stateCap: stateCap, stateGone: stateGone, YEARS: YEARS, softCap: softCap, SOFT: SOFT, TIERS: TIERS, START: START,
     place: pagePlace, fullTool: fullTool, handoff: handoff, rentalParams: rentalParams, saleParams: saleParams, landProblem: landProblem, adopt: adopt,
     kind: function () { return kind; }, committedGapCard: committedGapCard,
     _inputs: function () { return data && q.county ? build(q, data, mods()) : null; },

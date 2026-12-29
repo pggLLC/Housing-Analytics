@@ -1,15 +1,38 @@
 {
   "meta": {
-    "generated": "2026-12-28T12:01:39Z",
+    "generated": "2026-12-29T11:43:03Z",
     "method": "Housing News publishers not in data/alerts/outlet-register.json. Their stories show with an \"Unverified outlet\" tag until the outlet is ticked in the \"Outlets to review\" issue.",
     "week": {
-      "since": "2026-12-22",
-      "checked": 23,
-      "unverified": 1,
+      "since": "2026-12-23",
+      "checked": 20,
+      "unverified": 2,
       "weak": 2
     }
   },
   "outlets": [
+    {
+      "id": "6895bb2643",
+      "name": "NewsBreak: Local News & Alerts",
+      "domains": [
+        "newsbreak.com"
+      ],
+      "stories": 2,
+      "first_seen": "2026-12-10",
+      "last_seen": "2026-12-24",
+      "headlines": [
+        {
+          "title": "🍽️ Steamboat Springs hospitality: multiple jobs with housing & benefits",
+          "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOV21LZjRlczN6ZTlrdGE1R0o0X1AzdUZXOXNOdzVDbDBWMG9iLXBfbHEwWVprN1I2RVItZ1c5cVJoLVBGOGh0eUNVMWxFZDY0b183QzJFT0xLdmJ5dFlDbXNycHNLWFh5SkR0S0tad2ZabXdEMm5HM2MtS24tUDR6OGNOR2hsVGRFWExXNHBPbVBiWXNreURIOEE1Z2RCTlBWLWprdXVkVW5idVpxNWFBN1VNX20ybzhLWDNSaWdUUWM5S3BZaExyMWR4QlUta0NEVkNlblZYcVhQSklxaG9uZU9R?oc=5",
+          "date": "2026-12-24"
+        },
+        {
+          "title": "Colorado Springs ranks in bottom 10 housing markets for 2027",
+          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNNjViY3RDeER6STN3MExESlZKOER6T05YUUVwalZXVi1oblgwSEJkQkYyejZsUjJKSTVFdjV6UDEwMndkN3Z1WEZOQng0V1hLb0o1VnFHR0hjZi1UdUdLRHctM3JKRFBHN0pDQlNpVWwyaGhnZHgyMlJYYmlvV29WYUJET0dJTkxoTVYtdEtuWFFiazlDVGd2di0ydEpPcWtfZmNVSjF0TDZJekVFbEU1VUFZdw?oc=5",
+          "date": "2026-12-10"
+        }
+      ],
+      "first_listed": "2026-12-11"
+    },
     {
       "id": "55b97c2945",
       "name": "London Daily News",
@@ -209,24 +232,6 @@
           "title": "Affordable housing in WA is aging out of federal program. Bellingham units are safe — for now",
           "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOYzkzWFllcEl2akVLcElYdUtEaGs5b2JpcFhTcnJoVTlDMjBNOU5LY1g5T3pheXcwcU5KclN6U0lnNzdZYzhlN1NjMVo0bm8wTG1KbTduaVA3cThvYktxSVJBLTZCYmZJLXJaZXRBNnpxcXpDVmEwRkg0M1hqOHNEbDE5TmFRY055NGhGOEZITm9nRkVVNDJrSUJuTVdYX0tCUUx6ZU13aTNmaEFDTS1oRFoyVEtwVml3cGtCZmlsQXNlRHVQOWRGRGZPSGFqQQ?oc=5",
           "date": "2026-12-11"
-        }
-      ],
-      "first_listed": "2026-12-11"
-    },
-    {
-      "id": "6895bb2643",
-      "name": "NewsBreak: Local News & Alerts",
-      "domains": [
-        "newsbreak.com"
-      ],
-      "stories": 1,
-      "first_seen": "2026-12-10",
-      "last_seen": "2026-12-10",
-      "headlines": [
-        {
-          "title": "Colorado Springs ranks in bottom 10 housing markets for 2027",
-          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNNjViY3RDeER6STN3MExESlZKOER6T05YUUVwalZXVi1oblgwSEJkQkYyejZsUjJKSTVFdjV6UDEwMndkN3Z1WEZOQng0V1hLb0o1VnFHR0hjZi1UdUdLRHctM3JKRFBHN0pDQlNpVWwyaGhnZHgyMlJYYmlvV29WYUJET0dJTkxoTVYtdEtuWFFiazlDVGd2di0ydEpPcWtfZmNVSjF0TDZJekVFbEU1VUFZdw?oc=5",
-          "date": "2026-12-10"
         }
       ],
       "first_listed": "2026-12-11"
@@ -538,6 +543,24 @@
         }
       ],
       "first_listed": "2026-11-13"
+    },
+    {
+      "id": "ef8ce74046",
+      "name": "Center on Budget and Policy Priorities",
+      "domains": [
+        "cbpp.org"
+      ],
+      "stories": 1,
+      "first_seen": "2026-11-23",
+      "last_seen": "2026-11-23",
+      "headlines": [
+        {
+          "title": "HUD Publishes Proposed Rule that Would Take Away Rental Assistance, Create New Barriers",
+          "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQeUNLNnZZa2xhZzFCSTBtcEJqNHhKLTBKeVZlUkVud3UxSUpWQWRnS2tCdG5wU1hzdjBWZDdzbTI5SVRsbFd6OFU5WHFpRmtON2ExUXdpLXJpUFNnUUhOQUlKbGI2dHF2LU5Nd0F3TEhCV0ppSXgyc2pNSlBMcGVTcm96OHQ?oc=5",
+          "date": "2026-11-23"
+        }
+      ],
+      "first_listed": "2026-12-29"
     },
     {
       "id": "a5760673ab",
@@ -1052,24 +1075,6 @@
         }
       ],
       "first_listed": "2026-11-20"
-    },
-    {
-      "id": "ac244dd674",
-      "name": "Mansion Global",
-      "domains": [
-        "mansionglobal.com"
-      ],
-      "stories": 1,
-      "first_seen": "2026-09-29",
-      "last_seen": "2026-09-29",
-      "headlines": [
-        {
-          "title": "An Investor’s Ski-in, Ski-out Retreat in Steamboat Springs, Colorado, Lists for $20 Million",
-          "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNS2wtcU9DNnQwckl5SW1JQ1dtekx2RUNVUHVWd2tZeUViN0Z0dnRYYXNnLXNVRm0wR3c4elhSZlZ6NTBWY3o1RGo0ZkRaX3hkSi1FMkFGd3d6UlRjUkRrWUhoT3JGcWdncWVsVjhCX1dqNW5Ua0JsNkw0eGtFOWJoOHVmT1ZuTkk4WXpJWTB5eEJ4MEJnQmplTTBBcHpYOURJSnk2WExpWUd6LW5tLW5hMTZIT09sR3ZHdnd4R0NSd0tXMVUwakNvU2pKQzRYVE3SAdQBQVVfeXFMT2ZOeGpyeV9hZjNwUkRoSUFlMGJMazNCWkdwYmtOaHhWdld6a1Ixd0V2LUFpWXhTWmNuOGJtR2lhVVIzVlV5ZTA0RDNLd2tkWGY0VFNMNmh1dXIxcGFPdE1HOEVhNGEtRlFSZ1dNRUdFeU10SzZzWXhGNnI4UWZMc3hrd2V1dmFxai14RUxydXJvQnJWaXFnLWx2S2xhZl9oV3VJMUxNRV9SaVFUNVFDSHd1UHRXdVhRbkkwMnV4Nll4ODZjVGZFMUZWNDloeG92MmhTQzc?oc=5",
-          "date": "2026-09-29"
-        }
-      ],
-      "first_listed": "2026-12-17"
     }
   ]
 }

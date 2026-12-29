@@ -1,13 +1,13 @@
 # Data Source Discovery Report
 
-**Scan timestamp:** 2026-12-27T14:28:41.218Z
+**Scan timestamp:** 2026-12-28T17:57:35.265Z
 
 ## Summary
 
 | Metric | Count |
 |---|---|
-| Files scanned | 2045 |
-| New (unregistered) | 2013 |
+| Files scanned | 2046 |
+| New (unregistered) | 2014 |
 | Registered | 31 |
 | Stale (overdue) | 0 |
 | Aging (due soon) | 7 |
@@ -34,7 +34,7 @@
 - `data/affordable-housing/property-aliases.json` (1 KB)
 - `data/affordable-housing/property-websites.json` (31 KB)
 - `data/affordable-housing/regrid-parcels-by-place.json` (1 KB)
-- `data/alerts/alerts_archive.json` (5146 KB)
+- `data/alerts/alerts_archive.json` (3776 KB)
 - `data/alerts/outlet-decisions.json` (6 KB)
 - `data/alerts/outlet-register.json` (31 KB)
 - `data/alerts/outlet-review.json` (46 KB)
@@ -508,7 +508,7 @@
 - `data/hna/jurisdiction-metrics-digest/0819150.json` (44 KB)
 - `data/hna/jurisdiction-metrics-digest/0819355.json` (46 KB)
 - `data/hna/jurisdiction-metrics-digest/0819630.json` (45 KB)
-- `data/hna/jurisdiction-metrics-digest/0819795.json` (45 KB)
+- `data/hna/jurisdiction-metrics-digest/0819795.json` (46 KB)
 - `data/hna/jurisdiction-metrics-digest/0819850.json` (46 KB)
 - `data/hna/jurisdiction-metrics-digest/0820000.json` (46 KB)
 - `data/hna/jurisdiction-metrics-digest/0820275.json` (44 KB)
@@ -574,7 +574,7 @@
 - `data/hna/jurisdiction-metrics-digest/0829680.json` (46 KB)
 - `data/hna/jurisdiction-metrics-digest/0829735.json` (46 KB)
 - `data/hna/jurisdiction-metrics-digest/0829845.json` (44 KB)
-- `data/hna/jurisdiction-metrics-digest/0829955.json` (45 KB)
+- `data/hna/jurisdiction-metrics-digest/0829955.json` (46 KB)
 - `data/hna/jurisdiction-metrics-digest/0830340.json` (46 KB)
 - `data/hna/jurisdiction-metrics-digest/0830350.json` (44 KB)
 - `data/hna/jurisdiction-metrics-digest/0830420.json` (44 KB)
@@ -941,6 +941,7 @@
 - `data/hna/lehd/08121.json` (2 KB)
 - `data/hna/lehd/08123.json` (3 KB)
 - `data/hna/lehd/08125.json` (3 KB)
+- `data/hna/lehd/place-resident-workers.json` (74 KB)
 - `data/hna/lihtc/08001.json` (75 KB)
 - `data/hna/lihtc/08003.json` (7 KB)
 - `data/hna/lihtc/08005.json` (73 KB)
@@ -1086,15 +1087,15 @@
 - `data/hna/projections/08121.json` (5 KB)
 - `data/hna/projections/08123.json` (6 KB)
 - `data/hna/projections/08125.json` (5 KB)
-- `data/hna/projections/places.json` (948 KB)
-- `data/hna/ranking-index.json` (3363 KB)
+- `data/hna/projections/places.json` (1010 KB)
+- `data/hna/ranking-index.json` (3365 KB)
 - `data/hna/ranking-scenarios/balanced.json` (49 KB)
 - `data/hna/ranking-scenarios/commuter-pressure.json` (49 KB)
 - `data/hna/ranking-scenarios/large-gap.json` (49 KB)
 - `data/hna/ranking-scenarios/rate-sensitive.json` (49 KB)
 - `data/hna/ranking-scenarios/rural-lens.json` (49 KB)
 - `data/hna/recent-mover-tenure.json` (136 KB)
-- `data/hna/rental-strain.json` (289 KB)
+- `data/hna/rental-strain.json` (303 KB)
 - `data/hna/scenario-baseline/08001.json` (41 KB)
 - `data/hna/scenario-baseline/08003.json` (36 KB)
 - `data/hna/scenario-baseline/08005.json` (42 KB)
@@ -2001,11 +2002,11 @@
 - `data/policy/unit-size-standards.json` (5 KB)
 - `data/policy/vacancy-tax.json` (46 KB)
 - `data/policy/where-to-build-context.json` (34 KB)
-- `data/policy_briefs.json` (1056 KB)
+- `data/policy_briefs.json` (1043 KB)
 - `data/policy_briefs_curated.json` (458 KB)
 - `data/polymarket-curated.json` (6 KB)
 - `data/polymarket-data.json` (19 KB)
-- `data/polymarket-history.json` (305 KB)
+- `data/polymarket-history.json` (307 KB)
 - `data/processed/co_county_housing_indicators.geojson` (447 KB)
 - `data/processed/rent_burden_crosscheck.json` (648 KB)
 - `data/provenance/deal-calculator.json` (3 KB)
@@ -2030,10 +2031,10 @@
 
 ## ⏳ Aging Sources
 
-- undefined — 295 days since last update
-- undefined — 295 days since last update
-- undefined — 329 days since last update
-- undefined — 303 days since last update
-- undefined — 301 days since last update
-- undefined — 307 days since last update
-- undefined — 289 days since last update
+- undefined — 297 days since last update
+- undefined — 297 days since last update
+- undefined — 330 days since last update
+- undefined — 304 days since last update
+- undefined — 302 days since last update
+- undefined — 308 days since last update
+- undefined — 290 days since last update

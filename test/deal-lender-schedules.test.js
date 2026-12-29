@@ -339,3 +339,24 @@ test('engine: pure — caller inputs unchanged and stress runs do not recurse', 
 
 console.log('\n' + passed + ' passed, ' + failed + ' failed');
 if (failed) process.exitCode = 1;
+
+// Assumptions check F58 (28 Dec 2026): the resyndication screen applies the federal minimum rehabilitation test,
+// 26 U.S.C. 42(e)(3)(A)(ii): the greater of 20% of the building basis and $9,000 a home (2027, Rev. Proc. 2026-35).
+// Below it there is no new credit at all (42(d)(2)(B)(iv)). The test agrees with the screen's own basis and homes.
+{
+  const { computeDeal: cd } = require('../js/deal-engine');
+  const { inputsFor: inp } = require('./helpers/deal-engine-inputs.cjs');
+  const after = { 'dc-after-taxes': '500000', 'dc-after-refi-rate': '6', 'dc-after-refi-term': '35', 'dc-after-refi-dcr': '1.20',
+    'dc-after-refi-cost': '2', 'dc-after-land-pct': '10', 'dc-after-resyn-price': '0.85', 'dc-after-rehab-rate': '4' };
+  const resyn = (perHome) => { const i = inp('A'); Object.assign(i.fields, after, { 'dc-after-rehab-per-home': String(perHome) }); const r = cd(i); return { rs: r.schedules.exit.resyndication, units: r.units }; };
+  const { rs: pass, units } = resyn(60000);
+  const need = Math.max(0.2 * pass.acquisitionBasis, 9000 * units);
+  assert(Math.abs(pass.rehabTest.needed - need) < 1, 'F58: the minimum is the greater of 20% of the screen basis and $9,000 a home');
+  assert.strictEqual(pass.rehabTest.meets, true, 'F58: $60,000 a home meets it on the test deal');
+  assert(pass.equity > 0 && pass.note.includes('meets it'), 'F58: a passing rehab keeps its credit');
+  const below = Math.floor((need / units - 1000) / 1000) * 1000;
+  const { rs: fail } = resyn(below);
+  assert.strictEqual(fail.rehabTest.meets, false, 'F58: just under the minimum fails');
+  assert.strictEqual(fail.annualCredit, 0, 'F58: under the minimum there is no acquisition or rehab credit');
+  assert(fail.note.includes('short'), 'F58: the note says how far short');
+}

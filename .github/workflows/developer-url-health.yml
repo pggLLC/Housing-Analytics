@@ -23,6 +23,11 @@ concurrency:
 
 jobs:
   audit:
+    # The deploy key lives in the data-bots environment, which only main can use, so a
+    # branch cannot read it to push past main's checks (docs/OWNER-MANUAL.md).
+    environment:
+      name: ${{ github.ref == 'refs/heads/main' && 'data-bots' || '' }}
+      deployment: false
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -31,6 +36,10 @@ jobs:
           # Need a real token + persist-credentials so we can push the report
           persist-credentials: true
           token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Push with the data bots' deploy key (when set)
+        uses: ./.github/actions/bot-push-key
+        with:
+          key: ${{ secrets.BOT_DEPLOY_KEY }}
 
       - name: Set up Python
         uses: actions/setup-python@v7

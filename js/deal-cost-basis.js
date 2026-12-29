@@ -1007,7 +1007,8 @@
     var missing = [frac, rate, methods, limits].filter(function (r) { return !r.applied; })[0];
     if (missing) { out.reason = 'MIHTC rule ' + missing.key + ': ' + missing.reason + '.'; return out; }
     out.citations = { fraction: frac.citation, rate: rate.citation, methods: methods.citation, limits: limits.citation };
-    // Who the units serve, shown with the result: CHFA sets no MIHTC rent cap, only this income range.
+    // Who the units serve, shown with the result. The rent cap is set by law (HB24-1316, C.R.S. 39-22-5402(14): gross
+    // rent at most 30% of the imputed income limit, 1 person a studio, 1.5 a bedroom), which is CHFA's tier rent.
     var range = ruleStatus(args.rules, 'mihtc_income_range');
     out.incomeRange = range.applied ? { min: range.rule.min_ami_pct, max: range.rule.max_ami_pct, maxRuralResort: range.rule.max_ami_pct_rural_resort, citation: range.citation } : null;
     out.methodThree.reason = 'Not run: CHFA lists Method Three’s cost limits only in its application (' + methods.citation + ').';

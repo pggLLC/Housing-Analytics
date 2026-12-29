@@ -163,6 +163,11 @@ jobs:
 
   # ── Stage 3: BBox Fix ───────────────────────────────────────────────────────
   bbox-fix:
+    # The deploy key lives in the data-bots environment, which only main can use, so a
+    # branch cannot read it to push past main's checks (docs/OWNER-MANUAL.md).
+    environment:
+      name: ${{ github.ref == 'refs/heads/main' && 'data-bots' || '' }}
+      deployment: false
     name: Fix missing bbox fields in GeoJSON artifacts
     runs-on: ubuntu-latest
     # Includes rebuild:derived (~6 minutes measured, #2063).
@@ -175,6 +180,10 @@ jobs:
         with:
           # rebuild:derived runs paper:build, which refuses a shallow clone.
           fetch-depth: 0
+      - name: Push with the data bots' deploy key (when set)
+        uses: ./.github/actions/bot-push-key
+        with:
+          key: ${{ secrets.BOT_DEPLOY_KEY }}
 
       - name: Set up Python 3.11
         uses: actions/setup-python@v7
@@ -377,7 +386,7 @@ jobs:
           # pull_request workflow at all), but it did suppress ci-checks when a
           # human later reopened or re-synced the PR on this head. #1925 ran
           # only CodeQL. ci-checks is now dispatched on this branch below.
-          git commit -m "chore(data): rebuild market data artifacts"
+          BOT_PR_BRANCH=1 git commit -m "chore(data): rebuild market data artifacts"
           if [ "${{ github.ref_name }}" = "main" ]; then
             git fetch origin main
             git rebase --autostash origin/main

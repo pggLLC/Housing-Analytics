@@ -48,6 +48,7 @@ const NOT_MAIN = {
   'docs-sync.yml': 'pushes a PR branch',
   'market_data_build.yml': 'pushes a PR branch',
   'external-references-check.yml': '"git push" is text in an issue body',
+  'ruleset-probe.yml': 'pushes an empty commit to the ruleset-probe branch only',
 };
 
 // Steps that build a manifest, commit, then rebase without building that

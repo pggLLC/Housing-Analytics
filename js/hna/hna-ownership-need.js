@@ -85,8 +85,8 @@
       termYears: 30,
       frontEndRatio: 0.30,
       downPaymentRate: 0.10,
-      propertyTaxRate: 0.0065,
-      insuranceRate: 0.0035,
+      propertyTaxRate: 0.00482,
+      insuranceRate: 0.00683,
       pmiRate: 0.0050,
       // PMI stops at 20% down. This kernel had no gate at all, so it was the
       // odd one of three: HNAUtils.computeIncomeNeeded passes pmiLtvGate:true

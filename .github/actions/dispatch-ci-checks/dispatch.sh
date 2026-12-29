@@ -26,17 +26,32 @@ if [ "$branch" = "main" ]; then
   exit 1
 fi
 
+# The workflows behind the checks main requires. Keep in step with the ruleset
+# steps in docs/OWNER-MANUAL.md ("Checks that block a merge").
+REQUIRED_WORKFLOWS=${REQUIRED_WORKFLOWS:-"ci-checks.yml nothing-lost.yml site-audit.yml codex-clean.yml"}
+
 attempts=${DISPATCH_ATTEMPTS:-20}
 pause=${DISPATCH_SLEEP:-3}
 tip=unknown
 for i in $(seq 1 "$attempts"); do
   tip=$(gh api "repos/$GITHUB_REPOSITORY/branches/$branch" --jq .commit.sha 2>/dev/null) || tip=error
   if [ "$tip" = "$sha" ]; then
-    gh workflow run ci-checks.yml --repo "$GITHUB_REPOSITORY" --ref "$branch" || {
-      echo "::error::Dispatching ci-checks.yml failed. Does this workflow grant actions: write?"
-      exit 1
-    }
-    echo "::notice::Dispatched ci-checks.yml on $branch at ${sha:0:7}."
+    # Every check main requires (stop 3 of the self-updating plan), so a bot PR
+    # can meet the ruleset: ci-checks, nothing-lost, site-audit and codex-clean.
+    # ci-checks first: the existing contract, and the one a failure here names.
+    for wf in $REQUIRED_WORKFLOWS; do
+      if [ "$wf" = "codex-clean.yml" ]; then
+        # It writes a status, so it runs main's definition and is told the branch.
+        set -- --ref main -f "branch=$branch"
+      else
+        set -- --ref "$branch"
+      fi
+      gh workflow run "$wf" --repo "$GITHUB_REPOSITORY" "$@" || {
+        echo "::error::Dispatching $wf failed. Does this workflow grant actions: write?"
+        exit 1
+      }
+      echo "::notice::Dispatched $wf on $branch at ${sha:0:7}."
+    done
     exit 0
   fi
   echo "Waiting for $branch to report ${sha:0:7} (API has ${tip:0:7}), attempt $i/$attempts…"

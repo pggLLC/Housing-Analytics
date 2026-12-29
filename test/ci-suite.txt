@@ -72,6 +72,10 @@ test:generated-change-can-wait
 test:run-ci-suite
 
 [part-2]
+test:site-health
+test:feed-guard
+test:codex-clean
+test:bot-push-key
 test:hna-ownership-strategy
 test:ownership-finance
 test:mortgage-rate-one-source
@@ -246,6 +250,8 @@ test:recommendation-transit-zone
 test:transit-zone-absence
 test:messaging-need-not-erased
 test:chfa-award-history-scope
+test:hud-year-copies
+test:allocations-next-year
 
 [part-5]
 test:ui-audit-clean
@@ -391,6 +397,7 @@ test:local-incentives
 test:local-support
 test:tool-watch
 test:public-build
+test:app-back
 test:site-search
 test:page-dates
 test:insights-agreement
@@ -506,6 +513,8 @@ test:workforce-gap
 test:incommuter-where-they-live
 test:housing-need-face-validity
 test:deal-calc-absence
+test:deal-tornado-gap-credit
+test:deal-p123-gap-limits
 test:deal-calc-permit-cost-context
 test:ranking-augmentation
 test:basemap-provider
@@ -528,6 +537,7 @@ test:forsale-jurisdiction
 test:recommendation
 test:recommendation-burden-vintages
 test:pmi-gate
+test:owner-costs
 test:paper-author
 test:keyless-census
 test:decision-tiles-loading

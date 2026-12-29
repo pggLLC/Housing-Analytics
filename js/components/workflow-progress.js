@@ -29,7 +29,7 @@
     // Part 1 of 5, not the full report: the chapters carry the 53-section assessment in 11-15 section parts.
     { num: 2, key: 'hsa',          label: 'Housing needs', href: 'hna-what-housing-exists.html' },
     { num: 3, key: 'market',       label: 'Market check',              href: 'deal-market-analysis.html' },
-    { num: 4, key: 'deal',         label: 'Deal calculator',           href: 'deal-calculator.html' },
+    { num: 4, key: 'deal',         label: 'Tax credit deal calculator',           href: 'deal-calculator.html' },
     // The synthesis: every conclusion the earlier steps compute, on one page.
     { num: 5, key: 'recommendation', label: 'Recommendation',          href: 'recommendation.html' }
   ];

@@ -1299,7 +1299,7 @@ th[aria-sort="descending"] > button.th-sort::after { content: "\2193"; color: va
 .need-map path.is-picked { stroke: var(--ink); stroke-width: 3; }
 .need-swatch.cn-none { box-shadow: inset 0 0 0 1px var(--line-strong); }
 
-/* Deal Calculator context panels below Financials (deal-extras.js) */
+/* Deal calculator context panels below Financials (deal-extras.js) */
 .swing-list { display: grid; gap: .9rem; margin: .75rem 0; }
 .swing-row { display: grid; gap: .25rem; }
 .swing-label, .swing-values { margin: 0; }
@@ -1310,7 +1310,7 @@ th[aria-sort="descending"] > button.th-sort::after { content: "\2193"; color: va
 .program-card h3 { font-size: 1rem; margin: 0 0 .35rem; }
 .program-card p { margin: .3rem 0 0; }
 
-/* Deal Calculator quick estimate (deal-quick.js): seven income-limit boxes in a row, four results as cards. */
+/* Deal calculator quick estimate (deal-quick.js): seven income-limit boxes in a row, four results as cards. */
 .quick .tier-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); gap: .5rem; }
 .quick .tier-grid .field input { text-align: right; }
 .quick .field-grid { align-items: start; }
@@ -1472,13 +1472,21 @@ main details > summary { min-height: 44px; box-sizing: border-box; padding-top: 
 .step-path .sp-also { margin: -.25rem 0 .75rem; font-size: 14px; color: var(--muted); }
 .step-path .sp-also a { color: var(--pine); }
 /* Rentals or homes for sale, on every step bar (28 Dec 2026). Same pressed look as the member site's switch. */
-.step-path .sp-tenure { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; }
-.step-path .sp-where .sp-tenure { grid-column: 1 / -1; grid-row: 3; margin: 6px 0 8px; }
-.step-path .sp-ten-label { color: var(--muted); margin-right: 2px; }
-.step-path .sp-ten { min-height: 44px; padding: 0 14px; line-height: 1.2; border: 1.5px solid var(--pine); border-radius: 8px; background: transparent; color: var(--pine); font: inherit; font-weight: 600; cursor: pointer; }
-.step-path .sp-ten[aria-pressed="true"] { background: var(--pine); color: var(--on-fill, #fff); }
+.step-path .sp-tenure { display: inline-flex; align-items: stretch; padding: 2px; border-radius: 999px; background: var(--tint); box-shadow: inset 0 0 0 1px var(--line-strong); font-size: 14px; }
+.step-path .sp-ten-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* The tap area is 44px tall (STANDARD + HA rule 14); only the inner pill is drawn, so the toggle still looks slim. The -6px margins let the 44px buttons spill past the 36px track. */
+.step-path .sp-ten { position: relative; isolation: isolate; min-height: 44px; margin: -6px 0; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; color: var(--ink-soft); font: inherit; font-weight: 600; line-height: 1; white-space: nowrap; cursor: pointer; }
+.step-path .sp-ten::before { content: ""; position: absolute; inset: 6px 0; z-index: -1; border-radius: 999px; }
+.step-path .sp-ten[aria-pressed="true"] { color: var(--pine); }
+.step-path .sp-ten[aria-pressed="true"]::before { background: var(--card); box-shadow: 0 1px 2px rgba(0,0,0,.18), 0 0 0 1px var(--line-strong); }
+.step-path .sp-ten[aria-pressed="false"]:hover { color: var(--pine); text-decoration: underline; }
 .step-path .sp-ten:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-@media print { .step-path .sp-tenure { display: none; } }
+/* The phone drop-down: reads as "Building Tax credit ▾", 44px tall, native list. Hidden on wider screens. */
+.step-path .sp-ten-pick { display: none; align-items: center; gap: 6px; font-size: 14px; color: var(--ink-soft); white-space: nowrap; }
+.step-path .sp-ten-pick select { min-height: 44px; margin: -10px 0; padding: 0 18px 0 2px; border: 0; border-radius: 6px; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23334155' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 2px center; color: var(--pine); font: inherit; font-weight: 600; appearance: none; -webkit-appearance: none; cursor: pointer; }
+.step-path .sp-ten-pick-l::after { content: ":"; }
+.step-path .sp-ten-pick select:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media print { .step-path .sp-tenure, .step-path .sp-ten-pick { display: none; } }
 .sp-sticky { position: fixed; top: var(--hdr-h, 0px); left: 0; right: 0; z-index: 50; background: var(--card); border-bottom: 1px solid var(--line); box-shadow: 0 2px 6px var(--shade-soft);
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .sp-sticky .sp-where { margin: 0; max-width: 72rem; margin-inline: auto; }
@@ -2402,9 +2410,13 @@ main :where(details) > summary:focus-visible { outline: 2px solid var(--focus); 
 .sp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 nav.step-path ol > li.sp-done > .sp-box::before { background: var(--good); }
 .step-path .sp-done .sp-n { background: var(--good); border-color: var(--good); color: var(--card); }
-.sp-next { display: none; margin: 0 0 12px; }
-.sp-next-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 8px; background: var(--pine); color: var(--on-fill, #fff); font-weight: 600; text-decoration: none; }
-.sp-next-link.sp-back { background: transparent; color: var(--pine); border: 1.5px solid var(--pine); }
+/* Next (phone only): a plain link at the bar's right edge, not a filled button (paul 28 Dec: the pills "are still awful
+   on phone"). It keeps a 44px tap target; Back sits at the left edge. */
+.sp-next { display: none; margin: 0 0 12px; text-align: right; }
+.sp-next-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0; background: none; color: var(--pine); font-size: 15px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.sp-next-link:hover { text-decoration-thickness: 2px; }
+.sp-next:has(.sp-back) { text-align: left; }
+.sp-next-link.sp-back { color: var(--pine); }
 .sp-next-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 @media (max-width: 767px) {
   .sp-next { display: block; }
@@ -2648,7 +2660,7 @@ nav.step-path ol > li.sp-current > .sp-box::before { margin: 0 0 8px; height: 6p
 @media (max-width: 640px) {
   .page-head.has-lead:not(.has-side) { display: flex; flex-direction: column; }
   .page-head.has-lead:not(.has-side) > * { order: 3; }
-  .page-head.has-lead:not(.has-side) > :is(.crumbs, .page-kind, h1, .page-lead) { order: 0; }
+  .page-head.has-lead:not(.has-side) > :is(.crumbs, .page-kind, h1, .page-lead, .page-other) { order: 0; }
   .page-head.has-lead:not(.has-side) > :is(.fact-strip, .first-strip) { order: 1; }
   .page-head.has-lead:not(.has-side) > :is(.mk-mix, .mk-range-why, .mk-not-counted) { order: 2; }
 }
@@ -2663,6 +2675,8 @@ section.quick form.homes > .quick-grp:first-of-type { border-top: 0; margin-top:
 section.quick .quick-res { background: var(--card); border: 1px solid var(--grey-line); border-top: 4px solid var(--gold-text); border-radius: 12px; padding: 1rem 1.1rem; }
 section.quick #quick-result { display: flex; flex-direction: column; }
 section.quick #quick-result > div[data-out="gap"] { order: -1; }
+/* Gap if these come through (paul, 28 Dec 2026) sits right under the funding gap, dashed: shown, not counted. */
+section.quick #quick-result > div[data-out="gapIfAwarded"] { order: -1; border-style: dashed; }
 .deal-about { max-width: 46rem; }
 @media (min-width: 1000px) {
   section.quick .quick-cols > .quick-res { position: sticky; top: 16px; align-self: start; }
@@ -2738,3 +2752,21 @@ section.quick #quick-result > div[data-out="gap"] { order: -1; }
 .ten-parts li.ten-total { border-top: 2px solid var(--muted, #8a94a6); font-weight: 600; }
 @media (max-width: 767px) { .metrics > .metric.ten-year { grid-column: 1 / -1; } }
 @media (min-width: 768px) { .metrics > .metric.ten-year { grid-column: span 2; } }
+/* Tax credit | Middle income | For sale: on a phone the step line is two rows, so the toggle takes its own slim row
+   at full width, one joined control (paul, 28 Dec 2026: the first switch looked like three stacked buttons on a phone). */
+@media (max-width: 767px) {
+  /* Phone: no pill row. A short drop-down takes its own line under Change place, left side. On the Change place line it
+     ran over "Change" once the place name was longer than about 8 letters (paul, 28 Dec: "still awful on phone"). */
+  nav.step-path .sp-where .sp-tenure { display: none; }
+  nav.step-path .sp-where .sp-ten-pick { display: inline-flex; grid-column: 1 / -1; grid-row: 3; justify-self: start; }
+  /* Next (or Back) shares that line at the right, as "Next →", its step name kept for screen readers: a third line
+     would make the bar taller on these steps than on Pick a place and Housing needs. The row lets taps through to the
+     drop-down beside it. */
+  nav.step-path.sp-has-here:not(.sp-open):has(.sp-ten-pick) .sp-next { margin: -34px 0 16px; text-align: right; pointer-events: none; }
+  nav.step-path.sp-has-here:not(.sp-open):has(.sp-ten-pick) .sp-next-link { pointer-events: auto; }
+  nav.step-path.sp-has-here:not(.sp-open):has(.sp-ten-pick) .sp-next-to { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
+/* One plain link to the same check for the other kind of home, under the page's answer (paul, 29 Dec 2026). */
+.page-other { margin: 0 0 .75rem; font-size: 16px; font-weight: 600; }
+.page-other a { display: inline-flex; align-items: center; min-height: 44px; }

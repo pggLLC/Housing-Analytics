@@ -66,7 +66,7 @@
   }
 
   function header(meta) {
-    return [['COHO Analytics lender schedules'], ['Deal', meta.name || ''], ['Made', meta.date], ['Engine', 'cohoanalytics.com Deal Calculator, public code ' + (global.LAB_PIN || '')],
+    return [['COHO Analytics lender schedules'], ['Deal', meta.name || ''], ['Made', meta.date], ['Engine', 'cohoanalytics.com deal calculator, public code ' + (global.LAB_PIN || '')],
       ['Screening figures, not a lender’s or investor’s underwriting.']];
   }
 
@@ -83,7 +83,7 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function show(v, head) { return v === '' ? '—' : typeof v === 'number' && /\(\$\)/.test(head) ? '$' + v.toLocaleString('en-US') : String(v); }
   function printHtml(r, meta) {
-    return '<h1>Lender schedules: ' + esc(meta.name || 'deal') + '</h1><p>' + esc(meta.date) + '. Calculated by the cohoanalytics.com Deal Calculator (public code ' + esc(global.LAB_PIN || '') +
+    return '<h1>Lender schedules: ' + esc(meta.name || 'deal') + '</h1><p>' + esc(meta.date) + '. Calculated by the cohoanalytics.com deal calculator (public code ' + esc(global.LAB_PIN || '') +
       '). Screening figures, not a lender’s or investor’s underwriting.</p>' +
       tables(r).map(function (t) {
         return '<section><h2>' + esc(t[0]) + '</h2><table><thead><tr>' + t[1].map(function (h) { return '<th scope="col">' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>' +

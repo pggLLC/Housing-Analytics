@@ -1,0 +1,66 @@
+name: Ruleset probe (bot bypass test)
+
+# Run by hand only. Answers one question before main's required-checks ruleset is
+# switched on (self-updating plan, stop 3): can the data bots, which push to main
+# with the BOT_DEPLOY_KEY deploy key (or the workflow token until it is set), still
+# push once checks are required? The ruleset
+# must also target the branch "ruleset-probe" (checked first); this job then pushes one
+# empty commit there with the same token the data bots use, and fails if GitHub
+# refuses it. main is never touched. Steps: docs/OWNER-MANUAL.md, "Checks that
+# block a merge".
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ruleset-probe
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    # The deploy key lives in the data-bots environment, which only main can use, so a
+    # branch cannot read it to push past main's checks (docs/OWNER-MANUAL.md).
+    environment:
+      name: ${{ github.ref == 'refs/heads/main' && 'data-bots' || '' }}
+      deployment: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+      - name: Push with the data bots' deploy key (when set)
+        uses: ./.github/actions/bot-push-key
+        with:
+          key: ${{ secrets.BOT_DEPLOY_KEY }}
+      - name: The ruleset must cover ruleset-probe, or the push proves nothing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          types=$(gh api "repos/${GITHUB_REPOSITORY}/rules/branches/ruleset-probe" --jq '.[].type')
+          echo "Rules on ruleset-probe: ${types:-none}"
+          if ! grep -qx required_status_checks <<<"$types"; then
+            echo "::error::NOT TESTED: no required-checks rule covers ruleset-probe. Add the pattern ruleset-probe to the ruleset's targets first (docs/OWNER-MANUAL.md, step 1)."
+            exit 1
+          fi
+      - name: Push one empty commit to ruleset-probe the way the data bots push
+        env:
+          HAS_KEY: ${{ secrets.BOT_DEPLOY_KEY != '' }}
+        run: |
+          if [ "$HAS_KEY" = true ]; then who="the data bots' deploy key"; else who="the workflow token (no BOT_DEPLOY_KEY set)"; fi
+          echo "Pushing with $who."
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch --depth=1 origin ruleset-probe 2>/dev/null; then git checkout -q -B ruleset-probe FETCH_HEAD; else git checkout -q -B ruleset-probe; fi
+          git commit -q --allow-empty -m "ruleset probe ${GITHUB_RUN_ID}: can the workflow token push past required checks?"
+          if out=$(git push origin HEAD:refs/heads/ruleset-probe 2>&1); then
+            echo "$out"
+            echo "::notice::ACCEPTED: $who pushed past the ruleset on ruleset-probe. The data bots can keep pushing to main once it covers main."
+          else
+            echo "$out"
+            echo "::error::REFUSED: the ruleset blocked $who. Do not add main to the ruleset: the data bots would stop. Check that Deploy keys is on its bypass list and BOT_DEPLOY_KEY is set."
+            exit 1
+          fi

@@ -238,7 +238,7 @@
       (left == null ? 'Enter the total above.' : Math.abs(left) < 1 ? 'Matches the total.' : left > 0 ? esc(money(left)) + ' still to place.' : '<strong class="fc-over">' + esc(money(-left)) + ' over the total</strong>' + (land ? ', because of the land line.' : '.')) + '</span></p>';
     var sum = r.costBasis && r.costBasis.summary;
     var sources = '<details class="fc-more"><summary>Sources</summary><ul class="note">' +
-      '<li>Line names and the nine groups: the Colorado Division of Housing’s development budget, as on the full Deal Calculator.</li>' +
+      '<li>Line names and the nine groups: the Colorado Division of Housing’s development budget, as on the full deal calculator.</li>' +
       '<li>Land and reserves never count toward basis: eligible basis is the building’s adjusted basis (<a href="https://www.law.cornell.edu/uscode/text/26/42">26 U.S.C. 42(d)(1) ↗</a>); reserves are cash held for operations.</li>' +
       '<li>Fee and cost limits: CHFA’s Qualified Allocation Plan, read by the Deal Engine from ' + esc((global.LAB_PIN ? 'Housing-Analytics ' + global.LAB_PIN + ', ' : '') + 'data/policy/lihtc-underwriting-rules.json') + '.</li></ul></details>';
     return '<section class="fc-chapter" aria-labelledby="fc-h"><h2 id="fc-h"><span class="fc-n">3</span> Costs</h2>' +
@@ -644,7 +644,7 @@
       fold('fc-doh', 'Division of Housing sections', DOH ? DOH.sections(r, d.fields, inputs.fields, p.jurisdiction && p.jurisdiction.name) : '') +
       fold('fc-stress', 'Stress cases and sliders: ' + X.combinedLabel(inputs.constants),
         '<h2>Stress case settings</h2><p class="note">How far each stress case moves rent, vacancy and operating cost. These are screening settings, not a lender’s or CHFA’s required cases.</p>' +
-        c.fieldGrid(d, 'stressconst') + '<div class="actions"><button type="button" class="button-link secondary" data-action="reset-stress-settings">Reset to the Deal Calculator’s defaults</button></div>' +
+        c.fieldGrid(d, 'stressconst') + '<div class="actions"><button type="button" class="button-link secondary" data-action="reset-stress-settings">Reset to the deal calculator’s defaults</button></div>' +
         X.stressTable(r, inputs.constants) + X.stressSliders(d, inputs, r)) +
       fold('fc-sens', 'How sensitive is the deal?', rs ? rs.sensitivity : '') +
       fold('fc-exit', 'Exit', X.exitSummary(r, inputs)) +

@@ -207,7 +207,7 @@
   function mixSpreadWords(mix) { var l = mixLevels(mix); return l.length > 1 ? l[0] + '–' + l[l.length - 1] + '% AMI' : l[0] + '% AMI'; }
   function mixForm(mix, start) {
     return MIX_TIERS.map(function (t) { return '<label>Homes at ' + t + '% AMI <input name="m' + t + '" type="number" min="0" max="1000" step="1" value="' + (mix[t] || 0) + '"></label>'; }).join('') +
-      '<p class="note mk-mix-note">' + num(MIX_TIERS.reduce(function (n, t) { return n + (mix[t] || 0); }, 0)) + ' homes in all.' + (start ? ' Starting spread, not yours: an even split over 30, 40, 50 and 60% AMI, as the Deal calculator starts.' : '') + '</p>';
+      '<p class="note mk-mix-note">' + num(MIX_TIERS.reduce(function (n, t) { return n + (mix[t] || 0); }, 0)) + ' homes in all.' + (start ? ' Starting spread, not yours: an even split over 30, 40, 50 and 60% AMI, as the deal calculator starts.' : '') + '</p>';
   }
   function capturePart(s, units, tier, noForm, mix, start) {
     var E = global.PMAMarketScoring, V = global.LabViz;
@@ -233,7 +233,7 @@
         '<div class="cap-track" role="img" aria-label="' + esc(label + ' ' + p1(v) + ', against the 85% line') + '"><span class="cap-fill' + (v > line ? ' cap-over' : '') + '" style="width:' + w.toFixed(1) + '%"></span><span class="cap-line" style="left:' + lw.toFixed(1) + '%"></span></div>' +
         '<p class="note">' + esc(note) + '</p></div>';
     };
-    var answer = 'A ' + num(units) + '-home project at ' + tier + '% AMI would need ' + p1(capture) + ' of the ' + num(q.value) + ' renter households in ' + s.countyName + ' who qualify for it.' +
+    var answer = global.LabTpl.aAn(units) + ' ' + num(units) + '-home project at ' + tier + '% AMI would need ' + p1(capture) + ' of the ' + num(q.value) + ' renter households in ' + s.countyName + ' who qualify for it.' +
       (pen != null ? ' With the county\u2019s ' + num(existing) + ' tax credit homes, ' + p1(pen) + ' of renters who qualify at any tax credit level would be in one' + (pen > line ? ', over the 85% line in CHFA\u2019s rules.' : ', under the 85% line in CHFA\u2019s rules.') : '');
     var src = s.x.demand.meta && s.x.demand.meta.sources || {};
     // A town that holds a small slice of the county's low-income renters still gets the whole county's pool here
@@ -344,6 +344,8 @@
       { value: vac ? pct(vac.value) : '—', label: 'Homes vacant and for rent or sale' + (s.isCounty ? '' : ', ' + s.name) + (vac && vac.confidence === 'low' && vac.note ? '. ' + vac.note : ''), source: 'Census ACS 2020–2024', href: LINKS.acsRent }
     ];
     var county = siteCounty(params, s);
+    // The buyer check in plain sight, not only behind the Building choice (paul, 29 Dec 2026: he could not find it).
+    var buyer = { href: '#/for-sale?g=' + encodeURIComponent(g), label: 'Homes for sale? Buyer market check' };
     var head = lead ? T.head({
       kind: 'tool', crumbs: T.trail('deal', 'Rental market check', [{ label: 'Market check', href: '#/market' }]), title: 'Rental market check: ' + (centre ? s.entry.label : siteTitle(site)), step: freeStep('#/market', g),
       // The page's answer in one line, from the same market-area count as the facts below (redesign, 22 Dec 2026):
@@ -352,6 +354,7 @@
       // One plain line says what is checked and where (paul, 6 Dec 2026: "the market analysis can be related to a place or a town, its confusing").
       answer: (centre ? 'This checks the market around the center of ' + esc(s.entry.label) + ' (no site picked). Place your site below for an area round it. <a href="#/market?pick=1">Change area</a>' + '<br>' + esc(siteWhere(site, s, county)) + centreTag()
         : 'This checks the market around the site you picked, ' + esc(siteTitle(site)) + '. <a href="#/market?pick=1">Change area</a>' + '<br>' + esc(siteWhere(site, s, county)) + siteTag(params, site)),
+      other: buyer,
       meta: '<span class="scope-tag">Free screen, not a market study</span> <span data-mk-area-scope>' + esc(areaScope(null, centre)) + '</span> ' + (centre ? 'County figures follow for comparison.' : 'Town and county figures follow for comparison.'),
       aside: siteFacts(site, units, tier, cap, county, popOf(params) === 'older', mix) +
         '<div class="actions mk-lead-actions"><a class="button-link" href="' + esc(maHref) + '" rel="noopener">' + (centre ? 'Full market study for ' + esc(s.entry.label) + ' ↗' : 'Full market study for this site ↗') + '</a>' +
@@ -361,6 +364,7 @@
       kind: 'tool', crumbs: T.trail('deal', 'Rental market check', [{ label: 'Market check', href: '#/market' }]), title: 'Rental market check: ' + s.entry.label, step: freeStep('#/market', g),
       lead: { html: countyLead(cap, units, tier, s), src: esc(countyLeadSrc(s)) },
       answer: 'This checks the market around ' + esc(s.entry.label) + ', the place you are working on (no site picked). <a href="#/market?pick=1">Change area</a><br>Who rents here, what they can pay, how rents compare with what a tax credit home can charge, how much tax credit housing the county has, and the capture rate a project would need.',
+      other: buyer,
       meta: '<span class="scope-tag">Free screen, not a market study</span> ' + (s.isCounty ? 'Figures are for ' + esc(s.entry.label) + ', the closest public stand-in for a market area.' : 'Town figures are for ' + esc(s.entry.label) + '. Supply and the tax credit rent limit are county-wide, the closest public stand-in for a market area.'),
       facts: facts
     });
@@ -728,6 +732,7 @@
     var rec = val(s.c, 'ownership_need_recommendation');
     return T.head({
       kind: 'tool', crumbs: T.trail('deal', 'Buyer market check', [{ label: 'Market check', href: '#/for-sale' }]), title: 'Buyer market check: ' + s.entry.label, step: freeStep('#/for-sale', g),
+      other: { href: '#/market?g=' + encodeURIComponent(g), label: 'Renting? Rental market check' },
       // The answer as the page's first big line, the same sentence as the chart under it (whole-site review 23 Dec 2026).
       lead: home == null ? null : { html: r.short.length === r.bands.length ? 'Even a household at 120% AMI falls <em>$' + num(home - r.bands[3][1]) + '</em> short of the typical home.'
           : r.short.length ? 'Households up to ' + esc(r.short[r.short.length - 1][0]) + ' fall short of the typical home; at 80% AMI the gap is <em>$' + num(home - at80) + '</em>.'

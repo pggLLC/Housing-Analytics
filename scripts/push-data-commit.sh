@@ -25,6 +25,11 @@ git check-ref-format --branch "$branch" >/dev/null
 out="${GITHUB_OUTPUT:-/dev/null}"
 echo "pushed=false" >> "$out"
 
+# Feed self-check (self-updating plan, stop 2): a fetch that got nothing, or lost
+# rows, fails here before anything is committed. Rules live in
+# scripts/audit/feed-guard.json; a path with no rule passes.
+node scripts/audit/feed-guard.mjs -- "${PATHS[@]}"
+
 git config user.name  "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 git add -- "${PATHS[@]}"

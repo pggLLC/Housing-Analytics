@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-28T16:08:58.433Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-29T12:14:31.311Z. Do not edit by hand.
 
 ---
 
@@ -37,7 +37,7 @@
 | `data-map-browser.html` | Data Map · Geographic Datasets · COHO Analytics | 85.4 KB |
 | `data-review-hub.html` | Data Trust Center | COHO Analytics | 39.8 KB |
 | `data-status.html` | Data Status | COHO Analytics | 25.3 KB |
-| `deal-calculator.html` | Deal calculator | COHO Analytics | 87.2 KB |
+| `deal-calculator.html` | Tax credit deal calculator | COHO Analytics | 87.9 KB |
 | `deal-hub.html` | Build a deal · COHO Analytics | 14.0 KB |
 | `deal-market-analysis.html` | Full market study | COHO Analytics | 9.5 KB |
 | `deal-reference.html` | Deal reference | COHO Analytics | 17.1 KB |
@@ -56,7 +56,7 @@
 | `hna-where-its-heading.html` | Where it&#x27;s heading — Housing Needs Assessment | COHO Analytics | 184.9 KB |
 | `hna-who-lives-here.html` | Who lives here — Housing Needs Assessment | COHO Analytics | 152.6 KB |
 | `housing-authority-guide.html` | Starting a Housing Authority | COHO Analytics | 53.4 KB |
-| `housing-help.html` | If you need housing now | COHO Analytics | 17.2 KB |
+| `housing-help.html` | If you need housing now | COHO Analytics | 17.5 KB |
 | `housing-legislation-2026.html` | Policy &amp; legislation | COHO Analytics | 25.8 KB |
 | `housing-needs-assessment.html` | Housing Needs Assessment | COHO Analytics | 271.1 KB |
 | `ic-summary.html` | IC Summary — COHO Analytics | 18.5 KB |
@@ -72,7 +72,7 @@
 | `market-analysis.html` | Full market study | COHO Analytics | 9.5 KB |
 | `market-intelligence.html` | Colorado Deep Dive | COHO Analytics | 1.1 KB |
 | `member-sign-in.html` | Member sign in | COHO Analytics | 9.9 KB |
-| `methods.html` | Computational Methods | COHO Analytics | 68.4 KB |
+| `methods.html` | Computational Methods | COHO Analytics | 74.2 KB |
 | `og-card.html` | Share card — COHO Analytics | 2.1 KB |
 | `opportunities-hub.html` | Opportunities · COHO Analytics | 12.3 KB |
 | `pipeline.html` | How Affordable Housing Gets Built in Colorado | COHO Analytics | 2.2 KB |
@@ -99,11 +99,11 @@
 
 ## Data Files (`data/**/*.json`)
 
-1993 JSON files found.
+1998 JSON files found.
 
 | File | Size | Valid JSON | Notes |
 |------|------|-----------|-------|
-| `data/_manifest.json` | 1006.3 KB | ✅ | — |
+| `data/_manifest.json` | 1010.4 KB | ✅ | — |
 | `data/_qa-status.json` | 7.3 KB | ✅ | — |
 | `data/affordable-housing/chfa-awards/2026-round-one.json` | 15.8 KB | ✅ | — |
 | `data/affordable-housing/chfa-awards/2026-round-two.json` | 29.2 KB | ✅ | — |
@@ -123,12 +123,12 @@
 | `data/affordable-housing/property-aliases.json` | 1.3 KB | ✅ | — |
 | `data/affordable-housing/property-websites.json` | 31.2 KB | ✅ | — |
 | `data/affordable-housing/regrid-parcels-by-place.json` | 957 B | ✅ | — |
-| `data/alerts/alerts_archive.json` | 3.69 MB | ✅ | — |
+| `data/alerts/alerts_archive.json` | 3.75 MB | ✅ | — |
 | `data/alerts/outlet-decisions.json` | 5.8 KB | ✅ | — |
 | `data/alerts/outlet-register.json` | 31.0 KB | ✅ | — |
-| `data/alerts/outlet-review.json` | 45.5 KB | ✅ | — |
+| `data/alerts/outlet-review.json` | 45.7 KB | ✅ | — |
 | `data/alerts/owner-news.json` | 324 B | ✅ | — |
-| `data/allocations.json` | 15.6 KB | ✅ | — |
+| `data/allocations.json` | 16.3 KB | ✅ | — |
 | `data/audit/chfa-qap-watch.json` | 3.41 MB | ✅ | — |
 | `data/audit/funding-watch.json` | 717.3 KB | ✅ | — |
 | `data/audit/quarantine-candidates.json` | 483 B | ✅ | — |
@@ -169,6 +169,8 @@
 | `data/core/neighborhood-context.json` | 70.1 KB | ✅ | — |
 | `data/coverage-report.json` | 12.8 KB | ✅ | — |
 | `data/cra/co-bank-branches.json` | 223.3 KB | ✅ | — |
+| `data/dda-colorado-2026.json` | 692.7 KB | ✅ | 44 features |
+| `data/dda-colorado-2027.json` | 700.1 KB | ✅ | 42 features |
 | `data/dda-colorado.json` | 692.7 KB | ✅ | 44 features |
 | `data/deadlines.json` | 4.5 KB | ✅ | — |
 | `data/deals/1001-lincoln-street-denver.json` | 20.2 KB | ✅ | — |
@@ -328,7 +330,7 @@
 | `data/derived/market-analysis/neighborhood_access.json` | 3.87 MB | ✅ | — |
 | `data/derived/market-analysis/site_opportunities.json` | 9.3 KB | ✅ | — |
 | `data/derived/market-analysis/subsidy_layers.json` | 1.8 KB | ✅ | — |
-| `data/discovery-reports/latest.json` | 306.1 KB | ✅ | — |
+| `data/discovery-reports/latest.json` | 306.2 KB | ✅ | — |
 | `data/entitled-land/findings.json` | 2.1 KB | ✅ | — |
 | `data/environmental/epa-superfund-co.json` | 333.9 KB | ✅ | — |
 | `data/fixtures/example-for-sale-broad-income.scenario.json` | 7.0 KB | ✅ | — |
@@ -351,6 +353,7 @@
 | `data/hna/chas_affordability_gap.json` | 162.8 KB | ✅ | — |
 | `data/hna/chas_affordable_available.json` | 1.21 MB | ✅ | — |
 | `data/hna/combined-regions.json` | 1.4 KB | ✅ | — |
+| `data/hna/county-owner-costs.json` | 21.3 KB | ✅ | — |
 | `data/hna/cross-county-places.json` | 9.7 KB | ✅ | — |
 | `data/hna/derived/geo-derived.json` | 6.2 KB | ✅ | — |
 | `data/hna/derived/place_county_lookup.json` | 11.6 KB | ✅ | — |
@@ -422,7 +425,7 @@
 | `data/hna/dola_sya/08125.json` | 1.7 KB | ✅ | — |
 | `data/hna/estimate-2026-tracts.json` | 52.1 KB | ✅ | — |
 | `data/hna/estimate-2026.json` | 1.32 MB | ✅ | — |
-| `data/hna/forecast-error.json` | 2.6 KB | ✅ | — |
+| `data/hna/forecast-error.json` | 4.6 KB | ✅ | — |
 | `data/hna/geo-config.json` | 63.9 KB | ✅ | — |
 | `data/hna/geography-registry.json` | 120.4 KB | ✅ | — |
 | `data/hna/hna-views.json` | 14.0 KB | ✅ | — |
@@ -775,7 +778,7 @@
 | `data/hna/jurisdiction-metrics-digest/0847345.json` | 44.3 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0848060.json` | 45.7 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0848115.json` | 45.4 KB | ✅ | — |
-| `data/hna/jurisdiction-metrics-digest/0848445.json` | 45.9 KB | ✅ | — |
+| `data/hna/jurisdiction-metrics-digest/0848445.json` | 45.8 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0848500.json` | 45.4 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0848555.json` | 45.8 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0848940.json` | 44.3 KB | ✅ | — |
@@ -1110,7 +1113,7 @@
 | `data/hna/local-resources.json` | 146.1 KB | ✅ | — |
 | `data/hna/local-studies-additions.json` | 7.1 KB | ✅ | — |
 | `data/hna/local-studies.json` | 74.8 KB | ✅ | — |
-| `data/hna/ownership-need.json` | 807.5 KB | ✅ | — |
+| `data/hna/ownership-need.json` | 807.6 KB | ✅ | — |
 | `data/hna/permits.json` | 289.6 KB | ✅ | — |
 | `data/hna/place-chas-coverage-stats.json` | 11.7 KB | ✅ | — |
 | `data/hna/place-chas.json` | 1.28 MB | ✅ | — |
@@ -1835,7 +1838,7 @@
 | `data/jurisdiction-briefs/_lihtc-applications.json` | 438.9 KB | ✅ | — |
 | `data/kalshi/prediction-market.json` | 8.7 KB | ✅ | — |
 | `data/lihtc-trends-by-county.json` | 13.9 KB | ✅ | — |
-| `data/manifest.json` | 253.3 KB | ✅ | — |
+| `data/manifest.json` | 253.9 KB | ✅ | — |
 | `data/market/aamd-denver-vacancy.json` | 2.2 KB | ✅ | — |
 | `data/market/acs_median_rent_co.json` | 133.0 KB | ✅ | — |
 | `data/market/acs_older_rentals_co.json` | 836.4 KB | ✅ | — |
@@ -2064,7 +2067,7 @@
 | `data/policy/soft-funding-status.json` | 47.1 KB | ✅ | — |
 | `data/policy/state-housing-laws.json` | 196.8 KB | ✅ | — |
 | `data/policy/stewardship-providers.json` | 1.8 KB | ✅ | — |
-| `data/policy/tariffs-construction-costs.json` | 32.3 KB | ✅ | — |
+| `data/policy/tariffs-construction-costs.json` | 32.5 KB | ✅ | — |
 | `data/policy/tariffs-cost-note.json` | 2.0 KB | ✅ | — |
 | `data/policy/tax-credit-legislation.json` | 41.5 KB | ✅ | — |
 | `data/policy/tax-exemption-routes.json` | 20.8 KB | ✅ | — |
@@ -2074,7 +2077,7 @@
 | `data/policy/vacancy-tax.json` | 45.8 KB | ✅ | — |
 | `data/policy/where-to-build-context.json` | 34.0 KB | ✅ | — |
 | `data/policy_briefs.json` | 1.02 MB | ✅ | — |
-| `data/policy_briefs_curated.json` | 458.1 KB | ✅ | — |
+| `data/policy_briefs_curated.json` | 458.8 KB | ✅ | — |
 | `data/polymarket-curated.json` | 6.1 KB | ✅ | — |
 | `data/polymarket-data.json` | 18.7 KB | ✅ | — |
 | `data/polymarket-history.json` | 307.0 KB | ✅ | — |
@@ -2083,6 +2086,8 @@
 | `data/provenance/hna-scenario-builder.json` | 4.4 KB | ✅ | — |
 | `data/provenance/housing-needs-assessment.json` | 5.8 KB | ✅ | — |
 | `data/provenance/market-analysis.json` | 2.3 KB | ✅ | — |
+| `data/qct-colorado-2026.json` | 436.2 KB | ✅ | 224 features |
+| `data/qct-colorado-2027.json` | 391.9 KB | ✅ | 217 features |
 | `data/qct-colorado.json` | 436.2 KB | ✅ | 224 features |
 | `data/reports/a11y-baseline.json` | 15.4 KB | ✅ | — |
 | `data/reports/data-source-health.json` | 7.6 KB | ✅ | — |
@@ -2101,7 +2106,7 @@
 
 ## Test Files
 
-840 test files found.
+851 test files found.
 
 | File | Size |
 |------|------|
@@ -2117,16 +2122,18 @@
 | `test/acs-tract-renter-income.test.js` | 4.3 KB |
 | `test/acs-tract-year-built.test.js` | 3.0 KB |
 | `test/acs-vintage-label-integrity.test.js` | 3.9 KB |
-| `test/affordability-defaults-inventory.test.js` | 6.9 KB |
+| `test/affordability-defaults-inventory.test.js` | 7.2 KB |
 | `test/affordable-housing-preservation-risk.test.js` | 8.4 KB |
 | `test/agency-funding.test.mjs` | 19.1 KB |
 | `test/ahcia-status.test.mjs` | 7.0 KB |
+| `test/allocations-next-year.test.mjs` | 1.1 KB |
 | `test/ami-gap-contract.test.js` | 14.7 KB |
 | `test/ami-gap-evidence-language.test.js` | 4.8 KB |
 | `test/ami-gap-sign-convention.test.js` | 4.9 KB |
 | `test/ami-mix-income-average.test.js` | 2.5 KB |
 | `test/answer-first-screen.test.js` | 2.1 KB |
 | `test/api-config-wrapper-url-sanitization.test.js` | 3.0 KB |
+| `test/app-back.test.mjs` | 3.4 KB |
 | `test/aria-list-ownership.test.js` | 2.1 KB |
 | `test/assessor-sales-tracts.test.mjs` | 4.3 KB |
 | `test/assessor-sales.test.mjs` | 5.0 KB |
@@ -2146,7 +2153,8 @@
 | `test/basemap-honours-tilelayer-contract.test.js` | 6.6 KB |
 | `test/basemap-provider-single-source.test.js` | 8.9 KB |
 | `test/boards-advocates-search-links.test.js` | 3.1 KB |
-| `test/bot-pr-dispatches-ci-checks.test.js` | 18.9 KB |
+| `test/bot-pr-dispatches-ci-checks.test.js` | 20.0 KB |
+| `test/bot-push-key.test.js` | 8.1 KB |
 | `test/both-surfaces-answer-the-same-question.test.mjs` | 6.9 KB |
 | `test/branded-404.test.js` | 3.5 KB |
 | `test/bridge-token-guidance.test.js` | 3.9 KB |
@@ -2180,13 +2188,14 @@
 | `test/chfa-rent-limits.test.js` | 11.4 KB |
 | `test/chfa-round-two-brief.test.mjs` | 7.4 KB |
 | `test/chrome-working-place.test.mjs` | 5.3 KB |
-| `test/ci-suite.txt` | 14.7 KB |
+| `test/ci-suite.txt` | 14.9 KB |
 | `test/ci-tools-are-declared.test.mjs` | 9.3 KB |
 | `test/ci-verifies-bot-commits.test.js` | 5.8 KB |
 | `test/co-construction-labor-cost.test.js` | 16.2 KB |
 | `test/co-developer-funding-guide.test.js` | 12.3 KB |
 | `test/co-historical-allocations.test.js` | 12.9 KB |
 | `test/co-lihtc-map.test.js` | 8.8 KB |
+| `test/codex-clean.test.mjs` | 9.7 KB |
 | `test/coho-brand-wait.test.mjs` | 2.5 KB |
 | `test/coho-reminders.test.mjs` | 15.7 KB |
 | `test/colorado-before-1940.test.mjs` | 3.3 KB |
@@ -2203,7 +2212,7 @@
 | `test/contrast-audit-settle.test.mjs` | 9.2 KB |
 | `test/contrast-audit-summary.test.js` | 8.3 KB |
 | `test/cost-per-sf-absence.test.js` | 7.0 KB |
-| `test/count-reality-check.test.py` | 6.0 KB |
+| `test/count-reality-check.test.py` | 6.5 KB |
 | `test/county-demographics-contract.test.js` | 23.3 KB |
 | `test/county-from-coords.test.js` | 6.2 KB |
 | `test/county-housing-indicators-sourced.test.mjs` | 12.9 KB |
@@ -2216,7 +2225,7 @@
 | `test/daily-audit-repo-health.test.js` | 37.7 KB |
 | `test/daily-audit-signal.test.js` | 18.2 KB |
 | `test/daily-audit-system.js` | 20.7 KB |
-| `test/data-commits-queue.test.js` | 12.7 KB |
+| `test/data-commits-queue.test.js` | 12.8 KB |
 | `test/data-freshness-v2.test.js` | 4.8 KB |
 | `test/data-map-coverage.test.js` | 3.4 KB |
 | `test/data-quality-check.test.js` | 7.8 KB |
@@ -2236,15 +2245,15 @@
 | `test/deal-calc-absence-semantics.test.js` | 13.6 KB |
 | `test/deal-calc-ami-bands.test.js` | 10.6 KB |
 | `test/deal-calc-correctness.test.js` | 4.9 KB |
-| `test/deal-calc-cost-basis-page.test.js` | 26.4 KB |
+| `test/deal-calc-cost-basis-page.test.js` | 28.0 KB |
 | `test/deal-calc-cost-limit-plan.test.js` | 3.7 KB |
 | `test/deal-calc-credit-stack-page.test.js` | 14.4 KB |
-| `test/deal-calc-doh-schedules-page.test.js` | 12.3 KB |
+| `test/deal-calc-doh-schedules-page.test.js` | 14.5 KB |
 | `test/deal-calc-equity-pricing.test.js` | 8.4 KB |
 | `test/deal-calc-for-sale-feasibility.test.js` | 21.1 KB |
 | `test/deal-calc-lender-schedules-page.test.js` | 4.5 KB |
 | `test/deal-calc-manual-market-rent.test.js` | 17.6 KB |
-| `test/deal-calc-mihtc-page.test.js` | 3.7 KB |
+| `test/deal-calc-mihtc-page.test.js` | 7.8 KB |
 | `test/deal-calc-minimum-set-aside.test.js` | 7.5 KB |
 | `test/deal-calc-mortgage-math.test.js` | 1.4 KB |
 | `test/deal-calc-net-rent.test.js` | 26.4 KB |
@@ -2276,7 +2285,7 @@
 | `test/deal-calculator-page-forward.test.mjs` | 4.9 KB |
 | `test/deal-calculator-phone-quick.test.mjs` | 15.5 KB |
 | `test/deal-calculator-rent-link.test.js` | 5.8 KB |
-| `test/deal-calculator-shell.test.mjs` | 13.4 KB |
+| `test/deal-calculator-shell.test.mjs` | 13.7 KB |
 | `test/deal-calculator-working-place.test.mjs` | 19.6 KB |
 | `test/deal-cost-basis.test.js` | 61.3 KB |
 | `test/deal-credit-stack.test.js` | 8.5 KB |
@@ -2292,10 +2301,11 @@
 | `test/deal-gap-committed.test.js` | 3.9 KB |
 | `test/deal-gap-handoff.test.js` | 6.0 KB |
 | `test/deal-ha-partner.test.js` | 5.8 KB |
-| `test/deal-lender-schedules.test.js` | 21.9 KB |
+| `test/deal-lender-schedules.test.js` | 23.6 KB |
 | `test/deal-math-truth.test.js` | 8.8 KB |
 | `test/deal-mihtc.test.js` | 8.8 KB |
 | `test/deal-operating-budget.test.js` | 12.4 KB |
+| `test/deal-p123-gap-limits.test.js` | 3.3 KB |
 | `test/deal-perm-tax-exempt.test.js` | 2.5 KB |
 | `test/deal-permanent-financing.test.js` | 14.0 KB |
 | `test/deal-quick-estimate.test.mjs` | 31.5 KB |
@@ -2303,8 +2313,9 @@
 | `test/deal-report-pdf-last-page.test.js` | 4.9 KB |
 | `test/deal-review-checks.test.js` | 7.7 KB |
 | `test/deal-slider-extremes.test.js` | 6.0 KB |
-| `test/deal-start-cost.test.js` | 7.5 KB |
+| `test/deal-start-cost.test.js` | 13.4 KB |
 | `test/deal-surface-dom-guard.test.mjs` | 4.5 KB |
+| `test/deal-tornado-gap-credit.test.js` | 3.0 KB |
 | `test/deal-tracker-wording.test.js` | 5.4 KB |
 | `test/deal-workbook-checks.test.js` | 4.3 KB |
 | `test/deal-workbook-fill.test.js` | 5.1 KB |
@@ -2339,6 +2350,7 @@
 | `test/export-panel-pdf.test.mjs` | 4.4 KB |
 | `test/f116-r1-matching.test.js` | 7.2 KB |
 | `test/fee-reductions-surfaces.test.js` | 11.2 KB |
+| `test/feed-guard.test.mjs` | 5.9 KB |
 | `test/fetch-chfa-lihtc-fips.js` | 10.3 KB |
 | `test/fetch-error-surface.test.js` | 4.2 KB |
 | `test/fetch-helper-cache-size.test.js` | 2.9 KB |
@@ -2403,7 +2415,7 @@
 | `test/hamilton-perry-option.test.js` | 18.0 KB |
 | `test/headship-held-option.test.js` | 14.0 KB |
 | `test/helpers/ci-wiring.js` | 2.5 KB |
-| `test/helpers/deal-calculator-page.cjs` | 5.4 KB |
+| `test/helpers/deal-calculator-page.cjs` | 6.2 KB |
 | `test/helpers/deal-engine-b1-expected.cjs` | 3.7 KB |
 | `test/helpers/deal-engine-g-expected.cjs` | 1.7 KB |
 | `test/helpers/deal-engine-gc-expected.cjs` | 2.3 KB |
@@ -2416,7 +2428,7 @@
 | `test/helpers/jsdom-page.cjs` | 2.0 KB |
 | `test/helpers/jspdf-mock.cjs` | 3.1 KB |
 | `test/helpers/member-code.js` | 2.8 KB |
-| `test/helpers/render-home.js` | 11.7 KB |
+| `test/helpers/render-home.js` | 12.6 KB |
 | `test/helpers/share-link.cjs` | 655 B |
 | `test/historical-trends-real-data.test.js` | 16.6 KB |
 | `test/hmda-lookup.test.js` | 7.4 KB |
@@ -2459,7 +2471,7 @@
 | `test/hna-need-reconciliation.test.js` | 29.5 KB |
 | `test/hna-one-next-and-scope-words.test.js` | 10.4 KB |
 | `test/hna-orphan-charts-wired.test.js` | 5.4 KB |
-| `test/hna-ownership-need.test.js` | 38.0 KB |
+| `test/hna-ownership-need.test.js` | 38.4 KB |
 | `test/hna-ownership-strategy.test.js` | 14.5 KB |
 | `test/hna-pdf-charts-drawn.test.js` | 7.0 KB |
 | `test/hna-phase2-stubs-wired.test.js` | 8.0 KB |
@@ -2517,13 +2529,14 @@
 | `test/hud-s8-contracts.test.js` | 5.0 KB |
 | `test/hud-subsidized-history.test.mjs` | 2.1 KB |
 | `test/hud-vintage-labels-sync.test.mjs` | 7.1 KB |
+| `test/hud-year-copies.test.mjs` | 2.3 KB |
 | `test/hud-zip-tract-crosswalk.test.js` | 3.2 KB |
 | `test/incommuter-where-they-live.test.mjs` | 3.7 KB |
 | `test/input-provenance.test.js` | 6.6 KB |
 | `test/insights-agreement.test.mjs` | 5.3 KB |
 | `test/insights-market-pulse.test.mjs` | 7.5 KB |
 | `test/insights-nav-labels.test.mjs` | 7.6 KB |
-| `test/insights-workflow-links.test.js` | 10.5 KB |
+| `test/insights-workflow-links.test.js` | 10.6 KB |
 | `test/integration/analytics.test.js` | 4.7 KB |
 | `test/integration/economic-indicators.test.js` | 12.2 KB |
 | `test/integration/housing-needs-assessment.test.js` | 34.7 KB |
@@ -2531,7 +2544,7 @@
 | `test/inventory-mtime-sync.test.js` | 26.5 KB |
 | `test/inventory-sync-push.test.js` | 15.7 KB |
 | `test/jurisdiction-boundaries.test.js` | 8.8 KB |
-| `test/jurisdiction-metrics-digest.test.js` | 44.7 KB |
+| `test/jurisdiction-metrics-digest.test.js` | 45.0 KB |
 | `test/jurisdiction-picker-hidden-card.test.js` | 3.8 KB |
 | `test/jurisdiction-return-trip.test.mjs` | 10.6 KB |
 | `test/jurisdiction-saved-on-pick.test.mjs` | 6.1 KB |
@@ -2600,9 +2613,10 @@
 | `test/one-step-bar.test.js` | 7.6 KB |
 | `test/orphan-nav-cleanup.test.js` | 3.7 KB |
 | `test/osm-buildings-not-zoning.test.js` | 2.7 KB |
+| `test/owner-costs.test.js` | 6.3 KB |
 | `test/ownership-answer-leads.test.js` | 6.4 KB |
 | `test/ownership-decision-chain.test.js` | 8.2 KB |
-| `test/ownership-finance.test.js` | 23.3 KB |
+| `test/ownership-finance.test.js` | 23.6 KB |
 | `test/ownership-funding-schema.test.js` | 6.1 KB |
 | `test/ownership-rental-separation.test.js` | 17.1 KB |
 | `test/ownership-resale.test.js` | 20.3 KB |
@@ -2653,7 +2667,7 @@
 | `test/pma-tract-display.test.js` | 8.7 KB |
 | `test/pma-transit-stops.test.js` | 32.0 KB |
 | `test/pma-transit.test.js` | 15.9 KB |
-| `test/pmi-gate-is-one-rule.test.mjs` | 11.2 KB |
+| `test/pmi-gate-is-one-rule.test.mjs` | 11.6 KB |
 | `test/policy-briefs-curated.test.js` | 71.2 KB |
 | `test/policy-data-currency.test.js` | 3.2 KB |
 | `test/policy-page-currency.test.mjs` | 6.3 KB |
@@ -2683,7 +2697,7 @@
 | `test/public-employers.test.mjs` | 3.2 KB |
 | `test/public-facing-numbers.test.js` | 12.5 KB |
 | `test/public-jobs.test.mjs` | 4.4 KB |
-| `test/public-land-contract.test.js` | 9.3 KB |
+| `test/public-land-contract.test.js` | 9.4 KB |
 | `test/qa-recent-changes.js` | 22.3 KB |
 | `test/qap-tod-points.test.js` | 17.0 KB |
 | `test/qct-dda-designation-unknown.test.js` | 10.2 KB |
@@ -2741,6 +2755,7 @@
 | `test/signals-that-cry-wolf.test.mjs` | 8.1 KB |
 | `test/site-analytics-and-crawlers.test.js` | 7.9 KB |
 | `test/site-figures-sync.test.mjs` | 5.8 KB |
+| `test/site-health.test.mjs` | 9.3 KB |
 | `test/site-icons.test.mjs` | 2.0 KB |
 | `test/site-name-agreement.test.js` | 2.5 KB |
 | `test/site-qct-dda-evidence.test.js` | 19.5 KB |
@@ -2792,7 +2807,7 @@
 | `test/test_soft_funding_tracker.js` | 13.5 KB |
 | `test/through-commuters.test.mjs` | 6.2 KB |
 | `test/tigerweb-timeout.test.js` | 6.2 KB |
-| `test/tool-real-inputs.test.js` | 17.5 KB |
+| `test/tool-real-inputs.test.js` | 17.8 KB |
 | `test/tool-watch.test.js` | 4.6 KB |
 | `test/tract-drive-times.test.js` | 3.5 KB |
 | `test/tract-geometry-integrity.test.js` | 18.0 KB |
@@ -2841,7 +2856,7 @@
 | `test/website-monitor.test.js` | 7.4 KB |
 | `test/workflow-next-action-prerequisites.test.js` | 9.0 KB |
 | `test/workflow-outcome-monitor.test.js` | 57.9 KB |
-| `test/workflow-push-dispatches-deploy.test.js` | 7.0 KB |
+| `test/workflow-push-dispatches-deploy.test.js` | 7.1 KB |
 | `test/workflow-rail-circles.test.mjs` | 4.5 KB |
 | `test/workflow-state-set-jurisdiction.test.js` | 8.9 KB |
 | `test/workflows-rebuild-derived-chain.test.mjs` | 13.0 KB |
@@ -2869,6 +2884,7 @@
 | `tests/test_acs_vintage_var_aliases.py` | 4.2 KB |
 | `tests/test_agency_releases.py` | 16.9 KB |
 | `tests/test_alerts_archive_size.py` | 3.1 KB |
+| `tests/test_alerts_fetch_retry.py` | 4.5 KB |
 | `tests/test_award_rows.py` | 4.3 KB |
 | `tests/test_bps_monthly.py` | 6.4 KB |
 | `tests/test_build_chfa_apartment_survey.py` | 7.0 KB |
@@ -2950,29 +2966,31 @@
 
 ## GitHub Actions Workflows
 
-89 workflow files found.
+93 workflow files found.
 
 | File | Size |
 |------|------|
 | `.github/workflows/a11y-audit.yml` | 4.3 KB |
 | `.github/workflows/accessibility.yml` | 5.3 KB |
-| `.github/workflows/archive-audit-post-merge.yml` | 9.0 KB |
+| `.github/workflows/archive-audit-post-merge.yml` | 9.5 KB |
 | `.github/workflows/audit-endpoints.yml` | 14.6 KB |
-| `.github/workflows/backfill-hna-extended-acs-cache.yml` | 5.2 KB |
-| `.github/workflows/backfill-hna-household-occupation.yml` | 4.6 KB |
-| `.github/workflows/backfill-hna-value-brackets.yml` | 4.2 KB |
-| `.github/workflows/backfill_housing_brief.yml` | 1.7 KB |
+| `.github/workflows/backfill-hna-extended-acs-cache.yml` | 5.7 KB |
+| `.github/workflows/backfill-hna-household-occupation.yml` | 5.0 KB |
+| `.github/workflows/backfill-hna-value-brackets.yml` | 4.6 KB |
+| `.github/workflows/backfill_housing_brief.yml` | 2.2 KB |
 | `.github/workflows/benchmark-freshness.yml` | 4.1 KB |
-| `.github/workflows/build-acs-reliability.yml` | 3.5 KB |
-| `.github/workflows/build-hna-data.yml` | 39.9 KB |
-| `.github/workflows/build-rent-burden-crosscheck.yml` | 3.7 KB |
-| `.github/workflows/cache-hud-gis-data.yml` | 16.5 KB |
-| `.github/workflows/car-data-update.yml` | 5.5 KB |
+| `.github/workflows/build-acs-reliability.yml` | 3.9 KB |
+| `.github/workflows/build-hna-data.yml` | 40.4 KB |
+| `.github/workflows/build-rent-burden-crosscheck.yml` | 4.1 KB |
+| `.github/workflows/cache-hud-gis-data.yml` | 17.5 KB |
+| `.github/workflows/car-data-update.yml` | 5.9 KB |
 | `.github/workflows/chart-audit.yml` | 2.9 KB |
-| `.github/workflows/chfa-qap-watch.yml` | 27.0 KB |
+| `.github/workflows/chfa-qap-watch.yml` | 27.9 KB |
 | `.github/workflows/ci-checks.yml` | 24.1 KB |
-| `.github/workflows/cleanup-stale-branches.yml` | 3.8 KB |
+| `.github/workflows/cleanup-stale-branches.yml` | 4.2 KB |
 | `.github/workflows/codeql.yml` | 1.3 KB |
+| `.github/workflows/codex-clean-trigger.yml` | 939 B |
+| `.github/workflows/codex-clean.yml` | 3.2 KB |
 | `.github/workflows/coho-election-reminders.yml` | 1.6 KB |
 | `.github/workflows/console-error-audit.yml` | 7.7 KB |
 | `.github/workflows/contrast-audit.yml` | 13.6 KB |
@@ -2982,67 +3000,69 @@
 | `.github/workflows/daily-audit-system.yml` | 10.0 KB |
 | `.github/workflows/data-freshness-check.yml` | 8.1 KB |
 | `.github/workflows/data-quality-check.yml` | 6.5 KB |
-| `.github/workflows/data-refresh.yml` | 5.8 KB |
+| `.github/workflows/data-refresh.yml` | 6.2 KB |
 | `.github/workflows/data-sentinels-check.yml` | 6.1 KB |
-| `.github/workflows/data-source-monitoring.yml` | 13.7 KB |
+| `.github/workflows/data-source-monitoring.yml` | 14.1 KB |
 | `.github/workflows/deploy.yml` | 6.5 KB |
-| `.github/workflows/developer-url-health.yml` | 3.3 KB |
-| `.github/workflows/discover-agenda-urls.yml` | 3.5 KB |
-| `.github/workflows/discover-local-resources-weekly.yml` | 6.6 KB |
-| `.github/workflows/docs-sync.yml` | 4.0 KB |
+| `.github/workflows/developer-url-health.yml` | 3.8 KB |
+| `.github/workflows/discover-agenda-urls.yml` | 4.0 KB |
+| `.github/workflows/discover-local-resources-weekly.yml` | 7.0 KB |
+| `.github/workflows/docs-sync.yml` | 4.4 KB |
 | `.github/workflows/equity-pricing-watch.yml` | 2.0 KB |
-| `.github/workflows/external-references-check.yml` | 6.1 KB |
-| `.github/workflows/fetch-bps-monthly.yml` | 4.6 KB |
-| `.github/workflows/fetch-cdphe-boundaries.yml` | 3.9 KB |
-| `.github/workflows/fetch-census-acs.yml` | 7.0 KB |
-| `.github/workflows/fetch-chas-data.yml` | 4.6 KB |
+| `.github/workflows/external-references-check.yml` | 6.5 KB |
+| `.github/workflows/fetch-bps-monthly.yml` | 5.0 KB |
+| `.github/workflows/fetch-cdphe-boundaries.yml` | 4.3 KB |
+| `.github/workflows/fetch-census-acs.yml` | 7.7 KB |
+| `.github/workflows/fetch-chas-data.yml` | 5.1 KB |
 | `.github/workflows/fetch-chfa-apartment-survey.yml` | 3.2 KB |
-| `.github/workflows/fetch-chfa-lihtc.yml` | 5.1 KB |
-| `.github/workflows/fetch-co-construction-labor-cost.yml` | 5.5 KB |
-| `.github/workflows/fetch-county-data.yml` | 5.5 KB |
-| `.github/workflows/fetch-dola-muni-households.yml` | 4.5 KB |
-| `.github/workflows/fetch-fmr-data.yml` | 8.5 KB |
-| `.github/workflows/fetch-fred-data.yml` | 6.3 KB |
-| `.github/workflows/fetch-hmda-data.yml` | 4.3 KB |
+| `.github/workflows/fetch-chfa-lihtc.yml` | 5.5 KB |
+| `.github/workflows/fetch-co-construction-labor-cost.yml` | 6.0 KB |
+| `.github/workflows/fetch-county-data.yml` | 6.0 KB |
+| `.github/workflows/fetch-dola-muni-households.yml` | 4.9 KB |
+| `.github/workflows/fetch-fmr-data.yml` | 9.0 KB |
+| `.github/workflows/fetch-fred-data.yml` | 7.0 KB |
+| `.github/workflows/fetch-hmda-data.yml` | 4.7 KB |
 | `.github/workflows/fetch-hud-cpd-allocations.yml` | 2.6 KB |
-| `.github/workflows/fetch-kalshi.yml` | 5.5 KB |
-| `.github/workflows/fetch-market-rents.yml` | 8.6 KB |
-| `.github/workflows/fetch-parcel-zoning-data.yml` | 22.4 KB |
-| `.github/workflows/fetch-polymarket-data.yml` | 9.1 KB |
-| `.github/workflows/funding-awards.yml` | 5.9 KB |
+| `.github/workflows/fetch-kalshi.yml` | 5.9 KB |
+| `.github/workflows/fetch-market-rents.yml` | 9.0 KB |
+| `.github/workflows/fetch-parcel-zoning-data.yml` | 22.9 KB |
+| `.github/workflows/fetch-polymarket-data.yml` | 9.5 KB |
+| `.github/workflows/funding-awards.yml` | 6.3 KB |
 | `.github/workflows/local-incentives-watch.yml` | 1.8 KB |
-| `.github/workflows/market_data_build.yml` | 22.4 KB |
+| `.github/workflows/market_data_build.yml` | 22.8 KB |
 | `.github/workflows/merge-ref-gate.yml` | 3.6 KB |
 | `.github/workflows/nhgis-county-pull.yml` | 2.7 KB |
-| `.github/workflows/nothing-lost.yml` | 7.6 KB |
-| `.github/workflows/pab-allocations-annual.yml` | 4.0 KB |
+| `.github/workflows/nothing-lost.yml` | 8.2 KB |
+| `.github/workflows/pab-allocations-annual.yml` | 4.4 KB |
 | `.github/workflows/pages-deploy-watchdog.yml` | 652 B |
 | `.github/workflows/policy-review-reminders.yml` | 2.1 KB |
-| `.github/workflows/qa-status.yml` | 10.0 KB |
-| `.github/workflows/rebuild-bps-permits.yml` | 8.2 KB |
-| `.github/workflows/rebuild-place-od-flows.yml` | 3.5 KB |
+| `.github/workflows/qa-status.yml` | 10.4 KB |
+| `.github/workflows/rebuild-bps-permits.yml` | 8.6 KB |
+| `.github/workflows/rebuild-place-od-flows.yml` | 3.9 KB |
 | `.github/workflows/redeploy-zip.yml` | 2.2 KB |
-| `.github/workflows/refresh-co-demographics.yml` | 3.8 KB |
+| `.github/workflows/refresh-co-demographics.yml` | 4.3 KB |
 | `.github/workflows/refresh-state-trend-analysis.yml` | 3.8 KB |
-| `.github/workflows/refresh-working-paper.yml` | 3.5 KB |
+| `.github/workflows/refresh-working-paper.yml` | 4.0 KB |
+| `.github/workflows/ruleset-probe.yml` | 3.1 KB |
 | `.github/workflows/run-all-workflows.yml` | 17.7 KB |
-| `.github/workflows/scrape-agenda-items.yml` | 3.5 KB |
-| `.github/workflows/site-audit.yml` | 4.1 KB |
+| `.github/workflows/scrape-agenda-items.yml` | 3.9 KB |
+| `.github/workflows/site-audit.yml` | 4.6 KB |
+| `.github/workflows/site-health.yml` | 1.5 KB |
 | `.github/workflows/source-liveness-weekly.yml` | 3.4 KB |
 | `.github/workflows/source-url-sweep.yml` | 2.4 KB |
 | `.github/workflows/source-watch.yml` | 3.5 KB |
-| `.github/workflows/sync-data-mtimes.yml` | 7.7 KB |
+| `.github/workflows/sync-data-mtimes.yml` | 8.1 KB |
 | `.github/workflows/test-sentinel-normalization.yml` | 2.1 KB |
 | `.github/workflows/thiz-zones-watch.yml` | 1.2 KB |
 | `.github/workflows/triage-open-issues.yml` | 21.9 KB |
-| `.github/workflows/update-co-housing-costs.yml` | 7.4 KB |
-| `.github/workflows/upstream-vintage-watch.yml` | 8.8 KB |
-| `.github/workflows/url-health-weekly.yml` | 6.9 KB |
+| `.github/workflows/update-co-housing-costs.yml` | 7.8 KB |
+| `.github/workflows/upstream-vintage-watch.yml` | 9.2 KB |
+| `.github/workflows/url-health-weekly.yml` | 7.3 KB |
 | `.github/workflows/ux-pass.yml` | 2.4 KB |
-| `.github/workflows/weekly_housing_brief.yml` | 15.5 KB |
+| `.github/workflows/weekly_housing_brief.yml` | 15.9 KB |
 | `.github/workflows/workflow-comment-trigger.yml` | 3.4 KB |
 | `.github/workflows/workflow-outcome-monitor.yml` | 7.3 KB |
-| `.github/workflows/zillow-data-sync.yml` | 20.8 KB |
+| `.github/workflows/zillow-data-sync.yml` | 21.6 KB |
 
 ---
 
