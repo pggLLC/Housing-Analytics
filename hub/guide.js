@@ -302,7 +302,7 @@
       if (m && td.length > 2) rows.push({ name: name, icon: m[0], href: m[1], who: td[1].textContent.trim(), what: td[2].textContent.trim() });
     });
     if (rows.length < 2) return '';
-    return '<figure class="sg-menus" aria-labelledby="sg-menus-t"><p class="g-cards-title" id="sg-menus-t">Four menus, one for each kind of visitor</p><ul>' + rows.map(function (r) {
+    return '<figure class="sg-menus" data-no-source="definition" aria-labelledby="sg-menus-t"><p class="g-cards-title" id="sg-menus-t">Four menus, one for each kind of visitor</p><ul>' + rows.map(function (r) {
       return '<li><a href="' + esc(r.href) + '">' + (I ? I.svg(r.icon, 'kit-ic') : '') + '<span class="sg-menu-t">' + esc(r.name) + '</span>' +
         '<span class="sg-menu-who">' + esc(r.who) + '</span><span class="sg-menu-what">' + esc(r.what) + '</span></a></li>';
     }).join('') + '</ul></figure>';
@@ -322,7 +322,7 @@
     });
     if (steps.length < 3 || kinds.length !== 3) return '';
     var K = ['tc', 'mid', 'sale'];
-    return '<figure class="sg-steps" aria-labelledby="sg-steps-t"><p class="g-cards-title" id="sg-steps-t">The five steps, for each kind of building</p>' +
+    return '<figure class="sg-steps" data-no-source="definition" aria-labelledby="sg-steps-t"><p class="g-cards-title" id="sg-steps-t">The five steps, for each kind of building</p>' +
       '<ul class="sg-kinds" aria-label="Kinds of building">' + kinds.map(function (k, i) { return '<li class="sg-k-' + K[i] + '">' + esc(k) + '</li>'; }).join('') + '</ul><ol class="sg-flow">' +
       steps.map(function (st) {
         return '<li class="' + (st.shared ? 'sg-shared' : 'sg-fork') + '"><span class="g-card-n" aria-hidden="true">' + esc(st.n) + '</span><strong>' + esc(st.name) + '</strong>' +
@@ -338,7 +338,7 @@
       if (b && b.tagName === 'STRONG' && li.firstChild === b) items.push(b.textContent.replace(/[.:]\s*$/, '').trim());
     });
     if (items.length < 2) return html;
-    return '<ol class="sg-path" aria-label="The steps in this how-to">' + items.map(function (t, i) {
+    return '<ol class="sg-path" data-no-source="definition" aria-label="The steps in this how-to">' + items.map(function (t, i) {
       return '<li><span class="g-card-n" aria-hidden="true">' + (i + 1) + '</span>' + esc(t) + '</li>';
     }).join('') + '</ol>' + html;
   }
