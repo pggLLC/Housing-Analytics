@@ -67,6 +67,74 @@ const money = (n) => '$' + Math.round(n).toLocaleString('en-US');
     close(p);
   });
 
+  // Calculator names follow the kind of deal (paul, 28 Dec 2026, "Rename the calculators"): names and one fold only.
+  // The checks compare names with each other (AGENTS.md: a copy guard asserts what the copy must agree with), and pin
+  // only which kind opens the MIHTC section.
+  const fs = require('fs'), path = require('path');
+  const saleHtml = fs.readFileSync(path.join(__dirname, '..', 'for-sale-calculator.html'), 'utf8');
+  const saleRental = (/<span data-dc-mode="rental"[^>]*>([^<]*)<\/span>/.exec(saleHtml) || [])[1];
+  const named = (p) => ({ h: p.d.getElementById('dcRentalTitle').textContent.trim(), t: p.d.title.split(' | ')[0].trim() });
+  let taxName = null;
+  await test('names: by default the heading and title agree with the for-sale page\'s rental name, MIHTC section closed', async () => {
+    const p = await openPage('');
+    await new Promise((r) => setTimeout(r, 300));
+    const n = named(p);
+    assert.ok(n.h && n.h === n.t, 'heading ' + n.h + ' vs title ' + n.t);
+    assert.equal(n.h, saleRental, 'the for-sale page names the rental page otherwise');
+    taxName = n.h;
+    assert.equal(p.d.getElementById('dc-mihtc-wrap').open, false);
+    assert.deepEqual(p.errors, []);
+    close(p);
+  });
+  let midName = null;
+  for (const [how, search, opts] of [['?kind=mid', '?kind=mid', {}], ['the middle-income choice in this browser', '', { storage: { local: { 'coho:guided-product': 'middle-income-rental' } } }]]) {
+    await test('names: ' + how + ' gives the middle-income name, in heading and title, with its MIHTC section open', async () => {
+      const p = await openPage(search, null, opts);
+      await new Promise((r) => setTimeout(r, 300));
+      const n = named(p);
+      assert.ok(n.h && n.h === n.t, 'heading ' + n.h + ' vs title ' + n.t);
+      assert.notEqual(n.h, taxName, 'the middle-income page keeps the tax credit name');
+      assert.match(n.h, /middle-income/i);
+      if (midName) assert.equal(n.h, midName, 'the two ways in name the page differently');
+      midName = n.h;
+      assert.equal(p.d.getElementById('dc-mihtc-wrap').open, true);
+      assert.deepEqual(p.errors, []);
+      close(p);
+    });
+  }
+  await test('names: ?kind=mid also becomes an open tax credit project\'s choice, and the bar shows Middle income', async () => {
+    const p = await openPage('?kind=mid', null, { projectProduct: 'lihtc-rental' });
+    await new Promise((r) => setTimeout(r, 300));
+    assert.equal(p.w.WorkflowProgress.getProduct(), 'middle-income-rental');
+    assert.equal(p.w.WorkflowState.get('product'), 'middle-income-rental');
+    const on = p.d.querySelector('#dcStepBar [data-sp-tenure][aria-pressed="true"]');
+    assert.ok(on && on.getAttribute('data-sp-tenure') === 'mid', 'the bar shows ' + (on && on.getAttribute('data-sp-tenure')));
+    assert.equal(named(p).h, midName);
+    assert.deepEqual(p.errors, []);
+    close(p);
+  });
+  await test('names: the step bar choice renames the page, and Tax credit drops ?kind=mid', async () => {
+    const p = await openPage('?kind=mid');
+    await new Promise((r) => setTimeout(r, 300));
+    // A tap on the step bar's choice, as the page has it: hub/step-bar.js pickTenure on the bar's own control.
+    const pick = p.d.querySelector('[data-sp-tenure="rent"]');
+    assert.ok(pick, 'the step bar has no Tax credit choice');
+    pick.click();
+    await new Promise((r) => setTimeout(r, 100));
+    let n = named(p);
+    assert.ok(n.h === taxName && n.t === taxName, 'tax credit: ' + n.h + ' / ' + n.t);
+    assert.doesNotMatch(p.w.location.search, /kind=mid/);
+    // A keyboard user stays on the choice they picked once the bar has redrawn for it.
+    const f = p.d.activeElement;
+    assert.ok(f && f.getAttribute && f.getAttribute('data-sp-tenure') === 'rent' && p.d.getElementById('dcStepBar').contains(f),
+      'focus after the redraw: ' + (f && f.tagName));
+    p.w.dispatchEvent(new p.w.CustomEvent('coho:product', { detail: 'middle-income-rental' }));
+    n = named(p);
+    assert.ok(n.h === midName && n.t === midName, 'middle income: ' + n.h + ' / ' + n.t);
+    assert.deepEqual(p.errors, []);
+    close(p);
+  });
+
   console.log(passed + ' passed, ' + failed + ' failed');
   process.exitCode = failed ? 1 : 0;
 })();

@@ -391,3 +391,5 @@ help-for-homebuyers.html?classic=1|1280	link	full for sale market study members	
 *	link	test a lihtc deal	moved	Next now opens the full Deal Calculator, which sizes MIHTC; the quick calculator stays in the menu and step bar (lab #708, paul "Fix the middle-income page" 28 Dec)	3518
 *	field	rental homestax credit rentals for households earning up to # of the area s midd	moved	same "What are you building?" choice; description now says AMI the plain way (lab #708, paul "Fix the middle-income page" 28 Dec)	3518
 *	field	middle income rentalrentals for households earning # to # of the area s middle i	moved	same "What are you building?" choice; description now says AMI the plain way (lab #708, paul "Fix the middle-income page" 28 Dec)	3518
+*	heading	deal calculatorfor sale ownership feasibility	moved	same heading, renamed "Tax credit deal calculator" (paul "Rename the calculators" 28 Dec; "Middle-income deal calculator" with ?kind=mid)	3537
+*	heading	deal calculatorfor sale deal calculator	moved	same heading; its hidden rental name is now "Tax credit deal calculator" (paul "Rename the calculators" 28 Dec)	3537

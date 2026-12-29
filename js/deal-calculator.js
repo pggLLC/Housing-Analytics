@@ -7629,11 +7629,56 @@
     var other = document.getElementById('dc-mode-other');
     if (other) {
       other.innerHTML = lock === 'ownership'
-        ? 'Building rental homes? Open the <a href="deal-calculator.html">Deal calculator</a> for rentals.'
+        ? 'Building rental homes? Open the <a href="deal-calculator.html">Tax credit deal calculator</a>, which also sizes the middle-income credit.'
         : 'Building homes for sale? Open the <a href="for-sale-calculator.html">For-sale deal calculator</a>.';
       other.hidden = false;
     }
   }
+
+  /* Calculator names follow the kind of deal (paul, 28 Dec 2026, "Rename the calculators"): this page is the Tax credit
+   * deal calculator; opened for a middle-income rental (?kind=mid from the step bar, or that choice in this browser,
+   * coho:guided-product) it is the Middle-income deal calculator, with its Middle-income credit (MIHTC) section open.
+   * Names and that one fold only: every input and result stays the same. */
+  function applyKindTitle(want) {
+    if (document.documentElement.getAttribute('data-dc-lock') === 'ownership') return;
+    var mid = false;
+    if (want) mid = want === 'middle-income-rental';
+    else {
+      var asked = false;
+      try { asked = new URLSearchParams(window.location.search).get('kind') === 'mid'; } catch (e) { /* no URL API */ }
+      // The address's choice is also the open project's (Codex P2 on HA #3537): the project's product wins over this
+      // browser's in WorkflowProgress.getProduct and the step bar, so it is set through the one product setter.
+      var WP = window.WorkflowProgress;
+      if (asked && WP && typeof WP.setProduct === 'function' && (typeof WP.getProduct !== 'function' || WP.getProduct() !== 'middle-income-rental')) {
+        try { WP.setProduct('middle-income-rental'); } catch (e) { /* the page still shows middle income */ }
+      }
+      mid = asked;
+      if (!mid) { try { mid = (WP && typeof WP.getProduct === 'function' ? WP.getProduct() : window.localStorage.getItem('coho:guided-product')) === 'middle-income-rental'; } catch (e) { /* storage off */ } }
+    }
+    // A tap on the step bar's Tax credit choice drops ?kind=mid, so a reload keeps the visitor's choice.
+    if (want && !mid) {
+      try {
+        var q = new URLSearchParams(window.location.search);
+        if (q.get('kind') === 'mid') { q.delete('kind'); var qs = q.toString(); window.history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : '') + window.location.hash); }
+      } catch (e) { /* old browser */ }
+    }
+    if (!mid && !want) return;
+    var h = document.getElementById('dcRentalTitle');
+    // The page's own heading is the tax credit name, kept from before any change.
+    if (h && !applyKindTitle.taxName) applyKindTitle.taxName = h.textContent;
+    var name = mid ? 'Middle-income deal calculator' : (applyKindTitle.taxName || 'Tax credit deal calculator');
+    if (h) h.textContent = name;
+    document.title = name + ' | COHO Analytics';
+    // Middle income opens its credit section; going back to tax credit leaves it as the visitor has it.
+    var wrap = document.getElementById('dc-mihtc-wrap');
+    if (wrap && mid) wrap.open = true;
+  }
+  // The step bar's Tax credit | Middle income | For sale choice says which kind is now picked: through
+  // WorkflowProgress.setProduct (js/components/workflow-progress.js, 'workflow:product-changed' on document, Codex P2 on
+  // HA #3537), or, where that is not loaded, hub/step-bar.js pickTenure ('coho:product' on window).
+  function onKind(want) { if (want === 'lihtc-rental' || want === 'middle-income-rental') applyKindTitle(want); }
+  document.addEventListener('workflow:product-changed', function (ev) { onKind(ev && ev.detail && ev.detail.product); });
+  window.addEventListener('coho:product', function (ev) { onKind(ev && ev.detail); });
 
   function init() {
     var mount = document.getElementById('dealCalcMount');
@@ -7641,6 +7686,7 @@
     render(mount);
     applyModeFromUrl();
     applyPageLock();
+    applyKindTitle();
     _renderSoftFundingReference();
     var chfaLoad = window.__DealCalcChfaTablePromise || fetch('data/chfa-income-rent-limits-2026.json').then(function (r) {
       return r.ok ? r.json() : null;
