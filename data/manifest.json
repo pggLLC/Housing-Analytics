@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29T16:41:12.536249Z",
+  "generated": "2026-12-29T17:20:14.923612Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -8729,7 +8729,7 @@
     "data/market/aamd-denver-vacancy.json": {
       "featureCount": 6,
       "placeholder": false,
-      "bytes": 2303
+      "bytes": 2982
     },
     "data/market/acs_median_rent_co.json": {
       "featureCount": 64,

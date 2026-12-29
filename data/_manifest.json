@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-29T16:41:07.953Z",
+    "generated_at": "2026-12-29T17:20:11.620Z",
     "root": "data/",
     "file_count": 2051,
-    "total_size_bytes": 255617016,
+    "total_size_bytes": 255617695,
     "kinds": {
       "json": 1997,
       "geojson": 35,
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-29T16:41:02.627Z",
+      "mtime": "2026-12-29T17:20:07.672Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -37723,8 +37723,8 @@
     {
       "path": "market/aamd-denver-vacancy.json",
       "kind": "json",
-      "size_bytes": 2303,
-      "mtime": "2026-10-11T07:51:15.381Z",
+      "size_bytes": 2982,
+      "mtime": "2026-12-29T17:19:18.217Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -40028,7 +40028,7 @@
       "path": "paper/figures.json",
       "kind": "json",
       "size_bytes": 16289,
-      "mtime": "2026-12-29T16:41:04.979Z",
+      "mtime": "2026-12-29T17:20:09.394Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -40052,7 +40052,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6288,
-      "mtime": "2026-12-29T16:41:04.426Z",
+      "mtime": "2026-12-29T17:20:09.002Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
