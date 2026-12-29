@@ -105,7 +105,11 @@ const money = (n) => '$' + Math.round(n).toLocaleString('en-US');
   await test('names: the step bar choice renames the page, and Tax credit drops ?kind=mid', async () => {
     const p = await openPage('?kind=mid');
     await new Promise((r) => setTimeout(r, 300));
-    p.w.dispatchEvent(new p.w.CustomEvent('coho:product', { detail: 'lihtc-rental' }));
+    // A tap on the step bar's choice, as the page has it: hub/step-bar.js pickTenure on the bar's own control.
+    const pick = p.d.querySelector('[data-sp-tenure="rent"]');
+    assert.ok(pick, 'the step bar has no Tax credit choice');
+    pick.click();
+    await new Promise((r) => setTimeout(r, 100));
     let n = named(p);
     assert.ok(n.h === taxName && n.t === taxName, 'tax credit: ' + n.h + ' / ' + n.t);
     assert.doesNotMatch(p.w.location.search, /kind=mid/);

@@ -7618,11 +7618,12 @@
     var wrap = document.getElementById('dc-mihtc-wrap');
     if (wrap && mid) wrap.open = true;
   }
-  // The step bar's Tax credit | Middle income | For sale choice (hub/step-bar.js pickTenure) says which kind is now picked.
-  window.addEventListener('coho:product', function (ev) {
-    var want = ev && ev.detail;
-    if (want === 'lihtc-rental' || want === 'middle-income-rental') applyKindTitle(want);
-  });
+  // The step bar's Tax credit | Middle income | For sale choice says which kind is now picked: through
+  // WorkflowProgress.setProduct (js/components/workflow-progress.js, 'workflow:product-changed' on document, Codex P2 on
+  // HA #3537), or, where that is not loaded, hub/step-bar.js pickTenure ('coho:product' on window).
+  function onKind(want) { if (want === 'lihtc-rental' || want === 'middle-income-rental') applyKindTitle(want); }
+  document.addEventListener('workflow:product-changed', function (ev) { onKind(ev && ev.detail && ev.detail.product); });
+  window.addEventListener('coho:product', function (ev) { onKind(ev && ev.detail); });
 
   function init() {
     var mount = document.getElementById('dealCalcMount');
