@@ -184,7 +184,10 @@ def main() -> int:
             reg_cc = str(p_entry.get('containingCounty') or '').zfill(5)
             primary = reg_cc if any(pt['fips'] == reg_cc for pt in parts) else parts[0]['fips']
             if primary != parts[0]['fips']:
-                print(f'  ! {geoid} {p_entry.get("name", "?")[:25]}: largest part is {parts[0]["name"]}, '
+                # Renderers read all_counties[0] as the primary (place pages, CrossCountyDisclosure),
+                # so the kept primary goes first and the rest stay largest first.
+                parts = [pt for pt in parts if pt['fips'] == primary] + [pt for pt in parts if pt['fips'] != primary]
+                print(f'  ! {geoid} {p_entry.get("name", "?")[:25]}: largest part is {parts[1]["name"]}, '
                       f'registry county {reg_cc} kept as primary')
             cross_county[geoid] = {
                 'name': p_entry.get('name', '?'),
