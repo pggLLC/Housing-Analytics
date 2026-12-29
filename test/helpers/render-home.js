@@ -101,7 +101,11 @@ async function renderRoute(raw) {
   // "Rename the calculators"): the page's own headings are in its file, so they are read from it.
   const file = pageOf(String(raw)).replace(/^\/+/, '');
   if (!/^#/.test(String(raw)) && /\.html$/.test(file) && !/-hub\.html$/.test(file) && file !== 'index.html' && fs.existsSync(at(file))) {
-    return fs.readFileSync(at(file), 'utf8').replace(/<script\b[\s\S]*?<\/script>/gi, '');
+    // Parsed, not filtered by pattern: the page's scripts are dropped as elements, so code text never reads as a heading.
+    const { JSDOM } = require('jsdom');
+    const doc = new JSDOM(fs.readFileSync(at(file), 'utf8')).window.document;
+    doc.querySelectorAll('script, template, noscript').forEach((n) => n.remove());
+    return doc.documentElement.outerHTML;
   }
   // The hub page the link opens (hub/lab-config.js points it); a route Home draws, or one with no hub page, stays on Home.
   const target = pageOf(portConfig().href(String(raw)) || '');
