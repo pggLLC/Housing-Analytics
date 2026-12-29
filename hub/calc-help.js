@@ -1,4 +1,4 @@
-// Hover help on Financials (calculator move, piece E): what the full Deal Calculator page explains on hover.
+// Hover help on Financials (calculator move, piece E): what the full deal calculator page explains on hover.
 //
 // 1. What each box is. The live page puts a button under every box whose note gives the box's definition from
 //    js/deal-calculator-input-registry.js. That file is loaded here unchanged, and each box with a definition gets a

@@ -1,4 +1,4 @@
-// The live Deal Calculator's context panels, below a scenario's Financials: how sensitive the deal is, the county's
+// The live Deal calculator's context panels, below a scenario's Financials: how sensitive the deal is, the county's
 // rents, rent against buying, the project's scenarios side by side, the county's funding programs, and what the land
 // can carry. Each figure comes from the public site's own code at the pin: DealEngine.computeDeal (its tornado
 // ranges), RentVsBuyBreakeven.compute, FundingContextCard.buildContext, or a published data file named in the
@@ -47,7 +47,7 @@
           '<p class="swing-values">' + esc(money(Math.min(x[1], x[2]))) + ' to ' + esc(money(Math.max(x[1], x[2]))) + ' <span class="note">(' + esc(money(span)) + ' swing)</span></p></div>';
       }).join('') + '</div>' +
       (top ? '<p><strong>' + esc(top[0]) + '</strong> moves most here: ' + esc(money(Math.abs(top[2] - top[1]))) + '.</p>' : '') +
-      '<p class="metric-source">The site’s Deal Engine, the same swings as the full Deal Calculator’s sensitivity chart.</p></section>';
+      '<p class="metric-source">The site’s Deal Engine, the same swings as the full deal calculator’s sensitivity chart.</p></section>';
   }
 
   // Rent context: voucher, existing and asking rents for the county, on one scale (as js/components/rent-triangulation.js reads them).
@@ -90,7 +90,7 @@
       { label: 'Rent paid', color: Viz.COLORS.households, points: res.rentSeries.map(function (p) { return [p.year, p.cum]; }) },
       { label: 'Net cost of buying', color: Viz.COLORS.homes, points: res.buySeries.map(function (p) { return [p.year, Math.max(0, p.cum)]; }) }],
       answer: 'Breakeven: ' + (y ? 'year ' + y : 'past 30 years, so renting stays cheaper') + '.', note: 'Buying counts the down payment, ' + res.params.closingCostPct + '% closing costs and a ' + res.params.opportunityRatePct + '% return the down payment could have earned, less what a sale returns after ' + res.params.sellingCostPct + '% selling costs.',
-      source: 'The full Deal Calculator’s rent-or-buy calculation, with the assumptions above.' }) : '';
+      source: 'The full deal calculator’s rent-or-buy calculation, with the assumptions above.' }) : '';
     return '<section class="fin-section" aria-labelledby="fin-rvb"><h2 id="fin-rvb">Rent or buy: when does buying win?</h2>' +
       '<p>For the market around the site: the year the net cost of buying a home drops below the rent paid. Change the assumptions to fit the place.</p>' +
       '<form class="homes" data-action="rvb" novalidate><div class="field-grid">' + RVB.map(function (f) {
@@ -102,7 +102,7 @@
       fig + '<p><strong>For a tax credit deal:</strong> ' + esc(why) + '</p></section>';
   }
 
-  // The project's scenarios side by side, each run on its own saved schedule and draft: the live Deal Calculator's
+  // The project's scenarios side by side, each run on its own saved schedule and draft: the live Deal calculator's
   // "Scenario A and B" rows (js/deal-comparison.js: its deal assumptions, pro forma outputs and homes by income
   // level), for every scenario of the project, this one first. Each value is the engine's own record for that
   // scenario, not text read off a page; another scenario's results in money also give its difference from this one.
