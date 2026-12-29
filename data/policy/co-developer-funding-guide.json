@@ -2,7 +2,7 @@
   "meta": {
     "title": "Colorado developer funding resources",
     "as_of": "2026-10-10",
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-29",
     "review_by": "2027-01-15",
     "scope": "Programs that finance affordable rental and for-sale housing development in Colorado: federal and state tax credits, CHFA loans, Proposition 123 funds, Division of Housing funds, federal and agency debt and grants, rental assistance, the largest city funds, and the state and federal programs that pay for public infrastructure serving housing sites.",
     "method": "Every term was read from the administrator's own page, the statute, eCFR, IRS, Federal Register (govinfo) or the CHFA QAP on the date in last_checked, and each one carries a verbatim quote and its URL in evidence. A term the official source does not publish is null and listed in unverified with the reason. Nothing is filled from memory or from third-party summaries.",
@@ -938,25 +938,28 @@
       "funding_type": "tax_credit",
       "status": "rolling",
       "what_it_funds": "A stand-alone Colorado tax credit (not paired with federal LIHTC) for rental housing serving households from 80% to 120% AMI, or up to 140% AMI in rural resort counties. Pilot created by HB24-1316.",
-      "award_size": "No less than $1,650,000 and up to $5,000,000 of MIHTC per project or applicant (2026 amended allocation plan). $5 million of MIHTC is available in 2026; $2,110,000 was shown as available for rolling applications as of September 3, 2026.",
+      "award_size": "No less than $1,000,000 and up to $5,000,000 of annual MIHTC per project or applicant (2027 allocation plan, adopted November 19, 2026). $10 million of annual MIHTC is available in 2027.",
       "rate": "Credit is claimed ratably over five years.",
       "term": "5-year credit period",
       "ami_restriction": "Middle-income units restricted to households between 80% and 120% AMI, up to 140% AMI in rural resort counties.",
       "affordability_period": "At least 15 years and up to 40 years, starting with the first taxable year of the credit period.",
       "eligible_applicants": "Applicants under the MIHTC allocation plan; a transferable credit structure is allowed only for governmental or quasi-governmental owners.",
       "eligible_projects": "New construction, adaptive reuse, or acquisition and rehabilitation; adaptive reuse and acq/rehab need at least $75,000 of hard cost per unit.",
-      "application_cycle": "2026: May 18, then rolling on the first business day of August, September, October and November (last: November 2, 2026, 5:00pm MT) if credit was available. A 2027 schedule is not yet published.",
+      "application_cycle": "2027: Letter of Intent due March 15, 2027 and application due May 17, 2027, each by 5:00pm MT; if credit is available, rolling applications on the first business day of August, September, October and November 2027.",
       "key_considerations": [
         "MIHTC is not paired with the federal credit, so it does not carry Section 42 rules; it has its own allocation plan separate from the QAP.",
-        "Authorization is $5 million in 2025 and 2026 and $10 million a year in 2027 to 2029, a $40 million pilot total.",
+        "The 2027 plan lowered the minimum request from $1,650,000 (2026) to $1,000,000 of annual credit.",
         "Statutory affordability is 15 years minimum; CHFA's plan allows up to 40 years.",
-        "Credit is subject to recapture for noncompliance; transferable credits are limited to governmental or quasi-governmental owners.",
-        "CHFA's Dates and Deadlines page lists a March 16, 2026 MIHTC LOI date, but the amended plan adopted March 12, 2026 moved it to April 20, 2026. Use the plan."
+        "Credit is subject to recapture for noncompliance; transferable credits are limited to governmental or quasi-governmental owners."
       ],
       "sources": [
         {
           "label": "chfainfo.com/rental-housing/housing-credit/middle-income-housing-tax-...",
           "url": "https://www.chfainfo.com/rental-housing/housing-credit/middle-income-housing-tax-credit-mihtc"
+        },
+        {
+          "label": "chfainfo.com: 2027-MIHTC-AllocationPlan.pdf (PDF, adopted November 19, 2026)",
+          "url": "https://www.chfainfo.com/getContentAsset/c6cee66f-3aee-4757-9da2-be778f946f76/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-MIHTC-AllocationPlan.pdf?language=en-US"
         },
         {
           "label": "chfainfo.com: 2026-MIHTC-AllocationPlan-Amended.pdf (PDF)",
@@ -981,26 +984,6 @@
       ],
       "evidence": [
         {
-          "field": "award_size",
-          "quote": "CHFA will accept Applications for no less than $1,650,000 of MIHTC and up to $5,000,000 maximum",
-          "url": "https://www.chfainfo.com/getattachment/72c474a6-bbe5-40d2-a889-784447fe09b5/2026-MIHTC-AllocationPlan-Amended.pdf"
-        },
-        {
-          "field": "award_size",
-          "quote": "A total of $5 million in annual MIHTC is available in 2026.",
-          "url": "https://www.chfainfo.com/getattachment/72c474a6-bbe5-40d2-a889-784447fe09b5/2026-MIHTC-AllocationPlan-Amended.pdf"
-        },
-        {
-          "field": "award_size",
-          "quote": "Available $2,110,000",
-          "url": "https://www.chfainfo.com/getattachment/86a9169d-7951-4ffc-a9aa-b984d7833805/CHFA-Rolling-MIHTC-LOI-and-Applicant-Report.pdf"
-        },
-        {
-          "field": "award_size",
-          "quote": "As of 9/3/2026",
-          "url": "https://www.chfainfo.com/getattachment/86a9169d-7951-4ffc-a9aa-b984d7833805/CHFA-Rolling-MIHTC-LOI-and-Applicant-Report.pdf"
-        },
-        {
           "field": "rate",
           "quote": "Ratably claimed over five years",
           "url": "https://www.chfainfo.com/getattachment/db9984ca-638e-4014-8ec4-c8878d18ac8c/StateHousingTaxCreditOverviewFlyers-Middle-incomeHousingTaxCredit.pdf"
@@ -1008,21 +991,6 @@
         {
           "field": "term",
           "quote": "Gap divided by MIHTC equity factor divided by five years equals the annual MIHTC amount",
-          "url": "https://www.chfainfo.com/getattachment/72c474a6-bbe5-40d2-a889-784447fe09b5/2026-MIHTC-AllocationPlan-Amended.pdf"
-        },
-        {
-          "field": "ami_restriction",
-          "quote": "incomes between 80 percent and 120 percent of the Area Median Income (AMI), and up to 140 percent",
-          "url": "https://www.chfainfo.com/getattachment/72c474a6-bbe5-40d2-a889-784447fe09b5/2026-MIHTC-AllocationPlan-Amended.pdf"
-        },
-        {
-          "field": "affordability_period",
-          "quote": "An affordability period of at least 15 years, starting with the first taxable year of the credit period, and up",
-          "url": "https://www.chfainfo.com/getattachment/72c474a6-bbe5-40d2-a889-784447fe09b5/2026-MIHTC-AllocationPlan-Amended.pdf"
-        },
-        {
-          "field": "affordability_period",
-          "quote": "to 40 years, that the rental units in a building will qualify as middle-income units.",
           "url": "https://www.chfainfo.com/getattachment/72c474a6-bbe5-40d2-a889-784447fe09b5/2026-MIHTC-AllocationPlan-Amended.pdf"
         },
         {
@@ -1041,16 +1009,6 @@
           "url": "https://www.chfainfo.com/getattachment/5c8598de-de6a-455f-ba23-5c7c8e275688/2026-MIHTC-Allocation-Plan-draft-amended-summary-of-changes.pdf"
         },
         {
-          "field": "application_cycle",
-          "quote": "Application Deadline May 18, 2026, by 5:00pm MT, and if credit is available, the",
-          "url": "https://www.chfainfo.com/getattachment/72c474a6-bbe5-40d2-a889-784447fe09b5/2026-MIHTC-AllocationPlan-Amended.pdf"
-        },
-        {
-          "field": "application_cycle",
-          "quote": "first business day by 5:00pm MT of August, September, October",
-          "url": "https://www.chfainfo.com/getattachment/72c474a6-bbe5-40d2-a889-784447fe09b5/2026-MIHTC-AllocationPlan-Amended.pdf"
-        },
-        {
           "field": "key_considerations",
           "quote": "Pilot stand-alone credit, not paired with federal Housing Tax Credit",
           "url": "https://www.chfainfo.com/getattachment/db9984ca-638e-4014-8ec4-c8878d18ac8c/StateHousingTaxCreditOverviewFlyers-Middle-incomeHousingTaxCredit.pdf"
@@ -1066,18 +1024,48 @@
           "url": "https://www.chfainfo.com/getattachment/72c474a6-bbe5-40d2-a889-784447fe09b5/2026-MIHTC-AllocationPlan-Amended.pdf"
         },
         {
-          "field": "key_considerations",
-          "quote": "Letter of Intent Deadline \u2013 March 16, 2026, by 5:00pm MT",
-          "url": "https://www.chfainfo.com/rental-housing/housing-credit/dates-and-deadlines-7a0d2c0727864a506470f2f4352cf192"
+          "field": "award_size",
+          "quote": "CHFA will accept Applications for no less than $1,000,000 of MIHTC and up to $5,000,000 maximum of annual MIHTC",
+          "url": "https://www.chfainfo.com/getContentAsset/c6cee66f-3aee-4757-9da2-be778f946f76/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-MIHTC-AllocationPlan.pdf?language=en-US"
+        },
+        {
+          "field": "award_size",
+          "quote": "A total of $10 million in annual MIHTC is available in 2027.",
+          "url": "https://www.chfainfo.com/getContentAsset/c6cee66f-3aee-4757-9da2-be778f946f76/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-MIHTC-AllocationPlan.pdf?language=en-US"
+        },
+        {
+          "field": "award_size",
+          "quote": "This plan was adopted by the Colorado Housing and Finance Authority Board of Directors on November 19, 2026.",
+          "url": "https://www.chfainfo.com/getContentAsset/c6cee66f-3aee-4757-9da2-be778f946f76/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-MIHTC-AllocationPlan.pdf?language=en-US"
+        },
+        {
+          "field": "application_cycle",
+          "quote": "Letter of Intent Deadline March 15, 2027, by 5:00pm MT",
+          "url": "https://www.chfainfo.com/getContentAsset/c6cee66f-3aee-4757-9da2-be778f946f76/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-MIHTC-AllocationPlan.pdf?language=en-US"
+        },
+        {
+          "field": "application_cycle",
+          "quote": "Application Deadline May 17, 2027, by 5:00pm MT, and if credit is available,",
+          "url": "https://www.chfainfo.com/getContentAsset/c6cee66f-3aee-4757-9da2-be778f946f76/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-MIHTC-AllocationPlan.pdf?language=en-US"
+        },
+        {
+          "field": "application_cycle",
+          "quote": "the first business day by 5:00pm MT of August, September, October, and November",
+          "url": "https://www.chfainfo.com/getContentAsset/c6cee66f-3aee-4757-9da2-be778f946f76/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-MIHTC-AllocationPlan.pdf?language=en-US"
+        },
+        {
+          "field": "affordability_period",
+          "quote": "An affordability period of at least 15 years, starting with the first taxable year of the credit period, and up to 40 years",
+          "url": "https://www.chfainfo.com/getContentAsset/c6cee66f-3aee-4757-9da2-be778f946f76/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-MIHTC-AllocationPlan.pdf?language=en-US"
+        },
+        {
+          "field": "ami_restriction",
+          "quote": "incomes between 80 percent and 120 percent of the Area Median Income (AMI), and up to 140 percent AMI in rural resort counties",
+          "url": "https://www.chfainfo.com/getContentAsset/c6cee66f-3aee-4757-9da2-be778f946f76/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-MIHTC-AllocationPlan.pdf?language=en-US"
         },
         {
           "field": "key_considerations",
-          "quote": "Letter of Intent Deadline April 20, 2026, by 5:00pm MT",
-          "url": "https://www.chfainfo.com/getattachment/72c474a6-bbe5-40d2-a889-784447fe09b5/2026-MIHTC-AllocationPlan-Amended.pdf"
-        },
-        {
-          "field": "key_considerations",
-          "quote": "March 12, 2026.",
+          "quote": "CHFA will accept Applications for no less than $1,650,000 of MIHTC and up to $5,000,000 maximum",
           "url": "https://www.chfainfo.com/getattachment/72c474a6-bbe5-40d2-a889-784447fe09b5/2026-MIHTC-AllocationPlan-Amended.pdf"
         }
       ],
@@ -1085,17 +1073,9 @@
         {
           "field": "eligible_applicants",
           "reason": "The plan's full applicant eligibility rules (experience thresholds, nonprofit or for-profit status) were not extracted in this pass."
-        },
-        {
-          "field": "application_cycle",
-          "reason": "The 2027 MIHTC allocation plan and 2027 dates were not posted on CHFA's MIHTC page as of 2026-10-10. The November 2, 2026 date is computed (first business day of November 2026), not quoted."
-        },
-        {
-          "field": "key_considerations",
-          "reason": "The $10 million per year 2027 to 2029 authorization comes from CHFA's August 2024 flyer; later statute changes were not checked."
         }
       ],
-      "last_checked": "2026-11-30",
+      "last_checked": "2026-12-29",
       "fit": {
         "role": "capital",
         "execution": [
@@ -1122,6 +1102,17 @@
           "quote": "Application Deadline: May 18, 2026, by 5:00pm MT, and if credit is available, the first business day by 5:00pm MT of August, September, October and November",
           "source": "https://www.chfainfo.com/getattachment/72c474a6-bbe5-40d2-a889-784447fe09b5/2026-MIHTC-AllocationPlan-Amended.pdf",
           "checked": "2026-11-30"
+        },
+        {
+          "label": "2027 letters of intent",
+          "opens": "2026-11-19T00:00:00-07:00",
+          "closes": "2027-03-15T17:00:00-06:00",
+          "closes_what": "letters of intent",
+          "closes_note": "Applications are then due May 17, 2027, by 5:00pm MT, with rolling dates August to November if credit remains.",
+          "after": "applications due May 17, 2027",
+          "quote": "This plan was adopted by the Colorado Housing and Finance Authority Board of Directors on November 19, 2026. ... Letter of Intent Deadline March 15, 2027, by 5:00pm MT ... Application Deadline May 17, 2027, by 5:00pm MT",
+          "source": "https://www.chfainfo.com/getContentAsset/c6cee66f-3aee-4757-9da2-be778f946f76/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-MIHTC-AllocationPlan.pdf?language=en-US",
+          "checked": "2026-12-29"
         }
       ]
     },
@@ -2426,7 +2417,7 @@
       "administrator": "Colorado Housing and Finance Authority (CHFA), funded through CHFA HOF",
       "official_url": "https://www.chfainfo.com/rental-housing/multifamily-lending/project-example/project-example-small-scale-permanent-loan-program",
       "funding_type": "loan",
-      "status": "open",
+      "status": "watch",
       "what_it_funds": "Uninsured permanent loan up to $2.5 million for new construction, acq/rehab or refinance of 5- to 19-unit rental properties.",
       "award_size": "Up to $2.5 million; lesser of 85% LTV or 90% of development costs; 1.20 DSCR.",
       "rate": "Low fixed rate, not published.",
@@ -2435,9 +2426,9 @@
       "affordability_period": null,
       "eligible_applicants": "Owners of small rental properties; non-recourse.",
       "eligible_projects": "Rental properties with 5 to 19 units.",
-      "application_cycle": "Open; 60 to 90 days from complete application to commitment.",
+      "application_cycle": "Not confirmed as offered: CHFA's permanent loan programs page lists only SMART and SIMPLE (checked December 29, 2026). The April 2025 flyer said 60 to 90 days from complete application to commitment.",
       "key_considerations": [
-        "CHFA no longer lists this product in its current 'Loan Programs Under $1M' or permanent-loan tables; it appears only as a project example and an April 2025 flyer. Confirm it is still offered.",
+        "CHFA's permanent loan programs page lists only SMART and SIMPLE (checked December 29, 2026); this product appears only as a project example and an April 2025 flyer. Ask CHFA whether it is still offered before planning on it.",
         "A market study or housing needs assessment must show demand.",
         "Fees: 1% origination (minimum $5,000), 1% lock for 12 months or 2% for 24 months, $1,000 LOI/application fee."
       ],
@@ -2449,6 +2440,10 @@
         {
           "label": "chfainfo.com: SHIP_SmallScaleHousingPermLoan_ProgramFlyer.pdf (PDF)",
           "url": "https://www.chfainfo.com/getmedia/7127e8e1-c3ee-4258-aebd-ad292fdb16f6/SHIP_SmallScaleHousingPermLoan_ProgramFlyer.pdf"
+        },
+        {
+          "label": "chfainfo.com: permanent loan programs (programs by use)",
+          "url": "https://chfainfo.com/rental-housing/multifamily-lending/programs-by-use/permanent-loan-programs"
         }
       ],
       "evidence": [
@@ -2520,15 +2515,15 @@
       ],
       "unverified": [
         {
-          "field": "application_cycle",
-          "reason": "Flyer is dated 04/25.v6; current availability not confirmed on a live program page."
-        },
-        {
           "field": "affordability_period",
           "reason": "Regulatory agreement term not stated beyond 'throughout the loan term'."
+        },
+        {
+          "field": "application_cycle",
+          "reason": "No live CHFA program page for this product; the only dated terms are the April 2025 flyer (04/25.v6)."
         }
       ],
-      "last_checked": "2026-10-10",
+      "last_checked": "2026-12-29",
       "fit": {
         "role": "capital",
         "execution": [
@@ -5848,7 +5843,7 @@
       "administrator": "USDA Rural Development, Rural Housing Service (Colorado State Office)",
       "official_url": "https://www.rd.usda.gov/programs-services/multifamily-housing-programs/multifamily-housing-direct-loans",
       "funding_type": "loan",
-      "status": "closed",
+      "status": "open",
       "what_it_funds": "Direct, competitive loans for construction, improvement and purchase of affordable multifamily rental housing for low-income, elderly or disabled households in eligible rural areas, plus land and infrastructure.",
       "award_size": "Up to 95% of security value for LIHTC applicants; up to 97% for other for-profit applicants; nonprofits and public agencies without LIHTC up to security value plus 2% initial operating capital.",
       "rate": "Interest credit reduces the payment rate to 1 percent; loan closes at the lower of the rate at approval or at closing.",
@@ -5857,12 +5852,13 @@
       "affordability_period": null,
       "eligible_applicants": "Individuals, trusts, associations, partnerships, limited partnerships, nonprofits, for-profit corporations, consumer cooperatives, most state and local governmental entities, and federally recognized Tribes that cannot obtain commercial credit on affordable terms.",
       "eligible_projects": "Multifamily rental housing in eligible rural areas (designated places listed by regional contacts).",
-      "application_cycle": "Closed as of 2026-10-10; applications accepted only after a NOFA/NOSA is published in the Federal Register.",
+      "application_cycle": "FY2027 new construction notice (USDA-RD-HCFP-515-NEW-2027, published November 25, 2026): pre-applications accepted December 7, 2026 through February 22, 2027, 11:59 p.m. Eastern Time; the CloudVault email step is due February 10, 2027, 11:59 p.m. Eastern Time. $100,000,000 available nationally; maximum award $10 million.",
       "key_considerations": [
-        "Application window is closed; watch for a Federal Register notice.",
+        "The FY2027 notice is national and competitive, scored out of 135 points, including 10 points for land donation and 5 for leveraging other funds.",
+        "Applicants not receiving LIHTC benefits get a tie-break preference, so a deal without tax credits is not at a disadvantage.",
         "Applicants must show they cannot get commercial credit at terms that allow affordable rents.",
         "LIHTC applicants must contribute equity of 5% of the Agency loan.",
-        "Section 521 Rental Assistance can be paired when the Agency loan is at least 25% of total development cost."
+        "Section 521 Rental Assistance can be paired when the Agency loan is at least 25% of total development cost; the FY2027 notice itself does not mention rental assistance, so confirm with USDA's Colorado office."
       ],
       "sources": [
         {
@@ -5880,6 +5876,10 @@
         {
           "label": "ecfr.gov/current/title-7/section-3560.1",
           "url": "https://www.ecfr.gov/current/title-7/section-3560.1"
+        },
+        {
+          "label": "rd.usda.gov: mfh-section515-nofo-fy27.pdf (PDF, FY2027 new construction notice)",
+          "url": "https://www.rd.usda.gov/media/file/download/mfh-section515-nofo-fy27.pdf"
         }
       ],
       "evidence": [
@@ -5906,11 +5906,6 @@
         {
           "field": "ami_restriction",
           "quote": "Very-low income is below 50% of area median income; low-income is 50-80% of area median income; moderate income is capped at $5,500 above low-income limit.",
-          "url": "https://www.rd.usda.gov/programs-services/multifamily-housing-programs/multifamily-housing-direct-loans"
-        },
-        {
-          "field": "application_cycle",
-          "quote": "Applications will be accepted after the publication of a funding notice.",
           "url": "https://www.rd.usda.gov/programs-services/multifamily-housing-programs/multifamily-housing-direct-loans"
         },
         {
@@ -5947,6 +5942,51 @@
           "field": "name",
           "quote": "Section 515 Rural Rental Housing, which includes congregate housing, group homes, and Rural Cooperative Housing.",
           "url": "https://www.ecfr.gov/current/title-7/section-3560.1"
+        },
+        {
+          "field": "application_cycle",
+          "quote": "December 7, 2026, through February 22, 2027, 11:59 p.m., Eastern Time.",
+          "url": "https://www.rd.usda.gov/media/file/download/mfh-section515-nofo-fy27.pdf"
+        },
+        {
+          "field": "application_cycle",
+          "quote": "On or before 11:59 p.m. Eastern Time, February 10, 2027, the applicant must email",
+          "url": "https://www.rd.usda.gov/media/file/download/mfh-section515-nofo-fy27.pdf"
+        },
+        {
+          "field": "application_cycle",
+          "quote": "Funding Opportunity Number: USDA-RD-HCFP-515-NEW-2027",
+          "url": "https://www.rd.usda.gov/media/file/download/mfh-section515-nofo-fy27.pdf"
+        },
+        {
+          "field": "application_cycle",
+          "quote": "Publication Date: November 25, 2026",
+          "url": "https://www.rd.usda.gov/media/file/download/mfh-section515-nofo-fy27.pdf"
+        },
+        {
+          "field": "application_cycle",
+          "quote": "Available Funds: $100,000,000",
+          "url": "https://www.rd.usda.gov/media/file/download/mfh-section515-nofo-fy27.pdf"
+        },
+        {
+          "field": "application_cycle",
+          "quote": "Maximum Award Amount: $10 million",
+          "url": "https://www.rd.usda.gov/media/file/download/mfh-section515-nofo-fy27.pdf"
+        },
+        {
+          "field": "key_considerations",
+          "quote": "The maximum score is 135 points.",
+          "url": "https://www.rd.usda.gov/media/file/download/mfh-section515-nofo-fy27.pdf"
+        },
+        {
+          "field": "key_considerations",
+          "quote": "Land Donation (10 points).",
+          "url": "https://www.rd.usda.gov/media/file/download/mfh-section515-nofo-fy27.pdf"
+        },
+        {
+          "field": "key_considerations",
+          "quote": "Not receiving direct or indirect Low Income Housing Tax Credit Program (LIHTC) benefits.",
+          "url": "https://www.rd.usda.gov/media/file/download/mfh-section515-nofo-fy27.pdf"
         }
       ],
       "unverified": [
@@ -5959,7 +5999,7 @@
           "reason": "Colorado-specific list of eligible rural places not retrieved; USDA directs applicants to regional contacts and the USDA eligibility site."
         }
       ],
-      "last_checked": "2026-10-10",
+      "last_checked": "2026-12-29",
       "fit": {
         "role": "capital",
         "execution": [
@@ -5979,7 +6019,19 @@
           "project_types": "construction, improvement and purchase",
           "geography": "eligible rural areas"
         }
-      }
+      },
+      "rounds": [
+        {
+          "label": "FY2027 new construction pre-applications",
+          "opens": "2026-12-07T00:00:00-05:00",
+          "closes": "2027-02-22T23:59:00-05:00",
+          "after": "no later FY2027 date published",
+          "quote": "accepts eligible pre-applications for this NOFO on December 7, 2026, through February 22, 2027, 11:59 p.m., Eastern Time.",
+          "source": "https://www.rd.usda.gov/media/file/download/mfh-section515-nofo-fy27.pdf",
+          "checked": "2026-12-29",
+          "closes_what": "pre-applications"
+        }
+      ]
     },
     {
       "id": "usda-538",
