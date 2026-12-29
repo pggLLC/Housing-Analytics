@@ -10,7 +10,7 @@
  * (`OwnershipFinance.registryReady` resolves when models are available).
  *
  * Backward-compatibility contract (hard):
- *   maxAffordablePrice(100000, 0.80, { rateAnnual: 0.065 }) === 289983
+ *   maxAffordablePrice(100000, 0.80, { rateAnnual: 0.065 }) === 284315 (289983 at the old flat 0.65% tax, 0.35% insurance)
  * i.e. a call with no model/options reproduces the HNAOwnershipNeed kernel
  * (30yr, 10% down, 30% front-end, tax 0.65%, ins 0.35%, PMI 0.5%)
  * bit-for-bit. The rate itself is MORTGAGE_RATE below, so the pinned
@@ -65,8 +65,13 @@
     rateAnnual: MORTGAGE_RATE.rateAnnual,
     termYears: 30,
     downPaymentRate: 0.10,
-    propertyTaxRate: 0.0065,
-    insuranceRate: 0.0035,
+    // Colorado's measured owner costs (data/hna/county-owner-costs.json state row; drift review 27 Dec 2026,
+    // paul 29 Dec): property tax = ACS 2020-2024 median taxes paid / median value; insurance = Treasury FIO 2022
+    // premiums per policy x BLS PPI homeowners insurance to the latest month / median value. They replace the
+    // flat 0.65% and 0.35% (Methods section 16). A caller that knows the county passes countyFips and gets the
+    // county's own rates (ownerCostsFor). test/owner-costs.test.js pins these to the file's state row.
+    propertyTaxRate: 0.00482,
+    insuranceRate: 0.00683,
     pmiRate: 0.0050,
     frontEndRatio: 0.30,
     // Phase 1 additions — every default preserves legacy behavior.
@@ -168,9 +173,52 @@
     if (third && typeof third === 'object' && third.modelId) {
       var overrides = Object.assign({}, third);
       delete overrides.modelId;
-      return Object.assign({}, modelParams(getModelOrThrow(third.modelId)), overrides);
+      return withCountyCosts(Object.assign({}, modelParams(getModelOrThrow(third.modelId)), overrides), third);
     }
-    return third || {};
+    return third ? withCountyCosts(Object.assign({}, third), third) : {};
+  }
+
+  // ---- County owner costs (data/hna/county-owner-costs.json) ----
+  // countyFips in the options swaps in that county's measured property tax and insurance rates, unless the
+  // caller set a rate itself. An unknown county gets the state row; with no file loaded nothing changes.
+  var _ownerCosts = null;
+  var OWNER_COSTS_PATH = 'data/hna/county-owner-costs.json';
+  function setOwnerCosts(doc) {
+    if (!doc || !doc.counties || !doc.state) throw new Error('OwnershipFinance.setOwnerCosts: doc.counties and doc.state required');
+    _ownerCosts = doc;
+  }
+  function ensureOwnerCosts() {
+    if (_ownerCosts) return _ownerCosts;
+    if (typeof require === 'function' && typeof __dirname === 'string') {
+      try { setOwnerCosts(require(__dirname + '/../../' + OWNER_COSTS_PATH)); } catch (err) { /* stays null */ }
+    }
+    return _ownerCosts;
+  }
+  function ownerCostsFor(countyFips) {
+    var doc = ensureOwnerCosts();
+    if (!doc) return null;
+    var f = countyFips == null ? '' : String(countyFips);
+    if (/^\d{3}$/.test(f)) f = '08' + f;
+    var row = doc.counties[f.slice(0, 5)] || null;
+    var src = row || doc.state;
+    if (!(src.property_tax_rate > 0) || !(src.insurance_rate > 0)) return null;
+    return {
+      propertyTaxRate: src.property_tax_rate,
+      insuranceRate: src.insurance_rate,
+      level: row ? 'county' : 'state',
+      name: src.name,
+      insurancePremium: src.insurance_premium_now != null ? src.insurance_premium_now : null,
+      medianTaxes: src.median_real_estate_taxes,
+    };
+  }
+  function withCountyCosts(params, given) {
+    if (!given || given.countyFips == null) { delete params.countyFips; return params; }
+    var c = ownerCostsFor(given.countyFips);
+    delete params.countyFips;
+    if (!c) return params;
+    if (given.propertyTaxRate == null && given.propertyTaxPctAnnual == null) { params.propertyTaxRate = c.propertyTaxRate; delete params.propertyTaxPctAnnual; }
+    if (given.insuranceRate == null && given.insurancePctAnnual == null) { params.insuranceRate = c.insuranceRate; delete params.insurancePctAnnual; }
+    return params;
   }
 
   function householdSizeFactor(size) {
@@ -426,7 +474,9 @@
     return ids.map(function (id) {
       var model = getModel(id);
       if (!model) return { modelId: id, error: 'unknown model' };
-      var params = Object.assign({}, modelParams(model), overrides || {});
+      // County costs apply unless the CALLER's overrides set a rate: the
+      // model's own (state) rates must not block the swap (Codex on #3551).
+      var params = withCountyCosts(Object.assign({}, modelParams(model), overrides || {}), overrides || {});
       var resolved = resolveAssumptions(params);
       var capacity = computeBuyerCapacity(ami4Person, amiPct, params);
       var rank = permissivenessRankResolved(resolved);
@@ -468,6 +518,9 @@
     incomeRequiredForPrice: incomeRequiredForPrice,
     setRegistry: setRegistry,
     getRegistry: getRegistry,
+    setOwnerCosts: setOwnerCosts,
+    ownerCostsFor: ownerCostsFor,
+    ownerCostsReady: null,
     getModel: getModel,
     recommendedModel: recommendedModel,
     compareModels: compareModels,
@@ -484,6 +537,11 @@
       .then(function (doc) { setRegistry(doc); return doc; })
       .catch(function () { return null; });
     api.registryReady = _registryReady;
+    var ocUrl = (typeof window.resolveAssetUrl === 'function') ? window.resolveAssetUrl(OWNER_COSTS_PATH) : OWNER_COSTS_PATH;
+    api.ownerCostsReady = window.fetch(ocUrl, { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (doc) { setOwnerCosts(doc); return doc; })
+      .catch(function () { return null; });
   }
 
   return api;
