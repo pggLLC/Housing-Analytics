@@ -1,10 +1,10 @@
 {
   "meta": {
     "count_cross_county": 26,
-    "count_total_places": 513,
-    "generated_at": "2026-05-09T23:45:25Z",
+    "count_total_places": 482,
+    "generated_at": "2026-12-29T18:04:23Z",
     "source": "Census ACS county-(or-part) hierarchy",
-    "vintage": 2023
+    "vintage": 2024
   },
   "places": {
     "0803455": {
@@ -12,12 +12,12 @@
         {
           "fips": "08059",
           "name": "Jefferson County (part)",
-          "population": 119973
+          "population": 119805
         },
         {
           "fips": "08001",
           "name": "Adams County (part)",
-          "population": 2862
+          "population": 2829
         }
       ],
       "name": "Arvada (city)",
@@ -28,17 +28,17 @@
         {
           "fips": "08005",
           "name": "Arapahoe County (part)",
-          "population": 337025
+          "population": 338746
         },
         {
           "fips": "08001",
           "name": "Adams County (part)",
-          "population": 50075
+          "population": 52197
         },
         {
           "fips": "08035",
           "name": "Douglas County (part)",
-          "population": 3101
+          "population": 3489
         }
       ],
       "name": "Aurora (city)",
@@ -49,12 +49,12 @@
         {
           "fips": "08037",
           "name": "Eagle County (part)",
-          "population": 2953
+          "population": 2943
         },
         {
           "fips": "08097",
           "name": "Pitkin County (part)",
-          "population": 1042
+          "population": 1392
         }
       ],
       "name": "Basalt (town)",
@@ -65,12 +65,12 @@
         {
           "fips": "08001",
           "name": "Adams County (part)",
-          "population": 2810
+          "population": 3008
         },
         {
           "fips": "08005",
           "name": "Arapahoe County (part)",
-          "population": 662
+          "population": 655
         }
       ],
       "name": "Bennett (town)",
@@ -81,12 +81,12 @@
         {
           "fips": "08069",
           "name": "Larimer County (part)",
-          "population": 11420
+          "population": 12116
         },
         {
           "fips": "08123",
           "name": "Weld County (part)",
-          "population": 264
+          "population": 295
         }
       ],
       "name": "Berthoud (town)",
@@ -97,12 +97,12 @@
         {
           "fips": "08005",
           "name": "Arapahoe County (part)",
-          "population": 762
+          "population": 753
         },
         {
           "fips": "08059",
           "name": "Jefferson County (part)",
-          "population": 241
+          "population": 294
         }
       ],
       "name": "Bow Mar (town)",
@@ -113,12 +113,12 @@
         {
           "fips": "08001",
           "name": "Adams County (part)",
-          "population": 40727
+          "population": 41458
         },
         {
           "fips": "08123",
           "name": "Weld County (part)",
-          "population": 469
+          "population": 601
         }
       ],
       "name": "Brighton (city)",
@@ -127,30 +127,30 @@
     "0808950": {
       "all_counties": [
         {
-          "fips": "08059",
-          "name": "Jefferson County (part)",
-          "population": 222
-        },
-        {
           "fips": "08019",
           "name": "Clear Creek County (part)",
-          "population": 186
+          "population": 184
+        },
+        {
+          "fips": "08059",
+          "name": "Jefferson County (part)",
+          "population": 171
         }
       ],
       "name": "Brook Forest (CDP)",
-      "primary_county": "08059"
+      "primary_county": "08019"
     },
     "0812855": {
       "all_counties": [
         {
           "fips": "08109",
           "name": "Saguache County (part)",
-          "population": 2137
+          "population": 1922
         },
         {
           "fips": "08105",
           "name": "Rio Grande County (part)",
-          "population": 175
+          "population": 198
         }
       ],
       "name": "Center (town)",
@@ -161,7 +161,7 @@
         {
           "fips": "08047",
           "name": "Gilpin County (part)",
-          "population": 576
+          "population": 525
         },
         {
           "fips": "08019",
@@ -169,7 +169,7 @@
           "population": 0
         }
       ],
-      "name": "Central (city)",
+      "name": "Central City (city)",
       "primary_county": "08047"
     },
     "0815302": {
@@ -177,17 +177,17 @@
         {
           "fips": "08059",
           "name": "Jefferson County (part)",
-          "population": 1552
+          "population": 1418
         },
         {
           "fips": "08047",
           "name": "Gilpin County (part)",
-          "population": 515
+          "population": 534
         },
         {
           "fips": "08013",
           "name": "Boulder County (part)",
-          "population": 290
+          "population": 394
         }
       ],
       "name": "Coal Creek (CDP)",
@@ -198,12 +198,12 @@
         {
           "fips": "08059",
           "name": "Jefferson County (part)",
-          "population": 23617
+          "population": 23444
         },
         {
           "fips": "08005",
           "name": "Arapahoe County (part)",
-          "population": 2064
+          "population": 2034
         }
       ],
       "name": "Columbine (CDP)",
@@ -214,12 +214,12 @@
         {
           "fips": "08123",
           "name": "Weld County (part)",
-          "population": 18636
+          "population": 20009
         },
         {
           "fips": "08013",
           "name": "Boulder County (part)",
-          "population": 13291
+          "population": 13799
         }
       ],
       "name": "Erie (town)",
@@ -230,12 +230,12 @@
         {
           "fips": "08041",
           "name": "El Paso County (part)",
-          "population": 686
+          "population": 413
         },
         {
           "fips": "08119",
           "name": "Teller County (part)",
-          "population": 31
+          "population": 46
         }
       ],
       "name": "Green Mountain Falls (town)",
@@ -246,12 +246,12 @@
         {
           "fips": "08123",
           "name": "Weld County (part)",
-          "population": 13145
+          "population": 13692
         },
         {
           "fips": "08069",
           "name": "Larimer County (part)",
-          "population": 4930
+          "population": 5191
         }
       ],
       "name": "Johnstown (town)",
@@ -262,17 +262,17 @@
         {
           "fips": "08005",
           "name": "Arapahoe County (part)",
-          "population": 42256
+          "population": 42178
         },
         {
           "fips": "08059",
           "name": "Jefferson County (part)",
-          "population": 1921
+          "population": 1731
         },
         {
           "fips": "08035",
           "name": "Douglas County (part)",
-          "population": 915
+          "population": 801
         }
       ],
       "name": "Littleton (city)",
@@ -283,12 +283,12 @@
         {
           "fips": "08123",
           "name": "Weld County (part)",
-          "population": 8142
+          "population": 8314
         },
         {
           "fips": "08001",
           "name": "Adams County (part)",
-          "population": 0
+          "population": 295
         }
       ],
       "name": "Lochbuie (town)",
@@ -299,12 +299,12 @@
         {
           "fips": "08013",
           "name": "Boulder County (part)",
-          "population": 97687
+          "population": 98067
         },
         {
           "fips": "08123",
           "name": "Weld County (part)",
-          "population": 1271
+          "population": 1339
         }
       ],
       "name": "Longmont (city)",
@@ -315,7 +315,7 @@
         {
           "fips": "08001",
           "name": "Adams County (part)",
-          "population": 37953
+          "population": 38014
         },
         {
           "fips": "08123",
@@ -331,12 +331,12 @@
         {
           "fips": "08001",
           "name": "Adams County (part)",
-          "population": 2169
+          "population": 2171
         },
         {
           "fips": "08005",
           "name": "Arapahoe County (part)",
-          "population": 1080
+          "population": 1284
         }
       ],
       "name": "Strasburg (CDP)",
@@ -347,7 +347,7 @@
         {
           "fips": "08013",
           "name": "Boulder County (part)",
-          "population": 13136
+          "population": 13305
         },
         {
           "fips": "08059",
@@ -363,7 +363,7 @@
         {
           "fips": "08001",
           "name": "Adams County (part)",
-          "population": 142878
+          "population": 144187
         },
         {
           "fips": "08123",
@@ -379,7 +379,7 @@
         {
           "fips": "08069",
           "name": "Larimer County (part)",
-          "population": 8007
+          "population": 8941
         },
         {
           "fips": "08123",
@@ -395,12 +395,12 @@
         {
           "fips": "08005",
           "name": "Arapahoe County (part)",
-          "population": 1009
+          "population": 784
         },
         {
           "fips": "08001",
           "name": "Adams County (part)",
-          "population": 78
+          "population": 63
         }
       ],
       "name": "Watkins (CDP)",
@@ -411,12 +411,12 @@
         {
           "fips": "08001",
           "name": "Adams County (part)",
-          "population": 70497
+          "population": 70234
         },
         {
           "fips": "08059",
           "name": "Jefferson County (part)",
-          "population": 45049
+          "population": 45250
         }
       ],
       "name": "Westminster (city)",
@@ -427,12 +427,12 @@
         {
           "fips": "08123",
           "name": "Weld County (part)",
-          "population": 27703
+          "population": 29385
         },
         {
           "fips": "08069",
           "name": "Larimer County (part)",
-          "population": 8215
+          "population": 8529
         }
       ],
       "name": "Windsor (town)",
