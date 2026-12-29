@@ -70,6 +70,19 @@ const mixed = JSON.parse(JSON.stringify(county)); mixed.counties = mixed.countie
 const dm = disclosure(mixed, '08001');
 ok(mixed.meta.demand_source === 'chas_renter_by_hamfi' && !/CHAS/.test(dm.head) && !/CHAS/.test(dm.csvHead), 'mixed file: the ACS record\'s table and CSV do not name CHAS (' + dm.head + ')');
 ok(/CHAS/.test(disclosure(mixed, '08077').head), 'mixed file: a CHAS record in the same file still names CHAS');
+// Codex on #3552: the HNA gap panel's badge, tooltip and source line follow the record too.
+const panel = (payload, fips) => {
+  const dom = new JSDOM('<!doctype html><body><span id="hnaGapConfidence"></span><div id="hnaGapCoveragePanel"><div id="hnaGapBurdenContext"></div></div></body>',
+    { url: 'http://127.0.0.1/housing-needs-assessment.html', runScripts: 'outside-only' });
+  const w = dom.window; w.APP_CONFIG = {}; w.HNAState = { state: {} };
+  for (const f of ['js/utils/format-money.js', 'js/hna/hna-utils.js', 'js/hna/hna-renderers.js']) w.eval(fs.readFileSync(path.join(ROOT, f), 'utf8'));
+  w.HNARenderers.renderGapCoverageStats(fips, null, payload, { type: 'county', geoid: fips }, null, null);
+  const c = w.document.getElementById('hnaGapConfidence'), s = w.document.getElementById('hnaGapSource');
+  return [c.textContent, c.title, s ? s.textContent : ''].join(' | ');
+};
+const pAcs = panel(mixed, '08001'), pChas = panel(mixed, '08077');
+ok(!/CHAS/.test(pAcs) && /ACS/.test(pAcs), 'mixed file: the HNA gap panel for the ACS record names no CHAS (' + pAcs.slice(0, 120) + ')');
+ok(/HUD CHAS/.test(pChas), 'mixed file: the HNA gap panel for a CHAS record still names HUD CHAS');
 
 // Sabotage: a falling tier is caught.
 const bad = JSON.parse(JSON.stringify(g)); bad.households_le_ami_pct['100'] = bad.households_le_ami_pct['80'] - 1;

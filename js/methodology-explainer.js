@@ -297,7 +297,8 @@
         ' · source vintages are not attached to this combined record';
     }
     var meta = source.meta || {}, record = source.record || {};
-    if (source.kind === 'acs' && meta.demand_source === 'chas_renter_by_hamfi') return 'HUD CHAS ' + (meta.chas_vintage || '2019–2023') +
+    // The record's own source first (Codex on #3552): one record can fall back to ACS in a CHAS file.
+    if (source.kind === 'acs' && (record.demand_source || meta.demand_source) === 'chas_renter_by_hamfi') return 'HUD CHAS ' + (meta.chas_vintage || '2019–2023') +
       ' at 30–80% AMI · 80–100% step from Census ACS ' + (meta.acs_year ? (meta.acs_year - 4) + '–' + meta.acs_year : 'vintage unavailable') +
       ' at HUD income limits FY' + (meta.hud_income_limits_year || 'unavailable') + ' · ' +
       (source.isPlace ? 'place ' + (record.place_name || '') : 'county ' + (record.county_name || '')) +

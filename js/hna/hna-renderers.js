@@ -8705,7 +8705,8 @@
           : 'HUD income limits (year unavailable)';
         // Since 29 Dec 2026 tiers 30-80 come from HUD CHAS on both sides
         // (scripts/hna/apply_chas_renter_demand.py); 100 adds the ACS step from 80.
-        const gapIsChas = ilMeta.demand_source === 'chas_renter_by_hamfi';
+        // The record's own source first: one record can fall back to ACS in a CHAS file (Codex on #3552).
+        const gapIsChas = ((acsRecord && acsRecord.demand_source) || ilMeta.demand_source) === 'chas_renter_by_hamfi';
         confEl.textContent = acsIsPlace ? (gapIsChas ? 'HUD CHAS (place)' : 'ACS-derived (place)')
                             : placeFellBackToCounty ? 'County (no place data)'
                             : (gapIsChas ? 'HUD CHAS' : 'ACS-derived');
@@ -8779,7 +8780,7 @@
         // M3 — the income-limit year comes from the file the figures came from.
         const ilMetaNote = ((acsIsPlace ? placeAmiData : acsAmiData) || {}).meta || {};
         const ilYearNote = ilMetaNote.hud_income_limits_year ? 'HUD FY' + ilMetaNote.hud_income_limits_year + ' income limits' : 'HUD income limits';
-        const sourceNote = usingAcs && ilMetaNote.demand_source === 'chas_renter_by_hamfi'
+        const sourceNote = usingAcs && ((acsRecord && acsRecord.demand_source) || ilMetaNote.demand_source) === 'chas_renter_by_hamfi'
           ? 'HUD CHAS ' + (ilMetaNote.chas_vintage || '2019–2023') + ' renter households and rental homes by income (100% AMI from ACS, ' + ilYearNote + ') · per-tier cohorts'
           : usingAcs
           ? 'ACS-derived (B25118 renter households by income and B25063 gross rent, compared with ' + ilYearNote + ') · per-tier cohorts'
@@ -8857,7 +8858,7 @@
       const acsYear = meta.acs_year ? Number(meta.acs_year) : null;
       const file = acsIsPlace ? 'data/co_ami_gap_by_place.json' : 'data/co_ami_gap_by_county.json';
       srcEl.innerHTML = 'Source: ' +
-        (meta.demand_source === 'chas_renter_by_hamfi'
+        (((acsRecord && acsRecord.demand_source) || meta.demand_source) === 'chas_renter_by_hamfi'
           ? link('https://www.huduser.gov/portal/datasets/cp.html', 'HUD CHAS ' + (meta.chas_vintage || '2019–2023')) + ' at 30–80% AMI; 100% from ' : '') +
         link('https://data.census.gov/table/ACSDT5Y' + (acsYear || '') + '.B25118', 'Census ACS ' + (acsYear ? (acsYear - 4) + '–' + acsYear + ' ' : '') + '5-year (B25118, B25063)') +
         ' scored against ' + link('https://www.huduser.gov/portal/datasets/il.html', 'HUD FY' + (meta.hud_income_limits_year || '') + ' income limits') +
