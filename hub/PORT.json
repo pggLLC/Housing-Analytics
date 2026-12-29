@@ -21,7 +21,7 @@
   "policy-hub.html"
  ],
  "lab": {
-  "commit": "7c91b3c5ca6f123e170c6602d60ad3024ffb5b06",
+  "commit": "a9943a083ad5b96e3b8a8563d8a5765c7d10bf87",
   "dirty": false
  },
  "files": {
@@ -74,7 +74,7 @@
   "hub/financials.js": "b99fa921fc8e9c6bee519dc874d05a0b8cf1be6d89c45735cb2083fa140a6d38",
   "hub/finder.js": "20489aed61e0024a58b563a98606eca5c557cb5e981ca661469ca6c25981f066",
   "hub/geocode.js": "1430df14fecc8911dde2b493c3990942b4aa58b80ff293e7303b2e0d2f26f96f",
-  "hub/guide-extract.js": "1ca3650df74180b912b407c68d7c60730c8a58a37429e14ed4201a3fa669fb02",
+  "hub/guide-extract.js": "a64f2404ac5c5809e7ac115981e3da792ae00d310798992c25c50f2608589dea",
   "hub/guide.js": "cb070b35bcdf028aca7b3b4afd7967fab4aeece697debfdbde7d364f1df04475",
   "hub/hna-dola.js": "00a10956d5334ab9d6d4580334eb98cf4c2313e183ee561b2292325850fee632",
   "hub/hna.js": "fa905c1323318e41b505a6e2b5347fec9eb6d9b282feb4bbc103b6a345c8e7fc",

@@ -124,7 +124,9 @@
       // The page's own anchor on this element is kept as data-at (not as an id, which could clash with the
       // page it is drawn into), so a link to it can open the fold it sits in and land on it.
       const own = el.getAttribute('id');
-      [...el.attributes].forEach(a => { if (keep.indexOf(a.name) < 0) el.removeAttribute(a.name); });
+      // A page's own mark that a block's numbers are definitions, inputs or labelled estimates, not data
+      // (data-no-source, scripts/audit/source-lines-ratchet.mjs), stays with the block, so the guide is checked as the page is.
+      [...el.attributes].forEach(a => { if (keep.indexOf(a.name) < 0 && !(a.name === 'data-no-source' && /^(definition|input|estimate)$/.test(a.value))) el.removeAttribute(a.name); });
       if (own && /^[A-Za-z0-9_-]{1,80}$/.test(own)) el.setAttribute('data-at', own);
       if (classes.length) el.setAttribute('class', classes.join(' '));
       if (tag === 'a') {
