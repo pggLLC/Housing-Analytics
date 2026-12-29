@@ -2047,7 +2047,8 @@
     // On HUD CHAS (since 29 Dec 2026, HA #3552): 30-80% are CHAS counts of renters and of homes rented or vacant
     // for rent, each household held to its own size's limit; 100% adds the Census step from 80%. The rents shown
     // stay the FY four-person figures, for reference only (Codex on #3552).
-    var onChas = m.demand_source === 'chas_renter_by_hamfi';
+    // The record's own source first: one record can fall back to ACS in a CHAS file (Codex on #3552).
+    var onChas = (rec.demand_source || m.demand_source) === 'chas_renter_by_hamfi';
     if (lead && onChas) lead = lead.replace('On price alone (Census), ', 'On price alone (HUD CHAS), ');
     return {
       dataUrl: pic.canvas.toDataURL('image/png'), w: W, h: H, lead: lead,
@@ -2167,7 +2168,7 @@
     // FY four-person rent for reference, and the no-cash allowance is CHAS's homes not split by rent.
     var gfs = got[2] || _gapFilesCache || {};
     var gm = ((String(g).length === 5 ? gfs.county : gfs.place) || {}).meta || {};
-    var gChas = gm.demand_source === 'chas_renter_by_hamfi';
+    var gChas = (gp.demand_source || gm.demand_source) === 'chas_renter_by_hamfi';
     var gSrc = gChas ? '(HUD CHAS ' + String(gm.chas_vintage || '2019–2023').replace('-', '–') + ', each household at its own size’s limit)'
       : '(Census ACS 2020–2024; HUD FY2026 income limits)';
     var rentWords = gChas ? ', about ' + money(rent30) + ' a month or less at the four-person limit' : ', ' + money(rent30) + ' a month or less';

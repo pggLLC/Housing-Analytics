@@ -31,7 +31,7 @@ F.forEach((f) => T.forEach((k) => {
 // meta.demand_source set to ACS: the CHAS words follow the meta, not the code. (The HNA export picture and narrative
 // get the same check in test/hna-export-matches-screen.test.js.)
 const { JSDOM } = require('jsdom');
-const disclosure = (payload) => {
+const disclosure = (payload, fips = '08077') => {
   const dom = new JSDOM('<table><thead><tr><th>Rent <span id="amiGapRentHeadNote"></span></th></tr></thead><tbody id="amiGapTableBody"></tbody></table>', { runScripts: 'outside-only' });
   const w = dom.window;
   let csv = null;
@@ -39,14 +39,15 @@ const disclosure = (payload) => {
   w.URL.createObjectURL = () => 'blob:x'; w.URL.revokeObjectURL = () => {};
   w.HTMLAnchorElement.prototype.click = () => {};
   w.eval(fs.readFileSync(path.join(ROOT, 'js/co-ami-gap.js'), 'utf8'));
-  const item = payload.counties.find((r) => r.fips === '08077');
+  const item = payload.counties.find((r) => r.fips === fips);
   w.CoAmiGap._renderTable(payload, item);
-  w.CoAmiGap._exportCsv(payload, item, 'Mesa County');
+  w.CoAmiGap._exportCsv(payload, item, 'County');
   return { head: w.document.getElementById('amiGapRentHeadNote').textContent, csvHead: csv.split('\r\n')[0] };
 };
 const onChasFile = county.meta.demand_source === 'chas_renter_by_hamfi';
 ok(onChasFile, 'the committed county file says it is on CHAS (meta.demand_source)');
 const asAcs = JSON.parse(JSON.stringify(county)); asAcs.meta.demand_source = 'acs_b25118_four_person_limit';
+asAcs.counties.forEach((r) => { r.demand_source = 'acs_b25118_four_person_limit'; });
 const dc = disclosure(county), da = disclosure(asAcs);
 ok(/CHAS/.test(dc.head) && /reference/.test(dc.head), 'CHAS file: the table rent header says the rent is for reference (' + dc.head + ')');
 ok(/CHAS/.test(dc.csvHead) && /Reference rent/.test(dc.csvHead), 'CHAS file: the CSV rent column says the rent is for reference');
@@ -64,6 +65,11 @@ ok(back.demand_source !== 'chas_renter_by_hamfi' && T.every((k) => back.gap_unit
   'Adams fallback: the gap is the ACS homes minus ACS households at every tier (30%: ' + back.gap_units_minus_households_le_ami_pct['30'] + ' vs ' + acsGap('30') + ')');
 ok(T.every((k) => back.households_le_ami_pct[k] === back.households_le_ami_pct_acs[k]), 'Adams fallback: households are the ACS counts');
 ok(!('renter_units_no_cash_rent_acs' in back), 'Adams fallback: the ACS no-cash count is put back');
+// Codex on #3552: a CHAS file with one record fallen back to ACS: that record's table and CSV do not name CHAS.
+const mixed = JSON.parse(JSON.stringify(county)); mixed.counties = mixed.counties.map((r) => (r.fips === '08001' ? back : r));
+const dm = disclosure(mixed, '08001');
+ok(mixed.meta.demand_source === 'chas_renter_by_hamfi' && !/CHAS/.test(dm.head) && !/CHAS/.test(dm.csvHead), 'mixed file: the ACS record\'s table and CSV do not name CHAS (' + dm.head + ')');
+ok(/CHAS/.test(disclosure(mixed, '08077').head), 'mixed file: a CHAS record in the same file still names CHAS');
 
 // Sabotage: a falling tier is caught.
 const bad = JSON.parse(JSON.stringify(g)); bad.households_le_ami_pct['100'] = bad.households_le_ami_pct['80'] - 1;
