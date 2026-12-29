@@ -21,6 +21,11 @@ concurrency:
 
 jobs:
   probe:
+    # The deploy key lives in the data-bots environment, which only main can use, so a
+    # branch cannot read it to push past main's checks (docs/OWNER-MANUAL.md).
+    environment:
+      name: ${{ github.ref == 'refs/heads/main' && 'data-bots' || '' }}
+      deployment: false
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -46,7 +51,7 @@ jobs:
           HAS_KEY: ${{ secrets.BOT_DEPLOY_KEY != '' }}
         run: |
           if [ "$HAS_KEY" = true ]; then who="the data bots' deploy key"; else who="the workflow token (no BOT_DEPLOY_KEY set)"; fi
-          echo "Pushing with $who.
+          echo "Pushing with $who."
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if git fetch --depth=1 origin ruleset-probe 2>/dev/null; then git checkout -q -B ruleset-probe FETCH_HEAD; else git checkout -q -B ruleset-probe; fi

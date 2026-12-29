@@ -59,6 +59,11 @@ concurrency:
 
 jobs:
   rebuild:
+    # The deploy key lives in the data-bots environment, which only main can use, so a
+    # branch cannot read it to push past main's checks (docs/OWNER-MANUAL.md).
+    environment:
+      name: ${{ github.ref == 'refs/heads/main' && 'data-bots' || '' }}
+      deployment: false
     runs-on: ubuntu-latest
     # ~22 census.gov fetches at 3s pacing plus WAF-backoff headroom, and the
     # derived chain (~6 min) twice if the commit has to retry from a new tip.

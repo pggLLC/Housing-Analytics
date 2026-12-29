@@ -22,6 +22,11 @@ jobs:
   # 1. Zillow Research Data  — public bulk CSVs, no auth, no scraping
   # ──────────────────────────────────────────────────────────────────────────
   zillow-research:
+    # The deploy key lives in the data-bots environment, which only main can use, so a
+    # branch cannot read it to push past main's checks (docs/OWNER-MANUAL.md).
+    environment:
+      name: ${{ github.ref == 'refs/heads/main' && 'data-bots' || '' }}
+      deployment: false
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -135,6 +140,11 @@ jobs:
   #    data. Turn it on with the repository variable BRIDGE_ENABLED=true, or
   #    for one run by dispatching with bridge_enabled ticked.
   bridge-public-data:
+    # The deploy key lives in the data-bots environment, which only main can use, so a
+    # branch cannot read it to push past main's checks (docs/OWNER-MANUAL.md).
+    environment:
+      name: ${{ github.ref == 'refs/heads/main' && 'data-bots' || '' }}
+      deployment: false
     if: vars.BRIDGE_ENABLED == 'true' || (github.event_name == 'workflow_dispatch' && inputs.bridge_enabled)
     runs-on: ubuntu-latest
     timeout-minutes: 15

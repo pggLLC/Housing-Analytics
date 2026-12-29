@@ -57,9 +57,22 @@ for (const f of fs.readdirSync(WF_DIR).filter((n) => n.endsWith('.yml'))) {
     assert.ok(i > 0, `${f} ${name}: pushes but never sets up the deploy key`);
     assert.ok(String(steps[i - 1].uses || '').startsWith('actions/checkout'), `${f} ${name}: the deploy-key step must follow a checkout`);
     assert.strictEqual(steps[i].with && steps[i].with.key, '${{ secrets.BOT_DEPLOY_KEY }}', `${f} ${name}: key must be secrets.BOT_DEPLOY_KEY`);
+    // Only main may read the key: it sits in the data-bots environment, and the job asks for
+    // that environment on main only (QA, #3543). Off main the key is empty and the action does nothing.
+    const env = job.environment || {};
+    assert.strictEqual(env.name, "${{ github.ref == 'refs/heads/main' && 'data-bots' || '' }}", `${f} ${name}: must use the data-bots environment on main only`);
+    assert.strictEqual(env.deployment, false, `${f} ${name}: environment must set deployment: false`);
+    // Every shell step must at least parse: the probe once shipped with an unclosed quote (QA, #3543).
+    for (const st of steps) {
+      if (!st.run || (st.shell && !/bash|sh/.test(st.shell))) continue;
+      const script = st.run.replace(/\$\{\{[\s\S]*?\}\}/g, 'X');
+      try { execFileSync('bash', ['-n'], { input: script, stdio: ['pipe', 'ignore', 'pipe'] }); } catch (e) {
+        assert.fail(`${f} ${name} step "${st.name || st.run.slice(0, 40)}": bash cannot parse it: ${String(e.stderr || e.message).trim()}`);
+      }
+    }
   }
 }
-check(jobs >= 46, `all ${jobs} pushing jobs set up the deploy key after their checkout`);
+check(jobs >= 46, `all ${jobs} pushing jobs set up the deploy key after their checkout, on main only, and their shell steps parse`);
 
 // 2. The marker is built at run time, never written into the action.
 const src = fs.readFileSync(SETUP, 'utf8') + fs.readFileSync(path.join(path.dirname(SETUP), 'action.yml'), 'utf8');

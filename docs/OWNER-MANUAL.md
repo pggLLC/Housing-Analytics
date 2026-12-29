@@ -119,17 +119,23 @@ the `BOT_DEPLOY_KEY` secret, and marks commits bound for main with the skip-CI m
 bot commit starts no other workflow (as with the old token; the bots start deploy
 themselves). With no secret set it does nothing and the bots push with the workflow token.
 
-**The key.** One SSH key, made once:
+**The key.** One SSH key, made once. It lives in the `data-bots` environment, which only
+main may use: every pushing job asks for that environment on main only, so a workflow on any
+other branch never sees the key and cannot use it to push past the checks.
 
-1. On the Mac, in Terminal: `ssh-keygen -t ed25519 -N "" -C coho-data-bots -f ~/coho-bot-key`
-2. Settings, Deploy keys, Add deploy key: title "CoHO data bots", paste the contents of
-   `~/coho-bot-key.pub`, tick "Allow write access", Add key.
-3. Settings, Secrets and variables, Actions, New repository secret: name `BOT_DEPLOY_KEY`,
-   paste the contents of `~/coho-bot-key` (the file without .pub), Add secret.
-4. Delete both files: `rm ~/coho-bot-key ~/coho-bot-key.pub`.
+1. Settings, Environments: open `data-bots` (or New environment, name `data-bots`). Under
+   "Deployment branches and tags" choose "Selected branches and tags" and add `main` only.
+2. On the Mac, in Terminal: `ssh-keygen -t ed25519 -N "" -C coho-data-bots -f ~/coho-bot-key`
+3. Settings, Deploy keys, Add deploy key: title "CoHO data bots", paste the contents of
+   `~/coho-bot-key.pub`, tick "Allow write access", Add key. It must be the only deploy key
+   with write access, because the ruleset lets every deploy key past (none existed on 29 Dec).
+4. In the `data-bots` environment, Environment secrets, Add secret: name `BOT_DEPLOY_KEY`,
+   paste the contents of `~/coho-bot-key` (the file without .pub). Never add it as a
+   repository secret: every branch could read that.
+5. Delete both files: `rm ~/coho-bot-key ~/coho-bot-key.pub`.
 
-To revoke it, delete the deploy key (step 2's page); the bots then fail to push until a new
-key is made, or the secret is deleted too, which sends them back to the workflow token
+To revoke it, delete the deploy key (step 3's page). The bots then fail to push until a new
+key is made, or until the secret is deleted too, which sends them back to the workflow token
 (only while main is not in the ruleset).
 
 **Probe before any change to the targets or bypass list.** The probe only means

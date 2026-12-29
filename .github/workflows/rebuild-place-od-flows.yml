@@ -42,6 +42,11 @@ concurrency:
 
 jobs:
   rebuild:
+    # The deploy key lives in the data-bots environment, which only main can use, so a
+    # branch cannot read it to push past main's checks (docs/OWNER-MANUAL.md).
+    environment:
+      name: ${{ github.ref == 'refs/heads/main' && 'data-bots' || '' }}
+      deployment: false
     runs-on: ubuntu-latest
     # 2.45M row stream + parquet read can take several minutes on a cold runner.
     timeout-minutes: 30

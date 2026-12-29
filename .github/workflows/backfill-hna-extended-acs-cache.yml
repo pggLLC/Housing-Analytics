@@ -35,6 +35,11 @@ concurrency:
 
 jobs:
   backfill:
+    # The deploy key lives in the data-bots environment, which only main can use, so a
+    # branch cannot read it to push past main's checks (docs/OWNER-MANUAL.md).
+    environment:
+      name: ${{ github.ref == 'refs/heads/main' && 'data-bots' || '' }}
+      deployment: false
     runs-on: ubuntu-latest
     # The backfill itself is minutes; rebuild:derived measured 6m locally
     # (2026-10-06, #2063). 15 would cancel mid-chain, and a cancelled run

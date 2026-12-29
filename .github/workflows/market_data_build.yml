@@ -163,6 +163,11 @@ jobs:
 
   # ── Stage 3: BBox Fix ───────────────────────────────────────────────────────
   bbox-fix:
+    # The deploy key lives in the data-bots environment, which only main can use, so a
+    # branch cannot read it to push past main's checks (docs/OWNER-MANUAL.md).
+    environment:
+      name: ${{ github.ref == 'refs/heads/main' && 'data-bots' || '' }}
+      deployment: false
     name: Fix missing bbox fields in GeoJSON artifacts
     runs-on: ubuntu-latest
     # Includes rebuild:derived (~6 minutes measured, #2063).

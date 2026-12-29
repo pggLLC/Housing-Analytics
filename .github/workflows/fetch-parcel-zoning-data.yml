@@ -52,6 +52,11 @@ concurrency:
 
 jobs:
   fetch-parcel-zoning:
+    # The deploy key lives in the data-bots environment, which only main can use, so a
+    # branch cannot read it to push past main's checks (docs/OWNER-MANUAL.md).
+    environment:
+      name: ${{ github.ref == 'refs/heads/main' && 'data-bots' || '' }}
+      deployment: false
     runs-on: ubuntu-latest
     # Was 30. Recent runs take 11-12 min (runs 28-29, 2026-09-20/27), of which
     # the network fetches vary most (parcel fetch 1-5 min, zoning ~5 min). The

@@ -38,6 +38,11 @@ concurrency:
 
 jobs:
   watch:
+    # The deploy key lives in the data-bots environment, which only main can use, so a
+    # branch cannot read it to push past main's checks (docs/OWNER-MANUAL.md).
+    environment:
+      name: ${{ github.ref == 'refs/heads/main' && 'data-bots' || '' }}
+      deployment: false
     if: github.event_name != 'schedule' || github.event.schedule == '21 5 * * 3'
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -238,6 +243,11 @@ jobs:
             core.notice(`Dispatched deploy.yml for chfa-qap-watch commit ${pushedSha}.`);
 
   funding-watch:
+    # The deploy key lives in the data-bots environment, which only main can use, so a
+    # branch cannot read it to push past main's checks (docs/OWNER-MANUAL.md).
+    environment:
+      name: ${{ github.ref == 'refs/heads/main' && 'data-bots' || '' }}
+      deployment: false
     # After the QAP job (when it runs), so the two never push at once. A skipped
     # QAP job does not skip this one: !cancelled() replaces the implied success().
     needs: watch
