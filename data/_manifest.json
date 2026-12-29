@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-29T18:08:01.069Z",
+    "generated_at": "2026-12-29T22:06:02.103Z",
     "root": "data/",
     "file_count": 2051,
-    "total_size_bytes": 255617688,
+    "total_size_bytes": 255622556,
     "kinds": {
       "json": 1997,
       "geojson": 35,
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-29T18:07:55.953Z",
+      "mtime": "2026-12-29T22:05:57.396Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -1319,8 +1319,8 @@
     {
       "path": "co-county-demographics.json",
       "kind": "json",
-      "size_bytes": 49058,
-      "mtime": "2026-12-29T17:37:04.953Z",
+      "size_bytes": 49065,
+      "mtime": "2026-12-29T19:54:13.596Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -40028,7 +40028,7 @@
       "path": "paper/figures.json",
       "kind": "json",
       "size_bytes": 16289,
-      "mtime": "2026-12-29T18:07:58.450Z",
+      "mtime": "2026-12-29T22:05:59.664Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -40052,7 +40052,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6288,
-      "mtime": "2026-12-29T18:07:57.890Z",
+      "mtime": "2026-12-29T22:05:59.152Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
@@ -42071,8 +42071,8 @@
     {
       "path": "policy/co-developer-funding-guide.json",
       "kind": "json",
-      "size_bytes": 446850,
-      "mtime": "2026-12-21T16:49:35.631Z",
+      "size_bytes": 451711,
+      "mtime": "2026-12-29T22:03:21.212Z",
       "shape": "object",
       "keys": [
         "meta",
