@@ -574,5 +574,18 @@
       "region": "west",
       "basis": "small-state minimum"
     }
+  },
+  "next": {
+    "year": 2027,
+    "perCapitaRate": 3.53,
+    "smallStateMinimum": 4082400,
+    "stateTotals": null,
+    "source": {
+      "name": "IRS Rev. Proc. 2026-35, section 3.08",
+      "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+      "quote": "For calendar year 2027, the amount used under § 42(h)(3)(C)(ii) to calculate the State housing credit ceiling for the low-income housing credit is the greater of (1) $3.53 multiplied by the State population, or (2) $4,082,400.",
+      "checked": "2026-12-29"
+    },
+    "note": "Each 2027 state total is this rate times the resident population the IRS lists for 2027, which it publishes in a notice in spring 2027. Until then no 2027 state total is shown."
   }
 }
