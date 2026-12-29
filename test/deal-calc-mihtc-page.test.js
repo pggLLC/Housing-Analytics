@@ -89,6 +89,19 @@ const money = (n) => '$' + Math.round(n).toLocaleString('en-US');
     });
   }
 
+  await test('names: the step bar choice renames the page, and Tax credit drops ?kind=mid', async () => {
+    const p = await openPage('?kind=mid');
+    await new Promise((r) => setTimeout(r, 300));
+    p.w.dispatchEvent(new p.w.CustomEvent('coho:product', { detail: 'lihtc-rental' }));
+    assert.equal(p.d.getElementById('dcRentalTitle').textContent, 'Tax credit deal calculator');
+    assert.match(p.d.title, /^Tax credit deal calculator \| COHO Analytics$/);
+    assert.doesNotMatch(p.w.location.search, /kind=mid/);
+    p.w.dispatchEvent(new p.w.CustomEvent('coho:product', { detail: 'middle-income-rental' }));
+    assert.equal(p.d.getElementById('dcRentalTitle').textContent, 'Middle-income deal calculator');
+    assert.deepEqual(p.errors, []);
+    close(p);
+  });
+
   console.log(passed + ' passed, ' + failed + ' failed');
   process.exitCode = failed ? 1 : 0;
 })();
