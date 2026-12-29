@@ -35,12 +35,20 @@
   // seller what the deal can pay. They stay in this tab's sessionStorage, so Back and reload still work. The
   // address keeps the site, the asking price (the seller already knows it) and the sales.
   var PRIVATE = ['tdc', 'eq', 'soft', 'def', 'off', 'rem', 'disc', 'appr'], STORE = 'coho-lab-land-value-private';
+  // A copy in memory as well (Codex on HA #3545): where the browser refuses sessionStorage, moving to another view
+  // and back on the same page still finds the figures. kept says whether they also outlast a reload.
+  var memPrivate = {}, kept = true;
   function store() { try { return global.sessionStorage || null; } catch (e) { return null; } }
-  function readPrivate() { var s = store(); try { return s ? JSON.parse(s.getItem(STORE) || '{}') || {} : {}; } catch (e) { return {}; } }
+  function readPrivate() {
+    var s = store();
+    try { var o = s ? JSON.parse(s.getItem(STORE) || 'null') : null; if (o && typeof o === 'object') return o; } catch (e) { /* fall back to memory */ }
+    return memPrivate;
+  }
   function savePrivate(p) {
     var s = store(), o = {};
     PRIVATE.forEach(function (k) { if (p.has(k) && p.get(k) !== '') o[k] = p.get(k); });
-    if (s) try { s.setItem(STORE, JSON.stringify(o)); } catch (e) { /* private browsing: the figures last until the page is left */ }
+    memPrivate = o; kept = false;
+    if (s) try { s.setItem(STORE, JSON.stringify(o)); kept = true; } catch (e) { /* refused: memory only, until the page is left */ }
   }
   // The address part of a full set of inputs: everything but the private figures.
   function publicPart(p) { var q = new URLSearchParams(String(p)); PRIVATE.forEach(function (k) { q.delete(k); }); return q; }
@@ -451,7 +459,7 @@
       s0.ask = a > 0 && st.siteAcres > 0 && s0.ppaSorted ? { ppa: a / st.siteAcres, above: s0.ppaSorted.filter(function (v) { return v < a / st.siteAcres; }).length, of: s0.count } : null;
     }
     // The privacy line sits under the heading, before any figure, so it is read before a result is shared.
-    return '<h2>Land value negotiation support</h2>' + '<p class="note lv-private">Keep these results to yourself. If a seller learns the deal can pay more than the ask, the price can go up. The page link holds the site and the sales only; your deal figures stay in this browser tab and are never sent anywhere.</p>' + '<div class="metrics">' +
+    return '<h2>Land value negotiation support</h2>' + '<p class="note lv-private">Keep these results to yourself. If a seller learns the deal can pay more than the ask, the price can go up. The page link holds the site and the sales only; your deal figures stay in this browser tab and are never sent anywhere.' + (kept ? '' : ' This browser is not keeping them, so a reload clears them.') + '</p>' + '<div class="metrics">' +
       '<div class="metric"><p class="metric-title">' + (found ? 'Market value from sales found nearby' : 'Market value from your sales') + '</p><p class="metric-value">' + esc(r.comps && st.siteAcres > 0 ? money(r.comps.estimatedValue) : '—') + '</p><p class="metric-detail">' + esc(r.comps ? 'Median ' + money(r.comps.medianPerAcre) + ' an acre from ' + r.comps.count + (r.comps.count === 1 ? ' sale' : ' sales') + (found ? ' of vacant land near the site' : '') + (st.siteAcres > 0 ? ', times ' + st.siteAcres + ' acres. At the lowest and highest price an acre, the site comes to ' + money(r.comps.rangeValue.low) + ' to ' + money(r.comps.rangeValue.high) + '.' : '. Enter the site’s acres to put a value on the site.') + (found ? (short || ' Type ' + MIN + ' or more sales below to use your own instead.') : '') : 'Enter at least ' + MIN + ' sales with acres and price, or use Find sales near this site.' + short) + '</p></div>' +
       '<div class="metric"><p class="metric-title">Most the deal can pay for land</p><p class="metric-value">' + esc(r.res ? money(r.res.adjustedResidual) : '—') + '</p><p class="metric-detail">' + esc(r.res ? (st.totalUnits > 0 ? money(r.res.perUnit) + ' a home. ' : '') + (st.siteAcres > 0 ? money(r.res.perAcre) + ' an acre. ' : '') + (r.res.adjustedResidual > 0 ? 'Sources minus cost, less off-site and cleanup costs. An estimate: it moves when rents, building costs, interest rates, tax credit prices or grants change.' : 'As entered, the sources ' + (r.res.grossResidual > 0 ? 'leave ' + money(r.res.grossResidual) + ', which off-site and cleanup costs use up' : 'do not cover the cost before land') + ', so nothing is left for land.') : 'Enter development cost and equity and first mortgage.') + '</p></div>' +
       apprCard(val(p, 'appr'), r.comps && st.siteAcres > 0 ? r.comps.estimatedValue : null) +
@@ -608,5 +616,5 @@
     if (first) first.focus();
   });
 
-  global.LabLandValue = { view: view, PRIVATE: PRIVATE, publicPart: publicPart, withPrivate: withPrivate, stateFrom: stateFrom, result: result, dealFigures: dealFigures, savedDeals: savedDeals, foundComps: foundComps, results: results, ASSESSOR: ASSESSOR, rowCount: rowCount, autoPanel: autoPanel, findSales: findSales, findStatus: findStatus, countyOf: countyOf, PRICED: PRICED, _auto: function () { return auto; } };
+  global.LabLandValue = { view: view, _reset: function () { memPrivate = {}; kept = true; }, PRIVATE: PRIVATE, publicPart: publicPart, withPrivate: withPrivate, stateFrom: stateFrom, result: result, dealFigures: dealFigures, savedDeals: savedDeals, foundComps: foundComps, results: results, ASSESSOR: ASSESSOR, rowCount: rowCount, autoPanel: autoPanel, findSales: findSales, findStatus: findStatus, countyOf: countyOf, PRICED: PRICED, _auto: function () { return auto; } };
 })(window);
