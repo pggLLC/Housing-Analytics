@@ -305,6 +305,7 @@
     "test:hud-vintage-labels": "node --test test/hud-vintage-labels-sync.test.mjs",
     "test:hud-designation-year": "node --test test/hud-designation-year.test.js",
     "test:hud-year-copies": "node --test test/hud-year-copies.test.mjs",
+    "test:allocations-next-year": "node --test test/allocations-next-year.test.mjs",
     "test:chfa-cost-basis-limits": "node --test test/chfa-cost-basis-limits.test.js",
     "test:deal-calc-cost-limit-plan": "node --test test/deal-calc-cost-limit-plan.test.js",
     "test:site-figures": "node --test test/site-figures-sync.test.mjs",
