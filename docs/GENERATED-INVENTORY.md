@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-29T17:19:37.843Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-29T18:07:10.375Z. Do not edit by hand.
 
 ---
 
@@ -2968,7 +2968,7 @@
 
 ## GitHub Actions Workflows
 
-93 workflow files found.
+94 workflow files found.
 
 | File | Size |
 |------|------|
@@ -3043,6 +3043,7 @@
 | `.github/workflows/rebuild-place-od-flows.yml` | 3.9 KB |
 | `.github/workflows/redeploy-zip.yml` | 2.6 KB |
 | `.github/workflows/refresh-co-demographics.yml` | 4.3 KB |
+| `.github/workflows/refresh-cross-county-places.yml` | 4.7 KB |
 | `.github/workflows/refresh-state-trend-analysis.yml` | 3.8 KB |
 | `.github/workflows/refresh-working-paper.yml` | 4.0 KB |
 | `.github/workflows/ruleset-probe.yml` | 3.1 KB |
