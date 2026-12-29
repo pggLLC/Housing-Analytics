@@ -78,8 +78,9 @@
       "pr": "HA #3551; member Methods coho-backend #329; lab callers after re-pin",
       "rerun": "python3 scripts/hna/build_owner_costs.py on new sources; compare the flat rate with each county's measured rate (test/owner-costs.test.js).",
       "next_recheck": "2027-12-29",
-      "methods_text_approved": false,
-      "rechecks": []
+      "methods_text_approved": true,
+      "rechecks": [],
+      "methods_text_approved_on": "2026-12-29"
     },
     {
       "id": "ownership-flat-insurance",
@@ -98,8 +99,9 @@
       "pr": "HA #3551; member Methods coho-backend #329; lab callers after re-pin",
       "rerun": "python3 scripts/hna/build_owner_costs.py on new sources; compare the flat rate with each county's measured rate (test/owner-costs.test.js).",
       "next_recheck": "2027-12-29",
-      "methods_text_approved": false,
-      "rechecks": []
+      "methods_text_approved": true,
+      "rechecks": [],
+      "methods_text_approved_on": "2026-12-29"
     }
   ]
 }
