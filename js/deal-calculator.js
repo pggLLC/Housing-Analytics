@@ -9387,7 +9387,7 @@
             '<span><strong style="color:var(--accent);">🏦 Perm-rate hint:</strong> ' +
               '10Y Treasury ' + t10.value.toFixed(2) + '% (FRED, ' + _escHtml(t10.date || '—') + ') + ' +
               '<label>spread <input type="number" id="dc-perm-spread" min="0" max="5" step="0.05" value="' + spread.toFixed(2) + '" ' +
-                'style="width:4.2em;font-size:.8125rem;" aria-label="Assumed perm-loan spread over the 10-year Treasury, percentage points"> pts</label> = ' +
+                'style="width:5.2em;font-size:.8125rem;" aria-label="Assumed perm-loan spread over the 10-year Treasury, percentage points"> pts</label> = ' +
               '<strong id="dc-perm-hint">' + (t10.value + spread).toFixed(2) + '%</strong>' +
             '</span>' +
             '<button type="button" id="dc-freddie-apply" ' +
