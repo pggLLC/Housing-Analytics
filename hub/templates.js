@@ -132,7 +132,7 @@
       '<h1>' + esc(o.title) + '</h1>' + lead(o) +
       // o.other: one plain link to the same check for the other kind of home, right under the answer, so a visitor who
       // wants the other check sees it without the Building choice (paul, 29 Dec 2026: he could not find the buyer check).
-      (o.other ? '<p class="page-other"><a href="' + esc(o.other.href) + '" data-page-other="1">' + esc(o.other.label) + ' →</a></p>' : '') +
+      (o.other ? '<p class="page-other"><a href="' + esc(o.other.href) + '" data-page-other="' + esc(o.other.kind || '1') + '">' + esc(o.other.label) + ' →</a></p>' : '') +
       (o.answer ? '<p class="page-answer">' + o.answer + '</p>' : '') + firstTerms(o.title + ' ' + (o.answer || '')) + whoFor(o) +
       // Gemini round 10, pick A (paul 11-05): a graphic strip under 200 px, after the sentence that says what the page is for.
       (o.strip ? '<div class="first-strip">' + o.strip + '</div>' : '') +
