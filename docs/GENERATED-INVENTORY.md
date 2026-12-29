@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-29T22:05:17.978Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-29T23:13:53.057Z. Do not edit by hand.
 
 ---
 
@@ -2218,7 +2218,7 @@
 | `test/county-from-coords.test.js` | 6.2 KB |
 | `test/county-housing-indicators-sourced.test.mjs` | 12.9 KB |
 | `test/county-trends-acs-agreement.test.js` | 4.5 KB |
-| `test/cross-county-disclosure.test.js` | 6.0 KB |
+| `test/cross-county-disclosure.test.js` | 6.4 KB |
 | `test/cross-surface-vintage-labels.test.js` | 10.5 KB |
 | `test/daily-audit-check-noise.test.js` | 11.5 KB |
 | `test/daily-audit-operations.test.js` | 26.3 KB |
