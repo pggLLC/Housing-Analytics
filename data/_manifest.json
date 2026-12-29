@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-29T16:00:04.805Z",
+    "generated_at": "2026-12-29T16:41:07.953Z",
     "root": "data/",
     "file_count": 2051,
-    "total_size_bytes": 255616124,
+    "total_size_bytes": 255617016,
     "kinds": {
       "json": 1997,
       "geojson": 35,
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-29T16:00:00.951Z",
+      "mtime": "2026-12-29T16:41:02.627Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -40028,7 +40028,7 @@
       "path": "paper/figures.json",
       "kind": "json",
       "size_bytes": 16289,
-      "mtime": "2026-12-29T16:00:02.602Z",
+      "mtime": "2026-12-29T16:41:04.979Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -40052,7 +40052,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6288,
-      "mtime": "2026-12-29T16:00:02.216Z",
+      "mtime": "2026-12-29T16:41:04.426Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
@@ -42821,8 +42821,8 @@
     {
       "path": "policy/lihtc-assumptions.json",
       "kind": "json",
-      "size_bytes": 4994,
-      "mtime": "2026-12-01T06:17:02.444Z",
+      "size_bytes": 5886,
+      "mtime": "2026-12-29T16:40:02.235Z",
       "shape": "object",
       "keys": [
         "version",

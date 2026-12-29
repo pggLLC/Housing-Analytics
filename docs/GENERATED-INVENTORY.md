@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-29T15:59:32.444Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-29T16:40:21.170Z. Do not edit by hand.
 
 ---
 
@@ -58,7 +58,7 @@
 | `housing-authority-guide.html` | Starting a Housing Authority | COHO Analytics | 53.4 KB |
 | `housing-help.html` | If you need housing now | COHO Analytics | 17.5 KB |
 | `housing-legislation-2026.html` | Policy &amp; legislation | COHO Analytics | 25.8 KB |
-| `housing-needs-assessment.html` | Housing Needs Assessment | COHO Analytics | 271.1 KB |
+| `housing-needs-assessment.html` | Housing Needs Assessment | COHO Analytics | 271.2 KB |
 | `ic-summary.html` | IC Summary — COHO Analytics | 18.5 KB |
 | `index.html` | COHO Analytics · Colorado affordable housing data | 12.9 KB |
 | `insights.html` | Research &amp; Analysis | COHO Analytics | 20.4 KB |
@@ -72,7 +72,7 @@
 | `market-analysis.html` | Full market study | COHO Analytics | 9.5 KB |
 | `market-intelligence.html` | Colorado Deep Dive | COHO Analytics | 1.1 KB |
 | `member-sign-in.html` | Member sign in | COHO Analytics | 9.9 KB |
-| `methods.html` | Computational Methods | COHO Analytics | 74.7 KB |
+| `methods.html` | Computational Methods | COHO Analytics | 76.2 KB |
 | `og-card.html` | Share card — COHO Analytics | 2.1 KB |
 | `opportunities-hub.html` | Opportunities · COHO Analytics | 12.3 KB |
 | `pipeline.html` | How Affordable Housing Gets Built in Colorado | COHO Analytics | 2.2 KB |
@@ -2047,7 +2047,7 @@
 | `data/policy/jurisdiction-housing-progress.json` | 39.6 KB | ✅ | — |
 | `data/policy/land-disposition-models.json` | 20.5 KB | ✅ | — |
 | `data/policy/leading-signals.json` | 216.3 KB | ✅ | — |
-| `data/policy/lihtc-assumptions.json` | 4.9 KB | ✅ | — |
+| `data/policy/lihtc-assumptions.json` | 5.7 KB | ✅ | — |
 | `data/policy/lihtc-underwriting-rules.json` | 32.3 KB | ✅ | — |
 | `data/policy/local-commitment.json` | 67.1 KB | ✅ | — |
 | `data/policy/local-housing-funds.json` | 152.3 KB | ✅ | — |
@@ -2106,7 +2106,7 @@
 
 ## Test Files
 
-852 test files found.
+853 test files found.
 
 | File | Size |
 |------|------|
@@ -2470,7 +2470,7 @@
 | `test/hna-mode-share.test.js` | 3.6 KB |
 | `test/hna-need-reconciliation.test.js` | 29.5 KB |
 | `test/hna-one-next-and-scope-words.test.js` | 10.4 KB |
-| `test/hna-orphan-charts-wired.test.js` | 5.4 KB |
+| `test/hna-orphan-charts-wired.test.js` | 5.6 KB |
 | `test/hna-ownership-need.test.js` | 38.4 KB |
 | `test/hna-ownership-strategy.test.js` | 14.5 KB |
 | `test/hna-pdf-charts-drawn.test.js` | 7.0 KB |
@@ -2687,7 +2687,8 @@
 | `test/projection-snapshots/baseline.json` | 2.9 KB |
 | `test/prop123-administration.test.js` | 7.9 KB |
 | `test/prop123-historical.test.js` | 15.6 KB |
-| `test/prop123-legal-claims.test.js` | 9.4 KB |
+| `test/prop123-legal-claims.test.js` | 9.1 KB |
+| `test/prop123-next-cycle-only.test.js` | 5.4 KB |
 | `test/prop123-rental-rules.test.js` | 7.0 KB |
 | `test/prop123.test.js` | 12.9 KB |
 | `test/property-websites.test.js` | 5.6 KB |

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29T16:00:08.042349Z",
+  "generated": "2026-12-29T16:41:12.536249Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -9884,7 +9884,7 @@
     "data/policy/lihtc-assumptions.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 4994
+      "bytes": 5886
     },
     "data/policy/lihtc-underwriting-rules.json": {
       "featureCount": 0,
