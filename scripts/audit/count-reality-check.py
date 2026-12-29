@@ -97,6 +97,22 @@ def band(project):
     return 'band_not_recorded'
 
 
+_COUNTY_GROWTH = {}
+
+
+def county_growth(county):
+    """The county's 2026-2036 tenure-adjusted growth from data/hna/projections/<county>.json, or None."""
+    if county not in _COUNTY_GROWTH:
+        try:
+            d = load(f'data/hna/projections/{county}.json')
+            yrs = d['years']
+            ita = d['housing_need']['tenure_split']['incremental_units_needed_tenure_adjusted']
+            _COUNTY_GROWTH[county] = ita[yrs.index(2036)] - ita[yrs.index(2026)]
+        except (OSError, KeyError, ValueError):
+            _COUNTY_GROWTH[county] = None
+    return _COUNTY_GROWTH[county]
+
+
 def towns(inputs):
     P, SDO, SC, PM, LW = (inputs[k] for k in ('places', 'sdo_towns', 'sdo_counties', 'permits', 'workers'))
     out, skipped = [], {'cross_county': 0, 'too_small': 0, 'county_not_growing': 0, 'under_two_signals': 0}
@@ -108,11 +124,20 @@ def towns(inputs):
         c = r['containing_county']; yrs = r['years']; ita = r['incremental_tenure_adjusted']
         # The share the count gives the town: shares.blended since HA #3517 (half household share, half
         # 2010-2024 growth share), else the household share. The county's growth is the town's growth part over it.
-        own = r['shares'].get('blended') or r['shares']['household']
-        if not own or 2026 not in yrs or 2036 not in yrs:
+        own = r['shares'].get('blended')
+        if own is None:
+            own = r['shares']['household']
+        if 2026 not in yrs or 2036 not in yrs:
             skipped['county_not_growing'] += 1; continue
         grow = ita[yrs.index(2036)] - ita[yrs.index(2026)]
-        county_grow = grow / own
+        if own > 0:
+            county_grow = grow / own
+        else:
+            # A zero share (a built-out town that lost households since 2010) still gets checked:
+            # read the county's growth from its own projection file and keep the town's count at zero.
+            county_grow = county_growth(c)
+            if county_grow is None:
+                skipped['county_not_growing'] += 1; continue
         if county_grow < MIN_COUNTY_GROWTH:
             skipped['county_not_growing'] += 1; continue
         sig, permit_years, gaps = town_signals(g, c, SDO, SC, PM, LW)
