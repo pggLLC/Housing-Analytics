@@ -6,9 +6,9 @@
    "https://www.hud.gov/sites/dfiles/Housing/documents/MF-Properties-with-Assistance-Sec8-Contracts1.xlsx",
    "https://www.hud.gov/sites/dfiles/Housing/documents/MF-Assistance-Sec8-Contracts1.xlsx"
   ],
-  "as_of": "2026-10-06",
-  "fetched": "2026-10-30",
-  "review_by": "2026-12-14",
+  "as_of": "2026-12-01",
+  "fetched": "2026-12-29",
+  "review_by": "2027-02-12",
   "built_by": "scripts/hud/build_hud_s8_contracts.py",
   "term_ends_field": "tracs_overall_expiration_date: the end of the contract's overall term. Owners can renew.",
   "excluded": "Owner and management-agent names, phone numbers and email addresses are not copied.",
@@ -33,44 +33,6 @@
    "program_type": "202/8 SR",
    "assisted_units": 6,
    "term_ends": "2026-04-30",
-   "rent_to_fmr": "Below 80% FMR"
-  },
-  {
-   "property_id": "800235515",
-   "property_name": "Imagine formerly called Next Step",
-   "address": "15536 W Santa Fe Dr",
-   "city": "Broomfield",
-   "zip": "80023",
-   "county_fips": "08001",
-   "county_name": "Adams",
-   "property_units": 6,
-   "category": "202/811",
-   "contract_number": "CO99Q101002",
-   "status": "Expired",
-   "program_group": "PRAC 202/811",
-   "program": "Section 202/811 rental assistance (PRAC)",
-   "program_type": "PRAC/811",
-   "assisted_units": 6,
-   "term_ends": "2026-06-16",
-   "rent_to_fmr": "Below 80% FMR"
-  },
-  {
-   "property_id": "800222637",
-   "property_name": "Denver Volunteers of America Living Center",
-   "address": "9900 E Girard Ave",
-   "city": "Denver",
-   "zip": "80231",
-   "county_fips": "08031",
-   "county_name": "Denver",
-   "property_units": 15,
-   "category": "202/811",
-   "contract_number": "CO99Q051001",
-   "status": "Expired",
-   "program_group": "PRAC 202/811",
-   "program": "Section 202/811 rental assistance (PRAC)",
-   "program_type": "PRAC/811",
-   "assisted_units": 14,
-   "term_ends": "2026-07-20",
    "rent_to_fmr": "Below 80% FMR"
   },
   {
@@ -141,7 +103,7 @@
    "property_units": 202,
    "category": "Subsidized - Previously Insured",
    "contract_number": "CO990030001",
-   "status": "Active",
+   "status": "Expired",
    "program_group": "Other S8 New",
    "program": "Section 8 New Construction",
    "program_type": "Sec 8 NC",
@@ -167,25 +129,6 @@
    "assisted_units": 34,
    "term_ends": "2026-11-30",
    "rent_to_fmr": "Below 80% FMR"
-  },
-  {
-   "property_id": "800003175",
-   "property_name": "SAN JUAN DEL CENTRO",
-   "address": "3100 34TH ST",
-   "city": "Boulder",
-   "zip": "80301",
-   "county_fips": "08013",
-   "county_name": "Boulder",
-   "property_units": 150,
-   "category": "Subsidized - Previously Insured",
-   "contract_number": "CO99M000119",
-   "status": "Active",
-   "program_group": "S8 Loan Mgmt",
-   "program": "Section 8 Loan Management",
-   "program_type": "LMSA",
-   "assisted_units": 150,
-   "term_ends": "2026-12-14",
-   "rent_to_fmr": "Between 80% & 100% FMR"
   },
   {
    "property_id": "800002929",
@@ -416,6 +359,25 @@
    "rent_to_fmr": "Below 80% FMR"
   },
   {
+   "property_id": "800003175",
+   "property_name": "SAN JUAN DEL CENTRO",
+   "address": "3100 34TH ST",
+   "city": "Boulder",
+   "zip": "80301",
+   "county_fips": "08013",
+   "county_name": "Boulder",
+   "property_units": 150,
+   "category": "Subsidized - Previously Insured",
+   "contract_number": "CO99M000119",
+   "status": "Active",
+   "program_group": "S8 Loan Mgmt",
+   "program": "Section 8 Loan Management",
+   "program_type": "LMSA",
+   "assisted_units": 150,
+   "term_ends": "2027-03-14",
+   "rent_to_fmr": "Between 80% & 100% FMR"
+  },
+  {
    "property_id": "800003229",
    "property_name": "VISTA ALEGRE",
    "address": "309 ELDER",
@@ -644,6 +606,25 @@
    "rent_to_fmr": "Between 80% & 100% FMR"
   },
   {
+   "property_id": "800235515",
+   "property_name": "Imagine formerly called Next Step",
+   "address": "15536 W Santa Fe Dr",
+   "city": "Broomfield",
+   "zip": "80023",
+   "county_fips": "08001",
+   "county_name": "Adams",
+   "property_units": 6,
+   "category": "202/811",
+   "contract_number": "CO99Q101002",
+   "status": "Active",
+   "program_group": "PRAC 202/811",
+   "program": "Section 202/811 rental assistance (PRAC)",
+   "program_type": "PRAC/811",
+   "assisted_units": 6,
+   "term_ends": "2027-06-16",
+   "rent_to_fmr": "Below 80% FMR"
+  },
+  {
    "property_id": "800003127",
    "property_name": "WESLEY HOUSE",
    "address": "2420 W Wesley Ave",
@@ -717,6 +698,25 @@
    "program_type": "LMSA",
    "assisted_units": 49,
    "term_ends": "2027-06-30",
+   "rent_to_fmr": "Below 80% FMR"
+  },
+  {
+   "property_id": "800222637",
+   "property_name": "Denver Volunteers of America Living Center",
+   "address": "9900 E Girard Ave",
+   "city": "Denver",
+   "zip": "80231",
+   "county_fips": "08031",
+   "county_name": "Denver",
+   "property_units": 15,
+   "category": "202/811",
+   "contract_number": "CO99Q051001",
+   "status": "Active",
+   "program_group": "PRAC 202/811",
+   "program": "Section 202/811 rental assistance (PRAC)",
+   "program_type": "PRAC/811",
+   "assisted_units": 14,
+   "term_ends": "2027-07-20",
    "rent_to_fmr": "Below 80% FMR"
   },
   {
@@ -964,7 +964,7 @@
    "program_type": "PRAC/202",
    "assisted_units": 39,
    "term_ends": "2028-03-31",
-   "rent_to_fmr": "Below 80% FMR"
+   "rent_to_fmr": "Between 101% & 120% FMR"
   },
   {
    "property_id": "800003223",
@@ -1672,7 +1672,7 @@
   {
    "property_id": "800003012",
    "property_name": "GARDEN APARTMENTS",
-   "address": "3360 Verde Dr",
+   "address": "3320 Verde Dr",
    "city": "Colorado Springs",
    "zip": "80910",
    "county_fips": "08041",
@@ -2313,7 +2313,7 @@
    "program_type": "515/8 NC",
    "assisted_units": 10,
    "term_ends": "2032-05-31",
-   "rent_to_fmr": "Below 80% FMR"
+   "rent_to_fmr": "Between 80% & 100% FMR"
   },
   {
    "property_id": "800003243",
@@ -2560,7 +2560,7 @@
    "program_type": "LMSA",
    "assisted_units": 50,
    "term_ends": "2033-08-31",
-   "rent_to_fmr": "Between 80% & 100% FMR"
+   "rent_to_fmr": "Between 101% & 120% FMR"
   },
   {
    "property_id": "800003145",
@@ -3548,7 +3548,7 @@
    "program_type": "Sec 8 NC",
    "assisted_units": 47,
    "term_ends": "2036-10-31",
-   "rent_to_fmr": "Below 80% FMR"
+   "rent_to_fmr": "Between 80% & 100% FMR"
   },
   {
    "property_id": "800244480",
@@ -3738,7 +3738,7 @@
    "program_type": "HFDA/8 NC",
    "assisted_units": 50,
    "term_ends": "2037-03-31",
-   "rent_to_fmr": "Between 101% & 120% FMR"
+   "rent_to_fmr": "Between 121% & 130% FMR"
   },
   {
    "property_id": "800003239",
@@ -4517,7 +4517,7 @@
    "program_type": "RAD Mod Rehab Conv",
    "assisted_units": 60,
    "term_ends": "2039-10-31",
-   "rent_to_fmr": "Below 80% FMR"
+   "rent_to_fmr": "Between 80% & 100% FMR"
   },
   {
    "property_id": "800249862",
@@ -4859,7 +4859,7 @@
    "program_type": "Sec 8 NC",
    "assisted_units": 72,
    "term_ends": "2040-10-31",
-   "rent_to_fmr": "Between 80% & 100% FMR"
+   "rent_to_fmr": "Between 101% & 120% FMR"
   },
   {
    "property_id": "800002922",
@@ -5650,14 +5650,14 @@
    "county_name": "Pueblo",
    "property_units": 130,
    "category": "Subsidized - Previously Insured",
-   "contract_number": "CO99M000091",
+   "contract_number": "CO99L000019",
    "status": "Active",
    "program_group": "S8 Loan Mgmt",
    "program": "Section 8 Loan Management",
    "program_type": "LMSA",
-   "assisted_units": 26,
+   "assisted_units": 104,
    "term_ends": "2043-03-31",
-   "rent_to_fmr": "Between 101% & 120% FMR"
+   "rent_to_fmr": "Between 80% & 100% FMR"
   },
   {
    "property_id": "800002933",
@@ -5669,14 +5669,14 @@
    "county_name": "Pueblo",
    "property_units": 130,
    "category": "Subsidized - Previously Insured",
-   "contract_number": "CO99L000019",
+   "contract_number": "CO99M000091",
    "status": "Active",
    "program_group": "S8 Loan Mgmt",
    "program": "Section 8 Loan Management",
    "program_type": "LMSA",
-   "assisted_units": 104,
+   "assisted_units": 26,
    "term_ends": "2043-03-31",
-   "rent_to_fmr": "Between 80% & 100% FMR"
+   "rent_to_fmr": "Between 101% & 120% FMR"
   },
   {
    "property_id": "800002943",
@@ -5915,7 +5915,7 @@
    "county_fips": "08087",
    "county_name": "MORGAN",
    "property_units": 96,
-   "category": "Subsidized - Previously Insured",
+   "category": "Insured-Subsidized",
    "contract_number": "CO99L000165",
    "status": "Active",
    "program_group": "S8 Loan Mgmt",
@@ -6018,7 +6018,7 @@
    "program_type": "HFDA/8 NC",
    "assisted_units": 51,
    "term_ends": "2044-10-31",
-   "rent_to_fmr": "Between 101% & 120% FMR"
+   "rent_to_fmr": "Between 121% & 130% FMR"
   },
   {
    "property_id": "800002984",
@@ -6037,7 +6037,7 @@
    "program_type": "Sec 8 NC",
    "assisted_units": 100,
    "term_ends": "2044-10-31",
-   "rent_to_fmr": "Between 80% & 100% FMR"
+   "rent_to_fmr": "Between 101% & 120% FMR"
   },
   {
    "property_id": "800003009",
@@ -6094,7 +6094,7 @@
    "program_type": "202/8 SR",
    "assisted_units": 19,
    "term_ends": "2044-10-31",
-   "rent_to_fmr": "Below 80% FMR"
+   "rent_to_fmr": "Between 80% & 100% FMR"
   },
   {
    "property_id": "800003090",
@@ -6256,7 +6256,7 @@
    "zip": "80010",
    "county_fips": "08001",
    "county_name": "ADAMS",
-   "property_units": 51,
+   "property_units": 50,
    "category": "Subsidized - Previously Insured",
    "contract_number": "CO99RM00013",
    "status": "Active",
@@ -6322,7 +6322,7 @@
    "program_type": "HFDA/8 NC",
    "assisted_units": 72,
    "term_ends": "2045-10-31",
-   "rent_to_fmr": "Below 80% FMR"
+   "rent_to_fmr": "Between 80% & 100% FMR"
   },
   {
    "property_id": "800003088",
