@@ -177,6 +177,13 @@
     const tb = $("#amiGapTableBody");
     if (!tb) return;
     tb.innerHTML = "";
+    // On CHAS (30-80%) the dollar column is the FY four-person rent, kept for reference: CHAS sorted the homes by
+    // HUD's 2019-2023 limit for each household's size, not by this cutoff (Codex on #3552).
+    const onChas = payload.meta?.demand_source === "chas_renter_by_hamfi";
+    const headNote = $("#amiGapRentHeadNote");
+    if (headNote) headNote.textContent = onChas
+      ? "(4-person, 30% of income; for reference: CHAS counts homes by each household’s own limit)"
+      : "(4-person, 30% of income)";
 
     bands.forEach(b => {
       const key = String(b);
@@ -219,7 +226,8 @@
   /* CSV export for AMI gap data */
   function exportCsv(payload, item, geoLabel) {
     const bands = payload.bands || DEFAULT_BANDS;
-    const rows = [["AMI Band", "Affordable Rent", "Households", "Affordable Units", "Gap", "Coverage"]];
+    const onChas = payload.meta?.demand_source === "chas_renter_by_hamfi";
+    const rows = [["AMI Band", onChas ? "Reference rent (FY four-person limit; CHAS counts homes by each household's own limit, 30-80% AMI)" : "Affordable Rent", "Households", "Affordable Units", "Gap", "Coverage"]];
     bands.forEach(b => {
       const key = String(b);
       const hh = item.households_le_ami_pct?.[key];

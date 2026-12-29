@@ -26,6 +26,15 @@ F.forEach((f) => T.forEach((k) => {
   const sum = county.counties.reduce((a, r) => a + r[f][k], 0);
   ok(sum === st[f][k], 'statewide ' + f + ' ' + k + ' = sum of counties (' + st[f][k] + ' vs ' + sum + ')');
 }));
+// Codex on #3552: readers of the CHAS counts say so. The FY four-person rent is labelled as a reference figure
+// (CHAS did not count homes against it), and the export picture and narrative name CHAS and homes vacant for rent.
+const src = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
+const gapJs = src('js/co-ami-gap.js'), exp = src('js/hna/hna-export.js');
+ok(/onChas \? "Reference rent \(FY four-person limit; CHAS counts homes/.test(gapJs), 'CSV rent column is a reference rent on CHAS');
+ok(/amiGapRentHeadNote/.test(gapJs) && /id="amiGapRentHeadNote"/.test(src('colorado-deep-dive.html')), 'table rent header says it is for reference on CHAS');
+ok(/CHAS did not count homes against them/.test(exp) && /homes rented or vacant for rent/.test(exp), 'export picture note names CHAS and vacant-for-rent homes');
+ok((exp.match(/\(Census ACS 2020–2024; HUD FY2026 income limits\)/g) || []).length === 1 && /var gSrc = gChas/.test(exp), 'export narrative source follows the file (CHAS or ACS)');
+
 // Sabotage: a falling tier is caught.
 const bad = JSON.parse(JSON.stringify(g)); bad.households_le_ami_pct['100'] = bad.households_le_ami_pct['80'] - 1;
 ok(falls([bad]).length === 1, 'sabotage: a falling tier is caught');
