@@ -7711,7 +7711,7 @@
   // Prop 123 / compliance (stubs)
   // ---------------------------------------------------------------------------
 
-  function renderProp123Section(profile, geoType, countyFips, record) {
+  function renderProp123Section(profile, geoType, countyFips, record, nextCycle) {
     // Renders the two Prop 123 charts from DOLA's own figure for the
     // jurisdiction: its verified requirement where DOLA has one, else the
     // homes its filing projects (data/policy/prop123_jurisdictions.json).
@@ -7744,6 +7744,14 @@
         if (charts[id]) { charts[id].destroy(); delete charts[id]; }
       });
     }
+    // A place with only a 2027–2029 filing: the 2024–2026 charts stay empty, and
+    // say where its goal is (Codex on #3550: Alamosa County, Northglenn).
+    const laterGoal = !added && nextCycle && nextCycle.filing && nextCycle.filing.unit_goal != null
+      ? safeNum(nextCycle.filing.unit_goal) : null;
+    setChartScopeNote('chartProp123Growth', laterGoal != null
+      ? 'No 2024–2026 filing on DOLA’s list, so no 2024–2026 goal to chart. The 2027–2029 filing’s goal is '
+        + fmtNum(laterGoal) + ' homes.'
+      : null);
     const growthCanvas = document.getElementById('chartProp123Growth');
     if (growthCanvas && added) {
       makeChart(growthCanvas.getContext('2d'), {
@@ -7843,7 +7851,7 @@
   }
 
   // record: this jurisdiction's own DOLA commitment filing, if it has one.
-  function renderProp123BaselineAndFastTrack(profile, geoType, geoLabel, record) {
+  function renderProp123BaselineAndFastTrack(profile, geoType, geoLabel, record, nextCycle) {
     var safeNum = U().safeNum;
     var fmtNum  = U().fmtNum;
 
@@ -7855,7 +7863,8 @@
       var verified = record && record.compliance_verified;
       var dolaRequired = verified && verified.required_units_met != null ? safeNum(verified.required_units_met) : null;
       var dolaProposed = record && record.proposed_units != null ? safeNum(record.proposed_units) : null;
-      var nextGoal = record && record.next_cycle && record.next_cycle.unit_goal != null ? safeNum(record.next_cycle.unit_goal) : null;
+      var nextGoal = record && record.next_cycle && record.next_cycle.unit_goal != null ? safeNum(record.next_cycle.unit_goal)
+        : (nextCycle && nextCycle.filing && nextCycle.filing.unit_goal != null ? safeNum(nextCycle.filing.unit_goal) : null);
       var nextLine = nextGoal != null ? ' For 2027–2029 the filing’s goal is ' + fmtNum(nextGoal) + ' homes.' : '';
       var head, lead;
       if (dolaRequired != null) {
@@ -7870,6 +7879,11 @@
           + fmtNum(dolaProposed) + ' homes for 2024–2026'
           + (record.filing_date ? ' (filed ' + escHtml(record.filing_date) + ')' : '')
           + '. DOLA has not yet published a verified count.' + nextLine;
+      } else if (nextGoal != null) {
+        // Only a 2027–2029 filing (Codex on #3550: Alamosa County and five others).
+        head = 'No 2024–2026 filing';
+        lead = escHtml(geoLabel || 'This jurisdiction') + ' has no 2024–2026 commitment filing on DOLA’s list. '
+          + 'Its 2027–2029 filing’s goal is ' + fmtNum(nextGoal) + ' homes.';
       } else {
         head = 'No DOLA filing';
         lead = escHtml(geoLabel || 'This jurisdiction') + ' has no commitment filing on DOLA’s list, so there is no goal to show. '

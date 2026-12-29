@@ -5128,11 +5128,13 @@
     // even after the user picked one they sat on the placeholder text.
     // Prop 123 goal charts: DOLA's own figure for this jurisdiction, never a COHO estimate (drift review 27 Dec 2026).
     window.HNARenderers.renderProp123Section(profile, geoType, contextCounty,
-      typeof prop123Relationship !== 'undefined' && prop123Relationship ? prop123Relationship.record : null);
+      typeof prop123Relationship !== 'undefined' && prop123Relationship ? prop123Relationship.record : null,
+      typeof prop123Relationship !== 'undefined' && prop123Relationship ? prop123Relationship.nextCycle : null);
 
     if (window.HNARenderers.renderProp123BaselineAndFastTrack) {
       window.HNARenderers.renderProp123BaselineAndFastTrack(profile, geoType, label,
-        typeof prop123Relationship !== 'undefined' && prop123Relationship ? prop123Relationship.record : null);
+        typeof prop123Relationship !== 'undefined' && prop123Relationship ? prop123Relationship.record : null,
+        typeof prop123Relationship !== 'undefined' && prop123Relationship ? prop123Relationship.nextCycle : null);
     }
 
     // Stash profile + contextCounty for Phase 2 panels (scorecard,
