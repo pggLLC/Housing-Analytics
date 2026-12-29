@@ -158,7 +158,6 @@
     },
     // How to use this site (paul, 29 Dec 2026, "publish one guide"): its words are the site's own page (site-guide.html).
     'site-guide': {
-      answer: 'Where each menu leads, the five steps from a town to a deal, and eight short how-tos, one task each.', ledeAsNote: true,
       menu: 'policy', introTitle: 'Start here',
       next: [{ href: '#/places', label: 'Pick a place \u2192' }, { href: '#/projects', label: 'Build a deal', secondary: true }]
     }
