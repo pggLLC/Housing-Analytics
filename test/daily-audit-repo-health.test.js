@@ -355,8 +355,8 @@ run('a check is failed only for a high or critical finding; low or medium is a w
 
 run('a deploy cancelled by cancel-in-progress does not block; a failure since the last success does', () => {
     const deployYml = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'deploy.yml'), 'utf8');
-    assert.match(deployYml, /cancel-in-progress:\s*true/,
-        'precondition: deploy.yml cancels superseded runs, which is why cancelled is ignored below');
+    assert.match(deployYml, /group:\s*"pages"/,
+        'precondition: deploy.yml shares one "pages" lane, where a newer waiting run cancels an older waiting one, which is why cancelled is ignored below');
     const ok = { status: 'completed', conclusion: 'success', created_at: iso(NOW - 3 * HOUR) };
     const cancelled = { status: 'completed', conclusion: 'cancelled', created_at: iso(NOW - HOUR) };
     const failed = { status: 'completed', conclusion: 'failure', created_at: iso(NOW - HOUR) };

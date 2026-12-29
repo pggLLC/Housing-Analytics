@@ -102,19 +102,15 @@ const ftCard = (rend.match(/var fastTrackEl[\s\S]*?\n    \}\n/) || [''])[0];
 ok(/PROP123_FAST_TRACK_REQUIRED_FROM/.test(ftCard) && !/'-day decision<\/div>'/.test(ftCard),
   'the fast-track card headlines the 2027 requirement, not a 90-day decision for this jurisdiction');
 
-console.log('\n[baseline estimate]');
-// The panel's estimate is a share of total housing units (DP04_0001E).
-// Every description of it, in the panel and in the checklist note, must
-// state that same share and that same basis.
-const est = rend.match(/safeNum\(profile && profile\.(DP04_\d+E)\)[\s\S]{0,400}?Math\.round\(totalUnits \* (0\.\d+)\)/);
-ok(est && est[1] === 'DP04_0001E', 'the baseline panel estimates from DP04_0001E, total housing units');
-const pct = est ? Math.round(Number(est[2]) * 100) : NaN;
-const panel = (rend.match(/var cohoEstimate = 'COHO’s estimate[\s\S]{0,200}/) || [''])[0];
-ok(panel.includes('~' + pct + '% of') && /total housing units/.test(panel), `the panel describes it as ~${pct}% of total housing units`);
+console.log('\n[baseline: DOLA only]');
+// Drift review 27 Dec 2026 (paul 29 Dec): the goal panel shows DOLA's own
+// figures, never a share of all homes, and the checklist note says so.
+const panel = (rend.match(/function renderProp123BaselineAndFastTrack[\s\S]*?var fastTrackEl/) || [''])[0];
+ok(panel && !/0\.06\b|totalUnits/.test(panel) && /required_units_met/.test(panel) && /next_cycle/.test(panel),
+  'the goal panel reads DOLA\'s required, proposed and 2027–2029 figures, with no 6% estimate');
 withSection.forEach((p) => {
   const t = text(section(read(p)));
-  const note = (t.match(/estimate in the panel above[^;.]*/) || [''])[0];
-  ok(note.includes(pct + '% of all housing units'), `${p}: the checklist note describes the estimate as ${pct}% of all housing units`);
+  ok(/DOLA’s own figures/.test(t) && !/6% of all housing units/.test(t), `${p}: the checklist note says the panel shows DOLA’s own figures`);
 });
 
 console.log('\n[commitment deadline]');

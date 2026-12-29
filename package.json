@@ -194,7 +194,7 @@
     "test:hna-build-concurrency": "python3 -m pytest tests/test_build_hna_data_concurrency.py -q",
     "test:place-decade-trends": "python3 -m pytest tests/test_build_place_decade_trends.py -q",
     "test:hna-prop123-relationship": "node test/hna-prop123-relationship.test.js",
-    "test:prop123-legal-claims": "node test/prop123-legal-claims.test.js && node test/prop123.test.js && node test/prop123-historical.test.js && node test/compliance-checklist.test.js",
+    "test:prop123-legal-claims": "node test/prop123-legal-claims.test.js && node test/prop123.test.js && node test/prop123-historical.test.js && node test/compliance-checklist.test.js && node test/prop123-next-cycle-only.test.js",
     "test:hna-surplus-semantics": "node test/hna-surplus-semantics.test.js",
     "test:hna-projection-integrity": "node test/hna-projection-integrity.test.js",
     "test:hna-provenance-disclosure": "node test/hna-provenance-disclosure.test.js",

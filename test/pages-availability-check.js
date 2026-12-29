@@ -171,7 +171,7 @@ test('Deploy workflow: deploy.yml exists and is properly configured', () => {
     assert(content.includes('node scripts/audit/public-artifact-guard.mjs dist'), 'public artifact guard step present');
     assert(content.includes('path: dist'),            "artifact path is dist");
     assert(content.includes('deploy-pages'),         'deploy-pages action present');
-    assert(content.includes('cancel-in-progress: true'), 'new deploys cancel stuck older Pages deploys');
+    assert(content.includes('cancel-in-progress: false'), 'a running deploy always finishes; newer commits wait (one waiting run, the newest)');
     const deployJob = content.match(/^  deploy:\n([\s\S]*?)(?=^  [\w-]+:\n|(?![\s\S]))/m);
     const timeout = deployJob && deployJob[1].match(/^\s{4}timeout-minutes:\s*(\d+)\s*$/m);
     assert(timeout && Number(timeout[1]) >= 20,

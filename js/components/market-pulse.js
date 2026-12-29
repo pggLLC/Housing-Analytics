@@ -154,6 +154,7 @@
         priorQuarter: metro ? toNumber(metro.stabilized_vacancy_prior_quarter_pct) : null,
         yearAgo: metro ? toNumber(metro.stabilized_vacancy_year_ago_pct) : null,
         vintage: vmeta.vintage || null,
+        vintageNote: vmeta.vintage_note || null,
         sourceUrl: vmeta.source_url || null,
         bar: metro && toNumber(metro.stabilized_vacancy_pct) != null
           ? Math.min(100, toNumber(metro.stabilized_vacancy_pct) * 10) : null
@@ -202,7 +203,8 @@
     setText('insightsRiskVacancy', pct(v.value));
     setBar('insightsRiskVacancyBar', v.bar);
     var vb = [];
-    if (v.vintage) vb.push(v.vintage.replace('-', ' '));
+    // Q2 2026 style, plus the file's vintage_note ("latest public") while AAMD posts newer quarters for members only.
+    if (v.vintage) vb.push(v.vintage.replace(/^(\d{4})-(Q\d)$/, '$2 $1') + (v.vintageNote ? ', ' + v.vintageNote : ''));
     vb.push('stabilized, metro');
     if (v.priorQuarter != null) vb.push(pct(v.priorQuarter) + ' last quarter');
     if (v.yearAgo != null) vb.push(pct(v.yearAgo) + ' a year ago');

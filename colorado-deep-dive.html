@@ -3578,7 +3578,8 @@ Read the latest release: <a href="https://www.nahb.org/news-and-economics/housin
     .then(function (d) {
       if (!d || !d.metro) return;
       var m = d.metro, meta = d.meta || {};
-      var q = String(meta.vintage || '').replace('-', ' ');
+      // Q2 2026 style, plus meta.vintage_note ("latest public") while AAMD posts newer quarters for members only.
+      var q = String(meta.vintage || '').replace(/^(\d{4})-(Q\d)$/, '$2 $1') + (meta.vintage && meta.vintage_note ? ', ' + meta.vintage_note : '');
       var vac = num(m.stabilized_vacancy_pct), prior = num(m.stabilized_vacancy_prior_quarter_pct),
           ago = num(m.stabilized_vacancy_year_ago_pct), con = num(m.average_concession),
           conPct = num(m.concession_pct_of_gross_rent), conPrior = num(m.average_concession_prior_quarter),
