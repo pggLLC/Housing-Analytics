@@ -102,6 +102,17 @@ const money = (n) => '$' + Math.round(n).toLocaleString('en-US');
       close(p);
     });
   }
+  await test('names: ?kind=mid also becomes an open tax credit project\'s choice, and the bar shows Middle income', async () => {
+    const p = await openPage('?kind=mid', null, { projectProduct: 'lihtc-rental' });
+    await new Promise((r) => setTimeout(r, 300));
+    assert.equal(p.w.WorkflowProgress.getProduct(), 'middle-income-rental');
+    assert.equal(p.w.WorkflowState.get('product'), 'middle-income-rental');
+    const on = p.d.querySelector('#dcStepBar [data-sp-tenure][aria-pressed="true"]');
+    assert.ok(on && on.getAttribute('data-sp-tenure') === 'mid', 'the bar shows ' + (on && on.getAttribute('data-sp-tenure')));
+    assert.equal(named(p).h, midName);
+    assert.deepEqual(p.errors, []);
+    close(p);
+  });
   await test('names: the step bar choice renames the page, and Tax credit drops ?kind=mid', async () => {
     const p = await openPage('?kind=mid');
     await new Promise((r) => setTimeout(r, 300));

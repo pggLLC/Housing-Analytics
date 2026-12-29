@@ -214,6 +214,8 @@
   // The county arrives late when it comes from a shared link, a deal file or the place kept from other steps; the
   // notice is drawn late too. Check again once things have loaded, and when the notice appears.
   window.addEventListener('load', function () { setTimeout(draw, 0); setTimeout(draw, 1500); });
+  // A new kind of deal (Tax credit, Middle income, For sale), from the bar or the address, redraws the bar for it.
+  document.addEventListener('workflow:product-changed', function () { shown = ''; setTimeout(draw, 0); });
   if (window.MutationObserver) {
     var main = document.getElementById('main-content');
     if (main) new MutationObserver(function () { if (Array.prototype.some.call(document.querySelectorAll('.wf-next-action--skipped'), function (n) { return n.style.display !== 'none'; })) notice(); banner(); })

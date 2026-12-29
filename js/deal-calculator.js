@@ -7597,8 +7597,16 @@
     var mid = false;
     if (want) mid = want === 'middle-income-rental';
     else {
-      try { mid = new URLSearchParams(window.location.search).get('kind') === 'mid'; } catch (e) { /* no URL API */ }
-      if (!mid) { try { mid = window.localStorage.getItem('coho:guided-product') === 'middle-income-rental'; } catch (e) { /* storage off */ } }
+      var asked = false;
+      try { asked = new URLSearchParams(window.location.search).get('kind') === 'mid'; } catch (e) { /* no URL API */ }
+      // The address's choice is also the open project's (Codex P2 on HA #3537): the project's product wins over this
+      // browser's in WorkflowProgress.getProduct and the step bar, so it is set through the one product setter.
+      var WP = window.WorkflowProgress;
+      if (asked && WP && typeof WP.setProduct === 'function' && (typeof WP.getProduct !== 'function' || WP.getProduct() !== 'middle-income-rental')) {
+        try { WP.setProduct('middle-income-rental'); } catch (e) { /* the page still shows middle income */ }
+      }
+      mid = asked;
+      if (!mid) { try { mid = (WP && typeof WP.getProduct === 'function' ? WP.getProduct() : window.localStorage.getItem('coho:guided-product')) === 'middle-income-rental'; } catch (e) { /* storage off */ } }
     }
     // A tap on the step bar's Tax credit choice drops ?kind=mid, so a reload keeps the visitor's choice.
     if (want && !mid) {
