@@ -7736,6 +7736,14 @@
     const years = ['2023', '2024', '2025', '2026'];
     const added = goal == null ? null : years.map((y, k) => Math.round(goal * k / 3));
 
+    // No goal (no DOLA filing): clear both charts, so the last place's goal
+    // does not stay on screen beside "no filing" (Codex on #3550).
+    if (!added) {
+      const charts = S().charts;
+      ['chartProp123Growth', 'chartProp123Historical'].forEach(function (id) {
+        if (charts[id]) { charts[id].destroy(); delete charts[id]; }
+      });
+    }
     const growthCanvas = document.getElementById('chartProp123Growth');
     if (growthCanvas && added) {
       makeChart(growthCanvas.getContext('2d'), {
