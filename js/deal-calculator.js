@@ -7582,10 +7582,28 @@
     var other = document.getElementById('dc-mode-other');
     if (other) {
       other.innerHTML = lock === 'ownership'
-        ? 'Building rental homes? Open the <a href="deal-calculator.html">Deal calculator</a> for rentals.'
+        ? 'Building rental homes? Open the <a href="deal-calculator.html">Tax credit deal calculator</a>, which also sizes the middle-income credit.'
         : 'Building homes for sale? Open the <a href="for-sale-calculator.html">For-sale deal calculator</a>.';
       other.hidden = false;
     }
+  }
+
+  /* Calculator names follow the kind of deal (paul, 28 Dec 2026, "Rename the calculators"): this page is the Tax credit
+   * deal calculator; opened for a middle-income rental (?kind=mid from the step bar, or that choice in this browser,
+   * coho:guided-product) it is the Middle-income deal calculator, with its Middle-income credit (MIHTC) section open.
+   * Names and that one fold only: every input and result stays the same. */
+  function applyKindTitle() {
+    if (document.documentElement.getAttribute('data-dc-lock') === 'ownership') return;
+    var mid = false;
+    try { mid = new URLSearchParams(window.location.search).get('kind') === 'mid'; } catch (e) { /* no URL API */ }
+    if (!mid) { try { mid = window.localStorage.getItem('coho:guided-product') === 'middle-income-rental'; } catch (e) { /* storage off */ } }
+    if (!mid) return;
+    var name = 'Middle-income deal calculator';
+    var h = document.getElementById('dcRentalTitle');
+    if (h) h.textContent = name;
+    document.title = name + ' | COHO Analytics';
+    var wrap = document.getElementById('dc-mihtc-wrap');
+    if (wrap) wrap.open = true;
   }
 
   function init() {
@@ -7594,6 +7612,7 @@
     render(mount);
     applyModeFromUrl();
     applyPageLock();
+    applyKindTitle();
     _renderSoftFundingReference();
     var chfaLoad = window.__DealCalcChfaTablePromise || fetch('data/chfa-income-rent-limits-2026.json').then(function (r) {
       return r.ok ? r.json() : null;

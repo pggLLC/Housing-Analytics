@@ -67,6 +67,28 @@ const money = (n) => '$' + Math.round(n).toLocaleString('en-US');
     close(p);
   });
 
+  // Calculator names follow the kind of deal (paul, 28 Dec 2026, "Rename the calculators"): names and one fold only.
+  await test('names: Tax credit deal calculator by default, its MIHTC section closed', async () => {
+    const p = await openPage('');
+    await new Promise((r) => setTimeout(r, 300));
+    assert.equal(p.d.getElementById('dcRentalTitle').textContent, 'Tax credit deal calculator');
+    assert.match(p.d.title, /^Tax credit deal calculator \| COHO Analytics$/);
+    assert.equal(p.d.getElementById('dc-mihtc-wrap').open, false);
+    assert.deepEqual(p.errors, []);
+    close(p);
+  });
+  for (const [how, search, opts] of [['?kind=mid', '?kind=mid', {}], ['the middle-income choice in this browser', '', { storage: { local: { 'coho:guided-product': 'middle-income-rental' } } }]]) {
+    await test('names: ' + how + ' opens the Middle-income deal calculator with its MIHTC section open', async () => {
+      const p = await openPage(search, null, opts);
+      await new Promise((r) => setTimeout(r, 300));
+      assert.equal(p.d.getElementById('dcRentalTitle').textContent, 'Middle-income deal calculator');
+      assert.match(p.d.title, /^Middle-income deal calculator \| COHO Analytics$/);
+      assert.equal(p.d.getElementById('dc-mihtc-wrap').open, true);
+      assert.deepEqual(p.errors, []);
+      close(p);
+    });
+  }
+
   console.log(passed + ' passed, ' + failed + ' failed');
   process.exitCode = failed ? 1 : 0;
 })();
