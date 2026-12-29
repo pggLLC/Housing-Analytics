@@ -43,7 +43,9 @@ ok(!doc.getElementById('dcWorkflowProgress') && !doc.querySelector('.wf-progress
 ok(doc.getElementById('dcStepBar'), 'no block for the new step bar');
 ok(calc.includes('<script src="hub/step-bar.js"></script>\n<script src="js/components/dc-step-bar.js"></script>'), 'the step bar scripts are missing or out of order');
 const h1 = doc.querySelectorAll('h1');
-ok(h1.length === 1 && h1[0].textContent.includes('Deal calculator') && h1[0].closest('header.page-head'), 'one heading, "Deal calculator", in the shared page head');
+// The heading names the page as its title does (paul, 28 Dec 2026, "Rename the calculators"): they agree, whatever the name.
+const pageName = doc.title.split(' | ')[0].trim(), rentalName = (doc.getElementById('dcRentalTitle') || {}).textContent;
+ok(h1.length === 1 && pageName && rentalName === pageName && h1[0].closest('header.page-head'), 'one heading in the shared page head, naming the page as its title does: "' + rentalName + '" vs "' + pageName + '"');
 ok(!/Step 6 of 7/.test(doc.querySelector('.dc-hero').textContent), 'the hero still says "Step 6 of 7"; the bar says it');
 ok(doc.querySelector('.dc-hero details.dc-about-fold [role="note"]').textContent.includes('not a substitute for lender underwriting'), 'the screening note is gone');
 ok(doc.querySelector('.dc-hero a[href="#dcAboutAndContext"]') && doc.getElementById('dcAboutAndContext'), 'the link to what the calculator does not model is gone');

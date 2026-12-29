@@ -76,6 +76,8 @@ async function openPage(search, savedSubject, options = {}) {
     const run = () => {
       try { w.eval(code + '\n//# sourceURL=' + (src || 'inline'));
         if (src === 'js/workflow-state-api.js' && options.jurisdiction) w.WorkflowState.setJurisdiction(options.jurisdiction);
+        // options.projectProduct: an open project that chose this kind of deal (its choice wins over the browser's).
+        if (src === 'js/workflow-state-api.js' && options.projectProduct) { w.WorkflowState.newProject('Test project'); w.WorkflowState.set('product', options.projectProduct); }
       }
       catch (e) { errors.push((src || 'inline script') + ': ' + e.message); }
     };
