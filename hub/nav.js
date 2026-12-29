@@ -56,7 +56,7 @@
         { label: 'For-sale deal calculator', path: 'for-sale-calculator.html', desc: 'What buyers can pay, cost per home, and the gap.', also: [
           { label: 'Quick for-sale estimate', lab: '#/sale-deal', desc: 'A first look at the gap per home, with a link to the full calculator.' }] }] },
       { title: 'Find a site', about: 'Where to build: towns, land and workers.', items: [
-        { label: 'Opportunities', lab: '#/opportunities', desc: 'Every site-finding tool and record set on one page.' },
+        { label: 'Find a site', lab: '#/opportunities', desc: 'Compare places, then the record sets and every site-finding tool, on one page.' },
         // The free finder first; the members' scored finder is its Ranked view (UX review, paul 6 Dec 2026).
         { label: 'Opportunity finder', lab: '#/finder', desc: 'Every town on the facts for 4% and 9% deals. Free.', also: [
           { members: true, label: 'Ranked view', path: 'lihtc-opportunity-finder.html', desc: 'One weighted score per town, with weights you set.' }] },
@@ -94,6 +94,8 @@
           { label: 'Who holds housing posts', lab: '#/housing-posts', desc: 'State housing appointments at DOLA, CHFA, OEDIT and the State Housing Board.' }] },
         { label: 'Elections', lab: '#/elections', desc: 'Ballot measures and results that shape housing policy.' }] },
       { title: 'Research and data', about: 'Briefs and papers, methods, and every data file.', items: [
+        // How to use this site (paul, 29 Dec 2026, "publish one guide"): the one guide to the site, first in its group.
+        { label: 'How to use this site', lab: '#/guide/site-guide', desc: 'The four menus, the five deal steps, and eight short how-tos.' },
         { label: 'Data and methods', lab: '#/data', desc: 'Every data file, method and check, on one page.' },
         { label: 'Research library', lab: '#/research', desc: 'Every paper, brief and guide in one list: search, sort and filter.', also: [
           { label: 'Middle-income rental', lab: '#/middle-income', desc: 'The middle-income credit, Prop 123 Equity and town deed restrictions: who each serves.' },
