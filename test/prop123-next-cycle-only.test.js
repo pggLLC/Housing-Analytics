@@ -9,7 +9,11 @@ const ROOT = path.join(__dirname, '..');
 let checks = 0, failures = 0;
 const ok = (c, m) => { checks++; if (c) console.log('  ✓ ' + m); else { failures++; console.log('  ✗ ' + m); } };
 
-const dom = new JSDOM('<div class="chart-box"><canvas id="chartProp123Growth"></canvas></div><canvas id="chartProp123Historical"></canvas>'
+// Use the chart wrapper exactly as both production pages draw it (Codex 5086101235).
+const pageHtml = fs.readFileSync(path.join(__dirname, '..', 'housing-needs-assessment.html'), 'utf8');
+const growthWrap = (pageHtml.match(/<div class="[^"]*"[^>]*><canvas id="chartProp123Growth"[^>]*><\/canvas><\/div>/) || [])[0];
+if (!growthWrap) { console.log('  ✗ production chartProp123Growth wrapper not found'); process.exit(1); }
+const dom = new JSDOM('<section>' + growthWrap + '</section><canvas id="chartProp123Historical"></canvas>'
   + '<div id="prop123BaselineContent"></div><div id="prop123FastTrackContent"></div>', { runScripts: 'outside-only' });
 const w = dom.window;
 w.Chart = function () { this.destroy = function () {}; };

@@ -293,7 +293,7 @@
 
   function setChartScopeNote(canvasId, message) {
     const canvas = document.getElementById(canvasId);
-    const box = canvas && canvas.closest ? canvas.closest('.chart-box') : null;
+    const box = canvas && canvas.closest ? canvas.closest('.chart-box, .timeline-chart') : null;
     const parent = box && box.parentElement;
     if (!parent) return;
     let note = parent.querySelector('[data-hna-chart-scope-note="' + canvasId + '"]');
