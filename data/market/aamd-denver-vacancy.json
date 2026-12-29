@@ -4,13 +4,16 @@
     "source": "Apartment Association of Metro Denver, Vacancy & Rent Report (researched by Apartment Insights)",
     "source_url": "https://assets.noviams.com/novi-file-uploads/aamd/VR/VR_Q2_2026_SUMMARY.pdf",
     "source_landing_url": "https://www.aamdhq.org/",
-    "report_url_pattern": "https://assets.noviams.com/novi-file-uploads/aamd/VR/VR_Q{q}_{yyyy}_SUMMARY.pdf",
+    "public_summary_url_pattern": "https://assets.noviams.com/novi-file-uploads/aamd/VR/VR_Q{q}_{yyyy}_SUMMARY.pdf",
+    "member_report_url_pattern": "https://www.aamdhq.org/file/secure/vr{q}q{yyyy}final.pdf",
+    "report_page": "https://www.aamdhq.org/vacancy-and-rent",
+    "access_note": "From the 2026 Q3 report AAMD posts the PDF for members only (aamdhq.org/vacancy-and-rent, \"Download the 3rd Quarter 2026\", read 28 Dec 2026); the public summary URL for 2026 Q3 returns 404 (checked 29 Dec 2026). This file stays at 2026 Q2 until someone with an AAMD login saves the Q3 PDF.",
     "geography": "Denver metro (Adams, Arapahoe, Boulder/Broomfield, Denver, Douglas, Jefferson)",
     "vintage": "2026-Q2",
     "as_of": "2026-06-30",
     "last_verified": "2026-10-10",
     "next_expected_update": "2026-Q3",
-    "capture": "By hand from the executive summary PDF. The monthly market-rents workflow checks report_url_pattern for the next quarter and opens an issue (label aamd-vacancy) when it is published.",
+    "capture": "By hand from the executive summary PDF. The monthly market-rents workflow opens an issue (label aamd-vacancy) once the next quarter is due, 60 days after it ends, or sooner if the public summary URL answers.",
     "methodology": "Stabilized vacancy excludes communities still in lease-up; overall vacancy includes them. Average rent is gross rent and does not account for concessions (AAMD's own note). Concessions are AAMD's reported average monthly concession per unit and its share of gross rent; the effective-rent change is Apartment Insights data quoted in the same report."
   },
   "metro": {
