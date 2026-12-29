@@ -13,7 +13,8 @@
    "new": "something new from a source",
    "change": "a status or rule changed",
    "recheck": "a recheck; nothing new unless the text says so"
-  }
+  },
+  "depends_on_methods": "Methods sections (their ids on methods.html) a record's text relies on. When one of them changes (its reviewed date in scripts/paper/methods-spec-sources.json, or a method retired in scripts/audit/nothing-lost/retired-methods.json) after the record's last_verified, the record falls due 7 days later (scripts/audit/method-drift/check.mjs)."
  },
  "entries": [
   {
@@ -1033,6 +1034,9 @@
    "last_verified": "2026-12-28",
    "review_by": "2027-01-04",
    "cadence": "monthly",
+   "depends_on_methods": [
+    "m-need-demand"
+   ],
    "source_url": "https://drive.google.com/uc?export=download&id=1T9pIRab6usCUyPfg7C3n-D9YSDTD3IS4",
    "journal": [
     {
@@ -1626,6 +1630,10 @@
    "last_verified": "2026-12-28",
    "review_by": "2027-03-28",
    "cadence": "quarterly",
+   "depends_on_methods": [
+    "m-need-demand",
+    "m-retired"
+   ],
    "source_url": "https://www.huduser.gov/portal/datasets/cp.html",
    "journal": [
     {
@@ -1677,6 +1685,10 @@
    "last_verified": "2026-12-28",
    "review_by": "2027-03-28",
    "cadence": "quarterly",
+   "depends_on_methods": [
+    "m-need-demand",
+    "m-retired"
+   ],
    "source_url": "https://www.chfainfo.com/getContentAsset/fc0028b4-7a54-457d-9a68-050da03ffb89/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-2028-QAP.pdf?language=en-US",
    "journal": [
     {
@@ -1731,6 +1743,10 @@
    "last_verified": "2026-12-28",
    "review_by": "2027-03-28",
    "cadence": "quarterly",
+   "depends_on_methods": [
+    "m-need-demand",
+    "m-retired"
+   ],
    "source_url": "https://www.census.gov/programs-surveys/acs",
    "journal": [
     {
