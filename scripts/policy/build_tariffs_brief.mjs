@@ -37,7 +37,8 @@ export function priceChanges(data) {
   const { baseline, year_ago: yearAgo, latest } = data.meta.months;
   return data.prices
     .map((p) => ({ ...p, year: change(p.index[yearAgo], p.index[latest]), since: change(p.index[baseline], p.index[latest]) }))
-    .sort((a, b) => b.year - a.year);
+    // Ranked on the unrounded change, so two materials that round to the same figure keep their true order.
+    .sort((a, b) => b.index[latest] / b.index[yearAgo] - a.index[latest] / a.index[yearAgo]);
 }
 
 export function tariffRows(data) {
@@ -69,7 +70,10 @@ export function jobsResult(data, id) {
 export function permitsResult(data) {
   const u = data.colorado_permits.units;
   const pct = Math.abs(change(u['2025'], u['2026'])).toFixed(1);
-  return `${u['2026'].toLocaleString('en-US')} from January through September 2026, ${u['2026'] < u['2025'] ? 'down' : 'up'} ${pct}% from ${u['2025'].toLocaleString('en-US')} in the same months of 2025.`;
+  // The months stored ("01-11") name the period, so the sentence moves with each refresh.
+  const end = new Date(Date.UTC(2026, Number(String(data.colorado_permits.months).split('-')[1]) - 1, 1)).toLocaleString('en-US', { month: 'long', timeZone: 'UTC' });
+  if (data.colorado_permits.monthly['2026'].length !== Number(String(data.colorado_permits.months).split('-')[1])) throw new Error(`${DATA}: colorado_permits.months does not match the months stored`);
+  return `${u['2026'].toLocaleString('en-US')} from January through ${end} 2026, ${u['2026'] < u['2025'] ? 'down' : 'up'} ${pct}% from ${u['2025'].toLocaleString('en-US')} in the same months of 2025.`;
 }
 
 export function productionRows(data) {
