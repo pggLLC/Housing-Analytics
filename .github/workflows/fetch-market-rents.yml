@@ -168,7 +168,7 @@ jobs:
                 where,
                 '',
                 '`data/market/aamd-denver-vacancy.json` still holds ' + meta.vintage + '. Update from the PDF\'s first two pages:',
-                '- `meta.vintage`, `meta.as_of` (quarter end), `meta.source_url`, `meta.last_verified`, `meta.next_expected_update`',
+                '- `meta.vintage`, `meta.as_of` (quarter end), `meta.source_url`, `meta.last_verified`, `meta.next_expected_update`; drop `meta.vintage_note` ("latest public") once the newest quarter is in',
                 '- `metro`: stabilized vacancy this quarter, last quarter and a year ago; overall vacancy; average rent; total units',
                 '- `counties`: the County Overview table',
                 '',
