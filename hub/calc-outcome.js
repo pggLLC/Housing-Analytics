@@ -1,5 +1,5 @@
 // The housing outcome in four parts, on Financials (paul, 14 Nov 2026: "four parts", "make sure it makes sense").
-// It replaces the old Deal Calculator's Housing Outcome Score with four separate checks, each on its own data and
+// It replaces the old Deal calculator's Housing Outcome Score with four separate checks, each on its own data and
 // source, never added up: no grade, no single number (lab rule: no universal score).
 //   Need:      this deal's homes at or below 30%, 50% and 60% AMI beside the households at those levels with no
 //              home they can afford, from the county or town record (data/co_ami_gap_by_county.json,

@@ -1299,7 +1299,7 @@ th[aria-sort="descending"] > button.th-sort::after { content: "\2193"; color: va
 .need-map path.is-picked { stroke: var(--ink); stroke-width: 3; }
 .need-swatch.cn-none { box-shadow: inset 0 0 0 1px var(--line-strong); }
 
-/* Deal Calculator context panels below Financials (deal-extras.js) */
+/* Deal calculator context panels below Financials (deal-extras.js) */
 .swing-list { display: grid; gap: .9rem; margin: .75rem 0; }
 .swing-row { display: grid; gap: .25rem; }
 .swing-label, .swing-values { margin: 0; }
@@ -1310,7 +1310,7 @@ th[aria-sort="descending"] > button.th-sort::after { content: "\2193"; color: va
 .program-card h3 { font-size: 1rem; margin: 0 0 .35rem; }
 .program-card p { margin: .3rem 0 0; }
 
-/* Deal Calculator quick estimate (deal-quick.js): seven income-limit boxes in a row, four results as cards. */
+/* Deal calculator quick estimate (deal-quick.js): seven income-limit boxes in a row, four results as cards. */
 .quick .tier-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); gap: .5rem; }
 .quick .tier-grid .field input { text-align: right; }
 .quick .field-grid { align-items: start; }

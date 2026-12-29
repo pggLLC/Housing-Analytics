@@ -207,7 +207,7 @@
   function mixSpreadWords(mix) { var l = mixLevels(mix); return l.length > 1 ? l[0] + '–' + l[l.length - 1] + '% AMI' : l[0] + '% AMI'; }
   function mixForm(mix, start) {
     return MIX_TIERS.map(function (t) { return '<label>Homes at ' + t + '% AMI <input name="m' + t + '" type="number" min="0" max="1000" step="1" value="' + (mix[t] || 0) + '"></label>'; }).join('') +
-      '<p class="note mk-mix-note">' + num(MIX_TIERS.reduce(function (n, t) { return n + (mix[t] || 0); }, 0)) + ' homes in all.' + (start ? ' Starting spread, not yours: an even split over 30, 40, 50 and 60% AMI, as the Deal calculator starts.' : '') + '</p>';
+      '<p class="note mk-mix-note">' + num(MIX_TIERS.reduce(function (n, t) { return n + (mix[t] || 0); }, 0)) + ' homes in all.' + (start ? ' Starting spread, not yours: an even split over 30, 40, 50 and 60% AMI, as the deal calculator starts.' : '') + '</p>';
   }
   function capturePart(s, units, tier, noForm, mix, start) {
     var E = global.PMAMarketScoring, V = global.LabViz;

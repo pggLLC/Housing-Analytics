@@ -97,6 +97,12 @@ async function renderHomeWith(files, query) {
 // Fruita. The shell picks the view by the first part of the route (hub/shell.js parseHash) and titles the tab
 // with the view's own <h1>.
 async function renderRoute(raw) {
+  // A card that opens a full public page, not a hub view (Home step 4 opens deal-calculator.html, paul 28 Dec 2026,
+  // "Rename the calculators"): the page's own headings are in its file, so they are read from it.
+  const file = pageOf(String(raw)).replace(/^\/+/, '');
+  if (!/^#/.test(String(raw)) && /\.html$/.test(file) && !/-hub\.html$/.test(file) && file !== 'index.html' && fs.existsSync(at(file))) {
+    return fs.readFileSync(at(file), 'utf8').replace(/<script\b[\s\S]*?<\/script>/gi, '');
+  }
   // The hub page the link opens (hub/lab-config.js points it); a route Home draws, or one with no hub page, stays on Home.
   const target = pageOf(portConfig().href(String(raw)) || '');
   const page = /^[a-z-]+-hub\.html$/.test(target) && fs.existsSync(at(target)) ? target : 'index.html';
@@ -173,6 +179,8 @@ const PLACES_REBUILDS = [[/^#\/places\/?$/, 'select-jurisdiction.html'], [/^#\/p
   [/^#\/places\/scenario/, 'hna-scenario-builder.html'], [/^#\/places\/ranking/, 'hna-comparative-analysis.html']];
 function rebuilds(route) {
   const r = String(route || '').replace(/\?.*$/, '');
+  // A link to a full public page (Home step 4 opens deal-calculator.html) is that page.
+  if (/^[a-z0-9-]+\.html$/.test(r.replace(/^\/+/, '')) && !/-hub\.html$/.test(r)) return r.replace(/^\/+/, '');
   const hit = PLACES_REBUILDS.find((x) => x[0].test(r));
   return hit ? hit[1] : (portConfig().FORWARD[r] || null);
 }

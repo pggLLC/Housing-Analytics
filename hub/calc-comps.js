@@ -1,4 +1,4 @@
-// Calculator move, piece E, part 2: the live Deal Calculator's "CHFA portfolio comparables" on Financials.
+// Calculator move, piece E, part 2: the live Deal calculator's "CHFA portfolio comparables" on Financials.
 // The five tax credit projects most like this deal in Colorado's affordable property list
 // (data/affordable-housing/properties.json), ranked by the live page's own similarity points: county 40 (8 for another
 // Colorado county), size up to 25, credit type 15, project type 10, award recency 10. The scoring below is
@@ -90,7 +90,7 @@
       var list = comparables(state.data.properties, ctx), meta = state.data.metadata || {};
       var src = '<p class="metric-source">Source: Colorado affordable property list, ' + esc(state.data.properties.length.toLocaleString('en-US')) + ' records merged from <a href="https://www.chfainfo.com/rental-housing/housing-credit/">CHFA Housing Tax Credit properties ↗</a>, HUD Multifamily and CHFA preservation lists' +
         (meta.generated || meta.generatedAt || meta.built ? ', built ' + esc(String(meta.generated || meta.generatedAt || meta.built).slice(0, 10)) : '') + '. Equity prices, loans and coverage are not public, so these match on what is published only.</p>';
-      body = '<p class="note">Ranked by the full Deal Calculator’s similarity points: same county 40 (another Colorado county 8), size up to 25, same credit type 15, project type 10, award since 2020 10 (2015 to 2019 5, 2010 to 2014 2), out of 100, shown in the Similarity column. ' +
+      body = '<p class="note">Ranked by the full deal calculator’s similarity points: same county 40 (another Colorado county 8), size up to 25, same credit type 15, project type 10, award since 2020 10 (2015 to 2019 5, 2010 to 2014 2), out of 100, shown in the Similarity column. ' +
         'This deal: ' + esc(String(ctx.proposedUnits)) + ' homes, ' + esc(ctx.proposedCredit) + ' credits, new construction. Similarity ranks the list; it says nothing about how well a project did.</p>' +
         (list.length ? '<div class="table-scroll" role="region" aria-label="CHFA portfolio comparables" tabindex="0"><table data-role="comps"><thead><tr><th scope="col">Project and city</th><th scope="col" class="num">Award year</th><th scope="col" class="num">Homes</th><th scope="col">Credit</th><th scope="col" class="num">Similarity</th></tr></thead><tbody>' +
           list.map(function (x) {

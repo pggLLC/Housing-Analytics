@@ -1,4 +1,4 @@
-// The Deal Calculator's Colorado Division of Housing (DOH) views on the Financials page (calculator move, piece C,
+// The Deal calculator's Colorado Division of Housing (DOH) views on the Financials page (calculator move, piece C,
 // 14 Nov 2026): where each soft source counts in DOH's layout, what it pays for, its status and whether it is a
 // state request; the first mortgage's DOH loan type and the maximum loan by value; DOH's Permanent Financing
 // Sources table, its Sources and uses by activity table and its 15-year operating pro forma; and the Export CSV of
