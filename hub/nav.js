@@ -56,7 +56,7 @@
         { label: 'For-sale deal calculator', path: 'for-sale-calculator.html', desc: 'What buyers can pay, cost per home, and the gap.', also: [
           { label: 'Quick for-sale estimate', lab: '#/sale-deal', desc: 'A first look at the gap per home, with a link to the full calculator.' }] }] },
       { title: 'Find a site', about: 'Where to build: towns, land and workers.', items: [
-        { label: 'Opportunities', lab: '#/opportunities', desc: 'Every site-finding tool and record set on one page.' },
+        { label: 'Find a site', lab: '#/opportunities', desc: 'Compare places, then the record sets and every site-finding tool, on one page.' },
         // The free finder first; the members' scored finder is its Ranked view (UX review, paul 6 Dec 2026).
         { label: 'Opportunity finder', lab: '#/finder', desc: 'Every town on the facts for 4% and 9% deals. Free.', also: [
           { members: true, label: 'Ranked view', path: 'lihtc-opportunity-finder.html', desc: 'One weighted score per town, with weights you set.' }] },
