@@ -297,6 +297,13 @@ jobs:
         if: steps.fetch_dda.outputs.written == 'true'
         run: node scripts/normalize-dda.js
 
+      - name: Keep a copy of each overlay named for its designation year
+        # The quick estimate reads the list for a deal's credit year
+        # (data/qct-colorado-<year>.json, data/dda-colorado-<year>.json), so a
+        # January switch to the new year's lists keeps last year's for the deals
+        # that use it. Writes only a changed copy and never removes one.
+        run: node scripts/hud/keep-year-copies.js
+
       - name: Build Colorado county boundaries
         run: python scripts/boundaries/build_counties_co.py
 
@@ -343,7 +350,7 @@ jobs:
         run: |
           node scripts/sync-hud-vintage-labels.mjs
           LABEL_FILES=$(node --input-type=module -e "import('./scripts/sync-hud-vintage-labels.mjs').then(m => console.log([...new Set(m.RULES.flatMap(r => r.files))].join(' ')))")
-          scripts/commit-with-derived-chain.sh "chore: update HUD QCT/DDA overlay cache and county boundaries [$(date -u '+%Y-%m-%d')]" -- data/qct-colorado.json data/dda-colorado.json data/co-county-boundaries.json data/boundaries/counties_co.geojson $LABEL_FILES
+          scripts/commit-with-derived-chain.sh "chore: update HUD QCT/DDA overlay cache and county boundaries [$(date -u '+%Y-%m-%d')]" -- data/qct-colorado.json data/dda-colorado.json $(ls data/qct-colorado-20[0-9][0-9].json data/dda-colorado-20[0-9][0-9].json) data/co-county-boundaries.json data/boundaries/counties_co.geojson $LABEL_FILES
 
       - name: Dispatch Pages deploy for this run's commit
         # A workflow-token push does not trigger deploy.yml (#1875).

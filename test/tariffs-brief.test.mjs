@@ -110,8 +110,8 @@ test('the price changes, recomputed here from the stored index values', () => {
       prev = year;
     }
   }
-  // Steel mill products, by hand: 399.645 / 300.665 = 1.3292, so +32.9%.
-  assert.equal((section('up').table.rows.find((r) => r[0] === 'Steel mill products')[1].match(FIG) || [])[0], '+32.9%');
+  // Steel mill products, by hand: 404.979 / 291.556 = 1.3890, so +38.9% (November 2025 to November 2026).
+  assert.equal((section('up').table.rows.find((r) => r[0] === 'Steel mill products')[1].match(FIG) || [])[0], '+38.9%');
   // A material in the "held flat" table moved less than 3% in the year; one in the "rose" table moved more.
   for (const p of D.prices) {
     const year = Math.abs(p.index[latest] / p.index[yearAgo] - 1) * 100;

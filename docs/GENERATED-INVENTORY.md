@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-29T04:19:12.970Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-29T05:38:40.459Z. Do not edit by hand.
 
 ---
 
@@ -99,7 +99,7 @@
 
 ## Data Files (`data/**/*.json`)
 
-1993 JSON files found.
+1997 JSON files found.
 
 | File | Size | Valid JSON | Notes |
 |------|------|-----------|-------|
@@ -128,7 +128,7 @@
 | `data/alerts/outlet-register.json` | 31.0 KB | ✅ | — |
 | `data/alerts/outlet-review.json` | 45.5 KB | ✅ | — |
 | `data/alerts/owner-news.json` | 324 B | ✅ | — |
-| `data/allocations.json` | 15.6 KB | ✅ | — |
+| `data/allocations.json` | 16.3 KB | ✅ | — |
 | `data/audit/chfa-qap-watch.json` | 3.41 MB | ✅ | — |
 | `data/audit/funding-watch.json` | 717.3 KB | ✅ | — |
 | `data/audit/quarantine-candidates.json` | 483 B | ✅ | — |
@@ -169,6 +169,8 @@
 | `data/core/neighborhood-context.json` | 70.1 KB | ✅ | — |
 | `data/coverage-report.json` | 12.8 KB | ✅ | — |
 | `data/cra/co-bank-branches.json` | 223.3 KB | ✅ | — |
+| `data/dda-colorado-2026.json` | 692.7 KB | ✅ | 44 features |
+| `data/dda-colorado-2027.json` | 700.1 KB | ✅ | 42 features |
 | `data/dda-colorado.json` | 692.7 KB | ✅ | 44 features |
 | `data/deadlines.json` | 4.5 KB | ✅ | — |
 | `data/deals/1001-lincoln-street-denver.json` | 20.2 KB | ✅ | — |
@@ -422,7 +424,7 @@
 | `data/hna/dola_sya/08125.json` | 1.7 KB | ✅ | — |
 | `data/hna/estimate-2026-tracts.json` | 52.1 KB | ✅ | — |
 | `data/hna/estimate-2026.json` | 1.32 MB | ✅ | — |
-| `data/hna/forecast-error.json` | 2.6 KB | ✅ | — |
+| `data/hna/forecast-error.json` | 4.6 KB | ✅ | — |
 | `data/hna/geo-config.json` | 63.9 KB | ✅ | — |
 | `data/hna/geography-registry.json` | 120.4 KB | ✅ | — |
 | `data/hna/hna-views.json` | 14.0 KB | ✅ | — |
@@ -2064,7 +2066,7 @@
 | `data/policy/soft-funding-status.json` | 47.1 KB | ✅ | — |
 | `data/policy/state-housing-laws.json` | 196.8 KB | ✅ | — |
 | `data/policy/stewardship-providers.json` | 1.8 KB | ✅ | — |
-| `data/policy/tariffs-construction-costs.json` | 32.3 KB | ✅ | — |
+| `data/policy/tariffs-construction-costs.json` | 32.5 KB | ✅ | — |
 | `data/policy/tariffs-cost-note.json` | 2.0 KB | ✅ | — |
 | `data/policy/tax-credit-legislation.json` | 41.5 KB | ✅ | — |
 | `data/policy/tax-exemption-routes.json` | 20.8 KB | ✅ | — |
@@ -2074,7 +2076,7 @@
 | `data/policy/vacancy-tax.json` | 45.8 KB | ✅ | — |
 | `data/policy/where-to-build-context.json` | 34.0 KB | ✅ | — |
 | `data/policy_briefs.json` | 1.02 MB | ✅ | — |
-| `data/policy_briefs_curated.json` | 458.1 KB | ✅ | — |
+| `data/policy_briefs_curated.json` | 458.8 KB | ✅ | — |
 | `data/polymarket-curated.json` | 6.1 KB | ✅ | — |
 | `data/polymarket-data.json` | 18.7 KB | ✅ | — |
 | `data/polymarket-history.json` | 307.0 KB | ✅ | — |
@@ -2083,6 +2085,8 @@
 | `data/provenance/hna-scenario-builder.json` | 4.4 KB | ✅ | — |
 | `data/provenance/housing-needs-assessment.json` | 5.8 KB | ✅ | — |
 | `data/provenance/market-analysis.json` | 2.3 KB | ✅ | — |
+| `data/qct-colorado-2026.json` | 436.2 KB | ✅ | 224 features |
+| `data/qct-colorado-2027.json` | 391.9 KB | ✅ | 217 features |
 | `data/qct-colorado.json` | 436.2 KB | ✅ | 224 features |
 | `data/reports/a11y-baseline.json` | 15.4 KB | ✅ | — |
 | `data/reports/data-source-health.json` | 7.6 KB | ✅ | — |
@@ -2101,7 +2105,7 @@
 
 ## Test Files
 
-847 test files found.
+849 test files found.
 
 | File | Size |
 |------|------|
@@ -2121,6 +2125,7 @@
 | `test/affordable-housing-preservation-risk.test.js` | 8.4 KB |
 | `test/agency-funding.test.mjs` | 19.1 KB |
 | `test/ahcia-status.test.mjs` | 7.0 KB |
+| `test/allocations-next-year.test.mjs` | 1.1 KB |
 | `test/ami-gap-contract.test.js` | 14.7 KB |
 | `test/ami-gap-evidence-language.test.js` | 4.8 KB |
 | `test/ami-gap-sign-convention.test.js` | 4.9 KB |
@@ -2181,7 +2186,7 @@
 | `test/chfa-rent-limits.test.js` | 11.4 KB |
 | `test/chfa-round-two-brief.test.mjs` | 7.4 KB |
 | `test/chrome-working-place.test.mjs` | 5.3 KB |
-| `test/ci-suite.txt` | 14.8 KB |
+| `test/ci-suite.txt` | 14.9 KB |
 | `test/ci-tools-are-declared.test.mjs` | 9.3 KB |
 | `test/ci-verifies-bot-commits.test.js` | 5.8 KB |
 | `test/co-construction-labor-cost.test.js` | 16.2 KB |
@@ -2522,6 +2527,7 @@
 | `test/hud-s8-contracts.test.js` | 5.0 KB |
 | `test/hud-subsidized-history.test.mjs` | 2.1 KB |
 | `test/hud-vintage-labels-sync.test.mjs` | 7.1 KB |
+| `test/hud-year-copies.test.mjs` | 2.3 KB |
 | `test/hud-zip-tract-crosswalk.test.js` | 3.2 KB |
 | `test/incommuter-where-they-live.test.mjs` | 3.7 KB |
 | `test/input-provenance.test.js` | 6.6 KB |
@@ -2973,7 +2979,7 @@
 | `.github/workflows/build-acs-reliability.yml` | 3.5 KB |
 | `.github/workflows/build-hna-data.yml` | 39.9 KB |
 | `.github/workflows/build-rent-burden-crosscheck.yml` | 3.7 KB |
-| `.github/workflows/cache-hud-gis-data.yml` | 16.5 KB |
+| `.github/workflows/cache-hud-gis-data.yml` | 17.0 KB |
 | `.github/workflows/car-data-update.yml` | 5.5 KB |
 | `.github/workflows/chart-audit.yml` | 2.9 KB |
 | `.github/workflows/chfa-qap-watch.yml` | 27.0 KB |
