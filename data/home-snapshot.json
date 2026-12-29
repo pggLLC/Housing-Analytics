@@ -1,13 +1,13 @@
 {
-  "generated": "2026-12-29T09:05:01.777Z",
+  "generated": "2026-12-29T09:16:39.632Z",
   "values": {
     "renter_cost_burden_pct": 52.9,
     "lihtc_property_count": 926,
     "average_lihtc_units_per_year": 3735,
     "average_lihtc_new_construction_units_per_year": 2935,
     "average_lihtc_preservation_units_per_year": 800,
-    "annual_le60_renter_household_growth": 3556,
-    "lihtc_new_construction_coverage_of_le60_renter_growth": 0.825
+    "annual_le60_renter_household_growth": 3553,
+    "lihtc_new_construction_coverage_of_le60_renter_growth": 0.826
   },
   "deficit_growth_basis": {
     "dola_household_growth_per_year": 22978,
@@ -15,10 +15,10 @@
       2024,
       2044
     ],
-    "le60_households_renter": 367438,
+    "le60_households_renter": 367082,
     "le60_source": "HUD CHAS 2019-2023",
     "total_households_acs": 2374218,
-    "le60_renter_share_of_all_households": 0.1548,
+    "le60_renter_share_of_all_households": 0.1546,
     "tenure": "renter",
     "assumption": "new households are assumed to carry the current CHAS income and tenure mix; DOLA projects households by age, not income",
     "all_tenure_comparison": {
@@ -36,7 +36,7 @@
   },
   "source_vintages": {
     "data/hna/ranking-index.json": {
-      "updated": "2026-12-29T09:00:40Z",
+      "updated": "2026-12-29T09:11:58Z",
       "source": "metadata.generatedAt"
     },
     "data/market/acs_tract_metrics_co.json": {

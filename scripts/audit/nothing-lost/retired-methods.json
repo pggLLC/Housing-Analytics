@@ -67,7 +67,7 @@
       "what": "Counting renter households and priced rental homes at or below each AMI band from ACS 2020-2024 (B25118, B25063) against HUD's FY2026 four-person income limit for every household.",
       "status": "retired",
       "retired": "2026-12-29",
-      "pr": "HA (this PR)",
+      "pr": "HA #3552",
       "why": "Statistical test 29 Dec 2026 against HUD CHAS 2019-2023, HUD's own tabulation of the same survey that matches each household to the limit for its size: the four-person count found more renter households at or below 30% AMI in 58 of 64 counties (median 1.42 times; 1.30 at 50%, 1.23 at 80%). Moving only the households to CHAS would have read as a surplus where HUD's affordable-and-available count is short (Pitkin at or below 30%: 169 to spare against 330 short), so both sides moved.",
       "analysis": "scripts/hna/apply_chas_renter_demand.py; drift review 27 Dec 2026 and why-doc 29 Dec 2026 item 5 (project records).",
       "replaced_by": "Tiers 30 to 80: HUD CHAS 2019-2023 renter households and rental homes (rented or vacant for rent) by HAMFI, both sides; 40, 60 and 70 split CHAS groups by the geography's ACS shape; homes not split by rent count as housing someone at every tier. Tier 100 stays on ACS. The ACS counts stay as households_le_ami_pct_acs and units_priced_affordable_le_ami_pct_acs.",

@@ -239,7 +239,12 @@
         {
           "file": "scripts/hna/apply_chas_renter_demand.py",
           "function": "apply",
-          "sha": "1188d08016584942"
+          "sha": "ff4f4a669c24273c"
+        },
+        {
+          "file": "scripts/hna/apply_chas_renter_demand.py",
+          "function": "finish",
+          "sha": "1c594bc572606722"
         },
         {
           "file": "scripts/hna/build_place_chas.py",

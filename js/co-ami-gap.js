@@ -55,8 +55,8 @@
 
   // Methodology tooltip definitions
   const TOOLTIPS = {
-    households: "Renter households whose income falls at or below the specified % of Area Median Income (AMI) for their own household size (HUD CHAS 2019–2023; the 100% band uses ACS B25118 at the four-person limit).",
-    units: "Rental homes, rented or vacant for rent, with gross rent at or below 30% of income at each AMI band (HUD CHAS 2019–2023; the 100% band uses ACS B25063). Not necessarily available: a higher-income household may live there.",
+    households: "Renter households whose income falls at or below the specified % of Area Median Income (AMI) for their own household size (HUD CHAS 2019–2023; the step from 80% to 100% uses ACS B25118 at the four-person limit).",
+    units: "Rental homes, rented or vacant for rent, with gross rent at or below 30% of income at each AMI band (HUD CHAS 2019–2023; the step from 80% to 100% uses ACS B25063). Not necessarily available: a higher-income household may live there.",
     gap: "Difference: affordable units minus eligible households. Negative = shortage; positive = apparent surplus.",
     coverage: "Ratio of affordable units to eligible households at this AMI band.",
     affordableRent: "Maximum gross rent (including utilities) considered affordable at 30% of income for a household at the specified AMI level.",
@@ -105,7 +105,7 @@
     const parts = [];
     if (meta.hud_income_limits_year) parts.push(`HUD Income Limits: ${meta.hud_income_limits_year}`);
     if (meta.demand_source === "chas_renter_by_hamfi") parts.push(`HUD CHAS: ${meta.chas_vintage || "2019–2023"} (30–80% AMI)`);
-    if (meta.acs_year) parts.push(`ACS: ${meta.acs_year} (5-year${meta.demand_source === "chas_renter_by_hamfi" ? ", 100% AMI" : ""})`);
+    if (meta.acs_year) parts.push(`ACS: ${meta.acs_year} (5-year${meta.demand_source === "chas_renter_by_hamfi" ? ", 80–100% AMI step" : ""})`);
     if (meta.generated_at) parts.push(`Updated: ${meta.generated_at}`);
     el.textContent = parts.join(" • ");
   }

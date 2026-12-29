@@ -8704,7 +8704,7 @@
           ? 'HUD ' + ilMeta.hud_income_limits_year + ' income limits'
           : 'HUD income limits (year unavailable)';
         // Since 29 Dec 2026 tiers 30-80 come from HUD CHAS on both sides
-        // (scripts/hna/apply_chas_renter_demand.py); 100 stays on ACS.
+        // (scripts/hna/apply_chas_renter_demand.py); 100 adds the ACS step from 80.
         const gapIsChas = ilMeta.demand_source === 'chas_renter_by_hamfi';
         confEl.textContent = acsIsPlace ? (gapIsChas ? 'HUD CHAS (place)' : 'ACS-derived (place)')
                             : placeFellBackToCounty ? 'County (no place data)'

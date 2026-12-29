@@ -2979,7 +2979,7 @@ Read the latest release: <a href="https://www.nahb.org/news-and-economics/housin
             note.style.cssText = 'font-size:.8125rem;color:var(--muted,rgba(255,255,255,.6));margin:.4rem 0 0;line-height:1.45;';
             note.innerHTML =
               (d.meta && d.meta.demand_source === 'chas_renter_by_hamfi'
-                ? 'Source: HUD CHAS ' + (d.meta.chas_vintage || '2019–2023') + ' renter households by income, each matched to the limit for its size (100% AMI: HUD ' + (d.meta.hud_income_limits_year || '(year unavailable)') + ' income limits × ACS ' + (d.meta.acs_year || '(year unavailable)') + ') '
+                ? 'Source: HUD CHAS ' + (d.meta.chas_vintage || '2019–2023') + ' renter households by income, each matched to the limit for its size (80–100% AMI step: HUD ' + (d.meta.hud_income_limits_year || '(year unavailable)') + ' income limits × ACS ' + (d.meta.acs_year || '(year unavailable)') + ') '
                 : 'Source: HUD ' + ((d.meta && d.meta.hud_income_limits_year) || '(year unavailable)') + ' income limits × ACS ' +
               ((d.meta && d.meta.acs_year) || '(year unavailable)') + ' 5-year household distribution ') +
               '(<code>data/co_ami_gap_by_county.json</code>, statewide aggregate). ' +
