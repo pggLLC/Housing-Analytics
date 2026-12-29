@@ -1,32 +1,3 @@
-  function applyKindTitle(want) {
-    if (document.documentElement.getAttribute('data-dc-lock') === 'ownership') return;
-    var mid = false;
-    if (want) mid = want === 'middle-income-rental';
-    else {
-      try { mid = new URLSearchParams(window.location.search).get('kind') === 'mid'; } catch (e) { /* no URL API */ }
-      if (!mid) { try { mid = window.localStorage.getItem('coho:guided-product') === 'middle-income-rental'; } catch (e) { /* storage off */ } }
-    }
-    // A tap on the step bar's Tax credit choice drops ?kind=mid, so a reload keeps the visitor's choice.
-    if (want && !mid) {
-      try {
-        var q = new URLSearchParams(window.location.search);
-        if (q.get('kind') === 'mid') { q.delete('kind'); var qs = q.toString(); window.history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : '') + window.location.hash); }
-      } catch (e) { /* old browser */ }
-    }
-    if (!mid && !want) return;
-    var name = mid ? 'Middle-income deal calculator' : 'Tax credit deal calculator';
-    var h = document.getElementById('dcRentalTitle');
-    if (h) h.textContent = name;
-    document.title = name + ' | COHO Analytics';
-    // Middle income opens its credit section; going back to tax credit leaves it as the visitor has it.
-    var wrap = document.getElementById('dc-mihtc-wrap');
-    if (wrap && mid) wrap.open = true;
-  }
-  // The step bar's Tax credit | Middle income | For sale choice (hub/step-bar.js pickTenure) says which kind is now picked.
-  window.addEventListener('coho:product', function (ev) {
-    var want = ev && ev.detail;
-    if (want === 'lihtc-rental' || want === 'middle-income-rental') applyKindTitle(want);
-  });
 (function () {
   'use strict';
   // The settings a link carries. A share link puts the deal in the fragment,
@@ -7621,19 +7592,37 @@
    * deal calculator; opened for a middle-income rental (?kind=mid from the step bar, or that choice in this browser,
    * coho:guided-product) it is the Middle-income deal calculator, with its Middle-income credit (MIHTC) section open.
    * Names and that one fold only: every input and result stays the same. */
-  function applyKindTitle() {
+  function applyKindTitle(want) {
     if (document.documentElement.getAttribute('data-dc-lock') === 'ownership') return;
     var mid = false;
-    try { mid = new URLSearchParams(window.location.search).get('kind') === 'mid'; } catch (e) { /* no URL API */ }
-    if (!mid) { try { mid = window.localStorage.getItem('coho:guided-product') === 'middle-income-rental'; } catch (e) { /* storage off */ } }
-    if (!mid) return;
-    var name = 'Middle-income deal calculator';
+    if (want) mid = want === 'middle-income-rental';
+    else {
+      try { mid = new URLSearchParams(window.location.search).get('kind') === 'mid'; } catch (e) { /* no URL API */ }
+      if (!mid) { try { mid = window.localStorage.getItem('coho:guided-product') === 'middle-income-rental'; } catch (e) { /* storage off */ } }
+    }
+    // A tap on the step bar's Tax credit choice drops ?kind=mid, so a reload keeps the visitor's choice.
+    if (want && !mid) {
+      try {
+        var q = new URLSearchParams(window.location.search);
+        if (q.get('kind') === 'mid') { q.delete('kind'); var qs = q.toString(); window.history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : '') + window.location.hash); }
+      } catch (e) { /* old browser */ }
+    }
+    if (!mid && !want) return;
     var h = document.getElementById('dcRentalTitle');
+    // The page's own heading is the tax credit name, kept from before any change.
+    if (h && !applyKindTitle.taxName) applyKindTitle.taxName = h.textContent;
+    var name = mid ? 'Middle-income deal calculator' : (applyKindTitle.taxName || 'Tax credit deal calculator');
     if (h) h.textContent = name;
     document.title = name + ' | COHO Analytics';
+    // Middle income opens its credit section; going back to tax credit leaves it as the visitor has it.
     var wrap = document.getElementById('dc-mihtc-wrap');
-    if (wrap) wrap.open = true;
+    if (wrap && mid) wrap.open = true;
   }
+  // The step bar's Tax credit | Middle income | For sale choice (hub/step-bar.js pickTenure) says which kind is now picked.
+  window.addEventListener('coho:product', function (ev) {
+    var want = ev && ev.detail;
+    if (want === 'lihtc-rental' || want === 'middle-income-rental') applyKindTitle(want);
+  });
 
   function init() {
     var mount = document.getElementById('dealCalcMount');
