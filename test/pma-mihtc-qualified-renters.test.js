@@ -86,9 +86,23 @@ test('tiers outside 80% to 140% are refused for MIHTC, not counted', () => {
 test('a tier above 120% is flagged: the file counts only to 120%', () => {
   const lim = JSON.parse(JSON.stringify(limits));
   lim['08001'].regular_tiers['140'] = { income_limits: {}, max_rents: { '2br': 4200 } };
+  lim['08001'].rural_resort = true;
   const r = S.chfaQualifiedRenters(demand, lim, tracts, [140], br, { program: 'mihtc' });
   assert.deepStrictEqual(r.assumptions.tiersCappedAt120, [140]);
   assert.deepStrictEqual(S.chfaQualifiedRenters(demand, limits, tracts, [120], br, { program: 'mihtc' }).assumptions.tiersCappedAt120, []);
+});
+
+test('a tier above 120% is refused outside rural resort counties', () => {
+  const lim = JSON.parse(JSON.stringify(limits));
+  lim['08001'].regular_tiers['140'] = { income_limits: {}, max_rents: { '2br': 4200 } };
+  const r = S.chfaQualifiedRenters(demand, lim, tracts, [140], br, { program: 'mihtc' });
+  assert.strictEqual(r.value, null);
+  assert.ok(/only in rural resort counties/.test(r.reason));
+  const real = {}; read('data/chfa-income-rent-limits-2026.json').counties.forEach((c) => { real[c.fips] = c; });
+  const d = read('data/market/chfa_renter_demand_co.json');
+  const county = (f) => Object.keys(d.tracts).filter((g) => g.startsWith(f)).map((g) => ({ geoid: g, _bufferShare: 1 }));
+  assert.strictEqual(S.chfaQualifiedRenters(d, real, county('08001'), [140], null, { program: 'mihtc' }).source, 'unavailable', 'Adams is not rural resort');
+  assert.notStrictEqual(S.chfaQualifiedRenters(d, real, county('08097'), [140], null, { program: 'mihtc' }).reason, 'middle-income credit homes above 120% of AMI are allowed only in rural resort counties', 'Pitkin is rural resort');
 });
 
 test('real data, Mesa County: middle-income renters for 100% and 120% homes are counted and bounded', () => {

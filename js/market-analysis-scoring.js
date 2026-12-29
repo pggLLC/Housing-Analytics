@@ -291,8 +291,9 @@
    *   CHFA's guide says (no one-bedroom units: no one-person households).
    *  - opts.program 'mihtc': middle-income credit homes. Households count
    *    only from 80% of AMI up (the law's floor), all-student households are
-   *    kept, and a tier above 120% is counted only to 120% and flagged
-   *    (the PUMS bins stop there).
+   *    kept, a tier above 120% is refused unless every county in the area
+   *    is a rural resort county, and such a tier is counted only to 120% and
+   *    flagged (the PUMS bins stop there).
    * @param {{rule?:string, acsIdx?:Object, sizeIdx?:Object<string,Array<number>>, program?:string}} [opts]
    * @returns {{value:number|null, byTier:Object<string,number>, byBedroom:Object<string,number>,
    *   source:string, tractsUsed:number, tractsMissing:number, reason:string|null, assumptions:Object}}
@@ -313,6 +314,15 @@
     if (!tiers.length) return empty('no AMI tier was given');
     if (mihtc && tiers.some(function (t) { return t < MIHTC_INCOME_FLOOR_PCT || t > MIHTC_MAX_PCT_RURAL_RESORT; })) {
       return empty('middle-income credit homes serve 80% to 120% of AMI (140% in rural resort counties)');
+    }
+    // Above 120% only in a rural resort county (C.R.S. 39-22-5402(9)): every
+    // county the market area touches must carry CHFA's rural_resort flag.
+    if (mihtc && tiers.some(function (t) { return t > MIHTC_MAX_PCT; }) &&
+        bufTracts.some(function (tr) {
+          var c = limitsByFips[String(tr && tr.geoid || '').slice(0, 5)];
+          return !(c && c.rural_resort);
+        })) {
+      return empty('middle-income credit homes above 120% of AMI are allowed only in rural resort counties');
     }
     var caps = { '0br': STUDIO_MAX_OCCUPANTS, '1br': 2, '2br': 3, '3br': 5 };
     // At least one person per bedroom: CHFA's example drops one-person
