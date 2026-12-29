@@ -325,7 +325,7 @@
         {
           "file": "js/market-analysis-scoring.js",
           "function": "chfaQualifiedRenters",
-          "sha": "48a933a180fdd8e7"
+          "sha": "efc27b4c3c962c12"
         },
         {
           "file": "hub/tract-capture.js",
@@ -348,7 +348,7 @@
           "sha": "b9e8b6aa3685551e"
         }
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-29"
     },
     {
       "section": "m-need-demand",
