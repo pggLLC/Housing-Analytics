@@ -54,6 +54,7 @@
       c.own = r[12] && r[12].records ? r[12].records[g] || null : null;
       var cs = r[2].counties; cs = Array.isArray(cs) ? cs : Object.keys(cs).map(function (k) { return cs[k]; });
       c.gap = cs.filter(function (x) { return x.fips === g; })[0] || null;
+      c.gapChas = !!(r[2] && r[2].meta && r[2].meta.demand_source === 'chas_renter_by_hamfi');
       c.ready = true; Shell.render();
     }).catch(function (e) { c.err = String(e && e.message || e); Shell.render(); });
     return c;
@@ -128,6 +129,8 @@
       vac: src(M.raw_rental_vacancy_rate_pct, 'Census ACS', ACS_URL), acs: src(null, 'Census ACS 2020–2024', ACS_URL),
       sdo: '<a href="' + SDO_URL + '">State Demography Office forecast, 2025</a>', hud: '<a href="' + HUD_URL + '">HUD FY2026 income limits</a>'
     };
+    // The 30% AMI price count's source (since 29 Dec 2026 HUD CHAS on both sides; before, ACS with the FY2026 limits).
+    var gapSrc = c.gapChas ? '<a href="' + CHAS_URL + '">HUD CHAS 2019–2023</a>' : S.acs + '; ' + S.hud;
 
     // COHO's complete 10-year count (paul 15 Dec 2026, "fix coho"; site/hna-dola.js tenYear): growth, today's shortage,
     // homes that wear out and tax credit rentals whose rent limits may end, each with its own renter and owner split.
@@ -214,14 +217,14 @@
     // follows, labelled price alone. Without a HUD record the Census finding stands as before.
     var PL = global.LabPlaces, sd = PL && PL.data ? PL.data().data : null, pf = sd && PL.placeFacts ? PL.placeFacts(g, sd) : null;
     var hudLead = pf && PL.shortLead ? PL.shortLead(pf, sd) : null;
-    var hudHead = hudLead ? '<strong>' + esc(hudLead.title) + '.</strong> ' + esc(hudLead.text.slice(hudLead.title.length + 2)) + ' (<a href="' + CHAS_URL + '">HUD CHAS</a>; ' + S.acs + '.) On price alone, ' : '';
+    var hudHead = hudLead ? '<strong>' + esc(hudLead.title) + '.</strong> ' + esc(hudLead.text.slice(hudLead.title.length + 2)) + ' (<a href="' + CHAS_URL + '">HUD CHAS</a>' + (c.gapChas ? '' : '; ' + S.acs) + '.) On price alone, ' : '';
     if (short30 != null && le30 != null && homes30 != null) f.push(short30 > 0
-      ? (hudHead || '<strong>The deepest shortage is for the lowest-income renters.</strong> ') + num(le30) + ' renter households earn 30% of area median income or less (about ' + money(ami * 0.3) + ' a year for a family of four). Only ' + num(homes30) + ' homes rent for what they can pay, ' + money(rent30) + ' a month or less. Even if all of them' + (noCash > 0 ? ', and the ' + num(noCash) + ' homes rented for no cash rent,' : '') + ' went to these households, at least ' + num(short30) + ' would be short (' + S.acs + '; ' + S.hud + ').'
+      ? (hudHead || '<strong>The deepest shortage is for the lowest-income renters.</strong> ') + num(le30) + ' renter households earn 30% of area median income or less (about ' + money(ami * 0.3) + ' a year for a family of four). Only ' + num(homes30) + ' homes rent for what they can pay, ' + (c.gapChas ? 'about ' : '') + money(rent30) + ' a month or less' + (c.gapChas ? ' for a family of four (HUD sizes it to each home)' : '') + '. Even if all of them' + (noCash > 0 ? ', and the ' + num(noCash) + ' homes rented for no cash rent,' : '') + ' went to these households, at least ' + num(short30) + ' would be short (' + gapSrc + ').'
       // A zero matched minimum is a lower bound, not proof of no need: show every part of the count (QA/QC 25 Nov
       // 2026, Hinsdale: "2 homes, 10 renter households" left out the 9 homes rented for no cash rent).
       : (hudHead ? hudHead + 'at 30% of area median income the count finds no minimum shortfall, which does not mean no need. ' : '<strong>At 30% of area median income, the count finds no minimum shortfall, which does not mean no need.</strong> ') + num(le30) + ' renter households earn 30% of area median income or less. ' + num(homes30) + ' homes rent for what they can pay, ' + money(rent30) + ' a month or less' +
         (noCash > 0 ? ', and ' + num(noCash) + ' more are rented for no cash rent: ' + num(homes30 + noCash) + ' homes in all' : '') +
-        '. That makes the shortfall at least zero, a lower bound: those homes may be rented by higher earners or not open to these households, so it does not show that every household can get a home it can afford (' + S.acs + '; ' + S.hud + ').');
+        '. That makes the shortfall at least zero, a lower bound: those homes may be rented by higher earners or not open to these households, so it does not show that every household can get a home it can afford (' + gapSrc + ').');
     f.push('<strong>' + pct(rb) + ' of renter households pay 30% or more of income on rent and utilities.</strong> For owner households it is ' + pct(ob) + ' (renters: ' + S.rent + '; owners: ' + S.own + ').');
     if (val && inc) f.push('<strong>The typical home is worth ' + money(val) + ', ' + (val / inc).toFixed(1) + ' times the typical household’s income of ' + money(inc) + '.</strong> (' + S.value + ').');
     if (stock100 != null) f.push('<strong>' + pct(stock100, 0) + ' of owner-occupied homes are worth what a household at area median income can buy.</strong> The rest are out of reach without more income or savings (' + S.stock + '; ' + S.hud + ').');

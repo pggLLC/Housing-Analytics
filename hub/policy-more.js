@@ -8,6 +8,12 @@
 //   rebuilt page where there is one.
 (function (global) {
   'use strict';
+  // AAMD's quarter as "Q2 2026", with the file's vintage_note ("latest public", paul 29 Dec 2026) while AAMD
+  // posts newer quarters for members only (data/market/aamd-denver-vacancy.json meta).
+  function aamdQuarter(meta) {
+    var q = String(meta && meta.vintage || '').replace(/^(\d{4})-(Q\d)$/, '$2 $1');
+    return q && meta.vintage_note ? q + ', ' + meta.vintage_note : q;
+  }
   // The first n sentences of a summary. A period after a single capital (U.S., D.C., an initial) or a common
   // title (Rep., Sen., St.) does not end a sentence: "Democrats are projected to win control of both the U.S."
   // was the whole takeaway of the midterms brief (clarity check 25 Nov 2026).
@@ -634,7 +640,7 @@
       (bm.next_expected_update ? '. Next update expected ' + esc(bm.next_expected_update) : '') + '. Colorado and regional prices: <a href="#/equity-pricing">Tax credit equity markets</a>.</p></div>';
     // Risk indicators: unemployment and vacancy bars run 0 to 10%; foreclosure is a share of the 2010 peak.
     var r = MP.risk(d.fred, d.vacancy, d.foreclosure), v = r.vacancy, f = r.foreclosure;
-    var vb = []; if (v.vintage) vb.push(v.vintage.replace('-', ' ')); vb.push('stabilized, metro');
+    var vb = []; if (v.vintage) vb.push(aamdQuarter(d.vacancy && d.vacancy.meta && d.vacancy.meta.vintage === v.vintage ? d.vacancy.meta : { vintage: v.vintage })); vb.push('stabilized, metro');
     if (v.priorQuarter != null) vb.push(snapPct(v.priorQuarter) + ' last quarter'); if (v.yearAgo != null) vb.push(snapPct(v.yearAgo) + ' a year ago');
     var fb = []; if (f.period) fb.push(snapQuarter(f.period)); fb.push('of loans in foreclosure');
     if (f.seriousDelinquency != null) fb.push(snapPct(f.seriousDelinquency) + ' seriously delinquent');

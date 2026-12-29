@@ -601,9 +601,9 @@
     return T.head({
       kind: 'data', crumbs: T.trail('places', title), title: title,
       answer: 'Colorado’s renters against the homes they can afford, and where tax credit and Prop 123 money has gone against need.',
-      meta: '<span class="scope-tag">Scope: Colorado and its counties</span> Renter households and rents from the Census five-year survey; income limits from HUD.',
+      meta: '<span class="scope-tag">Scope: Colorado and its counties</span> ' + (ami.meta.demand_source === 'chas_renter_by_hamfi' ? 'Renter households and rents by income from HUD’s CHAS tables of the Census five-year survey.' : 'Renter households and rents from the Census five-year survey; income limits from HUD.'),
       facts: [
-        { value: num(gap30), label: 'Renter households at 30% AMI without a home priced for them', source: 'ACS ' + ami.meta.acs_year + ' with HUD limits', href: ami.sources[2].url },
+        { value: num(gap30), label: 'Renter households at 30% AMI without a home priced for them', source: ami.meta.demand_source === 'chas_renter_by_hamfi' ? 'HUD CHAS ' + String(ami.meta.chas_vintage || '2019-2023').replace('-', '\u2013') : 'ACS ' + ami.meta.acs_year + ' with HUD limits', href: ami.meta.demand_source === 'chas_renter_by_hamfi' ? 'https://www.huduser.gov/portal/datasets/cp.html' : ami.sources[2].url },
         { value: money(st.ami_4person), label: 'Colorado median income, family of four, ' + ami.meta.hud_income_limits_year, source: 'HUD', href: ami.sources[1].url },
         { value: num(sw.lihtc_units), label: 'Tax credit homes awarded, ' + w.first_year + '–' + w.last_year, source: 'CHFA award reports', href: '#/money?agency=CHFA' }
       ]
@@ -645,7 +645,7 @@
         ['#/opportunity/preservation', 'Preservation inventory', 'Affordable homes whose restrictions end, and when.']
       ].map(function (c) { return '<a class="hub-card research-card" href="' + c[0] + '"><span class="hub-card-title">' + esc(c[1]) + '</span><span class="hub-card-desc">' + esc(c[2]) + '</span></a>'; }).join('') + '</div>' +
       '<p>Concessions, foreclosure, lender volume and market confidence stay on <a href="' + DD_SRC + '">the full Colorado Deep Dive ↗</a>.</p>' +
-      T.source('HUD income limits, Census ACS B25118 and B25063, CHFA and OEDIT award lists', DD_SRC, String(fvn.meta.generatedAt).slice(0, 10)) +
+      T.source((ami.meta.demand_source === 'chas_renter_by_hamfi' ? 'HUD CHAS renters and rental homes by income, ' : '') + 'HUD income limits, Census ACS B25118 and B25063, CHFA and OEDIT award lists', DD_SRC, String(fvn.meta.generatedAt).slice(0, 10)) +
       T.next('Next', [{ href: '#/places/ranking', label: 'HNA ranking →' }, { href: '#/money', label: 'Where the money goes', secondary: true }]);
   }
 

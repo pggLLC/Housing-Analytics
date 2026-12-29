@@ -407,6 +407,10 @@
   // The whole figure, for the first draw of the page.
   function figure(d, params) {
     lastData = d;
+    var gm = d && d.gapCounty && d.gapCounty.meta;
+    // Since 29 Dec 2026 the AMI gap's 30-80% tiers are HUD CHAS on both sides (HA apply_chas_renter_demand.py).
+    // SRC.acsGap is shared by reference with MEASURES, so one change relabels every use.
+    if (gm && gm.demand_source === 'chas_renter_by_hamfi') { SRC.acsGap[0] = 'HUD CHAS ' + String(gm.chas_vintage || '2019-2023').replace('-', '\u2013') + ' renters and rental homes by income'; SRC.acsGap[1] = SRC.chas[1]; }
     fromParams(params);
     start();
     var m = BY_ID[state.m], s = series(m.id, d), sc = scale(m, s), names = namesOf(d);

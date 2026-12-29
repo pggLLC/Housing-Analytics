@@ -10,6 +10,22 @@
 // below with the source and date the live page gives it, and is marked static on screen.
 (function (global) {
   'use strict';
+  // The AMI gap file's basis (HA scripts/hna/apply_chas_renter_demand.py): since 29 Dec 2026 its
+  // 30-80% tiers are HUD CHAS on both sides; older files are ACS against the four-person limit.
+  // r: the record shown, whose own demand_source wins (one record can fall back to ACS in a CHAS file, Codex on HA #3552).
+  function gapOnChas(m, r) { return r && r.demand_source ? r.demand_source === 'chas_renter_by_hamfi' : !!(m && m.demand_source === 'chas_renter_by_hamfi'); }
+  function gapBasis(m) {
+    return gapOnChas(m) ? 'HUD CHAS ' + String(m.chas_vintage || '2019-2023').replace('-', '\u2013') + ' renters and rental homes by income'
+      : 'ACS ' + m.acs_year + ' B25118 and B25063 with HUD FY' + m.hud_income_limits_year + ' income limits';
+  }
+  function gapUrl(m, sources) { return gapOnChas(m) ? 'https://www.huduser.gov/portal/datasets/cp.html' : (sources && sources[2] && sources[2].url); }
+
+  // AAMD's quarter as "Q2 2026", with the file's vintage_note ("latest public", paul 29 Dec 2026) while AAMD
+  // posts newer quarters for members only (data/market/aamd-denver-vacancy.json meta).
+  function aamdQuarter(meta) {
+    var q = String(meta && meta.vintage || '').replace(/^(\d{4})-(Q\d)$/, '$2 $1');
+    return q && meta.vintage_note ? q + ', ' + meta.vintage_note : q;
+  }
 
   var Shell = global.LabShell, T = global.LabTpl, UI = global.LabUI, Viz = global.LabViz;
   var esc = Shell.esc, num = UI.num, money = UI.money;
@@ -195,7 +211,7 @@
     var hpi = obs(d.fred, 'COSTHPI'), h = hpi[hpi.length - 1], hb = valueAt(hpi, yearBefore(h.date));
     var hp = change(+h.value, hb), prevQ = hpi[hpi.length - 2], prevB = valueAt(hpi, yearBefore(prevQ.date)), hpPrev = change(+prevQ.value, prevB);
     var q = Math.floor((+h.date.slice(5, 7) - 1) / 3), word = Math.abs(hp) < 1 ? 'flat' : hp > 0 ? 'rising' : 'falling';
-    var co = d.alloc.states.CO, feats = d.lihtc.features, am = d.aamd.metro, av = d.aamd.meta.vintage;
+    var co = d.alloc.states.CO, feats = d.lihtc.features, am = d.aamd.metro, av = aamdQuarter(d.aamd.meta);
     var picked = params.get('map') || '';
     var byCounty = {};
     feats.forEach(function (f) { var p = f.properties, k = p.CNTY_FIPS; var c = byCounty[k] = byCounty[k] || { projects: 0, units: 0, li: 0 }; c.projects++; c.units += p.N_UNITS || 0; c.li += p.LI_UNITS || 0; });
@@ -265,7 +281,7 @@
     var rowsFor = function (r) { return bands.map(function (b) { return { band: b + '% AMI', rent: r.affordable_rent_monthly[b], hh: r.households_le_ami_pct[b], units: r.units_priced_affordable_le_ami_pct[b], gap: r.gap_units_minus_households_le_ami_pct[b], cov: r.coverage_le_ami_pct[b] }; }); };
     var rows = rowsFor(rec), cov100 = rec.coverage_le_ami_pct[100];
     var covWord = cov100 < 0.5 ? 'critical' : cov100 < 0.8 ? 'a moderate gap' : cov100 < 1 ? 'a small gap' : 'enough homes priced for them';
-    var gapSrc = src('HUD FY' + gap.meta.hud_income_limits_year + ' county income limits · ACS ' + gap.meta.acs_year + ' B25118 and B25063', gap.sources[2].url, 'built ' + day(gap.meta.generated_at));
+    var gapSrc = src(gapOnChas(gap.meta, rec) ? gapBasis(gap.meta) + ' (100% AMI: ACS ' + gap.meta.acs_year + ' with HUD FY' + gap.meta.hud_income_limits_year + ' limits)' : 'HUD FY' + gap.meta.hud_income_limits_year + ' county income limits · ACS ' + gap.meta.acs_year + ' B25118 and B25063', gapUrl(gap.meta, gap.sources), 'built ' + day(gap.meta.generated_at));
     var opts = [['08', 'Colorado (statewide)']].concat(gap.counties.slice().sort(function (a, b) { return a.county_name < b.county_name ? -1 : 1; }).map(function (c) { return [c.fips, c.county_name]; }));
     return sec('ami', 'Area Median Income (AMI) analysis', '<p>Most affordable homes are priced to a share of area median income. These sections set Colorado’s renters, by income, against the rental homes priced for them.</p>') +
       sec('denver-il', 'Denver income limits (HUD FY' + hud.meta.income_limits_fiscal_year + ')', '<p>The most a household can earn and still qualify, by household size.</p>' +
@@ -273,16 +289,16 @@
         '<p>Area median income, 4-person household: <strong>' + money(il.ami_4person) + '</strong>. HUD publishes the median for a 4-person household only. In Denver, one person earning up to ' + money(il.il80_1person) + ' a year (about $' + hourly.toFixed(2) + ' an hour full time) counts as “low income” at 80% AMI.</p>' +
         src(hud.meta.source + ', Denver County', hud.meta.url_il, 'generated ' + day(hud.meta.generated)), 3) +
       sec('need-by-ami', 'Colorado rental need by AMI level', '<p>Estimated renter households against homes priced for them, statewide. Counts are cumulative: 60% AMI includes every household at or below 60%.</p>' +
-        UI.bars('Renter households at or below each income', 'Statewide, ACS ' + gap.meta.acs_year, rowsFor(st).map(function (r) { return [r.band, r.hh]; }), num, 'households') +
+        UI.bars('Renter households at or below each income', 'Statewide, ' + (gapOnChas(gap.meta) ? 'HUD CHAS ' + String(gap.meta.chas_vintage || '2019-2023').replace('-', '\u2013') + ' (100%: ACS ' + gap.meta.acs_year + ')' : 'ACS ' + gap.meta.acs_year), rowsFor(st).map(function (r) { return [r.band, r.hh]; }), num, 'households') +
         UI.bars('Homes renting at a price each band can pay', 'Rent at or below 30% of the band’s income', rowsFor(st).map(function (r) { return [r.band + ' (' + money(r.rent) + ' a month)', r.units]; }), num, 'homes') +
-        src('HUD FY' + gap.meta.hud_income_limits_year + ' county income limits · ACS B25118 and B25063', gap.sources[2].url, 'built ' + day(gap.meta.generated_at)), 3) +
+        src(gapOnChas(gap.meta) ? gapBasis(gap.meta) + ' (100% AMI: ACS B25118 and B25063 with HUD FY' + gap.meta.hud_income_limits_year + ' limits)' : 'HUD FY' + gap.meta.hud_income_limits_year + ' county income limits · ACS B25118 and B25063', gapUrl(gap.meta, gap.sources), 'built ' + day(gap.meta.generated_at)), 3) +
       sec('ami-counties', 'AMI variations across Colorado counties', '<p>HUD sets limits for each county or metro area, so the same 60% AMI home means a different income in each place.</p>' +
         UI.table('dd-ami-c', 'Area median income and 60% AMI limits by county', [
           { key: 'county', label: 'County' }, { key: 'area', label: 'HUD area', tip: 'The HUD metro or county area whose limits apply' },
           { key: 'ami', label: '4-person AMI (100%)', num: true, fmt: money }, { key: 'l1', label: '60% limit, 1 person', num: true, fmt: money }, { key: 'l4', label: '60% limit, 4 people', num: true, fmt: money }
         ], countyRows, { noun: 'counties', placeholder: 'County' }) + src(hud.meta.source, hud.meta.url_il, 'generated ' + day(hud.meta.generated)), 3) +
       sec('ami-module', 'Renter households vs rental homes priced for them',
-        '<p>Renter households at or below each income, against renter-occupied homes whose gross rent is at or below 30% of that income (ACS B25063). A home priced for a band is not necessarily vacant or available to it.</p>' +
+        (gapOnChas(gap.meta, rec) ? '<p>Renter households at or below each income, each matched to the limit for its size, against rental homes, rented or vacant, whose gross rent is at or below 30% of that income (HUD CHAS; 100% AMI from ACS). A home priced for a band may be rented by a household with more income.</p>' : '<p>Renter households at or below each income, against renter-occupied homes whose gross rent is at or below 30% of that income (ACS B25063). A home priced for a band is not necessarily vacant or available to it.</p>') +
         picker('dd-ami-pick', 'ami', 'County or region', opts, pick) +
         kpis([
           { label: 'Selected geography', value: rec.county_name, detail: 'Renter households: ' + num(rec.renter_households_total) },
@@ -321,7 +337,7 @@
 
   // ---------- 3. Market trends ----------
   function trends(d) {
-    var am = d.aamd.metro, av = d.aamd.meta.vintage, fc = d.fc, fs = fc.summary, ind = d.ind;
+    var am = d.aamd.metro, av = aamdQuarter(d.aamd.meta), fc = d.fc, fs = fc.summary, ind = d.ind;
     // Market dynamics: four metros from FRED, as the live table reads them.
     var METROS = [['Denver', 'ATNHPIUS19740Q', 'MEDDAYONMAR19740'], ['Colorado Springs', 'ATNHPIUS17820Q', 'MEDDAYONMAR17820'], ['Fort Collins', 'ATNHPIUS22660Q', 'MEDDAYONMAR22660'], ['Grand Junction', 'ATNHPIUS24300Q', 'MEDDAYONMAR24300']];
     var common = function (i) { var c = null; METROS.forEach(function (m) { var o = obs(d.fred, m[i]); var l = o.length ? o[o.length - 1].date : null; if (l && (!c || l < c)) c = l; }); return c; };
@@ -369,8 +385,8 @@
     return sec('apartments-mortgages', 'Apartments and mortgages', '<p>Metro Denver apartment vacancy and concessions, and Colorado mortgages behind on payments, are drawn in full on the Economic dashboard.</p>' +
         '<div class="dd-cards">' + card({ from: 'Economic dashboard: is demand holding?', href: '#/places/economy?at=econ-demand', title: 'Apartments and late mortgages',
           figures: [
-            { value: plain(am.stabilized_vacancy_pct), label: 'Metro Denver apartment vacancy, ' + av.replace(/^(\d{4})-(Q\d)$/, '$2 $1') + ' (AAMD)' },
-            { value: money(am.average_concession), label: 'Average concession a month, ' + av.replace(/^(\d{4})-(Q\d)$/, '$2 $1') + ' (AAMD)' },
+            { value: plain(am.stabilized_vacancy_pct), label: 'Metro Denver apartment vacancy, ' + av + ' (AAMD)' },
+            { value: money(am.average_concession), label: 'Average concession a month, ' + av + ' (AAMD)' },
             { value: fs.latest_foreclosure_process_pct + '%', label: 'Mortgages in foreclosure, bankruptcy or deed-in-lieu, ' + String(fs.latest_period).replace(/^(\d{4})(Q\d)$/, '$2 $1') + ' (FHFA)' },
             { value: fs.latest_serious_delinquency_pct + '%', label: 'Mortgages 90 days or more late, ' + String(fs.latest_period).replace(/^(\d{4})(Q\d)$/, '$2 $1') + ' (FHFA)' }
           ], more: 'Vacancy and rent by county, and late payments every quarter since 2015.' }) + '</div>') +
@@ -445,7 +461,7 @@
         card({ from: 'Economic dashboard: is demand holding?', href: '#/places/economy?at=econ-demand', title: 'Jobs, apartment vacancy and late mortgages',
           figures: [
             cour ? { value: (+cour.value).toFixed(1) + '%', label: 'Colorado unemployment, ' + monthOf(cour.date) + ' (BLS)' } : null,
-            { value: plain(am.stabilized_vacancy_pct), label: 'Metro Denver apartment vacancy, ' + String(d.aamd.meta.vintage).replace(/^(\d{4})-(Q\d)$/, '$2 $1') + ' (AAMD)' },
+            { value: plain(am.stabilized_vacancy_pct), label: 'Metro Denver apartment vacancy, ' + aamdQuarter(d.aamd.meta) + ' (AAMD)' },
             { value: fs.latest_foreclosure_process_pct + '%', label: 'Mortgages in foreclosure, bankruptcy or deed-in-lieu, ' + String(fs.latest_period).replace(/^(\d{4})(Q\d)$/, '$2 $1') + ' (FHFA)' }
           ] }) +
         card({ from: 'Economic dashboard: mortgage credit', href: '#/places/economy?at=econ-credit', title: 'Home lending in Colorado, ' + y,
@@ -532,7 +548,7 @@
         fold('Data sources and methodology', 'Tract, CHAS and AMI gap sources', list([
           '<strong>ACS 5-year tract-level estimates</strong>: American Community Survey (U.S. Census Bureau), ' + esc(d.tracts.meta.vintage) + ' 5-year estimates. Fields used: median gross rent, median household income, cost burden rate. ' + num(d.tracts.tracts.length) + ' Colorado census tracts.',
           '<strong>CHAS data (HUD)</strong>: HUD Comprehensive Housing Affordability Strategy, ' + esc(d.chas.meta.vintage) + ' 5-year estimates. County counts of renter households by AMI tier and cost-burden status.',
-          '<strong>AMI gap calculations</strong>: from HUD FY' + d.gap.meta.hud_income_limits_year + ' county income limits and ACS ' + d.gap.meta.acs_year + ' household income distributions. Gap = priced-affordable homes minus households at each AMI threshold.',
+          '<strong>AMI gap calculations</strong>: ' + (gapOnChas(d.gap.meta) ? 'from ' + gapBasis(d.gap.meta) + ' at 30% to 80% AMI, and ACS ' + d.gap.meta.acs_year + ' with HUD FY' + d.gap.meta.hud_income_limits_year + ' county income limits at 100%.' : 'from HUD FY' + d.gap.meta.hud_income_limits_year + ' county income limits and ACS ' + d.gap.meta.acs_year + ' household income distributions.') + ' Gap = priced-affordable homes minus households at each AMI threshold.',
           '<strong>County boundaries</strong>: U.S. Census Bureau TIGER/Line county boundary files for Colorado.'
         ])));
   }
@@ -940,7 +956,7 @@
     var why = {};
     out.forEach(function (c) { var r = c.quadrant_unavailable_reason || 'not computable'; (why[r] = why[r] || []).push(cname(c.name)); });
     // A zero on the price-only count is not zero need: say so, and give HUD's count for the same counties.
-    var said = function (r) { return /zero/.test(r) ? 'the ACS price-only gap at or below 30% AMI is zero, which is not zero need' : r; };
+    var said = function (r) { return /zero/.test(r) ? (gapOnChas(d.gap && d.gap.meta) ? 'the price-only gap' : 'the ACS price-only gap') + ' at or below 30% AMI is zero, which is not zero need' : r; };
     return '<p class="note">' + out.length + (out.length === 1 ? ' county is' : ' counties are') + ' in no group: ' +
       Object.keys(why).map(function (r) { return why[r].sort().join(', ') + ' (' + said(r) + ')'; }).join('; ') + '.' + (d ? esc(chasOutNote(d)) : '') + '</p>';
   }
@@ -975,6 +991,8 @@
     var fvn = d.fvn, ami = d.gap, st = ami.statewide, sw = fvn.statewide, w = fvn.meta.window, split = fvn.meta.quadrant_split;
     var quadOn = params.get('quad');
     var gap30 = -st.gap_units_minus_households_le_ami_pct[30], c30 = chas30(d);
+    // The first band where homes priced for it outnumber renters, read from the file, not written in.
+    var surplusAt = [30, 40, 50, 60, 70, 80, 100].filter(function (b) { return st.gap_units_minus_households_le_ami_pct[b] > 0; })[0] || null;
     var counties = fvn.counties.map(function (c) {
       return { fips: c.fips, county: cname(c.name), region: c.region, gap: c.need.gap_units_30ami, per1000: c.need.gap_per_1000_residents, share: c.need.share_of_state_gap, units: c.funding.lihtc_units, ushare: c.funding.share_of_state_lihtc_units,
         per100: c.funding.lihtc_units_per_100_gap, c9: c.funding.federal_9pct_credit_per_unit_annual, p123: c.funding.prop123_dollars, vac: c.market.active_market_vacancy_pct, pace: c.market.production_to_need_ratio,
@@ -992,16 +1010,20 @@
         kpis([{ label: 'LIHTC units awarded', value: num(sw.lihtc_units), detail: w.first_year + '–' + w.last_year + (hasBonds(sw) ? ': ' + num(sw.round_report_lihtc_units) + ' in rounds, ' + num(sw.bond_units_outside_rounds) + ' in 4% bond deals' : ', ' + num(sw.tax_credit_awards) + ' credit awards') }, { label: 'Prop 123 fund awards', value: compact(sw.prop123_dollars), detail: num(sw.prop123_awards) + ' selections since FY23-24' },
           { label: 'High need, little funding', value: num(sw.quadrants.underserved) + ' counties', detail: 'Split at the county medians' }, { label: 'Soft and funded', value: num(sw.counties_soft_and_funded.length) + ' counties', detail: 'Both soft-market flags and LIHTC awards' }]) +
         sec('fvn-ami', 'Renters and the homes priced for them, statewide', (c30 ? '<p>Colorado is <strong>' + num(c30.homes_short) + ' homes short</strong> for renters at or below 30% of area median income on HUD\u2019s CHAS count (' + esc(chasYears(d)) + '), the one headline figure this site uses. It counts only homes those renters can afford that are vacant or rented by someone in the group.</p>' : '') +
-          '<p>The ACS count below is newer and reaches every county, so the groups on this page use it. At 30% of area median income, ' + num(st.households_le_ami_pct[30]) + ' renter households compete for ' + num(st.units_priced_affordable_le_ami_pct[30]) + ' homes priced for them, a shortfall of ' + num(gap30) + ' on this count. It is larger because it includes cheap homes rented by higher-income households and measures everyone against one statewide AMI.' + (isFinite(st.renter_units_no_cash_rent) && st.min_shortfall_matched_le_ami_pct ? ' Leave out the ' + num(st.renter_units_no_cash_rent) + ' homes rented for no cash rent and it is ' + num(st.min_shortfall_matched_le_ami_pct[30]) + ', the smallest it could be. Home shows only HUD\u2019s count.' : '') + ' The shortfall shrinks with income and turns to a surplus near 70% AMI.</p>' +
+          (gapOnChas(ami.meta)
+            // On CHAS (29 Dec 2026) both counts share HUD's households, limits and years, so the price-only count is
+            // the smaller one: it counts every cheap home, including those higher earners rent (Codex on HA #3552).
+            ? '<p>The price-only count below comes from the same HUD tables and reaches every county, so the groups on this page use it. At 30% of area median income, ' + num(st.households_le_ami_pct[30]) + ' renter households compete for ' + num(st.units_priced_affordable_le_ami_pct[30]) + ' homes priced for them, a shortfall of ' + num(gap30) + ' on this count. It is smaller than HUD\u2019s because it counts every home at that price, including those rented by higher-income households.'
+            : '<p>The ACS count below is newer and reaches every county, so the groups on this page use it. At 30% of area median income, ' + num(st.households_le_ami_pct[30]) + ' renter households compete for ' + num(st.units_priced_affordable_le_ami_pct[30]) + ' homes priced for them, a shortfall of ' + num(gap30) + ' on this count. It is larger because it includes cheap homes rented by higher-income households and measures everyone against one statewide AMI.') + (isFinite(st.renter_units_no_cash_rent) && st.min_shortfall_matched_le_ami_pct ? ' Leave out the ' + num(st.renter_units_no_cash_rent) + ' homes rented for no cash rent and it is ' + num(st.min_shortfall_matched_le_ami_pct[30]) + ', the smallest it could be. Home shows only HUD\u2019s count.' : '') + (surplusAt ? ' The shortfall shrinks with income and turns to a surplus at ' + surplusAt + '% AMI.' : ' The shortfall shrinks with income.') + '</p>' +
           UI.table('dd-ami', 'Renters against homes priced for them, by income', [{ key: 'band', label: 'Income' }, { key: 'rent', label: 'Rent they can pay', num: true, fmt: money }, { key: 'hh', label: 'Renter households', num: true, fmt: num }, { key: 'units', label: 'Homes priced for them', num: true, fmt: num },
-            { key: 'gap', label: 'Homes minus households', num: true, fmt: function (v) { return (v > 0 ? '+' : '') + num(v); }, tip: 'Negative means more households than homes' }], amiRows, { noun: 'income bands', placeholder: 'Income' }) + src('ACS ' + ami.meta.acs_year + ' B25118 and B25063 with HUD FY' + ami.meta.hud_income_limits_year + ' income limits', ami.sources[2].url, 'built ' + day(ami.meta.generated_at)), 3) + ownersSec(d)) +
-      sec('fvn-scatter', 'Rental need against funding received, by county', '<p class="note">Need: renter households at or below 30% AMI minus homes priced for them (the ACS count, ' + esc(ami.meta.acs_year) + ' with HUD income limits, via the ranking index), not HUD\u2019s CHAS count, so a county\u2019s group can differ on that measure.' + esc(chasOutNote(d)) + ' Funding: LIHTC units in CHFA round award reports since ' + w.first_year + (hasBonds(sw) ? ', plus 4% bond deals awarded outside the rounds.</p>' : '; 4% bond deals outside the rounds are not counted.</p>') +
+            { key: 'gap', label: 'Homes minus households', num: true, fmt: function (v) { return (v > 0 ? '+' : '') + num(v); }, tip: 'Negative means more households than homes' }], amiRows, { noun: 'income bands', placeholder: 'Income' }) + src(gapOnChas(ami.meta) ? gapBasis(ami.meta) + ' (100% AMI: ACS ' + ami.meta.acs_year + ')' : 'ACS ' + ami.meta.acs_year + ' B25118 and B25063 with HUD FY' + ami.meta.hud_income_limits_year + ' income limits', gapUrl(ami.meta, ami.sources), 'built ' + day(ami.meta.generated_at)), 3) + ownersSec(d)) +
+      sec('fvn-scatter', 'Rental need against funding received, by county', '<p class="note">Need: renter households at or below 30% AMI minus homes priced for them (' + (gapOnChas(ami.meta) ? 'the priced count from ' + esc(gapBasis(ami.meta)) + ', via the ranking index), not HUD\u2019s affordable-and-available count' : 'the ACS count, ' + esc(ami.meta.acs_year) + ' with HUD income limits, via the ranking index), not HUD\u2019s CHAS count') + ', so a county\u2019s group can differ on that measure.' + esc(chasOutNote(d)) + ' Funding: LIHTC units in CHFA round award reports since ' + w.first_year + (hasBonds(sw) ? ', plus 4% bond deals awarded outside the rounds.</p>' : '; 4% bond deals outside the rounds are not counted.</p>') +
         scatter({ title: 'Homes short at 30% AMI per 1,000 residents, against tax credit homes per 100 short', answer: 'Scatter of ' + pts.length + ' counties. ' + ['underserved', 'aligned', 'funded-above-need', 'low-need-low-funding'].map(function (k) { return QUAD[k][0] + ': ' + sw.quadrants[k]; }).join('; ') + '.',
           points: pts, sx: split.gap_per_1000_residents, sy: split.lihtc_units_per_100_gap, xLabel: 'Homes short at 30% AMI per 1,000 residents', yLabel: 'Tax credit homes per 100 short', xShort: 'Short at 30% AMI, per 1,000 residents', legend: ['underserved', 'aligned', 'funded-above-need', 'low-need-low-funding'].map(function (k) { return [QUAD[k][2], QUAD[k][0]]; }).concat([['var(--slate-text)', 'Dashed: county medians']]) }) +
         '<p>The dashed lines are the county medians (' + split.gap_per_1000_residents + ' and ' + split.lihtc_units_per_100_gap + '), so each county lands in one of four groups. Select a group to list its counties. LIHTC units mostly rent at up to 60% AMI, so this compares scale, not whether each unit reaches a household at 30% AMI.</p>' +
         '<div class="agency-cards">' + ['underserved', 'aligned', 'funded-above-need', 'low-need-low-funding'].map(function (k) {
           return '<a class="agency-card' + (quadOn === k ? ' is-on' : '') + '" href="' + esc(link(k)) + '"' + (quadOn === k ? ' aria-current="true"' : '') + '><p class="lever-title">' + esc(QUAD[k][0]) + '</p><p class="metric-value">' + num(sw.quadrants[k]) + ' counties</p><p class="dq-what">' + esc(QUAD[k][1]) + '</p></a>';
-        }).join('') + '</div>' + src('CHFA Housing Tax Credit award reports; ACS ' + ami.meta.acs_year + ' renters by income and gross rent with HUD income limits, via the HNA ranking index', '#/money?agency=CHFA', 'awards ' + w.first_year + ' to date')) +
+        }).join('') + '</div>' + src('CHFA Housing Tax Credit award reports; ' + (gapOnChas(ami.meta) ? gapBasis(ami.meta) : 'ACS ' + ami.meta.acs_year + ' renters by income and gross rent with HUD income limits') + ', via the HNA ranking index', '#/money?agency=CHFA', 'awards ' + w.first_year + ' to date')) +
       sec('fvn-rent', 'How much a 60% AMI rent saves a tenant', '<p>' + rent.length + ' counties have a Zillow rent. The largest gap is ' + esc(rent[0].county) + ' at ' + money(rent[0].gap) + ' a month. ' + (below.length ? 'The 60% AMI maximum is at or above typical market rent in ' + esc(below.join(', ')) + '.' : 'Typical market rent is above the 60% AMI maximum in every one.') + '</p>' +
         diverge('Typical market rent minus the 60% AMI two-bedroom maximum', 'Dollars a month; below zero, the restricted rent is at or above market', rent.map(function (r) { return [r.county, r.gap, 'market ' + money(r.market) + ', 60% max ' + money(r.cap)]; }), mfmt) +
         '<p class="note">Where the bar is short or negative, a 60% AMI unit rents for about what the market already charges, so the affordability it buys depends on deeper targeting (30% to 50% AMI) or rental assistance. Zillow rent vintage: ' + esc(d.zori.meta.vintage_month) + '.</p>' +
@@ -1233,7 +1255,7 @@
     return head([
         { value: compact(co.allocation), label: d.alloc.year + ' federal housing credit ceiling ($' + co.perCapita.toFixed(2) + ' per resident)', source: 'IRS', href: d.alloc.source && d.alloc.source.url },
         chas30(d) ? { value: num(chas30(d).homes_short), label: 'Homes short for renters at or below 30% AMI', source: 'HUD CHAS ' + chasYears(d), href: CHAS_URL } : null,
-        { value: num(-st.gap_units_minus_households_le_ami_pct[30]), label: 'A second count of the same gap, from the newer Census survey; used only to group counties below', source: 'ACS ' + d.gap.meta.acs_year + ' with HUD limits', href: d.gap.sources[2] && d.gap.sources[2].url },
+        { value: num(-st.gap_units_minus_households_le_ami_pct[30]), label: gapOnChas(d.gap.meta) ? 'A second count from the same HUD tables: renters minus homes priced for them, whoever rents them; used only to group counties below' : 'A second count of the same gap, from the newer Census survey; used only to group counties below', source: gapOnChas(d.gap.meta) ? gapBasis(d.gap.meta) : 'ACS ' + d.gap.meta.acs_year + ' with HUD limits', href: gapUrl(d.gap.meta, d.gap.sources) },
         { value: num(sw.lihtc_units), label: hasBonds(sw) ? 'Tax credit homes CHFA awarded, ' + w.first_year + '–' + w.last_year + ', rounds and 4% bond deals' : 'Tax credit homes in CHFA round award reports, ' + w.first_year + '–' + w.last_year + ' (4% bond deals outside the rounds not included)', source: 'CHFA award reports', href: '#/money?agency=CHFA' }
       ].filter(Boolean), d) +
       fold('About this page', 'What it does, why it matters, and what it does not do', '<p><strong>What this page does.</strong> ' + esc(STATIC.about[0]) + '</p><p><strong>Why it matters.</strong> ' + esc(STATIC.about[1]) + '</p><p><strong>What this page does not do.</strong> ' + esc(STATIC.about[2]) + '</p>' +

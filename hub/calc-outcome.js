@@ -101,7 +101,9 @@
       short[b] = most;
     });
     return { name: place ? rec.place_name || 'this town' : rec.county_name || 'this county', level: place ? 'town' : 'county', short: short,
-      source: String(meta.source || 'Census ACS renter affordability-gap counts').replace(/[.\s]+$/, '') + (meta.acs_year ? ', ACS ' + meta.acs_year : '') + (meta.hud_income_limits_year ? ', HUD FY' + meta.hud_income_limits_year + ' income limits' : '') };
+      source: meta.demand_source === 'chas_renter_by_hamfi'
+        ? 'HUD CHAS ' + String(meta.chas_vintage || '2019-2023').replace('-', '\u2013') + ' renters and rental homes by income, each household at the limit for its size'
+        : String(meta.source || 'Census ACS renter affordability-gap counts').replace(/[.\s]+$/, '') + (meta.acs_year ? ', ACS ' + meta.acs_year : '') + (meta.hud_income_limits_year ? ', HUD FY' + meta.hud_income_limits_year + ' income limits' : '') };
   }
 
   function part(title, status, kind, body, source, meaning) {
