@@ -112,6 +112,8 @@
       answer: quickLead ? null : ABOUT
     }) +
       quick + (quickLead ? '<p class="deal-about">' + ABOUT + '</p>' : '') +
+      // One pointer to the other market (paul 27 Dec 2026, plan step 2): this page sizes rentals only.
+      '<p class="note ro-pointer">This sizes rentals only. How home prices here push on rental demand: <a href="#/market' + (place() ? '?g=' + encodeURIComponent(place()) : '') + '">Rental market check →</a></p>' +
       // One quick estimate, here; the full page is the full pro forma (one-home proposal item 5, paul 18 Nov).
       next() +
       '<section class="tool-section"><h2>How it runs</h2>' + stepper() +

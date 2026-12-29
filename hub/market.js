@@ -369,6 +369,7 @@
       '<h2>Rents</h2>' + rent.fig +
       '<h2>Tax credit supply in ' + esc(s.countyName) + '</h2>' + supply.html +
       '<h2>Capture rate</h2>' + cap.html +
+      T.rentOwn({ counts: 'renters', id: 'mk-rent-own', here: buyingHereLine(s, g), other: { href: '#/for-sale?g=' + encodeURIComponent(g), label: 'Buyer market check' } }) +
       '<h2 id="mk-pma">Draw the market area</h2>' +
       '<p>' + (lead ? 'The figures at the top use the census tracts COHO suggests round ' + (centre ? 'the center of ' + esc(s.entry.label) : 'the site') + '; the capture rate above uses the whole county. ' : 'This screen uses the whole county. ') + 'A CHFA market study needs a primary market area drawn round the site from whole census tracts; CHFA does not accept a radius. The full market study draws it: place the site, add or drop tracts, and note the natural barriers, school districts, town lines or commute patterns that justify the edge. Demand by income and bedroom size, capture and nearby comparables then count only what is inside it.</p>' +
       '<p><a href="' + esc(maHref) + '" rel="noopener">Open the full market study and draw the market area ↗</a></p>' +
@@ -427,6 +428,30 @@
   // the band's lower limit can. Renters only, as the likely first-time buyers; no pace or capture (those stay in the
   // member study).
   var BUY_FLOORS = [['30', '40', 0.3], ['40', '50', 0.4], ['50', '60', 0.5], ['60', '70', 0.6], ['70', '80', 0.7], ['80', '100', 0.8]];
+  // Renter households here who could pay a price from income alone, counted the buyer count's way (each band at its
+  // floor), with the renters at or below 100% AMI and those above it, who are not priced. Null without the record.
+  function renterReach(s, ami, price) {
+    var OF = global.OwnershipFinance, rec = s.place && s.place.rec, hh = rec && rec.households_le_ami_pct;
+    if (!OF || !hh || !ami || !(price > 0)) return null;
+    var total = BUY_FLOORS.reduce(function (t, b) {
+      var lo = +hh[b[0]], hi = +hh[b[1]], pay = OF.maxAffordablePrice(ami, b[2]);
+      return isFinite(lo) && isFinite(hi) && pay != null && pay >= price ? t + Math.max(0, hi - lo) : t;
+    }, 0);
+    var all = +rec.renter_households_total, upTo = +hh['100'];
+    if (!(all > 0) || !isFinite(upTo)) return null;
+    return { total: Math.round(total), upTo100: Math.round(upTo), above: Math.max(0, Math.round(all - upTo)), all: Math.round(all) };
+  }
+  // The Rental market check's line on buying here (paul 27 Dec 2026, plan step 2, with the QA fixes): who could pay the
+  // typical home from income alone, the renters over 100% AMI it leaves unpriced, and that the capture rate is unchanged.
+  function buyingHereLine(s, g) {
+    var r = s.place ? reachPart(s) : null, n = r && r.home ? renterReach(s, r.ami, r.home) : null;
+    if (!n) return '';
+    return '<strong>Buying here:</strong> ' + (n.total === 0 ? 'none of the ' : esc(num(n.total)) + ' of the ') + esc(num(n.upTo100)) +
+      ' renter households earning up to 100% AMI could pay the typical home ($' + esc(num(r.home)) + ', ' + esc(r.homeSrc[0]) + ') from income alone.' +
+      (n.above > 0 ? ' The ' + esc(num(n.above)) + ' earning more were not priced, and some could.' : '') +
+      (n.total > 0 ? ' Being able to pay doesn’t mean they will buy: many renters who could keep renting, for example to avoid upkeep.' : '') +
+      ' The capture rate above does not change. <a href="#/for-sale?g=' + esc(encodeURIComponent(g)) + '">Buyer market check →</a>';
+  }
   function buyerPart(s, r, price, sold) {
     var OF = global.OwnershipFinance, rec = s.place && s.place.rec, hh = rec && rec.households_le_ami_pct;
     if (!OF || !hh || !r.ami) return '';
@@ -449,12 +474,14 @@
         (all > 0 ? ' (' + esc(Math.round(total / all * 100)) + '% of all renter households here)' : '') +
         (can.length ? ', all at ' + esc(can[0].band.split('–')[0]) + '% AMI and up' : '') + '. ' +
         (above > 0 ? 'The ' + esc(num(above)) + ' renter households earning over 100% AMI are not counted, and some of them could pay it, so this is a floor.</p>' : 'Households above 100% AMI are not counted, so this is a floor.</p>') +
+      '<p class="ro-here">Not every household counted here will buy. Some don’t want to, for example to avoid the upkeep of owning, and some lack the savings or credit this count doesn’t check. A renter who buys here opens a rental only if they rented nearby.</p>' +
       '<table class="data-table fs-buy-table"><caption>Renter households by income band (% AMI), and the least each band can pay</caption><thead><tr><th scope="col">Band</th><th scope="col" class="num">Renters</th><th scope="col" class="num">Can pay</th><th scope="col">Reaches it</th></tr></thead><tbody>' +
         rows.map(function (x) { return '<tr><td>' + esc(x.band.replace(' AMI', '')) + '</td><td class="num">' + esc(x.n == null ? '—' : num(x.n)) + '</td><td class="num">' + esc(x.pay == null ? '—' : '$' + num(x.pay)) + '</td><td>' + (x.pay != null && x.pay >= price ? 'Yes' : 'No') + '</td></tr>'; }).join('') + '</tbody></table>' +
       '<p class="note"><strong>Assumed.</strong> Each household is counted at the bottom of its band. What a band can pay comes from the site’s ownership engine for a four-person household: HUD’s area median income, a 30-year loan, 10% down, 30% of income for the payment, taxes, insurance and mortgage insurance' +
         (rate ? ', at ' + (rate.rateAnnual * 100).toFixed(2) + '% (' + esc(rate.source) + ')' : '') + '. Renter counts are Census ACS 2020–2024. No sales pace or capture: the member for-sale study adds those.</p>' +
       '<p class="metric-source">' + Pl.srcLine([['Census ACS 2020–2024', Pl.SRC.acsGap], ['HUD FY2026 income limits', LINKS.il]]) + '</p>' +
-      ownersPart() + helpPart(s);
+      ownersPart() + helpPart(s) +
+      T.rentOwn({ counts: 'buyers', id: 'fs-rent-own', other: { href: '#/market?g=' + encodeURIComponent(s.entry.geoid || ''), label: 'Rental market check' } });
   }
   // The limits of each figure on this page and what each does to the count (paul, 3 Dec 2026: "confirm that the census
   // count also doesn't go above 2m a home, determine other limits and clearly document those impacts"). The Census

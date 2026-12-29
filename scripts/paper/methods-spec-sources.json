@@ -363,6 +363,43 @@
       "reviewed": "2026-12-28"
     },
     {
+      "section": "m-rent-own",
+      "title": "How renting and buying affect each other",
+      "sources": [
+        {
+          "file": "hub/templates.js",
+          "function": "rentOwn",
+          "sha": "de4673cba3742df7"
+        },
+        {
+          "file": "hub/templates.js",
+          "function": "rentOwnSharesFrom",
+          "sha": "b82ea76d18db2ba5"
+        },
+        {
+          "file": "hub/market.js",
+          "function": "renterReach",
+          "sha": "f1bf7b8ad63c66ca"
+        },
+        {
+          "file": "hub/market.js",
+          "function": "buyingHereLine",
+          "sha": "6f906c3037739f65"
+        },
+        {
+          "file": "hub/finder.js",
+          "function": "buyingLine",
+          "sha": "0e0b0fd6bff28eb2"
+        },
+        {
+          "file": "hub/hna.js",
+          "function": "pricedOutHere",
+          "sha": "b835b879eae969ae"
+        }
+      ],
+      "reviewed": "2026-12-29"
+    },
+    {
       "section": "m-site-score",
       "title": "Site score: feasibility and the site's environment",
       "sources": [

@@ -245,6 +245,53 @@
       '<' + h + ' class="fold-title"' + (o.id ? ' id="' + esc(o.id) + '" tabindex="-1"' : '') + '>' + title + '</' + h + '>' +
       (take ? '<span class="fold-take">' + take + '</span>' : '') + '<span class="fold-cue" aria-hidden="true"></span></summary><div class="fold-body">' + body + '</div></details>';
   }
+  // How renting and buying affect each other (paul 27 Dec 2026, "build steps 1 and 2 with the fixes"; plan
+  // https://claude.ai/artifact/P7avJ9M7aNWHhcWTRjhzHL). One shared part, drawn the same on every page that counts
+  // renters or buyers: the plain point, the page's own line (o.here, markup already escaped), "Who moves and who
+  // stays" in a fold, and the other market's check. The two Colorado shares are households earning over area median
+  // income who rent and who own, from every household in the Census microdata (not recent movers, who lean to
+  // renting), read from data/hna/recent-mover-tenure.json colorado.groups.all["100plus"]. Missing stays missing:
+  // the lines that need them are left out until the file arrives. Renters and owners are never added together.
+  // o: { counts: 'renters' | 'buyers', other: { href, label }, here, id }.
+  var RO_FILE = 'data/hna/recent-mover-tenure.json';
+  // The shares from the file itself (mv): a page that already loaded it passes it in, so it is not fetched twice.
+  function rentOwnSharesFrom(mv) {
+    var a = mv && mv.colorado && mv.colorado.groups && mv.colorado.groups.all;
+    var hi = a && a['100plus'], own = hi && typeof hi.owner_share === 'number' && hi.owner_share > 0 && hi.owner_share < 1 ? hi.owner_share : null;
+    return own == null ? null : { own: own, rent: 1 - own, households: hi.households, source: mv.meta && mv.meta.source };
+  }
+  function rentOwnShares() {
+    var UI = global.LabUI, x = UI && UI.load ? UI.load({ mv: RO_FILE }) : null;
+    return rentOwnSharesFrom(x && x.data && x.data.mv);
+  }
+  function otherLine(other) {
+    var list = [].concat(other || []).filter(function (x) { return x && x.href; });
+    var a = function (x) { return 'the <a href="' + esc(x.href) + '">' + esc(x.label) + '</a>'; };
+    if (!list.length) return '';
+    return list.length === 1 ? ' The <a href="' + esc(list[0].href) + '">' + esc(list[0].label) + '</a> shows the other side.'
+      : ' ' + a(list[0]).replace(/^t/, 'T') + ' and ' + a(list[1]) + ' show each side in detail.';
+  }
+  function rentOwn(o) {
+    o = o || {};
+    var sh = 'movers' in o ? rentOwnSharesFrom(o.movers) : rentOwnShares(), p = function (v) { return Math.round(v * 100) + '%'; };
+    var PUMS = 'https://www.census.gov/programs-surveys/acs/microdata.html';
+    var li = function (t, b) { return '<li><strong>' + t + '</strong> ' + b + '</li>'; };
+    var who = '<ul class="ro-who">' +
+      li('Some renters stay renters whatever prices do.', 'These include people who could buy but don’t want the upkeep, repairs or ties of owning, students, workers early in a job, people who expect to move within a few years, older adults who sold a home, seasonal and contract workers, and people whose housing comes with their job.') +
+      li('Some want to buy, but income isn’t what stops them.', 'Down payment savings, credit history, other debts or a job too new for a loan can each block a purchase. COHO’s buyer counts look at income only and assume a 10% down payment from savings, so they count more households as ready than really are.') +
+      (sh ? li('Not every household that earns enough rents by need.', esc(p(sh.rent)) + ' of Colorado households earning over area median income rent. Some choose to; some can’t afford local prices; the Census can’t say which.') +
+        li(esc(p(sh.own)) + ' of Colorado households earning over area median income own their home.', '') : '') +
+      li('A sale frees a rental only sometimes.', 'It does when the buyer rented nearby. A buyer moving in from elsewhere, or one leaving a shared home or a parent’s home, frees none.') +
+      '</ul>' +
+      (sh ? '<p class="metric-source">Source: <a href="' + PUMS + '">Census ACS 2020–2024 microdata (PUMS)</a>, every Colorado household, income against the area’s median family income, sized to the household.</p>' : '');
+    var counts = o.counts === 'buyers' ? 'counts households who could buy' : o.counts === 'both' ? 'weighs renters and owners side by side, never added together' : 'counts renters';
+    return '<section class="ro-link" aria-labelledby="' + esc(o.id || 'rent-own') + '"><h2 id="' + esc(o.id || 'rent-own') + '" data-tab="Renting and buying">Renting and buying affect each other, but not one for one</h2>' +
+      '<p>When buying costs far more than renting, households who would buy keep renting, and fewer rentals come open. But many renters will not buy even when they can, and many who want to buy can’t for reasons other than income. So COHO never assumes that a renter who could pay a price will buy, or that each home sold frees a rental.</p>' +
+      (o.here ? '<p class="ro-here">' + o.here + '</p>' : '') +
+      fold('Who moves and who stays', '', who, { level: 3, id: (o.id || 'rent-own') + '-who' }) +
+      '<p class="note">This page ' + counts + '.' + otherLine(o.other) +
+      ' <a href="' + esc((global.LabPlaces && global.LabPlaces.LIVE) || '') + 'methods.html#m-rent-own" rel="noopener">How COHO handles this ↗</a></p></section>';
+  }
   // The same, for a section a page already drew as '<h2>Title</h2>…': its first heading becomes the fold's title.
   // Title and take are markup here, already escaped by the page that drew them.
   function foldHtml(html, take, o) {
@@ -481,7 +528,8 @@
         var c = h.cloneNode(true); Array.prototype.forEach.call(c.querySelectorAll('br'), function (b) { b.replaceWith(' '); });
         var words = c.textContent.replace(/\s+/g, ' ').trim();
         if (!sec.id) sec.id = slugId(words, used);
-        items.push({ id: sec.id, el: sec, label: tabLabel(words) });
+        // A heading may name a shorter tab (data-tab), so a long heading doesn't fill the row.
+        items.push({ id: sec.id, el: sec, label: tabLabel(h.getAttribute('data-tab') || words) });
       });
     }
     if (items.length < TAB_MIN) { if (old) old.remove(); return; }
@@ -939,5 +987,5 @@
     var an = d.charAt(0) === '8' || ((d.length === 2 || d.length === 5) && /^1[18]/.test(d));
     return an ? 'An' : 'A';
   }
-  global.LabTpl = { TEMPLATES: TEMPLATES, summary: summary, ownerGap: ownerGap, short: short, B25119_URL: B25119_URL, newest: newest, stamp: stamp, means: means, terms: terms, firstTerms: firstTerms, whoFor: whoFor, alt: alt, ALT_MAX: ALT_MAX, gapTone: gapTone, toneBadge: toneBadge, crumbs: crumbs, trail: trail, head: head, withLead: withLead, factStrip: factStrip, onThisPage: onThisPage, pageTabs: pageTabs, next: next, seg: seg, source: source, fold: fold, foldHtml: foldHtml, openAround: openAround, printBar: printBar, loadPdfTools: loadPdfTools, loadBrand: loadBrand, brandCsv: brandCsv, foldSources: foldSources, sortable: sortable, flow: flow, dots: dots, choices: choices, tel: tel, telLinks: telLinks, aAn: aAn };
+  global.LabTpl = { TEMPLATES: TEMPLATES, summary: summary, ownerGap: ownerGap, short: short, B25119_URL: B25119_URL, newest: newest, stamp: stamp, means: means, terms: terms, firstTerms: firstTerms, whoFor: whoFor, alt: alt, ALT_MAX: ALT_MAX, gapTone: gapTone, toneBadge: toneBadge, crumbs: crumbs, trail: trail, head: head, withLead: withLead, factStrip: factStrip, onThisPage: onThisPage, pageTabs: pageTabs, next: next, seg: seg, source: source, fold: fold, foldHtml: foldHtml, openAround: openAround, printBar: printBar, loadPdfTools: loadPdfTools, loadBrand: loadBrand, brandCsv: brandCsv, foldSources: foldSources, sortable: sortable, flow: flow, dots: dots, choices: choices, tel: tel, telLinks: telLinks, aAn: aAn, rentOwn: rentOwn };
 })(window);

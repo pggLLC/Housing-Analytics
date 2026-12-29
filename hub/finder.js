@@ -560,6 +560,33 @@
       src: 'The need it would answer is counted just below.' };
   }
 
+  // The owner side of "Who is priced out?" (paul 27 Dec 2026, plan step 2): the typical home against what a household
+  // at 100% AMI can pay, the same two figures as the Free report (LabMarket.reachPart), with their sources. Drawn by the
+  // page beside the contract's answer, never inside its evidence grades. Empty until the place's files arrive.
+  function buyingLine(g) {
+    if (!M || !M.gather || !M.reachPart) return '';
+    var s = M.gather(g, 'Recommendation');
+    if (!s || s.html || !s.place) return '';
+    var r = M.reachPart(s), pay = r.bands && r.bands[2] ? r.bands[2][1] : null;
+    if (!(r.home > 0) || !(pay > 0)) return '';
+    var m = function (x) { return '$' + Math.round(x).toLocaleString('en-US'); };
+    // The Housing needs price rule reads the ownership screen's class, built from its own home value; where that class
+    // and these two figures disagree (11 of 416 towns on 27 Dec 2026, mostly where recorded sales run below the
+    // screen's value), the line says so rather than contradict the count. Drawn once the class file arrives.
+    var on = UI.load({ on: 'data/hna/ownership-need.json' });
+    if (!on.data && !on.error) return '';
+    var cls = on.data ? (((on.data.on || {}).records || {})[g] || {}).affordability_classification : null;
+    var out = r.home > pay, ruleOut = cls === 'priced-out';
+    if (cls && out !== ruleOut) return '<p class="ro-here">' + (out
+      ? 'Here the typical home (' + esc(m(r.home)) + ') costs more than a household at 100% AMI can pay (' + esc(m(pay)) + '), but the price rule in Housing needs, which reads another home value, does not count buying as out of reach.'
+      : 'Here a household at 100% AMI can pay the typical home (' + esc(m(r.home)) + '; it can pay ' + esc(m(pay)) + '), but the price rule in Housing needs, which reads another home value, counts buying as out of reach.') +
+      ' <span class="note">Typical home: ' + esc(r.homeSrc[0]) + '. The two home values come from different sources and dates.</span></p>';
+    return '<p class="ro-here">' + (r.home > pay
+      ? 'Buying is out of reach too: the typical home (' + esc(m(r.home)) + ') costs ' + esc(m(r.home - pay)) + ' more than a household at 100% AMI can pay (' + esc(m(pay)) + '), so more of the need falls on rentals.'
+      : 'A household at 100% AMI can pay the typical home here (' + esc(m(r.home)) + '; it can pay ' + esc(m(pay)) + '), so renters who want to buy can. Many who could still rent, for example to avoid upkeep, and only a buyer who rented nearby leaves a rental behind.') +
+      ' <span class="note">Typical home: ' + esc(r.homeSrc[0]) + '. What 100% AMI can pay: HUD FY2026 income limits for a household of four through the site’s ownership engine. The same figures as the <a href="#/report?g=' + esc(encodeURIComponent(g)) + '">Free report</a>.</span></p>';
+  }
+
   function recommendation(params) {
     var g = params.get('g');
     // Opened with no place (recommendation.html, or the menu): the step bar still shows, saying no place is
@@ -579,10 +606,11 @@
     var saved = savedWork(RC, g), sel = pickRecord(g, params, saved);
     var r = RC.build({ digest: c.digest, project: sel.proj ? sel.hub.record : saved.project, transitZone: tz, generatedAt: new Date().toISOString() });
     var h = r.headline;
+    var buyLine = buyingLine(g);
     var cards = r.conclusions.map(function (k) {
       return '<article class="rec-card rec-card-' + esc(k.state) + '"><p class="rec-q">' + esc(k.question) + '</p>' +
         '<h3>' + (k.verdict ? esc(k.verdict) : '<span class="rec-none">No answer from public data</span>') + ' ' + chip(k.state) + '</h3>' +
-        (k.plain ? '<p>' + esc(k.plain) + '</p>' : '') +
+        (k.plain ? '<p>' + esc(k.plain) + '</p>' : '') + (k.id === 'affordability' && buyLine ? buyLine : '') +
         (k.blocking && k.blocking.length ? '<ul class="rec-blocking">' + k.blocking.map(function (b) {
           // The contract's list is plain lines ("label — why"); an object form is read too. Reading .label off a line printed "undefined: no figure".
           return '<li>' + esc(typeof b === 'string' ? b : (b.label || 'A measure') + ': ' + (b.why || 'no figure')) + '</li>'; }).join('') + '</ul>' : '') +
@@ -603,6 +631,7 @@
     }) + T.printBar() +
       '<section class="rec-headline rec-card-' + esc(h.state) + '"><p class="rec-q">The direction</p><h2>' + esc(h.verdict) + ' ' + chip(h.state) + '</h2><p>' + esc(h.plain) + '</p></section>' +
       '<div class="rec-cards">' + cards + '</div>' +
+      T.rentOwn({ counts: 'both', id: 'rec-rent-own', other: [{ href: '#/market?g=' + encodeURIComponent(g), label: 'Rental market check' }, { href: '#/for-sale?g=' + encodeURIComponent(g), label: 'Buyer market check' }] }) +
       recorded(r, g, sel, saved) + figureSources(r, g) +
       '<p class="metric-source">Assembled by the site’s recommendation contract from the HNA digest' + (c.digest.generated_from && c.digest.generated_from.ranking_index_generated_at ? ', built ' + esc(String(c.digest.generated_from.ranking_index_generated_at).slice(0, 10)) : '') + '. Transit: CDOT and transit agency stops, OEDIT zone status.</p>' +
       // The path's last step looks forward, not back to the steps above (dead-end paths review, 25 Dec 2026): the report to
@@ -615,5 +644,5 @@
 
   Shell.views.finder = finder;
   Shell.views.recommendation = recommendation;
-  global.LabFinder = { finder: finder, recommendation: recommendation, cityKey: cityKey, METRO: METRO, buildRows: buildRows, workflowRecord: workflowRecord, recordPlace: recordPlace };
+  global.LabFinder = { finder: finder, recommendation: recommendation, buyingLine: buyingLine, cityKey: cityKey, METRO: METRO, buildRows: buildRows, workflowRecord: workflowRecord, recordPlace: recordPlace };
 })(window);
