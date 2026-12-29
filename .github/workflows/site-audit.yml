@@ -90,9 +90,10 @@ jobs:
       - name: Source-lines baseline only goes down
         # --update writes today's counts, so a PR could add unsourced figures
         # and raise the baseline to pass. Compare with the base branch's copy.
-        if: github.event_name == 'pull_request'
+        # Also on a bot PR branch dispatched by .github/actions/dispatch-ci-checks, against main.
+        if: github.event_name == 'pull_request' || github.ref != 'refs/heads/main'
         env:
-          BASE_REF: ${{ github.base_ref }}
+          BASE_REF: ${{ github.base_ref || 'main' }}
         run: |
           git fetch --no-tags --depth=1 origin "$BASE_REF"
           git show "FETCH_HEAD:scripts/audit/source-lines-baseline.json" > "$RUNNER_TEMP/base-source-lines.json" 2>/dev/null || : > "$RUNNER_TEMP/base-source-lines.json"

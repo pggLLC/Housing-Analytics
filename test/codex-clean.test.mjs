@@ -1,0 +1,84 @@
+#!/usr/bin/env node
+// codex-clean status (scripts/audit/codex-clean.mjs): self-updating plan, stop 3.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+const yaml = createRequire(import.meta.url)('js-yaml');
+import {
+  needsCodex, codexState, namedPrs, judge, prsForEvent, evaluate, CODEX_LOGIN,
+} from '../scripts/audit/codex-clean.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+let failures = 0;
+const check = (c, m) => { if (c) console.log(`  ✓ ${m}`); else { console.error(`  ✗ ${m}`); failures += 1; } };
+const SHA = 'f69df64c3b3095d4c61145fef79b56483ba0d5a5';
+const stateComment = (sha, status, extra = '') => ({ user: { login: CODEX_LOGIN },
+  body: `<!-- codex-pull-request-review-summary -->\n<!-- codex-review-state:v1 &#123;"code_review":&#123;"commit_sha":"${sha}","has_any_findings":false,"status":"${status}"&#125;&#125; -->${extra}` });
+
+// Which PRs need Codex.
+check(!needsCodex(['about.html', 'css/site.css', 'docs/OWNER-MANUAL.md', 'img/logo.svg']), 'wording, layout and docs only needs no Codex');
+check(needsCodex(['about.html', 'js/deal-calculator-math.js']), 'a calculator change needs Codex');
+check(needsCodex(['data/fred-data.json']), 'a data change needs Codex');
+check(needsCodex(['.github/workflows/site-health.yml']), 'a workflow change needs Codex');
+
+// Codex's state comment, as GitHub stores it (braces escaped).
+check(codexState([stateComment(SHA, 'completed')]).code_review.commit_sha === SHA, 'reads the escaped review state');
+check(codexState([{ user: { login: 'paulglasow' }, body: stateComment(SHA, 'completed').body }]) === null, 'ignores a copy posted by anyone but Codex');
+check(codexState([stateComment('a'.repeat(40), 'completed'), stateComment(SHA, 'running')]).code_review.status === 'running', 'the latest state comment wins');
+
+// The verdict.
+const base = { files: ['js/x.js'], headSha: SHA, state: codexState([stateComment(SHA, 'completed')]), openThreads: 0, issues: [] };
+check(judge(base).state === 'success', 'reviewed head, nothing open: green');
+check(judge({ ...base, openThreads: 2 }).state === 'failure', 'an unresolved Codex thread: red');
+check(judge({ ...base, issues: [3600] }).state === 'failure', 'an open codex-review issue naming the PR: red');
+check(judge({ ...base, state: codexState([stateComment('b'.repeat(40), 'completed')]) }).state === 'pending', 'Codex reviewed an older head: pending');
+check(judge({ ...base, state: null }).state === 'pending', 'no Codex review at all: pending');
+check(judge({ ...base, state: codexState([stateComment(SHA, 'running')]) }).state === 'pending', 'review still running: pending');
+check(judge({ ...base, files: ['index.html'], openThreads: 3 }).state === 'success', 'a wording-only PR is green without Codex');
+check(judge(base).description.length <= 140, 'the description fits a commit status');
+
+// PRs an issue names.
+check(JSON.stringify(namedPrs('Codex: #3536 rounds a figure; see https://github.com/pggLLC/Housing-Analytics/pull/3540', 'pggLLC/Housing-Analytics').sort()) === '[3536,3540]',
+  'an issue names PRs by number and by link');
+check(namedPrs('rgb(#123abc) and color #fff', 'o/r').length === 0, 'colour codes are not PR numbers');
+
+// Which PRs an event is about.
+check(prsForEvent('issue_comment', { issue: { number: 7, pull_request: {} } }, 'o/r')[0] === 7, 'a PR comment');
+check(prsForEvent('issue_comment', { issue: { number: 7 } }, 'o/r').length === 0, 'an issue comment is not about a PR');
+check(prsForEvent('pull_request_review_thread', { pull_request: { number: 9 } }, 'o/r')[0] === 9, 'a resolved thread');
+
+// evaluate() against a fake GitHub.
+{
+  const fake = {
+    rest: async (p) => (p.endsWith('/pulls/12') ? { state: 'open', head: { sha: SHA } } : []),
+    all: async (p) => {
+      if (p.includes('/files')) return [{ filename: 'scripts/x.mjs' }];
+      if (p.includes('/issues/12/comments')) return [stateComment(SHA, 'completed')];
+      if (p.includes('labels=codex-review')) return [{ number: 50, title: 'Codex finding on #12', body: '' }, { number: 51, title: 'other #99', body: '' }];
+      return [];
+    },
+    graphql: async () => ({ repository: { pullRequest: { reviewThreads: { pageInfo: { hasNextPage: false }, nodes: [
+      { isResolved: true, comments: { nodes: [{ author: { login: 'chatgpt-codex-connector' } }] } },
+      { isResolved: false, comments: { nodes: [{ author: { login: 'paulglasow' } }] } },
+    ] } } } }),
+  };
+  const r = await evaluate(fake, 'o/r', 12);
+  check(r.state === 'failure' && /#50/.test(r.description), 'a codex-review issue naming the PR turns it red (fake GitHub)');
+  const noIssue = { ...fake, all: async (p) => (p.includes('labels=codex-review') ? [] : fake.all(p)) };
+  check((await evaluate(noIssue, 'o/r', 12)).state === 'success', 'resolved Codex threads and a human thread leave it green');
+}
+
+// The workflow: least privilege, default-branch script, and a bot branch can run it.
+const wf = yaml.load(fs.readFileSync(path.join(ROOT, '.github/workflows/codex-clean.yml'), 'utf8'));
+const perms = wf.permissions || {};
+check(Object.entries(perms).every(([k, v]) => v === 'read' || k === 'statuses'), 'it can write statuses and nothing else');
+const on = wf.on || wf[true];
+check(on && 'workflow_dispatch' in on && 'pull_request_review_thread' in on && 'issue_comment' in on, 'it re-judges on dispatch, thread resolution and Codex comments');
+const steps = wf.jobs['codex-clean'].steps;
+check(steps.some((s) => s.uses && s.uses.startsWith('actions/checkout') && /default_branch/.test(String(s.with && s.with.ref))), 'it runs main\'s copy of the script, never the PR\'s');
+const src = fs.readFileSync(path.join(ROOT, 'scripts/audit/codex-clean.mjs'), 'utf8');
+for (const bad of ['/merge', '/dispatches', '/comments`, {', "method: 'PATCH'"]) check(!src.includes(bad), `the script makes no "${bad}" call`);
+
+if (failures) { console.error(`codex-clean: ${failures} failure(s)`); process.exit(1); }
+console.log('codex-clean: all checks pass');

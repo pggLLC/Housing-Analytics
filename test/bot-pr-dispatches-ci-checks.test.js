@@ -343,8 +343,26 @@ test('the dispatch action runs dispatch.sh with its ref and sha inputs, in that 
     assert.notStrictEqual(r.code, 0);
   });
 
+  test('dispatch.sh starts every check main requires, ci-checks first (self-updating plan, stop 3)', () => {
+    const r = run(['chore/x', NEW], [NEW]);
+    assert.strictEqual(r.code, 0, r.out);
+    const runs = r.calls.filter((c) => c.startsWith('workflow run '));
+    assert.deepStrictEqual(runs.map((c) => c.split(' ')[2]),
+      ['ci-checks.yml', 'nothing-lost.yml', 'site-audit.yml', 'codex-clean.yml']);
+    for (const c of runs) assert.match(c, /--ref chore\/x(\s|$)/);
+  });
+
   fs.rmSync(tmp, { recursive: true, force: true });
 }
+
+test('each required check workflow accepts workflow_dispatch, so a bot branch can be checked', () => {
+  for (const wf of ['ci-checks.yml', 'nothing-lost.yml', 'site-audit.yml', 'codex-clean.yml']) {
+    const d = docs[wf];
+    assert.ok(d, wf + ' is missing');
+    const on = d.on || d[true];
+    assert.ok(on && Object.prototype.hasOwnProperty.call(on, 'workflow_dispatch'), wf + ' has no workflow_dispatch trigger');
+  }
+});
 
 // ── ci-checks: a branch dispatch is checked like a pull_request ────────────
 const ci = docs['ci-checks.yml'];
