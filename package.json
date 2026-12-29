@@ -93,6 +93,7 @@
     "test:site-health": "node test/site-health.test.mjs",
     "test:feed-guard": "node test/feed-guard.test.mjs",
     "test:codex-clean": "node test/codex-clean.test.mjs",
+    "test:bot-push-key": "node test/bot-push-key.test.js",
     "test:flood-zones-coverage": "node test/flood-zones-coverage.test.js",
     "test:acs-tract-year-built": "node --test test/acs-tract-year-built.test.js",
     "test:ci-bot-commits": "node test/ci-verifies-bot-commits.test.js",

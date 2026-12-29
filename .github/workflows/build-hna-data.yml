@@ -24,6 +24,11 @@ concurrency:
 
 jobs:
   build-hna:
+    # The deploy key lives in the data-bots environment, which only main can use, so a
+    # branch cannot read it to push past main's checks (docs/OWNER-MANUAL.md).
+    environment:
+      name: ${{ github.ref == 'refs/heads/main' && 'data-bots' || '' }}
+      deployment: false
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -36,6 +41,10 @@ jobs:
           # build date as the project's first commit. refresh-working-paper.yml
           # has always fetched full history for the same reason.
           fetch-depth: 0
+      - name: Push with the data bots' deploy key (when set)
+        uses: ./.github/actions/bot-push-key
+        with:
+          key: ${{ secrets.BOT_DEPLOY_KEY }}
 
       # Pin Python like the other build workflows. ubuntu-latest moved its
       # system python3 to 3.14, which broke the funding map's shapely install

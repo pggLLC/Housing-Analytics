@@ -111,9 +111,32 @@ Main requires four checks before anything merges (self-updating plan, stop 3):
 | `site-audit` | a page that scrolls sideways on a phone, or new unsourced figures |
 | `codex-clean` | a code or data change Codex has not reviewed, or one with an open Codex finding (wording, layout and docs PRs pass it without Codex) |
 
-The rule lives in Settings, Rules, Rulesets, "Required checks". Data bots push to main
-with the built-in workflow token, so the rule must let that token past or the daily data
-stops. The bypass list holds "GitHub Actions" only.
+The rule lives in Settings, Rules, Rulesets, "Required checks". GitHub does not offer the
+built-in workflow token as a bypass, so the data bots push with their own deploy key, and
+the bypass list holds "Deploy keys" only. Every pushing job runs
+`.github/actions/bot-push-key` after its checkout: it sends pushes over SSH with the key in
+the `BOT_DEPLOY_KEY` secret, and marks commits bound for main with the skip-CI marker, so a
+bot commit starts no other workflow (as with the old token; the bots start deploy
+themselves). With no secret set it does nothing and the bots push with the workflow token.
+
+**The key.** One SSH key, made once. It lives in the `data-bots` environment, which only
+main may use: every pushing job asks for that environment on main only, so a workflow on any
+other branch never sees the key and cannot use it to push past the checks.
+
+1. Settings, Environments: open `data-bots` (or New environment, name `data-bots`). Under
+   "Deployment branches and tags" choose "Selected branches and tags" and add `main` only.
+2. On the Mac, in Terminal: `ssh-keygen -t ed25519 -N "" -C coho-data-bots -f ~/coho-bot-key`
+3. Settings, Deploy keys, Add deploy key: title "CoHO data bots", paste the contents of
+   `~/coho-bot-key.pub`, tick "Allow write access", Add key. It must be the only deploy key
+   with write access, because the ruleset lets every deploy key past (none existed on 29 Dec).
+4. In the `data-bots` environment, Environment secrets, Add secret: name `BOT_DEPLOY_KEY`,
+   paste the contents of `~/coho-bot-key` (the file without .pub). Never add it as a
+   repository secret: every branch could read that.
+5. Delete both files: `rm ~/coho-bot-key ~/coho-bot-key.pub`.
+
+To revoke it, delete the deploy key (step 3's page). The bots then fail to push until a new
+key is made, or until the secret is deleted too, which sends them back to the workflow token
+(only while main is not in the ruleset).
 
 **Probe before any change to the targets or bypass list.** The probe only means
 something when the ruleset also covers its branch:
@@ -121,7 +144,7 @@ something when the ruleset also covers its branch:
 1. In "Required checks", under Target branches, keep (or add back) "Include by pattern"
    `ruleset-probe` next to the default branch, so both get the same rules and bypass list.
 2. Run the **Ruleset probe** workflow (Actions, "Ruleset probe (bot bypass test)",
-   "Run workflow"). It pushes an empty commit to `ruleset-probe` with the same token.
+   "Run workflow"). It pushes an empty commit to `ruleset-probe` the way the data bots push.
 3. Green "ACCEPTED" means the bots get past. Red "REFUSED" means they would stop: undo
    the change (or set Enforcement to Disabled) before the next data run.
 
