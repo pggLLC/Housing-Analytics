@@ -329,7 +329,7 @@
           (st.shared ? '<span class="sg-note">' + esc(firstSentence(st.text.split(';')[0])) + '</span>'
             : '<ul>' + sgJoin(st.each).map(function (g) {
               // Kinds that use the same tool share one box, with a stripe for each kind (paul 29 Dec: "two rental market checks").
-              return '<li class="sg-k-n' + g.at.length + '" style="' + g.at.map(function (k, n) { return '--k' + n + ':var(--kc-' + K[k] + ')'; }).join(';') + '">' + esc(g.name) +
+              return '<li class="sg-k-n' + g.at.length + g.at.map(function (k, n) { return ' sg-s' + n + '-' + K[k]; }).join('') + '">' + esc(g.name) +
                 '<span class="sg-for">' + esc(g.at.map(function (k) { return kinds[k]; }).join(' and ')) + '</span></li>';
             }).join('') + '</ul>') + '</li>';
       }).join('') + '</ol><figcaption>From the table below. Pick the kind on the step bar beside <strong>Building:</strong> from step 3 on.</figcaption></figure>';

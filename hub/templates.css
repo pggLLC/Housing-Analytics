@@ -2794,6 +2794,17 @@ section.quick #quick-result > div[data-out="gapIfAwarded"] { order: -1; border-s
 .sg-flow > li.sg-fork { background: var(--tint); }
 .sg-flow > li ul { list-style: none; margin: .15rem 0 0; padding: 0; display: grid; gap: .4rem; }
 .sg-steps { --kc-tc: var(--pine); --kc-mid: var(--c-purple); --kc-sale: var(--own); }
+/* Each box's stripe: one colour per kind that uses it (sg-s<n>-<kind>). */
+.sg-flow > li ul li { --k0: var(--kc-tc); --k1: var(--kc-mid); --k2: var(--kc-sale); }
+.sg-flow li.sg-s0-tc { --k0: var(--kc-tc); }
+.sg-flow li.sg-s0-mid { --k0: var(--kc-mid); }
+.sg-flow li.sg-s0-sale { --k0: var(--kc-sale); }
+.sg-flow li.sg-s1-tc { --k1: var(--kc-tc); }
+.sg-flow li.sg-s1-mid { --k1: var(--kc-mid); }
+.sg-flow li.sg-s1-sale { --k1: var(--kc-sale); }
+.sg-flow li.sg-s2-tc { --k2: var(--kc-tc); }
+.sg-flow li.sg-s2-mid { --k2: var(--kc-mid); }
+.sg-flow li.sg-s2-sale { --k2: var(--kc-sale); }
 .sg-flow > li ul li { font-size: 14px; line-height: 1.3; font-weight: 600; background: linear-gradient(var(--k0), var(--k0)) left top / 5px 100% no-repeat, var(--card); border: 1px solid var(--line); border-radius: 6px; padding: .4rem .5rem .4rem .8rem; display: flex; flex-direction: column; gap: .15rem; }
 .sg-flow > li ul li.sg-k-n2 { background: linear-gradient(var(--k0) 50%, var(--k1) 50%) left top / 5px 100% no-repeat, var(--card); }
 .sg-flow > li ul li.sg-k-n3 { background: linear-gradient(var(--k0) 33.3%, var(--k1) 33.3% 66.6%, var(--k2) 66.6%) left top / 5px 100% no-repeat, var(--card); }
