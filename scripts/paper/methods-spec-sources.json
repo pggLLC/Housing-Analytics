@@ -406,7 +406,7 @@
     },
     {
       "section": "m-quick-cost",
-      "title": "Quick estimate starting cost (Deal calculator)",
+      "title": "Quick tax credit estimate: starting cost",
       "sources": [
         {
           "file": "hub/deal-quick.js",
@@ -453,7 +453,7 @@
     },
     {
       "section": "m-quick-fill",
-      "title": "Quick estimate gap suggestion (Deal calculator)",
+      "title": "Quick tax credit estimate: gap suggestion",
       "sources": [
         {
           "file": "hub/deal-quick.js",
@@ -485,7 +485,7 @@
     },
     {
       "section": "m-calc-fill",
-      "title": "Full calculator gap suggestion (Deal calculator)",
+      "title": "Tax credit deal calculator: gap suggestion",
       "sources": [
         {
           "file": "js/gap-fillers.js",
@@ -537,7 +537,7 @@
     },
     {
       "section": "m-calc-rate",
-      "title": "First mortgage rate hint (Deal calculator)",
+      "title": "Tax credit deal calculator: first mortgage rate hint",
       "sources": [
         {
           "file": "js/deal-calculator.js",
@@ -549,7 +549,7 @@
     },
     {
       "section": "m-price-pace",
-      "title": "Tax credit price panel (Deal calculator)",
+      "title": "Tax credit deal calculator: tax credit price panel",
       "sources": [
         {
           "file": "js/components/equity-forecast-panel.js",
@@ -566,7 +566,7 @@
     },
     {
       "section": "m-partnership-split",
-      "title": "Partnership split and exit (Deal calculator)",
+      "title": "Tax credit deal calculator: partnership split and exit",
       "sources": [
         {
           "file": "js/deal-engine.js",
