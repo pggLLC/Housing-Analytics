@@ -116,27 +116,12 @@ jobs:
         with:
           fetch-depth: 0
 
-      # Generated files (the inventory line in README.md/AGENTS.md, the working
-      # paper's figures, both data manifests) are regenerated and committed to
-      # main by archive-audit-post-merge.yml after every merge. PRs used to
-      # commit them too, so every merge made every other open PR conflict on
-      # them, and a conflicting PR runs no CI at all: on 2026-09-25 one PR lost
-      # its place in the queue eight times this way. On a PR they are now
-      # regenerated here from the PR's own tree before anything checks them,
-      # so a PR never needs to commit them. On main they are still verified
-      # exactly as committed.
+      # Shared generated artifacts are prepared from the checked-out source on
+      # every event. Ordinary data PRs omit them to avoid cross-PR conflicts.
       - &inventory
         name: Verify README + AGENTS.md inventory
         run: |
-          # PRs and merges to main: the inventory line is generated, not carried
-          # (see the regeneration step below for why main is included). A
-          # dispatch on a branch other than main counts as a PR: that is how
-          # the bot workflows that open PRs get ci-checks at all (#1990), and
-          # how a person re-runs a PR head by hand.
-          if [ "${{ github.event_name }}" = "pull_request" ] || [ "${{ github.event_name }}" = "push" ] \
-             || { [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.ref_name }}" != "${{ github.event.repository.default_branch }}" ]; }; then
-            node scripts/compute-inventory.mjs --write
-          fi
+          node scripts/compute-inventory.mjs --write
           node scripts/compute-inventory.mjs
 
       - &npm-ci
@@ -158,38 +143,8 @@ jobs:
         run: pip install pytest python-dateutil jsonschema requests pandas pypdf==5.1.0 cryptography==50.0.1
 
       - &regenerate
-        name: Regenerate paper figures and manifests (PRs and merges to main)
-        # See "Verify README + AGENTS.md inventory" above. Order matters:
-        # the paper quotes the inventory line, and rebuild_manifest.py
-        # records the byte count of data/_manifest.json, so it follows that
-        # rebuild. Then re-sync the Data Trust Center's manifest file count,
-        # just as the post-merge workflow does, before the drift gate runs.
-        #
-        # `push` is a merge to main. PRs never carry these generated files;
-        # archive-audit-post-merge.yml commits them minutes after the merge.
-        # Without this step every merge that changed a data file failed here
-        # on "manifest byte counts are stale" until that commit landed, so a
-        # red main stopped meaning anything (#1976, #1978 and #1981 on
-        # 2026-09-27). The schedule and workflow_run triggers deliberately do
-        # NOT regenerate: they check what bots committed, and a stale manifest
-        # there is a real failure that should stay visible.
-        #
-        # A workflow_dispatch on a branch other than main stands in for the
-        # pull_request run: GITHUB_TOKEN-opened PRs (docs-sync,
-        # source-liveness-weekly, market_data_build, ...) get their ci-checks
-        # only by dispatching it on the PR branch, because their pull_request
-        # run waits for approval. Checked like a PR, so a bot PR is held to
-        # exactly the rules a person's PR is -- no more, no fewer. A dispatch
-        # on main is still verified as committed.
-        if: >-
-          github.event_name == 'pull_request' || github.event_name == 'push'
-          || (github.event_name == 'workflow_dispatch'
-              && github.ref_name != github.event.repository.default_branch)
-        run: |
-          npm run -s paper:build
-          npm run -s audit:file-manifest
-          python3 scripts/rebuild_manifest.py
-          node scripts/audit/refresh-inventory-mtimes.mjs
+        name: Prepare and validate shared generated artifacts
+        run: bash scripts/prepare-generated-artifacts.sh
 
       - name: Run test:ci group
         run: ${{ matrix.suite }}

@@ -694,7 +694,8 @@
     "test:deal-calc-pre-county-reason": "node test/deal-calc-pre-county-reason.test.js",
     "check:displacement-baseline": "python3 scripts/hna/build_displacement_baseline.py --check",
     "test:capitol-money-ledger": "node test/capitol-money-ledger.test.mjs",
-    "test:update-pr-publication": "python3 test/update-pr-publication.test.py"
+    "test:update-pr-publication": "python3 test/update-pr-publication.test.py",
+    "test:generated-artifacts-publication": "python3 test/generated-artifacts-publication.test.py"
   },
   "dependencies": {
     "jsdom": "^31.3.0"

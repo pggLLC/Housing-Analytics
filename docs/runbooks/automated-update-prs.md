@@ -33,3 +33,12 @@ lease on its observed branch tip. Owners review and merge that reconciliation PR
 Generated-only refreshes outside that job create no PR. This avoids unrelated
 source updates competing over shared manifest timestamps. Reconciliation merges
 still follow normal owner approval and required checks.
+
+CI prepares the shared artifacts on every event, including scheduled and
+workflow-run checks of main. Deployment uses the same preparation script before
+preflight and artifact construction. This validates source data and freshly built
+metadata while the repository reconciliation PR awaits review. Committed source
+and scientific derived outputs keep their existing freshness checks. A failed
+preparation stops validation or publication. The reconciliation PR records these
+generated files in Git, and its merge is not a prerequisite for publishing correct
+metadata from an already reviewed source update.
