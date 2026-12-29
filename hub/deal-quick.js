@@ -220,8 +220,10 @@
     var years = Object.keys(src).map(function (k) { var m = new RegExp('^' + kind + '(\\d{4})$').exec(k); return m && src[k] ? Number(m[1]) : null; })
       .filter(function (y) { return y; }).sort(function (a, b) { return a - b; });
     if (!years.length) return null;
-    var pick = years.filter(function (y) { return !cy || y <= cy; }).pop() || years[0];
-    return src[kind + pick];
+    // No copy for this year or earlier (say the 2026 copy failed and only 2027 loaded): read none, so the file in
+    // effect is used rather than a later year's list (Codex on HA #3549).
+    var pick = years.filter(function (y) { return !cy || y <= cy; }).pop();
+    return pick ? src[kind + pick] : null;
   }
   function designations(src, fips, creditYear) {
     var cy = Number(creditYear) || 0;
