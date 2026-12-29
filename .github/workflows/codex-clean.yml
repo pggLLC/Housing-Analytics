@@ -9,8 +9,8 @@ name: Codex clean
 # scripts/audit/codex-clean.mjs, test/codex-clean.test.mjs.
 
 # Every trigger here runs main's definition of this workflow, never a PR's:
-# workflow_run (PR, review and review-thread changes, marked by
-# codex-clean-trigger.yml), issue_comment and issues (Codex's summary comment and
+# workflow_run (PR and review changes, marked by codex-clean-trigger.yml),
+# schedule (every 30 minutes, for resolved review threads, which start no event), issue_comment and issues (Codex's summary comment and
 # codex-review issues), and workflow_dispatch, which only judges when run on main
 # (Codex, #3539).
 on:
@@ -21,6 +21,9 @@ on:
     types: [created, edited]
   issues:
     types: [opened, edited, closed, reopened, labeled, unlabeled]
+  # A resolved review thread starts no event: re-judge open PRs on a timer.
+  schedule:
+    - cron: '7,37 * * * *'
   workflow_dispatch:
     inputs:
       pr:
@@ -47,6 +50,7 @@ jobs:
     if: >-
       github.actor != 'dependabot[bot]' && (
       github.event_name == 'workflow_run' ||
+      github.event_name == 'schedule' ||
       github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' ||
       github.event_name == 'issue_comment' && github.event.issue.pull_request ||
       github.event_name == 'issues' && contains(github.event.issue.labels.*.name, 'codex-review') ||

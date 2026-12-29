@@ -160,12 +160,20 @@ async function main() {
     const prs = await gh.rest(`/repos/${repo}/pulls?state=open&head=${owner}:${encodeURIComponent(branch)}`);
     numbers = prs.map((p) => p.number);
   }
+  // On the timer, every open PR: a resolved review thread starts no event.
+  const sweep = name === 'schedule' && !numbers.length;
+  if (sweep) numbers = (await gh.all(`/repos/${repo}/pulls?state=open`, 5)).map((p) => p.number);
   if (!numbers.length) { console.log('codex-clean: no open PR for this event.'); return; }
   for (const n of numbers) {
     const r = await evaluate(gh, repo, n);
     if (!r) { console.log(`#${n}: not open, skipped.`); continue; }
     console.log(`#${n} ${r.sha.slice(0, 7)}: ${r.state} (${r.description})`);
     if (process.env.CODEX_DRY === '1') continue;
+    if (sweep) {
+      // Write only a change, so the timer does not pile up identical statuses.
+      const now = (await gh.rest(`/repos/${repo}/commits/${r.sha}/status`)).statuses.find((st) => st.context === CONTEXT);
+      if (now && now.state === r.state && now.description === r.description.slice(0, 140)) continue;
+    }
     await gh.rest(`/repos/${repo}/statuses/${r.sha}`, {
       method: 'POST',
       body: JSON.stringify({ state: r.state, context: CONTEXT, description: r.description.slice(0, 140), target_url: `https://github.com/${repo}/pull/${n}` }),
