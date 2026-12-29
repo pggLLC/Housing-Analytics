@@ -77,7 +77,7 @@ test('Risk Indicators come from FRED, the AAMD file and the FHFA file', async ()
   assert.match(text(doc, 'insightsRiskUnempBasis'), new RegExp('^' + MONTHS[m - 1] + ' ' + y + ', Colorado statewide'));
 
   assert.equal(text(doc, 'insightsRiskVacancy'), VAC.metro.stabilized_vacancy_pct.toFixed(1) + '%');
-  assert.match(text(doc, 'insightsRiskVacancyBasis'), new RegExp('^' + VAC.meta.vintage.replace('-', ' ')));
+  assert.match(text(doc, 'insightsRiskVacancyBasis'), new RegExp('^' + VAC.meta.vintage.replace(/^(\d{4})-(Q\d)$/, '$2 $1') + (VAC.meta.vintage_note ? ', ' + VAC.meta.vintage_note : '')));
   assert.equal(doc.getElementById('insightsRiskVacancySource').getAttribute('href'), VAC.meta.source_url);
 
   assert.equal(text(doc, 'insightsRiskForeclosure'), FC.summary.latest_foreclosure_process_pct.toFixed(1) + '%');
