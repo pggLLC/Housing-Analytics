@@ -124,6 +124,10 @@ const money = (n) => '$' + Math.round(n).toLocaleString('en-US');
     let n = named(p);
     assert.ok(n.h === taxName && n.t === taxName, 'tax credit: ' + n.h + ' / ' + n.t);
     assert.doesNotMatch(p.w.location.search, /kind=mid/);
+    // A keyboard user stays on the choice they picked once the bar has redrawn for it.
+    const f = p.d.activeElement;
+    assert.ok(f && f.getAttribute && f.getAttribute('data-sp-tenure') === 'rent' && p.d.getElementById('dcStepBar').contains(f),
+      'focus after the redraw: ' + (f && f.tagName));
     p.w.dispatchEvent(new p.w.CustomEvent('coho:product', { detail: 'middle-income-rental' }));
     n = named(p);
     assert.ok(n.h === midName && n.t === midName, 'middle income: ' + n.h + ' / ' + n.t);
