@@ -570,7 +570,7 @@
   var QUAD = {
     underserved: ['High need, little funding', 'Need above the middle county, tax credit homes below it.'],
     aligned: ['High need, funded', 'Need and tax credit homes both above the middle county.'],
-    'funded-above-need': ['Above-median awards per gap, below-median gap per resident', 'Tax credit homes per 100 homes short above the middle county; homes short at 30% AMI (ACS, price-only) per 1,000 residents below it. Awards span years; the gap is today. It does not show that need is met.'],
+    'funded-above-need': ['Above-median awards per gap, below-median gap per resident', 'Tax credit homes per 100 homes short above the middle county; homes short at 30% AMI per 1,000 residents below it. Awards span years; the gap is today. It does not show that need is met.'],
     'low-need-low-funding': ['Low need, little funding', 'Need and tax credit homes both below the middle county.'],
     'not-computable': ['Not computable', 'Too few renters at 30% AMI to compare.']
   };
@@ -624,7 +624,7 @@
       ], amiRows, { noun: 'income bands', placeholder: 'Income' }) +
       '<p class="note">A home priced for a band can be rented by a household above it, so the real shortfall for the lowest incomes is larger than the count alone shows.</p>' +
       '<h2>Funding against need, by county</h2>' +
-      '<p>Counties are split at the middle county on two measures: homes short at 30% AMI per 1,000 residents (' + esc(fvn.meta.quadrant_split.gap_per_1000_residents) + '), and tax credit homes awarded per 100 homes short (' + esc(fvn.meta.quadrant_split.lihtc_units_per_100_gap) + '). Select a group to list its counties.</p>' +
+      '<p>Counties are split at the middle county on two measures: homes short at 30% AMI per 1,000 residents (' + esc(fvn.meta.quadrant_split.gap_per_1000_residents) + '), and tax credit homes awarded per 100 homes short (' + esc(fvn.meta.quadrant_split.lihtc_units_per_100_gap) + '). ' + (fvn.meta.need_source === 'chas_affordable_available' ? 'Homes short is HUD\u2019s affordable-and-available count, which leaves out cheap homes rented by higher earners. ' : '') + 'Select a group to list its counties.</p>' +
       '<div class="agency-cards">' + ['underserved', 'aligned', 'funded-above-need', 'low-need-low-funding'].map(function (k) {
         return '<a class="agency-card' + (quadOn === k ? ' is-on' : '') + '" href="' + esc(q('deep-dive', params, 'quad', quadOn === k ? null : k)) + '"><p class="lever-title">' + esc(QUAD[k][0]) + '</p><p class="metric-value">' + num(sw.quadrants[k]) + ' counties</p><p class="dq-what">' + esc(QUAD[k][1]) + '</p></a>';
       }).join('') + '</div>' +
@@ -634,7 +634,7 @@
         { key: 'gap', label: 'Homes short at 30% AMI', num: true, fmt: num },
         { key: 'per1000', label: 'Short per 1,000 residents', num: true, fmt: function (v) { return v.toFixed(1); } },
         { key: 'units', label: 'Tax credit homes', num: true, fmt: num, tip: 'Awarded ' + w.first_year + '–' + w.last_year },
-        { key: 'per100', label: 'Per 100 short', num: true, fmt: function (v) { return v.toFixed(1); }, tip: 'Tax credit homes per 100 households in the 30% AMI shortfall' },
+        { key: 'per100', label: 'Per 100 short', num: true, fmt: function (v) { return v == null ? '\u2014' : v.toFixed(1); }, tip: 'Tax credit homes per 100 households in the 30% AMI shortfall' },
         { key: 'p123', label: 'Prop 123 dollars', num: true, fmt: money },
         { key: 'quadText', label: 'Group' },
         { key: 'flags', label: 'Market notes', tip: 'high-vacancy: vacancy in the top quarter of counties. building-ahead: permits at least twice projected household growth.' }
