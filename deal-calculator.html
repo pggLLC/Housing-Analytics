@@ -6,6 +6,10 @@
   <meta name="coho-place-order" content="kept-first">
   <script>/* Light or dark, before the page paints (the site's own key and classes). */
   try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' || s === 'light') document.documentElement.classList.add(s + '-mode'); } catch (e) {}</script>
+  <script>/* A middle-income link (?kind=mid, e.g. the Middle-income rental guide's Next) makes middle income this browser's
+  choice before the step bar draws, so the bar, the title and the open MIHTC section agree (paul, 28 Dec 2026, "Rename
+  the calculators"; js/deal-calculator.js applyKindTitle). */
+  try { if (new URLSearchParams(location.search).get('kind') === 'mid') localStorage.setItem('coho:guided-product', 'middle-income-rental'); } catch (e) {}</script>
   <script>/* Rent or own (paul, 4 Dec 2026): rentals and homes for sale are two calculator pages running one script.
   A for-sale address, share link or deal file opened on the rental page goes to the for-sale page, and a rental one
   opened on the for-sale page comes back, with the whole address (every value) kept. */
