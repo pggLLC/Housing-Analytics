@@ -535,6 +535,8 @@
     "test:housing-need-face-validity": "node test/housing-need-face-validity.test.mjs",
     "test:no-coerced-zeros": "node test/ranking-index-no-coerced-zeros.test.js",
     "test:deal-calc-absence": "node test/deal-calc-absence-semantics.test.js",
+    "test:deal-tornado-gap-credit": "node test/deal-tornado-gap-credit.test.js",
+    "test:deal-p123-gap-limits": "node test/deal-p123-gap-limits.test.js",
     "test:freshness-guard": "node test/freshness-guard-dirty-tree.test.js",
     "test:ranking-augmentation": "node test/ranking-index-augmentation-present.test.js",
     "test:county-lihtc": "node test/ranking-index-county-lihtc.test.js",
