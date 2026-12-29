@@ -20,8 +20,8 @@
       "value": 65,
       "geography_level": "place",
       "confidence": "medium",
-      "source_id": "ami-gap-place-acs",
-      "as_of": "ACS 2020-2024 5-year",
+      "source_id": "ami-gap-place-chas",
+      "as_of": "HUD CHAS 2019-2023",
       "measure_type": "level"
     },
     "local_low_wage_jobs": {
@@ -36,16 +36,16 @@
       "value": 345,
       "geography_level": "place",
       "confidence": "medium",
-      "source_id": "ami-gap-place-acs",
-      "as_of": "ACS 2020-2024 5-year",
+      "source_id": "ami-gap-place-chas",
+      "as_of": "HUD CHAS 2019-2023",
       "measure_type": "level"
     },
     "renter_households_lte60": {
       "value": 248,
       "geography_level": "place",
       "confidence": "medium",
-      "source_id": "ami-gap-place-acs",
-      "as_of": "ACS 2020-2024 5-year",
+      "source_id": "ami-gap-place-chas",
+      "as_of": "HUD CHAS 2019-2023",
       "measure_type": "level"
     },
     "incommuter_households_lte60": {
@@ -61,7 +61,7 @@
       "geography_level": "place",
       "confidence": "medium",
       "source_id": "workforce-gap-renters-incommuters-vs-ami-gap",
-      "as_of": "ACS 2020-2024 5-year and LEHD LODES 2024 and ACS PUMS 2020-2024 5-year",
+      "as_of": "HUD CHAS 2019-2023 and LEHD LODES 2024 and ACS PUMS 2020-2024 5-year",
       "measure_type": "level"
     },
     "workforce_gap_units": {
@@ -69,7 +69,7 @@
       "geography_level": "place",
       "confidence": "medium",
       "source_id": "workforce-gap-renters-incommuters-vs-ami-gap",
-      "as_of": "ACS 2020-2024 5-year and LEHD LODES 2024 and ACS PUMS 2020-2024 5-year",
+      "as_of": "HUD CHAS 2019-2023 and LEHD LODES 2024 and ACS PUMS 2020-2024 5-year",
       "measure_type": "level"
     },
     "workforce_gap_pct": {
@@ -77,7 +77,7 @@
       "geography_level": "place",
       "confidence": "medium",
       "source_id": "workforce-gap-renters-incommuters-vs-ami-gap",
-      "as_of": "ACS 2020-2024 5-year and LEHD LODES 2024 and ACS PUMS 2020-2024 5-year",
+      "as_of": "HUD CHAS 2019-2023 and LEHD LODES 2024 and ACS PUMS 2020-2024 5-year",
       "measure_type": "level"
     },
     "workforce_gap_basis": {
@@ -85,23 +85,23 @@
       "geography_level": "place",
       "confidence": "medium",
       "source_id": "workforce-gap-renters-incommuters-vs-ami-gap",
-      "as_of": "ACS 2020-2024 5-year and LEHD LODES 2024 and ACS PUMS 2020-2024 5-year",
+      "as_of": "HUD CHAS 2019-2023 and LEHD LODES 2024 and ACS PUMS 2020-2024 5-year",
       "measure_type": "level"
     },
     "low_income_households_lte30": {
       "value": 65,
       "geography_level": "place",
       "confidence": "medium",
-      "source_id": "ami-gap-place-acs",
-      "as_of": "ACS 2020-2024 5-year",
+      "source_id": "ami-gap-place-chas",
+      "as_of": "HUD CHAS 2019-2023",
       "measure_type": "level"
     },
     "housing_gap_rate_lte30": {
       "value": 100,
       "geography_level": "place",
       "confidence": "medium",
-      "source_id": "ami-gap-place-acs",
-      "as_of": "ACS 2020-2024 5-year",
+      "source_id": "ami-gap-place-chas",
+      "as_of": "HUD CHAS 2019-2023",
       "measure_type": "level",
       "denominator_key": "low_income_households_lte30",
       "denominator": 65,
@@ -148,32 +148,32 @@
       "value": 65,
       "geography_level": "place",
       "confidence": "medium",
-      "source_id": "ami-gap-place-acs",
-      "as_of": "ACS 2020-2024 5-year",
+      "source_id": "ami-gap-place-chas",
+      "as_of": "HUD CHAS 2019-2023",
       "measure_type": "level"
     },
     "ami_gap_50pct": {
       "value": 140,
       "geography_level": "place",
       "confidence": "medium",
-      "source_id": "ami-gap-place-acs",
-      "as_of": "ACS 2020-2024 5-year",
+      "source_id": "ami-gap-place-chas",
+      "as_of": "HUD CHAS 2019-2023",
       "measure_type": "level"
     },
     "ami_gap_60pct": {
       "value": 0,
       "geography_level": "place",
       "confidence": "medium",
-      "source_id": "ami-gap-place-acs",
-      "as_of": "ACS 2020-2024 5-year",
+      "source_id": "ami-gap-place-chas",
+      "as_of": "HUD CHAS 2019-2023",
       "measure_type": "level"
     },
     "ami_gap_80pct": {
       "value": 0,
       "geography_level": "place",
       "confidence": "medium",
-      "source_id": "ami-gap-place-acs",
-      "as_of": "ACS 2020-2024 5-year",
+      "source_id": "ami-gap-place-chas",
+      "as_of": "HUD CHAS 2019-2023",
       "measure_type": "level"
     },
     "pct_burdened_lte30": {
