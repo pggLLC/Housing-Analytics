@@ -159,19 +159,15 @@ function runSchemaChecks() {
       }
     },
     {
-      name: 'LIHTC assumptions — 2026-Q1 vintage + hard cost matrix',
+      name: 'LIHTC assumptions — 2026 vintage, no retired hard cost matrix',
       file: 'data/policy/lihtc-assumptions.json',
       check: (d) => {
         if (!d.version || !/2026/.test(d.version)) {
           return 'version ' + d.version + ' is stale (expected 2026-*)';
         }
-        const hc = d.hardCostPerUnit || {};
-        if (!hc.family || !hc.seniors || !hc.mixedUse || !hc.supportive) {
-          return 'hardCostPerUnit missing one of family/seniors/mixedUse/supportive';
-        }
-        if (hc.family < 200000 || hc.family > 500000) {
-          return 'family hard cost $' + hc.family + ' outside plausible $200K-$500K range';
-        }
+        // The concept screen's cost a home is the Deal Calculator's starting cost (js/deal-start-cost.js) since
+        // 29 Dec 2026; the unsourced hard cost matrix is retired (Methods #m-retired-concept-cost-2026-12).
+        if (d.hardCostPerUnit) return 'hardCostPerUnit is retired; the concept screen reads js/deal-start-cost.js';
         return null;
       }
     },
