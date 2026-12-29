@@ -74,7 +74,11 @@ export function prsForEvent(name, ev, repo) {
   if (name === 'issue_comment') return ev.issue && ev.issue.pull_request ? [ev.issue.number] : [];
   if (name === 'issues') {
     const i = ev.issue || {};
-    return namedPrs(`${i.title || ''}\n${i.body || ''}`, repo);
+    // An edit can drop a PR reference: rejudge the PRs the old title and body named too,
+    // or the dropped PR keeps a stale red status (Codex, #3539).
+    const c = ev.changes || {};
+    const was = `${(c.title && c.title.from) || ''}\n${(c.body && c.body.from) || ''}`;
+    return [...new Set([...namedPrs(`${i.title || ''}\n${i.body || ''}`, repo), ...namedPrs(was, repo)])];
   }
   return [];
 }

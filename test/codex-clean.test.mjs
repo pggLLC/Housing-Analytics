@@ -47,6 +47,10 @@ check(namedPrs('rgb(#123abc) and color #fff', 'o/r').length === 0, 'colour codes
 check(prsForEvent('issue_comment', { issue: { number: 7, pull_request: {} } }, 'o/r')[0] === 7, 'a PR comment');
 check(prsForEvent('issue_comment', { issue: { number: 7 } }, 'o/r').length === 0, 'an issue comment is not about a PR');
 check(prsForEvent('workflow_run', { workflow_run: { pull_requests: [{ number: 9 }] } }, 'o/r')[0] === 9, 'a PR or review change, through workflow_run');
+{
+  const ed = prsForEvent('issues', { issue: { title: 'Codex finding on #3531', body: '' }, changes: { title: { from: 'Codex finding on #3530' } } }, 'o/r');
+  check(ed.includes(3531) && ed.includes(3530), 'an edited issue rejudges the PR it used to name');
+}
 
 // evaluate() against a fake GitHub.
 {
