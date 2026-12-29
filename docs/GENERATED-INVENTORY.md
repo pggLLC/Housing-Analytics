@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-28T22:51:52.800Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-29T00:49:05.365Z. Do not edit by hand.
 
 ---
 
@@ -37,7 +37,7 @@
 | `data-map-browser.html` | Data Map · Geographic Datasets · COHO Analytics | 85.4 KB |
 | `data-review-hub.html` | Data Trust Center | COHO Analytics | 39.8 KB |
 | `data-status.html` | Data Status | COHO Analytics | 25.3 KB |
-| `deal-calculator.html` | Deal calculator | COHO Analytics | 87.2 KB |
+| `deal-calculator.html` | Deal calculator | COHO Analytics | 87.4 KB |
 | `deal-hub.html` | Build a deal · COHO Analytics | 14.0 KB |
 | `deal-market-analysis.html` | Full market study | COHO Analytics | 9.5 KB |
 | `deal-reference.html` | Deal reference | COHO Analytics | 17.1 KB |
@@ -56,7 +56,7 @@
 | `hna-where-its-heading.html` | Where it&#x27;s heading — Housing Needs Assessment | COHO Analytics | 184.9 KB |
 | `hna-who-lives-here.html` | Who lives here — Housing Needs Assessment | COHO Analytics | 152.6 KB |
 | `housing-authority-guide.html` | Starting a Housing Authority | COHO Analytics | 53.4 KB |
-| `housing-help.html` | If you need housing now | COHO Analytics | 17.2 KB |
+| `housing-help.html` | If you need housing now | COHO Analytics | 17.5 KB |
 | `housing-legislation-2026.html` | Policy &amp; legislation | COHO Analytics | 25.8 KB |
 | `housing-needs-assessment.html` | Housing Needs Assessment | COHO Analytics | 271.1 KB |
 | `ic-summary.html` | IC Summary — COHO Analytics | 18.5 KB |
@@ -72,7 +72,7 @@
 | `market-analysis.html` | Full market study | COHO Analytics | 9.5 KB |
 | `market-intelligence.html` | Colorado Deep Dive | COHO Analytics | 1.1 KB |
 | `member-sign-in.html` | Member sign in | COHO Analytics | 9.9 KB |
-| `methods.html` | Computational Methods | COHO Analytics | 72.5 KB |
+| `methods.html` | Computational Methods | COHO Analytics | 73.2 KB |
 | `og-card.html` | Share card — COHO Analytics | 2.1 KB |
 | `opportunities-hub.html` | Opportunities · COHO Analytics | 12.3 KB |
 | `pipeline.html` | How Affordable Housing Gets Built in Colorado | COHO Analytics | 2.2 KB |
@@ -2101,7 +2101,7 @@
 
 ## Test Files
 
-842 test files found.
+846 test files found.
 
 | File | Size |
 |------|------|
@@ -2181,7 +2181,7 @@
 | `test/chfa-rent-limits.test.js` | 11.4 KB |
 | `test/chfa-round-two-brief.test.mjs` | 7.4 KB |
 | `test/chrome-working-place.test.mjs` | 5.3 KB |
-| `test/ci-suite.txt` | 14.7 KB |
+| `test/ci-suite.txt` | 14.8 KB |
 | `test/ci-tools-are-declared.test.mjs` | 9.3 KB |
 | `test/ci-verifies-bot-commits.test.js` | 5.8 KB |
 | `test/co-construction-labor-cost.test.js` | 16.2 KB |
@@ -2237,10 +2237,10 @@
 | `test/deal-calc-absence-semantics.test.js` | 13.6 KB |
 | `test/deal-calc-ami-bands.test.js` | 10.6 KB |
 | `test/deal-calc-correctness.test.js` | 4.9 KB |
-| `test/deal-calc-cost-basis-page.test.js` | 26.4 KB |
+| `test/deal-calc-cost-basis-page.test.js` | 28.0 KB |
 | `test/deal-calc-cost-limit-plan.test.js` | 3.7 KB |
 | `test/deal-calc-credit-stack-page.test.js` | 14.4 KB |
-| `test/deal-calc-doh-schedules-page.test.js` | 12.3 KB |
+| `test/deal-calc-doh-schedules-page.test.js` | 14.5 KB |
 | `test/deal-calc-equity-pricing.test.js` | 8.4 KB |
 | `test/deal-calc-for-sale-feasibility.test.js` | 21.1 KB |
 | `test/deal-calc-lender-schedules-page.test.js` | 4.5 KB |
@@ -2293,10 +2293,11 @@
 | `test/deal-gap-committed.test.js` | 3.9 KB |
 | `test/deal-gap-handoff.test.js` | 6.0 KB |
 | `test/deal-ha-partner.test.js` | 5.8 KB |
-| `test/deal-lender-schedules.test.js` | 21.9 KB |
+| `test/deal-lender-schedules.test.js` | 23.6 KB |
 | `test/deal-math-truth.test.js` | 8.8 KB |
 | `test/deal-mihtc.test.js` | 8.8 KB |
 | `test/deal-operating-budget.test.js` | 12.4 KB |
+| `test/deal-p123-gap-limits.test.js` | 3.3 KB |
 | `test/deal-perm-tax-exempt.test.js` | 2.5 KB |
 | `test/deal-permanent-financing.test.js` | 14.0 KB |
 | `test/deal-quick-estimate.test.mjs` | 31.5 KB |
@@ -2306,6 +2307,7 @@
 | `test/deal-slider-extremes.test.js` | 6.0 KB |
 | `test/deal-start-cost.test.js` | 13.4 KB |
 | `test/deal-surface-dom-guard.test.mjs` | 4.5 KB |
+| `test/deal-tornado-gap-credit.test.js` | 3.0 KB |
 | `test/deal-tracker-wording.test.js` | 5.4 KB |
 | `test/deal-workbook-checks.test.js` | 4.3 KB |
 | `test/deal-workbook-fill.test.js` | 5.1 KB |
@@ -2340,6 +2342,7 @@
 | `test/export-panel-pdf.test.mjs` | 4.4 KB |
 | `test/f116-r1-matching.test.js` | 7.2 KB |
 | `test/fee-reductions-surfaces.test.js` | 11.2 KB |
+| `test/feed-guard.test.mjs` | 5.9 KB |
 | `test/fetch-chfa-lihtc-fips.js` | 10.3 KB |
 | `test/fetch-error-surface.test.js` | 4.2 KB |
 | `test/fetch-helper-cache-size.test.js` | 2.9 KB |
@@ -2524,7 +2527,7 @@
 | `test/insights-agreement.test.mjs` | 5.3 KB |
 | `test/insights-market-pulse.test.mjs` | 7.5 KB |
 | `test/insights-nav-labels.test.mjs` | 7.6 KB |
-| `test/insights-workflow-links.test.js` | 10.5 KB |
+| `test/insights-workflow-links.test.js` | 10.6 KB |
 | `test/integration/analytics.test.js` | 4.7 KB |
 | `test/integration/economic-indicators.test.js` | 12.2 KB |
 | `test/integration/housing-needs-assessment.test.js` | 34.7 KB |
@@ -2742,6 +2745,7 @@
 | `test/signals-that-cry-wolf.test.mjs` | 8.1 KB |
 | `test/site-analytics-and-crawlers.test.js` | 7.9 KB |
 | `test/site-figures-sync.test.mjs` | 5.8 KB |
+| `test/site-health.test.mjs` | 9.3 KB |
 | `test/site-icons.test.mjs` | 2.0 KB |
 | `test/site-name-agreement.test.js` | 2.5 KB |
 | `test/site-qct-dda-evidence.test.js` | 19.5 KB |
@@ -2952,7 +2956,7 @@
 
 ## GitHub Actions Workflows
 
-89 workflow files found.
+90 workflow files found.
 
 | File | Size |
 |------|------|
@@ -2996,7 +3000,7 @@
 | `.github/workflows/external-references-check.yml` | 6.1 KB |
 | `.github/workflows/fetch-bps-monthly.yml` | 4.6 KB |
 | `.github/workflows/fetch-cdphe-boundaries.yml` | 3.9 KB |
-| `.github/workflows/fetch-census-acs.yml` | 7.0 KB |
+| `.github/workflows/fetch-census-acs.yml` | 7.2 KB |
 | `.github/workflows/fetch-chas-data.yml` | 4.6 KB |
 | `.github/workflows/fetch-chfa-apartment-survey.yml` | 3.2 KB |
 | `.github/workflows/fetch-chfa-lihtc.yml` | 5.1 KB |
@@ -3004,7 +3008,7 @@
 | `.github/workflows/fetch-county-data.yml` | 5.5 KB |
 | `.github/workflows/fetch-dola-muni-households.yml` | 4.5 KB |
 | `.github/workflows/fetch-fmr-data.yml` | 8.5 KB |
-| `.github/workflows/fetch-fred-data.yml` | 6.3 KB |
+| `.github/workflows/fetch-fred-data.yml` | 6.5 KB |
 | `.github/workflows/fetch-hmda-data.yml` | 4.3 KB |
 | `.github/workflows/fetch-hud-cpd-allocations.yml` | 2.6 KB |
 | `.github/workflows/fetch-kalshi.yml` | 5.5 KB |
@@ -3030,6 +3034,7 @@
 | `.github/workflows/run-all-workflows.yml` | 17.7 KB |
 | `.github/workflows/scrape-agenda-items.yml` | 3.5 KB |
 | `.github/workflows/site-audit.yml` | 4.1 KB |
+| `.github/workflows/site-health.yml` | 1.5 KB |
 | `.github/workflows/source-liveness-weekly.yml` | 3.4 KB |
 | `.github/workflows/source-url-sweep.yml` | 2.4 KB |
 | `.github/workflows/source-watch.yml` | 3.5 KB |
