@@ -1,0 +1,111 @@
+{
+  "about": "Words and data years that describe methods COHO has retired or data it has replaced (paul, 28 Dec 2026, \"build the methods drift check\"). scripts/audit/method-drift/check.mjs scans every research page, paper, brief and guide for them; test/method-drift.test.mjs fails on a hit, and coho-backend runs the same check on the member pages. When a method is retired (scripts/audit/nothing-lost/retired-methods.json) or a source gets a new release, add the old words or year here in the same PR. A hit is allowed only in Methods section 16 (which records retired methods by design), in a dated change note, or by an entry in allow with its reason.",
+  "retired_phrases": [
+    {
+      "id": "town-split-household-share",
+      "retired": "2026-12-28",
+      "pr": "HA #3517",
+      "now": "A town gets county growth half by its share of the county's households and half by its share of the county's household growth since 2010 (Methods section 15).",
+      "patterns": [
+        "COHO splits (?:a county total )?by households\\b(?!\\s*(?:,\\s*)?(?:and|plus|half)\\b)"
+      ]
+    },
+    {
+      "id": "renter-split-recent-movers",
+      "retired": "2026-12-26",
+      "now": "Growth is split the way households at each income rent or own today (HUD CHAS); the 2-year mover split is shown only as the high end.",
+      "patterns": [
+        "renter share of (?:new |the )?growth (?:is |comes )?(?:taken )?from (?:recent|two-year|2-year) movers"
+      ]
+    },
+    {
+      "id": "growth-migration-presets",
+      "retired": "2026-12-27",
+      "pr": "HA #3492",
+      "now": "One migration slider from 0% to 200% of the forecast (Methods section 16).",
+      "patterns": [
+        "scenario presets",
+        "half and 1\\.5 times the (?:migration )?forecast",
+        "0\\.5x? (?:and|or|to) 1\\.5x"
+      ]
+    },
+    {
+      "id": "flat-start-cost",
+      "retired": "2026-12-27",
+      "now": "The quick estimate starts at homes times the median all-in cost a home of recent Colorado applications, grown by the construction price index (Methods section 12.2).",
+      "patterns": [
+        "(?:starts?|opens?) (?:at|with) (?:a |the )?(?:flat )?\\$20,000,000"
+      ]
+    }
+  ],
+  "retired_sections": {
+    "_about": "Methods sections each retired method (scripts/audit/nothing-lost/retired-methods.json id) changes, besides section 16. Add an entry with each retirement: one missing is a finding. An empty list means the public Methods describes the method only in section 16 (the ownership engine's cost rates have no section of their own).",
+    "growth-migration-presets": [
+      "m-need-demand"
+    ],
+    "hna-tenure-recent-movers": [
+      "m-need-demand"
+    ],
+    "hna-town-share-households-only": [
+      "m-need-demand"
+    ],
+    "prop123-baseline-six-percent": [],
+    "ownership-flat-property-tax": [],
+    "ownership-flat-insurance": []
+  },
+  "vintages": [
+    {
+      "id": "hud-chas",
+      "label": "HUD CHAS",
+      "current_from": {
+        "file": "data/hna/chas_affordable_available.json",
+        "path": [
+          "meta",
+          "vintage"
+        ]
+      },
+      "near": "CHAS",
+      "window": 40
+    }
+  ],
+  "surfaces": [
+    {
+      "glob": "*.html",
+      "skip": [
+        "404.html",
+        "og-card.html",
+        "sitemap.html",
+        "search.html"
+      ]
+    },
+    {
+      "glob": "data/policy_briefs_curated.json"
+    },
+    {
+      "glob": "data/insights/catalog.json"
+    },
+    {
+      "glob": "data/member-research/*-brief.json"
+    }
+  ],
+  "dated_notes": [
+    {
+      "file": "about.html",
+      "why": "Its \"What changed\" list records past releases by date, in the words of the day."
+    }
+  ],
+  "allow": [
+    {
+      "file": "hna-what-to-do.html",
+      "rule": "hud-chas",
+      "contains": "2017-2021 ACS",
+      "why": "States the data Prop 123 set the 2024-2026 baseline from, by statute; a fact about that cycle, not this site's data."
+    },
+    {
+      "file": "housing-needs-assessment.html",
+      "rule": "hud-chas",
+      "contains": "2017-2021 ACS",
+      "why": "States the data Prop 123 set the 2024-2026 baseline from, by statute; a fact about that cycle, not this site's data."
+    }
+  ]
+}

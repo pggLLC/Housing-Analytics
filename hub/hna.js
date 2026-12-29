@@ -9,6 +9,7 @@
   var Pl = global.LabPlaces;
   var esc = Shell.esc, num = Pl.num, money = Pl.money;
   var VENDOR = global.LAB_VENDOR;
+  var ownerCostsWait = false;   // one re-render once the county owner-cost file arrives (buyIncome)
 
   // Chapter names as the live site's HNA uses them.
   var TABS = [
@@ -2949,10 +2950,17 @@
     // Income needed to buy the typical home with the public site's ownership engine, against the median household income.
     // Yearly income to buy a home at this price: 30-year fixed at the dated rate, 10% down, with the payment,
     // property tax, insurance and mortgage insurance held to 30% of income (the live HNA's assumptions).
+    // Property tax and insurance are the county's measured rates (data/hna/county-owner-costs.json, HA #3551),
+    // passed as countyFips so the engine picks them; before that file loads it uses the state row.
     function buyIncome(price) {
       var OF = global.OwnershipFinance;
       if (!OF || !OF.incomeRequiredForPrice || price == null) return null;
-      var r = OF.incomeRequiredForPrice(price, { rateAnnual: OF.MORTGAGE_RATE.rateAnnual, termYears: 30, downPaymentRate: 0.10, propertyTaxRate: 0.0065, insuranceRate: 0.0035, pmiRate: 0.005, frontEndRatio: 0.30, pmiLtvGate: true });
+      var cf = isCounty ? geoid : fips;
+      if (OF.ownerCostsFor && OF.ownerCostsReady && !OF.ownerCostsFor(cf) && !ownerCostsWait) {
+        ownerCostsWait = true;
+        OF.ownerCostsReady.then(function (doc) { if (doc) Shell.render(); });
+      }
+      var r = OF.incomeRequiredForPrice(price, { rateAnnual: OF.MORTGAGE_RATE.rateAnnual, termYears: 30, downPaymentRate: 0.10, pmiRate: 0.005, frontEndRatio: 0.30, pmiLtvGate: true, countyFips: cf });
       return r ? r.annualIncome : null;
     }
     // "Income needed to buy" is calculated, not measured: it is the ownership engine run on the typical home value.

@@ -6982,6 +6982,7 @@
           "heading": "What the state report does not say",
           "items": [
             "Which incomes the homes must reach. The state counts homes needed at all incomes. HUD's data shows Colorado about 123,122 homes short for renters at the lowest incomes, at or below 30% of area median income (HUD CHAS 2019 to 2023). That is a different measure from the 106,000 shortfall; don't add the two.",
+            "How sure the 314,350 is. Ten-year growth forecasts miss in both directions. In COHO's test of 1,177 county trend forecasts launched from 1980 to 2015, two in three landed between 0.07 and 1.38 times the growth they forecast. That tests trend forecasts, not the State's own, for which no track record is published. Read the figure as the middle of a wide range; COHO's town and county counts show that range (Methods, section 15).",
             "Towns and counties. The state reports four regions. COHO's town and county pages show need and cost burden place by place.",
             "Second homes. COHO reads the mountain region's need figure as counting some homes that will become second homes, because the state holds each region's share of empty homes steady. That is COHO's reading, not something the report says."
           ]
@@ -7016,6 +7017,11 @@
           "title": "SB24-174 Sustainable Affordable Housing Assistance (housing needs assessments)",
           "source": "Colorado General Assembly",
           "link": "https://leg.colorado.gov/bills/SB24-174"
+        },
+        {
+          "title": "Methods, section 15: homes needed, market demand and what gets built",
+          "source": "COHO Analytics",
+          "link": "https://cohoanalytics.com/methods.html#m-need-demand"
         }
       ],
       "source_quotes": [
@@ -7118,6 +7124,10 @@
         {
           "link": "https://drive.google.com/uc?export=download&id=1T9pIRab6usCUyPfg7C3n-D9YSDTD3IS4",
           "quote": "Pursuant to Senate Bill 24-174, local or regional housing needs assessments are required for most local governments by December 31, 2026"
+        },
+        {
+          "link": "https://cohoanalytics.com/methods.html#m-need-demand",
+          "quote": "The range past forecasts landed in: 0.07 to 1.38 times the forecast in two of three of 1,177 county trend forecasts launched 1980–2015 (State Demography Office estimates, 1970–2025)."
         }
       ],
       "alert_count": 0,

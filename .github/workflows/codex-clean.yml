@@ -39,22 +39,29 @@ permissions:
   issues: read
   statuses: write
 
-concurrency:
-  group: codex-clean-${{ github.event.workflow_run.head_branch || github.event.issue.number || inputs.pr || inputs.branch || github.ref }}
-  cancel-in-progress: false
-
 jobs:
   codex-clean:
-    # Comments and issues on anything else are not about a PR's review. Dependabot's
+    # Only Codex's own PR comments change a verdict (paul, 29 Dec 2026: no run per
+    # comment); comments and issues on anything else are not about a PR's review. Dependabot's
     # own events get a read-only token, so its PRs are judged on the next Codex event.
     if: >-
       github.actor != 'dependabot[bot]' && (
       github.event_name == 'workflow_run' ||
       github.event_name == 'schedule' ||
       github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' ||
-      github.event_name == 'issue_comment' && github.event.issue.pull_request ||
+      github.event_name == 'issue_comment' && github.event.issue.pull_request &&
+        github.event.comment.user.login == 'chatgpt-codex-connector[bot]' ||
       github.event_name == 'issues' && contains(github.event.issue.labels.*.name, 'codex-review') ||
       github.event_name == 'issues' && github.event.action == 'unlabeled' && github.event.label.name == 'codex-review' )
+    # Job-level, so a comment the `if` skips never enters the lane and never
+    # cancels a judgment (Codex, #3563). PR comments and PR/review changes share
+    # one lane per PR number, and a newer judgment replaces an older one: each
+    # reads the PR's current state and writes one status. Issue edits, the
+    # schedule and dispatches keep the old non-cancelling lanes, because an issue
+    # edit can name a PR (the one removed from its text) that a later edit won't.
+    concurrency:
+      group: codex-clean-${{ github.event_name == 'workflow_run' && (github.event.workflow_run.pull_requests[0].number || github.event.workflow_run.head_branch) || github.event_name == 'issue_comment' && github.event.issue.number || github.event_name == 'issues' && format('issue-{0}', github.event.issue.number) || inputs.pr || inputs.branch || github.ref }}
+      cancel-in-progress: ${{ github.event_name == 'workflow_run' || github.event_name == 'issue_comment' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

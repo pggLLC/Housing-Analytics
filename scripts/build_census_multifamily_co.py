@@ -54,7 +54,7 @@ OUT_PATH = REPO_ROOT / "data" / "census-multifamily-co.json"
 HNA_SUMMARY_DIR = REPO_ROOT / "data" / "hna" / "summary"
 PLACE_CENTROIDS_PATH = REPO_ROOT / "data" / "co-place-centroids.json"
 
-ACS_YEAR_DEFAULT = 2023  # ACS 5-year 2019–2023 release
+ACS_YEAR_DEFAULT = 2024  # ACS 5-year 2020–2024 release (the site's ACS vintage since Dec 2026)
 CO_FIPS = "08"
 
 # DP04 fields — using the *current* (post-2018) variable layout:
