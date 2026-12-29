@@ -15,8 +15,8 @@
   var FIELDS = [
     { id: 'acres', help: 'From the listing or the county assessor. Prices the site per acre and picks sales of a similar size.', label: 'Site size (acres)', step: '0.1', ex: '3.5' },
     { id: 'units', help: 'Homes the plan proposes. Gives the land cost per home.', label: 'Proposed homes', step: '1', ex: '60' },
-    { id: 'tdc', help: 'Everything but the land: construction, soft costs, fees and reserves. The Deal Calculator’s total cost less land.', label: 'Development cost, without land', step: '100000', ex: '18000000', money: true },
-    { id: 'eq', help: 'Tax credit equity plus the permanent first mortgage, from the Deal Calculator’s sources.', label: 'Equity and first mortgage', step: '100000', ex: '16000000', money: true },
+    { id: 'tdc', help: 'Everything but the land: construction, soft costs, fees and reserves. The deal calculator’s total cost less land.', label: 'Development cost, without land', step: '100000', ex: '18000000', money: true },
+    { id: 'eq', help: 'Tax credit equity plus the permanent first mortgage, from the deal calculator’s sources.', label: 'Equity and first mortgage', step: '100000', ex: '16000000', money: true },
     { id: 'soft', help: 'Gap loans and grants: state money (DOH, CHFA), HOME and local funds.', label: 'Soft sources (state, HOME, local)', step: '50000', ex: '1500000', money: true },
     { id: 'def', help: 'The part of the developer fee paid later from cash flow. It counts as a source.', label: 'Deferred developer fee', step: '50000', ex: '500000', money: true },
     { id: 'off', help: 'Roads, utility lines or other work beyond the site that the project pays for. Leave blank if none.', label: 'Off-site costs (roads, utilities)', step: '50000', ex: '250000', money: true },

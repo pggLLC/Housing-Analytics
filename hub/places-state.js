@@ -291,7 +291,7 @@
           return [geo.name, g, settingsTxt, x.year, r0(x.population), r0(x.householdsAdded), r0(x.homesNeeded), b ? r0(b.homesNeeded) : null, vacTxt, fig && fig.inCommuters != null ? fig.inCommuters : null,
             'Colorado State Demography Office forecast, ' + vintage + (ctx.isCounty ? '' : '; town share and homes math by COHO') + '; COHO Scenario Builder']; }))) + '">Download every year as CSV</a></p>' : '') +
       T.source('COHO Scenario Builder', SB_SRC + '?geoid=' + g) +
-      T.next('Next', [{ href: '#/place/' + g, label: 'Full needs assessment for ' + geo.name + ' →' }, { href: '#/market?g=' + encodeURIComponent(g), label: 'Check a site’s market here', secondary: true }, { href: '#/deal-calculator?g=' + encodeURIComponent(g), label: 'Test a project in the Deal Calculator', secondary: true }, { href: '#/places/ranking', label: 'HNA ranking', secondary: true }]);
+      T.next('Next', [{ href: '#/place/' + g, label: 'Full needs assessment for ' + geo.name + ' →' }, { href: '#/market?g=' + encodeURIComponent(g), label: 'Check a site’s market here', secondary: true }, { href: '#/deal-calculator?g=' + encodeURIComponent(g), label: 'Test a project in the Quick tax credit estimate', secondary: true }, { href: '#/places/ranking', label: 'HNA ranking', secondary: true }]);
   }
   var scMoreOpen = false;
   document.addEventListener('toggle', function (ev) { var d = ev.target; if (d && d.getAttribute && d.getAttribute('data-sc-more')) scMoreOpen = d.open; }, true);

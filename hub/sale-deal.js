@@ -1,4 +1,4 @@
-// Homes for sale, every line: the live Deal Calculator's for-sale mode in the lab. It shares the quick estimate's
+// Homes for sale, every line: the live Deal calculator's for-sale mode in the lab. It shares the quick estimate's
 // county, cost, homes and buyer target (deal-quick-sale.js), then adds what the live mode adds: floor area, the
 // owner's years in the home, the resale rule and its subsidy type, and the funding programs the Deal Engine maps to
 // the gap. Inputs are built the way deal-calculator.js builds them at the pin (readOwnershipSources and
@@ -194,7 +194,7 @@
     return '<label class="field">' + esc(label) + '<input name="' + name + '" type="number" inputmode="numeric"' + (/\(\$\)/.test(label) ? (/appreciation/.test(name) ? ' data-money="signed"' : ' data-money') : '') + (opts || '') + ' value="' + esc(value == null || (typeof value === 'number' && !isFinite(value)) ? '' : String(value)) + '" placeholder="not entered">' + (note ? '<span class="hint">' + esc(note) + '</span>' : '') + '</label>';
   }
 
-  // The Deal Calculator's for-sale mode hands its deal here: "Continue in Homes for sale" under the calculator
+  // The Deal calculator's for-sale mode hands its deal here: "Continue in Homes for sale" under the calculator
   // (js/components/calc-financials-link.js) and a for-sale link opened on #/open-calc both arrive as
   // #/sale-deal?v=1&mode-rental=ownership&..., in the calculator's own share-link format (js/deal-calculator-share.js:
   // each box by its id less "dc-"). Each box this screen has is filled once from the link, the place becomes the working
@@ -285,9 +285,9 @@
   function linkNote(o) {
     if (!o) return '';
     var list = o.got.length ? o.got.join(', ').replace(/, ([^,]*)$/, ' and $1') : 'nothing this screen uses';
-    return '<div class="sale-from-link" data-from-calc="1"><p class="callout" role="status">Opened from the Deal Calculator’s for-sale mode with its ' + esc(list) + (o.got.indexOf('resale') >= 0 ? ' inputs' : '') + '. Nothing is saved.</p>' +
+    return '<div class="sale-from-link" data-from-calc="1"><p class="callout" role="status">Opened from the deal calculator’s for-sale mode with its ' + esc(list) + (o.got.indexOf('resale') >= 0 ? ' inputs' : '') + '. Nothing is saved.</p>' +
       o.notes.map(function (n) { return '<p class="callout">' + esc(n) + '</p>'; }).join('') +
-      (o.unread.length ? '<details class="calc-unread"><summary>' + esc(String(o.unread.length)) + ' boxes from the calculator this screen does not use</summary><p class="note">They stay on the Deal Calculator: ' + esc(o.unread.join(', ')) + '. <a href="' + esc(o.back) + '">Reopen the calculator with every box ↗</a></p></details>' : '') +
+      (o.unread.length ? '<details class="calc-unread"><summary>' + esc(String(o.unread.length)) + ' boxes from the calculator this screen does not use</summary><p class="note">They stay on the deal calculator: ' + esc(o.unread.join(', ')) + '. <a href="' + esc(o.back) + '">Reopen the calculator with every box ↗</a></p></details>' : '') +
       '</div>';
   }
 
@@ -312,7 +312,7 @@
   function view(params) {
     // The gap a home as the page's first big line once the estimate runs (whole-site review 23 Dec 2026): the same figure
     // as the result card, so the page top and the card never disagree. Every input redraws the page, top included.
-    var head = T.head({ kind: 'tool', crumbs: T.trail('deal', 'Quick for-sale estimate', [{ label: 'Deal calculator', href: '#/deal-calculator' }]), title: 'Quick for-sale estimate', step: { at: '#/sale-deal', geoid: inAddress() || undefined },
+    var head = T.head({ kind: 'tool', crumbs: T.trail('deal', 'Quick for-sale estimate'), title: 'Quick for-sale estimate', step: { at: '#/sale-deal', geoid: inAddress() || undefined },
       // The for-sale path's step 4 (Codex P2 on HA #3205): the shared step bar, so the path and its next step stay in view.
       // A place in the address becomes the working place, so the bar, its onward links and the County box name one place
       // (Codex P2 on HA #3205, as deal-tool.js does for the rental calculator). T.head draws it (one page top).
@@ -362,7 +362,7 @@
       '<section class="tool-section" aria-labelledby="sale-resale-h"><h2 id="sale-resale-h">When the home resells</h2><p>How each resale rule keeps the home affordable for the next buyer, after ' + esc(x['dc-own-resale-years'] || '5') + ' years, in a falling, steady and rising market.</p>' + resaleTable(r) + '</section>' +
       '<p class="note">Calculated by the COHO Deal Engine for homes for sale. Funding programs checked ' + esc(data.programs.meta && data.programs.meta.last_verified || '') + '. Screening only, not underwriting.</p>' +
       // Step 5 is next on the for-sale path, as on the rental one (Codex P2 on HA #3205).
-      T.next('Next', [{ href: '#/recommendation', label: 'Recommendation →' }, { href: '#/for-sale', label: 'Buyer market check', secondary: true }, { href: fullLink(s), label: 'Every for-sale input in the For-sale deal calculator ↗', secondary: true }, { href: '#/deal-calculator', label: 'Back to the Deal Calculator', secondary: true }]);
+      T.next('Next', [{ href: '#/recommendation', label: 'Recommendation →' }, { href: '#/for-sale', label: 'Buyer market check', secondary: true }, { href: fullLink(s), label: 'Every for-sale input in the For-sale deal calculator ↗', secondary: true }, { href: '#/deal-calculator', label: 'Back to the deal calculator', secondary: true }]);
   }
 
   document.addEventListener('change', function (ev) {

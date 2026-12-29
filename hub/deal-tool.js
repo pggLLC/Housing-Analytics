@@ -1,4 +1,4 @@
-// Tool template: the Deal Calculator's front page. It says what the tool answers, the steps in order,
+// Tool template: the Deal calculator's front page. It says what the tool answers, the steps in order,
 // what the engine reads and how fresh it is, and where to start. The steps run in a project's
 // Homes and Financials screens (homes.js, financials.js) on the pinned copy of the live Deal Engine.
 (function (global) {
@@ -74,7 +74,7 @@
       '<section class="start-card"><h2>Build it step by step</h2><p>Step 1 starts from a place. Steps 2 to 5 sit inside a project, so the homes, rents and costs stay together. A saved project opens at step 2. Projects save in this browser only.</p>' +
       (rows ? '<ul class="plain-list">' + rows + '</ul>' : '') +
       '<div class="actions"><a class="button-link" href="#/places">Start from a place</a><a class="button-link secondary" href="#/projects">Your projects</a></div></section>' +
-      '<section class="start-card"><h2>Every line on one page</h2><p>The full Deal Calculator runs the same engine with every input on one page, including soft funding.</p>' +
+      '<section class="start-card"><h2>Every line on one page</h2><p>The full deal calculator runs the same engine with every input on one page, including soft funding.</p>' +
       '<div class="actions">' + (blocked() ? '<a class="button-link secondary" href="' + esc(blankTool()) + '">Open the full pro forma from its example ↗</a>'
         : '<a class="button-link secondary" href="' + esc(liveTool()) + '">Open the full pro forma ↗</a>') + '</div></section></div>';
   }
@@ -105,9 +105,12 @@
   }
   function view() {
     var quick = global.LabDealQuick ? global.LabDealQuick.view() : '', quickLead = lead();
+    // Named for the kind of deal (paul, 28 Dec 2026, "Rename the calculators"): the full pages are the Tax credit and
+    // For-sale deal calculators, and this page is their quick estimates.
+    var name = global.LabDealQuick && global.LabDealQuick.kind && global.LabDealQuick.kind() === 'sale' ? 'Quick for-sale estimate' : 'Quick tax credit estimate';
     return T.head({
       lead: quickLead,
-      kind: 'tool', crumbs: T.trail('deal', 'Deal calculator'), title: 'Deal calculator', step: { at: '#/deal-calculator', geoid: inAddress() || undefined },
+      kind: 'tool', crumbs: T.trail('deal', name), title: name, step: { at: '#/deal-calculator', geoid: inAddress() || undefined },
       // With an estimate on the page, its answer leads and this line follows the estimate (redesign, 22 Dec 2026).
       answer: quickLead ? null : ABOUT
     }) +

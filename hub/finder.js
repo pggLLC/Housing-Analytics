@@ -610,7 +610,7 @@
       T.next('What to do now', [{ href: '#/report?g=' + encodeURIComponent(g), label: 'Free report for ' + shortName(entry.label) }, { href: '#/projects?at=deadlines', label: 'Funding deadlines', secondary: true }, { href: '#/deals', label: 'Who got funded', secondary: true }]) +
       // To change an answer, the two steps it rests on, as before (nothing lost, Codex on HA #3497).
       (forSale() ? '<p class="note">To change the answer: <a href="#/for-sale?g=' + esc(encodeURIComponent(g)) + '">Buyer market check</a> · <a href="#/sale-deal?g=' + esc(encodeURIComponent(g)) + '">Quick for-sale estimate</a></p>'
-        : '<p class="note">To change the answer: <a href="#/market?g=' + esc(encodeURIComponent(g)) + '">Rental market check</a> · <a href="#/deal-calculator?g=' + esc(encodeURIComponent(g)) + '">Deal Calculator</a></p>');
+        : '<p class="note">To change the answer: <a href="#/market?g=' + esc(encodeURIComponent(g)) + '">Rental market check</a> · <a href="#/deal-calculator?g=' + esc(encodeURIComponent(g)) + '">Deal calculator</a></p>');
   }
 
   Shell.views.finder = finder;

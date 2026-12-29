@@ -1,4 +1,4 @@
-// The Deal Calculator's own unit grid on the Financials page (calculator move, piece B, 14 Nov 2026).
+// The Deal calculator's own unit grid on the Financials page (calculator move, piece B, 14 Nov 2026).
 // A scenario whose homes are typed in the grid (overrides.manualMix) is priced the way deal-calculator.html prices
 // its manual grid: the same field ids go to the same DealEngine.computeDeal, and the rent limits, utility allowance,
 // market rents and Prop 123 rules are read the way js/deal-calculator.js reads them at the pin (rentCeilingFor,
@@ -283,7 +283,7 @@
     var election = inp.minimumSetAsideElection, E = global.DealEngine;
 
     var h = '<input type="hidden" name="dc-unit-mix-source" value="manual">' +
-      '<h2>Homes and rents</h2><p class="note">Type the homes by income level and size. The Deal Calculator sets each rent from the rent limits you choose, the way its own unit grid does.</p>' +
+      '<h2>Homes and rents</h2><p class="note">Type the homes by income level and size. The deal calculator sets each rent from the rent limits you choose, the way its own unit grid does.</p>' +
       '<div class="field-grid">' +
       '<label class="field"><span>County</span><select name="dc-county-select">' + opts(counties, fips) + '</select><small class="note">Sets the rent limits, HUD fair market rents and market rent estimates.</small></label>' +
       '<label class="field"><span>Rent limits</span><select name="dc-rent-limit-regime">' + opts(REGIMES, regime) + '</select><small class="note" data-role="rent-limit-caption">' + esc(caption) + '. ' + esc(FORMULA[regime] || '') + '</small></label>';
