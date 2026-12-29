@@ -51,6 +51,7 @@ class GeneratedPublication(unittest.TestCase):
             self.assertEqual(manifest['files']['data/update-pr-publication-fixture.json']['bytes'],source.stat().st_size)
             self.assertEqual(source.read_text(),json.dumps({'fixture':'reviewed source update'})+'\n')
             self.assertEqual(run('node','test/file-manifest.test.js',check=False).returncode,0)
+            self.assertEqual(run('node','test/data-source-inventory-drift.test.js',check=False).returncode,0)
             self.assertEqual(run('git','diff','--name-only','--','data/update-pr-publication-fixture.json').stdout,'')
 
 if __name__ == '__main__':
