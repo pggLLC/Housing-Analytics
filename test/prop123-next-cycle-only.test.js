@@ -32,5 +32,28 @@ const note = w.document.querySelector('[data-hna-chart-scope-note="chartProp123G
 ok(note && note.textContent.includes(goal + ' homes'), 'the 2024-2026 chart note names the 2027-2029 goal');
 R.renderProp123BaselineAndFastTrack({}, 'county', 'Nowhere County', null, null);
 ok(/No DOLA filing/.test(w.document.getElementById('prop123BaselineContent').textContent), 'no filing at all still says no DOLA filing');
+// Codex on #3550 (round 3): a CDP covered by its county gets the county's goals, said as county-wide.
+const cl = w.Prop123Jurisdictions.relationship(data, 'place', 'Clifton (CDP)', 'Mesa County');
+ok(!cl.record && cl.coveredBy && cl.coveredCounty === 'Mesa County', 'Clifton is covered by Mesa County in the data');
+const clCtx = { geoLabel: 'Clifton (CDP)', sourceLoaded: true, coveredBy: cl.coveredBy, coveredCounty: cl.coveredCounty, countyCount: 0 };
+R.renderProp123BaselineAndFastTrack({}, 'place', 'Clifton (CDP)', cl.record, cl.nextCycle, clCtx);
+const clCard = w.document.getElementById('prop123BaselineContent').textContent;
+ok(/Covered by Mesa County/.test(clCard) && /county-wide/.test(clCard), 'Clifton goal card says Mesa County’s filing covers it, county-wide');
+ok(!/Its 2027–2029 filing/.test(clCard) && !/No 2024–2026 filing/.test(clCard) && !/No DOLA filing/.test(clCard), 'Clifton goal card does not give the county goal as Clifton’s own');
+if (cl.nextCycle && cl.nextCycle.filing && cl.nextCycle.filing.unit_goal != null) {
+  ok(clCard.includes(Number(cl.nextCycle.filing.unit_goal).toLocaleString('en-US') + ' homes'), 'Clifton goal card names Mesa County’s 2027-2029 goal');
+}
+R.renderProp123Section({}, 'place', '08077', cl.record, cl.nextCycle, clCtx);
+const clNote = w.document.querySelector('[data-hna-chart-scope-note="chartProp123Growth"]');
+ok(clNote && /Mesa County/.test(clNote.textContent) && /county-wide/.test(clNote.textContent), 'Clifton chart note says the goal is Mesa County’s, county-wide');
+
+// Codex on #3550 (round 3): a failed load is not "no filing", even for a filer such as Durango.
+const offCtx = { geoLabel: 'Durango', sourceLoaded: false, coveredBy: null, coveredCounty: null, countyCount: 0 };
+R.renderProp123BaselineAndFastTrack({}, 'place', 'Durango', null, null, offCtx);
+const offCard = w.document.getElementById('prop123BaselineContent').textContent;
+ok(/Source unavailable/.test(offCard) && !/No DOLA filing/.test(offCard) && !/has no commitment filing/.test(offCard), 'failed load says source unavailable, not no filing');
+R.renderProp123Section({}, 'place', '08067', null, null, offCtx);
+const offNote = w.document.querySelector('[data-hna-chart-scope-note="chartProp123Growth"]');
+ok(offNote && /did not load/.test(offNote.textContent), 'failed load chart note says the list did not load');
 console.log('  prop123-next-cycle-only: ' + (failures ? 'FAIL (' + failures + ')' : 'PASS') + ' (' + checks + ' checks)');
 if (failures) process.exit(1);

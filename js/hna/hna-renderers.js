@@ -7711,7 +7711,39 @@
   // Prop 123 / compliance (stubs)
   // ---------------------------------------------------------------------------
 
-  function renderProp123Section(profile, geoType, countyFips, record, nextCycle) {
+  // The goal from one DOLA record: its verified requirement, else the homes its filing projects.
+  function prop123GoalOf(r, safeNum) {
+    var v = r && r.compliance_verified;
+    if (v && v.required_units_met != null) return safeNum(v.required_units_met);
+    return r && r.proposed_units != null ? safeNum(r.proposed_units) : null;
+  }
+
+  // What the goal cards may say when this place has no filing of its own:
+  // 'unavailable' (DOLA's list did not load), 'county' (one county's filing
+  // covers this CDP: its goals are county-wide, not the CDP's), 'counties'
+  // (a CDP across county lines), or null. Codex on #3550 (Clifton, Durango).
+  function prop123NoOwnFiling(record, ctx) {
+    if (record) return null;
+    if (ctx && ctx.sourceLoaded === false) return 'unavailable';
+    if (ctx && ctx.coveredCounty) return 'county';
+    if (ctx && ctx.countyCount > 1) return 'counties';
+    return null;
+  }
+
+  function prop123CountyLine(placeLabel, ctx, nextCycle, safeNum, fmtNum, esc) {
+    esc = esc || escHtml;
+    var county = ctx.coveredCounty;
+    var first = prop123GoalOf(ctx.coveredBy, safeNum);
+    var next = nextCycle && nextCycle.filing && nextCycle.filing.unit_goal != null ? safeNum(nextCycle.filing.unit_goal) : null;
+    var parts = [];
+    if (first != null) parts.push('its 2024–2026 goal is ' + fmtNum(first) + ' homes');
+    if (next != null) parts.push('its 2027–2029 goal is ' + fmtNum(next) + ' homes');
+    return esc(placeLabel || 'This place') + ' is unincorporated, so ' + esc(county) + '’s filing covers it. '
+      + (parts.length ? 'The goals are county-wide, not split by place: ' + parts.join(', and ') + '.'
+        : 'DOLA lists no goal for that filing.');
+  }
+
+  function renderProp123Section(profile, geoType, countyFips, record, nextCycle, ctx) {
     // Renders the two Prop 123 charts from DOLA's own figure for the
     // jurisdiction: its verified requirement where DOLA has one, else the
     // homes its filing projects (data/policy/prop123_jurisdictions.json).
@@ -7746,9 +7778,17 @@
     }
     // A place with only a 2027–2029 filing: the 2024–2026 charts stay empty, and
     // say where its goal is (Codex on #3550: Alamosa County, Northglenn).
-    const laterGoal = !added && nextCycle && nextCycle.filing && nextCycle.filing.unit_goal != null
+    const noOwn = prop123NoOwnFiling(record, ctx);
+    const laterGoal = !added && !noOwn && nextCycle && nextCycle.filing && nextCycle.filing.unit_goal != null
       ? safeNum(nextCycle.filing.unit_goal) : null;
-    setChartScopeNote('chartProp123Growth', laterGoal != null
+    const placeName = ctx && ctx.geoLabel ? ctx.geoLabel : 'This place';
+    setChartScopeNote('chartProp123Growth', noOwn === 'unavailable'
+      ? 'DOLA’s filing list did not load, so the goal cannot be shown. Try again later.'
+      : noOwn === 'county'
+      ? 'No filing of its own to chart. ' + prop123CountyLine(placeName, ctx, nextCycle, safeNum, fmtNum, function (v) { return String(v); })
+      : noOwn === 'counties'
+      ? 'No filing of its own to chart. It spans more than one county; each county’s filing covers its part (see the filing card).'
+      : laterGoal != null
       ? 'No 2024–2026 filing on DOLA’s list, so no 2024–2026 goal to chart. The 2027–2029 filing’s goal is '
         + fmtNum(laterGoal) + ' homes.'
       : null);
@@ -7824,7 +7864,13 @@
     const statusEl = document.getElementById('prop123HistoricalStatus');
     if (statusEl) {
       const next = record && record.next_cycle && record.next_cycle.unit_goal != null ? safeNum(record.next_cycle.unit_goal) : null;
-      statusEl.textContent = goal == null
+      statusEl.textContent = goal == null && noOwn === 'unavailable'
+        ? 'DOLA’s filing list did not load, so there is no goal to show. Try again later.'
+        : goal == null && noOwn === 'county'
+        ? prop123CountyLine(placeName, ctx, nextCycle, safeNum, fmtNum, function (v) { return String(v); }) + ' From 2027 the goal is set from building permits (HB26-1313).'
+        : goal == null && noOwn === 'counties'
+        ? 'No filing of its own. It spans more than one county; each county’s filing covers its part. From 2027 the goal is set from building permits (HB26-1313).'
+        : goal == null
         ? 'No commitment filing on DOLA’s list, so there is no goal to show. From 2027 the goal is set from building permits (HB26-1313).'
         : `The 2024–2026 goal: ${fmtNum(goal)} homes (${goalWhat}). ` +
           (next != null ? `For 2027–2029 the filing’s goal is ${fmtNum(next)} homes. ` : '') +
@@ -7851,7 +7897,7 @@
   }
 
   // record: this jurisdiction's own DOLA commitment filing, if it has one.
-  function renderProp123BaselineAndFastTrack(profile, geoType, geoLabel, record, nextCycle) {
+  function renderProp123BaselineAndFastTrack(profile, geoType, geoLabel, record, nextCycle, ctx) {
     var safeNum = U().safeNum;
     var fmtNum  = U().fmtNum;
 
@@ -7867,7 +7913,17 @@
         : (nextCycle && nextCycle.filing && nextCycle.filing.unit_goal != null ? safeNum(nextCycle.filing.unit_goal) : null);
       var nextLine = nextGoal != null ? ' For 2027–2029 the filing’s goal is ' + fmtNum(nextGoal) + ' homes.' : '';
       var head, lead;
-      if (dolaRequired != null) {
+      var noOwn = prop123NoOwnFiling(record, ctx);
+      if (noOwn === 'unavailable') {
+        head = 'Source unavailable';
+        lead = 'DOLA’s filing list did not load, so the goal cannot be shown. Try again later.';
+      } else if (noOwn === 'county') {
+        head = 'Covered by ' + escHtml(ctx.coveredCounty);
+        lead = prop123CountyLine(geoLabel, ctx, nextCycle, safeNum, fmtNum);
+      } else if (noOwn === 'counties') {
+        head = 'Covered by its counties';
+        lead = escHtml(geoLabel || 'This place') + ' is unincorporated and spans more than one county; each county’s filing covers its part. The filing card lists them.';
+      } else if (dolaRequired != null) {
         head = fmtNum(dolaRequired) + ' homes required (DOLA)';
         lead = 'DOLA counts ' + fmtNum(dolaRequired) + ' homes as '
           + escHtml(geoLabel || 'this jurisdiction') + '’s required 2024–2026 commitment, verified '
