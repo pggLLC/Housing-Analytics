@@ -17,6 +17,11 @@ on:
 
 permissions: {}
 
+# One lane per PR: a newer push or review replaces a waiting mark.
+concurrency:
+  group: codex-clean-trigger-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
   mark:
     runs-on: ubuntu-latest

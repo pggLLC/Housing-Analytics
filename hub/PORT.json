@@ -21,7 +21,7 @@
   "policy-hub.html"
  ],
  "lab": {
-  "commit": "3b72845f710382a82e8fbfed742fbf396ed19b2d",
+  "commit": "d2df17c01c86c31786ca1a17314e47068c8a3632",
   "dirty": false
  },
  "files": {
@@ -77,7 +77,7 @@
   "hub/guide-extract.js": "a32f06640c58f375eda96ac707162552ceabfe297aabad523e97c86cf6d1633d",
   "hub/guide.js": "1b0156df8d9ff50b303110e8bc27b6331e41eb69835072d5388621a16d44104e",
   "hub/hna-dola.js": "00a10956d5334ab9d6d4580334eb98cf4c2313e183ee561b2292325850fee632",
-  "hub/hna.js": "fa905c1323318e41b505a6e2b5347fec9eb6d9b282feb4bbc103b6a345c8e7fc",
+  "hub/hna.js": "43efcfb38599bc5f13d4430fe27d60badae700d1fab7b6d22d06d82e036f7e7c",
   "hub/home.css": "784850b3133605e29fde265ce7b1ac907d236c0bc6ac512b0cf72b2ea1f31a82",
   "hub/home.js": "55c8709dcf5c4d5e76899f86cba74ff457836def2e673c3436f1160e1785c4b2",
   "hub/homes.js": "d50352699242fbf6e0118a5e9e8582b483a947688c22b8043f74c98965371dfb",
@@ -174,7 +174,7 @@
   "js/local-incentives-data.js": "f1ad486017680b9af8781485def973e6f3294634c0ae96542c7e0a27cebc55a5",
   "js/components/land-value-tool.js": "0eba8f5627fa56db6ef73e2d8a37e11671ce02b2bc6871323d5b806fde620cfb",
   "js/land-comps.js": "f44d06e4a206699667d7ae316db1a65dbffe75a8364b2316c5a91bab55afad4f",
-  "js/data-source-inventory.js": "45be89dd70dd45de524b8bd74e9802527704d86e903558343654d0f2c3b6ffe1",
+  "js/data-source-inventory.js": "c0ae505e10112ce956e5d9d0574badf1eefe3c4b1d5658a1744be35837619a6b",
   "js/provenance-label.js": "3ff209e63e783bef704042871c665727bcd9f49bec3e5c84a5f1a3118e589b05",
   "js/hna/hna-ownership-need.js": "93f2d39100e5201a0bc50f29794e15068e6168aab1cb86d31b6d94308a8387ef",
   "js/hna/ownership-resale.js": "cc92b329b502d004c28449772649f21d39aa673efdfb4378ca8e9c0b7e5b2f93",
@@ -200,7 +200,7 @@
   "js/market-analysis-supply.js": "9b388a34c5176eac431cfdbd2bf72467e5fbd338f649ba6e0269275aa88ff3b1",
   "js/fred-commodities.js": "d1c9dfc423de4bcbc2c3028f7f8f2be2b8f5dd4765f78016fd03eefc6442e145",
   "js/components/equity-pricing.js": "7d8ba1c5c408b51949f6605dfa0cfb8a09f4c74e5d32f3518c3452a63a4240bf",
-  "js/components/market-pulse.js": "46c29a2f5ede3d77b03f6b255b2cc56dee869130f61d908ddd7dead9c663d8c9",
+  "js/components/market-pulse.js": "2c9e3e3395e62074368bfb88f4b199967727fa27929592a21ad74e77a7741ef6",
   "js/components/coho-brand.js": "0e85766f047d6b560062d68d4c3a2fab5f3161e6d5543ffabc7e27cdb881296d",
   "js/components/page-pdf.js": "9d96e524b12fb6011d7e62d27c1aa4fd17efed7de46199140f488d52220b60fb",
   "assets/brand/coho-logo-white.jpg": "4cb5c901c0e4877e3d8721ca9389b28edd0abbc6dfc614727f620dfe0628a71d",

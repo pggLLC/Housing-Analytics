@@ -101,9 +101,11 @@ if (propBody) {
   assert(propBody.includes('chartProp123Historical'),
     'renderProp123Section references #chartProp123Historical');
   // The 2024–2026 goal is 3% of the baseline per year, simple not compound
-  // (C.R.S. § 29-32-105(1)(a)); the charts plot the shared rule.
-  assert(/calculateGrowthTarget/.test(propBody) && !/Math\.pow\(\s*1\.03/.test(propBody),
-    'renderProp123Section plots calculateGrowthTarget, not a compounding 1.03^n');
+  // (C.R.S. § 29-32-105(1)(a)); the charts add DOLA's goal a third a year.
+  assert(!/Math\.pow\(\s*1\.03/.test(propBody), 'renderProp123Section does not compound 1.03^n');
+  // Drift review 27 Dec 2026: the goal is DOLA's own figure, never a share of all homes.
+  assert(!/0\.06\b/.test(propBody) && /required_units_met/.test(propBody) && /proposed_units/.test(propBody),
+    'renderProp123Section plots DOLA\'s figure, not a 6%-of-all-homes estimate');
 }
 
 console.log('\n[test] All orphan IDs resolve in chart-id coherence check');

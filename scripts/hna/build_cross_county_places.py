@@ -37,7 +37,7 @@ Format::
       "meta": {
         "generated_at": "...",
         "source": "Census ACS county-(or-part) hierarchy",
-        "vintage": 2023,
+        "vintage": 2024,
         "count_total_places": 513,
         "count_cross_county": 37
       },
@@ -78,7 +78,7 @@ REPO_ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', '..')
 GEO_REGISTRY = os.path.join(REPO_ROOT, 'data', 'hna', 'geography-registry.json')
 OUT_FILE = os.path.join(REPO_ROOT, 'data', 'hna', 'cross-county-places.json')
 
-DEFAULT_VINTAGE = 2023
+DEFAULT_VINTAGE = 2024  # ACS 5-year 2020-2024, the vintage the rest of the site reads
 COLORADO_FIPS = '08'
 REQ_DELAY = 0.20
 TIMEOUT = 8
@@ -190,6 +190,10 @@ def main() -> int:
 
     print()
     print(f'Summary: {len(cross_county)} cross-county places out of {len(places)} ({api_failures} API failures)')
+    # A place that failed would silently drop out of the list, so a run with any failure keeps the old file.
+    if api_failures and not args.limit:
+        print(f'✗ {api_failures} place(s) failed; {OUT_FILE} left as it was')
+        return 1
 
     payload = {
         'meta': {
