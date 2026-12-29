@@ -247,6 +247,94 @@
     else if (typeof fetch === 'function') fetch('data/fred-data.json').then(function (r) { return r.ok ? r.json() : null; })
       .then(function (doc) { if (doc) { _fredForBuilder = doc; refreshStartCost(); } }).catch(function () {});
   }
+  // The homes from the Market check (paul, 28 Dec 2026: "full calculator should open based on market analysis, or start
+  // at number of homes"; after an independent QA, picked "Market check homes only"). The Market check keeps the homes and AMI
+  // mix set under Capture rate for its place in this tab (sessionStorage coho-market-scenario-v1, hub/market.js), as
+  // the quick estimate reads them. The full calculator opens on them only while its own 60-home start is untouched:
+  // no link, no saved rent schedule, no homes typed. The start cost then follows them (Methods #m-quick-cost).
+  var MARKET_KEY = 'coho-market-scenario-v1', MARKET_TIERS = [30, 40, 50, 60];
+  function marketScenarioFor(geoids) {
+    try {
+      var o = JSON.parse(window.sessionStorage.getItem(MARKET_KEY) || 'null');
+      if (!o || o.v !== 1 || o.undone || geoids.indexOf(String(o.g)) < 0) return null;
+      var mix = {}, n = 0;
+      if (o.mx && typeof o.mx === 'object') MARKET_TIERS.forEach(function (t) { var x = Math.max(0, Math.round(+o.mx[t]) || 0); mix[t] = x; n += x; });
+      else if (MARKET_TIERS.indexOf(+o.t) > -1) { n = Math.round(+o.u) || 0; MARKET_TIERS.forEach(function (t) { mix[t] = t === +o.t ? n : 0; }); }
+      return n >= 1 && n <= 1000 ? { g: String(o.g), units: n, mix: mix } : null;
+    } catch (_) { return null; }
+  }
+  function marketHomesUntouched() {
+    // A place in the address (?geoid=, as the step bar and menus carry it) is navigation, not a saved deal;
+    // any other link setting is a share link or deal file and keeps its own homes (Codex, #3525).
+    var deal = linkParams(); deal.delete('geoid'); deal.delete('fips');
+    if (forSalePage() || deal.toString()) return false;
+    var ids = ['dc-units'].concat(DEAL_AMI_BANDS.map(function (p) { return 'dc-units-' + p; }));
+    return ids.every(function (id) { var el = document.getElementById(id); return !el || String(el.value) === String(el.defaultValue); })
+      && !(_resolvedDealMix && (_resolvedDealMix.active || _resolvedDealMix.available));
+  }
+  function pageGeoids() {
+    var out = [], key = _dcGetJurisdictionGeoKey(), county = document.getElementById('dc-county-select');
+    if (key) out.push(key.split(':')[1]);
+    if (county && county.value) out.push(String(county.value));
+    return out;
+  }
+  function setMarketRows(m, why) {
+    var prov = window.InputProvenance;
+    DEAL_AMI_BANDS.forEach(function (pct) {
+      var inp = document.getElementById('dc-units-' + pct), chk = document.getElementById('dc-chk-' + pct);
+      var u = m ? (m.mix[pct] || 0) : Number(inp && inp.defaultValue) || 0;
+      if (chk) chk.checked = m ? u > 0 : chk.defaultChecked;
+      if (inp) { inp.value = String(u); if (prov && m) prov.mark(inp, { status: 'yours', why: why }); }
+    });
+    var units = document.getElementById('dc-units');
+    if (units) { units.value = m ? String(m.units) : units.defaultValue; if (prov && m) prov.mark(units, { status: 'yours', why: why }); }
+  }
+  // The note describes the homes only while they are still the Market check's: an edit to the homes or the mix
+  // removes it, as the quick estimate's own line does (Codex, #3525).
+  function marketNoteStale(note) {
+    var m = note && note._marketMix;
+    if (!m) return true;
+    var units = document.getElementById('dc-units');
+    if (units && String(units.value) !== String(m.units)) return true;
+    return DEAL_AMI_BANDS.some(function (pct) {
+      var inp = document.getElementById('dc-units-' + pct), chk = document.getElementById('dc-chk-' + pct);
+      var want = m.mix[pct] || 0, have = inp ? (Number(inp.value) || 0) : 0;
+      if (chk && !chk.checked) have = 0;
+      return have !== want;
+    });
+  }
+  function applyMarketHomes() {
+    if (!marketHomesUntouched()) return;
+    var m = marketScenarioFor(pageGeoids());
+    if (!m) return;
+    var words = MARKET_TIERS.filter(function (t) { return m.mix[t] > 0; }).map(function (t) { return m.mix[t] + ' at ' + t + '%'; }).join(', ');
+    setMarketRows(m, 'Set in your Market check for this place: ' + words + ' AMI.');
+    var unitsEl = document.getElementById('dc-units');
+    var note = document.getElementById('dc-market-homes');
+    if (!note && unitsEl) {
+      note = document.createElement('p');
+      note.id = 'dc-market-homes'; note.className = 'dc-hint';
+      note.style.cssText = 'margin:.3rem 0 0;font-size:.82rem;color:var(--muted);';
+      // The quick start's homes line is what a visitor sees first; the pro forma's own field is further down.
+      // js/deal-calculator-quick.js moves the note there too if it renders later.
+      var qHomes = document.getElementById('dq-homes');
+      if (qHomes) qHomes.insertAdjacentElement('afterend', note);
+      else (unitsEl.closest('label') || unitsEl).insertAdjacentElement('afterend', note);
+    }
+    if (note) {
+      note._marketMix = m;
+      note.textContent = 'From your Market check: ' + m.units + ' homes (' + words + ' AMI). ';
+      var undo = document.createElement('button');
+      undo.type = 'button'; undo.className = 'btn-link';
+      undo.style.cssText = 'min-height:44px;padding:.1rem .35rem;border:0;background:none;color:var(--link,var(--accent));font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;'; undo.textContent = 'Use the 60-home start instead';
+      undo.addEventListener('click', function () {
+        try { var o = JSON.parse(window.sessionStorage.getItem(MARKET_KEY) || 'null'); if (o) { o.undone = true; window.sessionStorage.setItem(MARKET_KEY, JSON.stringify(o)); } } catch (_) {}
+        setMarketRows(null); note.remove(); recalculate();
+      });
+      note.appendChild(undo);
+    }
+    recalculate();
+  }
   function costTableHtml() {
     var cb = costBasisModule();
     if (!cb) return '<p>Cost lines are unavailable: js/deal-cost-basis.js did not load.</p>';
@@ -4454,6 +4542,14 @@
             return '<option value="' + o[0] + '"' + ((t.stateRequest ? 'yes' : 'no') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
           }).join('') + '</select></label>'
         + '  </div>'
+        // Prop 123 money reaches a tax credit deal two ways with different limits (Codex on #3534): the QAP 3.B.9
+        // pilot award, a fixed amount a home offered with the credit award, and OEDIT's open-round LIHTC Gap Finance
+        // loan for a deal already awarded (1.05 coverage, 10% of cost, $6,000,000; Guidelines 18 Oct 2026).
+        + '  <label class="dc-tr-p123path-wrap" style="display:' + (t.program === 'prop123' ? 'block' : 'none') + ';margin-top:0.5rem;"' + (t.program === 'prop123' ? '' : ' hidden') + '>Prop 123 route'
+        + '    <select class="dc-tr-p123path" style="' + inputCss + '">'
+        + [['pilot', 'Award with the tax credit application (QAP 3.B.9 pilot)'], ['open_round', 'Open-round Gap Finance loan, after a credit award']].map(function (o) {
+            return '<option value="' + o[0] + '"' + ((t.pathway || 'pilot') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
+          }).join('') + '</select></label>'
         + '  <label style="display:block;margin-top:0.5rem;">Repayment obligation <select class="dc-tr-type" style="' + inputCss + '">' + loanTypeOptions(dealEngine().loanTerms(t).loan.type) + '</select></label>'
         + '  <details style="margin-top:var(--sp2);">'
         + '    <summary style="cursor:pointer;min-height:44px;">Loan terms and cash-flow priority</summary>'
@@ -4487,6 +4583,7 @@
         if (t.stateRequest === undefined) t.stateRequest = defaultStateRequest(t.program);
         if (t.status === undefined) t.status = 'pending';
         if (t.activity === undefined) t.activity = '';
+        if (t.program === 'prop123' && !t.pathway) t.pathway = 'pilot';
       });
       host.innerHTML = _softTranches.map(_trancheRowHtml).join('');
       if (provenance) {
@@ -4516,8 +4613,15 @@
           rowEl.querySelector('.dc-tr-doh').innerHTML = dohGroupOptions(t);
           t.stateRequest = defaultStateRequest(t.program);
           rowEl.querySelector('.dc-tr-state').value = t.stateRequest ? 'yes' : 'no';
+          if (t.program === 'prop123' && !t.pathway) t.pathway = 'pilot';
+          rowEl.querySelector('.dc-tr-p123path').value = t.pathway || 'pilot';
+          // An inline display would override [hidden], so the two move together (Codex on #3534).
+          var p123Wrap = rowEl.querySelector('.dc-tr-p123path-wrap');
+          p123Wrap.hidden = t.program !== 'prop123';
+          p123Wrap.style.display = t.program === 'prop123' ? 'block' : 'none';
           recalculate();
         });
+        rowEl.querySelector('.dc-tr-p123path').addEventListener('change', function () { t.pathway = this.value; recalculate(); });
         rowEl.querySelector('.dc-tr-activity').addEventListener('change', function () { t.activity = this.value; recalculate(); });
         rowEl.querySelector('.dc-tr-status').addEventListener('change', function () { t.status = this.value; recalculate(); });
         rowEl.querySelector('.dc-tr-state').addEventListener('change', function () { t.stateRequest = this.value === 'yes'; recalculate(); });
@@ -4566,7 +4670,7 @@
         // A new row starts as the Prop 123 (OEDIT) loan on its published terms: must-pay at 2.5% over 40 years
         // (CHFA 2027-28 QAP 3.B.9, "must-pay position"), priority 8. Until 30 Nov 2026 it started at 0%, accrue and
         // defer, which treated a must-pay loan as optional to repay (site audit). Change the terms for other programs.
-        _softTranches.push({ id: ++_trancheCounter, program: 'prop123', amount: 0, mode: 'loan', rate: 2.5, term: 40, maturity: 40, ioYears: 0, loanType: 'amortizing', cashflowPayPct: 100, priority: 8 });
+        _softTranches.push({ id: ++_trancheCounter, program: 'prop123', pathway: 'pilot', amount: 0, mode: 'loan', rate: 2.5, term: 40, maturity: 40, ioYears: 0, loanType: 'amortizing', cashflowPayPct: 100, priority: 8 });
         renderSoftTranches();
         recalculate();
       });
@@ -5102,7 +5206,7 @@
     add.forEach(function (x) {
       if (x.k === 'doh') newRows.push(x.grant ? { program: 'doh_hdg', amount: x.amt, mode: 'grant', rate: 0, term: 0, maturity: 0, ioYears: 0, loanType: 'amortizing', cashflowPayPct: 100, priority: 6, fundSource: 'nonfederal' }
         : { program: 'doh_hdg', amount: x.amt, mode: 'loan', rate: 2, term: Math.min(50, Math.ceil(seniorTerm + 0.5)), maturity: Math.min(50, Math.ceil(seniorTerm + 0.5)), ioYears: 0, loanType: 'cash_flow', cashflowPayPct: 50, priority: 6, fundSource: 'nonfederal' });
-      if (x.k === 'p123') newRows.push({ program: 'prop123', amount: x.amt, mode: 'loan', rate: 2.5, term: 40, maturity: 40, ioYears: 0, loanType: 'amortizing', cashflowPayPct: 100, priority: 8, fundSource: 'nonfederal' });
+      if (x.k === 'p123') newRows.push({ program: 'prop123', pathway: 'pilot', amount: x.amt, mode: 'loan', rate: 2.5, term: 40, maturity: 40, ioYears: 0, loanType: 'amortizing', cashflowPayPct: 100, priority: 8, fundSource: 'nonfederal' });
     });
     // A state credit the other sources leave no need for is not offered (CHFA sizes it to the gap, QAP 3.M.1).
     function hypGap(withState) {
@@ -5149,7 +5253,16 @@
     if (btn) { btn.hidden = !add.length; btn.textContent = add.length > 1 ? 'Enter the ' + add.length + ' that fit' : 'Enter the one that fits'; }
     var srcEl = document.getElementById('dc-fill-source');
     if (srcEl) srcEl.textContent = 'Rules: CHFA 2027-2028 QAP 3.L, 3.M.1 and 3.B.9; CHFA program records in data/policy/soft-funding-status.json' +
-      (j123 && j123.asOf ? '; Prop 123 commitments from DOLA\u2019s status sheet as of ' + j123.asOf : '') + '. The AMI midpoint counts every income-restricted home (QAP 3.B.9).';
+      (j123 && j123.asOf ? '; Prop 123 commitments from DOLA\u2019s status sheet as of ' + j123.asOf : '') + '. The AMI midpoint counts every income-restricted home (QAP 3.B.9).' +
+      // Assumptions check F55 (28 Dec 2026): QAP 3.B.9 divides by "the total units" and gives a market-rate home no AMI,
+      // so with market homes the QAP can be read two ways. Both are shown until CHFA says which it means.
+      (function () {
+        var total = numeric(result && result.units), mkt = isFinite(total) && mp.units > 0 ? Math.round(total - mp.units) : 0;
+        if (!(mkt > 0) || mp.midpoint == null) return '';
+        var allUnits = Math.round(mp.midpoint * mp.units / total * 10) / 10;
+        return ' This deal also has ' + mkt + ' market-rate home' + (mkt === 1 ? '' : 's') + '. The QAP divides by \u201cthe total units\u201d but gives a market-rate home no AMI, so it can be read two ways: ' +
+          (Math.round(mp.midpoint * 10) / 10) + '% over the ' + mp.units + ' income-restricted homes (used here), or ' + allUnits + '% if the market-rate homes count in the total at no AMI. Ask CHFA which it means before relying on the DOH line.';
+      })();
     _gapFillPlan = { add: add, rows: newRows };
     renderIfAwardedGap(add.length && after != null && isFinite(after) ? { gap: after, tdc: numeric(result.tdc), names: add.map(function (x) { return x.label; }) } : null);
     _gapFillExport = {
@@ -5212,6 +5325,10 @@
     observeSubjectProject();
     _resolvedDealMix = resolveDealMix();
     renderDealMixContext(_resolvedDealMix);
+    // A saved rent schedule that resolves later sets the homes itself: the Market check note no longer
+    // describes them (Codex, #3525).
+    var _mkNote = document.getElementById('dc-market-homes');
+    if (_mkNote && ((_resolvedDealMix && _resolvedDealMix.available) || marketNoteStale(_mkNote))) _mkNote.remove();
     // A saved rent schedule or a loaded mix can set the homes without an
     // input event; keep the untouched starting budget sized to them.
     var _startMoved = _startCostFollows ? setStartCostValues(true) : null;
@@ -6699,12 +6816,34 @@
         var vacLoNoi = numeric(tornado.vacLoNoi);
         var vacHiNoi = numeric(tornado.vacHiNoi);
 
+        var priceWords = '$' + Math.max(0.70, eqP - 0.03).toFixed(2) + ' to $' + Math.min(1.05, eqP + 0.03).toFixed(2) + '/credit';
+        // When CHFA's gap calculation sets the credit, the price changes the credit needed, not the equity
+        // (engine tornado.creditByGap). The bar is the 10-year credit, so it sits on the same dollar scale as the rest.
+        // The equity holds only while the credit needed stays under CHFA's other limits (Method One, and Method
+        // Three when planned): at an end price that reaches one, the engine caps the credit and the equity falls,
+        // and the note says so (Codex on #3534).
+        function gapPriceNote() {
+          var lead = '$' + Math.min(1.05, eqP + 0.03).toFixed(2) + ' to $' + Math.max(0.70, eqP - 0.03).toFixed(2) + '/credit (a higher price needs less credit). CHFA\'s gap calculation sets this credit, so the price changes the credit needed';
+          var ends = [[numeric(tornado.pHi), eqHi], [numeric(tornado.pLo), eqLo]].filter(function (e) { return Number.isFinite(e[1]) && Math.abs(e[1] - equity) > 0.5; });
+          if (!ends.length) return lead + ', not the equity (' + fmt(equity) + ' either way).';
+          return lead + '. ' + ends.map(function (e) {
+            return 'At $' + e[0].toFixed(2) + ' the credit needed reaches CHFA\'s limit from its other methods, so equity is ' + fmt(e[1]) +
+              ', ' + fmt(Math.abs(equity - e[1])) + (e[1] < equity ? ' less' : ' more') + ' than ' + fmt(equity) + '.';
+          }).join(' ');
+        }
+        var priceFactor = tornado.creditByGap
+          ? { label: 'Credit needed (price)', low: numeric(tornado.creditHi) * 10, high: numeric(tornado.creditLo) * 10,
+              base: numeric(tornado.credit) * 10,
+              lowLabel: fmt(numeric(tornado.creditHi)) + '/yr', highLabel: fmt(numeric(tornado.creditLo)) + '/yr',
+              note: gapPriceNote(),
+              color: 'var(--accent)' }
+          : { label: 'Equity Price', low: eqLo, high: eqHi, base: equity,
+              lowLabel: fmt(eqLo), highLabel: fmt(eqHi),
+              note: priceWords,
+              color: 'var(--accent)' };
         window.TornadoSensitivity.render({
           factors: [
-            { label: 'Equity Price', low: eqLo, high: eqHi, base: equity,
-              lowLabel: fmt(eqLo), highLabel: fmt(eqHi),
-              note: '$' + Math.max(0.70, eqP - 0.03).toFixed(2) + ' to $' + Math.min(1.05, eqP + 0.03).toFixed(2) + '/credit',
-              color: 'var(--accent)' },
+            priceFactor,
             { label: 'First Mortgage', low: mortLo, high: mortHi, base: mortgage,
               lowLabel: fmt(mortLo), highLabel: fmt(mortHi),
               note: 'Rate ' + Math.max(3, ir - 1).toFixed(1) + '% to ' + Math.min(12, ir + 1).toFixed(1) + '%',
@@ -7535,6 +7674,7 @@
     }
 
     applyStartCost();
+    applyMarketHomes();
 
     // Eagerly trigger the HUD LIHTC dataset load so the Peer Deals panel
     // has data ready when the user picks a county. Non-blocking; fails

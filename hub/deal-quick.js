@@ -864,6 +864,16 @@
       (fills.length ? ' Left out, ' + fills.join(' and ') + '.' : '');
     return card('gapCommitted', 'Funding gap, committed money only', ok ? Math.max(v, 0) : null, 'Not available for these inputs.', esc(extra));
   }
+  // Gap if these come through (paul, 28 Dec 2026, "add the if-awarded line"): beside the funding gap, the gap with the
+  // gap fillers that read Fits added, from the box's own engine rerun (fillPlan). Shown, never counted: the funding gap
+  // above stays the real one, since none of them is awarded until the program says so.
+  function ifAwardedCard(f) {
+    if (!f || !f.added || f.gap == null || !isFinite(f.gap)) return '';
+    var names = f.rows.filter(function (x) { return x.fit === 'yes'; }).map(function (x) { return x.label; });
+    var g = Math.abs(f.gap) < 1000 ? 0 : f.gap;
+    var extra = 'If ' + names.join(' and ') + (names.length > 1 ? ' are' : ' is') + ' awarded' + (g < 0 ? ', with ' + money(-g) + ' to spare' : '') + '. Not counted in the gap above.';
+    return card('gapIfAwarded', 'Gap if these come through', Math.max(g, 0), '', esc(extra));
+  }
   function boostLine(r) {
     var b = r.costBasis && r.costBasis.basis && r.costBasis.basis.boost;
     if (!b) return '';
@@ -1139,6 +1149,7 @@
     lastRun = known(r.gap) && units > 0 ? { gap: r.gap, annualCredits: r.annualCredits, mortgage: r.mortgage, equity: r.equity, tdc: r.tdc, units: units,
       tiers: JSON.parse(JSON.stringify(q.tiers)), county: q.county, countyName: countyName(q.county), credit: q.credit, year: q.year, full: fullTool((global.LAB_LIVE != null ? global.LAB_LIVE : 'https://cohoanalytics.com/') + 'deal-calculator.html') } : null;
     var gapExtra = known(r.gap) ? (r.gap > 0 ? esc(money(r.gap / units)) + ' a home, ' + Math.round(r.gap / r.tdc * 100) + '% of the cost.' : r.gap < 0 ? 'Sources run ' + esc(money(-r.gap)) + ' above the cost.' : 'Sources cover the cost.') : '';
+    lastFill = known(r.gap) && r.gap > 0 ? fillPlan(r) : null;
     var cards = card('annualCredits', 'Annual federal credit', r.annualCredits, why('annualCredits'), boostLine(r)) +
       card('equity', 'Federal credit equity', r.equity, why('equity'), 'At $' + Number(r.equityPrice).toFixed(2) + ' a credit dollar.') +
       (q.state.on ? card('stateEquity', 'State credit equity', r.stateEquity, why('stateEquity'), 'If CHFA awards it, in credit year ' + esc(String(q.year)) + ', at $' + Number(q.state.price).toFixed(2) + (Number(q.state.price) === STATE_PRICE ? ' (COHO starting assumption)' : '') + '.') : '') +
@@ -1146,7 +1157,7 @@
       (soft > 0 ? card('soft', 'Gap funding', soft) : '') +
       card('deferredDevFee', 'Deferred developer fee', r.deferredDevFee, why('deferredDevFee'), 'Up to 40% of the fee, as the full Deal Calculator defers.') +
       card('gap', 'Funding gap', r.gap, why('gap'), gapExtra) +
-      committedGapCard(r, soft);
+      committedGapCard(r, soft) + ifAwardedCard(lastFill);
     // What pays for the project, as shares of the cost.
     var parts = [['Federal credit equity', r.equity, 'equity'], ['State credit equity', r.stateEquity, 'equity state'], ['First mortgage', r.mortgage, 'mortgage'],
       ['Gap funding', soft, 'soft'], ['Deferred fee', r.deferredDevFee, 'fee'], ['Still to find', r.gap > 0 ? r.gap : 0, 'gap']].filter(function (x) { return known(x[1]) && x[1] > 0; });
@@ -1169,7 +1180,6 @@
       nextLink('quick-live-next', 'Full pro forma →') + '</p>';
     // The result card reads answer first (redesign, 22 Dec 2026): the figures and how the cost is paid, the way on, then
     // what the estimate is and is not.
-    lastFill = known(r.gap) && r.gap > 0 ? fillPlan(r) : null;
     return '<dl class="quick-out" id="quick-result" tabindex="-1" aria-live="polite">' + cards + '</dl>' + fillBox(lastFill) + bar + NEXT_SLOT + DISCLAIMER +
       '<p class="quick-back"><button type="button" class="linklike" data-quick-jump="inputs">↑ Back to the inputs</button></p>' + proForma(r, units) + sourcesUses(r, soft) + assumptionsList(r, units) +
       (missing ? '<p class="note">An answer the quick estimate does not ask for, such as floor space when some homes are above the credit limits, goes in the <a href="' + esc(fullTool()) + '">full Deal Calculator ↗</a>.</p>' : '');

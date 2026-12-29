@@ -245,14 +245,36 @@ async function test(name, fn) {
     const p = await openPage('');
     setField(p, 'dc-county-select', '08001');
     const mount = p.d.getElementById('tornadoChartMount');
-    assert.match(mount.textContent, /Equity Price\$[1-9]/, 'non-vacuous: known credits draw equity bars');
+    // The price bar reads "Credit needed (price)" when CHFA's gap calculation sets the credit (F57, 28 Dec 2026).
+    assert.match(mount.textContent, /(Equity Price|Credit needed \(price\))\$[1-9]/, 'non-vacuous: known credits draw the price bar');
     p.w.__DealCalc.setCostRules(null);
     const r = p.w.__DealCalc.getResult();
     assert(r.noi > 0, 'NOI is still known');
     assert.equal(r.annualCredits, null);
     assert.equal(r.tornado, null);
-    assert(!/Equity Price\$/.test(mount.textContent), 'no $0 equity bars');
+    assert(!/(Equity Price|Credit needed \(price\))\$/.test(mount.textContent), 'no $0 price bars');
     assert(mount.textContent.includes('Sensitivity needs a known credit amount. ' + r.basisUnknownReason), mount.textContent);
+    assert.deepEqual(p.errors, []);
+  });
+
+  await test('the credit-needed price bar says when an end price hits the other limit and loses equity', async () => {
+    // Codex on #3534: the gap sets the credit at today's price, but at the low price the credit needed reaches
+    // Method One's capacity, so the engine caps it and equity falls. The note must say so, not "either way".
+    const p = await openPage('');
+    setField(p, 'dc-county-select', '08001');
+    setField(p, 'dc-grant-outside', '0');
+    setField(p, 'dc-tdc', 20000000);
+    setField(p, 'dc-rate', '7.8');
+    const r = p.w.__DealCalc.getResult(), t = r.tornado;
+    assert.equal(t.creditByGap, true, 'non-vacuous: the gap sets the credit');
+    assert(r.equity - t.eqLo > 1000, 'non-vacuous: the low price loses equity');
+    const m = p.d.getElementById('tornadoChartMount').textContent;
+    assert(!/either way/.test(m), 'no claim that the equity holds');
+    assert(m.includes('At $' + t.pLo.toFixed(2) + ' the credit needed reaches') && m.includes(money(t.eqLo)) && m.includes(money(r.equity - t.eqLo) + ' less'), m);
+    setField(p, 'dc-rate', '7.0');
+    const t2 = p.w.__DealCalc.getResult().tornado;
+    assert(t2.creditByGap && Math.abs(t2.eqLo - p.w.__DealCalc.getResult().equity) < 0.5, 'non-vacuous: no end reaches the limit');
+    assert(/either way/.test(p.d.getElementById('tornadoChartMount').textContent), 'equity that holds says so');
     assert.deepEqual(p.errors, []);
   });
 

@@ -66,6 +66,11 @@ if [ -z "$(git status --porcelain -- "${INPUTS[@]}")" ]; then
   exit 0
 fi
 
+# Feed self-check (self-updating plan, stop 2): a fetch that got nothing, or lost
+# rows, fails here before anything is rebuilt or committed. Rules live in
+# scripts/audit/feed-guard.json; a path with no rule passes.
+node scripts/audit/feed-guard.mjs -- "${INPUTS[@]}"
+
 # The workflow's own inputs plus every path the derived chain writes. Measured
 # from a full chain run; keep in step with scripts/rebuild-derived.mjs CHAIN.
 PATHS=(

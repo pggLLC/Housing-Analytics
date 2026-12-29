@@ -967,3 +967,19 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
+
+// Back button for the home-screen app (paul, 28 Dec 2026). js/app-back.js draws it; it is loaded only when the site
+// runs from an iPhone or iPad Home Screen (or another installed-app window), so a browser tab never fetches it.
+// hub/nav.js loads the same file on the hub pages.
+(function () {
+  try {
+    if (!(window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches ||
+      window.matchMedia('(display-mode: fullscreen)').matches)) return;
+  } catch (e) { return; }
+  if (document.querySelector('script[src*="js/app-back.js"]')) return;
+  var me = document.querySelector('script[src*="js/navigation.js"]');
+  var s = document.createElement('script');
+  s.src = (me ? me.getAttribute('src').replace(/js\/navigation\.js.*$/, '') : '') + 'js/app-back.js';
+  s.defer = true;
+  document.head.appendChild(s);
+})();

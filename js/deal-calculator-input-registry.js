@@ -211,6 +211,7 @@
   tranche.activity = 'The DOH cost category this source pays for, or the whole project.';
   tranche.status = 'Whether this source is committed or still pending approval.';
   tranche.state = 'Whether this source is a request for state funds; DOLA HTF and Prop 123 start as yes.';
+  tranche.p123path = 'For Prop 123 money, whether it is the award made with the tax credit application (QAP 3.B.9 pilot, a fixed amount a home) or OEDIT\'s open-round Gap Finance loan after a credit award (1.05 coverage, 10% of cost, $6,000,000; Guidelines 18 Oct 2026). Starts as the pilot award.';
   Object.keys(tranche).forEach(function (key) { add('tranche-' + key, tranche[key]); });
   ['fed', 'state', 'add'].forEach(function (src) {
     ['closing', 'completion', 'stabilization'].forEach(function (stage) {

@@ -23,6 +23,9 @@
   }
   function known(v) { return typeof v === 'number' && Number.isFinite(v); }
   function inRange(v, lo, hi) { return known(v) && v >= lo && v <= hi; }
+  function moneyWords(v) { return '$' + Math.round(v).toLocaleString('en-US'); }
+  // Per low-income home floor of the federal rehabilitation test, 26 U.S.C. 42(e)(3)(A)(ii)(II), latest published year.
+  var REHAB_PER_HOME = { amount: 9000, year: 2027, source: 'Rev. Proc. 2026-35, sec. 3.07 (IRS, 2026): $9,000 for 2027' };
   function sum(list) { return list.reduce(function (a, b) { return a + b; }, 0); }
 
   var CURVES = Object.freeze({
@@ -489,10 +492,26 @@
       var acqBasis = ex.resale * (1 - landPct / 100), rehabBasis = rehab * units;
       var acqCredit = acqBasis * acqRule.floor, rehabCredit = rehabBasis * rehabRate / 100;
       var equity = (acqCredit + rehabCredit) * 10 * rPrice;
+      // 26 U.S.C. 42(e)(3)(A)(ii): rehabilitation earns credit only when, over 24 months, it is at least the greater
+      // of 20% of the building's adjusted basis and a per low-income home amount ($9,000 for 2027, Rev. Proc.
+      // 2026-35 sec. 3.07; it rises with inflation). Assumptions check F58, 28 Dec 2026: the screen passed any amount.
+      var rehabFloor = Math.max(0.20 * acqBasis, REHAB_PER_HOME.amount * units);
+      var rehabTest = { needed: rehabFloor, planned: rehabBasis, meets: rehabBasis >= rehabFloor - 0.5,
+        twentyPct: 0.20 * acqBasis, perHome: REHAB_PER_HOME.amount, perHomeYear: REHAB_PER_HOME.year,
+        citation: '26 U.S.C. 42(e)(3)(A)(ii) and 42(d)(2)(B)(iv); ' + REHAB_PER_HOME.source };
+      // Without it there is no acquisition credit either: 42(d)(2)(B)(iv) allows acquisition basis only when
+      // the rehabilitation earns credit under 42(e).
+      if (!rehabTest.meets) { rehabCredit = 0; acqCredit = 0; }
+      equity = (acqCredit + rehabCredit) * 10 * rPrice;
       out.resyndication = { purchasePrice: ex.resale, acquisitionBasis: acqBasis, rehabBasis: rehabBasis, acquisitionRate: acqRule.floor,
         annualCredit: acqCredit + rehabCredit, equity: equity, sellerDebtPaid: debt, equityLessRehab: equity - rehabBasis, reason: null,
+        rehabTest: rehabTest,
         citation: 'CHFA QAP ' + acqRule.location + ': ' + acqRule.quote,
-        note: 'A screen: assumes every home qualifies, credit at the acquisition floor, and the 10-year credit period of 26 U.S.C. 42(f)(1). A new compliance period and a new extended use agreement follow.' };
+        note: 'A screen: assumes every home qualifies, credit at the acquisition floor, and the 10-year credit period of 26 U.S.C. 42(f)(1). A new compliance period and a new extended use agreement follow. ' +
+          'Federal minimum rehabilitation (26 U.S.C. 42(e)(3)): at least ' + moneyWords(rehabFloor) + ', the greater of 20% of the building basis (' + moneyWords(rehabTest.twentyPct) + ') and ' +
+          moneyWords(REHAB_PER_HOME.amount) + ' a home (the ' + REHAB_PER_HOME.year + ' figure in Rev. Proc. 2026-35; it rises with inflation). ' +
+          (rehabTest.meets ? 'The ' + moneyWords(rehabBasis) + ' planned meets it.'
+            : 'The ' + moneyWords(rehabBasis) + ' planned is ' + moneyWords(rehabFloor - rehabBasis) + ' short, so it earns no new credit: no rehabilitation credit, and no acquisition credit, which 26 U.S.C. 42(d)(2)(B)(iv) allows only with it.') };
     }
     var proj = result.projection;
     if (!proj || proj.rows.length < 30) out.hold = { reason: 'The projection does not run to year 30.' };

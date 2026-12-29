@@ -20,7 +20,7 @@
         { placed: true, placePage: true, label: 'Housing needs', lab: '#/place/0828745', desc: 'Need by income level. Summary free; chapters for members.', also: [
           { label: 'Pick a place', lab: '#/places', desc: 'Find any Colorado town, county or CDP.' },
           { label: 'Free report', lab: '#/report', desc: 'A printable needs and market summary for any place.' },
-          { label: 'Scenarios', lab: '#/places/scenario', desc: 'Change the state forecast and see the homes needed.' },
+          { label: 'Growth scenarios', lab: '#/places/scenario', desc: 'Change the state forecast and see the homes needed.' },
           { label: 'Walking and biking', lab: '#/places/walk-bike', desc: 'How many homes can walk or bike to groceries, schools, care and jobs.' }] },
         { label: 'Prop 123 and housing plan', lab: '#/places/plan', desc: 'State deadlines, what is on record, and next moves.' },
         { label: 'What towns can do', lab: '#/places/attract-housing', desc: 'Local tools to get homes built, most useful first.', also: [
@@ -52,7 +52,7 @@
         { label: 'For-sale deal calculator', path: 'for-sale-calculator.html', desc: 'What buyers can pay, cost per home, and the gap.', also: [
           { label: 'Quick for-sale estimate', lab: '#/sale-deal', desc: 'A first look at the gap per home, with a link to the full calculator.' }] }] },
       { title: 'Find a site', about: 'Where to build: towns, land and workers.', items: [
-        { label: 'Find a site', lab: '#/opportunities', desc: 'Every site-finding tool and record set on one page.' },
+        { label: 'Opportunities', lab: '#/opportunities', desc: 'Every site-finding tool and record set on one page.' },
         // The free finder first; the members' scored finder is its Ranked view (UX review, paul 6 Dec 2026).
         { label: 'Opportunity finder', lab: '#/finder', desc: 'Every town on the facts for 4% and 9% deals. Free.', also: [
           { members: true, label: 'Ranked view', path: 'lihtc-opportunity-finder.html', desc: 'One weighted score per town, with weights you set.' }] },
@@ -796,4 +796,20 @@
       (window.requestAnimationFrame || setTimeout)(function () { queued = false; run(document); });
     }).observe(document.body, { childList: true, subtree: true });
   }
+}());
+
+// Back button for the home-screen app (paul, 28 Dec 2026: "when added to home page on iphone there is no back
+// button"). Since iOS 26 every site added to the Home Screen opens as a web app with no Safari bar. The public site's
+// js/app-back.js draws the button in front of the logo; it is loaded only in that mode, so a browser tab never
+// fetches it. The public pages outside the hubs load the same file from js/navigation.js.
+(function () {
+  try {
+    if (!(window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches ||
+      window.matchMedia('(display-mode: fullscreen)').matches)) return;
+  } catch (e) { return; }
+  if (document.querySelector('script[src*="js/app-back.js"]')) return;
+  var s = document.createElement('script');
+  s.src = (window.LAB_VENDOR || '') + 'js/app-back.js';
+  s.defer = true;
+  document.head.appendChild(s);
 }());

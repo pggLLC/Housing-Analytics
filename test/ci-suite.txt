@@ -72,6 +72,8 @@ test:generated-change-can-wait
 test:run-ci-suite
 
 [part-2]
+test:site-health
+test:feed-guard
 test:hna-ownership-strategy
 test:ownership-finance
 test:mortgage-rate-one-source
@@ -391,6 +393,7 @@ test:local-incentives
 test:local-support
 test:tool-watch
 test:public-build
+test:app-back
 test:site-search
 test:page-dates
 test:insights-agreement
@@ -506,6 +509,8 @@ test:workforce-gap
 test:incommuter-where-they-live
 test:housing-need-face-validity
 test:deal-calc-absence
+test:deal-tornado-gap-credit
+test:deal-p123-gap-limits
 test:deal-calc-permit-cost-context
 test:ranking-augmentation
 test:basemap-provider
