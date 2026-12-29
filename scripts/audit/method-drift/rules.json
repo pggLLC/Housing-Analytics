@@ -39,10 +39,18 @@
     }
   ],
   "retired_sections": {
-    "_about": "Methods sections each retired method (scripts/audit/nothing-lost/retired-methods.json id) changes, besides section 16. Add an entry with each retirement: one missing is a finding.",
+    "_about": "Methods sections each retired method (scripts/audit/nothing-lost/retired-methods.json id) changes, besides section 16. Add an entry with each retirement: one missing is a finding. An empty list means the public Methods describes the method only in section 16 (the ownership engine's cost rates have no section of their own).",
     "growth-migration-presets": [
       "m-need-demand"
-    ]
+    ],
+    "hna-tenure-recent-movers": [
+      "m-need-demand"
+    ],
+    "hna-town-share-households-only": [
+      "m-need-demand"
+    ],
+    "ownership-flat-property-tax": [],
+    "ownership-flat-insurance": []
   },
   "vintages": [
     {
