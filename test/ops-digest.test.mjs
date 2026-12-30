@@ -15,7 +15,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   summaryWindow, classifyFailures, evaluateAlerts, buildSummary, buildAlertEmail,
-  textToHtml, MIN_GAP_HOURS, ALERT_LABEL,
+  textToHtml, MIN_GAP_HOURS, ALERT_LABEL, scheduledOutcome, lastTwoOutcomes, WORKFLOW_MARKER,
+  TIMEOUT_CANCEL_MINUTES,
 } from '../scripts/ops/ops-digest.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -107,11 +108,12 @@ test('alerts: site down, deploys stuck, scheduled twice, audit failed', () => {
     live: { commit: 'ab218a19', built_at: '2026-12-30T11:52:44Z' },
     mainHead: { sha: 'f37e398000', date: '2026-12-30T11:48:00Z' },
     lastDeploy: { status: 'completed', conclusion: 'failure', html_url: 'https://github.com/x/y/actions/runs/9' },
-    scheduledPairs: [{ name: 'Daily Housing News Update', runs: [run({ event: 'schedule' }), run({ event: 'schedule', created_at: '2026-12-29T10:00:00Z' })] }],
+    scheduledPairs: [{ name: 'Daily Housing News Update', workflowId: 77, runs: lastTwoOutcomes([run({ event: 'schedule' }), run({ event: 'schedule', created_at: '2026-12-29T10:00:00Z' })]) }],
     auditRun: { created_at: '2026-12-29T17:10:00Z', url: 'https://github.com/x/y/actions/runs/7', failedJob: 'Full Diagnostic Audit' },
     now: NOW,
   });
   assert.deepEqual(alerts.map((a) => a.key), ['site-down', 'deploys-stuck', 'scheduled-daily-housing-news-update', 'daily-audit-failed']);
+  assert.equal(alerts[2].workflowId, 77, 'a scheduled alert remembers its workflow');
   for (const a of alerts) {
     for (const k of ['title', 'what', 'why', 'todo', 'owner', 'link']) assert.ok(a[k], `${a.key} has ${k}`);
   }
@@ -123,7 +125,7 @@ test('alerts stay quiet for a healthy site, a deploy still running, or one failu
     live: { commit: 'ab218a19', built_at: '2026-12-30T11:52:44Z' },
     mainHead: { sha: 'f37e398000', date: '2026-12-30T11:48:00Z' },
     lastDeploy: { status: 'in_progress', conclusion: null },
-    scheduledPairs: [{ name: 'News', runs: [run({}), run({ conclusion: 'success' })] }],
+    scheduledPairs: [{ name: 'News', runs: lastTwoOutcomes([run({}), run({ conclusion: 'success' })]) }],
     auditRun: null,
     now: NOW,
   });
@@ -216,4 +218,64 @@ test('daily audit: a failed send is reported back, not swallowed', async () => {
   }
   const audit = fs.readFileSync(path.join(root, 'test/daily-audit-system.js'), 'utf8');
   assert.match(audit, /if \(emailFailure\) \{[\s\S]*?process\.exitCode = 1;/, 'the audit job fails when its email fails');
+});
+
+test('a failure from before the window stays listed while still failing, and is never recounted', () => {
+  const windowStart = new Date('2026-12-30T08:00:00Z');
+  const oldOpen = run({ workflow_id: 5, name: 'Weekly sweep', event: 'schedule', created_at: '2026-12-27T08:00:00Z' });
+  const oldFixed = run({ workflow_id: 6, name: 'Other', created_at: '2026-12-28T08:00:00Z' });
+  const oldFixedPass = run({ workflow_id: 6, conclusion: 'success', created_at: '2026-12-28T09:00:00Z' });
+  const oldPr = run({ workflow_id: 7, head_branch: 'claude/gone', event: 'pull_request', created_at: '2026-12-28T08:00:00Z' });
+  const c = classifyFailures({
+    failures: [oldOpen, oldFixed, oldPr],
+    history: hist([['5|main', [oldOpen]], ['6|main', [oldFixedPass, oldFixed]]]),
+    openPulls: [], windowStart,
+  });
+  assert.equal(c.open.length, 1);
+  assert.equal(c.open[0].name, 'Weekly sweep');
+  assert.equal(c.fixed, 0, 'old fixed failures are not counted again');
+  assert.equal(c.replaced, 0, 'old replaced failures are not counted again');
+});
+
+test('a scheduled run that ran out of time counts as a failure; an early cancel does not', () => {
+  const long = { conclusion: 'cancelled', run_started_at: '2026-12-30T01:00:00Z', updated_at: `2026-12-30T01:${String(TIMEOUT_CANCEL_MINUTES + 20).padStart(2, '0')}:00Z` };
+  const short = { conclusion: 'cancelled', run_started_at: '2026-12-30T01:00:00Z', updated_at: '2026-12-30T01:01:00Z' };
+  assert.equal(scheduledOutcome(long), 'failure');
+  assert.equal(scheduledOutcome(short), null);
+  assert.equal(scheduledOutcome({ conclusion: 'skipped' }), null);
+  const two = lastTwoOutcomes([short, long, { conclusion: 'failure' }, { conclusion: 'success' }]);
+  assert.deepEqual(two.map((r) => r.outcome), ['failure', 'failure'], 'early cancels are skipped over');
+});
+
+test('scheduled alert issues carry the workflow id so the alert is re-checked until a real pass', () => {
+  assert.equal(WORKFLOW_MARKER.exec('text\n\n<!-- ops-alert-workflow:12345 -->')[1], '12345');
+  const src = fs.readFileSync(path.join(root, 'scripts/ops/ops-digest.mjs'), 'utf8');
+  assert.match(src, /ops-alert-workflow:\$\{alert\.workflowId\}/, 'the marker is written into the issue body');
+});
+
+test('an ACTION email is sent before its issue is opened, so a failed send retries next run', () => {
+  const src = fs.readFileSync(path.join(root, 'scripts/ops/ops-digest.mjs'), 'utf8');
+  const loop = src.slice(src.indexOf('for (const alert of toSend)'));
+  const send = loop.indexOf('await sendMail(email)');
+  const open = loop.indexOf("gh.post('/issues'");
+  assert.ok(send > 0 && open > 0 && send < open, 'sendMail comes before the issue is opened');
+  assert.match(loop.slice(send, open), /if \(!r\.sent\) \{.*break; \}/, 'a failed send stops before opening the issue');
+});
+
+test('audit alert reads the newest finished audit on main, scheduled or manual', () => {
+  const src = fs.readFileSync(path.join(root, 'scripts/ops/ops-digest.mjs'), 'utf8');
+  const m = /daily-audit-system\.yml\/runs\?([^`]+)`/.exec(src);
+  assert.ok(m, 'audit runs query found');
+  assert.doesNotMatch(m[1], /event=/, 'no event filter: manual runs count');
+  assert.match(m[1], /branch=/, 'main only');
+});
+
+test('a carried push-check failure on main is dropped once the check stopped running', () => {
+  const windowStart = new Date('2026-12-30T08:00:00Z');
+  const stale = run({ workflow_id: 8, name: 'old trigger', event: 'push', created_at: '2026-12-29T03:00:00Z' });
+  const c = classifyFailures({ failures: [stale], history: hist([['8|main', [stale]]]), openPulls: [], windowStart });
+  assert.equal(c.open.length, 0);
+  const recent = run({ workflow_id: 9, name: 'CI', event: 'push', created_at: '2026-12-30T07:30:00Z' });
+  const c2 = classifyFailures({ failures: [recent], history: hist([['9|main', [recent]]]), openPulls: [], windowStart });
+  assert.equal(c2.open.length, 1, 'a check still running and still red stays');
 });

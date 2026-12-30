@@ -34,6 +34,11 @@ const DEPLOY_WORKFLOW_PATHS = new Set([
 const AUDIT_WORKFLOW_PATH = '.github/workflows/daily-audit-system.yml';
 const AUDIT_JOB_NAME = 'Full Diagnostic Audit';
 const STUCK_DEPLOY_MINUTES = 60;
+const CARRY_DAYS = 7;
+// A scheduled run that ends "cancelled" after this long almost always hit its
+// job timeout (AGENTS.md: cancelled on a data workflow usually means
+// timeout-minutes). Scheduled runs here are not superseded by newer pushes.
+export const TIMEOUT_CANCEL_MINUTES = 10;
 
 // ── time helpers ───────────────────────────────────────────────────────────
 
@@ -42,6 +47,11 @@ export function mountainTime(date, { withDay = false } = {}) {
   const opts = { timeZone: TZ, hour: 'numeric', minute: '2-digit' };
   if (withDay) Object.assign(opts, { weekday: 'short', day: 'numeric', month: 'short' });
   return d.toLocaleString('en-US', opts).replace(' AM', ' am').replace(' PM', ' pm');
+}
+
+export function sameMountainDay(a, b) {
+  const f = (d) => new Date(d).toLocaleDateString('en-US', { timeZone: TZ });
+  return f(a) === f(b);
 }
 
 /**
@@ -70,15 +80,19 @@ export function summaryWindow(lastSentAt, now = new Date()) {
  *        completed runs of that workflow on that branch, newest first
  * @param {object[]} p.openPulls  open PRs ({number,title,head:{ref,sha},html_url})
  * @param {string} p.defaultBranch
+ * @param {Date} [p.windowStart]  failures created before it are carried in only
+ *        while still open: they are never counted again as fixed or replaced.
  */
-export function classifyFailures({ failures, history, openPulls, defaultBranch = 'main' }) {
+export function classifyFailures({ failures, history, openPulls, defaultBranch = 'main', windowStart = null }) {
   const prByRef = new Map(openPulls.map((pr) => [pr.head.ref, pr]));
   const groups = new Map();
   let fixed = 0;
   let replaced = 0;
   const fixedByName = new Map();
 
+  const startMs = windowStart ? windowStart.getTime() : -Infinity;
   for (const run of failures) {
+    const carried = Date.parse(run.created_at) < startMs;
     const key = `${run.workflow_id}|${run.head_branch}`;
     const runs = history.get(key) || [];
     const latest = runs[0];
@@ -87,20 +101,27 @@ export function classifyFailures({ failures, history, openPulls, defaultBranch =
 
     if (!onMain) {
       pr = prByRef.get(run.head_branch) || null;
-      if (!pr) { replaced += 1; continue; } // PR merged or closed, or a branch with no PR
+      if (!pr) { if (!carried) replaced += 1; continue; } // PR merged or closed, or a branch with no PR
       // Judge the PR by its current head only.
       const headRuns = runs.filter((r) => r.head_sha === pr.head.sha);
       const headLatest = headRuns[0];
       if (run.head_sha !== pr.head.sha) {
-        if (!headLatest || headLatest.conclusion !== 'failure') { replaced += 1; continue; }
+        if (!headLatest || headLatest.conclusion !== 'failure') { if (!carried) replaced += 1; continue; }
       } else if (headLatest && headLatest.conclusion === 'success') {
-        fixed += 1; fixedByName.set(run.name, (fixedByName.get(run.name) || 0) + 1); continue;
+        if (!carried) { fixed += 1; fixedByName.set(run.name, (fixedByName.get(run.name) || 0) + 1); }
+        continue;
       }
     } else if (latest && latest.conclusion === 'success' && Date.parse(latest.created_at) >= Date.parse(run.created_at)) {
-      fixed += 1; fixedByName.set(run.name, (fixedByName.get(run.name) || 0) + 1); continue;
+      if (!carried) { fixed += 1; fixedByName.set(run.name, (fixedByName.get(run.name) || 0) + 1); }
+      continue;
     }
 
     const section = sectionFor(run, onMain);
+    // A carried failure of a push-run check on main is dropped once that
+    // check has stopped running (no run in the 12 hours before the window): the next
+    // push re-runs a live check, so an old red with nothing after it means
+    // the workflow no longer runs that way. Scheduled and deploy jobs carry.
+    if (carried && section === 'main' && (!latest || Date.parse(latest.created_at) < startMs - 12 * 3600000)) continue;
     const gkey = `${section}|${run.workflow_id}|${run.head_branch}`;
     const g = groups.get(gkey) || {
       section, name: run.name, branch: run.head_branch, event: run.event,
@@ -127,6 +148,23 @@ export function sectionFor(run, onMain) {
 }
 
 // ── alert rules ────────────────────────────────────────────────────────────
+
+/** 'failure' | 'success' | null (cancelled early, skipped: not an outcome). */
+export function scheduledOutcome(run) {
+  if (run.conclusion === 'failure' || run.conclusion === 'timed_out') return 'failure';
+  if (run.conclusion === 'success') return 'success';
+  if (run.conclusion === 'cancelled') {
+    const start = Date.parse(run.run_started_at || run.created_at);
+    const end = Date.parse(run.updated_at || run.created_at);
+    if (end - start >= TIMEOUT_CANCEL_MINUTES * 60000) return 'failure';
+  }
+  return null;
+}
+
+/** Newest two real outcomes of a scheduled workflow (runs newest first). */
+export function lastTwoOutcomes(runs) {
+  return runs.map((r) => ({ ...r, outcome: scheduledOutcome(r) })).filter((r) => r.outcome).slice(0, 2);
+}
 
 /**
  * Decide which ACTION alerts are true right now. Each alert:
@@ -173,11 +211,12 @@ export function evaluateAlerts({
 
   for (const pair of scheduledPairs || []) {
     const [a, b] = pair.runs;
-    if (a && b && a.conclusion === 'failure' && b.conclusion === 'failure') {
+    if (a && b && a.outcome === 'failure' && b.outcome === 'failure') {
       alerts.push({
         key: `scheduled-${slug(pair.name)}`,
+        workflowId: pair.workflowId,
         title: `"${pair.name}" failed twice in a row`,
-        what: `The scheduled job "${pair.name}" failed at ${mountainTime(b.created_at, { withDay: true })} and again at ${mountainTime(a.created_at, { withDay: true })}.`,
+        what: `The scheduled job "${pair.name}" failed (or ran out of time) at ${mountainTime(b.created_at, { withDay: true })} and again at ${mountainTime(a.created_at, { withDay: true })}.`,
         why: 'The data or check it keeps up to date is going stale until it runs clean.',
         todo: `Reply "fix ${pair.name}" in the project chat, or ignore if a thread already named it.`,
         owner: 'Nobody yet.',
@@ -250,9 +289,10 @@ export function buildSummary({ now, windowStart, live, mainHead, classified, can
       if (!gs.length) continue;
       lines.push(`  ${SECTION_TITLES[section]}:`);
       for (const g of gs) {
+        const t = (d) => mountainTime(d, { withDay: sameMountainDay(d, now) ? false : true });
         const times = g.count > 1
-          ? `failed ${g.count} times since ${mountainTime(g.first)} (last ${mountainTime(g.last)})`
-          : `failed at ${mountainTime(g.last)}`;
+          ? `failed ${g.count} times since ${t(g.first)} (last ${t(g.last)})`
+          : `failed at ${t(g.last)}`;
         const hint = section === 'scheduled' && g.count === 1
           ? ' First failure: one more before it becomes an ACTION email.'
           : '';
@@ -473,8 +513,12 @@ async function writeState(gh, issue, state) {
 async function runSummary(gh, { siteUrl, defaultBranch, now, windowStart }) {
   const since = windowStart.toISOString().replace(/\.\d{3}Z$/, 'Z');
   const created = `created=%3E%3D${since}`;
-
-  const { runs: failures } = await gh.runs(`status=failure&${created}`);
+  // Failures are read back CARRY_DAYS, not just the window, so one that is
+  // still failing stays in every summary until a run passes; only failures in
+  // the window count toward "fixed themselves" and "replaced".
+  const carrySince = new Date(Math.min(windowStart.getTime(), now.getTime() - CARRY_DAYS * 86400000))
+    .toISOString().replace(/\.\d{3}Z$/, 'Z');
+  const { runs: failures } = await gh.runs(`status=failure&created=%3E%3D${carrySince}`);
   const { total: cancelled } = await gh.runs(`status=cancelled&${created}`, 1);
   const { total: skipped } = await gh.runs(`status=skipped&${created}`, 1);
 
@@ -493,7 +537,7 @@ async function runSummary(gh, { siteUrl, defaultBranch, now, windowStart }) {
     if (p.length < 100) break;
   }
 
-  const classified = classifyFailures({ failures, history, openPulls, defaultBranch });
+  const classified = classifyFailures({ failures, history, openPulls, defaultBranch, windowStart });
   const live = await fetchLive(siteUrl);
   const head = await gh.get(`/commits/${defaultBranch}`);
   const mainHead = { sha: head.sha, date: head.commit.committer.date };
@@ -509,7 +553,9 @@ async function runSummary(gh, { siteUrl, defaultBranch, now, windowStart }) {
   });
 }
 
-async function gatherAlertInputs(gh, { siteUrl, defaultBranch, now, retryDelayMs }) {
+export const WORKFLOW_MARKER = /<!-- ops-alert-workflow:(\d+) -->/;
+
+async function gatherAlertInputs(gh, { siteUrl, defaultBranch, now, retryDelayMs }, existing = []) {
   const site = await checkSite(siteUrl, retryDelayMs);
   const live = await fetchLive(siteUrl);
   const head = await gh.get(`/commits/${defaultBranch}`);
@@ -519,19 +565,30 @@ async function gatherAlertInputs(gh, { siteUrl, defaultBranch, now, retryDelayMs
 
   // Scheduled jobs that failed in the last 3 days: check their last two scheduled runs.
   const since = new Date(now - 3 * 86400000).toISOString().replace(/\.\d{3}Z$/, 'Z');
+  // Timed-out runs end "cancelled", so those are read too. Workflows with an
+  // alert already open are always re-checked, however old their failures, so
+  // a weekly job's alert clears only on a real passing run.
   const { runs: failedScheduled } = await gh.runs(`status=failure&event=schedule&branch=${defaultBranch}&created=%3E%3D${since}`, 2);
-  const seen = new Set();
+  const { runs: cancelledScheduled } = await gh.runs(`status=cancelled&event=schedule&branch=${defaultBranch}&created=%3E%3D${since}`, 2);
+  const candidates = new Map();
+  for (const run of [...failedScheduled, ...cancelledScheduled.filter((r) => scheduledOutcome(r) === 'failure')]) {
+    if (run.path !== AUDIT_WORKFLOW_PATH && !candidates.has(run.workflow_id)) candidates.set(run.workflow_id, run.name);
+  }
+  for (const issue of existing) {
+    const m = WORKFLOW_MARKER.exec(issue.body || '');
+    if (m && !candidates.has(Number(m[1]))) candidates.set(Number(m[1]), null);
+  }
   const scheduledPairs = [];
-  for (const run of failedScheduled) {
-    if (seen.has(run.workflow_id) || run.path === AUDIT_WORKFLOW_PATH) continue;
-    seen.add(run.workflow_id);
-    const r = await gh.get(`/actions/workflows/${run.workflow_id}/runs?event=schedule&branch=${defaultBranch}&status=completed&per_page=5`);
-    const pair = (r.workflow_runs || []).filter((x) => ['success', 'failure'].includes(x.conclusion)).slice(0, 2);
-    scheduledPairs.push({ name: run.name, runs: pair });
+  for (const [workflowId, knownName] of candidates) {
+    const r = await gh.get(`/actions/workflows/${workflowId}/runs?event=schedule&branch=${defaultBranch}&status=completed&per_page=10`);
+    const runs = r.workflow_runs || [];
+    const name = knownName || (runs[0] && runs[0].name) || `workflow ${workflowId}`;
+    scheduledPairs.push({ name, workflowId, runs: lastTwoOutcomes(runs) });
   }
 
+  // The newest finished audit on main, scheduled or started by hand.
   let auditRun = null;
-  const audits = await gh.get(`/actions/workflows/daily-audit-system.yml/runs?event=schedule&status=completed&per_page=1`);
+  const audits = await gh.get(`/actions/workflows/daily-audit-system.yml/runs?branch=${defaultBranch}&status=completed&per_page=1`);
   const latestAudit = (audits.workflow_runs || [])[0];
   if (latestAudit && latestAudit.conclusion === 'failure') {
     const jobs = await gh.get(`/actions/runs/${latestAudit.id}/jobs`);
@@ -543,8 +600,8 @@ async function gatherAlertInputs(gh, { siteUrl, defaultBranch, now, retryDelayMs
 }
 
 async function runAlerts(gh, opts) {
-  const alerts = evaluateAlerts(await gatherAlertInputs(gh, opts));
   const existing = await openAlertIssues(gh);
+  const alerts = evaluateAlerts(await gatherAlertInputs(gh, opts, existing));
   const activeKeys = new Set(alerts.map((a) => alertTitle(a.key)));
   const toSend = [];
 
@@ -581,46 +638,49 @@ export async function main(env = process.env) {
   const mode = env.OPS_MODE === 'summary' ? 'summary' : 'alerts';
   console.log(`[ops-digest] mode=${mode} now=${now.toISOString()}`);
 
-  const emails = [];
   const { toSend, existing } = await runAlerts(gh, opts);
+  let failed = null;
+  let sentAny = false;
+  // Each ACTION email is sent first and its issue opened only after it went
+  // out: an alert whose email failed has no issue, so the next run retries it.
   for (const alert of toSend) {
-    await ensureLabel(gh);
     const email = buildAlertEmail(alert);
-    emails.push(email);
+    const r = await sendMail(email);
+    if (!r.sent) { failed = { error: r.error, subject: email.subject }; break; }
+    sentAny = true;
+    await ensureLabel(gh);
+    const marker = alert.workflowId ? `\n\n<!-- ops-alert-workflow:${alert.workflowId} -->` : '';
     await gh.post('/issues', {
       title: alertTitle(alert.key),
       labels: [ALERT_LABEL],
-      body: `${email.text}\n\n[Workflow run](${runUrl()})`,
+      body: `${email.text}\n\n[Workflow run](${runUrl()})${marker}`,
     });
     console.log(`[ops-digest] opened ${alertTitle(alert.key)}`);
   }
   if (!toSend.length) console.log('[ops-digest] no new alerts');
 
   let stateRef = null;
-  if (mode === 'summary') {
+  if (mode === 'summary' && !failed) {
     stateRef = await readState(gh);
     const { start, skip } = summaryWindow(stateRef.state.lastSummaryAt, now);
     if (skip && env.OPS_FORCE !== '1') {
       console.log(`[ops-digest] a summary went out at ${stateRef.state.lastSummaryAt}; skipping this one`);
       stateRef = null;
     } else {
-      emails.push(await runSummary(gh, { ...opts, windowStart: start }));
+      const email = await runSummary(gh, { ...opts, windowStart: start });
+      const r = await sendMail(email);
+      if (!r.sent) { failed = { error: r.error, subject: email.subject }; stateRef = null; }
+      else { sentAny = true; if (r.dryRun) stateRef = null; } // a dry run must not move the window
     }
   }
 
-  let failed = null;
-  for (const email of emails) {
-    const r = await sendMail(email);
-    if (!r.sent) { failed = { error: r.error, subject: email.subject }; break; }
-    if (r.dryRun) stateRef = null; // a dry run must not move the window
-  }
   if (failed) {
     console.log(`::error title=Ops digest email failed::${failed.error}`);
     await raiseSendFailure(gh, existing, failed.error, failed.subject);
     process.exitCode = 1;
     return;
   }
-  if (emails.length && env.OPS_DIGEST_DRY_RUN !== '1') await clearSendFailure(gh, existing);
+  if (sentAny && env.OPS_DIGEST_DRY_RUN !== '1') await clearSendFailure(gh, existing);
   if (stateRef) await writeState(gh, stateRef.issue, { ...stateRef.state, lastSummaryAt: now.toISOString() });
 }
 
