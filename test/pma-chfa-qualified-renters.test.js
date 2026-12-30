@@ -384,5 +384,16 @@ test('rental help still applies the income limit, sizes and bedroom fit', () => 
   assert.strictEqual(Math.round(r.value), 150);
 });
 
+test('rental help at some tiers only: renters under the floor count through the assisted tier', () => {
+  // [50, 60] with help at 50 only. 1p@20 (lte30) is under both floors (27% and 30%); with help it counts at 50.
+  const r = S.chfaQualifiedRenters(demand, limits, tracts, [50, 60], undefined, { rentalHelp: [50] });
+  const none = S.chfaQualifiedRenters(demand, limits, tracts, [50, 60]);
+  assert.deepStrictEqual(r.assumptions.rentalHelpTiers, [50]);
+  assert.strictEqual(Math.round(r.byTier[60]), Math.round(none.byTier[60]), 'the 60% tier keeps its floor');
+  assert.strictEqual(Math.round(r.byTier[50] - none.byTier[50]), 50, 'the 1p@20 household counts at the assisted 50% tier');
+  assert.strictEqual(Math.round(r.value - none.value), 50, 'the union gains the households under the 30% floor');
+  assert.deepStrictEqual(S.chfaQualifiedRenters(demand, limits, tracts, [60], undefined, { rentalHelp: [40] }).assumptions.rentalHelpTiers, [], 'a tier not counted is ignored');
+});
+
 if (failures) { console.log('\n' + failures + ' failure(s)'); process.exit(1); }
 console.log('\nAll checks passed ✅');

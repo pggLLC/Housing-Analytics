@@ -297,11 +297,12 @@
    *    kept, a tier above 120% is refused unless every county in the area
    *    is a rural resort county, and such a tier is counted only to 120% and
    *    flagged (the PUMS bins stop there).
-   *  - opts.rentalHelp true: homes with rental help tied to the home
-   *    (project-based vouchers or a rent contract). No 40% rent floor: every
-   *    renter household at or under the limit counts, down to $0 income.
-   *    Default false. Ignored for middle-income credit homes.
-   * @param {{rule?:string, acsIdx?:Object, sizeIdx?:Object<string,Array<number>>, program?:string, rentalHelp?:boolean}} [opts]
+   *  - opts.rentalHelp true, or an array of AMI tiers: homes with rental help
+   *    tied to the home (project-based vouchers or a rent contract) at those
+   *    tiers (true = all). No 40% rent floor there: every renter household at
+   *    or under the limit counts, down to $0 income. Default off. Ignored for
+   *    middle-income credit homes.
+   * @param {{rule?:string, acsIdx?:Object, sizeIdx?:Object<string,Array<number>>, program?:string, rentalHelp?:boolean|Array<number>}} [opts]
    * @returns {{value:number|null, byTier:Object<string,number>, byBedroom:Object<string,number>,
    *   source:string, tractsUsed:number, tractsMissing:number, reason:string|null, assumptions:Object}}
    */
@@ -321,7 +322,11 @@
     // CHFA's staff appraiser confirms it. NCHMA (Model Content Standards 3.1,
     // III.I) asks for demand with and without such help, so callers run this
     // once each way. Not offered for middle-income credit homes.
-    var rentalHelp = opts.rentalHelp === true && !mihtc;
+    // true: every tier counted with help; an array of AMI percents: only those
+    // tiers (a mix whose 30% homes carry vouchers and whose 60% homes do not).
+    var helpTiers = mihtc ? [] : opts.rentalHelp === true ? tiers.slice()
+      : Array.isArray(opts.rentalHelp) ? opts.rentalHelp.map(Number).filter(function (t) { return tiers.indexOf(t) !== -1; }) : [];
+    var rentalHelp = helpTiers.length > 0;
     var empty = function (reason) {
       return { value: null, byTier: {}, source: 'unavailable', tractsUsed: 0, tractsMissing: 0, reason: reason };
     };
@@ -392,7 +397,7 @@
           var lim = lim50[n + 'p'];
           return unitsFor(n, puma).map(function (u) {
             var rent = tierRec && tierRec.max_rents && tierRec.max_rents[u.br];
-            var floor = (rent > 0 && lim > 0) ? (rentalHelp ? 0 : (rent * 12 / CHFA_RENT_SHARE_OF_INCOME) / lim * 50) : null;
+            var floor = (rent > 0 && lim > 0) ? (helpTiers.indexOf(t) !== -1 ? 0 : (rent * 12 / CHFA_RENT_SHARE_OF_INCOME) / lim * 50) : null;
             return { br: u.br, share: u.share, floor: floor };
           });
         });
@@ -588,6 +593,7 @@
         program: mihtc ? 'mihtc' : 'lihtc',
         // true: counted down to $0 income for homes with rental help (no 40% floor).
         rentalHelp: rentalHelp,
+        rentalHelpTiers: helpTiers,
         // The lowest AMI level a middle-income credit home may have; it limits the home, not the household.
         levelMinPct: mihtc ? MIHTC_MIN_PCT : null,
         // Tiers above 120% counted only to 120% (PUMS bins stop there).
