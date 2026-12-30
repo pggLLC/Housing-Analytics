@@ -35,6 +35,9 @@ concurrency:
   # group and silently cancels the others (10 dropped data runs, Aug-Oct 2026).
   queue: max
 
+env:
+  GH_TOKEN: ${{ github.token }}
+
 jobs:
   backfill:
     # The deploy key lives in the data-bots environment, which only main can use, so a

@@ -14,12 +14,16 @@ on:
   workflow_dispatch:
 
 permissions:
+  pull-requests: write
   contents: write
   actions: write   # gh workflow run deploy.yml
 
 concurrency:
   group: refresh-co-demographics
   cancel-in-progress: false
+
+env:
+  GH_TOKEN: ${{ github.token }}
 
 jobs:
   refresh:
@@ -70,7 +74,7 @@ jobs:
           # of whatever landed; there is nothing to merge because no other job
           # writes these two files.
           for attempt in 1 2 3 4 5; do
-            if git push; then
+            if bash scripts/push-update-pr.sh; then
               echo "pushed on attempt $attempt"
               exit 0
             fi
@@ -85,7 +89,7 @@ jobs:
           exit 1
 
       - name: Dispatch Pages deploy for the data commit
-        if: success()
+        if: ${{ env.AUTOMATION_UPDATE_PR != 'true' && (success()) }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

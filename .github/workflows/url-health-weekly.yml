@@ -19,6 +19,7 @@ on:
   workflow_dispatch:        # manual trigger from Actions tab
 
 permissions:
+  pull-requests: write
   actions: write   # dispatch deploy.yml after the data push
   contents: write           # to commit url-health.json
   issues:   write           # to file the weekly broken-URL issue
@@ -26,6 +27,9 @@ permissions:
 concurrency:
   group: url-health-weekly
   cancel-in-progress: false
+
+env:
+  GH_TOKEN: ${{ github.token }}
 
 jobs:
   sweep:
@@ -85,6 +89,7 @@ jobs:
             data/url-health.json
       - name: Dispatch Pages deploy for this run's commit
         # A workflow-token push does not trigger deploy.yml (#1875).
+        if: env.AUTOMATION_UPDATE_PR != 'true'
         uses: ./.github/actions/dispatch-pages-deploy
 
       - name: File issue for newly-broken URLs

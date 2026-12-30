@@ -42,6 +42,9 @@ concurrency:
   group: qa-status
   cancel-in-progress: false
 
+env:
+  GH_TOKEN: ${{ github.token }}
+
 jobs:
   qa-status:
     # The deploy key lives in the data-bots environment, which only main can use, so a
@@ -142,14 +145,14 @@ jobs:
           git fetch origin main
           # F122 — --autostash; see build-hna-data.yml for full rationale.
           git rebase --autostash origin/main
-          git push
+          bash scripts/push-update-pr.sh
           echo "pushed=true" >> "$GITHUB_OUTPUT"
           # Capture the exact SHA that was pushed so the dispatch step can
           # verify GitHub's API reflects it before firing workflow_dispatch.
           echo "pushed_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Trigger Pages deploy
-        if: github.event_name == 'schedule' && steps.data-commit.outputs.pushed == 'true'
+        if: ${{ env.AUTOMATION_UPDATE_PR != 'true' && (github.event_name == 'schedule' && steps.data-commit.outputs.pushed == 'true') }}
         uses: actions/github-script@v9
         env:
           PUSHED_SHA: ${{ steps.data-commit.outputs.pushed_sha }}

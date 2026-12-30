@@ -13,8 +13,12 @@ concurrency:
   queue: max
 
 permissions:
+  pull-requests: write
   actions: write   # dispatch deploy.yml after the data push
   contents: write
+
+env:
+  GH_TOKEN: ${{ github.token }}
 
 jobs:
   fetch-chfa-lihtc:
@@ -130,6 +134,6 @@ jobs:
             data/lihtc-trends-by-county.json \
             data/co-historical-allocations.json
       - name: Dispatch Pages deploy for this run's commit
-        if: steps.commit.outputs.pushed == 'true'
+        if: ${{ env.AUTOMATION_UPDATE_PR != 'true' && (steps.commit.outputs.pushed == 'true') }}
         # A workflow-token push does not trigger deploy.yml (#1875).
         uses: ./.github/actions/dispatch-pages-deploy

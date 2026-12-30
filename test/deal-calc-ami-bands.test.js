@@ -247,6 +247,18 @@ async function main() {
   assert.strictEqual(document.getElementById('dc-ami-row-130').style.display, 'block', 'a 130% row that holds homes stays visible');
   setInput('dc-units-130', 0);
   dc.recalculate();
+  // Each row's Studio-4BR counts are folded under "Mix sizes"; a folded row still names what it holds.
+  const mix = document.getElementById('dc-mix-60');
+  assert(mix && mix.tagName === 'DETAILS' && !mix.open, '60% AMI sizes start folded under Mix sizes');
+  assert(mix.contains(document.getElementById('dc-units-60-studio')), 'the size counts sit inside the fold');
+  assert.strictEqual(document.getElementById('dc-mix-sum-60').textContent, '', 'an empty mix shows no summary');
+  setInput('dc-units-60-studio', 2);
+  setInput('dc-units-60-2br', 3);
+  dc.recalculate();
+  assert.strictEqual(document.getElementById('dc-mix-sum-60').textContent, '(2 studio, 3 2BR)', 'a folded mix names its counts');
+  setInput('dc-units-60-studio', 0);
+  setInput('dc-units-60-2br', 0);
+  dc.recalculate();
 
   setChecked('dc-chk-120', true);
   setInput('dc-units-120', 10);

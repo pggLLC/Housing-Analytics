@@ -76,6 +76,8 @@ test:site-health
 test:feed-guard
 test:codex-clean
 test:bot-push-key
+test:update-pr-publication
+test:generated-artifacts-publication
 test:hna-ownership-strategy
 test:ownership-finance
 test:mortgage-rate-one-source
@@ -335,6 +337,7 @@ test:test-reachability
 test:fetch-error-surface
 test:semantic-labels
 test:pages-deploy-watchdog
+test:pages
 test:boards-advocates-search-links
 test:local-resources-discovery
 test:local-resources-entry-completeness

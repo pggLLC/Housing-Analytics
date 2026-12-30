@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 const yaml = createRequire(import.meta.url)('js-yaml');
 import {
-  needsCodex, codexState, namedPrs, judge, prsForEvent, evaluate, judgeAll, CODEX_LOGIN,
+  needsCodex, codexState, namedPrs, judge, prsForEvent, evaluate, judgeAll, isBotUpdate, CODEX_LOGIN,
 } from '../scripts/audit/codex-clean.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -37,6 +37,13 @@ check(judge({ ...base, state: null }).state === 'pending', 'no Codex review at a
 check(judge({ ...base, state: codexState([stateComment(SHA, 'running')]) }).state === 'pending', 'review still running: pending');
 check(judge({ ...base, files: ['index.html'], openThreads: 3 }).state === 'success', 'a wording-only PR is green without Codex');
 check(judge(base).description.length <= 140, 'the description fits a commit status');
+check(judge({ ...base, behindBy: 3 }).state === 'failure', 'a generated update built on an older main: red');
+check(judge({ ...base, files: ['README.md'], behindBy: 1 }).state === 'failure', 'stale even when only docs changed');
+check(judge({ ...base, behindBy: 120 }).description.length <= 140, 'the stale description fits a commit status');
+check(isBotUpdate({ user: { login: 'github-actions[bot]' }, head: { ref: 'automation/update-fetch-fred-data-fetch' } }), 'a bot update PR');
+check(isBotUpdate({ user: { login: 'github-actions[bot]' }, head: { ref: 'automation/generated-reconciliation' } }), 'the reconciliation PR');
+check(!isBotUpdate({ user: { login: 'paulglasow' }, head: { ref: 'automation/update-local-1' } }), 'a person\'s PR from an automation/ branch is not judged on its base');
+check(!isBotUpdate({ user: { login: 'github-actions[bot]' }, head: { ref: 'docs/generated-inventory' } }), 'other bot PR branches keep their own process');
 
 // PRs an issue names.
 check(JSON.stringify(namedPrs('Codex: #3536 rounds a figure; see https://github.com/pggLLC/Housing-Analytics/pull/3530', 'pggLLC/Housing-Analytics').sort()) === '[3530,3536]',
@@ -91,6 +98,29 @@ check(prsForEvent('workflow_run', { workflow_run: { pull_requests: [{ number: 9 
   threw = false;
   try { await evaluate(huge, 'o/r', 12); } catch { threw = true; }
   check(threw, 'a file list at GitHub\'s 3000 cap is an error, not wording-only');
+  // A generated update PR is judged on its base first (docs/runbooks/automated-update-prs.md).
+  const botPr = { state: 'open', head: { sha: SHA, ref: 'automation/update-fetch-fred-data-fetch' }, base: { ref: 'main' }, user: { login: 'github-actions[bot]' } };
+  const compared = [];
+  const bot = (behind) => ({ ...noIssue, rest: async (q) => {
+    if (q.endsWith('/pulls/12')) return botPr;
+    if (q.includes('/compare/')) { compared.push(q); return { behind_by: behind }; }
+    return [];
+  } });
+  const stale = await evaluate(bot(2), 'o/r', 12);
+  check(stale.state === 'failure' && /older main/.test(stale.description), 'a generated update behind main is red (fake GitHub)');
+  check(compared[0] === `/repos/o/r/compare/main...${SHA}`, 'it compares main to the candidate commit');
+  check((await evaluate(bot(0), 'o/r', 12)).state === 'success', 'a generated update on the current main is judged as before');
+  const broken = { ...noIssue, rest: async (q) => {
+    if (q.endsWith('/pulls/12')) return botPr;
+    if (q.includes('/compare/')) throw new Error('GET compare: HTTP 500');
+    return [];
+  } };
+  const unknown = await evaluate(broken, 'o/r', 12);
+  check(unknown.state === 'failure' && unknown.sha === SHA, 'a failed comparison writes red on the candidate, not nothing');
+  check((await evaluate(bot(undefined), 'o/r', 12)).state === 'failure', 'a comparison without behind_by is red');
+  compared.length = 0;
+  await evaluate(noIssue, 'o/r', 12);
+  check(compared.length === 0, 'a person\'s PR is not compared with main');
 }
 
 // The workflow: least privilege, default-branch script, and a bot branch can run it.

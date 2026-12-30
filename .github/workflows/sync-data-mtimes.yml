@@ -43,6 +43,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  pull-requests: write
   contents: write
   actions: write
 
@@ -68,6 +69,9 @@ concurrency:
   # Hold every waiting run. Without this GitHub keeps one pending run per
   # group and silently cancels the others (10 dropped data runs, Aug-Oct 2026).
   queue: max
+
+env:
+  GH_TOKEN: ${{ github.token }}
 
 jobs:
   sync:
@@ -142,7 +146,7 @@ jobs:
       # is no. A drifted main is recoverable by the next run; a drifted deploy
       # is what visitors see in the meantime.
       - name: Trigger Pages deploy
-        if: steps.data-commit.outputs.pushed == 'true' && steps.verify-inventory.outcome == 'success'
+        if: ${{ env.AUTOMATION_UPDATE_PR != 'true' && (steps.data-commit.outputs.pushed == 'true' && steps.verify-inventory.outcome == 'success') }}
         uses: actions/github-script@v9
         with:
           script: |

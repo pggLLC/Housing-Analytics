@@ -3,6 +3,10 @@
 # Env: GH_TOKEN, GITHUB_REPOSITORY, GITHUB_SHA (set by Actions).
 # DISPATCH_ATTEMPTS / DISPATCH_SLEEP tune the wait for main (tests set them).
 set -uo pipefail
+if [ "${AUTOMATION_UPDATE_PR:-}" = true ]; then
+  echo "Update awaits PR review; publication follows merge."
+  exit 0
+fi
 
 head=$(git rev-parse HEAD 2>/dev/null) || {
   echo "::warning::Not in a git checkout; deploy.yml not dispatched."

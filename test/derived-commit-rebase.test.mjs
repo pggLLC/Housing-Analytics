@@ -35,6 +35,7 @@ try {
     git(work, 'init', '-b', branch); git(work, 'config', 'user.name', 'Test'); git(work, 'config', 'user.email', 'test@example.invalid');
     write(path.join(work, 'scripts/commit-with-derived-chain.sh'), helper);
     for (const output of outputs) write(path.join(work, output, ...(dirs.has(output) ? ['fixture.json'] : [])), 'baseline\n');
+    write(path.join(work, 'scripts/push-update-pr.sh'), fs.readFileSync(path.join(root, 'scripts/push-update-pr.sh'), 'utf8'));
     write(path.join(work, 'data/source.json'), '{"value":"before"}\n');
     write(path.join(work, 'data/remote.json'), '{"revision":0}\n');
     git(work, 'add', '.'); git(work, 'commit', '-m', 'baseline'); git(work, 'remote', 'add', 'origin', origin); git(work, 'push', '-u', 'origin', branch);
@@ -69,7 +70,7 @@ try {
     for (const name of ['npm', 'python3']) { write(path.join(bin, name), generator); fs.chmodSync(path.join(bin, name), 0o755); }
     write(path.join(bin, 'node'), '#!/bin/sh\nexit 0\n'); fs.chmodSync(path.join(bin, 'node'), 0o755);
     const result = run('bash', ['scripts/commit-with-derived-chain.sh', 'Refresh source and derived data', '--', 'data/source.json'], work,
-      { ...process.env, PATH: bin + path.delimiter + process.env.PATH, DERIVED_COMMIT_BRANCH: branch, GITHUB_OUTPUT: path.join(dir, 'output'), ...(attempts ? { DERIVED_COMMIT_ATTEMPTS: attempts } : {}) }, false);
+      { ...process.env, GITHUB_ACTIONS: "false", PATH: bin + path.delimiter + process.env.PATH, DERIVED_COMMIT_BRANCH: branch, GITHUB_OUTPUT: path.join(dir, 'output'), ...(attempts ? { DERIVED_COMMIT_ATTEMPTS: attempts } : {}) }, false);
     const remoteAfter = git(dir, '--git-dir=' + origin, 'rev-parse', 'refs/heads/' + branch);
     const builds = Number(fs.readFileSync(counter, 'utf8'));
     if (conflict || failsAfter) {

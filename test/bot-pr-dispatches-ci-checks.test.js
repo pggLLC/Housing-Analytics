@@ -381,8 +381,18 @@ test('every pull_request-gated ci-checks step or job also runs for a dispatch on
     for (const s of job.steps || []) units.push({ name: s.name || s.uses, text: [s.if, s.run].filter(Boolean).join('\n') });
   }
   const gated = units.filter((u) => /\bpull_request\b/.test(u.text));
-  // The inventory line, the regeneration and the changed-files URL sweep.
-  assert.ok(gated.length >= 3, 'expected at least 3 pull_request-gated steps, found ' + gated.length);
+  // Inventory and artifact preparation now run on every event, including
+  // scheduled and manual-main checks. Keep both jobs unconditional; the URL
+  // sweep remains PR/branch-dispatch gated and must still be checked below.
+  for (const jobId of ['test-ci', 'other-checks']) {
+    for (const name of ['Verify README + AGENTS.md inventory', 'Prepare and validate shared generated artifacts']) {
+      const step = (ci.jobs[jobId].steps || []).find((s) => s.name === name);
+      assert.ok(step, jobId + ' is missing ' + name);
+      assert.ok(!step.if, jobId + ': ' + name + ' must run on every event');
+    }
+  }
+  assert.ok(gated.some((u) => u.name === 'Run source URL sweep on changed files (blocking on PRs)'),
+    'the changed-files URL sweep must remain gated and covered by this test');
   const missing = gated
     .filter((u) => !(/workflow_dispatch/.test(u.text) && /default_branch/.test(u.text)))
     .filter((u) => !PR_ONLY_ALLOW[u.name])

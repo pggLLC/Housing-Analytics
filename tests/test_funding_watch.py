@@ -267,7 +267,8 @@ def test_workflow_runs_the_watch_daily_after_the_qap_job_and_commits_safely():
     assert commit.index("node scripts/check-data-file-sizes.mjs") < commit.index(f"git add {rel}") \
         < commit.index("git rebase") < commit.index("npm run audit:file-manifest") \
         < commit.index("python3 scripts/rebuild_manifest.py") < commit.index("node scripts/validate-schemas.js") \
-        < commit.index("git add data/_manifest.json data/manifest.json") < commit.index("git push")
+        < commit.index("git add data/_manifest.json data/manifest.json") \
+        < commit.index('bash scripts/push-update-pr.sh origin "HEAD:${GITHUB_REF_NAME}"')
     checkout = job[job.index("- name: Checkout"):job.index("Set up Python")]
     assert "ref: ${{ github.ref }}" in checkout, "the job starts from the branch tip, after the QAP job's push"
     assert "./.github/actions/dispatch-pages-deploy" in commit
