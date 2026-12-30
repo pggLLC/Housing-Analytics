@@ -6525,7 +6525,9 @@
                      : 'var(--bad, #dc2626)';
         return '<tr>' +
           '<td style="padding:0.3rem 0.25rem;">' + t.pct + '% AMI</td>' +
-          '<td style="text-align:right;font-weight:700;padding:0.3rem 0.25rem;">' + fmt(t.ceiling) + '/mo</td>' +
+          '<td style="text-align:right;font-weight:700;padding:0.3rem 0.25rem;">' + fmt(t.ceiling) + '/mo' +
+            // A 130-160% limit CHFA does not print here (Hinsdale, Lake, or the user's rural resort box) is an estimate.
+            (rentCeilingFor(t.pct, '2br').estimated ? ' <span style="font-weight:400;color:var(--muted);">(estimate)</span>' : '') + '</td>' +
           '<td style="text-align:right;padding:0.3rem 0.25rem;">' + fmt(t.fmr2br) + '/mo</td>' +
           '<td style="text-align:right;font-weight:600;padding:0.3rem 0.25rem;color:' + gapColor + ';">' + gapSign + fmt(t.gap) + '</td>' +
           '<td style="padding:0.3rem 0.25rem;color:' + statusColor[t.status] + ';font-weight:600;">' + statusLabel[t.status] + '</td>' +
