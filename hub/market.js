@@ -456,7 +456,7 @@
     var r = s.place ? reachPart(s) : null, n = r && r.home ? renterReach(s, r.ami, r.home) : null;
     if (!n) return '';
     return '<strong>Buying here:</strong> counting each income band at its lowest income, ' + (n.total === 0 ? 'none of the ' : esc(num(n.total)) + ' of the ') + esc(num(n.upTo100)) +
-      ' renter households earning up to 100% AMI could pay the typical home ($' + esc(num(r.home)) + ', ' + esc(r.homeSrc[0]) + ') from income alone.' +
+      ' renter households earning up to 100% AMI could pay the typical home ($' + esc(num(r.home)) + ', ' + esc(r.homeSrc[0]) + ') from income alone, using the 4-person area median income ($' + esc(num(r.ami)) + ') for every household.' +
       (n.edge > 0 ? ' Another ' + esc(num(n.edge)) + ' are in a band whose top could pay it, so some of them could.' : '') +
       (n.above > 0 ? ' The ' + esc(num(n.above)) + ' earning more were not priced, and some could.' : '') +
       (n.total + n.edge > 0 ? ' Being able to pay doesn’t mean they will buy: many renters who could keep renting, for example to avoid upkeep.' : '') +

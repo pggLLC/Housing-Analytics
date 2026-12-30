@@ -404,7 +404,7 @@
         {
           "file": "hub/market.js",
           "function": "buyingHereLine",
-          "sha": "cd038cdfc8691b75"
+          "sha": "fe69aea7a9feae00"
         },
         {
           "file": "hub/finder.js",
@@ -417,7 +417,7 @@
           "sha": "b835b879eae969ae"
         }
       ],
-      "reviewed": "2026-12-29"
+      "reviewed": "2026-12-30"
     },
     {
       "section": "m-site-score",
