@@ -37,6 +37,22 @@ const NO_CODEX = [
 export const isBotUpdate = (pr) => Boolean(pr && pr.user && pr.user.login === 'github-actions[bot]'
   && pr.head && /^automation\/(update-|generated-reconciliation$)/.test(pr.head.ref || ''));
 /**
+ * Head SHAs the event itself names, by PR number, so a failed PR read can still mark
+ * that head (Codex, #3580: a workflow_run can list several PRs, each with its head).
+ */
+export function knownShas(name, ev) {
+  const shas = {};
+  const add = (p) => { if (p && p.number && p.head && typeof p.head.sha === 'string' && p.head.sha) shas[p.number] = p.head.sha; };
+  if (!ev) return shas;
+  if (name === 'workflow_run' && ev.workflow_run) {
+    const list = Array.isArray(ev.workflow_run.pull_requests) ? ev.workflow_run.pull_requests : [];
+    list.forEach(add);
+    if (list.length === 1 && !shas[list[0].number] && list[0].number && ev.workflow_run.head_sha) shas[list[0].number] = ev.workflow_run.head_sha;
+  }
+  if (ev.pull_request) add(ev.pull_request);
+  return shas;
+}
+/**
  * The compare API's behind_by, only when it is a genuine nonnegative integer;
  * otherwise null, which the caller treats as "could not compare" (Codex, #3566
  * follow-up: a null response, or a missing, null, empty, boolean, negative or
@@ -262,8 +278,7 @@ async function main() {
   let ev = null;
   try { ev = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8')); } catch { /* manual */ }
   let numbers = prsForEvent(name, ev, repo);
-  const shas = {};
-  if (name === 'workflow_run' && ev && ev.workflow_run && numbers.length === 1) shas[numbers[0]] = ev.workflow_run.head_sha;
+  const shas = knownShas(name, ev);
   if (process.env.CODEX_PR) numbers = [Number(process.env.CODEX_PR)];
   // A bot PR's branch (.github/actions/dispatch-ci-checks dispatches this on main with
   // the branch), or a workflow_run whose PR list GitHub left empty.

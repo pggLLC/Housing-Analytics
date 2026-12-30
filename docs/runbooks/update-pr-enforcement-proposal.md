@@ -75,7 +75,10 @@ The PR that adopts this (Claude builds it after paul's go) mints a token with
 `actions/create-github-app-token` in the jobs that already run in `data-bots`, and passes it
 to `scripts/push-update-pr.sh` for the push and `gh pr create`. It drops the dispatch of
 the three job-check workflows (the `codex-clean` dispatch stays). The key never leaves an
-environment that only main can use.
+environment that only main can use. The same PR widens `isBotUpdate` in
+`scripts/audit/codex-clean.mjs` to accept the App's bot login (`<app-slug>[bot]`) as well as
+`github-actions[bot]`, still only on `automation/` branches, with tests for both. Without that,
+App-opened update PRs would skip the stale check and the push-to-main sweep.
 
 - Gain: no clicks, no duplicate runs. Checks are eligible by construction.
 - Cost: a new secret paul holds and rotates, and about 15 minutes of setup by paul.
@@ -96,8 +99,13 @@ is public and owned by an organization ([Managing a merge queue](https://docs.gi
 Code first (a reviewed PR, before the setting): add `merge_group:` to `ci-checks.yml`,
 `nothing-lost.yml`, `site-audit.yml` and `codex-clean.yml`. For `codex-clean` on
 `merge_group`, the job reads the PR number from `merge_group.head_ref`
-(`gh-readonly-queue/main/pr-<N>-<sha>`). It writes `codex-clean` on `merge_group.head_sha`:
-success only when that PR's own head has a current green `codex-clean`, otherwise failure.
+(`gh-readonly-queue/main/pr-<N>-<sha>`) and judges that PR afresh; it never copies the PR
+head's earlier status. It writes `codex-clean` on `merge_group.head_sha`: success only when
+the fresh judgement passes (Codex clean on the PR's current head) and, for an update PR,
+`compare/<merge_group.base_sha>...<PR head>` returns a whole-number `behind_by` of 0, so the
+candidate was built on the exact main the queue is merging onto. Anything else, including a
+failed read, writes failure. A group that holds an update PR behind an earlier PR in the same
+group therefore fails, and the update reruns on the new main.
 Without these triggers the queue waits for checks that never come.
 
 paul's steps, after that PR merges (Housing-Analytics > Settings > Rules > Rulesets >

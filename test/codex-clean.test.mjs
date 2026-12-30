@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 const yaml = createRequire(import.meta.url)('js-yaml');
 import {
-  needsCodex, codexState, namedPrs, judge, prsForEvent, evaluate, judgeAll, judgeOne, behindByOf, isBotUpdate, CODEX_LOGIN,
+  needsCodex, codexState, namedPrs, judge, prsForEvent, evaluate, judgeAll, judgeOne, behindByOf, isBotUpdate, knownShas, CODEX_LOGIN,
 } from '../scripts/audit/codex-clean.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -211,6 +211,30 @@ check(on.schedule && /\*/.test(on.schedule[0].cron) && /schedule/.test(String(wf
 check(/name === 'schedule'/.test(fs.readFileSync(path.join(ROOT, 'scripts/audit/codex-clean.mjs'), 'utf8')), 'the timer run sweeps every open PR and writes only changes');
 const steps = wf.jobs['codex-clean'].steps;
 check(steps.some((s) => s.uses && s.uses.startsWith('actions/checkout') && /default_branch/.test(String(s.with && s.with.ref))), 'it runs main\'s copy of the script, never the PR\'s');
+{
+  console.log('known head SHAs from the event');
+  const two = knownShas('workflow_run', { workflow_run: { head_sha: 'aaa', pull_requests: [
+    { number: 11, head: { sha: 'sha11' } }, { number: 12, head: { sha: 'sha12' } }] } });
+  check(two[11] === 'sha11' && two[12] === 'sha12', 'a workflow_run with two PRs keeps both heads');
+  const one = knownShas('workflow_run', { workflow_run: { head_sha: 'run1', pull_requests: [{ number: 5 }] } });
+  check(one[5] === 'run1', "one PR without a head falls back to the run's head_sha");
+  const pr = knownShas('pull_request', { pull_request: { number: 9, head: { sha: 'sha9' } } });
+  check(pr[9] === 'sha9', 'a pull_request event names its head');
+  check(Object.keys(knownShas('issue_comment', { issue: { number: 3 } })).length === 0 && Object.keys(knownShas('push', null)).length === 0,
+    'events without a head name none');
+  // End to end: two PRs from one workflow_run, both PR reads fail, both heads get error.
+  const posts = [];
+  const shas = knownShas('workflow_run', { workflow_run: { pull_requests: [
+    { number: 11, head: { sha: 'sha11' } }, { number: 12, head: { sha: 'sha12' } }] } });
+  const ghFail = { rest: async (url, opts) => {
+    if (opts && opts.method === 'POST') { posts.push(url); return {}; }
+    throw new Error('HTTP 502');
+  }, all: async () => { throw new Error('HTTP 502'); } };
+  const failed = await judgeAll(ghFail, 'o/r', [11, 12], false, judgeOne, shas);
+  check(failed.length === 2 && posts.some((u) => u.endsWith('/statuses/sha11')) && posts.some((u) => u.endsWith('/statuses/sha12')),
+    'failed PR reads for both PRs of one workflow_run mark both heads');
+}
+
 const src = fs.readFileSync(path.join(ROOT, 'scripts/audit/codex-clean.mjs'), 'utf8');
 for (const bad of ['/merge', '/dispatches', '/comments`, {', "method: 'PATCH'"]) check(!src.includes(bad), `the script makes no "${bad}" call`);
 
