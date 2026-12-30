@@ -138,10 +138,9 @@ test('the nonprofit grant says its state-money treatment is an assumption', () =
   assert.ok(r.grant); assert.match(r.text, /assumption/);
 });
 
-test('the full calculator counts a kept state amount as entered only when ticked awarded, and the tap ticks it', () => {
+// The tap and the award box are tested on the whole page in test/gap-fillers-award.test.js (Codex, 30 Dec 2026).
+test('the full calculator keeps the "Not needed" pill', () => {
   const src = fs.readFileSync(path.join(root, 'js/deal-calculator.js'), 'utf8');
-  assert.match(src, /state: !!fields\['dc-state-awarded'\] && Number\(fields\['dc-state-annual'\]\) > 0/);
-  assert.match(src, /getElementById\('dc-state-awarded'\); if \(aw\) aw\.checked = true/);
   assert.match(src, /skip: 'Not needed'/);
 });
 

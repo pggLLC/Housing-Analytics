@@ -955,10 +955,13 @@
     out.allowedAnnual = allowed;
     out.cap = out.streams.length === 1 ? out.streams[0].cap : null;
     out.capReason = notes.length ? notes.join(' ') : null;
-    // CHFA sizes the state credit with a three-test calculation (QAP 3.M.2) that is not
-    // modeled here, so only an awarded amount is a source.
+    // CHFA sizes the state credit with a three-test calculation (QAP 3.M.1, last paragraph) that is not modeled
+    // here, so only an awarded amount is a source. A proposed amount counts $0, leaving the gap known (paul's card,
+    // 30 Dec 2026: before, it left the whole gap unknown).
     if (!args.awarded) {
-      out.reason = 'A proposed state credit is not a source yet: CHFA sizes it with a three-test calculation (QAP 3.M.2) this calculator does not model. Tick "CHFA has awarded this state credit" once it is awarded, or clear it.';
+      out.pending = true;
+      out.grossEquity = 0; out.fees = 0; out.equity = 0;
+      out.pendingNote = 'Entered, not yet awarded, so counted as $0: CHFA sizes the state credit with a three-test calculation (QAP 3.M.1) this calculator does not model. Tick "CHFA has awarded this state credit" once it is awarded.';
       return out;
     }
     // Investor fees on the state credit come out of its equity; a blank field is no fees.
