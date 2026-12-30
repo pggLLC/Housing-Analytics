@@ -318,6 +318,13 @@ const JOB_SPLIT_EVENTS = new Set(['schedule', 'workflow_dispatch']);
 // Events whose cancelled runs may be timeouts (not superseded by a push).
 const TIMEOUT_EVENTS = JOB_SPLIT_EVENTS;
 const MAIN_TIMEOUT_EVENTS = ['push', 'workflow_run'];
+// Runs on main that count toward an alert's history: scheduled, hand-started,
+// and main push / workflow_run runs, so a fix that a push run proves (job by
+// job for multi-job workflows) clears the alert. Fork runs never count.
+const ALERT_HISTORY_EVENTS = new Set([...JOB_SPLIT_EVENTS, ...MAIN_TIMEOUT_EVENTS]);
+export function alertHistoryRuns(raw) {
+  return (raw || []).filter((x) => ALERT_HISTORY_EVENTS.has(x.event) && !runFromFork(x));
+}
 
 /** A run shorter than 95% of its workflow's shortest job limit can't be a timeout. */
 export function longEnoughToTimeOut(run) {
@@ -853,12 +860,12 @@ async function gatherAlertInputs(gh, { siteUrl, defaultBranch, now, retryDelayMs
     if (m && !candidates.has(Number(m[1]))) candidates.set(Number(m[1]), null);
   }
   const scheduledPairs = [];
-  // Scheduled and hand-started runs both count: a successful manual rerun
-  // after a fix clears the alert (judged on the same job for multi-job
-  // workflows); push and PR runs of the same workflow are left out.
+  // Scheduled, hand-started and main push / workflow_run runs all count: a
+  // later passing run of the same job clears the alert (judged on the same
+  // job for multi-job workflows); PR and fork runs are left out.
   const pageOf = async (workflowId, page) => {
     const raw = (await gh.get(`/actions/workflows/${workflowId}/runs?branch=${defaultBranch}&status=completed&per_page=30&page=${page}`)).workflow_runs || [];
-    return { raw, runs: raw.filter((x) => JOB_SPLIT_EVENTS.has(x.event)) };
+    return { raw, runs: alertHistoryRuns(raw) };
   };
   for (const [workflowId, knownName] of candidates) {
     const first = await pageOf(workflowId, 1);

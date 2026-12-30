@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 import {
   summaryWindow, classifyFailures, evaluateAlerts, buildSummary, buildAlertEmail,
   textToHtml, MIN_GAP_HOURS, ALERT_LABEL, scheduledOutcome, lastTwoOutcomes, WORKFLOW_MARKER,
-  latestSlot, summaryDue, auditJobOutcome, runKey, runFromFork, workflowCeilings, ceilingFor, stepsRunOf, jobOutcomes, perJobHistory, outcomeForJobs, evaluateAlerts as evalAlerts, SITE_PROBE_TIMEOUT_MS, scheduledHoldKeys, longEnoughToTimeOut, jobCount,
+  latestSlot, summaryDue, auditJobOutcome, runKey, runFromFork, workflowCeilings, ceilingFor, stepsRunOf, jobOutcomes, perJobHistory, outcomeForJobs, alertHistoryRuns, evaluateAlerts as evalAlerts, SITE_PROBE_TIMEOUT_MS, scheduledHoldKeys, longEnoughToTimeOut, jobCount,
 } from '../scripts/ops/ops-digest.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -416,6 +416,29 @@ test('jobs on separate crons keep separate records (chfa-qap-watch shape)', () =
   assert.equal(outcomeForJobs('x.yml', runs[2].jobs, ['watch'], ceil), 'failure');
 });
 
+test('a newer main push that passes the same job clears a scheduled alert', () => {
+  const yaml = 'on: push\njobs:\n  lint:\n    timeout-minutes: 20\n  build:\n    timeout-minutes: 20\n';
+  const ceil = (p, name) => { const c = workflowCeilings(yaml); return (name && c.byJob.get(name)) || c.max; };
+  const j = (name, conclusion) => ({ name, conclusion, steps: [{ conclusion: 'success' }] });
+  const repo = { full_name: 'o/r' };
+  const r = (id, event, extra = {}) => ({ id, event, repository: repo, head_repository: repo, created_at: `2026-12-30T1${id}:00:00Z`, html_url: `https://example.com/${id}`, ...extra });
+  // newest first: a push fixed lint; the two scheduled runs before it failed lint.
+  const raw = [
+    r(5, 'pull_request'),
+    r(4, 'push'),
+    r(3, 'workflow_run', { head_repository: { full_name: 'fork/r' } }),
+    r(2, 'schedule'),
+    r(1, 'schedule'),
+  ];
+  const kept = alertHistoryRuns(raw);
+  assert.deepEqual(kept.map((x) => x.id), [4, 2, 1], 'PR and fork runs are left out; main push counts');
+  const jobsFor = { 4: [j('lint', 'success'), j('build', 'success')], 2: [j('lint', 'failure'), j('build', 'success')], 1: [j('lint', 'failure'), j('build', 'success')] };
+  const by = perJobHistory('x.yml', kept.map((run) => ({ run, jobs: jobsFor[run.id] })), ceil);
+  const pairs = [...by].map(([job, list]) => ({ name: `CI / ${job}`, workflowId: 1, runs: list.slice(0, 2) }));
+  assert.deepEqual(evalAlerts({ scheduledPairs: pairs, now: NOW }), [], 'the push recovery clears lint');
+  assert.deepEqual(scheduledHoldKeys(pairs), [], 'and nothing is held open');
+});
+
 test('site probes have a deadline well inside the job limit', () => {
   assert.ok(SITE_PROBE_TIMEOUT_MS <= 30000);
   const src = fs.readFileSync(path.join(root, 'scripts/ops/ops-digest.mjs'), 'utf8');
@@ -462,7 +485,8 @@ test('a successful hand-started run clears a scheduled alert', () => {
   const src = fs.readFileSync(path.join(root, 'scripts/ops/ops-digest.mjs'), 'utf8');
   const body = src.slice(src.indexOf('const scheduledPairs = [];'));
   assert.doesNotMatch(body.slice(0, 2500), /runs\?event=schedule/, 'recovery history is not limited to scheduled runs');
-  assert.match(body, /runs: raw\.filter\(\(x\) => JOB_SPLIT_EVENTS\.has\(x\.event\)\)/);
+  assert.match(body, /runs: alertHistoryRuns\(raw\)/);
+  assert.ok(alertHistoryRuns([{ event: 'workflow_dispatch' }]).length === 1);
   const pair = { name: 'Build HNA', runs: lastTwoOutcomes([{ event: 'workflow_dispatch', conclusion: 'success' }, { event: 'schedule', conclusion: 'failure' }, { event: 'schedule', conclusion: 'failure' }]) };
   assert.deepEqual(evalAlerts({ scheduledPairs: [pair], now: NOW }), []);
   assert.deepEqual(scheduledHoldKeys([pair]), []);
