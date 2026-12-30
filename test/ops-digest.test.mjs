@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 import {
   summaryWindow, classifyFailures, evaluateAlerts, buildSummary, buildAlertEmail,
   textToHtml, MIN_GAP_HOURS, ALERT_LABEL, scheduledOutcome, lastTwoOutcomes, WORKFLOW_MARKER,
-  latestSlot, summaryDue, auditJobOutcome, runKey, runFromFork, workflowCeilings, ceilingFor, stepsRunOf,
+  latestSlot, summaryDue, auditJobOutcome, runKey, runFromFork, workflowCeilings, ceilingFor, stepsRunOf, jobOutcomes,
 } from '../scripts/ops/ops-digest.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -366,4 +366,28 @@ test('audit job: a timeout is a failure, an early cancel is no outcome', () => {
   assert.equal(auditJobOutcome({ conclusion: 'success' }), 'success');
   const src = fs.readFileSync(path.join(root, 'scripts/ops/ops-digest.mjs'), 'utf8');
   assert.match(src, /const outcome = job \? auditJobOutcome\(job\) : null;\n\s*if \(!outcome\) continue;/, 'early cancels are skipped, not read as healthy');
+});
+
+test('each cancelled job is judged against its own ceiling', () => {
+  const yaml = 'on: push\njobs:\n  watch:\n    timeout-minutes: 20\n  funding-watch:\n    timeout-minutes: 30\n';
+  const ceil = (p, name) => { const c = workflowCeilings(yaml); return (name && c.byJob.get(name)) || c.max; };
+  const job = (name, mins, steps = 3) => ({ name, conclusion: 'cancelled', started_at: '2026-12-30T01:00:00Z',
+    completed_at: new Date(Date.parse('2026-12-30T01:00:00Z') + mins * 60000).toISOString(), steps: Array.from({ length: steps }, () => ({ conclusion: 'success' })) });
+  const outs = jobOutcomes('x.yml', [job('watch', 20), { name: 'funding-watch', conclusion: 'skipped', steps: [] }], ceil);
+  assert.deepEqual(outs, ['timed_out'], 'watch hit its own 20-minute limit, not the 30-minute one');
+  assert.equal(scheduledOutcome({ conclusion: 'cancelled', jobOutcomes: outs }), 'failure');
+  assert.equal(scheduledOutcome({ conclusion: 'cancelled', jobOutcomes: jobOutcomes('x.yml', [job('watch', 8)], ceil) }), null, 'stopped early');
+  assert.equal(scheduledOutcome({ conclusion: 'cancelled', jobOutcomes: jobOutcomes('x.yml', [job('watch', 25, 0)], ceil) }), null, 'evicted, no steps');
+});
+
+test('two fork PRs on the same branch name stay two problems', () => {
+  const repo = { full_name: 'pggLLC/Housing-Analytics' };
+  const mk = (owner, sha) => run({ head_branch: 'main', event: 'pull_request', head_sha: sha, repository: repo, head_repository: { full_name: `${owner}/Housing-Analytics` } });
+  const a = mk('alice', 'a1'); const b = mk('bob', 'b1');
+  const prs = [
+    { number: 1, title: 'A', head: { ref: 'main', sha: 'a1', repo: { full_name: 'alice/Housing-Analytics' } }, base: { repo } },
+    { number: 2, title: 'B', head: { ref: 'main', sha: 'b1', repo: { full_name: 'bob/Housing-Analytics' } }, base: { repo } },
+  ];
+  const c = classifyFailures({ failures: [a, b], history: new Map([[runKey(a), [a]], [runKey(b), [b]]]), openPulls: prs });
+  assert.deepEqual(c.open.map((g) => g.pr.number).sort(), [1, 2]);
 });

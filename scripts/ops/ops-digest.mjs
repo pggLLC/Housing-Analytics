@@ -161,7 +161,7 @@ export function classifyFailures({ failures, history, openPulls, defaultBranch =
     // push re-runs a live check, so an old red with nothing after it means
     // the workflow no longer runs that way. Scheduled and deploy jobs carry.
     if (carried && section === 'main' && (!latest || Date.parse(latest.created_at) < startMs - 12 * 3600000)) continue;
-    const gkey = `${section}|${run.workflow_id}|${run.head_branch}`;
+    const gkey = `${section}|${runKey(run)}|${pr ? pr.number : ''}`;
     const g = groups.get(gkey) || {
       section, name: run.name, branch: run.head_branch, event: run.event,
       count: 0, first: run.created_at, last: run.created_at, url: run.html_url, pr,
@@ -261,9 +261,21 @@ export function scheduledOutcome(run) {
   if (run.conclusion === 'failure' || run.conclusion === 'timed_out') return 'failure';
   if (run.conclusion === 'success') return 'success';
   if (run.conclusion === 'cancelled') {
+    if (Array.isArray(run.jobOutcomes)) return run.jobOutcomes.includes(OUTCOME.TIMED_OUT) ? 'failure' : null;
     return classifyCancelled(run, run.ceilingMinutes) === OUTCOME.TIMED_OUT ? 'failure' : null;
   }
   return null;
+}
+
+/**
+ * Each cancelled job of a run judged on its own: its own steps, its own
+ * start and end, and its own timeout-minutes (by job name in the workflow
+ * file; the workflow's largest when the name isn't found, as for matrix jobs).
+ */
+export function jobOutcomes(workflowPath, jobs, ceilingOf = ceilingFor) {
+  return (jobs || []).filter((j) => j.conclusion === 'cancelled').map((j) => classifyCancelled({
+    stepsRun: stepsRunOf([j]), run_started_at: j.started_at, updated_at: j.completed_at,
+  }, ceilingOf(workflowPath, j.name)));
 }
 
 /** Read steps and ceilings for the cancelled runs in a list (others unchanged). */
@@ -272,7 +284,7 @@ export async function withCancelDetail(gh, runs) {
   for (const run of runs) {
     if (run.conclusion !== 'cancelled') { out.push(run); continue; }
     const jobs = await gh.get(`/actions/runs/${run.id}/jobs`);
-    out.push({ ...run, stepsRun: stepsRunOf(jobs.jobs), ceilingMinutes: ceilingFor(run.path) });
+    out.push({ ...run, stepsRun: stepsRunOf(jobs.jobs), jobOutcomes: jobOutcomes(run.path, jobs.jobs) });
   }
   return out;
 }
