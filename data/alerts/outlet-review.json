@@ -1,15 +1,56 @@
 {
   "meta": {
-    "generated": "2026-12-29T11:43:03Z",
+    "generated": "2026-12-30T11:02:43Z",
     "method": "Housing News publishers not in data/alerts/outlet-register.json. Their stories show with an \"Unverified outlet\" tag until the outlet is ticked in the \"Outlets to review\" issue.",
     "week": {
-      "since": "2026-12-23",
-      "checked": 20,
-      "unverified": 2,
+      "since": "2026-12-24",
+      "checked": 17,
+      "unverified": 4,
       "weak": 2
     }
   },
   "outlets": [
+    {
+      "id": "60ae0ec406",
+      "name": "Unofficial Networks",
+      "domains": [
+        "unofficialnetworks.com"
+      ],
+      "stories": 2,
+      "first_seen": "2026-11-13",
+      "last_seen": "2026-12-29",
+      "headlines": [
+        {
+          "title": "Aspen Skiing Company's Parent Wants to Build 200+ Homes for Workers Just Outside Downtown",
+          "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9zNm1zVElRQTRMWEg0X21zSzgzR0MxY2poLWVzeGpTWkJZNVJCeWE2al91emZ6eHgyd0VLUTY1NnFDZ0tKandqZ2RQZU1PbDhpQW5zXzVDRnhQWG82OUlWWURiWVBKalp0RjJ0QnB0cjdfWnM4RFhOU29vQlpwdw?oc=5",
+          "date": "2026-12-29"
+        },
+        {
+          "title": "Colorado Mountain Towns May Soon Be Able to Build Affordable Housing on Federal Land",
+          "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNVExveGNkejVoQmotV3V2Y2dsRGtkU0RtU1VoZVdIRlQ5NjhrbzVEMjBPbEhWVlZRbUYwd1V6NzVGd2F6VUQ4b0ZvZlpjUDVLbEZuS0JOYVFRUmlQbURkRzlmVmxzSlpEYzJwUHpZMVhvOFhfV0tKQ1BNSDBIdl9RSTZ0ZXhOV2xqUTFOYmQ3MS1ybFNuazUwSA?oc=5",
+          "date": "2026-11-13"
+        }
+      ],
+      "first_listed": "2026-11-14"
+    },
+    {
+      "id": "ac8e357bcb",
+      "name": "The Denver VOICE",
+      "domains": [
+        "denvervoice.org"
+      ],
+      "stories": 1,
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29",
+      "headlines": [
+        {
+          "title": "'I Don't Feel So Alone Anymore': Denver’s first Native American-focused affordable housing initiative",
+          "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQb28zZXlYWTYwb3lLR2ZtdGdOMGxPank3c1h6WGtPbnZrTDNGc0xQREZaR1RpU18wTHlQOEZPMkl1Z3RrSjZEN1ZMMUhpZFY1SDF5dWtBX0tab3hNV1hTT3hBR0Q0M2FtZFpVWWZyQlpXTHNZOW9UdjBKUUlHbVc1MFdUeUJkWmt5RUhTSExCMEVMYzk5eFNhQjltcUNtZFlYVnpfb2I5QVltc3ZmQnhOMnpxN2t3R1BicjBISFMyUmo4U0ZXem5FcVh6TW9Bd3YwWGowdUFqVHNiRXM?oc=5",
+          "date": "2026-12-29"
+        }
+      ],
+      "first_listed": "2026-12-30"
+    },
     {
       "id": "6895bb2643",
       "name": "NewsBreak: Local News & Alerts",
@@ -747,24 +788,6 @@
         {
           "title": "Colorado Realtors report 19% decline in state's home sales over high mortgage rates",
           "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNeHJCRDhQRXFHa2Y2X3ZEemhrdXd2XzdKdVZ3TElPVlluMEpiV3FFSlhvcExyMGVOZXAtQV93VndfTWNhYnlMTlJNSk9LNzVzSVVqTElabGItZldpT2ljRlpLd19UNmVIMGtzbmpTTmVHSGUzQ2JTUmxzZmoxTXNFUHExQUYyNDRmckxWdldqVmVSS2Q4LWhLYTcycE5nQzQ2YnhCZlF2UVc?oc=5",
-          "date": "2026-11-13"
-        }
-      ],
-      "first_listed": "2026-11-14"
-    },
-    {
-      "id": "60ae0ec406",
-      "name": "Unofficial Networks",
-      "domains": [
-        "unofficialnetworks.com"
-      ],
-      "stories": 1,
-      "first_seen": "2026-11-13",
-      "last_seen": "2026-11-13",
-      "headlines": [
-        {
-          "title": "Colorado Mountain Towns May Soon Be Able to Build Affordable Housing on Federal Land",
-          "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNVExveGNkejVoQmotV3V2Y2dsRGtkU0RtU1VoZVdIRlQ5NjhrbzVEMjBPbEhWVlZRbUYwd1V6NzVGd2F6VUQ4b0ZvZlpjUDVLbEZuS0JOYVFRUmlQbURkRzlmVmxzSlpEYzJwUHpZMVhvOFhfV0tKQ1BNSDBIdl9RSTZ0ZXhOV2xqUTFOYmQ3MS1ybFNuazUwSA?oc=5",
           "date": "2026-11-13"
         }
       ],
