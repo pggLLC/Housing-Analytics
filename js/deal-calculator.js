@@ -1378,22 +1378,22 @@
     var normalized = normalizeMinimumSetAsideElection(election);
     if (isLihtcCreditEligiblePct(pct, normalized)) {
       if (normalized === 'average-income' && Number(pct) > 60) {
-        return pct + '% AMI <span style="font-size:.8125rem;color:var(--muted);font-weight:400;overflow-wrap:anywhere;">(AIT designation; counted only when the designated average is ≤60% AMI)</span>';
+        return pct + '% AMI <span style="font-size:.8125rem;color:var(--muted);font-weight:400;overflow-wrap:anywhere;">(Average Income Test)</span>';
       }
       return pct + '% AMI';
     }
     if (MIDDLE_INCOME_AMI_BANDS[pct]) {
       var miNote = RURAL_RESORT_ONLY_AMI_BANDS[pct]
-        ? 'middle-income, rural resort counties only: Colorado Middle Income Housing Tax Credit (MIHTC) + Prop 123; not LIHTC-credit-eligible'
+        ? 'middle-income, rural resort counties only'
         : Number(pct) === 80
-          ? 'middle-income: Colorado Middle Income Housing Tax Credit (MIHTC) + Prop 123; a federal LIHTC home only under the Average Income Test'
-          : 'middle-income: Colorado Middle Income Housing Tax Credit (MIHTC) + Prop 123; not LIHTC-credit-eligible';
+          ? 'middle-income, or tax credit under the Average Income Test'
+          : 'middle-income';
       return pct + '% AMI <span style="font-size:.8125rem;color:var(--muted);font-weight:400;overflow-wrap:anywhere;">(' + miNote + ')</span>';
     }
     if (normalized === '20-50' && Number(pct) <= 60) {
-      return pct + '% AMI <span style="font-size:.8125rem;color:var(--muted);font-weight:400;overflow-wrap:anywhere;">(not a low-income unit under the 20-50 election; choose 40-60 to count it)</span>';
+      return pct + '% AMI <span style="font-size:.8125rem;color:var(--muted);font-weight:400;overflow-wrap:anywhere;">(not counted under 20-50)</span>';
     }
-    return pct + '% AMI <span style="font-size:.8125rem;color:var(--muted);font-weight:400;overflow-wrap:anywhere;">(market/workforce; not counted under this election — select Average Income Test to designate 70/80% units)</span>';
+    return pct + '% AMI <span style="font-size:.8125rem;color:var(--muted);font-weight:400;overflow-wrap:anywhere;">(workforce, not counted under this election)</span>';
   }
 
   // 130% and 140% AMI rows show only in CHFA's rural resort counties, or when a row already holds homes
@@ -2633,6 +2633,7 @@
                Default 2BR for every tier (matches the old single-rent
                behavior). For mixed deals (typical: 30% at 1BR, 60% at
                2BR, 80% at 3BR), change the dropdown per tier. -->
+          <p id="dc-ami-rows-key" style="font-size:var(--tiny);color:var(--muted);margin:0 0 .4rem;">Middle-income rows carry Colorado's middle-income credit (MIHTC) and Prop 123; they are not LIHTC-credit-eligible, so they earn no federal credit. To count 70% and 80% homes as federal tax credit homes, choose the Average Income Test in the federal minimum set-aside election.</p>
           <div style="display:grid;grid-template-columns:minmax(0,1fr) 70px 100px;gap:0.25rem 0.5rem;font-size:var(--tiny);color:var(--muted);margin-bottom:.2rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;">
             <span>AMI tier</span><span style="text-align:center;">Units</span><span>Bedrooms</span>
           </div>

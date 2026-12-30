@@ -194,7 +194,9 @@ async function main() {
   // The 110/120% bands are labelled with the program that serves them. MIHTC
   // is the 80–120% AMI credit (HB24-1316); the TOC credit targets 30–80% AMI
   // like LIHTC, so naming it here (as this label once did) was wrong.
-  assert(document.body.textContent.includes('middle-income: Colorado Middle Income Housing Tax Credit (MIHTC)'), 'middle-income program label rendered');
+  assert(/middle-income/.test(document.getElementById('dc-ami-label-110').textContent), '110% AMI row is labelled middle-income');
+  // The program is named once, in the key above the rows, so the row labels stay short (paul, 30 Dec 2026).
+  assert(document.getElementById('dc-ami-rows-key').textContent.includes("Colorado's middle-income credit (MIHTC)"), 'middle-income program named in the rows key');
   assert(!/MIHTC\/TOC/.test(document.body.textContent), 'the TOC credit is not a middle-income program');
 
   const rentLimits = buildRentLimits();
@@ -217,8 +219,8 @@ async function main() {
   // Middle-income levels follow CHFA's 2027 MIHTC plan (pp. 38-39): 80-120%, and 130/140% only in rural resort counties.
   const label = (pct) => document.getElementById('dc-ami-label-' + pct).textContent;
   assert(/middle-income/.test(label(80)) && /Average Income Test/.test(label(80)), '80% AMI: middle-income, federal only under AIT: ' + label(80));
-  for (const pct of [90, 100]) assert(/middle-income/.test(label(pct)) && !/market\/workforce/.test(label(pct)), pct + '% AMI is a middle-income row: ' + label(pct));
-  assert(/market\/workforce/.test(label(70)), '70% AMI stays a workforce row');
+  for (const pct of [90, 100]) assert(/middle-income/.test(label(pct)) && !/workforce/.test(label(pct)), pct + '% AMI is a middle-income row: ' + label(pct));
+  assert(/workforce/.test(label(70)), '70% AMI stays a workforce row');
   assert(/rural resort counties only/.test(label(130)), '130% AMI says rural resort counties only');
   assert.strictEqual(document.getElementById('dc-ami-row-130').style.display, 'none', '130% AMI row hidden outside a rural resort county');
   assert.strictEqual(document.getElementById('dc-ami-row-140').style.display, 'none', '140% AMI row hidden outside a rural resort county');
