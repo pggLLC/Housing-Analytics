@@ -35,6 +35,7 @@
     'article-federal-rule-changes.html': 'federal-rules',
     'housing-authority-guide.html': 'housing-authority',
     'preservation-guide.html': 'preservation',
+    'site-guide.html': 'site-guide',
     'apa-white-paper.html': 'white-paper',
     'working-paper.html': 'working-paper',
     'methods.html': 'methods',

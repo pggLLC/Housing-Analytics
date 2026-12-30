@@ -46,7 +46,7 @@
 
   var HUBS = {
     places: { title: 'Town or county', lede: 'Look up a Colorado town or county, see its housing need, and compare it with others.' },
-    opportunities: { title: 'Opportunities', lede: 'Find locations, existing affordable housing at risk, public land and awards.' },
+    opportunities: { title: 'Find a site', lede: 'Find locations, existing affordable housing at risk, public land and awards.' },
     projects: { title: 'Build a deal', lede: 'Test a site, set the homes and rents, and run the numbers. You can explore without starting a project.' },
     guides: { title: 'Policy and research', lede: 'Plain guides to how affordable housing gets built and paid for in Colorado, plus policy and news.' },
     data: { title: 'Data and methods', lede: 'Where each number comes from, how fresh it is, and how the calculations work.' },
@@ -147,7 +147,7 @@
   }
 
   // The full list in groups: one card per group with its count, each opening its folded list.
-  var GROUPS = [['places', 'Town or county'], ['opportunities', 'Opportunities'], ['guides', 'Policy and research'], ['data', 'Data and methods'],
+  var GROUPS = [['places', 'Town or county'], ['opportunities', 'Find a site'], ['guides', 'Policy and research'], ['data', 'Data and methods'],
     ['members', 'Member tools'], ['projects', 'Projects'], ['assistance', 'Housing help'], ['home', 'Home'], ['utilities', 'Site pages'], ['aliases', 'Old addresses']];
   function groups(entries) {
     var named = GROUPS.map(function (g) { return g[0]; });

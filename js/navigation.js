@@ -64,7 +64,7 @@
     {
       label: "Explore",
       items: [
-        { label: "Opportunities", href: "opportunities-hub.html", desc: "Start here: where tax credit deals fit, and what to preserve", isNew: true },
+        { label: "Find a site", href: "opportunities-hub.html", desc: "Start here: compare places, then where tax credit deals fit and what to preserve", isNew: true },
         { label: "Compare Opportunity Scores", href: "places-hub.html#/places/compare",                 desc: "2 to 6 places side by side", isNew: true },
         { label: "Compare Jurisdictions", href: "places-hub.html#/places/ranking", desc: "Rank 546 geographies by housing need" },
         { label: "Colorado Deep Dive",    href: "places-hub.html#/places/deep-dive",        desc: "Market signals, construction costs, LIHTC history, funding sources" },

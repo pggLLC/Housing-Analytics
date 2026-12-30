@@ -155,6 +155,19 @@
         { value: '243 homes', label: 'Preserved by CHFA\u2019s CAHP fund as of Sept 2024', source: 'CHFA, CAHP', href: 'https://www.chfainfo.com/rental-housing/multifamily-lending/affordable-housing-preservation-fund' }
       ],
       next: [{ href: '#/opportunity/preservation', label: 'Preservation inventory \u2192' }, { href: '#/deal-calculator', label: 'Test an acquisition and rehab deal', secondary: true }]
+    },
+    // How to use this site (paul, 29 Dec 2026, "publish one guide"): its words are the site's own page (site-guide.html).
+    'site-guide': {
+      menu: 'policy', introTitle: 'Start here',
+      // Drawings (paul 29 Dec 2026: "shouldn't the guide be more graphic / have flow charts"). Each one is drawn from
+      // the guide's own table or list, so its words are the guide's words and a change to the page carries into it.
+      diagram: function (g) { return sgMenus(g); },
+      inserts: {
+        'sg-steps': function (html) { return sgSteps(html) + html; },
+        'sg-tax-credit': sgPath, 'sg-need': sgPath, 'sg-plan': sgPath, 'sg-for-sale': sgPath, 'sg-site': sgPath,
+        'sg-rent-help': sgPath, 'sg-buy-help': sgPath, 'sg-middle-income': sgPath
+      },
+      next: [{ href: '#/places', label: 'Pick a place \u2192' }, { href: '#/projects', label: 'Build a deal', secondary: true }]
     }
   };
 
@@ -275,6 +288,70 @@
     return lines;
   }
 
+
+  // ---- Site guide drawings (paul 29 Dec 2026) ----
+  function sgBox(html) { var box = document.createElement('div'); box.innerHTML = html || ''; return box; }
+  // The four menus as four doors, from the guide's menu table: menu name, who it is for, what is there.
+  var SG_MENU = { 'Town or county': ['place', '#/places'], 'Build a deal': ['credit', '#/projects'], 'Learn': ['report', '#/guides'], 'Get help': ['renter', '#/assistance'] };
+  function sgMenus(g) {
+    var s = (g.sections || []).filter(function (x) { return x.id === 'sg-menus'; })[0];
+    if (!s) return '';
+    var I = global.LabIcon, rows = [];
+    Array.prototype.forEach.call(sgBox(s.html).querySelectorAll('tbody tr'), function (tr) {
+      var td = tr.querySelectorAll('td'), name = td[0] ? td[0].textContent.trim() : '', m = SG_MENU[name];
+      if (m && td.length > 2) rows.push({ name: name, icon: m[0], href: m[1], who: td[1].textContent.trim(), what: td[2].textContent.trim() });
+    });
+    if (rows.length < 2) return '';
+    return '<figure class="sg-menus" data-no-source="definition" aria-labelledby="sg-menus-t"><p class="g-cards-title" id="sg-menus-t">Four menus, one for each kind of visitor</p><ul>' + rows.map(function (r) {
+      return '<li><a href="' + esc(r.href) + '">' + (I ? I.svg(r.icon, 'kit-ic') : '') + '<span class="sg-menu-t">' + esc(r.name) + '</span>' +
+        '<span class="sg-menu-who">' + esc(r.who) + '</span><span class="sg-menu-what">' + esc(r.what) + '</span></a></li>';
+    }).join('') + '</ul></figure>';
+  }
+  // The five steps as a flow chart, from the guide's step table: steps 1, 2 and 5 are shared; steps 3 and 4 fork
+  // into the three kinds of building, in the table's own column order and names.
+  function sgSteps(html) {
+    var box = sgBox(html), kinds = [];
+    Array.prototype.forEach.call(box.querySelectorAll('thead th'), function (th, i) { if (i) kinds.push(th.textContent.trim()); });
+    var steps = [];
+    Array.prototype.forEach.call(box.querySelectorAll('tbody tr'), function (tr) {
+      var td = tr.querySelectorAll('td'); if (!td.length) return;
+      var m = td[0].textContent.trim().match(/^(\d)\s+(.*)$/); if (!m) return;
+      var shared = td[1] && +td[1].getAttribute('colspan') > 1;
+      steps.push({ n: m[1], name: m[2], shared: shared, text: shared ? td[1].textContent.trim() : '',
+        each: shared ? [] : Array.prototype.slice.call(td, 1).map(function (c) { var b = c.querySelector('strong'); return (b || c).textContent.replace(/\s*\(.*\)$/, '').replace(/^The /, '').trim(); }) });
+    });
+    if (steps.length < 3 || kinds.length !== 3) return '';
+    var K = ['tc', 'mid', 'sale'];
+    return '<figure class="sg-steps" data-no-source="definition" aria-labelledby="sg-steps-t"><p class="g-cards-title" id="sg-steps-t">The five steps, for each kind of building</p>' +
+      '<ul class="sg-kinds" aria-label="Kinds of building">' + kinds.map(function (k, i) { return '<li class="sg-k-' + K[i] + '">' + esc(k) + '</li>'; }).join('') + '</ul><ol class="sg-flow">' +
+      steps.map(function (st) {
+        return '<li class="' + (st.shared ? 'sg-shared' : 'sg-fork') + '"><span class="g-card-n" aria-hidden="true">' + esc(st.n) + '</span><strong>' + esc(st.name) + '</strong>' +
+          (st.shared ? '<span class="sg-note">' + esc(firstSentence(st.text.split(';')[0])) + '</span>'
+            : '<ul>' + sgJoin(st.each).map(function (g) {
+              // Kinds that use the same tool share one box, with a stripe for each kind (paul 29 Dec: "two rental market checks").
+              return '<li class="sg-k-n' + g.at.length + g.at.map(function (k, n) { return ' sg-s' + n + '-' + K[k]; }).join('') + '">' + esc(g.name) +
+                '<span class="sg-for">' + esc(g.at.map(function (k) { return kinds[k]; }).join(' and ')) + '</span></li>';
+            }).join('') + '</ul>') + '</li>';
+      }).join('') + '</ol><figcaption>From the table below. Pick the kind on the step bar beside <strong>Building:</strong> from step 3 on.</figcaption></figure>';
+  }
+  // Neighbouring kinds that use the same tool: [{ name, at: [kind indexes] }].
+  function sgJoin(each) {
+    var out = [];
+    each.forEach(function (e, i) { var last = out[out.length - 1]; if (last && last.name === e) last.at.push(i); else out.push({ name: e, at: [i] }); });
+    return out;
+  }
+  // A how-to's steps as a path of numbered stops, from the bold first words of each step in its list.
+  function sgPath(html) {
+    var items = [];
+    Array.prototype.forEach.call(sgBox(html).querySelectorAll('ol > li'), function (li) {
+      var b = li.firstElementChild;
+      if (b && b.tagName === 'STRONG' && li.firstChild === b) items.push(b.textContent.replace(/[.:]\s*$/, '').trim());
+    });
+    if (items.length < 2) return html;
+    return '<ol class="sg-path" data-no-source="definition" aria-label="The steps in this how-to">' + items.map(function (t, i) {
+      return '<li><span class="g-card-n" aria-hidden="true">' + (i + 1) + '</span>' + esc(t) + '</li>';
+    }).join('') + '</ol>' + html;
+  }
 
   // A picture of one part of the guide, drawn from that part's own headings and first lines, so the
   // words on the cards are the guide's words. o: { from: section id, title, kind: 'flow'|'grid'|'phones',
