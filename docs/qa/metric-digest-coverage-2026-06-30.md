@@ -5,7 +5,7 @@ Date: 2026-06-30
 B1 metric-digest data spine generated from the committed HNA ranking index and per-geography summaries. This is non-scoring and does not rewrite `data/hna/ranking-index.json`.
 
 - Digest files: 546
-- Total tagged metrics: 85718
+- Total tagged metrics: 87902
 - County-context metric tags: 7140
 - Rate metrics with denominator metadata: 15834
 - Min denominator floor: 50
@@ -14,9 +14,9 @@ B1 metric-digest data spine generated from the committed HNA ranking index and p
 
 | geography_level | metric tags |
 |---|---:|
-| county | 9536 |
+| county | 9792 |
 | county_context | 7140 |
-| place | 69042 |
+| place | 70970 |
 
 ## Source Tags
 
@@ -43,6 +43,7 @@ B1 metric-digest data spine generated from the committed HNA ranking index and p
 | economic-housing-bridge | 4368 |
 | hna-affordable-ownership-need | 6552 |
 | hna-ranking-index-derived | 12558 |
+| hud-chas-affordable-available | 2184 |
 | hud-chas-county | 768 |
 | hud-chas-place | 5784 |
 | hud-qct-dda | 1638 |

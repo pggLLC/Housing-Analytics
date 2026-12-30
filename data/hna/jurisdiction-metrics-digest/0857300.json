@@ -13,7 +13,7 @@
     "region": "Western Slope",
     "containingCounty": "08029"
   },
-  "metric_count": 159,
+  "metric_count": 163,
   "min_rate_denominator": 50,
   "metrics": {
     "housing_gap_units": {
@@ -1446,6 +1446,46 @@
       "range": "90% range",
       "rounding": "nearest 10 (whole number under 100)",
       "households_basis": "SDO town households July 2025 x county SDO growth 2025-2026"
+    },
+    "hud_homes_short_lte30": {
+      "value": 25,
+      "geography_level": "place",
+      "confidence": "medium",
+      "source_id": "hud-chas-affordable-available",
+      "as_of": "HUD CHAS 2019-2023",
+      "measure_type": "level",
+      "range": null,
+      "min_renters": 50
+    },
+    "hud_homes_short_lte30_low": {
+      "value": 0,
+      "geography_level": "place",
+      "confidence": "medium",
+      "source_id": "hud-chas-affordable-available",
+      "as_of": "HUD CHAS 2019-2023",
+      "measure_type": "estimate",
+      "range": "approximate 90% range (COHO, from HUD margins; rounded to 10)",
+      "min_renters": 50
+    },
+    "hud_homes_short_lte30_high": {
+      "value": 70,
+      "geography_level": "place",
+      "confidence": "medium",
+      "source_id": "hud-chas-affordable-available",
+      "as_of": "HUD CHAS 2019-2023",
+      "measure_type": "estimate",
+      "range": "approximate 90% range (COHO, from HUD margins; rounded to 10)",
+      "min_renters": 50
+    },
+    "hud_renter_households_lte30": {
+      "value": 85,
+      "geography_level": "place",
+      "confidence": "medium",
+      "source_id": "hud-chas-affordable-available",
+      "as_of": "HUD CHAS 2019-2023",
+      "measure_type": "level",
+      "range": null,
+      "min_renters": 50
     }
   }
 }
