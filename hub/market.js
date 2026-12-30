@@ -446,6 +446,10 @@
       if (pay != null && pay >= price) total += n;
       else if (top != null && top >= price) edge += n;
     });
+    // The lowest band (at or below 30% AMI) has no floor to price, so it never counts as able to pay; where 30% AMI
+    // could pay, it counts with the band-top households (Codex on HA #3547: Vilas, $65,000 home, 15 renters).
+    var low = +hh['30'], lowTop = OF.maxAffordablePrice(ami, 0.3);
+    if (isFinite(low) && low > 0 && lowTop != null && lowTop >= price) edge += low;
     var all = +rec.renter_households_total, upTo = +hh['100'];
     if (!(all > 0) || !isFinite(upTo)) return null;
     return { total: Math.round(total), edge: Math.round(edge), upTo100: Math.round(upTo), above: Math.max(0, Math.round(all - upTo)), all: Math.round(all) };
