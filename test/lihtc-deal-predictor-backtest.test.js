@@ -111,14 +111,35 @@ test('the 9% cap constant equals the adopted QAP rule in lihtc-underwriting-rule
   assert.equal(Predictor._assumptions.nineCreditAnnualCap, rule.annual_cap);
 });
 
-test('the fallback hard cost equals lihtc-assumptions.json family cost', () => {
-  const doc = read('data/policy/lihtc-assumptions.json');
-  assert.equal(Predictor._assumptions.hardCostPerUnit, doc.hardCostPerUnit.family);
+test('the concept screen starts from the Deal Calculator starting cost a home, whatever the county', () => {
+  const Start = require('../js/deal-start-cost.js');
+  for (const [fips, units] of [['08031', 60], ['08051', 44], ['08071', 40], ['08097', 30]]) {
+    const st = Predictor.predictConcept({ proposedUnits: units, countyFips: fips, softFundingAvailable: 0 }).indicativeCapitalStack;
+    const want = Start.startCost(units, Start.DEFAULT_YEAR, null);
+    assert.ok(Math.abs(st.totalDevelopmentCost - units * want.perHome) < units, fips + ': ' + st.totalDevelopmentCost + ' vs ' + units * want.perHome);
+    assert.equal(st.hardCostMultiplier, 1, fips + ' has no county factor');
+  }
 });
 
-test('Gunnison County gets a mountain cost multiplier, not the Front Range base', () => {
-  const rec = Predictor.predictConcept({ proposedUnits: 44, countyFips: '08051', softFundingAvailable: 0 });
-  assert.ok(rec.indicativeCapitalStack.hardCostMultiplier > 1, String(rec.indicativeCapitalStack.hardCostMultiplier));
+test('no unsourced hard cost or county factor is left in the predictor or its assumptions', () => {
+  const src = fs.readFileSync(path.join(__dirname, '..', 'js', 'lihtc-deal-predictor.js'), 'utf8');
+  assert.ok(!/_HARD_COST_MULTIPLIERS_BY_FIPS|hardCostPerUnit:\s+275000/.test(src));
+  assert.ok(!('hardCostPerUnit' in read('data/policy/lihtc-assumptions.json')));
+});
+
+// The test that retired the old rule (Methods #m-retired-concept-cost-2026-12), rerun on the applications the start
+// rule reads: the old rule ($275,000 x 1.22 x the fee) against the start median with each application left out.
+test('on the start rule applications, the old $275K rule runs low and the start median does not', () => {
+  const Start = require('../js/deal-start-cost.js');
+  const med = (a) => { const v = a.slice().sort((x, y) => x - y), i = (v.length - 1) / 2, l = Math.floor(i); return v[l] + (v[Math.min(l + 1, v.length - 1)] - v[l]) * (i - l); };
+  const old = [], loo = [];
+  for (const d of Start.COST_DEALS) {
+    old.push((275000 * 1.22 * 1.12 - d[2]) / d[2]);
+    loo.push((med(Start.COST_DEALS.filter((x) => x !== d).map((x) => x[2])) - d[2]) / d[2]);
+  }
+  assert.ok(med(old) < -0.15, 'old rule lean ' + med(old));
+  assert.ok(Math.abs(med(loo)) < 0.05, 'start lean ' + med(loo));
+  assert.ok(med(loo.map(Math.abs)) < med(old.map(Math.abs)), 'start misses less');
 });
 
 console.log('\nlihtc-deal-predictor-backtest: ' + passed + ' passed, ' + failed + ' failed');

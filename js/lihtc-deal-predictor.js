@@ -91,9 +91,6 @@
     creditRate4Pct:           _coho.creditRate4Pct  || 0.04,
     equityPrice9Pct:          _coho.equityPrice9Pct || 0.82,
     equityPrice4Pct:          _coho.equityPrice4Pct || 0.81,
-    // Same figure as data/policy/lihtc-assumptions.json hardCostPerUnit.family,
-    // so a failed fetch does not swing the cost 27% with nothing on screen.
-    hardCostPerUnit:          275000,
     softCostPct:              0.22,
     devFeePct:                0.15,
     eligibleBasisPct:         _coho.eligibleBasisPct || 0.85,
@@ -117,7 +114,9 @@
   };
 
   /* ── Hard costs by concept type (loaded from lihtc-assumptions.json) ── */
-  var _hardCostByConcept = null;
+  // The cost a home is the Deal Calculator's own starting cost (js/deal-start-cost.js), grown to the credit year by
+  // the multifamily construction price index in data/fred-data.json once that loads.
+  var _costIndexDoc = null;
   var _assumptionsLoaded = false;
   var _assumptionsPromise = null;
 
@@ -213,20 +212,15 @@
       _fetchJson('data/policy/lihtc-underwriting-rules.json').catch(function (err) {
         console.warn('[LIHTCDealPredictor] Could not load CHFA underwriting rules, using the 9% cap constant:', err);
         return null;
-      })
+      }),
+      _fetchJson('data/fred-data.json').catch(function () { return null; }),
+      _ensureStartCost()
     ]).then(function (results) {
       var data = results[0] || {};
       var benchmark = results[1] || null;
       _applyUnderwritingRules(results[2]);
       _mixFiles.underwritingRules = results[2] || null;
-      if (data.hardCostPerUnit && typeof data.hardCostPerUnit === 'object') {
-        _hardCostByConcept = {
-          family:      data.hardCostPerUnit.family      || DEFAULT_ASSUMPTIONS.hardCostPerUnit,
-          seniors:     data.hardCostPerUnit.seniors      || DEFAULT_ASSUMPTIONS.hardCostPerUnit,
-          'mixed-use': data.hardCostPerUnit.mixedUse     || DEFAULT_ASSUMPTIONS.hardCostPerUnit,
-          supportive:  data.hardCostPerUnit.supportive   || DEFAULT_ASSUMPTIONS.hardCostPerUnit
-        };
-      }
+      _costIndexDoc = results[3] || null;
       if (data.softCostPct)  DEFAULT_ASSUMPTIONS.softCostPct = data.softCostPct;
       if (data.devFeePct)    DEFAULT_ASSUMPTIONS.devFeePct    = data.devFeePct;
       _applyNovogradacPricingDefaults(benchmark);
@@ -375,70 +369,45 @@
     };
   }
 
-  /**
-   * Geographic cost multipliers by CO county FIPS. Calibrated to bracket
-   * the ~$180k (rural) to ~$450k (resort) range with a Front-Range base
-   * of ~1.0. Applied on top of concept-specific base costs from
-   * lihtc-assumptions.json. Counties not listed here use the base cost
-   * (treated as Front-Range-ish). This is explicit so callers can audit
-   * the assumption rather than inheriting a single statewide number.
-   */
-  var _HARD_COST_MULTIPLIERS_BY_FIPS = {
-    // Mountain / resort counties (high cost: labor premium + logistics)
-    '08037': 1.30,  // Eagle
-    '08049': 1.25,  // Grand
-    '08057': 1.25,  // Jackson
-    '08065': 1.20,  // Lake
-    '08067': 1.20,  // La Plata
-    '08091': 1.15,  // Ouray
-    '08097': 1.35,  // Pitkin (Aspen)
-    '08103': 1.20,  // Rio Blanco
-    '08107': 1.25,  // Routt (Steamboat)
-    '08109': 1.15,  // Saguache
-    '08113': 1.25,  // San Miguel (Telluride)
-    '08117': 1.25,  // Summit
-    // Added 2026-10-17: mountain-resort counties (the Opportunity Finder's
-    // RESORT_COUNTIES list) that fell through to the Front Range 1.0. Gunnison's
-    // 44-home deal model ran $520K a home; at 1.0 the predictor said $386K.
-    // Screening values on the same scale as the rows above, not published factors.
-    '08051': 1.25,  // Gunnison (Crested Butte)
-    '08045': 1.20,  // Garfield (Glenwood Springs)
-    '08015': 1.15,  // Chaffee (Salida/Buena Vista)
-    '08019': 1.15,  // Clear Creek (Georgetown)
-    '08007': 1.15,  // Archuleta (Pagosa Springs)
-    // Front Range metro (base, multiplier ~1.0)
-    '08001': 1.00, '08005': 1.00, '08013': 1.00, '08014': 1.00, '08031': 1.00,
-    '08035': 1.00, '08041': 1.00, '08059': 1.00, '08069': 1.00, '08123': 1.00,
-    // Rural eastern plains + southern CO (lower labor, lower land, less logistics)
-    '08009': 0.80, '08011': 0.80, '08017': 0.75, '08025': 0.75, '08039': 0.85,
-    '08063': 0.80, '08071': 0.80, '08073': 0.75, '08075': 0.80, '08087': 0.80,
-    '08089': 0.80, '08095': 0.75, '08099': 0.80, '08115': 0.75, '08121': 0.75,
-    '08125': 0.80
-  };
+  // The Deal Calculator's starting cost module. Pages that load this card without it (the hub calculator) get it
+  // fetched here, so both tools start from one figure.
+  function _startCostLib() {
+    if (typeof window !== 'undefined' && window.DealStartCost) return window.DealStartCost;
+    if (typeof require === 'function') { try { return require('./deal-start-cost.js'); } catch (e) { return null; } }
+    return null;
+  }
+  function _ensureStartCost() {
+    if (_startCostLib() || typeof document === 'undefined' || !document.createElement) return Promise.resolve();
+    return new Promise(function (resolve) {
+      var el = document.createElement('script');
+      el.src = 'js/deal-start-cost.js';
+      el.onload = el.onerror = function () { resolve(); };
+      (document.head || document.body || document.documentElement).appendChild(el);
+    });
+  }
 
   /**
-   * Return hard cost per unit for the given concept type, optionally
-   * adjusted for the project's county FIPS. When countyFips is not
-   * provided (e.g. caller couldn't resolve it) returns the concept-
-   * specific base cost unmodified — callers should treat that case as
-   * "approximate, no geographic adjustment applied" and surface to user.
+   * The cost a home before the developer fee, from the Deal Calculator's starting all-in cost a home: the median of the
+   * Colorado tax credit applications of the last two years whose cost is published, carried to the credit year by the
+   * multifamily construction price index (js/deal-start-cost.js, Methods #m-quick-cost). The card's total cost for a
+   * project of this size then equals the full calculator's starting cost. Until 29 Dec 2026 the card used an unsourced
+   * $275,000 hard cost (a March 2026 screening figure, $260,000 to $310,000 by concept), plus 22% soft cost and the fee,
+   * times an unsourced county factor (0.75 plains to 1.35 Pitkin): on the 32 applications the start rule reads it ran
+   * about 23% low, against an 11% typical miss and no lean for the start rule left one out at a time. The start rule
+   * has no county factor: Western Slope and rural applications ran about 6% below the statewide middle, too few to
+   * prove a difference (js/deal-start-cost.js).
    *
-   * @param {string} conceptType  'family' / 'seniors' / 'mixed-use' / 'supportive'
-   * @param {string} [countyFips] 5-digit FIPS for geographic multiplier
-   * @returns {{value:number, source:string, multiplier:number}}
+   * @param {number} units  homes in the project (the developer fee share depends on it)
+   * @returns {{value:number|null, allIn:number|null, source:string, multiplier:number}}
    */
-  function _getHardCostPerUnit(conceptType, countyFips) {
-    var base = (_hardCostByConcept && _hardCostByConcept[conceptType])
-      ? _hardCostByConcept[conceptType]
-      : DEFAULT_ASSUMPTIONS.hardCostPerUnit;
-    var multiplier = (countyFips && _HARD_COST_MULTIPLIERS_BY_FIPS[countyFips])
-      || 1.0;
-    var source = !countyFips
-      ? 'base (no county resolved — geographic adjustment skipped)'
-      : multiplier !== 1.0
-        ? 'base × ' + multiplier + ' (' + (multiplier > 1 ? 'resort/mountain premium' : 'rural/plains discount') + ')'
-        : 'base (Front-Range baseline)';
-    return { value: Math.round(base * multiplier), source: source, multiplier: multiplier };
+  function _getHardCostPerUnit(units) {
+    var S = _startCostLib();
+    var c = S ? S.startCost(1, S.DEFAULT_YEAR, _costIndexDoc) : null;
+    var allIn = c && c.perHome > 0 ? c.perHome : null;
+    if (!allIn) return { value: null, allIn: null, source: 'starting cost unavailable (js/deal-start-cost.js did not load)', multiplier: 1 };
+    var beforeFee = allIn / (1 + _devFeePct(units));
+    return { value: Math.round(beforeFee / (1 + DEFAULT_ASSUMPTIONS.softCostPct)), allIn: allIn,
+      source: 'Deal Calculator starting cost: median of ' + c.n + ' Colorado applications' + (c.growth ? ', grown to ' + S.DEFAULT_YEAR : ''), multiplier: 1 };
   }
 
   /**
@@ -857,7 +826,13 @@
 
   function _computeCapitalStack(inputs, execution, unitMix, conceptType) {
     var totalUnits   = _num(inputs.proposedUnits, 60);
-    var hcResult     = _getHardCostPerUnit(conceptType || 'family', inputs.countyFips || null);
+    var hcResult     = _getHardCostPerUnit(totalUnits);
+    if (hcResult.value === null) {
+      return { totalDevelopmentCost: null, annualCredit: null, creditCapApplied: false, creditCap: null, equity: null,
+        firstMortgage: null, localSoft: null, stateSoft: 0, deferredFee: null, developerFeePct: _devFeePct(totalUnits),
+        stateCreditIncluded: false, leftForMortgage: null, gap: null, unavailableReason: 'start_cost_missing',
+        hardCostPerUnit: null, hardCostSource: hcResult.source, hardCostMultiplier: 1 };
+    }
     var hardCostPU   = hcResult.value;
     var hardCost     = hardCostPU * totalUnits;
     var softCost     = hardCost * DEFAULT_ASSUMPTIONS.softCostPct;
@@ -974,7 +949,8 @@
 
     // Equity price sensitivity: +/- 3 cents on equity pricing
     var basePrice   = (execution === '4%') ? DEFAULT_ASSUMPTIONS.equityPrice4Pct : DEFAULT_ASSUMPTIONS.equityPrice9Pct;
-    var hardCostPU  = _getHardCostPerUnit(conceptType || 'family', inputs.countyFips || null).value;
+    var hcValue     = _getHardCostPerUnit(units).value;
+    var hardCostPU  = hcValue || 0;
     var hardCost    = hardCostPU * units;
     var softCost    = hardCost * DEFAULT_ASSUMPTIONS.softCostPct;
     var totalCost   = (hardCost + softCost) * (1 + _devFeePct(units));
@@ -984,8 +960,9 @@
     var eligibleBasis = (hardCost + softCost) * _getEligibleBasisPct();
     var annualCredit = eligibleBasis * creditRate * basisBoost;
 
-    var equityLow  = Math.round(annualCredit * 10 * (basePrice - 0.03));
-    var equityHigh = Math.round(annualCredit * 10 * (basePrice + 0.03));
+    // No starting cost loaded: no equity range, rather than one built on a cost of $0.
+    var equityLow  = hcValue ? Math.round(annualCredit * 10 * (basePrice - 0.03)) : null;
+    var equityHigh = hcValue ? Math.round(annualCredit * 10 * (basePrice + 0.03)) : null;
 
     // Demand sensitivity: PMA score ± 10 points
     var pmaLowSignal  = pmaScore === null ? null : (pmaScore - 10 >= DEFAULT_ASSUMPTIONS.pmaStrongThreshold) ? 'strong' :
@@ -1003,8 +980,8 @@
 
     return {
       equityPricingRange: {
-        low:  _formatDollars(equityLow),
-        high: _formatDollars(equityHigh),
+        low:  equityLow === null ? null : _formatDollars(equityLow),
+        high: equityHigh === null ? null : _formatDollars(equityHigh),
         note: 'Equity proceeds at ±3¢ equity price from ' + basePrice.toFixed(2)
       },
       demandSignalRange: {
