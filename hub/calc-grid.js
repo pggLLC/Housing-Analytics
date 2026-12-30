@@ -277,8 +277,11 @@
   function opts(list, value) {
     return list.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (String(o[0]) === String(value) ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('');
   }
+  // A 130-160% AMI limit CHFA does not print for the county is worked out by CHFA's method (js/chfa-rent-limits.js
+  // estimateTier, for a county the state's Division of Housing classifies as rural resort): say so beside it.
+  function est(res) { return res && res.estimated ? ' (estimate)' : ''; }
   function limitText(res) {
-    return res.grossRent != null ? money(res.grossRent) + ' a month' : (global.ChfaRentLimits.unavailableMessage(res.unavailableReason) || 'Rent limits unavailable');
+    return res.grossRent != null ? money(res.grossRent) + ' a month' + est(res) : (global.ChfaRentLimits.unavailableMessage(res.unavailableReason) || 'Rent limits unavailable');
   }
   function srcLine(list) { return global.LabPlaces && global.LabPlaces.srcLine ? global.LabPlaces.srcLine(list) : list.map(function (x) { return esc(x[0]); }).join(' · '); }
   function regimeSource(res, fin) {
@@ -336,14 +339,14 @@
     h += '<div class="cg-grid" data-role="unit-grid" data-no-source="the visitor’s own inputs"><div class="cg-head" aria-hidden="true"><span>Income level</span><span class="cg-wide">Rent limit</span><span>Homes</span><span>Size</span><span class="cg-wide"></span></div>' +
       BANDS.map(function (t) {
         var on = g['dc-chk-' + t] === 'yes', br = g['dc-br-' + t] || '2br';
-        // 130% and 140% AMI: middle-income levels only in CHFA's 12 rural resort counties (C.R.S. 39-22-5402(9)),
+        // 130% and 140% AMI: middle-income levels only in rural resort counties (C.R.S. 39-22-5402(9), the state Division of Housing's list),
         // shown there, or wherever the row already holds homes, as the Deal calculator does.
         var resortOnly = RESORT_ONLY.indexOf(t) >= 0;
         if (resortOnly && !on && rowHomes(g, t) === 0 && !ruralResort(fin, g['dc-county-select'])) return '';
         var split = BR.reduce(function (n, b) { return n + int(g['dc-units-' + t + '-' + b]); }, 0);
         var credit = regime === 'chfa_lihtc' && E && E.isLihtcCreditEligiblePct ? (E.isLihtcCreditEligiblePct(t, election) ? '' : 'no federal credit') : '';
         var lim = inp.amiLimitsByBr && inp.amiLimitsByBr[t] ? inp.amiLimitsByBr[t][br] : null;
-        var hint = regime === 'market' ? '' : (typeof lim === 'number' ? BR_SHORT[br] + ' limit ' + money(lim) : fips ? BR_SHORT[br] + ': ' + limitText(ceiling(g, fin, t, br)) : '');
+        var hint = regime === 'market' ? '' : (typeof lim === 'number' ? BR_SHORT[br] + ' limit ' + money(lim) + est(ceiling(g, fin, t, br)) : fips ? BR_SHORT[br] + ': ' + limitText(ceiling(g, fin, t, br)) : '');
         return '<div class="cg-row' + (on ? ' on' : '') + '" data-band="' + t + '">' +
           '<label class="cg-on"><input type="checkbox" name="dc-chk-' + t + '" value="yes"' + (on ? ' checked' : '') + '><span>' + t + '% AMI' + (credit ? ' <small>' + esc(credit) + '</small>' : '') + (resortOnly ? ' <small>resort counties only</small>' : '') + '</span></label>' +
           '<input name="dc-units-' + t + '" type="number" min="0" step="1" inputmode="numeric" value="' + esc(g['dc-units-' + t]) + '" aria-label="Homes at ' + t + '% AMI">' +
@@ -523,7 +526,7 @@
           var x = ach.tiers.filter(function (e) { return e.pct === t; })[0];
           if (!x && RESORT_ONLY.indexOf(t) >= 0 && !ruralResort(fin, G && G.grid ? G.grid['dc-county-select'] : null)) return '';
           if (!x) return '<tr><td>' + t + '% AMI</td><td colspan="4">' + esc(G ? limitText(ceiling(G.grid, fin, t, '2br')) : 'Not published for this income level') + '</td></tr>';
-          return '<tr data-status="' + esc(x.status) + '"><td>' + x.pct + '% AMI</td><td class="num">' + esc(money(x.ceiling)) + '</td><td class="num">' + esc(money(x.fmr2br)) + '</td><td class="num">' +
+          return '<tr data-status="' + esc(x.status) + '"><td>' + x.pct + '% AMI</td><td class="num">' + esc(money(x.ceiling) + (G ? est(ceiling(G.grid, fin, t, '2br')) : '')) + '</td><td class="num">' + esc(money(x.fmr2br)) + '</td><td class="num">' +
             esc((x.gap > 0 ? '+' : x.gap < 0 ? '−' : '') + money(Math.abs(x.gap))) + '</td><td>' + esc(ACH_LABEL[x.status] || x.status) + '</td></tr>';
         }).join('') + '</tbody></table></div>';
     } else h += '<p class="note" data-role="rent-ach">Choose a county to see this check.</p>';
