@@ -697,6 +697,31 @@ async function exportAll(c) {
       ['30', '50', '60', '80'].map((t) => shownShort('0828745', t)), 'export shown gaps');
   });
 
+  await test('under 50 renter households HUD gives no number, on the page or in any download (paul 30 Dec 2026; Codex on #3588)', async () => {
+    // Allenspark CDP: 4, 24 and 59 renter households at <=30, <=50 and <=80% AMI (HUD CHAS 2019-2023), 4 short in each.
+    const tiers = readJson('data/hna/chas_affordable_available.json').places['0801420'].tiers;
+    assert(tiers['30'].renter_households < 50 && tiers['50'].renter_households < 50 && tiers['80'].renter_households >= 50, 'Allenspark no longer straddles the 50-renter rule; pick another place');
+    const r = await exportAll({ geoid: '0801420', geoType: 'cdp', county: '08013', lehd: () => (placeLehd['0801420'] || {}).lehd || null, qct: { features: [] }, dda: null });
+    for (const t of ['30', '50', '80']) {
+      const el = document.getElementById('statChasShort' + t), tiny = tiers[t].renter_households < 50;
+      const note = document.getElementById('statChasShort' + t + 'Note').textContent;
+      const row = sheets.Summary.rows.find((x) => typeof x.k === 'string' && x.k.startsWith('Homes short, ≤' + t + '% AMI (HUD CHAS'));
+      const raw = sheets.Summary.rows.find((x) => typeof x.k === 'string' && x.k.startsWith('HUD households minus affordable and available homes, ≤' + t + '% AMI'));
+      const csvRow = r.csvRows.find((x) => typeof x[0] === 'string' && x[0].startsWith('Homes short, ≤' + t + '% AMI (HUD CHAS'));
+      const pi = r.pdf.findIndex((x) => typeof x === 'string' && x.startsWith('Homes short, <=' + t + '% AMI (HUD CHAS'));
+      if (tiny) {
+        assert(el.textContent === '—' && !el.hasAttribute('data-value') && !el.hasAttribute('data-raw') && !el.hasAttribute('data-moe'), t + '%: the tile still carries a number');
+        assert(/too small to give a number/.test(note), t + '%: no small-sample note: ' + note);
+        assert(row && (row.v === null || !/\d/.test(String(row.v))), t + '%: the workbook shows ' + JSON.stringify(row && row.v));
+        assert(!raw || raw.v === null || !/\d/.test(String(raw.v)), t + '%: the workbook raw row shows ' + JSON.stringify(raw && raw.v));
+        assert(csvRow && !/\d/.test(csvRow[1]), t + '%: the CSV shows ' + JSON.stringify(csvRow && csvRow[1]));
+        assert(pi === -1 || !/^\d/.test(r.pdf[pi + 1]), t + '%: the PDF shows ' + JSON.stringify(r.pdf[pi + 1]));
+      } else {
+        assert(row && row.v === tiers[t].homes_short_nested, t + '%: 50+ renters keeps its number: ' + JSON.stringify(row && row.v));
+      }
+    }
+  });
+
   await test('HUD\'s count of homes short leads the AMI gap rows and matches CHAS (fix audit 2026-11-10)', async () => {
     // Fruita's HUD homes short, as the place page shows them (hub/places.js hShort: homes_short_nested where the
     // file has it, never-falls; paul, 25 Nov 2026). The pre-run on fd4e299 found the files at HUD's raw 65 at <=80%.
