@@ -6391,8 +6391,14 @@
     var fmrGrid = document.getElementById('dc-rent-ach-fmr-grid');
     var fmrData = inputs.fmrData;
 
+    // A 130%/140% row hidden in the rent table (not a rural resort county, no homes) is left out here too.
+    function resortRowHidden(tier) {
+      var row = RURAL_RESORT_ONLY_AMI_BANDS[tier] && document.getElementById('dc-ami-row-' + tier);
+      return !!(row && row.style.display === 'none');
+    }
     if (achBody && marketRegime) {
       achBody.innerHTML = DEAL_AMI_BANDS.map(function (tier) {
+        if (resortRowHidden(tier)) return '';
         return '<tr><td>' + tier + '% AMI</td><td colspan="4">No restricted limit (market-rate)</td></tr>';
       }).join('');
       if (fmrGrid) fmrGrid.style.display = 'none';
@@ -6411,7 +6417,7 @@
       };
       achBody.innerHTML = DEAL_AMI_BANDS.map(function (tier) {
         var t = achResult.tiers.find(function (entry) { return entry.pct === tier; });
-        if (!t && RURAL_RESORT_ONLY_AMI_BANDS[tier] && !countyIsRuralResort()) return '';
+        if (resortRowHidden(tier)) return '';
         if (!t) return '<tr><td>' + tier + '% AMI</td><td colspan="4">' + rentLimitText(rentCeilingFor(tier, '2br')) + '</td></tr>';
         var gapSign = t.gap > 0 ? '+' : (t.gap < 0 ? '' : '');
         var gapColor = t.gap <= 0 ? 'var(--good, #047857)'
