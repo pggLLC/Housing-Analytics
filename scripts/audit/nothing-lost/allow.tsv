@@ -416,6 +416,8 @@ policy-hub.html#/middle-income|1280	heading	rents not yet written down	moved	lab
 *	message	# result and # data sources	form	search count wording: one more result now, since "Quick tax credit estimate" is its own search entry	3540
 *	link	test today s rates in the deal calculator	moved	same link, renamed by the kind of deal: "Tax credit deal calculator" (full page), "Middle-income deal calculator" (?kind=mid) or "Quick tax credit estimate" (#/deal-calculator) (paul "Rename the calculators" 28 Dec)	3540
 *	link	test a lihtc deal in the deal calculator	moved	same link, renamed by the kind of deal: "Tax credit deal calculator" (full page), "Middle-income deal calculator" (?kind=mid) or "Quick tax credit estimate" (#/deal-calculator) (paul "Rename the calculators" 28 Dec)	3540
+*	field	asking price or land valuethe seller s asking price or an appraised value if you	moved	lab #715: split in two boxes, "Seller’s asking price" and "Appraised value, if you have one" (paul "build the land value fixes" 29 Dec)	3545
+*	message	land value negotiation support market value from your sales enter at least # sal	moved	lab #715: same results, a buyer privacy note now sits under the heading (paul "build the land value fixes" 29 Dec)	3545
 *	link	test equity prices in the deal calculator	moved	same link, renamed by the kind of deal: "Tax credit deal calculator" / "Middle-income deal calculator" (paul "Rename the calculators" 28 Dec)	3540
 *	link	step # deal calculator	moved	same link, renamed by the kind of deal: "Tax credit deal calculator" / "Middle-income deal calculator" (paul "Rename the calculators" 28 Dec)	3540
 *	link	size the middle income credit in the full deal calculator	moved	same link, renamed by the kind of deal: "Tax credit deal calculator" / "Middle-income deal calculator" (paul "Rename the calculators" 28 Dec)	3540
@@ -457,3 +459,16 @@ resident-services.html?classic=1|1280	download	# # qualified allocation plan sec
 resident-services.html?classic=1|1280	heading	a services plan a budget and signed mous	moved	card renamed "A services plan, a budget and signed MOUs and a referral source" (2027-28 QAP wording; paul cards 29 Dec 14:03Z + 17:03Z)	3554
 resident-services.html?classic=1|1280	heading	deep income targeting for these populations needs services too	moved	card renamed "Deep income targeting needs services too" (2027-28 QAP; paul cards 29 Dec 14:03Z + 17:03Z)	3554
 resident-services.html?classic=1|1280	message	# of # funding sources are past their review date and may be out of date each is	moved	overdue warning ends: funding records re-verified 2026-12-29; each shows its new checked date (paul cards 29 Dec 14:03Z + 17:03Z)	3554
+*	link	opportunities	moved	same page and link, renamed "Find a site" (paul card "Rename it Find a site", 29 Dec 2026)	3553
+*	heading	opportunities	moved	same page and link, renamed "Find a site" (paul card "Rename it Find a site", 29 Dec 2026)	3553
+*	link	opportunities start here where tax credit deals fit and what to preserve	moved	same page and link, renamed "Find a site" (paul card "Rename it Find a site", 29 Dec 2026)	3553
+*	link	opportunitiesevery site finding tool and record set on one page	moved	same page and link, renamed "Find a site" (paul card "Rename it Find a site", 29 Dec 2026)	3553
+*	link	opportunitiesyou are hereevery site finding tool and record set on one page	moved	same page and link, renamed "Find a site" (paul card "Rename it Find a site", 29 Dec 2026)	3553
+*	link	opportunities new	moved	same page and link, renamed "Find a site" (paul card "Rename it Find a site", 29 Dec 2026)	3553
+*	link	opportunities new start here where tax credit deals fit and what to preserve	moved	same page and link, renamed "Find a site" (paul card "Rename it Find a site", 29 Dec 2026)	3553
+*	message	opportunities	moved	same page and link, renamed "Find a site" (paul card "Rename it Find a site", 29 Dec 2026)	3553
+*	link	test the numbers in the deal calculator	moved	same links, now "Test the numbers in the Tax credit deal calculator" (paul "Use the new calculator names", 29 Dec 2026)	3553
+*	link	opportunities where tax credit deals fit and what to preserve	moved	same page and link, renamed "Find a site" (paul card "Rename it Find a site", 29 Dec 2026)	3553
+*	field	# ami market workforce not counted under this election select average income tes	moved	same row checkbox, label shortened to "N% AMI (workforce, not counted under this election)"; the Average Income Test is named once in #dc-ami-rows-key (paul 30 Dec 2026: descriptions add scrolling)	3571
+*	field	# ami middle income colorado middle income housing tax credit mihtc prop # not l	moved	same row checkbox, label shortened to "N% AMI (middle-income)"; MIHTC and Prop 123 named once in #dc-ami-rows-key (paul 30 Dec 2026: descriptions add scrolling)	3571
+*	field	cap # # ami rents at market zori in soft markets the ceiling on workforce and mi	moved	same checkbox, label now "Cap rents at 70% AMI and up at market (ZORI)": the rows now run to 140% AMI (paul 29 Dec 2026: match CHFA table)	3571

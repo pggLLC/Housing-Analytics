@@ -141,8 +141,10 @@
     var head = Shell.hubHead('opportunities');
     if (s.data) {
       head = global.LabTpl.head({
-        kind: 'hub', crumbs: [{ label: 'Home', href: '#/' }, { label: 'Opportunities' }], title: 'Opportunities',
-        answer: 'Where affordable homes already stand, whose restrictions end soon, and where the state is putting money now.',
+        kind: 'hub', crumbs: [{ label: 'Home', href: '#/' }, { label: 'Find a site' }], title: 'Find a site',
+        // Renamed from Opportunities (paul 29 Dec 2026, card): the menu heading and the how-to already said Find a site,
+        // and Compare places is the members' ranking. Places first, then the records, then one place forward.
+        answer: 'Where to build: compare places first, then open the records of what already stands, whose restrictions end soon and where the state is putting money now.',
         meta: '<span class="scope-tag">Scope: Colorado</span> CHFA Housing Tax Credit properties; HUD Multifamily Assisted properties; USDA Rural Development multifamily rentals.'
       });
     }
@@ -151,6 +153,7 @@
     if (!s.data) return head + '<p role="status" class="note">Loading the public records…</p>';
     var d = s.data, f = facts(d), lb = d.landBank.meta, r1 = d.roundOne.metadata, r2 = d.roundTwo && d.roundTwo.metadata;
     return head +
+      '<h2>Compare places</h2><ul class="choices"><li class="choice"><a href="#/finder"><h3>Opportunity finder</h3><p>Every Colorado town and community side by side on the facts a tax credit deal turns on, with no score. Free.</p></a></li></ul>' +
       '<h2>Open a record set</h2>' +
       '<div class="metrics">' +
       UI.linkCard('#/opportunity/portfolio', 'Tax credit properties in compliance', num(f.active.length), num(f.activeHomes) + ' low-income homes', LIHTC_SRC + ', ' + f.fetched, d.lihtc.source) +
@@ -1073,7 +1076,7 @@
     if (parts[1] === 'land-value' && global.LabLandValue) return global.LabLandValue.view(params);
     if (parts[1] === 'commuting' && global.LabCommuting) return global.LabCommuting.view(params);
     var s = SCREENS[parts[1]];
-    return s ? s() : frame('Not found') + '<p class="lede">There is no Opportunities screen called ' + esc(parts[1] || '') + '.</p>';
+    return s ? s() : frame('Not found') + '<p class="lede">There is no Find a site screen called ' + esc(parts[1] || '') + '.</p>';
   };
   global.LabOpportunities = { csvLink: csvLink, FILES: FILES, PRES_FILES: PRES_FILES, LB_FILES: LB_FILES, lbData: lbData, countyIndex: countyIndex, countyAt: countyAt, windowEnd: windowEnd, csvText: csvText, creditLabel: creditLabel, boost: boost, awardYear: awardYear, facts: facts, presData: presData, addrKey: addrKey, SCREENS: Object.keys(SCREENS) };
 })(window);

@@ -345,7 +345,7 @@
     ];
     var county = siteCounty(params, s);
     // The buyer check in plain sight, not only behind the Building choice (paul, 29 Dec 2026: he could not find it).
-    var buyer = { href: '#/for-sale?g=' + encodeURIComponent(g), label: 'Homes for sale? Buyer market check' };
+    var buyer = { href: '#/for-sale?g=' + encodeURIComponent(g), label: 'Homes for sale? Buyer market check', kind: 'own' };
     var head = lead ? T.head({
       kind: 'tool', crumbs: T.trail('deal', 'Rental market check', [{ label: 'Market check', href: '#/market' }]), title: 'Rental market check: ' + (centre ? s.entry.label : siteTitle(site)), step: freeStep('#/market', g),
       // The page's answer in one line, from the same market-area count as the facts below (redesign, 22 Dec 2026):
@@ -732,7 +732,7 @@
     var rec = val(s.c, 'ownership_need_recommendation');
     return T.head({
       kind: 'tool', crumbs: T.trail('deal', 'Buyer market check', [{ label: 'Market check', href: '#/for-sale' }]), title: 'Buyer market check: ' + s.entry.label, step: freeStep('#/for-sale', g),
-      other: { href: '#/market?g=' + encodeURIComponent(g), label: 'Renting? Rental market check' },
+      other: { href: '#/market?g=' + encodeURIComponent(g), label: 'Renting? Rental market check', kind: 'rent' },
       // The answer as the page's first big line, the same sentence as the chart under it (whole-site review 23 Dec 2026).
       lead: home == null ? null : { html: r.short.length === r.bands.length ? 'Even a household at 120% AMI falls <em>$' + num(home - r.bands[3][1]) + '</em> short of the typical home.'
           : r.short.length ? 'Households up to ' + esc(r.short[r.short.length - 1][0]) + ' fall short of the typical home; at 80% AMI the gap is <em>$' + num(home - at80) + '</em>.'

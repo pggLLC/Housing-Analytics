@@ -40,9 +40,13 @@ assert(typeof data.meta.count_cross_county === 'number',
   'meta.count_cross_county is numeric');
 assert(data.meta.count_cross_county >= 20,
   'has ≥20 cross-county places (regression guard)');
+// Every place and CDP in the geography registry is queried, so the total is the
+// registry's count (482 at the ACS 2020-2024 build; 513 at the May 2026 build).
+const registryPlaces = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'hna', 'geography-registry.json'), 'utf8'))
+  .geographies.filter(g => g.type === 'place' || g.type === 'cdp').length;
 assert(typeof data.meta.count_total_places === 'number'
-  && data.meta.count_total_places >= 500,
-  'meta.count_total_places ≥ 500');
+  && data.meta.count_total_places === registryPlaces,
+  `meta.count_total_places equals the registry's ${registryPlaces} places`);
 
 console.log('\n[test] Required cross-county jurisdictions present');
 // NOTE: Boulder *city* (geoid 0807850) is NOT cross-county — it sits
