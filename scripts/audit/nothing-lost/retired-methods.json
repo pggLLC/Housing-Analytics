@@ -131,7 +131,7 @@
       "pr": "HA (this PR, recent signals and built-out rule)",
       "why": "Time-honest backtest 29 Dec 2026: in 50 county tests (2015-2020 and 2020-2024, each predicted only from data known at its start), adding a fifth from the median of recent town shares (SDO households, BPS permits, LODES resident workers) and giving built-out towns their 2010-2024 growth share alone cut growth placed in the wrong town from 22.0% to 21.3%, better in 33 tests and worse in 15.",
       "analysis": "Town split backtest, 29 Dec 2026 (project records, town-split-backtest-2026-12-28/flagtest.py).",
-      "replaced_by": "Four fifths half household share and half 2010-2024 growth share, one fifth the median of the town's recent shares (scripts/hna/town_recent_signals.py), when at least two exist; built-out towns (SDO 2020-25 household share <= 1%, permit share <= 1.5%) take the 2010-2024 growth share alone. The half-and-half split is shown beside the count.",
+      "replaced_by": "Four fifths half household share and half 2010-2024 growth share, one fifth the median of the town's recent shares (scripts/hna/town_recent_signals.py), when at least two exist; built-out towns (SDO 2020-25 household share <= 1% and a recorded permit share <= 1.5%; a town with no permit share keeps the blend, paul 29 Dec 2026) take the 2010-2024 growth share alone. The half-and-half split is shown beside the count.",
       "might_return_if": "A recheck on a new SDO town estimate or the 2030 Census shows the half-and-half split misplacing less growth in most county tests.",
       "rerun": "The backtest scripts move into scripts/backtest/ with the first recheck.",
       "recheck_on": [

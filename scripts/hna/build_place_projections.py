@@ -284,9 +284,11 @@ def main() -> int:
                 recent = statistics.median(vals)
                 hh_recent = recent_signals.get("households_2020_25")
                 permit_recent = next((v for k, v in recent_signals.items() if k.startswith("permits_")), None)
+                # Both numbers must exist (paul, 29 Dec 2026): a missing permit count is a gap in the data, not a sign that
+                # the town stopped building, so a town without one keeps the blend.
                 built_out = (
                     hh_recent is not None and hh_recent <= BUILT_OUT_HOUSEHOLDS
-                    and (permit_recent is None or permit_recent <= BUILT_OUT_PERMITS)
+                    and permit_recent is not None and permit_recent <= BUILT_OUT_PERMITS
                 )
                 if built_out:
                     blended_share = growth_share
@@ -423,7 +425,7 @@ def main() -> int:
                 "blended_share = 0.8 x (0.5 x household_share + 0.5 x the town's 2010-2024 share of county household growth) "
                 "+ 0.2 x the median of the town's recent signals (SDO households 2020-25, BPS permits 2016-25 full-report years, "
                 "LODES resident workers; scripts/hna/town_recent_signals.py; since 2026-12-29), when two or more exist and the town has a growth share; a built-out "
-                "town (SDO 2020-25 household share <= 1% and permit share <= 1.5%) uses its 2010-2024 growth share alone (basis "
+                "town (SDO 2020-25 household share <= 1% and a recorded permit share <= 1.5%; a town with no permit share keeps the blend) uses its 2010-2024 growth share alone (basis "
                 "growth_built_out). Before 2026-12-29: "
                 "blended_share = 0.5 x household_share + 0.5 x the town's 2010-2024 share of county household growth "
                 "(data/hna/rental-strain.json town_split; since 2026-12-28, was household_share alone; household_share alone "
