@@ -35,7 +35,8 @@
     Promise.all([hna, getJson('data/hna/projections/' + g + '.json'), getJson('data/co_ami_gap_by_county.json'),
       opt('data/hna/vacancy-status.json'), opt('data/hna/chas_affordability_gap.json'), opt('data/hna/lihtc/' + g + '.json'),
       opt('data/hna/workforce-need.json'), opt('data/market/co-construction-labor-cost.json'), opt('data/hna/permits.json'),
-      opt('data/hna/sdo-household-check.json'), opt('data/hna/forecast-error.json'), opt('data/hna/recent-mover-tenure.json'), opt('data/hna/ownership-need.json')]).then(function (r) {
+      opt('data/hna/sdo-household-check.json'), opt('data/hna/forecast-error.json'), opt('data/hna/recent-mover-tenure.json'), opt('data/hna/ownership-need.json'),
+      opt('data/market/chfa_apartment_survey_co.json')]).then(function (r) {
       c.digest = r[0][0]; c.summary = r[0][1]; c.proj = r[1];
       c.vac = r[3] && r[3].geographies ? r[3].geographies[g] || null : null;
       c.chas = r[4] && r[4].counties ? r[4].counties[g] || null : null;
@@ -52,6 +53,8 @@
       c.movers = r[11] && r[11].counties && r[11].counties[g] ? r[11].counties[g].owner_share_used : null;
       // The ownership screen's price class: "priced-out" moves owner growth at or below 80% AMI to rentals (tenYear).
       c.own = r[12] && r[12].records ? r[12].records[g] || null : null;
+      // CHFA's apartment survey: the rental vacancy the carry reads (paul 30 Dec 2026, card "Build both").
+      c.chfa = r[13] || null;
       var cs = r[2].counties; cs = Array.isArray(cs) ? cs : Object.keys(cs).map(function (k) { return cs[k]; });
       c.gap = cs.filter(function (x) { return x.fips === g; })[0] || null;
       // The record's own basis first, then the file's (an ACS fallback record inside a CHAS file is ACS; Codex on HA #3552).
@@ -63,6 +66,11 @@
 
   // Sources, named by the digest's own as_of where it has one.
   var ACS_URL = 'https://data.census.gov/table/ACSDP5Y2024.DP04';
+  // SDO's county household estimates by year, up to its last estimate year (as the county page reads them).
+  function sdoCounts(scr) {
+    var hs = scr && scr.households; if (!hs || !hs.years) return null;
+    var o = {}; hs.years.forEach(function (y, i) { if (y <= hs.last_estimate_year) o[y] = hs.values[i]; }); return o;
+  }
   function src(metric, fallback, url) {
     var label = (metric && metric.as_of) || fallback;
     label = String(label).replace(/^ACS (\d{4})-(\d{4}) 5-year$/, 'Census ACS $1–$2').replace(/^HUD CHAS (\d{4})-(\d{4})$/, 'HUD CHAS $1–$2');
@@ -145,7 +153,7 @@
     var T = D && D.tenYear && grow10 != null ? D.tenYear({ series: ts.incremental_units_needed_tenure_adjusted, baseYear: c.proj.baseYear,
       replacement: (hn.replacement || {}).cumulative_units, ownerShare: ts.owner_share, profile: a, vac: c.vac, chas: c.chas,
       credits: c.credits ? D.rentLimitsEnding(c.credits, null, 2026, 2036) : null, permits: c.permits,
-      check: c.sdo ? { residentShare: c.sdo.new_homes ? c.sdo.new_homes.resident_share : null, lastEstimate: c.sdo.households ? c.sdo.households.last_estimate_year : null } : null, from: 2026, to: 2036,
+      check: c.sdo && D.carryCheck ? D.carryCheck(c.sdo, sdoCounts(c.sdo), c.chfa, g, null) : null, from: 2026, to: 2036,
       movers: c.movers, pricedOut: !!c.own && c.own.affordability_classification === 'priced-out' }) : null;
     if (T && !T.parts.growth) T = null;
     var path = T && D.forecastPath && c.sdo ? D.forecastPath(c.sdo, 2026, 2036) : null;
@@ -278,7 +286,11 @@
               ? ', less ' + num(cr.built) + ' of the ' + num(cr.permitted) + ' homes permitted in ' + cr.surveyYear + '–' + (cr.to - 1) + ' (<a href="https://www.census.gov/construction/bps/">Census Building Permits Survey</a>): only ' + Math.round(cr.residentShare * 100) + '% of the homes added here from 2014 to 2024 went to people who live here, and the rest became second, seasonal or other empty homes (' + SDO_HH + ')'
               : ', less ' + num(cr.permitted) + ' permitted in ' + cr.surveyYear + '–' + (cr.to - 1) + ' (<a href="https://www.census.gov/construction/bps/">Census Building Permits Survey</a>)') + (cr.lost ? ', and ' + num(cr.lost) + ' homes lost to age in those years are added back' : '') + '.' +
             (cr.seam && Math.abs(cr.seam.step - cr.seam.used) >= 5 ? ' The forecast moves ' + (cr.seam.step < 0 ? 'down ' : 'up ') + num(Math.abs(cr.seam.step)) + ' homes in ' + cr.seam.year + ', the year it takes over from SDO’s counts; that step is a join between two files, so the carry uses the forecast’s next year (' + (cr.seam.used < 0 ? 'down ' : 'up ') + num(Math.abs(cr.seam.used)) + ') instead.' : '')
-            : ' It stands for the survey years: no permit count here carries it to 2026.'));
+            : ' It stands for the survey years: no permit count here carries it to 2026.') +
+          // paul 30 Dec 2026, card "Build both": SDO's own count where it grew faster, and the renter floor while vacancy is low.
+          (cr && cr.observed && cr.observed.used ? ' For ' + cr.observed.from + '–' + cr.observed.to + ' the carry uses the State Demography Office’s own count, ' + num(cr.observed.gain) + ' more households, as it is more than the forecast for those years (' + SDO_HH + ').' : '') +
+          (cr && cr.floor && cr.floor.applied ? ' Rental vacancy is ' + cr.floor.pct.toFixed(1) + '%' + (cr.floor.source === 'chfa' ? ' (CHFA apartment survey, ' + esc(cr.floor.area) + (cr.floor.quarter ? ', ' + cr.floor.quarter : '') + ')' : ' (' + S.acs + ')') + ', under the 5% a healthy market needs, so the count keeps the survey’s ' + num(cr.floor.renter) + ' rentals short.' : '') +
+          (cr && cr.total !== cr.forecastOnly && ((cr.observed && cr.observed.used) || (cr.floor && cr.floor.applied)) ? ' By the forecast and permits alone (the count until 30 Dec 2026) it would be ' + num(cr.forecastOnly) + '.' : ''));
       }
       if (P.wearOut) li.push(num(P.wearOut.total) + ' to replace homes that wear out or are torn down.');
       if (P.rentLimits) li.push(P.rentLimits.total > 0

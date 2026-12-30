@@ -600,6 +600,9 @@
     // and SDO's own household estimates by town, for the forecast check beside the growth figure.
     // The towns' SDO household estimates ship as data/hna/sdo-muni-households.json: the public build leaves out data/hna/source/.
     var MOVERS = 'data/hna/recent-mover-tenure.json', SDO_MUNI = 'data/hna/sdo-muni-households.json';
+    // CHFA's statewide apartment survey (vacancy by area, each area naming its counties): the rental vacancy the carry
+    // reads (paul 30 Dec 2026, card "Build both"). A county with no CHFA area reads the Census survey's own rate.
+    var CHFA_SURVEY = 'data/market/chfa_apartment_survey_co.json';
     // Where few rentals were built and renters show strain, and each town's share of county growth (paul 26 Dec 2026,
     // "do the plan", steps 2 and 6; data/hna/rental-strain.json).
     var STRAIN = 'data/hna/rental-strain.json';
@@ -622,8 +625,8 @@
       var lf = extraFile(EXTRA.lihtcCounty(o.countyFips)), pj = extraFile(EXTRA.projection(o.countyFips)), pp = isCounty ? {} : extraFile(EXTRA.projection('places'));
       var wf = extraFile(EXTRA.workforce), lb = extraFile(EXTRA.labor), pm = extraFile(EXTRA.permits), sc = extraFile(EXTRA.sdoCheck), fe = extraFile(EXTRA.forecastError);
       var mv = extraFile(MOVERS), sm = isCounty ? {} : extraFile(SDO_MUNI), stf = extraFile(EXTRA.studies), sr = isCounty ? {} : extraFile(STRAIN);
-      var on = extraFile(OWN_NEED);
-      if (o.loading || !lf || !pj || !pp || !wf || !lb || !pm || !sc || !fe || !mv || !sm || !stf || !sr || !on) return null;
+      var on = extraFile(OWN_NEED), cs = extraFile(CHFA_SURVEY);
+      if (o.loading || !lf || !pj || !pp || !wf || !lb || !pm || !sc || !fe || !mv || !sm || !stf || !sr || !on || !cs) return null;
       var onRec = extraFailed(OWN_NEED) ? null : (on.records || {})[geoid] || null;
       // A town's strain record and town split; a file that did not load leaves today's split and no second town figure.
       var srec = isCounty || extraFailed(STRAIN) ? null : (sr.places || {})[geoid] || null;
@@ -631,7 +634,13 @@
       var mrec = extraFailed(MOVERS) ? null : (mv.counties || {})[o.countyFips] || null;
       // The county's SDO record: where its new homes went and where its forecast starts. A town takes its county's.
       var scr = extraFailed(EXTRA.sdoCheck) ? null : (sc.counties || {})[o.countyFips] || null;
-      var check = scr ? { residentShare: scr.new_homes ? scr.new_homes.resident_share : null, lastEstimate: scr.households ? scr.households.last_estimate_year : null } : null;
+      // SDO's household count here (the county's estimates, or the town's own), read before the count: the carry uses it
+      // for the estimate years where it shows more growth than the forecast, and the forecast check below uses it too.
+      var hs = isCounty ? (scr && scr.households ? scr.households : null) : null, hrec = null;
+      if (hs) { hrec = {}; hs.years.forEach(function (y, i) { if (y <= hs.last_estimate_year) hrec[y] = hs.values[i]; }); }
+      else if (!isCounty && !extraFailed(SDO_MUNI)) hrec = ((sm.towns || {})[geoid] || {}).occupiedhousingunits || null;
+      var lastEst = hs ? hs.last_estimate_year : 2025;
+      var check = D.carryCheck(scr, hrec, extraFailed(CHFA_SURVEY) ? null : cs, o.countyFips, o.surveyYear);
       // Homes permitted since the survey, to carry today's shortage to 2026 (Census Building Permits Survey).
       var prm = (isCounty ? pm.counties : pm.places) || {}, pr0 = prm[geoid];
       var permits = pr0 && pm.years ? { years: pm.years, units: pr0.units_total } : null;
@@ -665,10 +674,6 @@
           period: (rec.household_inputs || {}).period || null } : null;
       t.moverArea = mrec ? { pumas: mrec.pumas, county: countyName } : null;
       // The forecast check DOLA asks for (guide p. 45): this place's own 2020-2025 household gain at the same pace.
-      var hs = isCounty ? (scr && scr.households ? scr.households : null) : null, hrec = null;
-      if (hs) { hrec = {}; hs.years.forEach(function (y, i) { if (y <= hs.last_estimate_year) hrec[y] = hs.values[i]; }); }
-      else if (!isCounty && !extraFailed(SDO_MUNI)) hrec = ((sm.towns || {})[geoid] || {}).occupiedhousingunits || null;
-      var lastEst = hs ? hs.last_estimate_year : 2025;
       t.pace = D.paceCheck(hrec, 2020, lastEst, o.ownerShare);
       // The town's own pace since the 2010 Census (paul 28 Dec 2026, "Build with 190"): the high end beside the count.
       var h10 = srec && srec.town_split ? srec.town_split.households_2010 : null;
@@ -689,12 +694,16 @@
       t.path = scr ? D.forecastPath(scr, TEN_FROM, TEN_TO) : null;
       t.miss = extraFailed(EXTRA.forecastError) || !pj.population_dola ? null : D.forecastMiss(fe, pj.population_dola[0], TEN_TO - TEN_FROM);
       t.countyWord = isCounty ? '' : ' (' + countyName + ', the county)';
+      // A town under 200 homes rounds its 10-year figures to fives, not tens (paul 30 Dec 2026, card "Build both").
+      t.unit = !isCounty && t.total < 200 ? 5 : 10;
       return t;
     }
     // "2026-10" -> "October 2026".
     var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     function monthName(p) { var m = /^(\d{4})-(\d{2})$/.exec(p || ''); return m ? MONTHS[+m[2] - 1] + ' ' + m[1] : ''; }
     var round10 = function (n) { var r = Math.abs(n) >= 1000 ? 100 : 10; return Math.round(n / r) * r; };
+    // The same, at the town's own unit for its 10-year figures (fives under 200 homes): t.unit from tenYearRun.
+    var roundTen = function (t) { return function (n) { if (!t || t.unit !== 5) return round10(n); return Math.round(n / 5) * 5; }; };
     // The jobs lines beside the count: never added to it, each left out when its data is missing.
     function besideText(b) {
       if (!b) return '';
@@ -705,15 +714,20 @@
       return s;
     }
     // How today's shortage was carried from the survey to 2026, or that it was not (methods doc items 1 and 2).
-    function carriedText(st, county) {
+    function carriedText(st, county, t) {
       if (!st) return '';
-      var c = st.carried, r = county ? num : function (x) { return num(round10(x)); }, out;
+      var rt = roundTen(t), c = st.carried, r = county ? num : function (x) { return num(rt(x)); }, out;
       // Kept short on the card; the summary page lists every step. Permits count at the share of new homes that went to
       // residents (SDO, 2014-2024), named when under 99.5%; the forecast's 2026 seam is left out of the carry, as there.
       var part = c && c.residentShare != null && c.residentShare < 0.995;
       if (c) out = ' The crowding and vacancy count is the 2020\u20132024 survey\u2019s ' + (st.survey && st.survey.total != null ? r(st.survey.total) : 'shortage') + ', carried to ' + c.to + ' with the forecast\u2019s growth' + (c.fell ? ' (none: it falls)' : '') + ', less homes permitted since' + (c.lost ? ', net of homes lost to age' : '') +
         (part ? '. Permits count only at the ' + Math.round(c.residentShare * 100) + '% of new homes ' + (county ? 'here' : 'in the county') + ' that went to residents in 2014\u20132024; the rest became second, seasonal or other empty homes (State Demography Office)' : '') + '.';
       else out = ' The crowding and vacancy count stands for the 2020\u20132024 survey; no permit count here carries it to ' + TEN_FROM + '.';
+      // paul 30 Dec 2026, card "Build both": SDO's own count where it grew faster, and the renter floor while vacancy is low.
+      if (c && c.observed && c.observed.used) out += ' For ' + c.observed.from + '\u2013' + c.observed.to + ' it uses the State Demography Office\u2019s own count, ' + r(c.observed.gain) + ' more households, as it is more than the forecast for those years.';
+      if (c && c.floor && c.floor.applied) out += ' Rental vacancy is ' + c.floor.pct.toFixed(1) + '%' + (c.floor.source === 'chfa' ? ' (CHFA apartment survey, ' + c.floor.area + (c.floor.quarter ? ', ' + c.floor.quarter : '') + ')' : ' (Census survey, 2020\u20132024)') +
+        ', under the 5% a healthy market needs, so new homes have not yet eased the rental part: the count keeps the survey\u2019s ' + r(c.floor.renter) + ' rentals short.';
+      if (c && c.total !== c.forecastOnly && ((c.observed && c.observed.used) || (c.floor && c.floor.applied))) out += ' By the forecast and permits alone (the count until 30 Dec 2026) it would be ' + r(c.forecastOnly) + '.';
       if (st.ownVacancyRange) out += ' Its for-sale part, ' + (st.ownVacancy < 0 ? 'less ' + r(-st.ownVacancy) : r(st.ownVacancy)) + ', could be ' + r(st.ownVacancyRange[0]) + ' to ' + r(st.ownVacancyRange[1]) + ' within the Census margin.';
       return out;
     }
@@ -825,7 +839,7 @@
       var t = tenYearRun();
       if (!Viz || !t || !t.parts.growth || t.parts.growth.decline || !(t.parts.growth.total > 0)) return '';
       var g = t.parts.growth, pc = t.pace, d = t.study, q = d && d.ten_year_need, nm = isCounty ? (entry.label || 'This county') : placeShort;
-      var r10 = function (x) { return isCounty ? Math.round(x) : round10(x); };
+      var r10 = function (x) { return isCounty ? Math.round(x) : roundTen(t)(x); };
       var mo = function (iso) { var m = /^(\d{4})-(\d{2})/.exec(iso || ''); return m ? MONTHS[+m[2] - 1] + ' ' + m[1] : ''; };
       var ts = t.townSplit, blend = !isCounty && ts ? g.total * ts.blend / ts.used : null;
       var rows = [['State forecast, 2026\u20132036 (used)', r10(g.total)]];
@@ -866,7 +880,7 @@
     function rentalsCompare(t) {
       var g = t.parts.growth;
       if (!g || g.decline || !(g.total > 0)) return '';
-      var r10 = function (x) { return isCounty ? Math.round(x) : round10(x); };
+      var r10 = function (x) { return isCounty ? Math.round(x) : roundTen(t)(x); };
       var rows = [['Rentals for growth (used)', r10(g.renter)]];
       if (g.strain || g.ownerToRent >= 1) rows.push([g.strain && g.ownerToRent >= 1 ? 'Today\u2019s split, before the strain and price rules' : g.strain ? 'Today\u2019s split, before the strain rule' : 'Today\u2019s split, before the price rule', r10(g.todayRenter)]);
       if (g.movers && g.movers.renter > g.renter) rows.push(['Recent movers\u2019 split (high end)', r10(g.movers.renter)]);
@@ -887,7 +901,10 @@
       // A town's figures are rounded to tens (the forecast's small-place rule); the parts are rounded so they still add
       // to the rounded total (largest remainder), and the renter and owner split the same way.
       var P = t.parts, bits = [], D = global.LabHnaDola, keys = ['growth', 'shortToday', 'wearOut', 'rentLimits'].filter(function (k) { return P[k]; });
-      var tens = function (xs) { return D.roundTo(xs.map(function (x) { return x / 10; })).map(function (x) { return x * 10; }); };
+      // A town under 200 homes rounds to fives (paul 30 Dec 2026, card "Build both"): at tens, a part of 3 to 4 homes
+      // showed as 0 and small totals sat up to 5 homes off (Crested Butte 22 + 0 + 17 shown as 20 + 0 + 20).
+      var raw = keys.reduce(function (a, k) { return a + P[k].total; }, 0), unit = raw < 200 ? 5 : 10;
+      var tens = function (xs) { return D.roundTo(xs.map(function (x) { return x / unit; })).map(function (x) { return x * unit; }); };
       var vals = keys.map(function (k) { return P[k].total; }), shown = {}, r = isCounty ? vals : tens(vals);
       keys.forEach(function (k, i) { shown[k] = r[i]; });
       var total = r.reduce(function (a, x) { return a + x; }, 0), split = isCounty ? [t.renter, t.owner] : tens([t.renter, t.owner]);
@@ -905,7 +922,7 @@
       // Audit F4 (paul 20 Dec, "fixes now"): each need card says what it counts and what it leaves out.
       // paul 24 Dec 2026 ("Household share + what-if"): the in-commuter what-if leads the card, labelled, never added.
       var wi = whatIfText(t), g = P.growth, rng = rangeText(total, shown.growth || 0, g);
-      var p10 = t.pace10, hi = p10 && !g.decline && p10.tenYear > g.total ? total - (shown.growth || 0) + (isCounty ? Math.round(p10.tenYear) : round10(p10.tenYear)) : null;
+      var p10 = t.pace10, hi = p10 && !g.decline && p10.tenYear > g.total ? total - (shown.growth || 0) + (isCounty ? Math.round(p10.tenYear) : roundTen(t)(p10.tenYear)) : null;
       var lead = 'About ' + num(split[0]) + ' rentals and ' + num(split[1]) + ' owner homes.' +
         (rng ? ' If growth lands as past forecasts have, the total would be about ' + rng.replace(/^.*the total would be about /, '') : '') +
         (hi != null && hi > total ? ' High end, not the count: about ' + num(hi) + ' at ' + placeShort + '\u2019s own pace since ' + p10.from + '.' : '');
@@ -913,7 +930,7 @@
       notes.push(['What it counts', 'Includes growth, today\u2019s shortage, homes that wear out and rent limits that may end; leaves out workers who commute in, and renters already here who pay more than they can afford (the price gap counts them).' +
         (g.decline ? ' Growth adds none: the State Demography Office\u2019s forecast has about ' + needNum(g.decline) + ' fewer homes\u2019 worth of households by ' + TEN_TO + '.' : '') +
         (P.rentLimits && !(P.rentLimits.total > 0) ? ' No tax credit rent limits reach 30 years.' : '')]);
-      if (P.shortToday) notes.push(['Today\u2019s shortage', carriedText(P.shortToday, isCounty).trim()]);
+      if (P.shortToday) notes.push(['Today\u2019s shortage', carriedText(P.shortToday, isCounty, t).trim()]);
       var how = (splitLead(g).trim() + ' ' + (rng ? rng.trim() : '') + (g && !g.decline ? ' Other ways to count growth and its rentals are in the charts below.' : '') + forecastText(t, P)).trim();
       if (how) notes.push(['Rent or own, and the range', how]);
       var ic = (wi ? wi.trim() : '') + (wi ? '' : incommuterText(t, P));
@@ -2987,10 +3004,12 @@
         var t60 = tiers.filter(function (t) { return +t.tier === 60; })[0];
         out += fold('<h2>CHFA 2026 rent and income limits</h2><p>The most a tax credit or CHFA-financed rental in ' + esc(lc.county_name) + ' County' + whose + ' can charge and the most its tenants can earn, at each income tier. In effect from ' + esc(longDate(lm.effective_date)) + '; projects must use them by ' + esc(longDate(lm.implementation_cutoff)) + '.</p>' +
           '<div class="table-scroll"><table><caption>Maximum monthly rent by bedroom size</caption><thead><tr><th scope="col">AMI</th>' + BR.map(function (b) { return '<th scope="col">' + b[1] + '</th>'; }).join('') + '</tr></thead><tbody>' +
-          tiers.map(function (t) { return '<tr><th scope="row">' + t.tier + '%</th>' + BR.map(function (b) { return '<td>' + (money(t.max_rents[b[0]]) || '') + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' +
+          tiers.map(function (t) { return '<tr><th scope="row">' + t.tier + '%' + (t.estimated ? ' <small>(estimate)</small>' : '') + '</th>' + BR.map(function (b) { return '<td>' + (money(t.max_rents[b[0]]) || '') + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' +
           '<div class="table-scroll"><table><caption>Income limits by household size, per year</caption><thead><tr><th scope="col">AMI</th>' + [1, 2, 3, 4, 5, 6, 7, 8].map(function (n) { return '<th scope="col">' + n + '</th>'; }).join('') + '</tr></thead><tbody>' +
-          tiers.map(function (t) { return '<tr><th scope="row">' + t.tier + '%</th>' + [1, 2, 3, 4, 5, 6, 7, 8].map(function (n) { return '<td>' + (money(t.income_limits[n + 'p']) || '') + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' +
-          '<p class="note">Rents are gross rents, before any utility allowance.' + (lc.hera_special ? ' This county also has HERA Special limits, which apply only to tax credit projects placed in service by December 31, 2008; they are in CHFA’s PDF and not shown here.' : '') + (lc.rural_resort ? ' As a rural resort county under Proposition 123, it also has tiers up to 160% AMI.' : '') + ' CHFA’s published table is the binding reference for an application.</p>' +
+          tiers.map(function (t) { return '<tr><th scope="row">' + t.tier + '%' + (t.estimated ? ' <small>(estimate)</small>' : '') + '</th>' + [1, 2, 3, 4, 5, 6, 7, 8].map(function (n) { return '<td>' + (money(t.income_limits[n + 'p']) || '') + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' +
+          '<p class="note">Rents are gross rents, before any utility allowance.' + (lc.hera_special ? ' This county also has HERA Special limits, which apply only to tax credit projects placed in service by December 31, 2008; they are in CHFA’s PDF and not shown here.' : '') + (lc.rural_resort ? ' As a rural resort county under Proposition 123, it also has tiers up to 160% AMI.' : '') +
+            (tiers.some(function (t) { return t.estimated; }) ? ' The state Division of Housing lists this county as rural resort but CHFA’s 2026 table does not print its higher tiers, so the rows marked estimate are worked out by CHFA’s method (the 100% AMI limit times the level), not figures CHFA publishes.' : '') +
+            ' CHFA’s published table is the binding reference for an application.</p>' +
           '<p class="metric-source">' + Pl.srcLine('CHFA, 2026 Income Limit and Maximum Rent Tables for All Colorado Counties', lm.source_url) + '</p>',
           t60 ? 'At 60% AMI: a two-bedroom rents for at most ' + money(t60.max_rents['2br']) + ' a month, and a household of four earns at most ' + money(t60.income_limits['4p']) + ' a year.' : 'Rent and income caps at each income tier, by bedroom and household size.');
       }

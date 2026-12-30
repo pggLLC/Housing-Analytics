@@ -375,6 +375,16 @@
           "sha": "8847e9b79aa034fb"
         },
         {
+          "file": "hub/hna-dola.js",
+          "function": "carryShort",
+          "sha": "d96d3d1bca029f5b"
+        },
+        {
+          "file": "hub/hna-dola.js",
+          "function": "carryCheck",
+          "sha": "664b71245ed3dc0b"
+        },
+        {
           "file": "js/projections/scenario-presets.js",
           "region": "growth-presets",
           "sha": "32dd2982b68fadd5"

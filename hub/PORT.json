@@ -21,7 +21,7 @@
   "policy-hub.html"
  ],
  "lab": {
-  "commit": "02a4e6d145ca431464634bbcd18af6041463b000",
+  "commit": "966dd2928e42649bee77f9eadcc4f54c39ff0b64",
   "dirty": false
  },
  "files": {
@@ -61,7 +61,7 @@
   "hub/deal-town.js": "6f8933bb7d77b97a9b96c027b6277e783b3a0e492f4f024a5e3be611ba19205b",
   "hub/deals.js": "636f1d4c6b024ac32b62ab5c80f170993c81479086af30031cf8b1633232e14b",
   "hub/deep-dive.css": "92b76ff0fc6aa72e72dad971fcc9394d3eacb581e75db038b01700b625fcc606",
-  "hub/deep-dive.js": "b0e9a1a763ed07beb73f1a07b94cbc82296d3ce349901538f4d7343419bc1ecc",
+  "hub/deep-dive.js": "2359cb243be6acc69ec6de4619a660bb3c19d58bca542b0e8b1c55d4f892cfa4",
   "hub/design-guide.css": "0af1c6a4375ac1f7c859c36191b1602b85915ed8ac8b75a8d6a0e8e00fbe02a9",
   "hub/design-guide.js": "b3bd0f04a18f7edb601aba413bab4e9c50fb94ee58bfa9514b3bc97ca3320fa3",
   "hub/economy.css": "14b63caacc0eaaeb5551e8b0c16aacac064418ca1445d665be1f0b05a9c1e364",
@@ -76,8 +76,8 @@
   "hub/geocode.js": "1430df14fecc8911dde2b493c3990942b4aa58b80ff293e7303b2e0d2f26f96f",
   "hub/guide-extract.js": "a64f2404ac5c5809e7ac115981e3da792ae00d310798992c25c50f2608589dea",
   "hub/guide.js": "0f9447374ebc870f31a690a36cfdf09eb10f9704adf09c13d4acb6279edefc94",
-  "hub/hna-dola.js": "00a10956d5334ab9d6d4580334eb98cf4c2313e183ee561b2292325850fee632",
-  "hub/hna.js": "421a7797c20cc27e7d45e95f72e1d4d3a478fdaa10c942844679f93e1ea98f73",
+  "hub/hna-dola.js": "372194cc48d6549fd8d990eeba6ab2dd93e5b075c203a496069e538331d9a408",
+  "hub/hna.js": "4aac57f9d57c13adf88e9ed6712f8fb37bb337b78b5bb6cad4b4fa8cfa6b5bb2",
   "hub/home.css": "784850b3133605e29fde265ce7b1ac907d236c0bc6ac512b0cf72b2ea1f31a82",
   "hub/home.js": "8d37d39aadf2fd6fee01a3fac4fa7b0e2b51e33ef0daa9d5b687432ae7df2b46",
   "hub/homes.js": "8b1f5bc66b21604d783128ace7d9f3301aaa4ec562ded06760c7ac1181590e1a",
@@ -107,7 +107,7 @@
   "hub/palette.css": "cb9ab09ca0d22125688f8ab55e63c04e594ad535adad76880cf0998bbe6924b7",
   "hub/pick-site.js": "3dc4df31ec539ae4c8da5ee5e01cfbc2ca1b06cdea8032228a52e412b7b09189",
   "hub/pipeline.js": "8abda1cdc90fa7a69fe7992c99eec2521c6a1ac1d18613d32aa931b56145a523",
-  "hub/place-brief.js": "597a1dab51700c79e370b1e270df14dab88c1ba889839e5e3c6ff18d855675f9",
+  "hub/place-brief.js": "1097f2e4d8dfa9e9b524f4a7eb2ab9f1c2ca435ee85c246ae69d8ce56d559d55",
   "hub/place-list.js": "a4410f06be16d7f716696726f8393e9babe3e7973227cfcbd04ea1339c729f95",
   "hub/places-combine.js": "0bfab9a0a0b84ae55e09999955a846372a0f365249ccd8a9c772268dcb9bff98",
   "hub/places-more.js": "01f680792960e4da6817d679e234192757929d915dc46ced71da78f12c0d33d9",
