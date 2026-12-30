@@ -8568,13 +8568,16 @@
       const totalGap    = gapCum[100]    != null ? gapCum[100]    : lastNonNull(gapCum);
       const totalDemand = demandCum[100] != null ? demandCum[100] : lastNonNull(demandCum);
       if (usingAcs && totalGap != null && totalDemand != null) {
+        // On a HUD CHAS record the counts at 30% to 80% are CHAS; only the 80% to 100% step is ACS (Codex on #3552).
+        const netMeta = ((acsIsPlace ? placeAmiData : acsAmiData) || {}).meta || {};
+        const netOnChas = ((acsRecord && acsRecord.demand_source) || netMeta.demand_source) === 'chas_renter_by_hamfi';
         const parts = BANDS.filter(b => gapTier[b] != null && gapTier[b] > 0)
           .map(b => 'up to ' + b + '% AMI +' + fmt(gapTier[b]));
         netLineEl.innerHTML =
-          '<strong>Band-by-band Census estimate:</strong> ~' + fmt(totalGap) +
+          '<strong>Band-by-band ' + (netOnChas ? 'HUD CHAS estimate' : 'Census estimate') + ':</strong> ~' + fmt(totalGap) +
           ' of these ' + fmt(totalDemand) + ' renter households at up to 100% AMI are in bands with fewer rentals priced for them than households' +
           (parts.length ? ' <span style="color:var(--muted)">(' + parts.join(', ') + ')</span>' : '') +
-          '. <span style="color:var(--muted)">It adds only the bands that are short, and counts every rental at a band&rsquo;s rent as available, so it does not match HUD&rsquo;s count above. Quote HUD&rsquo;s count; use this to see which bands are tightest. Supply from ACS B25063 gross rent; treat as directional.</span>';
+          '. <span style="color:var(--muted)">It adds only the bands that are short, and counts every rental at a band&rsquo;s rent as available, so it does not match HUD&rsquo;s count above. Quote HUD&rsquo;s count; use this to see which bands are tightest. ' + (netOnChas ? 'Households and supply from HUD CHAS ' + escHtml(String(netMeta.chas_vintage || '2019-2023').replace('-', '\u2013')) + ' rent groups at 30% to 80% AMI; the 80% to 100% step from ACS B25118 and B25063' : 'Supply from ACS B25063 gross rent') + '; treat as directional.</span>';
         explainGapFigure(netLineEl, 'rental-shortfall-summary', { displayedValue: totalGap,
           rows: gapExplanationRows, sourceContext: explanationSource });
       } else if (usingChasFallback) {
