@@ -24,7 +24,10 @@ Usage (from the repository root):
 --offline    read nothing from the network; rebuild lists are unconfirmed.
 --issue      on any mismatch, open (or comment on) one GitHub issue labelled
              owner-list-mismatch, through `gh api`.
-Exit code is 0 whatever the result; the report says what to do.
+Exit code is 0 whatever the result; the report says what to do. The one
+exception: when a rebuild list would run and data/ or scripts/ has
+uncommitted changes, it stops first with the freshness guard's exit 3
+(the builders overwrite files and the check then restores them).
 
 Added 30 Dec 2026 (paul: "build the owner-list check"). Runs in the weekly
 stale-content sweep, step 5.
@@ -43,6 +46,8 @@ import urllib.parse
 import urllib.request
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+sys.path.insert(0, os.path.join(ROOT, 'scripts', 'lib'))
+from freshness_guard import refuse_if_dirty  # noqa: E402
 REGISTRY = os.path.join(ROOT, 'data', 'audit', 'owner-lists.json')
 CONFIRMS = os.path.join(ROOT, 'data', 'audit', 'open-confirms.json')
 SNAPSHOT_MAX_DAYS = 8
@@ -472,7 +477,11 @@ def main(argv=None):
     today = dt.date.fromisoformat(a.today) if a.today else dt.date.today()
     reg = load(REGISTRY)
     only = set(a.only.split(',')) if a.only else None
-    results = [check_row(r, a.snapshots, today, a.offline) for r in reg['lists'] if not only or r['id'] in only]
+    rows = [r for r in reg['lists'] if not only or r['id'] in only]
+    if not a.offline and any(r['compare'] == 'rebuild' for r in rows):
+        # Same guard as the other restore-after-rebuild checks (scripts/lib/freshness_guard.py).
+        refuse_if_dirty(['data', 'scripts'], checker='scripts/audit/owner-lists/check.py')
+    results = [check_row(r, a.snapshots, today, a.offline) for r in rows]
     confirms = open_confirms(today)
     md = markdown(results, confirms, today)
     if a.json:
