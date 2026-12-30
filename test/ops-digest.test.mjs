@@ -1,0 +1,219 @@
+#!/usr/bin/env node
+/**
+ * Ops digest (scripts/ops/ops-digest.mjs, .github/workflows/ops-digest.yml).
+ *
+ * The digest replaces one GitHub email per failed run with a summary three
+ * times a day plus an ACTION email only when the owner must act. These tests
+ * pin the rules that decide what reaches the owner: what counts as fixed,
+ * what counts as replaced, when an alert fires, and that no email address is
+ * written into this public repo.
+ */
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import {
+  summaryWindow, classifyFailures, evaluateAlerts, buildSummary, buildAlertEmail,
+  textToHtml, MIN_GAP_HOURS, ALERT_LABEL,
+} from '../scripts/ops/ops-digest.mjs';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const NOW = new Date('2026-12-30T14:05:00Z');
+
+let nextId = 1;
+function run(o) {
+  return {
+    id: nextId++, workflow_id: 1, name: 'CI Checks', path: '.github/workflows/ci-checks.yml',
+    head_branch: 'main', head_sha: 'aaa', event: 'push', conclusion: 'failure', status: 'completed',
+    created_at: '2026-12-30T10:00:00Z', html_url: 'https://github.com/x/y/actions/runs/1', ...o,
+  };
+}
+const hist = (pairs) => new Map(pairs);
+
+test('summary window runs from the last summary, capped at 24 hours', () => {
+  assert.equal(summaryWindow(null, NOW).start.toISOString(), '2026-12-30T02:05:00.000Z');
+  assert.equal(summaryWindow(null, NOW).skip, false);
+  const last = '2026-12-30T01:02:00Z';
+  assert.equal(summaryWindow(last, NOW).start.toISOString(), '2026-12-30T01:02:00.000Z');
+  assert.equal(summaryWindow('2026-12-20T00:00:00Z', NOW).start.toISOString(), '2026-12-29T14:05:00.000Z');
+});
+
+test(`a summary sent less than ${MIN_GAP_HOURS} hours ago is not sent again`, () => {
+  assert.equal(summaryWindow('2026-12-30T12:30:00Z', NOW).skip, true);
+  assert.equal(summaryWindow('2026-12-30T10:30:00Z', NOW).skip, false);
+});
+
+test('a main failure whose next run passed counts as fixed, not open', () => {
+  const f = run({});
+  const c = classifyFailures({
+    failures: [f],
+    history: hist([['1|main', [run({ conclusion: 'success', created_at: '2026-12-30T11:00:00Z' }), f]]]),
+    openPulls: [],
+  });
+  assert.equal(c.open.length, 0);
+  assert.equal(c.fixed, 1);
+  assert.equal(c.fixedByName.get('CI Checks'), 1);
+});
+
+test('repeated main failures fold into one open line with a count', () => {
+  const a = run({ created_at: '2026-12-30T09:00:00Z' });
+  const b = run({ created_at: '2026-12-30T11:00:00Z', html_url: 'https://github.com/x/y/actions/runs/2' });
+  const c = classifyFailures({ failures: [a, b], history: hist([['1|main', [b, a]]]), openPulls: [] });
+  assert.equal(c.open.length, 1);
+  assert.equal(c.open[0].count, 2);
+  assert.equal(c.open[0].section, 'main');
+  assert.equal(c.open[0].url, 'https://github.com/x/y/actions/runs/2', 'links the newest failure');
+});
+
+test('scheduled and deploy failures land in their own sections', () => {
+  const sched = run({ workflow_id: 2, name: 'Daily Housing News Update', event: 'schedule', path: '.github/workflows/news.yml' });
+  const dep = run({ workflow_id: 3, name: 'Deploy to GitHub Pages', event: 'workflow_dispatch', path: '.github/workflows/deploy.yml' });
+  const c = classifyFailures({ failures: [sched, dep], history: hist([['2|main', [sched]], ['3|main', [dep]]]), openPulls: [] });
+  assert.deepEqual(c.open.map((g) => g.section), ['deploy', 'scheduled']);
+});
+
+test('PR failures: closed PR or moved-on head is replaced; failing current head stays open', () => {
+  const closed = run({ head_branch: 'claude/gone', event: 'pull_request' });
+  const movedOld = run({ head_branch: 'claude/moved', head_sha: 'old', event: 'pull_request' });
+  const movedNewPass = run({ head_branch: 'claude/moved', head_sha: 'new', conclusion: 'success', created_at: '2026-12-30T12:00:00Z' });
+  const stuck = run({ head_branch: 'claude/stuck', head_sha: 'h1', event: 'pull_request' });
+  const healed = run({ head_branch: 'claude/healed', head_sha: 'h2', event: 'pull_request' });
+  const healedPass = run({ head_branch: 'claude/healed', head_sha: 'h2', conclusion: 'success', created_at: '2026-12-30T12:00:00Z' });
+  const openPulls = [
+    { number: 11, title: 'Moved', head: { ref: 'claude/moved', sha: 'new' } },
+    { number: 12, title: 'Stuck', head: { ref: 'claude/stuck', sha: 'h1' } },
+    { number: 13, title: 'Healed', head: { ref: 'claude/healed', sha: 'h2' } },
+  ];
+  const c = classifyFailures({
+    failures: [closed, movedOld, stuck, healed],
+    history: hist([
+      ['1|claude/moved', [movedNewPass, movedOld]],
+      ['1|claude/stuck', [stuck]],
+      ['1|claude/healed', [healedPass, healed]],
+    ]),
+    openPulls,
+  });
+  assert.equal(c.replaced, 2, 'closed PR + PR whose new head passed');
+  assert.equal(c.fixed, 1, 'same head re-ran green');
+  assert.equal(c.open.length, 1);
+  assert.equal(c.open[0].section, 'pr');
+  assert.equal(c.open[0].pr.number, 12);
+});
+
+test('alerts: site down, deploys stuck, scheduled twice, audit failed', () => {
+  const alerts = evaluateAlerts({
+    site: { ok: false, detail: '/ answered 503' },
+    live: { commit: 'ab218a19', built_at: '2026-12-30T11:52:44Z' },
+    mainHead: { sha: 'f37e398000', date: '2026-12-30T11:48:00Z' },
+    lastDeploy: { status: 'completed', conclusion: 'failure', html_url: 'https://github.com/x/y/actions/runs/9' },
+    scheduledPairs: [{ name: 'Daily Housing News Update', runs: [run({ event: 'schedule' }), run({ event: 'schedule', created_at: '2026-12-29T10:00:00Z' })] }],
+    auditRun: { created_at: '2026-12-29T17:10:00Z', url: 'https://github.com/x/y/actions/runs/7', failedJob: 'Full Diagnostic Audit' },
+    now: NOW,
+  });
+  assert.deepEqual(alerts.map((a) => a.key), ['site-down', 'deploys-stuck', 'scheduled-daily-housing-news-update', 'daily-audit-failed']);
+  for (const a of alerts) {
+    for (const k of ['title', 'what', 'why', 'todo', 'owner', 'link']) assert.ok(a[k], `${a.key} has ${k}`);
+  }
+});
+
+test('alerts stay quiet for a healthy site, a deploy still running, or one failure', () => {
+  const quiet = evaluateAlerts({
+    site: { ok: true },
+    live: { commit: 'ab218a19', built_at: '2026-12-30T11:52:44Z' },
+    mainHead: { sha: 'f37e398000', date: '2026-12-30T11:48:00Z' },
+    lastDeploy: { status: 'in_progress', conclusion: null },
+    scheduledPairs: [{ name: 'News', runs: [run({}), run({ conclusion: 'success' })] }],
+    auditRun: null,
+    now: NOW,
+  });
+  assert.deepEqual(quiet, []);
+  const fresh = evaluateAlerts({
+    live: { commit: 'ab218a19' }, mainHead: { sha: 'f37e398000', date: '2026-12-30T13:40:00Z' },
+    lastDeploy: { status: 'completed', conclusion: 'failure' }, now: NOW,
+  });
+  assert.deepEqual(fresh, [], 'a merge under 60 minutes old is not stuck yet');
+  const matching = evaluateAlerts({
+    live: { commit: 'f37e398' }, mainHead: { sha: 'f37e398000', date: '2026-12-30T08:00:00Z' },
+    lastDeploy: { status: 'completed', conclusion: 'failure' }, now: NOW,
+  });
+  assert.deepEqual(matching, [], 'live already shows main');
+});
+
+test('summary: all clear says so, problems are counted, nothing is cut', () => {
+  const base = {
+    now: NOW, windowStart: new Date('2026-12-30T01:02:00Z'),
+    live: { commit: 'ab218a19', built_at: '2026-12-30T11:52:44Z' },
+    mainHead: { sha: 'ab218a19aa', date: '2026-12-30T11:47:00Z' },
+    cancelled: 489, skipped: 204, codexOpen: 0, codexNew: [], openAlerts: [],
+  };
+  const clear = buildSummary({ ...base, classified: { open: [], fixed: 9, replaced: 3, fixedByName: new Map([['CI Checks', 6], ['Nothing lost', 3]]) } });
+  assert.match(clear.subject, /all clear/);
+  assert.match(clear.subject, /9 fixed themselves/);
+  assert.match(clear.text, /OPEN PROBLEMS: none\./);
+  assert.match(clear.text, /CI Checks x6, Nothing lost x3/);
+  assert.match(clear.text, /489 cancelled/);
+  assert.match(clear.text, /Matches main\./);
+
+  const open = [{ section: 'scheduled', name: 'Daily Housing News Update', count: 1, first: '2026-12-30T10:56:00Z', last: '2026-12-30T10:56:00Z', url: 'https://github.com/x/y/actions/runs/5' }];
+  const busy = buildSummary({ ...base, classified: { open, fixed: 0, replaced: 0, fixedByName: new Map() } });
+  assert.match(busy.subject, /1 problem\(s\) open/);
+  assert.match(busy.text, /Scheduled data jobs:/);
+  assert.match(busy.text, /one more before it becomes an ACTION email/);
+});
+
+test('action email has the four parts and the link', () => {
+  const e = buildAlertEmail({ key: 'k', title: 'deploys are stuck', what: 'W', why: 'Y', todo: 'T', owner: 'O', link: 'https://example.org/run' });
+  assert.equal(e.subject, 'ACTION: deploys are stuck');
+  for (const part of ['WHAT BROKE: W', 'WHY IT MATTERS: Y', 'WHAT TO DO: T', 'WHO IS ON IT: O', 'LINK: https://example.org/run']) {
+    assert.ok(e.text.includes(part), part);
+  }
+  assert.match(e.html, /<a href="https:\/\/example.org\/run">/);
+});
+
+test('html body escapes run titles', () => {
+  assert.ok(!textToHtml('<script>x</script>').includes('<script>'));
+});
+
+test('workflow: alert cron in the mode expressions is one of its schedules', () => {
+  const wf = fs.readFileSync(path.join(root, '.github/workflows/ops-digest.yml'), 'utf8');
+  const crons = [...wf.matchAll(/- cron: '([^']+)'/g)].map((m) => m[1]);
+  const exprCrons = [...wf.matchAll(/github\.event\.schedule != '([^']+)'/g)].map((m) => m[1]);
+  assert.ok(exprCrons.length >= 2, 'mode is decided in concurrency and in the step env');
+  for (const c of exprCrons) assert.ok(crons.includes(c), `expression cron ${c} is a real schedule`);
+  assert.equal(crons.length - new Set(exprCrons).size, 3, 'three summary crons besides the alert cron');
+  assert.match(wf, /workflows: \['Deploy to GitHub Pages', 'Daily Audit System'\]/);
+  for (const name of ['Deploy to GitHub Pages', 'Daily Audit System']) {
+    const found = fs.readdirSync(path.join(root, '.github/workflows'))
+      .some((f) => new RegExp(`^name: ${name}\\s*$`, 'm').test(fs.readFileSync(path.join(root, '.github/workflows', f), 'utf8')));
+    assert.ok(found, `workflow_run names a real workflow: ${name}`);
+  }
+});
+
+test('no email address is written into the script or workflow (secrets only)', () => {
+  for (const f of ['scripts/ops/ops-digest.mjs', '.github/workflows/ops-digest.yml']) {
+    const src = fs.readFileSync(path.join(root, f), 'utf8');
+    assert.doesNotMatch(src, /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.(com|org|net)/, `${f} names no address`);
+  }
+  assert.equal(ALERT_LABEL, 'ops-alert');
+});
+
+test('daily audit: a failed send is reported back, not swallowed', async () => {
+  const { createRequire } = await import('node:module');
+  const require = createRequire(import.meta.url);
+  const nodemailer = require('nodemailer');
+  const real = nodemailer.createTransport;
+  nodemailer.createTransport = () => ({ sendMail: async () => { throw new Error('Invalid login: 535-5.7.8'); } });
+  try {
+    const { sendEmailReport } = require('./audit-modules/report-generator.js');
+    const bad = await sendEmailReport({ htmlBody: 'x', subject: 's', recipientEmail: 'r', emailUser: 'u', emailPassword: 'p' });
+    assert.deepEqual(bad, { sent: false, error: 'Invalid login: 535-5.7.8' });
+    nodemailer.createTransport = () => ({ sendMail: async () => ({}) });
+    assert.deepEqual(await sendEmailReport({ htmlBody: 'x', subject: 's', recipientEmail: 'r', emailUser: 'u', emailPassword: 'p' }), { sent: true });
+    assert.equal((await sendEmailReport({ htmlBody: 'x', subject: 's' })).skipped, true);
+  } finally {
+    nodemailer.createTransport = real;
+  }
+  const audit = fs.readFileSync(path.join(root, 'test/daily-audit-system.js'), 'utf8');
+  assert.match(audit, /if \(emailFailure\) \{[\s\S]*?process\.exitCode = 1;/, 'the audit job fails when its email fails');
+});
