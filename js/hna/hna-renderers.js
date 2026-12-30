@@ -8359,7 +8359,7 @@
         // reader's locale ("119.735", "119 735") and does not parse back.
         if (ok(short) && !tiny) vEl.setAttribute('data-value', String(short));
         else vEl.removeAttribute('data-value');
-        if (ok(own)) vEl.setAttribute('data-raw', String(own));
+        if (ok(own) && !tiny) vEl.setAttribute('data-raw', String(own));
         else vEl.removeAttribute('data-raw');
         // COHO's 90% margin on the shown count (combined from HUD's CHAS cell margins; HUD publishes none for the shortfall), for the downloads' likely range (the place page's range reads the same field).
         if (ok(short) && !tiny && t && ok(t.homes_short_nested_moe_90)) vEl.setAttribute('data-moe', String(t.homes_short_nested_moe_90));
