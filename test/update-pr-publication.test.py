@@ -203,6 +203,29 @@ elif args[0]=='api': print(subprocess.check_output(['git','rev-parse','HEAD'],te
         self.assertEqual([c['args'][2] for c in runs], ['codex-clean.yml'], 'only codex-clean is dispatched')
         self.assertTrue(all(c['token'] == 'workflow-token' for c in runs), 'and with the workflow token')
         self.assertIn('::add-mask::app-token', out.stdout)
+    def test_app_push_drops_the_checkout_token_header(self):
+        # actions/checkout persists the workflow token as an http extraheader; the app's
+        # push must not send it (Codex, #3599). A local server records what Git sends.
+        import http.server, threading
+        seen = []
+        class H(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                seen.append(self.headers.get('Authorization'))
+                self.send_response(403); self.end_headers()
+            def log_message(self, *a): pass
+        srv = http.server.HTTPServer(('127.0.0.1', 0), H)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        port = srv.server_address[1]
+        try:
+            self.sh('git', 'config', f'http.http://127.0.0.1:{port}/.extraheader', 'AUTHORIZATION: basic workflow-token')
+            self.env['UPDATE_APP_TOKEN_CMD'] = 'echo app-token'
+            self.env['UPDATE_APP_PUSH_URL'] = f'http://x-access-token:app-token@127.0.0.1:{port}/repo.git'
+            self.env['GIT_TERMINAL_PROMPT'] = '0'
+            self.sh('bash', 'scripts/push-update-pr.sh', 'origin', 'HEAD:main', env=self.env, check=False)
+        finally:
+            srv.shutdown()
+        self.assertTrue(seen, 'the push reached the server')
+        self.assertFalse(any(h and 'workflow-token' in h for h in seen), f'the checkout header was sent: {seen}')
     def test_failed_mint_falls_back_to_the_workflow_token(self):
         self.env['UPDATE_APP_TOKEN_CMD'] = 'false'
         out = self.sh('bash', 'scripts/push-update-pr.sh', 'origin', 'HEAD:main', env=self.env)

@@ -95,7 +95,16 @@ if [ -n "${UPDATE_APP_ID:-}" ] && [ -n "${UPDATE_APP_KEY_FILE:-}" ]; then
     echo "::warning::Could not mint the update app's token; this update PR uses the workflow token, and its checks will need dispatching by hand."
   fi
 fi
-git push --force-with-lease="refs/heads/$branch:$previous" "$push_to" "HEAD:refs/heads/$branch"
+# actions/checkout persists the workflow token as an http extraheader, which Git sends
+# ahead of the token in the URL; an empty value resets it, so the app really pushes
+# (Codex, #3599). Without the app, origin and its own credentials are used as before.
+reset_auth=()
+if [ -n "$as_app" ]; then
+  site=$(printf '%s' "$push_to" | sed -nE 's#^(https?://)([^@/]*@)?([^/]+)/.*#\1\3/#p')
+  reset_auth=(-c http.extraHeader=)
+  [ -n "$site" ] && reset_auth+=(-c "http.${site}.extraheader=")
+fi
+git "${reset_auth[@]}" push --force-with-lease="refs/heads/$branch:$previous" "$push_to" "HEAD:refs/heads/$branch"
 sha=$(git rev-parse HEAD)
 on_main=$(git rev-parse --short "origin/$base")
 cat > "$body" <<EOF
