@@ -12,7 +12,7 @@
   var BR_LABEL = { efficiency: 'Studio', '1BR': '1 bedroom', '2BR': '2 bedrooms', '3BR': '3 bedrooms', '4BR': '4 bedrooms' };
   // The Deal calculator's manual grid (js/deal-calculator.js DEAL_AMI_BANDS, SPLIT_BR_TYPES, RENT_BEDROOMS).
   // qa/homes.test.js fails if these drift from the pinned copy.
-  var DEAL_AMI_BANDS = [20, 30, 40, 50, 60, 70, 80, 100, 110, 120];
+  var DEAL_AMI_BANDS = [20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140];
   var RENT_BEDROOMS = { studio: 'efficiency', '1br': '1BR', '2br': '2BR', '3br': '3BR', '4br': '4BR' };
   var CELL_FOR_BEDROOM = {};
   Object.keys(RENT_BEDROOMS).forEach(function (k) { CELL_FOR_BEDROOM[RENT_BEDROOMS[k]] = k; });

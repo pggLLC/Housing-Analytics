@@ -335,7 +335,7 @@
         {
           "file": "js/market-analysis-scoring.js",
           "function": "chfaQualifiedRenters",
-          "sha": "efc27b4c3c962c12"
+          "sha": "cba7b8220bc1ff43"
         },
         {
           "file": "hub/tract-capture.js",
@@ -358,7 +358,7 @@
           "sha": "b9e8b6aa3685551e"
         }
       ],
-      "reviewed": "2026-12-29"
+      "reviewed": "2026-12-30"
     },
     {
       "section": "m-need-demand",
@@ -557,7 +557,7 @@
         {
           "file": "js/deal-calculator.js",
           "function": "renderGapFillers",
-          "sha": "2d6456c91552330f"
+          "sha": "5a8310fa95e36aba"
         },
         {
           "file": "js/deal-calculator-share.js",
@@ -577,10 +577,15 @@
         {
           "file": "js/deal-calculator.js",
           "function": "renderIfAwardedGap",
-          "sha": "a86f8aa36924e43e"
+          "sha": "2cfce9ba8c43e617"
+        },
+        {
+          "file": "js/deal-cost-basis.js",
+          "function": "stateCredit",
+          "sha": "a143c255cf26a820"
         }
       ],
-      "reviewed": "2026-12-28"
+      "reviewed": "2026-12-30"
     },
     {
       "section": "m-calc-rate",

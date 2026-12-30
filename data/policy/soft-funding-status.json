@@ -1,7 +1,7 @@
 {
-  "lastUpdated": "2026-12-05",
+  "lastUpdated": "2026-12-28",
   "vintage": "2026-Q4",
-  "note": "Program terms checked against the cited official pages on 2026-10-09; 18 records rechecked 2026-10-26 and CEO-IRA-HOME-ENERGY-REBATES on 2026-12-05, the Prop 123 Land Banking, LIHTC Gap and Equity rounds on 2026-11-30, and the Land Banking rural round closing on 2026-12-02 (see each last_verified). Status 'retired' marks a legacy label no official page establishes, kept so older saved deals still resolve; 'see' names the real program. Null means unpublished, ambiguous or unverified, as explained by source_note. review_by is an internal quarterly review reminder, not a program deadline. Published caps and historical allocations are not available balances.",
+  "note": "Program terms checked against the cited official pages on 2026-10-09; 18 records rechecked 2026-10-26 and CEO-IRA-HOME-ENERGY-REBATES on 2026-12-28, the Prop 123 Land Banking, LIHTC Gap and Equity rounds on 2026-11-30, and the Land Banking rural round closing on 2026-12-02 (see each last_verified). Status 'retired' marks a legacy label no official page establishes, kept so older saved deals still resolve; 'see' names the real program. Null means unpublished, ambiguous or unverified, as explained by source_note. review_by is an internal quarterly review reminder, not a program deadline. Published caps and historical allocations are not available balances.",
   "programs": {
     "CHFA-HTF": {
       "name": "CHFA Housing Trust Fund (retired label: no current CHFA program)",
@@ -615,17 +615,17 @@
         "multifamily-retrofit"
       ],
       "maxPerProject": null,
-      "description": "Partly open. The Colorado Energy Office's whole-home efficiency rebates (HER) for manufactured and mobile homes are open until summer 2029 or until funds are spent. Single-family appliance rebates (HEAR) closed on August 1, 2026. Both multifamily rebates (HER for buildings of 50,000 sq ft or more covered by Building Performance Colorado, and HEAR for smaller buildings) are listed as coming soon. DOE describes the rebates as state-administered and available only in select states.",
+      "description": "Partly open. The Colorado Energy Office's whole-home efficiency rebates (HER) for manufactured and mobile homes, and both multifamily rebates (HER for buildings of 50,000 sq ft or more covered by Building Performance Colorado, and HEAR for smaller buildings), are open until summer 2029 or until funds are spent. Single-family appliance rebates (HEAR) closed on August 1, 2026. DOE describes the rebates as state-administered and available only in select states.",
       "contactUrl": "https://energyoffice.colorado.gov/home-energy-rebates",
       "relatedSourceUrls": [
         "https://www.energy.gov/cmei/scep/home-energy-rebates-program",
         "https://content.govdelivery.com/accounts/USDOESCEP/bulletins/3bf14ad"
       ],
       "adminEntity": "DOE / Colorado Energy Office",
-      "source_note": "The Colorado Energy Office Home Energy Rebates page (\"Last Updated: December 2026\"), read in a browser on 2026-12-05 (it answers a plain fetch from here with 403), says: \"HER Program for Manufactured/Mobile Homes ... Program Status: Open\" and \"Rebates for manufactured/mobile homes through the HER Program are now available through the summer of 2029 or until funds are spent, whichever occurs first. Current Funding Total: $5.2M\"; \"Rebates through the HEAR Program for single-family homes are no longer available. CEO accepted applications for rebates through this program from November 13, 2025 - August 1, 2026. Program Status: Closed\"; and both multifamily programs (HER for buildings 50,000 square feet or larger covered by Building Performance Colorado, and HEAR for smaller buildings) show \"Program Status: Coming Soon\". The $5.2M is the state's whole program total, not money for one project, so available and maximum award per project stay blank. Earlier check: 2026-11-03 (issue #2552). DOE describes rebates rather than one of the loan/equity instruments; funding type, interest rate, loan term and repayment are left blank.",
-      "last_verified": "2026-12-05",
-      "review_by": "2027-03-05",
-      "warning": "Partly open: manufactured and mobile home rebates only; multifamily rebates not yet open. VERIFY with the Energy Office before counting on any rebate.",
+      "source_note": "The Colorado Energy Office Home Energy Rebates page (\"Last Updated: December 2026\"), read in a browser on 2026-12-28 (it answers a plain fetch from here with 403), says: \"HER Program for Manufactured/Mobile Homes ... Program Status: Open\" and \"Rebates for manufactured/mobile homes through the HER Program are now available through the summer of 2029 or until funds are spent, whichever occurs first. Current Funding Total: $5.2M\"; \"Rebates through the HEAR Program for single-family homes are no longer available. CEO accepted applications for rebates through this program from November 13, 2025 - August 1, 2026. Program Status: Closed\"; \"HER Program for Large Multifamily Buildings ... Program Status: Open ... Rebates through the HER Program for large multifamily buildings are now available through the summer of 2029 or until funds are spent, whichever occurs first. Current Funding Total: $40M\"; and \"HEAR Program for Small Multifamily Buildings ... Program Status: Open ... Rebates through the HEAR Program for small multifamily buildings are now available through the summer of 2029 or until funds are spent, whichever occurs first. Current Funding Total: $14M\". It adds: \"Rebates for multifamily buildings will be available statewide regardless of region.\" On the earlier read, 2026-12-05, both multifamily programs showed \"Program Status: Coming Soon\". The $5.2M, $40M and $14M are whole-program totals, not money for one project, so available and maximum award per project stay blank. Earlier check: 2026-11-03 (issue #2552). DOE describes rebates rather than one of the loan/equity instruments; funding type, interest rate, loan term and repayment are left blank.",
+      "last_verified": "2026-12-28",
+      "review_by": "2027-01-28",
+      "warning": "Partly open: manufactured and mobile home rebates and both multifamily rebates; single-family appliance rebates closed. VERIFY with the Energy Office before counting on any rebate.",
       "funding_type": null,
       "rate_pct": null,
       "term_years": null,

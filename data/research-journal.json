@@ -30,8 +30,8 @@
     {
      "date": "2026-12-28",
      "kind": "recheck",
-     "text": "CHFA's state credit page still lists the adopted 2027 Transit Zone Credit Allocation Plan and the November 2026 hearing presentation; nothing new. OEDIT's program page refuses automated reads, so whether OEDIT has posted separate program guidelines is still unconfirmed.",
-     "source": "CHFA, State Credit, TOC Credit, TZ Credit",
+     "text": "The bill page still shows HB26-1065 as law (signed May 27, 2026), and CHFA's state credit page still posts the 2027 Transit Zone Credit Allocation Plan adopted November 19, 2026, unchanged. OEDIT's program page asks for a security check before it loads, so whether OEDIT has posted separate program guidelines is still unconfirmed.",
+     "source": "Colorado General Assembly, HB26-1065; CHFA, State Credit, TOC Credit, TZ Credit",
      "link": "https://www.chfainfo.com/rental-housing/housing-credit/colorado-state-affordable-housing-tax-credit",
      "read": "2026-12-28"
     },
@@ -150,11 +150,19 @@
    "type": "article",
    "page": "article-fair-housing-rollback.html",
    "title": "Fair housing without the rulebook",
-   "last_verified": "2026-12-14",
-   "review_by": "2026-12-28",
+   "last_verified": "2026-12-28",
+   "review_by": "2027-01-11",
    "cadence": "every 2 weeks",
    "source_url": "https://www.federalregister.gov/agencies/housing-and-urban-development-department",
    "journal": [
+    {
+     "date": "2026-12-28",
+     "kind": "recheck",
+     "text": "The Federal Register shows no HUD final or proposed rule on disparate impact (RIN 2529-AB09) or on affirmatively furthering fair housing (RIN 2529-AB08) since 14 December. HUD's only rule in that time extends HOTMA compliance dates.",
+     "source": "Federal Register",
+     "link": "https://www.federalregister.gov/agencies/housing-and-urban-development-department",
+     "read": "2026-12-28"
+    },
     {
      "date": "2026-12-14",
      "kind": "recheck",
@@ -392,11 +400,19 @@
    "type": "brief",
    "page": "research-brief.html?id=hr6644-road-act-2026",
    "title": "The 21st Century ROAD to Housing Act",
-   "last_verified": "2026-11-29",
-   "review_by": "2026-12-29",
+   "last_verified": "2026-12-28",
+   "review_by": "2027-01-28",
    "cadence": "monthly",
    "source_url": "https://www.federalregister.gov/documents/search?conditions%5Bterm%5D=%22ROAD+to+Housing+Act%22",
    "journal": [
+    {
+     "date": "2026-12-28",
+     "kind": "recheck",
+     "text": "A Federal Register search since 29 November found no HUD rule or notice putting the CDBG construction activity (section 204) or the HOME changes (section 501) into effect.",
+     "source": "Federal Register",
+     "link": "https://www.federalregister.gov/documents/search?conditions%5Bterm%5D=%22ROAD+to+Housing+Act%22",
+     "read": "2026-12-28"
+    },
     {
      "date": "2026-11-29",
      "kind": "recheck",
@@ -464,11 +480,19 @@
    "type": "brief",
    "page": "research-brief.html?id=ahcia-2025-pending-provisions",
    "title": "The Affordable Housing Credit Improvement Act of 2025",
-   "last_verified": "2026-11-29",
-   "review_by": "2026-12-29",
+   "last_verified": "2026-12-28",
+   "review_by": "2027-01-28",
    "cadence": "monthly",
    "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr2725.xml",
    "journal": [
+    {
+     "date": "2026-12-28",
+     "kind": "recheck",
+     "text": "Bill status still shows no action on H.R. 2725 or S. 1515 after referral to committee. H.R. 2725 has 168 cosponsors and S. 1515 has 41. Neither is law.",
+     "source": "GovInfo bill status (Congress.gov data)",
+     "link": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr2725.xml",
+     "read": "2026-12-28"
+    },
     {
      "date": "2026-11-29",
      "kind": "recheck",
@@ -520,7 +544,7 @@
    "watch": [
     {
      "what": "Any committee action, or the bill's provisions folded into another tax bill",
-     "status": "None as of November 29, 2026.",
+     "status": "None as of December 28, 2026.",
      "link": "https://www.govinfo.gov/app/collection/billstatus",
      "link_text": "GovInfo bill status"
     }
@@ -704,11 +728,19 @@
    "type": "article",
    "page": "article-federal-rule-changes.html",
    "title": "Federal rule changes that would help affordable housing",
-   "last_verified": "2026-11-29",
-   "review_by": "2026-12-29",
+   "last_verified": "2026-12-28",
+   "review_by": "2027-01-28",
    "cadence": "monthly",
    "source_url": "https://www.federalregister.gov/agencies/housing-and-urban-development-department",
    "journal": [
+    {
+     "date": "2026-12-28",
+     "kind": "recheck",
+     "text": "Since 29 November, the Federal Register shows no HUD rule putting the ROAD Act's HOME or CDBG changes into effect and no new HUD Build America, Buy America waiver for small projects. A 21 December HUD notice asks for comments on the form used to request a Build America, Buy America waiver; it does not grant one.",
+     "source": "Federal Register",
+     "link": "https://www.federalregister.gov/documents/2026/12/21/2026-25857/60-day-notice-of-proposed-information-collection-build-america-buy-america-waiver-form",
+     "read": "2026-12-28"
+    },
     {
      "date": "2026-11-29",
      "kind": "recheck",
@@ -790,11 +822,19 @@
    "type": "article",
    "page": "lihtc-enhancement-ahcia.html",
    "title": "Affordable Housing Credit Improvement Act (AHCIA)",
-   "last_verified": "2026-11-29",
-   "review_by": "2026-12-29",
+   "last_verified": "2026-12-28",
+   "review_by": "2027-01-28",
    "cadence": "monthly",
    "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr2725.xml",
    "journal": [
+    {
+     "date": "2026-12-28",
+     "kind": "recheck",
+     "text": "Bill status still shows no action on H.R. 2725 or S. 1515 after referral to committee. H.R. 2725 has 168 cosponsors and S. 1515 has 41. Neither is law.",
+     "source": "GovInfo bill status (Congress.gov data)",
+     "link": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr2725.xml",
+     "read": "2026-12-28"
+    },
     {
      "date": "2026-11-29",
      "kind": "recheck",
@@ -837,7 +877,7 @@
    "watch": [
     {
      "what": "Committee action, or AHCIA provisions added to another tax bill",
-     "status": "None as of November 29, 2026.",
+     "status": "None as of December 28, 2026.",
      "link": "https://www.govinfo.gov/app/collection/billstatus",
      "link_text": "GovInfo bill status"
     }
@@ -2043,6 +2083,15 @@
    "cadence": "quarterly",
    "source_url": "https://www.chfainfo.com/getContentAsset/fc0028b4-7a54-457d-9a68-050da03ffb89/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-2028-QAP.pdf?language=en-US",
    "journal": [
+    {
+     "date": "2026-12-28",
+     "kind": "change",
+     "text": "The Energy Office now lists both multifamily Home Energy Rebate programs as open, through summer 2029 or until funds are spent: HER for buildings of 50,000 square feet or more covered by Building Performance Colorado, and HEAR for smaller buildings. On 5 December both showed \"Coming Soon\". The guide's Home Energy Rebates entry now says so.",
+     "quote": "Rebates through the HER Program for large multifamily buildings are now available through the summer of 2029 or until funds are spent, whichever occurs first.",
+     "source": "Colorado Energy Office, Home Energy Rebates",
+     "link": "https://energyoffice.colorado.gov/home-energy-rebates",
+     "read": "2026-12-28"
+    },
     {
      "date": "2026-12-05",
      "kind": "recheck",

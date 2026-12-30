@@ -4,6 +4,9 @@ on:
   push:
     branches: ["main"]
   pull_request:
+  # The merge queue runs the required checks on main plus the queued PR(s). Inert
+  # until a merge queue rule is on (docs/runbooks/update-pr-enforcement-proposal.md).
+  merge_group:
   # Bot-pushed commits are why this exists. GitHub runs no workflows for
   # pushes made with GITHUB_TOKEN, so the `push: main` trigger above never
   # fires for the data crons -- and those are the commits that break main.
@@ -408,6 +411,7 @@ jobs:
       - name: Run source URL sweep on changed files (blocking on PRs)
         if: >-
           github.event_name == 'pull_request'
+          || github.event_name == 'merge_group'
           || (github.event_name == 'workflow_dispatch'
               && github.ref_name != github.event.repository.default_branch)
         shell: bash
@@ -415,13 +419,16 @@ jobs:
           set -euo pipefail
           base_ref="${{ github.base_ref || github.event.repository.default_branch }}"
           git fetch origin "$base_ref"
-          changed=$(git diff --name-only "origin/$base_ref"...HEAD | tr '\n' ',' | sed 's/,$//')
+          base="origin/$base_ref"
+          # In the merge queue, the queue's own base is the commit the PR lands on.
+          if [ -n "${{ github.event.merge_group.base_sha }}" ]; then base="${{ github.event.merge_group.base_sha }}"; fi
+          changed=$(git diff --name-only "$base"...HEAD | tr '\n' ',' | sed 's/,$//')
           if [ -z "$changed" ]; then
             echo "No changed files detected; skipping URL sweep."
             exit 0
           fi
           echo "Changed files: $changed"
-          node scripts/audit/source-url-sweep.mjs --quiet --diff-added --base-ref "origin/$base_ref"
+          node scripts/audit/source-url-sweep.mjs --quiet --diff-added --base-ref "$base"
 
       - name: Run source citation URL sweep (non-blocking signal)
         continue-on-error: true

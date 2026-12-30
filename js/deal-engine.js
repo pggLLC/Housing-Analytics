@@ -1649,8 +1649,8 @@
         // State equity in the stack is net of its investor fees, so the replaced share is too.
         displaced = { label: 'Colorado state credit', annual: fields['dc-add-displaced-annual'], years: stateCredit.years, price: stateCredit.price,
           netShare: stateCredit.equity === null || !stateCredit.grossEquity ? 1 : stateCredit.equity / stateCredit.grossEquity,
-          maxAnnual: stateCredit.equity === null ? null : stateCredit.allowedAnnual,
-          reason: !stateCredit.entered ? 'no state credit is entered.' : stateCredit.equity === null ? stateCredit.reason : null };
+          maxAnnual: stateCredit.equity === null || stateCredit.pending ? null : stateCredit.allowedAnnual,
+          reason: !stateCredit.entered ? 'no state credit is entered.' : stateCredit.pending ? 'the state credit is not awarded yet.' : stateCredit.equity === null ? stateCredit.reason : null };
       } else if (displacedChoice === 'federal') {
         displaced = { label: 'Federal credit', federal: true, annual: fields['dc-add-displaced-annual'], years: CREDIT_YEARS, price: equityPrice,
           maxAnnual: Number.isFinite(annualCredits) ? annualCredits : null,
@@ -2364,7 +2364,7 @@
       else if (designation) add('boost', 'Basis boost has its designation and evidence', 'pass', designation + '.');
     }
     var sc = cb && cb.stateCredit;
-    if (sc && sc.entered) add('state_credit', 'State credit within CHFA\'s limits', sc.capReason ? 'look' : sc.reason ? 'na' : 'pass', sc.capReason || sc.reason || '');
+    if (sc && sc.entered) add('state_credit', 'State credit within CHFA\'s limits', sc.capReason || sc.pending ? 'look' : sc.reason ? 'na' : 'pass', [sc.capReason, sc.pending ? sc.pendingNote : null].filter(Boolean).join(' ') || sc.reason || '');
     var ms = result.minimumSetAsideResult;
     if (ms && result.chfaRegime) {
       add('set_aside', 'Minimum set-aside met (' + ms.election + ')', ms.qualifies ? 'pass' : 'fail',
