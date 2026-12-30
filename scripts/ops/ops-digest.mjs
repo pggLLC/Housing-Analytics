@@ -54,6 +54,41 @@ export function sameMountainDay(a, b) {
   return f(a) === f(b);
 }
 
+// Summary times, Mountain clock (hour, minute). The alert runs also send a
+// summary that is due, so one lost to a dropped cron or a replaced pending run
+// still goes out within half an hour.
+export const SUMMARY_TIMES_MT = [[7, 0], [12, 30], [18, 0]];
+const DUE_GRACE_HOURS = 3;
+
+function mountainOffsetMinutes(date) {
+  // Minutes to add to UTC to get Mountain wall time on that date (-420 or -360).
+  const parts = new Intl.DateTimeFormat('en-US', { timeZone: TZ, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
+    .formatToParts(date).reduce((o, p) => ({ ...o, [p.type]: p.value }), {});
+  const asUtc = Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour, +parts.minute);
+  return Math.round((asUtc - Math.floor(date.getTime() / 60000) * 60000) / 60000);
+}
+
+/** The latest summary time at or before now, as a Date. */
+export function latestSlot(now = new Date()) {
+  const off = mountainOffsetMinutes(now);
+  const wall = new Date(now.getTime() + off * 60000); // Mountain wall clock in UTC fields
+  const candidates = [];
+  for (const dayBack of [0, 1]) {
+    for (const [h, m] of SUMMARY_TIMES_MT) {
+      const wallMs = Date.UTC(wall.getUTCFullYear(), wall.getUTCMonth(), wall.getUTCDate() - dayBack, h, m);
+      candidates.push(new Date(wallMs - off * 60000));
+    }
+  }
+  return candidates.filter((d) => d <= now).sort((a, b) => b - a)[0];
+}
+
+/** True when a summary time has passed since the last summary, within the grace window. */
+export function summaryDue(lastSentAt, now = new Date()) {
+  const slot = latestSlot(now);
+  if (now - slot > DUE_GRACE_HOURS * 3600000) return false;
+  return !lastSentAt || new Date(lastSentAt) < slot;
+}
+
 /**
  * Summary window: from the last summary that went out (kept in the state
  * issue) to now, never more than 24 hours. Returns { start, skip }: skip is
@@ -519,7 +554,14 @@ async function runSummary(gh, { siteUrl, defaultBranch, now, windowStart }) {
   const carrySince = new Date(Math.min(windowStart.getTime(), now.getTime() - CARRY_DAYS * 86400000))
     .toISOString().replace(/\.\d{3}Z$/, 'Z');
   const { runs: failures } = await gh.runs(`status=failure&created=%3E%3D${carrySince}`);
-  const { total: cancelled } = await gh.runs(`status=cancelled&${created}`, 1);
+  // A scheduled run that ran out of time ends "cancelled": count it as a
+  // failure here too, and not among the harmless cancelled runs.
+  const { runs: cancelledScheduled } = await gh.runs(`status=cancelled&event=schedule&created=%3E%3D${carrySince}`, 3);
+  const timeouts = cancelledScheduled.filter((r) => scheduledOutcome(r) === 'failure');
+  failures.push(...timeouts.map((r) => ({ ...r, conclusion: 'failure', timedOut: true })));
+  const timeoutsInWindow = timeouts.filter((r) => Date.parse(r.created_at) >= windowStart.getTime()).length;
+  const { total: cancelledAll } = await gh.runs(`status=cancelled&${created}`, 1);
+  const cancelled = Math.max(0, cancelledAll - timeoutsInWindow);
   const { total: skipped } = await gh.runs(`status=skipped&${created}`, 1);
 
   const history = new Map();
@@ -527,7 +569,9 @@ async function runSummary(gh, { siteUrl, defaultBranch, now, windowStart }) {
     const key = `${run.workflow_id}|${run.head_branch}`;
     if (history.has(key)) continue;
     const r = await gh.get(`/actions/workflows/${run.workflow_id}/runs?branch=${encodeURIComponent(run.head_branch)}&status=completed&per_page=20`);
-    history.set(key, (r.workflow_runs || []).filter((x) => ['success', 'failure'].includes(x.conclusion)));
+    history.set(key, (r.workflow_runs || [])
+      .map((x) => ({ ...x, conclusion: x.event === 'schedule' ? scheduledOutcome(x) : x.conclusion }))
+      .filter((x) => ['success', 'failure'].includes(x.conclusion)));
   }
 
   const openPulls = [];
@@ -660,7 +704,15 @@ export async function main(env = process.env) {
   if (!toSend.length) console.log('[ops-digest] no new alerts');
 
   let stateRef = null;
-  if (mode === 'summary' && !failed) {
+  let wantSummary = mode === 'summary';
+  if (!wantSummary && !failed) {
+    const peek = await readState(gh);
+    if (summaryDue(peek.state.lastSummaryAt, now)) {
+      console.log('[ops-digest] a summary is due and none went out yet: sending it from this alerts run');
+      wantSummary = true;
+    }
+  }
+  if (wantSummary && !failed) {
     stateRef = await readState(gh);
     const { start, skip } = summaryWindow(stateRef.state.lastSummaryAt, now);
     if (skip && env.OPS_FORCE !== '1') {

@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 import {
   summaryWindow, classifyFailures, evaluateAlerts, buildSummary, buildAlertEmail,
   textToHtml, MIN_GAP_HOURS, ALERT_LABEL, scheduledOutcome, lastTwoOutcomes, WORKFLOW_MARKER,
-  TIMEOUT_CANCEL_MINUTES,
+  TIMEOUT_CANCEL_MINUTES, latestSlot, summaryDue,
 } from '../scripts/ops/ops-digest.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -181,7 +181,8 @@ test('workflow: alert cron in the mode expressions is one of its schedules', () 
   const wf = fs.readFileSync(path.join(root, '.github/workflows/ops-digest.yml'), 'utf8');
   const crons = [...wf.matchAll(/- cron: '([^']+)'/g)].map((m) => m[1]);
   const exprCrons = [...wf.matchAll(/github\.event\.schedule != '([^']+)'/g)].map((m) => m[1]);
-  assert.ok(exprCrons.length >= 2, 'mode is decided in concurrency and in the step env');
+  assert.ok(exprCrons.length >= 1, 'mode is decided in the step env');
+  assert.match(wf, /concurrency:\n  group: ops-digest\n/, 'one concurrency group for every mode (alert state is shared)');
   for (const c of exprCrons) assert.ok(crons.includes(c), `expression cron ${c} is a real schedule`);
   assert.equal(crons.length - new Set(exprCrons).size, 3, 'three summary crons besides the alert cron');
   assert.match(wf, /workflows: \['Deploy to GitHub Pages', 'Daily Audit System'\]/);
@@ -278,4 +279,26 @@ test('a carried push-check failure on main is dropped once the check stopped run
   const recent = run({ workflow_id: 9, name: 'CI', event: 'push', created_at: '2026-12-30T07:30:00Z' });
   const c2 = classifyFailures({ failures: [recent], history: hist([['9|main', [recent]]]), openPulls: [], windowStart });
   assert.equal(c2.open.length, 1, 'a check still running and still red stays');
+});
+
+test('summary times are Mountain clock times, winter and summer', () => {
+  assert.equal(latestSlot(new Date('2026-12-30T14:05:00Z')).toISOString(), '2026-12-30T14:00:00.000Z', '7:00 am MST');
+  assert.equal(latestSlot(new Date('2026-12-30T19:31:00Z')).toISOString(), '2026-12-30T19:30:00.000Z', '12:30 pm MST');
+  assert.equal(latestSlot(new Date('2026-12-30T05:00:00Z')).toISOString(), '2026-12-30T01:00:00.000Z', '6:00 pm MST, previous evening');
+  assert.equal(latestSlot(new Date('2027-07-01T13:10:00Z')).toISOString(), '2027-07-01T13:00:00.000Z', '7:00 am MDT');
+});
+
+test('an alert run sends a summary only when one is due and none went out', () => {
+  const now = new Date('2026-12-30T14:30:00Z');
+  assert.equal(summaryDue('2026-12-30T01:05:00Z', now), true, 'missed 7:00 am');
+  assert.equal(summaryDue('2026-12-30T14:02:00Z', now), false, '7:00 am already sent');
+  assert.equal(summaryDue('2026-12-30T01:05:00Z', new Date('2026-12-30T18:30:00Z')), false, 'past the 3-hour grace');
+});
+
+test('summary counts scheduled timeouts as failures, not as harmless cancels', () => {
+  const src = fs.readFileSync(path.join(root, 'scripts/ops/ops-digest.mjs'), 'utf8');
+  const body = src.slice(src.indexOf('async function runSummary'));
+  assert.match(body, /timeouts = cancelledScheduled\.filter\(\(r\) => scheduledOutcome\(r\) === 'failure'\)/);
+  assert.match(body, /failures\.push\(\.\.\.timeouts/);
+  assert.match(body, /cancelledAll - timeoutsInWindow/);
 });

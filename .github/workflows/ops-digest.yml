@@ -40,8 +40,12 @@ permissions:
   issues: write
   pull-requests: read
 
+# One group for every mode: summary and alert runs both open and close
+# ops-alert issues, so two at once could send the same ACTION email twice.
+# GitHub keeps only the newest pending run in a group; a summary replaced that
+# way is sent by the next alert run, which sends any summary that is due.
 concurrency:
-  group: ops-digest-${{ (github.event_name == 'workflow_dispatch' && inputs.mode) || (github.event_name == 'schedule' && github.event.schedule != '24,54 * * * *' && 'summary') || 'alerts' }}
+  group: ops-digest
   cancel-in-progress: false
 
 jobs:
