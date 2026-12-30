@@ -38,7 +38,7 @@ test('every registry row names an owner, a way to compare, and site files that e
       if (s.optional) continue;
       if (s.file.includes('*')) {
         const dir = path.join(root, path.dirname(s.file));
-        const re = new RegExp('^' + path.basename(s.file).replace(/[.]/g, '\\.').replace('*', '.*') + '$');
+        const re = new RegExp('^' + path.basename(s.file).split('*').map((part) => part.replace(/[\\^$.|?+()[\]{}]/g, '\\$&')).join('.*') + '$');
         assert(fs.readdirSync(dir).some((f) => re.test(f)), l.id + ': nothing matches ' + s.file);
       } else assert(fs.existsSync(path.join(root, s.file)), l.id + ': ' + s.file);
     }
