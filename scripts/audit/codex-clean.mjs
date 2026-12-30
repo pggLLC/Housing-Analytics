@@ -151,9 +151,21 @@ export async function evaluate(gh, repo, number) {
   const open = await gh.all(`/repos/${repo}/issues?state=open&labels=codex-review`);
   const issues = open.filter((i) => !i.pull_request && namedPrs(`${i.title}\n${i.body || ''}`, repo).includes(number)).map((i) => i.number);
   // Base, then head: behind_by counts the commits on main the candidate lacks.
-  const behindBy = isBotUpdate(pr)
-    ? Number((await gh.rest(`/repos/${repo}/compare/${encodeURIComponent(pr.base.ref)}...${pr.head.sha}`)).behind_by) || 0
-    : 0;
+  // A comparison that fails must not leave an earlier green status standing on a
+  // candidate whose base may have moved (Codex, #3566): judge it red instead.
+  let behindBy = 0;
+  if (isBotUpdate(pr)) {
+    let compared;
+    try {
+      compared = await gh.rest(`/repos/${repo}/compare/${encodeURIComponent(pr.base.ref)}...${pr.head.sha}`);
+    } catch (e) {
+      return { number, sha: pr.head.sha, state: 'failure', description: 'Could not compare this update with main; rerun codex-clean.' };
+    }
+    behindBy = Number(compared && compared.behind_by);
+    if (!Number.isFinite(behindBy)) {
+      return { number, sha: pr.head.sha, state: 'failure', description: 'Could not compare this update with main; rerun codex-clean.' };
+    }
+  }
   const verdict = judge({ files, headSha: pr.head.sha, state: codexState(comments), openThreads, issues, behindBy });
   return { number, sha: pr.head.sha, ...verdict };
 }

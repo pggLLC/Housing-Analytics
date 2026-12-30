@@ -110,6 +110,14 @@ check(prsForEvent('workflow_run', { workflow_run: { pull_requests: [{ number: 9 
   check(stale.state === 'failure' && /older main/.test(stale.description), 'a generated update behind main is red (fake GitHub)');
   check(compared[0] === `/repos/o/r/compare/main...${SHA}`, 'it compares main to the candidate commit');
   check((await evaluate(bot(0), 'o/r', 12)).state === 'success', 'a generated update on the current main is judged as before');
+  const broken = { ...noIssue, rest: async (q) => {
+    if (q.endsWith('/pulls/12')) return botPr;
+    if (q.includes('/compare/')) throw new Error('GET compare: HTTP 500');
+    return [];
+  } };
+  const unknown = await evaluate(broken, 'o/r', 12);
+  check(unknown.state === 'failure' && unknown.sha === SHA, 'a failed comparison writes red on the candidate, not nothing');
+  check((await evaluate(bot(undefined), 'o/r', 12)).state === 'failure', 'a comparison without behind_by is red');
   compared.length = 0;
   await evaluate(noIssue, 'o/r', 12);
   check(compared.length === 0, 'a person\'s PR is not compared with main');

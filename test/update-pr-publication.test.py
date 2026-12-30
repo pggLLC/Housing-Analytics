@@ -133,5 +133,26 @@ if os.environ.get('REFUSE') and args[:2]==['workflow','run']: sys.exit(1)
             self.assertEqual(sum(x[:2]==['pr','create'] for x in seen),2, 'one data PR and one reused reconciliation PR')
             self.assertEqual(run('git','--git-dir',str(remote),'rev-parse','main').stdout.strip(),base)
 
+class UpdateWorkflowsAreSerialized(unittest.TestCase):
+    def test_every_update_workflow_queues_its_runs(self):
+        # Runs of one job share a candidate branch, and the lease guards only the
+        # moment of the push: an older run must never finish after a newer one.
+        script = r'''
+const fs = require('fs'), path = require('path'), yaml = require('js-yaml');
+const dir = path.join(process.argv[1], '.github/workflows');
+const callers = /push-update-pr\.sh|push-data-commit\.sh|commit-with-derived-chain\.sh|push-inventory-sync\.sh|commit-summary-backfill\.sh/;
+const bad = [];
+for (const f of fs.readdirSync(dir).filter((n) => /\.ya?ml$/.test(n))) {
+  const text = fs.readFileSync(path.join(dir, f), 'utf8');
+  if (!callers.test(text)) continue;
+  const c = yaml.load(text).concurrency;
+  const ok = c && typeof c === 'object' && c.group && c['cancel-in-progress'] === false;
+  if (!ok) bad.push(f);
+}
+process.stdout.write(JSON.stringify(bad));
+'''
+        out = subprocess.run(['node', '-e', script, str(ROOT)], cwd=ROOT, capture_output=True, text=True, check=True)
+        self.assertEqual(json.loads(out.stdout), [], 'update workflows without a non-cancelling concurrency group (one run at a time, in order)')
+
 if __name__ == '__main__':
     unittest.main()

@@ -19,6 +19,15 @@ permissions:
   actions: write   # dispatch deploy.yml after the data push
   contents: write
 
+# Runs share one update branch (scripts/push-update-pr.sh), so an older run
+# finishing after a newer one would replace the newer candidate. Queue them in
+# order. Its own group: a run takes up to five hours, too long to hold the
+# data-commits queue.
+concurrency:
+  group: backfill-housing-brief
+  cancel-in-progress: false
+  queue: max
+
 env:
   GH_TOKEN: ${{ github.token }}
 
