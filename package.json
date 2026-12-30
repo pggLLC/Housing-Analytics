@@ -545,6 +545,7 @@
     "test:no-coerced-zeros": "node test/ranking-index-no-coerced-zeros.test.js",
     "test:deal-calc-absence": "node test/deal-calc-absence-semantics.test.js",
     "test:deal-tornado-gap-credit": "node test/deal-tornado-gap-credit.test.js",
+    "test:tornado-sensitivity-equity": "node test/tornado-sensitivity-equity.test.js",
     "test:deal-p123-gap-limits": "node test/deal-p123-gap-limits.test.js",
     "test:freshness-guard": "node test/freshness-guard-dirty-tree.test.js",
     "test:ranking-augmentation": "node test/ranking-index-augmentation-present.test.js",
