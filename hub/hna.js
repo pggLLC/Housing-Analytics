@@ -1628,7 +1628,7 @@
         Pl.card('Homes permitted a year', permits ? num(permits.value) : null, permits && prm.avg_annual_sf_5yr && prm.avg_annual_mf_5yr ? num(prm.avg_annual_sf_5yr.value) + ' single-family, ' + num(prm.avg_annual_mf_5yr.value) + ' multifamily' : null, bps[0], bps[1], here) +
         Pl.card('Permits against need', perYear < 0 ? 'Not measured' : dp(ratio), perYear > 0 ? num(perYear) + ' homes a year reach the ' + end + ' figure' : perYear < 0 ? 'The State Demography Office\u2019s forecast for ' + end + ' is fewer homes than today, a forecast and not a count, so permits are not measured against it' : null, bps[0], bps[1], here) +
         '</div>' +
-        (gap30 != null ? '<p>Homes short today for renters with the lowest incomes: ' + num(gap30) + ' at or below 30% AMI' + (gap50 != null ? ', ' + num(gap50) + ' at or below 50%' : '') + '. These are the counts a project, a voucher allocation or a preservation deal sizes against.</p>' : '') +
+        (gap30 != null ? '<p>Homes short today for renters with the lowest incomes: ' + num(gap30) + ' at or below 30% AMI' + (gap50 != null ? ', ' + num(gap50) + ' at or below 50%' : '') + '. These are the counts a project, a voucher allocation or a preservation deal sizes against.' + rentalHelpHere() + '</p>' : '') +
         '<h3>How the need figures fit together</h3><ol class="need-steps">' + rows + '</ol>' +
         '<p><strong>Figure used for ' + end + ': ' + homesSigned(used, needNum) + '.</strong>' + (!isCounty && needNum(used) !== num(used) ? ' The parts above add to ' + homesSigned(used) + '; a town estimate is not precise to the single home.' : '') + (incHi != null ? ' If half the in-commuters moved closer it would be ' + homesSigned(grow + incHi) + '.' : '') +
         (lost != null ? ' Adding the homes lost to age gives ' + homesSigned(usedRaw + lost) + '; the figure used assumes every home standing today still stands.' : '') + '</p>' +
@@ -1636,6 +1636,21 @@
         '<p class="note">The forecast by scenario is in <a href="#/place/' + esc(geoid) + '/future">Where it’s heading</a>.</p>';
     }
     function dolaName() { return 'Colorado State Demography Office forecast, base year ' + DOLA_BASE; }
+    // Rental help already in use in the county (paul, 30 Dec 2026, "build the rental help plan"): HUD's counts of
+    // vouchers, project-based Section 8 and public housing homes (Picture of Subsidized Households, latest year). Context
+    // only: the shortfall above does not change, and HUD's help also reaches renters above 30% AMI, so this is not the
+    // share of these renters who are helped.
+    function rentalHelpHere() {
+      var cf = isCounty ? geoid : fips;
+      if (!cf || !global.LabUI || !global.LabUI.load) return '';
+      var h = global.LabUI.load({ hud: 'data/history/hud-subsidized-co.json' }), y = h.data && h.data.hud && h.data.hud.years;
+      if (h.error || !y) return '';
+      var yr = Object.keys(y).sort().pop(), c = y[yr].counties && y[yr].counties[cf], u = c && c.units;
+      if (!u || !(u['Summary of All HUD Programs'] > 0)) return '';
+      var parts = [['Housing Choice Vouchers', 'tenant vouchers'], ['Project Based Section 8', 'project-based Section 8 homes'], ['Public Housing', 'public housing homes']]
+        .filter(function (k) { return u[k[0]] > 0; }).map(function (k) { return num(u[k[0]]) + ' ' + k[1]; });
+      return ' Rental help already in use in ' + esc(c.name || 'the county') + ': ' + parts.join(', ') + ' (<a href="https://www.huduser.gov/portal/datasets/assthsg.html" rel="noopener">HUD Picture of Subsidized Households, ' + esc(yr) + '</a>). The shortfall counts renters whether or not they have help, and HUD’s help also reaches renters above 30% AMI.';
+    }
 
     // Awarded deals with a sourced write-up in this place's county (or counties), newest first.
     function countyDeals() {
