@@ -178,6 +178,20 @@ test('Deploy workflow: deploy.yml exists and is properly configured', () => {
         'deploy job allows at least 5 minutes to build, 10 for Pages, 3 for live checks, and 2 for cleanup');
 });
 
+// The deploy dispatch runs only when the job pushed a commit, and not when that
+// commit went to an update PR for review (scripts/push-update-pr.sh sets
+// AUTOMATION_UPDATE_PR; the deploy follows the reviewed merge, #3566).
+function dispatchesOnlyAfterPush(workflow, step) {
+    // Both predicates joined by &&, at the top level, with nothing that could
+    // bypass them: only further && conditions inside the parentheses, and no ||
+    // anywhere on the line (Codex, #3579).
+    const id = step.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const exact = new RegExp(
+        "^\\s*if: \\$\\{\\{ env\\.AUTOMATION_UPDATE_PR != 'true' && \\(steps\\." + id
+        + "\\.outputs\\.pushed == 'true'(?: && [^()|]+)?\\) \\}\\}\\s*$");
+    return workflow.split('\n').some((line) => exact.test(line) && !line.includes('||'));
+}
+
 test('Deploy watchdog: automation commits cannot silently miss Pages deploy', () => {
     const archiveYml = '.github/workflows/archive-audit-post-merge.yml';
     const watchdogYml = '.github/workflows/pages-deploy-watchdog.yml';
@@ -214,14 +228,14 @@ test('Deploy watchdog: automation commits cannot silently miss Pages deploy', ()
         }
         assert(workflow.includes('actions: write'), `${workflowPath} can dispatch downstream workflows`);
         assert(workflow.includes("workflow_id: 'deploy.yml'"), `${workflowPath} dispatches deploy.yml after pushing`);
-        assert(workflow.includes("if: steps.data-commit.outputs.pushed == 'true'"), `${workflowPath} only dispatches when it pushed a commit`);
+        assert(dispatchesOnlyAfterPush(workflow, 'data-commit'), `${workflowPath} only dispatches when it pushed a commit to main`);
     }
 
     assert(fileExists(qapWatchWorkflow), `${qapWatchWorkflow} exists`);
     const qapWatch = fs.readFileSync(path.join(ROOT, qapWatchWorkflow), 'utf8');
     assert(qapWatch.includes('actions: write'), `${qapWatchWorkflow} can dispatch downstream workflows`);
     assert(qapWatch.includes("workflow_id: 'deploy.yml'"), `${qapWatchWorkflow} dispatches deploy.yml after pushing`);
-    assert(qapWatch.includes("if: steps.watch-commit.outputs.pushed == 'true'"), `${qapWatchWorkflow} only dispatches when it pushed a commit`);
+    assert(dispatchesOnlyAfterPush(qapWatch, 'watch-commit'), `${qapWatchWorkflow} only dispatches when it pushed a commit to main`);
     // The dispatch must wait for the branch API to show the pushed SHA, or it
     // deploys the previous commit (the qa-status.yml F-WD-01 race). Check the
     // wait comes before the dispatch, not merely that both appear.
