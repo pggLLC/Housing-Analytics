@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29T23:14:27.412473Z",
+  "generated": "2026-12-30T00:10:29.153442Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -8704,7 +8704,7 @@
     "data/insights/catalog.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 14344
+      "bytes": 14911
     },
     "data/jurisdiction-briefs/_lihtc-applications-excluded.json": {
       "featureCount": 0,

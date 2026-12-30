@@ -1,12 +1,12 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-29T23:13:53.057Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-30T00:09:55.437Z. Do not edit by hand.
 
 ---
 
 ## Root HTML Pages
 
-84 pages found.
+85 pages found.
 
 | File | Title | Size |
 |------|-------|------|
@@ -72,9 +72,9 @@
 | `market-analysis.html` | Full market study | COHO Analytics | 9.5 KB |
 | `market-intelligence.html` | Colorado Deep Dive | COHO Analytics | 1.1 KB |
 | `member-sign-in.html` | Member sign in | COHO Analytics | 9.9 KB |
-| `methods.html` | Computational Methods | COHO Analytics | 76.2 KB |
+| `methods.html` | Computational Methods | COHO Analytics | 77.6 KB |
 | `og-card.html` | Share card — COHO Analytics | 2.1 KB |
-| `opportunities-hub.html` | Opportunities · COHO Analytics | 12.3 KB |
+| `opportunities-hub.html` | Find a site · COHO Analytics | 12.3 KB |
 | `pipeline.html` | How Affordable Housing Gets Built in Colorado | COHO Analytics | 2.2 KB |
 | `places-hub.html` | Places and need · COHO Analytics | 14.9 KB |
 | `policy-briefs.html` | Housing News | COHO Analytics | 54.1 KB |
@@ -88,7 +88,8 @@
 | `resident-services.html` | Services in affordable housing | COHO Analytics | 27.9 KB |
 | `search.html` | Search · COHO Analytics | 8.6 KB |
 | `select-jurisdiction.html` | Select Jurisdiction | COHO Analytics | 24.6 KB |
-| `sitemap.html` | Sitemap | COHO Analytics | 23.9 KB |
+| `site-guide.html` | How to use this site | COHO Analytics | 22.6 KB |
+| `sitemap.html` | Sitemap | COHO Analytics | 24.7 KB |
 | `state-allocation-map.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
 | `sunday-digest.html` | Sunday Digest | COHO Analytics | 4.2 KB |
 | `terms-of-use.html` | Terms of Use | COHO Analytics | 9.9 KB |
@@ -1833,7 +1834,7 @@
 | `data/hud-home-rent-limits-co-2026.json` | 60.4 KB | ✅ | — |
 | `data/hud-lihtc-co-match.json` | 225.7 KB | ✅ | — |
 | `data/insights-meta.json` | 970 B | ✅ | — |
-| `data/insights/catalog.json` | 14.0 KB | ✅ | — |
+| `data/insights/catalog.json` | 14.6 KB | ✅ | — |
 | `data/jurisdiction-briefs/_lihtc-applications-excluded.json` | 465 B | ✅ | — |
 | `data/jurisdiction-briefs/_lihtc-applications.json` | 438.9 KB | ✅ | — |
 | `data/kalshi/prediction-market.json` | 8.7 KB | ✅ | — |
@@ -2106,7 +2107,7 @@
 
 ## Test Files
 
-854 test files found.
+855 test files found.
 
 | File | Size |
 |------|------|
@@ -2662,9 +2663,10 @@
 | `test/pma-flood-absence.test.js` | 4.7 KB |
 | `test/pma-map-integrity.test.js` | 2.5 KB |
 | `test/pma-methodology-language.test.js` | 4.7 KB |
+| `test/pma-mihtc-qualified-renters.test.js` | 8.5 KB |
 | `test/pma-narrative-claims.test.js` | 7.7 KB |
 | `test/pma-real-schools.test.js` | 6.7 KB |
-| `test/pma-scoring.test.js` | 32.9 KB |
+| `test/pma-scoring.test.js` | 33.0 KB |
 | `test/pma-suppressed-acs-not-zero.test.js` | 18.6 KB |
 | `test/pma-tract-display.test.js` | 8.7 KB |
 | `test/pma-transit-stops.test.js` | 32.0 KB |
