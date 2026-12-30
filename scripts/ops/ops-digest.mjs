@@ -356,6 +356,11 @@ export function lastTwoOutcomes(runs) {
   return runs.map((r) => ({ ...r, outcome: scheduledOutcome(r) })).filter((r) => r.outcome).slice(0, 2);
 }
 
+/** Scheduled alert keys whose newest outcome is not a pass: never cleared. */
+export function scheduledHoldKeys(scheduledPairs) {
+  return (scheduledPairs || []).filter((p) => !p.runs[0] || p.runs[0].outcome !== 'success').map((p) => `scheduled-${slug(p.name)}`);
+}
+
 /**
  * Decide which ACTION alerts are true right now. Each alert:
  * { key, title, what, why, todo, owner, link }
@@ -828,8 +833,19 @@ async function gatherAlertInputs(gh, { siteUrl, defaultBranch, now, retryDelayMs
     if (wfPath && jobCount(wfPath) > 1) {
       // Several jobs, possibly on different crons: each job keeps its own
       // record, so one job's success never clears another job's failures.
+      // Page back (up to 100 runs) until every job that ran has two outcomes:
+      // a daily job's runs must not push a weekly job's history off the page.
       const withJobs = [];
-      for (const run of runs) withJobs.push({ run, jobs: await runJobs(gh, run.id) });
+      let page = 1;
+      let batch = runs;
+      while (batch.length) {
+        for (const run of batch) withJobs.push({ run, jobs: await runJobs(gh, run.id) });
+        const counts = [...perJobHistory(wfPath, withJobs).values()].map((l) => l.length);
+        if (counts.length && counts.every((n) => n >= 2)) break;
+        if (batch.length < 10 || page >= 10) break;
+        page += 1;
+        batch = (await gh.get(`/actions/workflows/${workflowId}/runs?event=schedule&branch=${defaultBranch}&status=completed&per_page=10&page=${page}`)).workflow_runs || [];
+      }
       for (const [job, list] of perJobHistory(wfPath, withJobs)) {
         scheduledPairs.push({ name: `${name} / ${job}`, workflowId, runs: list.slice(0, 2) });
       }
@@ -858,8 +874,12 @@ async function gatherAlertInputs(gh, { siteUrl, defaultBranch, now, retryDelayMs
 
 async function runAlerts(gh, opts) {
   const existing = await openAlertIssues(gh);
-  const alerts = evaluateAlerts(await gatherAlertInputs(gh, opts, existing));
+  const inputs = await gatherAlertInputs(gh, opts, existing);
+  const alerts = evaluateAlerts(inputs);
   const activeKeys = new Set(alerts.map((a) => alertTitle(a.key)));
+  // A scheduled alert clears only on a real pass; with too little history
+  // to show one, it stays open.
+  for (const key of scheduledHoldKeys(inputs.scheduledPairs)) activeKeys.add(alertTitle(key));
   const toSend = [];
 
   for (const alert of alerts) {

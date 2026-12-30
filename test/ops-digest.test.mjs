@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 import {
   summaryWindow, classifyFailures, evaluateAlerts, buildSummary, buildAlertEmail,
   textToHtml, MIN_GAP_HOURS, ALERT_LABEL, scheduledOutcome, lastTwoOutcomes, WORKFLOW_MARKER,
-  latestSlot, summaryDue, auditJobOutcome, runKey, runFromFork, workflowCeilings, ceilingFor, stepsRunOf, jobOutcomes, perJobHistory, outcomeForJobs, evaluateAlerts as evalAlerts, SITE_PROBE_TIMEOUT_MS,
+  latestSlot, summaryDue, auditJobOutcome, runKey, runFromFork, workflowCeilings, ceilingFor, stepsRunOf, jobOutcomes, perJobHistory, outcomeForJobs, evaluateAlerts as evalAlerts, SITE_PROBE_TIMEOUT_MS, scheduledHoldKeys,
 } from '../scripts/ops/ops-digest.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -420,4 +420,16 @@ test('site probes have a deadline well inside the job limit', () => {
   const limit = Number(/timeout-minutes:\s*(\d+)/.exec(wf)[1]);
   // 4 probes + retry wait (default 180 s) must leave several minutes.
   assert.ok((4 * SITE_PROBE_TIMEOUT_MS + 180000) / 60000 < limit - 4, `probes fit in ${limit} min with room to send`);
+});
+
+test('a scheduled alert is held open until a real pass is seen', () => {
+  const pairs = [
+    { name: 'CHFA / watch', runs: [{ outcome: 'failure' }] },          // only one outcome found
+    { name: 'News', runs: [] },                                         // none found
+    { name: 'Briefs', runs: [{ outcome: 'success' }, { outcome: 'failure' }] },
+  ];
+  assert.deepEqual(scheduledHoldKeys(pairs), ['scheduled-chfa-watch', 'scheduled-news']);
+  const src = fs.readFileSync(path.join(root, 'scripts/ops/ops-digest.mjs'), 'utf8');
+  assert.match(src, /for \(const key of scheduledHoldKeys\(inputs\.scheduledPairs\)\) activeKeys\.add/);
+  assert.match(src, /counts\.every\(\(n\) => n >= 2\)/, 'pages back until each job has two outcomes');
 });
