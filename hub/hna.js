@@ -1811,14 +1811,18 @@
       var kind = isCounty || unincorporated ? 'county' : 'municipality';
       var cn = norm(countyName);
       var j = (pj.jurisdictions || []).filter(function (x) { return x.kind === kind && norm(x.name) === (unincorporated ? cn : me); })[0] || null;
+      // Denver and Broomfield file once, as a city and county: the town view reads that filing.
+      if (!j && !isCounty && !unincorporated) j = (pj.jurisdictions || []).filter(function (x) { return x.kind === 'county' && /^city and county of /i.test(x.name) && norm(x.name) === me; })[0] || null;
       var who = unincorporated ? countyName + ' (the county files for unincorporated areas)' : entry.label;
       var at = { level: isCounty || unincorporated ? 'county' : 'place', title: 'DOLA’s record for ' + (unincorporated ? countyName : entry.label) + '.' };
-      var nx = j && j.next_cycle, src = (pj.sources || {}), units = isCounty ? (pv('DP04_0001E')) : pv('DP04_0001E');
-      var base = units ? Math.round(units * 0.06) : null, goal = U && base ? U.calculateGrowthTarget(base, 3) : null;
+      var nx = j && j.next_cycle, src = (pj.sources || {});
+      // No COHO estimate of the baseline (drift review 27 Dec; paul 29 Dec 2026, "Do the six waiting items"): the
+      // 6%-of-all-homes proxy ran low against every DOLA filing tested (Durango 52 homes vs DOLA's 184). The goal
+      // shown is DOLA's own: its verified requirement where it has one, else the homes the filing projects.
       var ft = U ? U.checkFastTrackEligibility(null, unincorporated ? 'cdp' : isCounty ? 'county' : 'place') : null;
       // A "Commitment Met" status carries DOLA's verification date, not the 2023 filing date.
       var verified = j && j.compliance_verified && j.compliance_verified.unit_commitment;
-      // DOLA's own count of the homes the commitment required, where it verified one. It, not COHO's proxy below, is the commitment.
+      // DOLA's own count of the homes the commitment required, where it verified one. It is the commitment; COHO makes no estimate of its own.
       var required = j && j.compliance_verified && j.compliance_verified.required_units_met != null ? j.compliance_verified.required_units_met : null;
       var cards = j ? Pl.card('2024–2026 commitment', j.status, (verified ? 'DOLA verified the commitment as met on ' + verified + (required != null ? ': ' + num(required) + ' homes required' : '') + '. ' : '') + (j.proposed_units != null ? 'The filing projects ' + num(j.proposed_units) + ' homes over the cycle. Filed ' + j.filing_date + '.' : 'Filed ' + j.filing_date + '.'), 'DOLA commitment filings', j.source_url, at) +
         Pl.card('Fast-track review', j.fast_track ? 'Adopted' : 'Not adopted yet', j.fast_track ? [j.fast_track_adopted, j.fast_track_instrument].filter(Boolean).join(', ') : 'Required from January 1, 2027 to stay eligible', 'DOLA fast-track list', (src.fast_track || {}).page || 'https://cdola.colorado.gov/prop123fasttrack', at) +
@@ -1828,25 +1832,32 @@
         '<p>Prop 123 (<a href="https://cdola.colorado.gov/about-proposition-123" target="_blank" rel="noopener">C.R.S. 29-32-101 to -106</a>) funds affordable housing only where the city, town or county has filed a commitment with DOLA’s Division of Housing (§ 29-32-105(1)). From 2027 it must also run fast-track review.</p>' +
         '<p class="note">' + esc(who) + ': filing status only, not a ranking. DOLA’s lists read ' + esc(pj.updated || '') + '.</p>' +
         '<div class="metrics">' + cards + '</div>' +
-        (base != null ? '<p><strong>The 2024–2026 goal.</strong> 3% of a baseline count of affordable homes a year, 9% over the cycle. ' +
-          (required != null ? 'DOLA counts ' + num(required) + ' homes as the required commitment, verified ' + esc(verified || '') + '. That is the commitment; the estimate below is not. ' : '') +
-          (j && j.proposed_units != null ? 'The filing projects ' + num(j.proposed_units) + ' homes. ' : '') +
-          'COHO\u2019s rough estimate, for places without a DOLA figure, takes 6% of all ' + num(units) + ' homes as the baseline: ' + num(base) + ' affordable homes, rising to ' + num(goal) + ' by the end of 2026' + (required != null ? ', or ' + num(goal - base) + ' added against DOLA\u2019s ' + num(required) : '') + '. It can run high or low; check it against the <a href="https://www.chfainfo.com/community-partnerships/the-housing-affordability-gap" target="_blank" rel="noopener">CHFA gap map</a>. From 2027 the goal comes from building permits instead (<a href="https://leg.colorado.gov/bills/hb26-1313" target="_blank" rel="noopener">HB26-1313</a>).</p>' : '') +
+        (function () {
+          var dolaGoal = required != null ? required : (j && j.proposed_units != null ? j.proposed_units : null);
+          var name = unincorporated ? countyName : entry.label;
+          var law = ' From 2027 the goal is set from building permits instead (<a href="https://leg.colorado.gov/bills/hb26-1313" target="_blank" rel="noopener">HB26-1313</a>).';
+          if (dolaGoal == null) return '<p><strong>The 2024–2026 goal.</strong> 3% of a baseline count of affordable homes a year, 9% over the cycle. ' + esc(name) + ' has no filing on DOLA’s list, so there is no goal to show; the baseline is a count only the filer can give.' + law + '</p>' +
+            (ft && ft.reason ? '<p><strong>Fast-track review.</strong> ' + esc(ft.reason) + '. It covers projects where at least half the homes are affordable, which get a final decision within 90 calendar days of a complete application (§ 29-32-105(2)(a), (3)(a)).</p>' : '') + fastTrackCheck();
+          var rows = [2023, 2024, 2025, 2026].map(function (y, k) { return [y, Math.round(dolaGoal * k / 3)]; });
+          var dsrc = Pl.srcLine([['DOLA commitment filings, read ' + (pj.updated || 'date not recorded'), (src.cycle1_filings || {}).page || 'https://cdola.colorado.gov/commitment-filings'], ['C.R.S. 29-32-105(1)(a)', 'https://cdola.colorado.gov/about-proposition-123']]);
+          return '<p><strong>The 2024–2026 goal.</strong> 3% of a baseline count of affordable homes a year, 9% over the cycle. ' +
+            (required != null ? 'DOLA counts ' + num(required) + ' homes as the required commitment, verified ' + esc(verified || '') + '. ' : '') +
+            (j && j.proposed_units != null ? 'The filing projects ' + num(j.proposed_units) + ' homes. ' : '') +
+            (nx && nx.unit_goal != null ? 'For 2027–2029 the filing’s goal is ' + num(nx.unit_goal) + ' homes. ' : '') + law + '</p>' +
         (ft && ft.reason ? '<p><strong>Fast-track review.</strong> ' + esc(ft.reason) + '. It covers projects where at least half the homes are affordable, which get a final decision within 90 calendar days of a complete application (§ 29-32-105(2)(a), (3)(a)).</p>' : '') +
         fastTrackCheck() +
-        (base != null && U ? '<h3>The goal year by year</h3><p>The 2024–2026 goal adds 3% of the baseline each year, simple, not compounded (C.R.S. § 29-32-105(1)(a)). No yearly counts of new affordable homes are on file for ' + esc(unincorporated ? countyName : entry.label) + ' yet, so only the goal shows. From 2027, HB26-1313 sets the goal from building permits instead.</p>' +
-          (!Viz ? '' : Viz.cumulative({
-            title: 'COHO\u2019s estimate of the affordable homes the 2024–2026 goal calls for, by year', scope: Pl.scope({ level: 'estimate', metric: 'Prop 123 goal', from: '6% of all homes, a COHO proxy' }), color: Viz.COLORS.homes,
-            colorOf: function (r, i) { return i === 0 ? Viz.COLORS.muted : Viz.COLORS.homes; },
-            rows: [2023, 2024, 2025, 2026].map(function (y, i) { return [y + (i === 0 ? ' base' : ''), U.calculateGrowthTarget(base, i)]; }),
-            ref: j && j.proposed_units != null ? { value: base + j.proposed_units, label: 'Baseline plus the filing’s homes' } : null,
-            answer: 'The goal rises from ' + num(base) + ' to ' + num(goal) + ' affordable homes by the end of 2026. DOLA publishes no yearly count of homes added for ' + (unincorporated ? countyName : entry.label) + ', so there is nothing yet to set against it.',
-            note: 'Grey is the rough baseline, 6% of all homes; green is the goal at 3% of the baseline a year, simple, not compounded.',
-            source: Pl.srcLine([[acs + ', DP04 (all homes)', acsUrl('DP04')], ['C.R.S. 29-32-105(1)(a)', 'https://cdola.colorado.gov/about-proposition-123']])
-          })) +
-          '<div class="table-scroll"><table><caption>COHO\u2019s estimate of the affordable homes the goal calls for (not DOLA\u2019s figure)</caption><thead><tr><th scope="col">Year</th><th scope="col">Goal</th><th scope="col">Added over the baseline</th><th scope="col">Counted</th></tr></thead><tbody>' +
-          [2023, 2024, 2025, 2026].map(function (y, i) { var g = U.calculateGrowthTarget(base, i); return '<tr' + (i === 3 ? ' class="row-strong"' : '') + '><th scope="row">' + y + (i === 0 ? ' (baseline)' : '') + '</th><td>' + num(g) + '</td><td>' + (i ? '+' + num(g - base) : '—') + '</td><td>' + (i ? 'Not on file' : 'Baseline proxy') + '</td></tr>'; }).join('') +
-          '</tbody></table></div><p class="metric-source">' + Pl.srcLine([[acs + ', DP04 (all homes)', acsUrl('DP04')], ['C.R.S. 29-32-105(1)(a)', 'https://cdola.colorado.gov/about-proposition-123']]) + '</p>' : '') +
+            (!U ? '' : '<h3>The goal year by year</h3><p>The goal adds a third each year, simple, not compounded (C.R.S. § 29-32-105(1)(a)). DOLA publishes no yearly count of homes added for ' + esc(name) + ', so only the goal shows.</p>' +
+            (!Viz ? '' : Viz.cumulative({
+              title: 'Homes the 2024–2026 goal adds, by year (' + (required != null ? 'DOLA’s verified requirement' : 'the homes the filing projects') + ')', scope: Pl.scope({ level: 'place', metric: 'Prop 123 goal', from: 'DOLA commitment filing' }), color: Viz.COLORS.homes,
+              rows: rows.map(function (r, k) { return [r[0] + (k === 0 ? ' start' : ''), r[1]]; }),
+              answer: 'The goal adds ' + num(dolaGoal) + ' affordable homes by the end of 2026. DOLA publishes no yearly count of homes added for ' + name + ', so there is nothing yet to set against it.',
+              note: 'A third of the goal each year, simple, not compounded.',
+              source: dsrc
+            })) +
+            '<div class="table-scroll"><table><caption>Homes the 2024–2026 goal adds, from DOLA’s figure</caption><thead><tr><th scope="col">Year</th><th scope="col">Added by the end of the year</th><th scope="col">Counted</th></tr></thead><tbody>' +
+            rows.map(function (r, k) { return '<tr' + (k === 3 ? ' class="row-strong"' : '') + '><th scope="row">' + r[0] + (k === 0 ? ' (start)' : '') + '</th><td>' + (k ? '+' + num(r[1]) : '—') + '</td><td>' + (k ? 'Not on file' : '—') + '</td></tr>'; }).join('') +
+            '</tbody></table></div><p class="metric-source">' + dsrc + '</p>');
+        })() +
         '<h3>Steps to stay eligible</h3><ol class="steps">' + P123_STEPS.map(function (s) { return '<li><strong>' + esc(s[0]) + '.</strong> ' + s[1] + '</li>'; }).join('') + '</ol>' +
         '<h3>Resources</h3><ul>' + P123_LINKS.map(function (l) { return '<li><a href="' + esc(l[1]) + '"' + (/^https?:/.test(l[1]) ? ' target="_blank" rel="noopener"' : '') + '>' + esc(l[0]) + '</a>' + (l[2] ? ': ' + esc(l[2]) : '') + '</li>'; }).join('') + '</ul>' +
         '<p class="metric-source">' + Pl.srcLine([['DOLA commitment filings, read ' + (pj.updated || 'date not recorded'), (src.cycle1_filings || {}).page || 'https://cdola.colorado.gov/commitment-filings'], ['DOLA fast-track list' + ((src.fast_track || {}).sheet_last_updated ? ', updated ' + src.fast_track.sheet_last_updated : ''), (src.fast_track || {}).page || 'https://cdola.colorado.gov/prop123fasttrack']]) + '</p>',
