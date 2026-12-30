@@ -240,15 +240,19 @@ export function evaluateAlerts({
   if (live && mainHead && live.commit && !mainHead.sha.startsWith(live.commit.slice(0, 7))) {
     const headAge = (now - new Date(mainHead.date)) / 60000;
     const deployIdle = !lastDeploy || lastDeploy.status === 'completed';
-    if (headAge > STUCK_DEPLOY_MINUTES && deployIdle && lastDeploy && lastDeploy.conclusion !== 'success') {
+    // Stuck unless a deploy of the current main head succeeded (then the
+    // live check will catch up). An older success does not cover newer
+    // commits, and no deploy at all is stuck too.
+    const headDeployed = lastDeploy && lastDeploy.conclusion === 'success' && lastDeploy.head_sha === mainHead.sha;
+    if (headAge > STUCK_DEPLOY_MINUTES && deployIdle && !headDeployed) {
       alerts.push({
         key: 'deploys-stuck',
         title: 'merged changes are not reaching the live site',
-        what: `Main is at ${mainHead.sha.slice(0, 7)} (${Math.round(headAge)} minutes ago) but the live site is still ${String(live.commit).slice(0, 7)} (built ${mountainTime(live.built_at, { withDay: true })}). The last deploy ended "${lastDeploy.conclusion}".`,
+        what: `Main is at ${mainHead.sha.slice(0, 7)} (${Math.round(headAge)} minutes ago) but the live site is still ${String(live.commit).slice(0, 7)} (built ${mountainTime(live.built_at, { withDay: true })}). ${!lastDeploy ? 'No deploy has run on main.' : lastDeploy.head_sha === mainHead.sha ? `The deploy of main ended "${lastDeploy.conclusion}".` : `No deploy has run for ${mainHead.sha.slice(0, 7)}; the last one was for ${String(lastDeploy.head_sha).slice(0, 7)} and ended "${lastDeploy.conclusion}".`}`,
         why: 'Anything merged since that build, fixes included, is not live.',
         todo: 'If a thread is already on it, nothing. Otherwise reply "fix the deploy" in the project chat. Never re-run a failed deploy: start one fresh run after the cause is fixed.',
         owner: 'Cutover thread owns deploys.',
-        link: lastDeploy.html_url,
+        link: lastDeploy ? lastDeploy.html_url : 'https://github.com/pggLLC/Housing-Analytics/actions/workflows/deploy.yml',
       });
     }
   }
@@ -563,6 +567,9 @@ async function runSummary(gh, { siteUrl, defaultBranch, now, windowStart }) {
   const carrySince = new Date(Math.min(windowStart.getTime(), now.getTime() - CARRY_DAYS * 86400000))
     .toISOString().replace(/\.\d{3}Z$/, 'Z');
   const { runs: failures } = await gh.runs(`status=failure&created=%3E%3D${carrySince}`);
+  // A run GitHub marks "timed_out" is a failure too.
+  const { runs: timedOut } = await gh.runs(`status=timed_out&created=%3E%3D${carrySince}`, 2);
+  failures.push(...timedOut.map((r) => ({ ...r, conclusion: 'failure', timedOut: true })));
   // A scheduled run that ran out of time ends "cancelled": count it as a
   // failure here too, and not among the harmless cancelled runs.
   const { runs: cancelledScheduled } = await gh.runs(`status=cancelled&event=schedule&created=%3E%3D${carrySince}`, 3);
@@ -623,8 +630,9 @@ async function gatherAlertInputs(gh, { siteUrl, defaultBranch, now, retryDelayMs
   // a weekly job's alert clears only on a real passing run.
   const { runs: failedScheduled } = await gh.runs(`status=failure&event=schedule&branch=${defaultBranch}&created=%3E%3D${since}`, 2);
   const { runs: cancelledScheduled } = await gh.runs(`status=cancelled&event=schedule&branch=${defaultBranch}&created=%3E%3D${since}`, 2);
+  const { runs: timedOutScheduled } = await gh.runs(`status=timed_out&event=schedule&branch=${defaultBranch}&created=%3E%3D${since}`, 2);
   const candidates = new Map();
-  for (const run of [...failedScheduled, ...cancelledScheduled.filter((r) => scheduledOutcome(r) === 'failure')]) {
+  for (const run of [...failedScheduled, ...timedOutScheduled, ...cancelledScheduled.filter((r) => scheduledOutcome(r) === 'failure')]) {
     if (run.path !== AUDIT_WORKFLOW_PATH && !candidates.has(run.workflow_id)) candidates.set(run.workflow_id, run.name);
   }
   for (const issue of existing) {

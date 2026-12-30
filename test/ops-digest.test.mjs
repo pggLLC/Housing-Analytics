@@ -140,6 +140,28 @@ test('alerts stay quiet for a healthy site, a deploy still running, or one failu
     lastDeploy: { status: 'completed', conclusion: 'failure' }, now: NOW,
   });
   assert.deepEqual(matching, [], 'live already shows main');
+  const headOk = evaluateAlerts({
+    live: { commit: 'ab218a19' }, mainHead: { sha: 'f37e398000', date: '2026-12-30T11:00:00Z' },
+    lastDeploy: { status: 'completed', conclusion: 'success', head_sha: 'f37e398000' }, now: NOW,
+  });
+  assert.deepEqual(headOk, [], 'a successful deploy of main head is not stuck');
+});
+
+test('deploys stuck: an older success or no deploy does not cover newer commits', () => {
+  const base = { live: { commit: 'ab218a19', built_at: '2026-12-30T09:00:00Z' }, mainHead: { sha: 'f37e398000', date: '2026-12-30T11:00:00Z' }, now: NOW };
+  const older = evaluateAlerts({ ...base, lastDeploy: { status: 'completed', conclusion: 'success', head_sha: 'ab218a19ff', html_url: 'https://x/1' } });
+  assert.deepEqual(older.map((a) => a.key), ['deploys-stuck']);
+  assert.match(older[0].what, /No deploy has run for f37e398/);
+  const none = evaluateAlerts({ ...base, lastDeploy: null });
+  assert.deepEqual(none.map((a) => a.key), ['deploys-stuck']);
+  assert.ok(none[0].link);
+});
+
+test('timed_out runs are read in both summary and scheduled discovery', () => {
+  const src = fs.readFileSync(path.join(root, 'scripts/ops/ops-digest.mjs'), 'utf8');
+  assert.match(src, /status=timed_out&created=/, 'summary reads timed_out runs');
+  assert.match(src, /status=timed_out&event=schedule/, 'alerts read timed_out scheduled runs');
+  assert.match(src, /\.\.\.timedOutScheduled,/);
 });
 
 test('summary: all clear says so, problems are counted, nothing is cut', () => {
