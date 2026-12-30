@@ -45,6 +45,8 @@ test('every registry row names an owner, a way to compare, and site files that e
   }
 });
 
+const gitData = () => execFileSync('git', ['status', '--porcelain', '--', 'data'], { cwd: root }).toString();
+const before = gitData(); // earlier CI steps may already have changed data/ (manifests, paper figures)
 const r = run();
 const res = byId(r);
 
@@ -107,8 +109,7 @@ test('open "confirm this" rows older than 7 days are listed; closed ones are not
 });
 
 test('the check leaves the working tree as it found it', () => {
-  const st = execFileSync('git', ['status', '--porcelain', '--', 'data'], { cwd: root }).toString();
-  assert(!/^ M data\/(?!audit\/)/m.test(st), st);
+  assert.strictEqual(gitData(), before);
 });
 
 console.log(`\nowner-lists-check: ${passed} passed, ${failed} failed`);
