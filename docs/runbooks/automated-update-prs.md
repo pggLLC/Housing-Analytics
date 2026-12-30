@@ -1,12 +1,23 @@
 # Automated update pull requests
 
 Generated updates use `scripts/push-update-pr.sh` after their existing rebuild,
-validation and rebase steps. Each workflow run/job/attempt gets its own branch.
-The helper publishes that candidate, opens a ready PR against main, then dispatches
-all workflows in `.github/actions/dispatch-ci-checks/dispatch.sh` after the API
-reports the expected candidate SHA. Existing open PRs for that branch are reused.
-No-change runs create nothing. A moved base or failed API/check dispatch fails the
-job. A published candidate remains available for diagnosis when dispatch fails.
+validation and rebase steps. Each workflow and job has one branch,
+`automation/update-<workflow file>-<job>`, and so at most one open PR. Every run
+rebuilds its candidate from the current main and pushes it over the previous one
+with a lease on the tip it just observed, then opens the PR or updates the open
+one, and dispatches all workflows in `.github/actions/dispatch-ci-checks/dispatch.sh`
+after the API reports the expected candidate SHA. No-change runs create nothing.
+A moved base or failed API/check dispatch fails the job; the caller's retry, or the
+next run, replaces the candidate and dispatches again. Do not hand-edit these
+branches: the next run replaces them.
+
+main's ruleset does not require branches to be up to date. So `codex-clean`
+(scripts/audit/codex-clean.mjs) fails a generated update PR (opened by
+`github-actions[bot]` from an `automation/` branch) while main has commits its
+candidate lacks, and every push to main re-judges those PRs. A stale candidate is
+rebuilt by rerunning its workflow (or waiting for its next scheduled run). This
+stops a candidate built before another update, or before a generator fix, from
+merging on checks it passed against an older main.
 
 Production deploy steps skip candidates marked `AUTOMATION_UPDATE_PR`. Normal
 publication follows the reviewed merge to main. Existing documentation and market

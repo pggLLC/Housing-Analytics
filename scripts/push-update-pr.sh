@@ -58,26 +58,44 @@ git log -1 --format=%B > "$body"
 if ! cmp -s "$msg" "$body"; then
   BOT_PR_BRANCH=1 git -c core.hooksPath=/dev/null commit --amend -F "$msg" --no-gpg-sign
 fi
-branch="automation/update-${GITHUB_RUN_ID}-${GITHUB_JOB:-update}-${GITHUB_RUN_ATTEMPT:-1}"
-git check-ref-format --branch "$branch" >/dev/null
+# One branch, and so one open PR, per workflow and job. Each run regenerates
+# its candidate from the current main and replaces the previous candidate, so
+# tomorrow's run refreshes today's PR instead of opening another beside it.
+workflow="${GITHUB_WORKFLOW_REF:-}"
+workflow="${workflow%%@*}"
+workflow="${workflow##*/}"
+workflow="${workflow%.yml}"
+workflow="${workflow%.yaml}"
+[ -n "$workflow" ] || workflow="${GITHUB_WORKFLOW:-update}"
+slug=$(printf '%s-%s' "$workflow" "${GITHUB_JOB:-update}" | tr 'A-Z' 'a-z' | sed -E 's/[^a-z0-9._-]+/-/g; s/^-+//; s/-+$//')
+branch="automation/update-${slug}"
 if [ "${AUTOMATION_GENERATED_RECONCILIATION:-}" = true ]; then
   branch=automation/generated-reconciliation
-  previous=$(git ls-remote origin "refs/heads/$branch" | awk '{print $1}')
-  git push --force-with-lease="refs/heads/$branch:$previous" origin "HEAD:refs/heads/$branch"
-else
-  git push origin "HEAD:refs/heads/$branch"
 fi
+git check-ref-format --branch "$branch" >/dev/null
+# The lease names the tip observed just now (empty: the branch must not exist),
+# so a concurrent writer makes this push fail instead of being overwritten.
+# Replacing this job's own earlier candidate is intended. It is also what lets
+# a caller's retry succeed after a PR or check-dispatch failure past the push:
+# the retry's amended commit replaces the one already published.
+previous=$(git ls-remote origin "refs/heads/$branch" | awk '{print $1}')
+git push --force-with-lease="refs/heads/$branch:$previous" origin "HEAD:refs/heads/$branch"
 sha=$(git rev-parse HEAD)
-number=$(gh pr list --repo "$GITHUB_REPOSITORY" --base "$base" --head "$branch" --state open --json number --jq '.[0].number // empty')
-if [ -z "$number" ]; then
-  cat > "$body" <<EOF
-Generated update from workflow run ${GITHUB_RUN_ID}.
+on_main=$(git rev-parse --short "origin/$base")
+cat > "$body" <<EOF
+Generated update from workflow run ${GITHUB_RUN_ID} (attempt ${GITHUB_RUN_ATTEMPT:-1}), built on main at ${on_main}.
 
-Review the data and generated outputs together. Required checks are dispatched on the candidate branch. Merge requires owner review.
+Each run of this job replaces this candidate with one rebuilt from the current main. codex-clean fails while the candidate is built on an older main: rerun the workflow to rebuild it. Required checks are dispatched on the candidate branch. Merge requires owner review.
 
 Candidate branch: $branch
+Candidate commit: $sha
 EOF
-  gh pr create --repo "$GITHUB_REPOSITORY" --base "$base" --head "$branch" --title "$(git log -1 --format=%s)" --body-file "$body"
+title=$(git log -1 --format=%s)
+number=$(gh pr list --repo "$GITHUB_REPOSITORY" --base "$base" --head "$branch" --state open --json number --jq '.[0].number // empty')
+if [ -z "$number" ]; then
+  gh pr create --repo "$GITHUB_REPOSITORY" --base "$base" --head "$branch" --title "$title" --body-file "$body"
+else
+  gh pr edit "$number" --repo "$GITHUB_REPOSITORY" --title "$title" --body-file "$body"
 fi
 if [ -n "${GITHUB_OUTPUT:-}" ]; then
   printf 'update_branch=%s\nupdate_sha=%s\n' "$branch" "$sha" >> "$GITHUB_OUTPUT"

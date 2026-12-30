@@ -57,6 +57,7 @@ if os.environ.get('REFUSE') and args[:2]==['workflow','run']: sys.exit(1)
             env = dict(os.environ, PATH=str(bin_dir)+os.pathsep+os.environ['PATH'],
                        GITHUB_ACTIONS='true', GITHUB_REPOSITORY='fixture/repo',
                        GITHUB_RUN_ID='123', GITHUB_JOB='refresh', GITHUB_RUN_ATTEMPT='1',
+                       GITHUB_WORKFLOW_REF='fixture/repo/.github/workflows/fetch-fixture.yml@refs/heads/main',
                        GH_TOKEN='fixture', CALLS=str(calls), GITHUB_ENV=str(tmp/'env'),
                        DISPATCH_SLEEP='0')
             def publish(check=True):
@@ -69,7 +70,7 @@ if os.environ.get('REFUSE') and args[:2]==['workflow','run']: sys.exit(1)
             run('git','commit','-m','fixture update [skip ci]')
             publish()
             self.assertEqual(run('git','--git-dir',str(remote),'rev-parse','main').stdout.strip(), base)
-            branch='automation/update-123-refresh-1'
+            branch='automation/update-fetch-fixture-refresh'
             self.assertEqual(run('git','--git-dir',str(remote),'show',branch+':source.txt').stdout, 'updated\n')
             self.assertEqual(run('git','--git-dir',str(remote),'show',branch+':data/manifest.json').stdout, 'base manifest\n')
             self.assertNotIn('[skip ci]',run('git','log','-1','--format=%B').stdout)
@@ -92,6 +93,26 @@ if os.environ.get('REFUSE') and args[:2]==['workflow','run']: sys.exit(1)
             self.assertNotEqual(publish(check=False).returncode,0,'dispatch refusal must fail')
             self.assertEqual(run('git','--git-dir',str(remote),'rev-parse','main').stdout.strip(),base)
             env.pop('REFUSE')
+            # A caller's retry amends the commit; it must replace the published
+            # candidate instead of failing as a non-fast-forward push.
+            run('git','commit','--amend','-m','fixture update, retried')
+            publish()
+            retried = run('git','rev-parse','HEAD').stdout.strip()
+            self.assertEqual(run('git','--git-dir',str(remote),'rev-parse',branch).stdout.strip(), retried)
+            # The next run is rebuilt from main and replaces the same job's
+            # candidate and PR rather than opening a second one.
+            run('git','reset','--hard',base)
+            (work/'source.txt').write_text('next day\n')
+            run('git','add','source.txt')
+            run('git','commit','-m','fixture update, next run')
+            env['GITHUB_RUN_ID']='124'
+            publish()
+            self.assertEqual(run('git','--git-dir',str(remote),'show',branch+':source.txt').stdout, 'next day\n')
+            seen=[json.loads(x) for x in calls.read_text().splitlines()]
+            self.assertEqual(sum(x[:2]==['pr','create'] for x in seen),1, 'the next run reuses the open PR')
+            self.assertTrue(any(x[:2]==['pr','edit'] for x in seen), 'the reused PR names the newest run')
+            listed=run('git','--git-dir',str(remote),'for-each-ref','--format=%(refname)','refs/heads/automation/').stdout.split()
+            self.assertEqual(listed, ['refs/heads/'+branch], 'one candidate branch per workflow and job')
             run('git', 'reset', '--hard', base)
             before_calls = calls.read_text()
             (work/'data/manifest.json').write_text('generated only\n')
