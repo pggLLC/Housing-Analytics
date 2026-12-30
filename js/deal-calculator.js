@@ -1415,8 +1415,25 @@
     });
   }
 
+  // Each row's Studio-4BR counts sit folded under "Mix sizes" (paul, 30 Dec 2026: less scrolling). A folded row
+  // still says what it holds, so a mix entered, shared or loaded never looks lost.
+  var MIX_SIZE_NAMES = { studio: 'studio', '1br': '1BR', '2br': '2BR', '3br': '3BR', '4br': '4BR' };
+  function syncMixFolds() {
+    DEAL_AMI_BANDS.forEach(function (pct) {
+      var sum = document.getElementById('dc-mix-sum-' + pct);
+      if (!sum) return;
+      var parts = SPLIT_BR_TYPES.map(function (br) {
+        var el = document.getElementById('dc-units-' + pct + '-' + br);
+        var n = el ? Number(el.value) : 0;
+        return n > 0 ? n + ' ' + MIX_SIZE_NAMES[br] : null;
+      }).filter(Boolean);
+      sum.textContent = parts.length ? '(' + parts.join(', ') + ')' : '';
+    });
+  }
+
   function renderMinimumSetAsideStatus(result) {
     syncRuralResortRows();
+    syncMixFolds();
     var help = document.getElementById('dc-minimum-set-aside-help');
     var status = document.getElementById('dc-minimum-set-aside-status');
     DEAL_AMI_BANDS.forEach(function (pct) {
@@ -2663,7 +2680,9 @@
                 style="padding:0.35rem 0.4rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);color:var(--text);font-size:var(--small);">
                 ${brOptions}
               </select>
-              <div style="grid-column:1 / -1;display:grid;grid-template-columns:repeat(auto-fit,minmax(60px,1fr));gap:0.35rem;padding:0.2rem 0 0.35rem;">
+              <details id="dc-mix-${pct}" class="dc-mix" style="grid-column:1 / -1;margin:0 0 .2rem;">
+                <summary style="cursor:pointer;min-height:44px;display:flex;flex-wrap:wrap;align-items:center;gap:0 .4rem;font-size:var(--small);color:var(--link, var(--accent));">Mix sizes<span id="dc-mix-sum-${pct}" style="color:var(--muted);font-size:var(--tiny);"></span></summary>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(60px,1fr));gap:0.35rem;padding:0.2rem 0 0.35rem;">
                 ${SPLIT_BR_TYPES.map(function (br) {
                   return '<label style="display:block;">' +
                     '<span style="display:block;font-size:var(--tiny);color:var(--muted);margin-bottom:0.12rem;text-transform:uppercase;letter-spacing:.04em;">' + br + ' units</span>' +
@@ -2672,6 +2691,7 @@
                   '</label>';
                 }).join('')}
               </div>
+              </details>
             ` + (resortOnly ? '</div></div>' : '');}).join('')}
           </div>
           <div style="font-size:var(--tiny);color:var(--muted);margin:.4rem 0;line-height:1.45;">

@@ -329,6 +329,8 @@ try {
     await t.waitForTimeout(300);
     const band = await t.evaluate(() => [30, 50, 60].find((p) => Number(document.getElementById('dc-units-' + p).value) > 0));
     ok(!!band, 'non-vacuous: the pre-fill set a tier before the count came back (' + band + '%)');
+    // The sizes sit folded under "Mix sizes"; a person opens it to type one.
+    await t.click('#dc-mix-' + band + ' summary');
     await t.fill('#dc-units-' + band + '-3br', '2');
     await t.dispatchEvent('#dc-units-' + band + '-3br', 'input');
     await t.evaluate(() => window.__mixGo());
