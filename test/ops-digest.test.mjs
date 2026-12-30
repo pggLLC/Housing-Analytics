@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 import {
   summaryWindow, classifyFailures, evaluateAlerts, buildSummary, buildAlertEmail,
   textToHtml, MIN_GAP_HOURS, ALERT_LABEL, scheduledOutcome, lastTwoOutcomes, WORKFLOW_MARKER,
-  latestSlot, summaryDue, auditJobOutcome, runKey, runFromFork, workflowCeilings, ceilingFor, stepsRunOf, jobOutcomes, perJobHistory, outcomeForJobs, evaluateAlerts as evalAlerts, SITE_PROBE_TIMEOUT_MS, scheduledHoldKeys,
+  latestSlot, summaryDue, auditJobOutcome, runKey, runFromFork, workflowCeilings, ceilingFor, stepsRunOf, jobOutcomes, perJobHistory, outcomeForJobs, evaluateAlerts as evalAlerts, SITE_PROBE_TIMEOUT_MS, scheduledHoldKeys, longEnoughToTimeOut,
 } from '../scripts/ops/ops-digest.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -444,4 +444,16 @@ test('HTML escapes quotes so a title cannot break out of a link', () => {
   for (const m of html.matchAll(/<a href="([^"]*)">/g)) assert.doesNotMatch(m[1], /["'<>]/, 'no raw quote inside the attribute');
   assert.equal((html.match(/<a /g) || []).length, 1);
   assert.match(html, /&quot;x&quot;/);
+});
+
+test('main push and workflow_run cancels are checked for timeouts; short ones skip the job read', () => {
+  const src = fs.readFileSync(path.join(root, 'scripts/ops/ops-digest.mjs'), 'utf8');
+  assert.match(src, /MAIN_TIMEOUT_EVENTS = \['push', 'workflow_run'\]/);
+  assert.match(src, /for \(const ev of MAIN_TIMEOUT_EVENTS\) cancelledRaw\.push\(\.\.\.\(await gh\.runs\(`status=cancelled&event=\$\{ev\}&branch=\$\{defaultBranch\}/);
+  assert.match(src, /withCancelDetail\(gh, cancelledRaw\.filter\(longEnoughToTimeOut\)\)/);
+  const wf = '.github/workflows/daily-audit-system.yml'; // shortest job limit 20 min
+  const r = (mins) => ({ path: wf, run_started_at: '2026-12-30T01:00:00Z', updated_at: new Date(Date.parse('2026-12-30T01:00:00Z') + mins * 60000).toISOString() });
+  assert.equal(longEnoughToTimeOut(r(2)), false, 'a 2-minute cancel is a superseded run');
+  assert.equal(longEnoughToTimeOut(r(25)), true);
+  assert.equal(scheduledOutcome({ conclusion: 'cancelled', jobOutcomes: ['stopped'] }), null, 'cancelled early by hand stays neutral');
 });

@@ -25,7 +25,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { classifyCancelled, OUTCOME } from '../monitoring/workflow-outcome-monitor.mjs';
+import { classifyCancelled, OUTCOME, TIMEOUT_CEILING_RATIO } from '../monitoring/workflow-outcome-monitor.mjs';
 
 export const TZ = 'America/Denver';
 export const ALERT_LABEL = 'ops-alert';
@@ -211,9 +211,10 @@ export function workflowCeilings(yamlText) {
   const byJob = new Map();
   const jobIds = new Set();
   let max = 0;
+  let min = Infinity;
   const lines = String(yamlText || '').split('\n');
   const start = lines.findIndex((l) => /^jobs:\s*$/.test(l));
-  if (start < 0) return { byJob, jobIds, max: DEFAULT_CEILING_MINUTES };
+  if (start < 0) return { byJob, jobIds, max: DEFAULT_CEILING_MINUTES, min: DEFAULT_CEILING_MINUTES };
   let cur = null;
   const close = () => {
     if (!cur) return;
@@ -222,6 +223,7 @@ export function workflowCeilings(yamlText) {
     byJob.set(cur.id, t);
     jobIds.add(cur.id);
     max = Math.max(max, t);
+    min = Math.min(min, t);
   };
   for (const line of lines.slice(start + 1)) {
     if (/^\S/.test(line)) break;
@@ -234,7 +236,7 @@ export function workflowCeilings(yamlText) {
     if (t) cur.timeout = Number(t[1]);
   }
   close();
-  return { byJob, jobIds, max: max || DEFAULT_CEILING_MINUTES };
+  return { byJob, jobIds, max: max || DEFAULT_CEILING_MINUTES, min: Number.isFinite(min) ? min : DEFAULT_CEILING_MINUTES };
 }
 const ceilingCache = new Map();
 export function ceilingFor(workflowPath, jobName = null) {
@@ -315,6 +317,16 @@ export function perJobHistory(workflowPath, runsWithJobs, ceilingOf = ceilingFor
 const JOB_SPLIT_EVENTS = new Set(['schedule', 'workflow_dispatch']);
 // Events whose cancelled runs may be timeouts (not superseded by a push).
 const TIMEOUT_EVENTS = JOB_SPLIT_EVENTS;
+const MAIN_TIMEOUT_EVENTS = ['push', 'workflow_run'];
+
+/** A run shorter than 95% of its workflow's shortest job limit can't be a timeout. */
+export function longEnoughToTimeOut(run) {
+  const start = Date.parse(run.run_started_at || run.created_at);
+  const end = Date.parse(run.updated_at);
+  if (!Number.isFinite(start) || !Number.isFinite(end)) return true;
+  ceilingFor(run.path);
+  return (end - start) / 60000 >= ceilingCache.get(run.path).min * TIMEOUT_CEILING_RATIO;
+}
 const jobsCache = new Map();
 async function runJobs(gh, runId) {
   if (!jobsCache.has(runId)) jobsCache.set(runId, ((await gh.get(`/actions/runs/${runId}/jobs?per_page=100`)).jobs) || []);
@@ -737,9 +749,13 @@ async function runSummary(gh, { siteUrl, defaultBranch, now, windowStart }) {
   // A scheduled or hand-started run that ran out of time ends "cancelled":
   // count it as a failure here too, and not among the harmless cancelled runs.
   // (PR and push runs are cancelled by newer pushes, which is harmless.)
+  // Main's push and workflow_run checks are never cancelled by newer pushes
+  // either, so a long cancel there is checked too. Only runs long enough to
+  // reach their workflow's shortest job limit are read job by job.
   const cancelledRaw = [];
   for (const ev of TIMEOUT_EVENTS) cancelledRaw.push(...(await gh.runs(`status=cancelled&event=${ev}&created=%3E%3D${carrySince}`, 3)).runs);
-  const cancelledScheduled = await withCancelDetail(gh, cancelledRaw);
+  for (const ev of MAIN_TIMEOUT_EVENTS) cancelledRaw.push(...(await gh.runs(`status=cancelled&event=${ev}&branch=${defaultBranch}&created=%3E%3D${carrySince}`, 10)).runs);
+  const cancelledScheduled = await withCancelDetail(gh, cancelledRaw.filter(longEnoughToTimeOut));
   const timeouts = cancelledScheduled.filter((r) => scheduledOutcome(r) === 'failure');
   failures.push(...timeouts.map((r) => ({ ...r, conclusion: 'failure', timedOut: true })));
   const timeoutsInWindow = timeouts.filter((r) => Date.parse(r.created_at) >= windowStart.getTime()).length;
