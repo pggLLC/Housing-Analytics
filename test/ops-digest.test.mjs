@@ -27,7 +27,7 @@ function run(o) {
   return {
     id: nextId++, workflow_id: 1, name: 'CI Checks', path: '.github/workflows/ci-checks.yml',
     head_branch: 'main', head_sha: 'aaa', event: 'push', conclusion: 'failure', status: 'completed',
-    created_at: '2026-12-30T10:00:00Z', html_url: 'https://github.com/x/y/actions/runs/1', ...o,
+    created_at: '2026-12-30T10:00:00Z', html_url: 'https://example.com/actions/runs/1', ...o,
   };
 }
 const hist = (pairs) => new Map(pairs);
@@ -59,12 +59,12 @@ test('a main failure whose next run passed counts as fixed, not open', () => {
 
 test('repeated main failures fold into one open line with a count', () => {
   const a = run({ created_at: '2026-12-30T09:00:00Z' });
-  const b = run({ created_at: '2026-12-30T11:00:00Z', html_url: 'https://github.com/x/y/actions/runs/2' });
+  const b = run({ created_at: '2026-12-30T11:00:00Z', html_url: 'https://example.com/actions/runs/2' });
   const c = classifyFailures({ failures: [a, b], history: hist([['1|main', [b, a]]]), openPulls: [] });
   assert.equal(c.open.length, 1);
   assert.equal(c.open[0].count, 2);
   assert.equal(c.open[0].section, 'main');
-  assert.equal(c.open[0].url, 'https://github.com/x/y/actions/runs/2', 'links the newest failure');
+  assert.equal(c.open[0].url, 'https://example.com/actions/runs/2', 'links the newest failure');
 });
 
 test('scheduled and deploy failures land in their own sections', () => {
@@ -107,9 +107,9 @@ test('alerts: site down, deploys stuck, scheduled twice, audit failed', () => {
     site: { ok: false, detail: '/ answered 503' },
     live: { commit: 'ab218a19', built_at: '2026-12-30T11:52:44Z' },
     mainHead: { sha: 'f37e398000', date: '2026-12-30T11:48:00Z' },
-    lastDeploy: { status: 'completed', conclusion: 'failure', html_url: 'https://github.com/x/y/actions/runs/9' },
+    lastDeploy: { status: 'completed', conclusion: 'failure', html_url: 'https://example.com/actions/runs/9' },
     scheduledPairs: [{ name: 'Daily Housing News Update', workflowId: 77, runs: lastTwoOutcomes([run({ event: 'schedule' }), run({ event: 'schedule', created_at: '2026-12-29T10:00:00Z' })]) }],
-    auditRun: { created_at: '2026-12-29T17:10:00Z', url: 'https://github.com/x/y/actions/runs/7', failedJob: 'Full Diagnostic Audit' },
+    auditRun: { created_at: '2026-12-29T17:10:00Z', url: 'https://example.com/actions/runs/7', failedJob: 'Full Diagnostic Audit' },
     now: NOW,
   });
   assert.deepEqual(alerts.map((a) => a.key), ['site-down', 'deploys-stuck', 'scheduled-daily-housing-news-update', 'daily-audit-failed']);
@@ -149,7 +149,7 @@ test('alerts stay quiet for a healthy site, a deploy still running, or one failu
 
 test('deploys stuck: an older success or no deploy does not cover newer commits', () => {
   const base = { live: { commit: 'ab218a19', built_at: '2026-12-30T09:00:00Z' }, mainHead: { sha: 'f37e398000', date: '2026-12-30T11:00:00Z' }, now: NOW };
-  const older = evaluateAlerts({ ...base, lastDeploy: { status: 'completed', conclusion: 'success', head_sha: 'ab218a19ff', html_url: 'https://x/1' } });
+  const older = evaluateAlerts({ ...base, lastDeploy: { status: 'completed', conclusion: 'success', head_sha: 'ab218a19ff', html_url: 'https://example.com/1' } });
   assert.deepEqual(older.map((a) => a.key), ['deploys-stuck']);
   assert.match(older[0].what, /No deploy has run for f37e398/);
   const none = evaluateAlerts({ ...base, lastDeploy: null });
@@ -179,7 +179,7 @@ test('summary: all clear says so, problems are counted, nothing is cut', () => {
   assert.match(clear.text, /489 cancelled/);
   assert.match(clear.text, /Matches main\./);
 
-  const open = [{ section: 'scheduled', name: 'Daily Housing News Update', count: 1, first: '2026-12-30T10:56:00Z', last: '2026-12-30T10:56:00Z', url: 'https://github.com/x/y/actions/runs/5' }];
+  const open = [{ section: 'scheduled', name: 'Daily Housing News Update', count: 1, first: '2026-12-30T10:56:00Z', last: '2026-12-30T10:56:00Z', url: 'https://example.com/actions/runs/5' }];
   const busy = buildSummary({ ...base, classified: { open, fixed: 0, replaced: 0, fixedByName: new Map() } });
   assert.match(busy.subject, /1 problem\(s\) open/);
   assert.match(busy.text, /Scheduled data jobs:/);
@@ -400,7 +400,7 @@ test('jobs on separate crons keep separate records (chfa-qap-watch shape)', () =
   const yaml = 'on: push\njobs:\n  watch:\n    timeout-minutes: 20\n  funding-watch:\n    timeout-minutes: 30\n';
   const ceil = (p, name) => { const c = workflowCeilings(yaml); return (name && c.byJob.get(name)) || c.max; };
   const j = (name, conclusion) => ({ name, conclusion, steps: [{ conclusion: 'success' }] });
-  const r = (id, day) => ({ id, created_at: `2026-12-${day}T14:00:00Z`, html_url: `https://x/${id}` });
+  const r = (id, day) => ({ id, created_at: `2026-12-${day}T14:00:00Z`, html_url: `https://example.com/${id}` });
   // newest first: daily funding passes, weekly watch failed twice.
   const runs = [
     { run: r(5, 30), jobs: [j('watch', 'skipped'), j('funding-watch', 'success')] },
@@ -439,7 +439,7 @@ test('a scheduled alert is held open until a real pass is seen', () => {
 });
 
 test('HTML escapes quotes so a title cannot break out of a link', () => {
-  const html = textToHtml('PR "x" https://evil.example/a"onmouseover="alert(1) done');
+  const html = textToHtml('PR "x" https://example.com/a"onmouseover="alert(1) done');
   assert.doesNotMatch(html, /"onmouseover=/);
   for (const m of html.matchAll(/<a href="([^"]*)">/g)) assert.doesNotMatch(m[1], /["'<>]/, 'no raw quote inside the attribute');
   assert.equal((html.match(/<a /g) || []).length, 1);
