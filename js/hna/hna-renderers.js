@@ -8367,20 +8367,28 @@
       // A band's own count missing stays missing, even where a nested value exists.
       const short = !ok(own) ? null : (ok(t.homes_short_nested) ? Math.max(own, t.homes_short_nested) : own);
       const lifted = ok(short) && short > own;
+      // Low count check (paul 30 Dec 2026, "use the low count labels"; the digests' min_renters rule, HA #3574): under 50
+      // renter households in the band, HUD's sample gives no number worth reading, so none is shown.
+      const tiny = !!(t && ok(t.renter_households) && t.renter_households < 50);
       if (vEl) {
-        vEl.textContent = ok(short) ? fmt(short) : '—';
+        vEl.textContent = ok(short) && !tiny ? fmt(short) : '—';
         // The exports read this, not the text: the text is grouped for the
         // reader's locale ("119.735", "119 735") and does not parse back.
-        if (ok(short)) vEl.setAttribute('data-value', String(short));
+        if (ok(short) && !tiny) vEl.setAttribute('data-value', String(short));
         else vEl.removeAttribute('data-value');
-        if (ok(own)) vEl.setAttribute('data-raw', String(own));
+        if (ok(own) && !tiny) vEl.setAttribute('data-raw', String(own));
         else vEl.removeAttribute('data-raw');
         // COHO's 90% margin on the shown count (combined from HUD's CHAS cell margins; HUD publishes none for the shortfall), for the downloads' likely range (the place page's range reads the same field).
-        if (ok(short) && t && ok(t.homes_short_nested_moe_90)) vEl.setAttribute('data-moe', String(t.homes_short_nested_moe_90));
+        if (ok(short) && !tiny && t && ok(t.homes_short_nested_moe_90)) vEl.setAttribute('data-moe', String(t.homes_short_nested_moe_90));
         else vEl.removeAttribute('data-moe');
+        // The downloads give this band's reason (too few renters), not "HUD has no count" (Codex P2, #3588).
+        if (tiny) vEl.setAttribute('data-small', '1');
+        else vEl.removeAttribute('data-small');
       }
       if (nEl) {
-        nEl.textContent = lifted
+        nEl.textContent = tiny
+          ? 'HUD\u2019s sample is too small to give a number: fewer than 50 renter households at this level'
+          : lifted
           ? 'homes short · the count at a lower income: homes priced for this band cost too much for poorer renters, so it never falls as income rises'
           : (t && ok(t.renter_households) && ok(t.affordable_available_homes))
             ? 'homes short · ' + fmt(t.affordable_available_homes) + ' homes for ' + fmt(t.renter_households) + ' households'
@@ -8395,6 +8403,11 @@
       }
       if (ok(short)) shown++;
     });
+    // The 10-year count's place page, beside HUD's price gap (low count check, 30 Dec 2026).
+    const ten = document.getElementById('hnaChasShortfallTen');
+    // Codex on HA #3588: any other geography (statewide, combined) resets the link, so it never keeps an earlier place's.
+    if (ten) ten.setAttribute('href', (type === 'place' || type === 'cdp' || type === 'county') && geo.geoid
+      ? 'places-hub.html#/place/' + encodeURIComponent(geo.geoid) + (type === 'county' ? '/overview' : '') : 'places-hub.html');
     box.hidden = shown === 0;
   }
 

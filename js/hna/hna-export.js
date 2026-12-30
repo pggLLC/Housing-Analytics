@@ -777,18 +777,21 @@
       ? 'HUD publishes this count per place or county, not for a combined area.'
       : 'HUD CHAS has no affordable-and-available count for this geography.';
     var hudMoe = g.hudShortMoe || {};
+    var hudSmall = g.hudShortSmall || {};
+    var SMALL_REASON = 'HUD\u2019s sample is too small to give a number: fewer than 50 renter households at this level (HUD CHAS' + hudVintage + ').';
+    var whyNot = function (t) { return hudSmall[t] ? SMALL_REASON : hudReason; };
     var hudRows = ['30', '50', '80'].map(function (t) {
       var v = _numOrNull(hud[t]), range = _hudLikelyRange(v, _numOrNull(hudMoe[t]));
-      var likely = range ? 'likely ' + _unitsDisplay(range.lo) + '\u2013' + _unitsDisplay(range.hi) + ' (COHO estimate from HUD CHAS data, approximate 90% range)' : null;
+      var likely = _hudLikelyText(range);
       return { key: 'hudShort' + t, label: 'Homes short, ≤' + t + '% AMI (HUD CHAS' + hudVintage + ', affordable and available; never lower than the count at a lower income)',
-        value: v, display: _unitsDisplay(v), range: range, likely: likely, reason: v === null ? hudReason : null };
+        value: v, display: _unitsDisplay(v), range: range, likely: likely, reason: v === null ? whyNot(t) : null };
     });
     // HUD's own count at each band, before the never-falls rule: workbook and CSV only.
     var hudRaw = g.hudShortRaw || {};
     var hudRawRows = (opts && opts.noRaw) || !['30', '50', '80'].some(function (t) { return _numOrNull(hudRaw[t]) !== null; }) ? [] : ['30', '50', '80'].map(function (t) {
       var v = _numOrNull(hudRaw[t]);
       return { key: 'hudShortRaw' + t, raw: true, label: 'HUD households minus affordable and available homes, ≤' + t + '% AMI (HUD CHAS' + hudVintage + '): ' + HUD_RAW_NOTE,
-        value: v, display: _unitsDisplay(v), reason: v === null ? hudReason : null };
+        value: v, display: _unitsDisplay(v), reason: v === null ? whyNot(t) : null };
     });
     var censusRows = [
       { key: 'housingGapUnits', label: HOUSING_GAP_LABEL, value: _numOrNull(g.housingGapUnits) },
@@ -851,7 +854,27 @@
   function _hudLikelyRange(v, moe) {
     if (v === null || moe === null || !(v > 0)) return null;
     var r10 = function (x) { return Math.round(x / 10) * 10; };
-    return { lo: Math.max(0, r10(v - moe)), hi: r10(v + moe) };
+    return { lo: Math.max(0, r10(v - moe)), hi: r10(v + moe), moe: Math.max(10, r10(moe)), wide: moe >= v };
+  }
+  /** paul 30 Dec 2026 (card, "Margin line where range hits 0"): a low end of 0 comes from cutting the margin at zero, not from
+   *  evidence, so where the range reaches 0 the download gives the margin, as the place page does. */
+  function _hudLikelyText(range) {
+    if (!range) return null;
+    if (range.lo === 0 && !range.wide) return 'likely under 10\u2013' + _unitsDisplay(range.hi) + ' (COHO estimate from HUD CHAS data, approximate 90% range)';
+    return range.lo === 0
+      ? 'HUD\u2019s sample here is small: margin about \u00b1' + _unitsDisplay(range.moe) + ' (COHO estimate from HUD CHAS data, approximate 90%), wider than the count'
+      : 'likely ' + _unitsDisplay(range.lo) + '\u2013' + _unitsDisplay(range.hi) + ' (COHO estimate from HUD CHAS data, approximate 90% range)';
+  }
+  /** Bands the card leaves blank because HUD's sample has fewer than 50 renter households (the card's data-small). */
+  function _hudShortSmallFromPage() {
+    var box = document.getElementById('hnaChasShortfall');
+    var out = { '30': false, '50': false, '80': false };
+    if (!box || box.hidden) return out;
+    Object.keys(out).forEach(function (t) {
+      var el = document.getElementById('statChasShort' + t);
+      out[t] = !!(el && el.getAttribute && el.getAttribute('data-small') === '1');
+    });
+    return out;
   }
   /** HUD's own homes_short at each band, before the never-falls rule (the
    *  card's data-raw); null where the card shows none. */
@@ -1420,6 +1443,7 @@
         hudShort:           _hudShortFromPage(),
         hudShortRaw:        _hudShortRawFromPage(),
         hudShortMoe:        _hudShortMoeFromPage(),
+        hudShortSmall:      _hudShortSmallFromPage(),
         hudVintage:         ((_elText('statChasShort30Src') || '').match(/\d{4}[–-]\d{4}/) || [null])[0],
         missingAmiTiers:    m.missing_ami_tiers || [],
         source:             m._ami_gap_source || 'unavailable',
@@ -1729,9 +1753,12 @@
 
       // \u2500\u2500 AMI Gap Analysis \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
       ['SECTION', 'AMI Gap Analysis'],
-    ].concat(_amiGapRows(d).map(function (r) {
-      return [r.label, r.reason ? r.display + ' \u2014 ' + r.reason : r.display];
-    })).concat([
+    ].concat(_amiGapRows(d).reduce(function (out, r) {
+      out.push([r.label, r.reason ? r.display + ' \u2014 ' + r.reason : r.display]);
+      // COHO's likely range or, where it reaches 0, the margin line (paul 30 Dec 2026), on its own row so the value stays a number.
+      if (r.likely) out.push(['  How sure (' + r.label.replace(/ \(.*$/, '') + ')', r.likely.charAt(0).toUpperCase() + r.likely.slice(1)]);
+      return out;
+    }, [])).concat([
       ['Missing AMI Tiers',                      (gap.missingAmiTiers || []).join(', ')],
       ['AMI Gap Source',                         _amiGapSourceLine(gap)],
       ['AMI Gap Source (code)',                  gap.source || ''],
@@ -2765,7 +2792,7 @@
       // A real 0 prints as 0; an absent gap prints Unavailable, never blank.
       const gapRows = _amiGapRows(data, { noRaw: true });
       drawTableSimple(gapRows.map(function (r) {
-        return { label: _pdfPlain(r.label), value: _pdfPlain(r.display + (r.range ? ' (likely ' + _unitsDisplay(r.range.lo) + '\u2013' + _unitsDisplay(r.range.hi) + ', COHO estimate, approx. 90% range)' : '')) };
+        return { label: _pdfPlain(r.label), value: _pdfPlain(r.display + (r.range ? (r.range.lo === 0 && !r.range.wide ? ' (likely under 10\u2013' + _unitsDisplay(r.range.hi) + ', COHO estimate, approx. 90% range)' : r.range.lo === 0 ? ' (small sample: margin about \u00b1' + _unitsDisplay(r.range.moe) + ', wider than the count; COHO estimate, approx. 90%)' : ' (likely ' + _unitsDisplay(r.range.lo) + '\u2013' + _unitsDisplay(r.range.hi) + ', COHO estimate, approx. 90% range)') : '')) };
       }).concat([
       ]));
       // A sentence, not a table cell: with HUD's rows it names both sources, too long for the value column.

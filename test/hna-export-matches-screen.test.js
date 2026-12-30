@@ -697,6 +697,37 @@ async function exportAll(c) {
       ['30', '50', '60', '80'].map((t) => shownShort('0828745', t)), 'export shown gaps');
   });
 
+  await test('under 50 renter households HUD gives no number, on the page or in any download (paul 30 Dec 2026; Codex on #3588)', async () => {
+    // Allenspark CDP: 4, 24 and 59 renter households at <=30, <=50 and <=80% AMI (HUD CHAS 2019-2023), 4 short in each.
+    const tiers = readJson('data/hna/chas_affordable_available.json').places['0801420'].tiers;
+    assert(tiers['30'].renter_households < 50 && tiers['50'].renter_households < 50 && tiers['80'].renter_households >= 50, 'Allenspark no longer straddles the 50-renter rule; pick another place');
+    const r = await exportAll({ geoid: '0801420', geoType: 'cdp', county: '08013', lehd: () => (placeLehd['0801420'] || {}).lehd || null, qct: { features: [] }, dda: null });
+    for (const t of ['30', '50', '80']) {
+      const el = document.getElementById('statChasShort' + t), tiny = tiers[t].renter_households < 50;
+      const note = document.getElementById('statChasShort' + t + 'Note').textContent;
+      const row = sheets.Summary.rows.find((x) => typeof x.k === 'string' && x.k.startsWith('Homes short, ≤' + t + '% AMI (HUD CHAS'));
+      const raw = sheets.Summary.rows.find((x) => typeof x.k === 'string' && x.k.startsWith('HUD households minus affordable and available homes, ≤' + t + '% AMI'));
+      const csvRow = r.csvRows.find((x) => typeof x[0] === 'string' && x[0].startsWith('Homes short, ≤' + t + '% AMI (HUD CHAS'));
+      const pi = r.pdf.findIndex((x) => typeof x === 'string' && x.startsWith('Homes short, <=' + t + '% AMI (HUD CHAS'));
+      if (tiny) {
+        assert(el.textContent === '—' && !el.hasAttribute('data-value') && !el.hasAttribute('data-raw') && !el.hasAttribute('data-moe'), t + '%: the tile still carries a number');
+        assert(/too small to give a number/.test(note), t + '%: no small-sample note: ' + note);
+        assert(row && (row.v === null || !/\d/.test(String(row.v))), t + '%: the workbook shows ' + JSON.stringify(row && row.v));
+        assert(!raw || raw.v === null || !/\d/.test(String(raw.v)), t + '%: the workbook raw row shows ' + JSON.stringify(raw && raw.v));
+        assert(csvRow && !/^\d/.test(csvRow[1]), t + '%: the CSV shows ' + JSON.stringify(csvRow && csvRow[1]));
+        // The reason is the small sample, not "HUD has no count" (Codex P2, #3588).
+        assert(/too small to give a number/.test(JSON.stringify(csvRow)), t + '%: the CSV gives the wrong reason: ' + JSON.stringify(csvRow));
+        assert(/too small to give a number/.test(JSON.stringify(row)), t + '%: the workbook gives the wrong reason: ' + JSON.stringify(row));
+        assert(!raw || /too small to give a number/.test(JSON.stringify(raw)), t + '%: the workbook raw row gives the wrong reason: ' + JSON.stringify(raw));
+        const why = r.pdf.find((x) => typeof x === 'string' && x.indexOf('Homes short, <=' + t + '% AMI (HUD CHAS') === 0 && x.indexOf(': ') > 0 && /Unavailable|too small|no affordable/.test(x));
+        assert(why && /too small to give a number/.test(why), t + '%: the PDF gives the wrong reason: ' + JSON.stringify(why));
+        assert(pi === -1 || !/^\d/.test(r.pdf[pi + 1]), t + '%: the PDF shows ' + JSON.stringify(r.pdf[pi + 1]));
+      } else {
+        assert(row && row.v === tiers[t].homes_short_nested, t + '%: 50+ renters keeps its number: ' + JSON.stringify(row && row.v));
+      }
+    }
+  });
+
   await test('HUD\'s count of homes short leads the AMI gap rows and matches CHAS (fix audit 2026-11-10)', async () => {
     // Fruita's HUD homes short, as the place page shows them (hub/places.js hShort: homes_short_nested where the
     // file has it, never-falls; paul, 25 Nov 2026). The pre-run on fd4e299 found the files at HUD's raw 65 at <=80%.
@@ -718,18 +749,25 @@ async function exportAll(c) {
       const pi = r.pdf.findIndex((x) => typeof x === 'string' && x.startsWith(pdfLab));
       // With the likely range the place page shows beside it: COHO's 90% margin from HUD's CHAS cell margins, each end to the nearest 10, low end at least 0.
       const moe = tiers[t].homes_short_nested_moe_90, r10 = (x) => Math.round(x / 10) * 10;
-      const rangeTxt = typeof moe === 'number' && want > 0 ? ' (likely ' + Math.max(0, r10(want - moe)).toLocaleString('en-US') + '-' + r10(want + moe).toLocaleString('en-US') + ')' : '';
+      const rangeTxt = typeof moe === 'number' && want > 0 ? ' (likely ' + (r10(want - moe) <= 0 && moe < want ? 'under 10' : Math.max(0, r10(want - moe)).toLocaleString('en-US')) + '-' + r10(want + moe).toLocaleString('en-US') + ')' : '';
+      // paul 30 Dec 2026 (card, "Margin line where range hits 0"): where the low end reaches 0 the downloads give the margin.
+      const smallS = !!rangeTxt && Math.max(0, r10(want - moe)) === 0 && moe >= want, mTxt = Math.max(10, r10(moe)).toLocaleString('en-US');
       // The range is COHO's, combined from HUD's CHAS cell margins (QA 6 Dec 2026, F3): its ends agree with the file, and it says whose it is.
       const pdfVal = pi === -1 ? null : r.pdf[pi + 1], wantNum = Number(want).toLocaleString('en-US');
-      assert(pdfVal !== null && (rangeTxt ? pdfVal.startsWith(wantNum + rangeTxt.slice(0, -1)) && /COHO estimate/.test(pdfVal) && !/HUD/.test(pdfVal.slice(wantNum.length)) : pdfVal === wantNum), `HUD ${t}%: page ${want}, PDF ${JSON.stringify(pdfVal)}`);
+      assert(pdfVal !== null && (smallS ? pdfVal.startsWith(wantNum + ' (small sample: margin about \u00b1' + mTxt + ', wider than the count') && !/likely/.test(pdfVal) : rangeTxt ? pdfVal.startsWith(wantNum + rangeTxt.slice(0, -1)) && /COHO estimate/.test(pdfVal) && !/HUD/.test(pdfVal.slice(wantNum.length)) : pdfVal === wantNum), `HUD ${t}%: page ${want}, PDF ${JSON.stringify(pdfVal)}`);
       const row = sheets.Summary.rows.find((x) => typeof x.k === 'string' && x.k.startsWith('Homes short, ≤' + t + '% AMI (HUD CHAS'));
       assert(row, `the workbook has no HUD homes-short row at ${t}%`);
       assert.strictEqual(row.v, want, `HUD ${t}%: CHAS ${want}, Excel ${JSON.stringify(row.v)}`);
       const csvRow = r.csvRows.find((x) => typeof x[0] === 'string' && x[0].startsWith('Homes short, ≤' + t + '% AMI (HUD CHAS'));
       // HUD's rows carry HUD's definition in the workbook, never the Census method note.
       assert(!/Census|priced-affordable|band households/i.test(String(row.n || '')), `HUD ${t}%: the workbook note carries Census method: ${row.n}`);
-      if (rangeTxt) assert(String(row.n || '').startsWith('Likely ' + rangeTxt.slice(9, -1).replace('-', '\u2013')) && /COHO estimate from HUD CHAS data/.test(String(row.n)) && !/HUD\u2019s margin/.test(String(row.n)), `HUD ${t}%: the workbook note lacks COHO's likely range: ${row.n}`);
+      if (smallS) assert(String(row.n || '').startsWith('HUD\u2019s sample here is small: margin about \u00b1' + mTxt + ' (COHO estimate from HUD CHAS data') && !/Likely/.test(String(row.n)), `HUD ${t}%: the workbook note lacks the margin line: ${row.n}`);
+      else if (rangeTxt) assert(String(row.n || '').startsWith('Likely ' + rangeTxt.slice(9, -1).replace('-', '\u2013')) && /COHO estimate from HUD CHAS data/.test(String(row.n)) && !/HUD\u2019s margin/.test(String(row.n)), `HUD ${t}%: the workbook note lacks COHO's likely range: ${row.n}`);
       assert(csvRow && csvRow[1] === Number(want).toLocaleString('en-US'), `HUD ${t}%: CSV ${csvRow ? csvRow[1] : 'no row'}`);
+      // Codex on HA #3588: the CSV carries the same range or margin line, on its own row.
+      const sure = r.csvRows.find((x) => typeof x[0] === 'string' && x[0].startsWith('  How sure (Homes short, ≤' + t + '% AMI'));
+      if (smallS) assert(sure && sure[1].startsWith('HUD\u2019s sample here is small: margin about \u00b1' + mTxt), `HUD ${t}%: CSV lacks the margin line: ${sure && sure[1]}`);
+      else if (rangeTxt) assert(sure && sure[1].startsWith('Likely ' + rangeTxt.slice(9, -1).replace('-', '\u2013')), `HUD ${t}%: CSV lacks the likely range: ${sure && sure[1]}`);
     }
     const first = r.csvRows.findIndex((x) => typeof x[0] === 'string' && x[0].startsWith('Homes short, ≤30% AMI (HUD CHAS'));
     const census = r.csvRows.findIndex((x) => typeof x[0] === 'string' && x[0].startsWith('Homes short, ≤30% AMI (Census)'));
