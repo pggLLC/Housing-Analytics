@@ -1187,6 +1187,7 @@ places-hub.html#/places/deep-dive|390	table	renters against homes priced for the
 *	message	opportunities	moved	same page and link, renamed "Find a site" (paul card "Rename it Find a site", 29 Dec 2026)	3553
 *	link	test the numbers in the deal calculator	moved	same links, now "Test the numbers in the Tax credit deal calculator" (paul "Use the new calculator names", 29 Dec 2026)	3553
 *	link	opportunities where tax credit deals fit and what to preserve	moved	same page and link, renamed "Find a site" (paul card "Rename it Find a site", 29 Dec 2026)	3553
+*	link	chfa small scale housing permanent loan # to # units	moved	same link text, now to CHFA's Small-scale Housing Program page (funding guide record changed in #3561; market-types.json rebuilt here)	3560
 *	field	# ami market workforce not counted under this election select average income tes	moved	same row checkbox, label shortened to "N% AMI (workforce, not counted under this election)"; the Average Income Test is named once in #dc-ami-rows-key (paul 30 Dec 2026: descriptions add scrolling)	3571
 *	field	# ami middle income colorado middle income housing tax credit mihtc prop # not l	moved	same row checkbox, label shortened to "N% AMI (middle-income)"; MIHTC and Prop 123 named once in #dc-ami-rows-key (paul 30 Dec 2026: descriptions add scrolling)	3571
 *	field	cap # # ami rents at market zori in soft markets the ceiling on workforce and mi	moved	same checkbox, label now "Cap rents at 70% AMI and up at market (ZORI)": the rows now run to 140% AMI (paul 29 Dec 2026: match CHFA table)	3571

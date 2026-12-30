@@ -196,7 +196,9 @@ test('a town\'s growth is shown on the blend, household share alone and permit s
   // Since 28 Dec 2026 the place share is half household share, half 2010-2024 growth share: Fruita took more of
   // Mesa County's growth than its household share, so its growth sits above the household-only figure.
   assert.ok(r.permitOnly < r.householdOnly && r.householdOnly < r.blended, JSON.stringify(r));
-  assert.ok(Math.abs(fruita.shares.blended - (0.5 * fruita.shares.household + 0.5 * fruita.shares.growth_2010_2024)) < 1e-5, 'Fruita share is half household, half growth');
+  // 29 Dec 2026 (card "Both fixes"): four fifths half household, half growth; one fifth the median recent signal.
+  assert.equal(fruita.shares.basis, 'household_growth_recent', 'Fruita share uses the recent-signal blend');
+  assert.ok(Math.abs(fruita.shares.blended - (0.8 * (0.5 * fruita.shares.household + 0.5 * fruita.shares.growth_2010_2024) + 0.2 * fruita.shares.recent) * fruita.shares.scale) < 1e-5, 'Fruita share is 0.8 x half-and-half + 0.2 x recent');
   assert.equal(utils.placeShareRange(null, fruita.shares), null);
   assert.equal(utils.placeShareRange(growth, { blended: 0 }), null);
   assert.equal(utils.placeShareRange(growth, { blended: 0.1, household: 0.2, permit: null }).permitOnly, null);

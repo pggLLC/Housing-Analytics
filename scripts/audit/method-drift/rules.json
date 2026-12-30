@@ -5,9 +5,19 @@
       "id": "town-split-household-share",
       "retired": "2026-12-28",
       "pr": "HA #3517",
-      "now": "A town gets county growth half by its share of the county's households and half by its share of the county's household growth since 2010 (Methods section 15).",
+      "now": "A town gets four fifths of its share of county growth half by households and half by household growth since 2010, and a fifth from where growth has landed lately; a town that has stopped growing takes its growth share alone (Methods section 15).",
       "patterns": [
         "COHO splits (?:a county total )?by households\\b(?!\\s*(?:,\\s*)?(?:and|plus|half)\\b)"
+      ]
+    },
+    {
+      "id": "town-split-half-household-half-growth",
+      "retired": "2026-12-29",
+      "pr": "HA #3560",
+      "now": "A town gets four fifths of its share of county growth half by households and half by household growth since 2010, and a fifth from where growth has landed lately; a town that has stopped growing takes its growth share alone (Methods section 15).",
+      "patterns": [
+        "(?:COHO |town )?splits? (?:a county total )?half by (?:its share of )?households and half by (?:its share of )?(?:household )?growth",
+        "gets (?:county growth|its share of county growth) half by its share of the county(?:'|&rsquo;|’)s households and half"
       ]
     },
     {
@@ -49,12 +59,15 @@
     "hna-town-share-households-only": [
       "m-need-demand"
     ],
-    "prop123-baseline-six-percent": [],
+    "hna-town-share-half-household-half-growth": [
+      "m-need-demand"
+    ],
     "ami-gap-acs-four-person-limit": [
       "m-need-demand"
     ],
     "ownership-flat-property-tax": [],
     "ownership-flat-insurance": [],
+    "prop123-baseline-six-percent": [],
     "concept-screen-hard-cost": []
   },
   "vintages": [

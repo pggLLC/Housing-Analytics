@@ -27,6 +27,27 @@ function closeEnough(actual, expected, label) {
   assert(Math.abs(actual - expected) < 0.000001, `${label}: got ${actual}, expected ${expected}`);
 }
 
+// The place share by its recorded basis (paul 28 Dec 2026 "Build with 190"; 29 Dec 2026 card "Both fixes"):
+// household alone; half household, half 2010-2024 growth share; that blend at four fifths plus a fifth of the median
+// recent signal (shares.recent); or, for a built-out town, the growth share alone. before_scaling x scale = blended.
+function allocationLabel(basis) {
+  return {
+    household_growth_blend: 'Half ACS household share + half 2010–2024 growth share',
+    household_growth_recent: '4/5 (half ACS household share + half 2010–2024 growth share) + 1/5 middle recent share',
+    growth_built_out: '2010–2024 growth share alone (built-out town)',
+  }[basis] || 'ACS household share';
+}
+function expectedShareBeforeScaling(s) {
+  const half = 0.5 * s.household + 0.5 * s.growth_2010_2024;
+  switch (s.basis) {
+    case 'household': return s.household;
+    case 'household_growth_blend': return half;
+    case 'household_growth_recent': return 0.8 * half + 0.2 * s.recent;
+    case 'growth_built_out': return s.growth_2010_2024;
+    default: throw new Error(`unknown share basis ${s.basis}`);
+  }
+}
+
 function assertProjectionData() {
   assert(HNA_HTML.includes('id="projectionCalculationTrace"'), 'HNA includes expandable projection trace');
   assert(HNA_HTML.includes('id="projectionCalculationTraceBody"'), 'HNA includes projection trace output region');
@@ -80,7 +101,7 @@ function assertProjectionData() {
   assert.equal(leadville.shares.permit, null, 'Leadville zero-permit row should use household-only allocation');
   // paul 28 Dec 2026 ("Build with 190", then "go"): half household share, half the 2010-2024 growth share
   // (data/hna/rental-strain.json town_split), or the household share where there is none.
-  closeEnough(leadville.shares.blended, leadville.shares.growth_2010_2024 == null ? leadville.shares.household : 0.5 * leadville.shares.household + 0.5 * leadville.shares.growth_2010_2024, 'Leadville share is half household share, half growth share');
+  closeEnough(leadville.shares.blended, Math.min(1, Math.max(0, expectedShareBeforeScaling(leadville.shares))) * leadville.shares.scale, `Leadville share follows its basis (${leadville.shares.basis})`);
   closeEnough(leadville.shares.household, 0.397682, 'Leadville household share');
 
   const milliken = places['0850480'];
@@ -100,7 +121,7 @@ function assertProjectionData() {
   // The permit share stays for reference (weight 0 since 24 Dec 2026).
   // paul 28 Dec 2026 ("Build with 190", then "go"): half household share, half the 2010-2024 growth share
   // (data/hna/rental-strain.json town_split), or the household share where there is none.
-  closeEnough(milliken.shares.blended, milliken.shares.growth_2010_2024 == null ? milliken.shares.household : 0.5 * milliken.shares.household + 0.5 * milliken.shares.growth_2010_2024, 'Milliken share is half household share, half growth share');
+  closeEnough(milliken.shares.blended, Math.min(1, Math.max(0, expectedShareBeforeScaling(milliken.shares))) * milliken.shares.scale, `Milliken share follows its basis (${milliken.shares.basis})`);
 
   const exactZeroPermitCount = Object.values(places).filter((row) => row && row.shares && row.shares.permit === 0).length;
   assert.equal(exactZeroPermitCount, 0, 'No place projection row should retain shares.permit === 0');
@@ -792,30 +813,38 @@ async function assertRealDataReconciliation() {
   const mShares = placeDoc.places['0850480'].shares;
   const p3 = (x) => (x * 100).toFixed(3) + '%';
   assert(placeTrace.includes(p3(mShares.household)) && placeTrace.includes(p3(mShares.permit)), `Real place trace displays both stored allocation shares to three decimals (${p3(mShares.household)}, ${p3(mShares.permit)})`);
-  // Real data is half household share, half 2010-2024 growth share since 28 Dec 2026: the trace says so.
-  assert(placeTrace.includes('Half ACS household share + half 2010–2024 growth share (permit share shown, not used)') && placeTrace.includes(p3(mShares.growth_2010_2024)), 'Real place trace labels the household-and-growth allocation');
+  // The trace names the split the record's basis says produced the share (28 Dec 2026 half and half; since 29 Dec
+  // 2026 four fifths of that plus a fifth of the middle recent share, or growth share alone for a built-out town).
+  assert(placeTrace.includes(allocationLabel(mShares.basis)) && placeTrace.includes(p3(mShares.growth_2010_2024)), `Real place trace labels the allocation its basis names (${mShares.basis})`);
+  if (mShares.basis === 'household_growth_recent') assert(placeTrace.includes(p3(mShares.recent)), 'Real place trace shows the middle recent share');
+  // The comparison rows stay with every basis (Codex on HA #3560): household alone, permit alone, and the half-and-half
+  // split the count used until 29 Dec 2026.
+  assert(placeTrace.includes('Resident growth on household share alone') && placeTrace.includes('Resident growth on permit share alone'), 'Real place trace keeps the household-only and permit-only comparisons');
+  if (mShares.basis !== 'household_growth_blend') assert(placeTrace.includes('Resident growth on half household share + half growth share'), 'Real place trace shows the retired half-and-half split beside the count');
   assert(!placeTrace.includes('50% ACS household share + 50% BPS permit share'), 'Real place trace does not claim the removed 50/50 blend');
   assert(placeTrace.includes('Stored share used: ' + p3(mShares.blended)), 'Real place trace displays the stored share to three decimals');
 
-  // Eagle County towns pass 100% of county growth together, so their shares are scaled down a little. The label
-  // must come from the record's basis, not from matching the scaled number (Codex on HA #3517, Gypsum).
-  const gShares = placeDoc.places['0833695'].shares;
-  assert.equal(gShares.basis, 'household_growth_blend', 'Gypsum record says it uses the household-and-growth split');
-  assert(gShares.scale < 1, 'Gypsum record carries the Eagle County scale-down');
-  closeEnough(gShares.before_scaling, 0.5 * gShares.household + 0.5 * gShares.growth_2010_2024, 'Gypsum share before scaling is half household, half growth');
-  closeEnough(gShares.blended, gShares.before_scaling * gShares.scale, 'Gypsum stored share is the split times the county scale');
-  const eagleCountyProjection = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/hna/projections/08037.json'), 'utf8'));
+  // Where a county's towns pass 100% of county growth together, their shares are scaled down. The label must come
+  // from the record's basis, not from matching the scaled number (Codex on HA #3517, then Eagle County's Gypsum; since
+  // 29 Dec 2026 Clear Creek County's Georgetown).
+  const scaledGeoid = '0829735';
+  const gShares = placeDoc.places[scaledGeoid].shares;
+  assert(['household_growth_blend', 'household_growth_recent', 'growth_built_out'].includes(gShares.basis), `Georgetown record names a growth-share split (${gShares.basis})`);
+  assert(gShares.scale < 1, 'Georgetown record carries the Clear Creek County scale-down');
+  closeEnough(gShares.before_scaling, expectedShareBeforeScaling(gShares), `Georgetown share before scaling follows its basis (${gShares.basis})`);
+  closeEnough(gShares.blended, gShares.before_scaling * gShares.scale, 'Georgetown stored share is the split times the county scale');
+  const scaledCountyProjection = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/hna/projections/08019.json'), 'utf8'));
   dom = new JSDOM(makeHtml(), { url: 'about:blank' });
   installBrowserStubs(dom, placeDoc);
   loadHnaModules();
-  selection = { geoType: 'place', geoid: '0833695', label: 'Gypsum', contextCounty: '08037',
+  selection = { geoType: 'place', geoid: scaledGeoid, label: 'Georgetown', contextCounty: '08019',
     profile: { DP02_0001E: 3000, DP04_0001E: 3200, DP05_0001E: 8000 } };
   window.HNAState.state.currentSelection = selection;
-  await window.HNAController.applyAssumptions(eagleCountyProjection, selection);
+  await window.HNAController.applyAssumptions(scaledCountyProjection, selection);
   const gTrace = document.getElementById('projectionCalculationTraceBody').textContent;
-  assert(gTrace.includes('Half ACS household share + half 2010–2024 growth share'), 'Scaled Gypsum trace labels the household-and-growth split');
-  assert(!gTrace.includes('50% ACS household share + 50% BPS permit share'), 'Scaled Gypsum trace does not claim the removed permit blend');
-  assert(gTrace.includes('Scaled by ' + gShares.scale.toFixed(4)), 'Scaled Gypsum trace discloses the county scale-down');
+  assert(gTrace.includes(allocationLabel(gShares.basis)), 'Scaled Georgetown trace labels the split its basis names');
+  assert(!gTrace.includes('50% ACS household share + 50% BPS permit share'), 'Scaled Georgetown trace does not claim the removed permit blend');
+  assert(gTrace.includes('Scaled by ' + gShares.scale.toFixed(4)), 'Scaled Georgetown trace discloses the county scale-down');
   return { countyHeadline, placeHeadline };
 }
 
@@ -964,8 +993,33 @@ function assertPermitNeedFollowsPlaceProjections() {
   assert.deepEqual(stale, [], 'permits.json need block matches places.json; rerun scripts/hna/build_permits.py');
 }
 
+// Wear-out follows a town's existing homes (household share), not the growth split: a built-out town with a zero
+// growth share still loses old homes (Codex on HA #3560). Calhan, El Paso County. A town needs a recorded permit
+// share to count as built out (paul, 29 Dec 2026): Manitou Springs has none, so it keeps the mix.
+function assertWearOutFollowsHouseholdShare() {
+  const places = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/hna/projections/places.json'), 'utf8')).places;
+  const county = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/hna/projections/08041.json'), 'utf8'));
+  const m = places['0811260'];
+  assert(m && m.shares.blended === 0 && m.shares.basis === 'growth_built_out' && m.shares.recent_signals.permits_16_25 != null,
+    'Calhan is a built-out town with a zero growth share and a recorded permit share');
+  const i = m.years.indexOf(2036), j = county.years.indexOf(2036);
+  const want = county.housing_need.replacement.cumulative_units[j] * m.shares.household;
+  assert(m.replacement_cumulative[i] > 0, 'Calhan still has homes that wear out');
+  assert(Math.abs(m.replacement_cumulative[i] - want) < 0.5 + 0.001 * want,
+    `Calhan wear-out ${m.replacement_cumulative[i]} = county ${county.housing_need.replacement.cumulative_units[j]} x household share ${m.shares.household}`);
+  for (const [id, r] of Object.entries(places)) {
+    if (r.shares && r.shares.basis === 'growth_built_out') {
+      const sig = r.shares.recent_signals || {};
+      assert(Object.keys(sig).some((k) => k.startsWith('permits_') && sig[k] != null), `${id} counts as built out without a permit share`);
+    }
+  }
+  const ms = places['0848445'];
+  assert(ms && ms.shares.basis === 'household_growth_recent', 'Manitou Springs (no permit share) keeps the mix');
+}
+
 (async function main() {
   assertProjectionData();
+  assertWearOutFollowsHouseholdShare();
   assertPermitNeedFollowsPlaceProjections();
   assertRankingUsesTheSameLedgerAsThePage();
   await assertCountyReconciliationNote();
