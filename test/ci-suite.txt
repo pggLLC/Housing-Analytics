@@ -337,6 +337,7 @@ test:test-reachability
 test:fetch-error-surface
 test:semantic-labels
 test:pages-deploy-watchdog
+test:pages
 test:boards-advocates-search-links
 test:local-resources-discovery
 test:local-resources-entry-completeness
