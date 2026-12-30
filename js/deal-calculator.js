@@ -1853,16 +1853,26 @@
     petition.innerHTML = '<option value="">None</option>';
     // A petition applies only inside its own jurisdiction: offer those filed
     // from the selected county, and none until a county is chosen.
+    // An approval holds only for its commitment cycle (valid_through): one that
+    // has ended is listed, but disabled, so the visitor sees why it no longer applies.
+    var limits = window.ChfaRentLimits || {};
+    var inForce = typeof limits.petitionInForce === 'function' ? limits.petitionInForce : function (x) { return x.status === 'approved'; };
+    var ended = typeof limits.petitionEnded === 'function' ? limits.petitionEnded : function () { return false; };
     list.filter(function (x) {
-      return x.status === 'approved' && Array.isArray(x.county_fips) && x.county_fips.indexOf(_countyFips) !== -1;
+      return (inForce(x) || ended(x)) && Array.isArray(x.county_fips) && x.county_fips.indexOf(_countyFips) !== -1;
     }).forEach(function (x) {
       var opt = document.createElement('option');
       opt.value = x.jurisdiction;
-      opt.textContent = x.jurisdiction + ' (' + x.ami_pct_rental + '% AMI rental)';
+      if (inForce(x)) {
+        opt.textContent = x.jurisdiction + ' (' + x.ami_pct_rental + '% AMI rental)';
+      } else {
+        opt.textContent = typeof limits.petitionEndedNote === 'function' ? limits.petitionEndedNote(x) : x.jurisdiction + ': approval ended, renewal pending';
+        opt.disabled = true;
+      }
       petition.appendChild(opt);
     });
     if (programs.some(function (p) { return p.id === keepProgram; })) program.value = keepProgram;
-    if (Array.prototype.some.call(petition.options, function (o) { return o.value === keepPetition; })) petition.value = keepPetition;
+    if (Array.prototype.some.call(petition.options, function (o) { return o.value === keepPetition && !o.disabled; })) petition.value = keepPetition;
   }
 
   function setProgramRentTables(home, prop123) {
