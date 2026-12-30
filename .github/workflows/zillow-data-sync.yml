@@ -43,6 +43,8 @@ jobs:
         uses: ./.github/actions/bot-push-key
         with:
           key: ${{ secrets.BOT_DEPLOY_KEY }}
+          app-id: ${{ vars.UPDATE_APP_ID }}
+          app-key: ${{ secrets.UPDATE_APP_KEY }}
 
       - name: Download Zillow Research bulk CSVs
         run: |
@@ -164,6 +166,8 @@ jobs:
         uses: ./.github/actions/bot-push-key
         with:
           key: ${{ secrets.BOT_DEPLOY_KEY }}
+          app-id: ${{ vars.UPDATE_APP_ID }}
+          app-key: ${{ secrets.UPDATE_APP_KEY }}
 
       - name: Fetch Bridge assessments — all 13 Colorado regions
         env:

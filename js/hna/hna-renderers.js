@@ -7763,6 +7763,13 @@
         : 'DOLA lists no goal for that filing.');
   }
 
+  // Why no Prop 123 goal is charted where none of the specific cases (no list, a county's filing, a later filing) apply.
+  function prop123NoGoalLine(geoType) {
+    return geoType === 'state'
+      ? 'DOLA sets Prop 123 goals for each town and county that files. Pick a place with a filing to see its goal.'
+      : 'No Prop 123 filing for this place on DOLA’s list, so there is no goal to chart.';
+  }
+
   function renderProp123Section(profile, geoType, countyFips, record, nextCycle, ctx) {
     // Renders the two Prop 123 charts from DOLA's own figure for the
     // jurisdiction: its verified requirement where DOLA has one, else the
@@ -7811,7 +7818,17 @@
       : laterGoal != null
       ? 'No 2024–2026 filing on DOLA’s list, so no 2024–2026 goal to chart. The 2027–2029 filing’s goal is '
         + fmtNum(laterGoal) + ' homes.'
+      : !added
+      ? prop123NoGoalLine(geoType)
       : null);
+    // With no goal the two chart boxes are hidden, so a visitor never sees an empty frame with only a source
+    // line (daily audit, 30 Dec 2026: statewide What to do drew 3 of 5 charts after #3550, by design).
+    ['chartProp123Growth', 'chartProp123Historical'].forEach(function (id) {
+      const c = document.getElementById(id);
+      const box = c && c.closest ? c.closest('.timeline-chart') : null;
+      if (box) box.style.display = added ? '' : 'none';
+    });
+    // The historical card's own status line already says why there is no goal, so it gets no second note.
     const growthCanvas = document.getElementById('chartProp123Growth');
     if (growthCanvas && added) {
       makeChart(growthCanvas.getContext('2d'), {

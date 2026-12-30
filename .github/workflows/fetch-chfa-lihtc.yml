@@ -39,6 +39,8 @@ jobs:
         uses: ./.github/actions/bot-push-key
         with:
           key: ${{ secrets.BOT_DEPLOY_KEY }}
+          app-id: ${{ vars.UPDATE_APP_ID }}
+          app-key: ${{ secrets.UPDATE_APP_KEY }}
 
       - name: Set up Node.js
         uses: actions/setup-node@v7
