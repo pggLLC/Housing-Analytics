@@ -3629,7 +3629,11 @@
         usedPlaceProjection = true;
         const sh = placeProjectionRec.shares || {};
         if (sh.permit == null) {
-          projectionMethodNote = (sh.basis === 'household_growth_blend' && sh.growth_2010_2024 != null && sh.household != null)
+          projectionMethodNote = (sh.basis === 'growth_built_out' && sh.growth_2010_2024 != null)
+            ? ` Place-level projection uses its share of county household growth 2010\u20132024 (${(sh.growth_2010_2024 * 100).toFixed(1)}%) alone: since 2020 it has added almost none of the county's households; Census BPS permit data unavailable for this place.`
+            : (sh.basis === 'household_growth_recent' && sh.growth_2010_2024 != null && sh.household != null && sh.recent != null)
+            ? ` Place-level projection uses four fifths half its ACS household share (${(sh.household * 100).toFixed(1)}%) and half its share of county household growth 2010\u20132024 (${(sh.growth_2010_2024 * 100).toFixed(1)}%), and one fifth the middle of its recent shares of county change (${(sh.recent * 100).toFixed(1)}%); Census BPS permit data unavailable for this place.`
+            : (sh.basis === 'household_growth_blend' && sh.growth_2010_2024 != null && sh.household != null)
             ? ` Place-level projection uses half its ACS household share (${(sh.household * 100).toFixed(1)}%) and half its share of county household growth 2010\u20132024 (${(sh.growth_2010_2024 * 100).toFixed(1)}%); Census BPS permit data unavailable for this place.`
             : ` Place-level projection uses ACS household share only (${((sh.household || 0) * 100).toFixed(1)}%); Census BPS permit data unavailable for this place.`;
         } else {
@@ -3642,9 +3646,24 @@
           // paul 28 Dec 2026 ("Build with 190", then "go"): half household share, half the town's 2010-2024 share of
           // county household growth, where the record carries one.
           const growthBlend = sh.basis === 'household_growth_blend' && sh.growth_2010_2024 != null && sh.household != null;
+          // paul 29 Dec 2026 (card "Both fixes"): four fifths that split, one fifth the middle of the town's recent
+          // shares; a built-out town takes its 2010-2024 growth share alone.
+          const recentBlend = sh.basis === 'household_growth_recent' && sh.growth_2010_2024 != null && sh.household != null && sh.recent != null;
+          const builtOut = sh.basis === 'growth_built_out' && sh.growth_2010_2024 != null;
           const range = window.HNAUtils.placeShareRange ? window.HNAUtils.placeShareRange(growthUnits, sh) : null;
           const fmtN = (v) => window.HNAUtils.fmtNum(Math.round(v));
-          if (growthBlend) {
+          if (recentBlend) {
+            projectionMethodNote = ` Place-level projection uses four fifths of a split, half its ACS household share (${(sh.household * 100).toFixed(1)}%) and half its share of county household growth 2010\u20132024 (${(sh.growth_2010_2024 * 100).toFixed(1)}%, Census 2010 and State Demography Office 2024), and one fifth the middle of its recent shares of county change (${(sh.recent * 100).toFixed(1)}%: State Demography Office households 2020\u20132025, Census BPS permits in full-report years, Census LODES workers living there). Its share of county permits, ${(sh.permit * 100).toFixed(1)}% from Census BPS ${sh.permit_window || '2020-2024'}, is shown for comparison.`;
+          } else if (builtOut) {
+            projectionMethodNote = ` Place-level projection uses its share of county household growth 2010\u20132024 (${(sh.growth_2010_2024 * 100).toFixed(1)}%, Census 2010 and State Demography Office 2024) alone: since 2020 it has added almost none of the county's households or permits, so its household share (${((sh.household || 0) * 100).toFixed(1)}%) would give it growth it is not getting. Its share of county permits, ${(sh.permit * 100).toFixed(1)}% from Census BPS ${sh.permit_window || '2020-2024'}, is shown for comparison and not used.`;
+          }
+          if ((recentBlend || builtOut) && range && range.householdOnly != null) {
+            const half = range.blended / sh.blended * (0.5 * sh.household + 0.5 * sh.growth_2010_2024) * (sh.scale != null ? sh.scale : 1);
+            projectionMethodNote += ` Resident growth: about ${fmtN(range.blended)} homes with this share, ${fmtN(range.householdOnly)} on household share alone${range.permitOnly != null ? `, ${fmtN(range.permitOnly)} on permit share alone` : ''}, ${fmtN(half)} on the half-and-half split used until 29 Dec 2026.`;
+          }
+          if (recentBlend || builtOut) {
+            // the note above already names the split and its comparisons
+          } else if (growthBlend) {
             projectionMethodNote = ` Place-level projection uses half its ACS household share (${(sh.household * 100).toFixed(1)}%) and half its share of county household growth 2010\u20132024 (${(sh.growth_2010_2024 * 100).toFixed(1)}%, Census 2010 and State Demography Office 2024). Its share of county permits, ${(sh.permit * 100).toFixed(1)}% from Census BPS ${sh.permit_window || '2020-2024'}, is shown for comparison and not used.`;
             if (range && range.householdOnly != null) {
               projectionMethodNote += ` Resident growth: about ${fmtN(range.blended)} homes with the split, ${fmtN(range.householdOnly)} on household share alone${range.permitOnly != null ? `, ${fmtN(range.permitOnly)} on permit share alone` : ''}.`;
@@ -3744,6 +3763,7 @@
           growthShare: placeShares.growth_2010_2024 != null ? placeShares.growth_2010_2024 : null,
           shareBasis: placeShares.basis || null,
           shareScale: placeShares.scale != null ? placeShares.scale : null,
+          recentShare: placeShares.recent != null ? placeShares.recent : null,
           permitWindow: placeShares.permit_window || '2020-2024',
           crossCounty: placeProjectionRec.cross_county === true,
         });

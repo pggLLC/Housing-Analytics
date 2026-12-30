@@ -387,7 +387,7 @@
         {
           "file": "scripts/hna/build_place_projections.py",
           "region": "place-share",
-          "sha": "49c65c30394d9463"
+          "sha": "12addbbdb4730c66"
         }
       ],
       "reviewed": "2026-12-30"

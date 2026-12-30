@@ -52,8 +52,9 @@ jobs:
           BASE_REF: ${{ github.base_ref }}
         run: |
           git worktree add /tmp/base "origin/$BASE_REF"
-          mkdir -p /tmp/base/scripts/audit /tmp/base/data/hna/lehd
+          mkdir -p /tmp/base/scripts/audit /tmp/base/scripts/hna /tmp/base/data/hna/lehd
           cp scripts/audit/count-reality-check.py /tmp/base/scripts/audit/
+          cp scripts/hna/town_recent_signals.py /tmp/base/scripts/hna/   # the script imports it; the base branch may not have it
           [ -f /tmp/base/data/hna/lehd/place-resident-workers.json ] || cp data/hna/lehd/place-resident-workers.json /tmp/base/data/hna/lehd/
           python3 /tmp/base/scripts/audit/count-reality-check.py --out /tmp/rc-base.json > /dev/null
           python3 scripts/audit/count-reality-check.py --compare /tmp/rc-base.json --compare-label 'the base branch' --out /tmp/rc-head.json --md /tmp/rc.md

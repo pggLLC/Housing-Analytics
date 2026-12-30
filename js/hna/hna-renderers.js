@@ -4291,10 +4291,30 @@
       // Read the split from the record's basis, not by matching the stored number: a county scale-down changes it
       // (Codex on HA #3517, Eagle County towns).
       const growthBlend = trace.shareBasis === 'household_growth_blend' && trace.growthShare != null && trace.householdShare != null;
+      // paul 29 Dec 2026 (card "Both fixes"): four fifths that split plus one fifth the middle recent share, or for a
+      // built-out town the 2010-2024 growth share alone.
+      const recentBlend = trace.shareBasis === 'household_growth_recent' && trace.growthShare != null && trace.householdShare != null && trace.recentShare != null;
+      const builtOut = trace.shareBasis === 'growth_built_out' && trace.growthShare != null;
+      const allocLabel = recentBlend ? '4/5 (half ACS household share + half 2010\u20132024 growth share) + 1/5 middle recent share'
+        : builtOut ? '2010\u20132024 growth share alone (built-out town)' : null;
       const scaleNote = trace.shareScale != null && trace.shareScale < 0.99995
         ? ' Scaled by ' + trace.shareScale.toFixed(4) + ' so the county\u2019s towns together do not pass 100% of county growth.' : '';
       if (trace.growthShare != null) rows += row('Share of county household growth, 2010\u20132024', pct(trace.growthShare, 3), 'Census 2010 and State Demography Office July 2024 households.');
-      if (trace.permitShare == null) {
+      if (recentBlend) rows += row('Middle recent share of county change', pct(trace.recentShare, 3), 'Middle of the town\u2019s shares of county households added 2020\u20132025 (State Demography Office), permits in full-report years (Census BPS) and workers living there (Census LODES).');
+      if (allocLabel) {
+        if (trace.permitShare != null) rows += row('Census BPS permit share', pct(trace.permitShare, 3), trace.permitWindow + ' permit series.');
+        rows += row('Allocation', allocLabel, 'Stored share used: ' + pct(trace.blendedShare, 3) + '.' + scaleNote);
+        // The comparison rows stay with the new bases (Codex on HA #3560, "nothing is lost"), plus the half-and-half
+        // split the count used until 29 Dec 2026.
+        const range = U().placeShareRange ? U().placeShareRange(trace.growthUnits != null ? trace.growthUnits : trace.incrementalUnits,
+          { household: trace.householdShare, permit: trace.permitShare, blended: trace.blendedShare }) : null;
+        if (range) {
+          rows += row('Resident growth on household share alone', num(range.householdOnly), 'Same county growth × ACS household share.');
+          if (range.permitOnly != null) rows += row('Resident growth on permit share alone', num(range.permitOnly), 'Same county growth × BPS permit share.');
+          const halfShare = (0.5 * trace.householdShare + 0.5 * trace.growthShare) * (trace.shareScale != null ? trace.shareScale : 1);
+          rows += row('Resident growth on half household share + half growth share', num(range.blended / trace.blendedShare * halfShare), 'The split the count used until 29 Dec 2026.');
+        }
+      } else if (trace.permitShare == null) {
         rows += row('Census BPS permit share', 'not available',
           growthBlend ? 'The place result uses half household share and half growth share.' : 'The place result uses household share.');
         if (growthBlend) rows += row('Allocation', 'Half ACS household share + half 2010\u20132024 growth share', 'Stored share used: ' + pct(trace.blendedShare, 3) + '.' + scaleNote);
