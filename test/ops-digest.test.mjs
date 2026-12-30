@@ -467,3 +467,14 @@ test('a successful hand-started run clears a scheduled alert', () => {
   assert.deepEqual(evalAlerts({ scheduledPairs: [pair], now: NOW }), []);
   assert.deepEqual(scheduledHoldKeys([pair]), []);
 });
+
+test('a push run that passes the same job fixes a scheduled per-job failure', () => {
+  const src = fs.readFileSync(path.join(root, 'scripts/ops/ops-digest.mjs'), 'utf8');
+  assert.match(src, /for \(const x of same\.slice\(0, 15\)\) \{\n\s*const outcome = outcomeForJobs/);
+  const f = run({ event: 'schedule', head_branch: 'main', name: 'CI / test:ci', created_at: '2026-12-30T10:00:00Z' });
+  f.historyKey = 'k'; f.failedJobs = ['test:ci'];
+  const pass = run({ event: 'push', conclusion: 'success', created_at: '2026-12-30T11:00:00Z' });
+  const c = classifyFailures({ failures: [f], history: new Map([['k', [pass, f]]]), openPulls: [] });
+  assert.equal(c.open.length, 0);
+  assert.equal(c.fixed, 1);
+});

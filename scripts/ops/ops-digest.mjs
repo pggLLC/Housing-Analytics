@@ -788,7 +788,10 @@ async function runSummary(gh, { siteUrl, defaultBranch, now, windowStart }) {
     const same = (r.workflow_runs || []).filter((x) => runKey(x) === runKey(run));
     if (run.failedJobs) {
       const judged = [];
-      for (const x of same.filter((y) => JOB_SPLIT_EVENTS.has(y.event)).slice(0, 10)) {
+      // Any later run on the same branch that ran this job counts (a push
+      // run of ci-checks can fix a scheduled one); runs where the job was
+      // skipped or stopped early say nothing.
+      for (const x of same.slice(0, 15)) {
         const outcome = outcomeForJobs(run.path, await runJobs(gh, x.id), run.failedJobs);
         if (outcome) judged.push({ ...x, conclusion: outcome });
       }
