@@ -21,7 +21,7 @@
   "policy-hub.html"
  ],
  "lab": {
-  "commit": "f5145e0448a9d078a7dc6f84ff70ae2f452c5e58",
+  "commit": "615b5c4f2f33e02ccd6c81fa39f88ee172ae97e8",
   "dirty": false
  },
  "files": {
@@ -77,7 +77,7 @@
   "hub/guide-extract.js": "a64f2404ac5c5809e7ac115981e3da792ae00d310798992c25c50f2608589dea",
   "hub/guide.js": "0f9447374ebc870f31a690a36cfdf09eb10f9704adf09c13d4acb6279edefc94",
   "hub/hna-dola.js": "00a10956d5334ab9d6d4580334eb98cf4c2313e183ee561b2292325850fee632",
-  "hub/hna.js": "3459cc0ab4360646d4c1d8a6dab3c6f057665cb1a9ac914380d0984674b99660",
+  "hub/hna.js": "7155da892b7b7adc48c39ad9d769ac105b6e18515acc478b4ab11ea0fbd842a0",
   "hub/home.css": "784850b3133605e29fde265ce7b1ac907d236c0bc6ac512b0cf72b2ea1f31a82",
   "hub/home.js": "8d37d39aadf2fd6fee01a3fac4fa7b0e2b51e33ef0daa9d5b687432ae7df2b46",
   "hub/homes.js": "d50352699242fbf6e0118a5e9e8582b483a947688c22b8043f74c98965371dfb",
@@ -121,7 +121,7 @@
   "hub/rent-income.css": "18df821d5b2db2727c1bd868e7193e4c01c70d3464555236d2152b659639112f",
   "hub/rent-income.js": "66c1152438f96da197f8d30713b466476849ccee4e467cb1db6d9b7de83e1222",
   "hub/report.js": "42ad68ac6b3004168d6b827d66421cc88e6cd055b02455a4572c33e7aff20918",
-  "hub/route-catalog.json": "f6e3225f7eb167c4540c0a1d5830bdf961bfb21ae7e3398c9519f5ac4080b940",
+  "hub/route-catalog.json": "e0dd73f59ce9db845d7332ae8220e0f1b2bd93fa807fbd5329306e991898a8ee",
   "hub/sale-deal.js": "026e26ee212f638b9445da523925cf0285f9aa99263fd51a1ed94d2875b11262",
   "hub/shell.css": "3e6e56988d3871d1e9401aeb7f8878fc05f2c16022e6e8aae99f3efa5be0588c",
   "hub/shell.js": "f44c1afd1b8c4a1526e1c926bf78b91fc1afa74e2ed8ad5579333816218e550e",
@@ -174,7 +174,7 @@
   "js/local-incentives-data.js": "f1ad486017680b9af8781485def973e6f3294634c0ae96542c7e0a27cebc55a5",
   "js/components/land-value-tool.js": "0eba8f5627fa56db6ef73e2d8a37e11671ce02b2bc6871323d5b806fde620cfb",
   "js/land-comps.js": "f44d06e4a206699667d7ae316db1a65dbffe75a8364b2316c5a91bab55afad4f",
-  "js/data-source-inventory.js": "4ed869e168e279a31089a0d4df966e93bdafb8fdb5cb96a6f4b5fa8e5f2dd206",
+  "js/data-source-inventory.js": "3efdd7f8dc5b04eac74ab140b17e0cf0a6defd7ecaaaacad59a7c4511c57e383",
   "js/provenance-label.js": "3ff209e63e783bef704042871c665727bcd9f49bec3e5c84a5f1a3118e589b05",
   "js/hna/hna-ownership-need.js": "93f2d39100e5201a0bc50f29794e15068e6168aab1cb86d31b6d94308a8387ef",
   "js/hna/ownership-resale.js": "cc92b329b502d004c28449772649f21d39aa673efdfb4378ca8e9c0b7e5b2f93",
