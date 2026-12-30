@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-30T06:09:32.315Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-30T08:03:04.097Z. Do not edit by hand.
 
 ---
 
@@ -72,7 +72,7 @@
 | `market-analysis.html` | Full market study | COHO Analytics | 9.5 KB |
 | `market-intelligence.html` | Colorado Deep Dive | COHO Analytics | 1.1 KB |
 | `member-sign-in.html` | Member sign in | COHO Analytics | 9.9 KB |
-| `methods.html` | Computational Methods | COHO Analytics | 79.2 KB |
+| `methods.html` | Computational Methods | COHO Analytics | 80.5 KB |
 | `og-card.html` | Share card — COHO Analytics | 2.1 KB |
 | `opportunities-hub.html` | Find a site · COHO Analytics | 12.1 KB |
 | `pipeline.html` | How Affordable Housing Gets Built in Colorado | COHO Analytics | 2.2 KB |
@@ -506,8 +506,8 @@
 | `data/hna/jurisdiction-metrics-digest/0806970.json` | 44.7 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0807025.json` | 45.7 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/08071.json` | 44.0 KB | ✅ | — |
-| `data/hna/jurisdiction-metrics-digest/0807190.json` | 45.4 KB | ✅ | — |
-| `data/hna/jurisdiction-metrics-digest/0807245.json` | 44.2 KB | ✅ | — |
+| `data/hna/jurisdiction-metrics-digest/0807190.json` | 45.3 KB | ✅ | — |
+| `data/hna/jurisdiction-metrics-digest/0807245.json` | 44.3 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/08073.json` | 43.9 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0807410.json` | 45.4 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0807420.json` | 44.3 KB | ✅ | — |
@@ -589,7 +589,7 @@
 | `data/hna/jurisdiction-metrics-digest/0815825.json` | 44.3 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0815935.json` | 44.1 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0816000.json` | 45.7 KB | ✅ | — |
-| `data/hna/jurisdiction-metrics-digest/0816110.json` | 44.0 KB | ✅ | — |
+| `data/hna/jurisdiction-metrics-digest/0816110.json` | 44.1 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0816385.json` | 45.9 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0816465.json` | 44.3 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0816495.json` | 45.6 KB | ✅ | — |
@@ -731,9 +731,9 @@
 | `data/hna/jurisdiction-metrics-digest/0839800.json` | 44.3 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0839855.json` | 45.6 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0839965.json` | 44.9 KB | ✅ | — |
-| `data/hna/jurisdiction-metrics-digest/0840185.json` | 45.7 KB | ✅ | — |
+| `data/hna/jurisdiction-metrics-digest/0840185.json` | 45.8 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0840377.json` | 44.2 KB | ✅ | — |
-| `data/hna/jurisdiction-metrics-digest/0840515.json` | 45.6 KB | ✅ | — |
+| `data/hna/jurisdiction-metrics-digest/0840515.json` | 45.5 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0840550.json` | 44.2 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0840570.json` | 45.1 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0840790.json` | 45.6 KB | ✅ | — |
@@ -1115,7 +1115,7 @@
 | `data/hna/local-studies-additions.json` | 7.1 KB | ✅ | — |
 | `data/hna/local-studies.json` | 74.8 KB | ✅ | — |
 | `data/hna/ownership-need.json` | 807.6 KB | ✅ | — |
-| `data/hna/permits.json` | 289.6 KB | ✅ | — |
+| `data/hna/permits.json` | 289.5 KB | ✅ | — |
 | `data/hna/place-chas-coverage-stats.json` | 11.7 KB | ✅ | — |
 | `data/hna/place-chas.json` | 1.28 MB | ✅ | — |
 | `data/hna/place-decade-trends.json` | 154.5 KB | ✅ | — |
@@ -1189,7 +1189,7 @@
 | `data/hna/projections/08121.json` | 5.6 KB | ✅ | — |
 | `data/hna/projections/08123.json` | 5.7 KB | ✅ | — |
 | `data/hna/projections/08125.json` | 5.6 KB | ✅ | — |
-| `data/hna/projections/places.json` | 1009.8 KB | ✅ | — |
+| `data/hna/projections/places.json` | 1.03 MB | ✅ | — |
 | `data/hna/ranking-index.json` | 3.29 MB | ✅ | — |
 | `data/hna/ranking-scenarios/balanced.json` | 48.8 KB | ✅ | — |
 | `data/hna/ranking-scenarios/commuter-pressure.json` | 48.8 KB | ✅ | — |
@@ -2480,7 +2480,7 @@
 | `test/hna-phase2-stubs-wired.test.js` | 8.0 KB |
 | `test/hna-phone-speed-f9.test.js` | 11.5 KB |
 | `test/hna-profile-fetch-batches.test.js` | 5.2 KB |
-| `test/hna-projection-integrity.test.js` | 65.9 KB |
+| `test/hna-projection-integrity.test.js` | 69.6 KB |
 | `test/hna-prop123-relationship.test.js` | 19.2 KB |
 | `test/hna-provenance-disclosure.test.js` | 4.0 KB |
 | `test/hna-qct-dda-unavailable.test.js` | 11.0 KB |
@@ -2516,7 +2516,7 @@
 | `test/housekeeping-neutral-defaults.test.js` | 6.4 KB |
 | `test/housing-events-and-brief-news.test.mjs` | 9.4 KB |
 | `test/housing-help.test.js` | 4.4 KB |
-| `test/housing-need-face-validity.test.mjs` | 27.5 KB |
+| `test/housing-need-face-validity.test.mjs` | 27.9 KB |
 | `test/housing-news-leads-with-the-newest.test.mjs` | 24.4 KB |
 | `test/housing-outcome-score-absence.test.js` | 9.4 KB |
 | `test/housing-outcome-score-site-only-label.test.js` | 2.4 KB |
@@ -2585,7 +2585,7 @@
 | `test/member-short-pages.test.mjs` | 10.2 KB |
 | `test/member-sign-in.test.mjs` | 8.9 KB |
 | `test/messaging-need-not-erased.test.js` | 10.4 KB |
-| `test/method-drift.test.mjs` | 7.4 KB |
+| `test/method-drift.test.mjs` | 7.6 KB |
 | `test/methodology-registry.test.js` | 2.7 KB |
 | `test/metric-semantics-wording.test.js` | 5.4 KB |
 | `test/metric-trust-map-metadata.test.js` | 1.7 KB |
@@ -2597,7 +2597,7 @@
 | `test/mix-check.test.mjs` | 9.8 KB |
 | `test/mobile-overflow-css-rules-present.test.js` | 5.6 KB |
 | `test/money-input.test.js` | 12.4 KB |
-| `test/mortgage-rate-one-source.test.js` | 13.7 KB |
+| `test/mortgage-rate-one-source.test.js` | 13.9 KB |
 | `test/navigation-paths.test.js` | 555 B |
 | `test/navigation-pill-label.test.js` | 2.7 KB |
 | `test/navigation-reaches-every-page.test.mjs` | 6.7 KB |
@@ -3001,7 +3001,7 @@
 | `.github/workflows/coho-election-reminders.yml` | 1.6 KB |
 | `.github/workflows/console-error-audit.yml` | 7.7 KB |
 | `.github/workflows/contrast-audit.yml` | 14.0 KB |
-| `.github/workflows/count-reality-check.yml` | 6.2 KB |
+| `.github/workflows/count-reality-check.yml` | 6.4 KB |
 | `.github/workflows/coverage-audit-nightly.yml` | 2.6 KB |
 | `.github/workflows/create-phase3-sub-issues.yml` | 21.8 KB |
 | `.github/workflows/daily-audit-system.yml` | 10.0 KB |

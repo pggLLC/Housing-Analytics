@@ -16,6 +16,11 @@ import os
 from datetime import datetime, timezone
 from collections import Counter
 from typing import Any
+import statistics
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from town_recent_signals import town_signals  # noqa: E402
 
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -27,6 +32,9 @@ PERMITS_PATH = os.path.join(HNA, "permits.json")
 CROSS_COUNTY_PATH = os.path.join(HNA, "cross-county-places.json")
 STRAIN_PATH = os.path.join(HNA, "rental-strain.json")
 OUT_PATH = os.path.join(PROJECTIONS_DIR, "places.json")
+SDO_TOWNS_PATH = os.path.join(HNA, "sdo-muni-households.json")
+SDO_COUNTIES_PATH = os.path.join(HNA, "sdo-household-check.json")
+WORKERS_PATH = os.path.join(HNA, "lehd", "place-resident-workers.json")
 
 WINDOW_YEARS = list(range(2020, 2025))
 PERMIT_WINDOW_LABEL = "2020-2024"
@@ -44,6 +52,16 @@ PERMIT_WEIGHT = 0.0
 # (La Plata, Mesa, Summit; 2010-2020 and 2020-2024). The growth share comes from data/hna/rental-strain.json
 # town_split (Census 2010 to SDO July 2024); a place without one keeps its household share.
 GROWTH_WEIGHT = 0.5
+# Recent signals (paul 29 Dec 2026, card "Both fixes", after the reality check flagged 48 of 126 towns). A fifth of the
+# share comes from where county growth landed lately: the median of the town's SDO 2020-25 household share, its BPS
+# 2016-25 permit share (full-report years) and its LODES resident-worker share (scripts/hna/town_recent_signals.py,
+# the same numbers the reality check reads), when at least two exist. Built-out towns, whose SDO 2020-25 household share
+# is at most 1% and permit share (if any) at most 1.5%, use their 2010-2024 growth share alone instead of a share that
+# their household count props up. Time-honest backtest, 50 county tests 2015-20 and 2020-24 (COHO, 29 Dec 2026):
+# 22.0% of county growth misplaced -> 21.3%, better in 33, worse in 15.
+RECENT_WEIGHT = 0.2
+BUILT_OUT_HOUSEHOLDS = 0.01
+BUILT_OUT_PERMITS = 0.015
 
 
 def read_json(path: str) -> dict[str, Any]:
@@ -176,6 +194,9 @@ def main() -> int:
     permit_years = permits.get("years") or []
     counties_permits = permits.get("counties") or {}
     places_permits = permits.get("places") or {}
+    sdo_towns = read_json(SDO_TOWNS_PATH).get("towns") or {}
+    sdo_counties = read_json(SDO_COUNTIES_PATH).get("counties") or {}
+    workers = read_json(WORKERS_PATH)
 
     geographies = registry.get("geographies") or []
     county_geoids = {g.get("geoid") for g in geographies if g.get("type") == "county"}
@@ -253,6 +274,28 @@ def main() -> int:
         if growth_share is not None and not is_cross:
             blended_share = (1 - GROWTH_WEIGHT) * blended_share + GROWTH_WEIGHT * growth_share
             share_basis = "household_growth_blend"
+        recent, recent_signals = None, {}
+        # Only where the town has a growth share (its county grew at least 100 households and 3% in 2010-2024), as in
+        # the backtest: shares of a county that barely grew mean little.
+        if growth_share is not None and not is_cross:
+            recent_signals, _, _ = town_signals(geoid, containing, sdo_towns, sdo_counties, permits, workers)
+            vals = [v for v in recent_signals.values() if v is not None]
+            if len(vals) >= 2:
+                recent = statistics.median(vals)
+                hh_recent = recent_signals.get("households_2020_25")
+                permit_recent = next((v for k, v in recent_signals.items() if k.startswith("permits_")), None)
+                # Both numbers must exist (paul, 29 Dec 2026): a missing permit count is a gap in the data, not a sign that
+                # the town stopped building, so a town without one keeps the blend.
+                built_out = (
+                    hh_recent is not None and hh_recent <= BUILT_OUT_HOUSEHOLDS
+                    and permit_recent is not None and permit_recent <= BUILT_OUT_PERMITS
+                )
+                if built_out:
+                    blended_share = growth_share
+                    share_basis = "growth_built_out"
+                else:
+                    blended_share = (1 - RECENT_WEIGHT) * blended_share + RECENT_WEIGHT * recent
+                    share_basis = "household_growth_recent"
         blended_share = min(MAX_SHARE, max(0.0, blended_share))
         # methods-spec:end place-share
 
@@ -274,6 +317,8 @@ def main() -> int:
                 "household": household_share,
                 "permit": permit_share,
                 "growth": growth_share if not is_cross else None,
+                "recent": recent,
+                "recent_signals": recent_signals,
                 "blended": blended_share,
                 "basis": share_basis,
                 "before_scaling": blended_share,
@@ -337,12 +382,20 @@ def main() -> int:
             "cross_county": bool(rec["member_counties"] and len(rec["member_counties"]) > 1),
             "years": years,
             "incremental_units_needed": scaled_incremental,
-            "replacement_cumulative": scale_series(replacement, share),
+            # Wear-out follows the town's existing homes (its household share), not where growth lands: a town that
+            # has stopped growing still loses old homes (Codex on HA #3560). Household share is not county-scaled:
+            # towns' household shares cannot pass the county's households.
+            "replacement_cumulative": scale_series(
+                replacement,
+                rec["shares"]["household"] if rec["shares"]["household"] is not None else share,
+            ),
             "incremental_tenure_adjusted": scale_series(tenure, share),
             "shares": {
                 "household": rounded(rec["shares"]["household"]),
                 "permit": rounded(rec["shares"]["permit"]),
                 "growth_2010_2024": rounded(rec["shares"].get("growth")),
+                "recent": rounded(rec["shares"].get("recent")),
+                "recent_signals": {k: rounded(v) for k, v in (rec["shares"].get("recent_signals") or {}).items()},
                 "blended": rounded(share),
                 # Which split the stored share uses, and the county scale-down (towns' shares may not pass 100% of
                 # the county); before_scaling x scale = blended. The page labels the split from basis, not by matching
@@ -354,7 +407,7 @@ def main() -> int:
             },
             "household_inputs": rec["household_inputs"],
             "too_small": (num(rec["household_inputs"].get("place_households")) or 0) < SMALL_PLACE_HOUSEHOLDS,
-            "method": "county_projection_x_household_growth_blend_v4",
+            "method": "county_projection_x_household_growth_recent_v5",
         }
 
     payload = {
@@ -365,7 +418,15 @@ def main() -> int:
                 "cross_county_places": sum(1 for rec in outputs.values() if rec["cross_county"]),
                 "counties_in_ledger": len(post_ledger),
             },
+            "replacement_rule": (
+                "replacement_cumulative = county replacement x household_share (the town's existing homes; since 2026-12-29, was x blended_share from 2026-12-28); growth series use blended_share."
+            ),
             "formula": (
+                "blended_share = 0.8 x (0.5 x household_share + 0.5 x the town's 2010-2024 share of county household growth) "
+                "+ 0.2 x the median of the town's recent signals (SDO households 2020-25, BPS permits 2016-25 full-report years, "
+                "LODES resident workers; scripts/hna/town_recent_signals.py; since 2026-12-29), when two or more exist and the town has a growth share; a built-out "
+                "town (SDO 2020-25 household share <= 1% and a recorded permit share <= 1.5%; a town with no permit share keeps the blend) uses its 2010-2024 growth share alone (basis "
+                "growth_built_out). Before 2026-12-29: "
                 "blended_share = 0.5 x household_share + 0.5 x the town's 2010-2024 share of county household growth "
                 "(data/hna/rental-strain.json town_split; since 2026-12-28, was household_share alone; household_share alone "
                 "where no growth share, incl. cross-county places and CDPs); permit_share kept for reference (PERMIT_WEIGHT 0 since 2026-12-24, was 0.5); "

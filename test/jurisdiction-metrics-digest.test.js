@@ -845,4 +845,33 @@ test('activeVacancyEvidence: zero and weak counts are low confidence with margin
   assert.strictEqual(o.n, null, 'a record with no margin gives no evidence');
 });
 
+// HUD's shortfall at or below 30% AMI (paul, 30 Dec 2026, "fix the brief gaps"): every digest carries HUD CHAS
+// affordable-and-available homes short, its renter count and COHO's rounded range, read from the CHAS file itself.
+// The agreement is with data/hna/chas_affordable_available.json, not a copied number.
+test('digest HUD homes short at 30% AMI equals the CHAS affordable-and-available file', () => {
+  const chas = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/hna/chas_affordable_available.json'), 'utf8'));
+  const r10 = (v) => Math.round(v / 10) * 10;
+  let checked = 0;
+  for (const file of fs.readdirSync(DIGEST_DIR).filter((n) => n.endsWith('.json'))) {
+    const d = JSON.parse(fs.readFileSync(path.join(DIGEST_DIR, file), 'utf8'));
+    const set = d.geography.type === 'county' ? chas.counties : chas.places;
+    const t = set[d.geography.geoid] && set[d.geography.geoid].tiers && set[d.geography.geoid].tiers['30'];
+    const m = d.metrics;
+    for (const k of ['hud_homes_short_lte30', 'hud_homes_short_lte30_low', 'hud_homes_short_lte30_high', 'hud_renter_households_lte30']) {
+      assert.ok(m[k], `${file}: no ${k}`);
+    }
+    if (!t) {
+      assert.strictEqual(m.hud_homes_short_lte30.value, null, `${file}: no CHAS record, so no HUD count (null, never 0)`);
+      continue;
+    }
+    assert.strictEqual(m.hud_homes_short_lte30.value, t.homes_short, `${file}: HUD homes short`);
+    assert.strictEqual(m.hud_renter_households_lte30.value, t.renter_households, `${file}: HUD renter households`);
+    assert.strictEqual(m.hud_homes_short_lte30_low.value, Math.max(0, r10(t.homes_short - t.homes_short_moe_90)), `${file}: low end`);
+    assert.strictEqual(m.hud_homes_short_lte30_high.value, r10(t.homes_short + t.homes_short_moe_90), `${file}: high end`);
+    assert.strictEqual(m.hud_homes_short_lte30.confidence, t.renter_households < 50 ? 'low' : 'medium', `${file}: under 50 renters is low confidence`);
+    checked++;
+  }
+  assert.ok(checked >= 540, `only ${checked} digests matched a CHAS record`);
+});
+
 console.log('Done.');

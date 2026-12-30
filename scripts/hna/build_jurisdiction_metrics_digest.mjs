@@ -1119,6 +1119,53 @@ function estimate2026Metrics(entry) {
   return out;
 }
 
+// HUD's own shortfall at or below 30% AMI (CHAS 2019-2023 affordable and available: renter households in the band
+// minus homes priced for them that are vacant or rented by them), with the likely range COHO works out from HUD's
+// margins. The member briefs quote it in place of the price-only gap (paul, 30 Dec 2026, "fix the brief gaps"): on
+// price alone Buena Vista and Carbondale read 0 short, while HUD counts 40 (±69) and 10 (±40), because higher earners
+// rent many of the cheap homes. The range is rounded to 10, as on the public place pages (lab site/places.js).
+// Beside the gap fields, never instead of them: the need score and rank still read housing_gap_units.
+let HUD_SHORT = null;
+const HUD_SHORT_PATH = path.join(ROOT, 'data', 'hna', 'chas_affordable_available.json');
+export const HUD_SHORT_MIN_RENTERS = 50;
+export function hudShortRecord(entry, doc) {
+  if (!doc) {
+    if (!HUD_SHORT) HUD_SHORT = fs.existsSync(HUD_SHORT_PATH) ? readJson(HUD_SHORT_PATH) : {};
+    doc = HUD_SHORT;
+  }
+  const set = entry.type === 'county' ? doc.counties : doc.places;
+  const rec = set && set[String(entry.geoid)];
+  return { tier: rec && rec.tiers && rec.tiers['30'], vintage: (doc.meta && doc.meta.vintage) || null };
+}
+export function hudShortMetrics(entry, doc) {
+  const { tier, vintage } = hudShortRecord(entry, doc);
+  const short = numberOrNull(tier && tier.homes_short);
+  const moe = numberOrNull(tier && tier.homes_short_moe_90);
+  const renters = numberOrNull(tier && tier.renter_households);
+  const r10 = (v) => Math.round(v / 10) * 10;
+  const values = {
+    hud_homes_short_lte30: short,
+    hud_homes_short_lte30_low: short != null && moe != null ? Math.max(0, r10(short - moe)) : null,
+    hud_homes_short_lte30_high: short != null && moe != null ? r10(short + moe) : null,
+    hud_renter_households_lte30: renters,
+  };
+  const thin = renters != null && renters < HUD_SHORT_MIN_RENTERS;
+  const out = {};
+  for (const [metric, value] of Object.entries(values)) {
+    out[metric] = {
+      value,
+      geography_level: entry.type === 'county' ? 'county' : 'place',
+      confidence: value == null ? 'missing' : (thin ? 'low' : 'medium'),
+      source_id: 'hud-chas-affordable-available',
+      as_of: vintage ? `HUD CHAS ${vintage}` : 'HUD CHAS',
+      measure_type: metric === 'hud_renter_households_lte30' || metric === 'hud_homes_short_lte30' ? 'level' : 'estimate',
+      range: /_(low|high)$/.test(metric) ? 'approximate 90% range (COHO, from HUD margins; rounded to 10)' : null,
+      min_renters: HUD_SHORT_MIN_RENTERS,
+    };
+  }
+  return out;
+}
+
 // Homes vacant and for rent or sale (ACS B25004 for rent + for sale only) are small counts with wide margins in a
 // town: 238 of 546 places publish 0, which ACS gives as "0 ± 19" (Salida), so a 0% here means the survey counted
 // none, not that there are none (QA, paul's "send all fixes", 3 Dec 2026). Where the margin is as wide as the count,
@@ -1223,6 +1270,7 @@ function buildDigest(entry, rankingMeta, economicLayer, ownershipRecords, chasSo
     measure_type: 'derived',
   };
   Object.assign(metrics, estimate2026Metrics(entry));
+  Object.assign(metrics, hudShortMetrics(entry));
   return {
     schema: 'jurisdiction-metrics-digest/v1',
     generated_from: {

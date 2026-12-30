@@ -269,7 +269,13 @@ test('the only places excused for a "use with caution" income are the named ones
   // 29 Dec 2026 (HA #3552, AMI gap on HUD CHAS): Red Cliff moved up to rank
   // 270, inside the top half, so the rule no longer reaches it; Placerville
   // moved down to rank 302 and is excused on the same ground.
-  const EXCUSED = { '0859885': 'Placerville: income $105,972 ± $89,947 (CV 52%), 333 people' };
+  // 30 Dec 2026 (HA #3560, town split with recent signals): Red Cliff is a built-out town (almost no county
+  // households or permits since 2020), so its growth part falls to 0 and it drops back into the bottom half;
+  // excused again on its income, as before #3552.
+  const EXCUSED = {
+    '0859885': 'Placerville: income $105,972 ± $89,947 (CV 52%), 333 people',
+    '0863265': 'Red Cliff: income $72,125 ± $42,319 (CV 36%), 308 people',
+  };
   const excused = places.filter((p) => p.incomeTier === 'use_with_caution'
     && (p.priceToIncome || 0) >= PRICE_TO_INCOME
     && (p.workforce || 0) >= WORKFORCE_PRESSURE

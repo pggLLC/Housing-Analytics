@@ -259,7 +259,7 @@
         {
           "file": "scripts/hna/apply_chas_renter_demand.py",
           "function": "finish",
-          "sha": "edb2299911dae7b0"
+          "sha": "8de9a2ff86b043cc"
         },
         {
           "file": "scripts/hna/build_place_chas.py",
@@ -307,7 +307,7 @@
           "sha": "e16719c5d9a3048a"
         }
       ],
-      "reviewed": "2026-12-29"
+      "reviewed": "2026-12-30"
     },
     {
       "section": "m-footprint",
@@ -382,15 +382,15 @@
         {
           "file": "hub/home.js",
           "function": "homeFigures",
-          "sha": "fb6f461c393a8db0"
+          "sha": "fd8d5c5cce738251"
         },
         {
           "file": "scripts/hna/build_place_projections.py",
           "region": "place-share",
-          "sha": "49c65c30394d9463"
+          "sha": "12addbbdb4730c66"
         }
       ],
-      "reviewed": "2026-12-29"
+      "reviewed": "2026-12-30"
     },
     {
       "section": "m-site-score",
