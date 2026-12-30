@@ -22,7 +22,7 @@
   }
 }(typeof globalThis !== 'undefined' ? globalThis : this, function (math, rentLimits, costBasisModule, operatingBudgetModule, lenderSchedulesModule) {
   'use strict';
-  var DEAL_AMI_BANDS = [20, 30, 40, 50, 60, 70, 80, 100, 110, 120];
+  var DEAL_AMI_BANDS = [20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140];
   var DEFAULT_MINIMUM_SET_ASIDE_ELECTION = '40-60';
   var MINIMUM_SET_ASIDE_ELECTIONS = {
     // Under 20-50 only units at 50% AMI or below are low-income units (26 U.S.C. 42(g)(1)(A), 42(i)(3)(A)).

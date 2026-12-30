@@ -39,10 +39,15 @@
 
   /* ── Parse dollar strings ───────────────────────────────────────── */
 
+  // "$12.2M", "$450K", "$900" or a number to dollars; null when absent or unreadable, never a measured $0.
   function _parseDollars(s) {
-    if (typeof s === 'number') return s;
-    if (!s) return 0;
-    return parseFloat(String(s).replace(/[$,\s]/g, '')) || 0;
+    if (typeof s === 'number') return Number.isFinite(s) ? s : null;
+    if (s == null || s === '') return null;
+    var m = /^\$?\s*(-?[\d,.]+)\s*([KM])?$/i.exec(String(s).trim());
+    if (!m) return null;
+    var n = parseFloat(m[1].replace(/,/g, ''));
+    if (!Number.isFinite(n)) return null;
+    return n * ({ K: 1e3, M: 1e6 }[(m[2] || '').toUpperCase()] || 1);
   }
 
   /* ── Render tornado chart ───────────────────────────────────────── */
@@ -60,7 +65,10 @@
     // Parse equity range into numeric values
     var eqLow  = _parseDollars(data.equityPricingRange && data.equityPricingRange.low);
     var eqHigh = _parseDollars(data.equityPricingRange && data.equityPricingRange.high);
-    var eqBase = (eqLow + eqHigh) / 2;
+    var equityUnavailableReason = eqLow === null || eqHigh === null
+      ? 'Equity sensitivity is unavailable because the starting cost did not load; no $0 range was substituted.'
+      : null;
+    var eqBase = equityUnavailableReason ? null : (eqLow + eqHigh) / 2;
     var eqNote = (data.equityPricingRange && data.equityPricingRange.note) || '';
 
     // Map demand signal to numeric (for visualization)
@@ -100,9 +108,10 @@
         {
           label: 'Equity Proceeds',
           low: eqLow, high: eqHigh, base: eqBase,
-          lowLabel: '$' + (eqLow / 1e6).toFixed(1) + 'M',
-          highLabel: '$' + (eqHigh / 1e6).toFixed(1) + 'M',
+          lowLabel: equityUnavailableReason ? '—' : '$' + (eqLow / 1e6).toFixed(1) + 'M',
+          highLabel: equityUnavailableReason ? '—' : '$' + (eqHigh / 1e6).toFixed(1) + 'M',
           note: eqNote,
+          unavailableReason: equityUnavailableReason,
           color: 'var(--accent)'
         },
         {

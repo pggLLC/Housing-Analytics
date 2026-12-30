@@ -81,6 +81,9 @@
     f.needYear = d.snap && d.snap.deficit_growth_basis && d.snap.deficit_growth_basis.projection_years ? d.snap.deficit_growth_basis.projection_years[1] : 2044;
     f.lihtcCount = Number(v.lihtc_property_count); f.lihtcPerYr = Number(v.average_lihtc_units_per_year);
     f.newPerYr = Number(v.average_lihtc_new_construction_units_per_year); f.presPerYr = measured(v.average_lihtc_preservation_units_per_year);
+    var gb = d.snap && d.snap.deficit_growth_basis;
+    // Since 29 Dec 2026 the ≤60% renter share is HUD CHAS (home-snapshot basis.le60_source); older snapshots carry none.
+    f.le60Chas = !!(gb && /^HUD CHAS/.test(String(gb.le60_source || ''))); f.le60Years = f.le60Chas ? String(gb.le60_source).replace(/^HUD CHAS /, '').replace('-', '\u2013') : '';
     f.renterGrowth = Number(v.annual_le60_renter_household_growth); f.coverage = Number(v.lihtc_new_construction_coverage_of_le60_renter_growth);
     // The share at the forecast pace, then as it would be had growth missed as two in three past statewide trend
     // forecasts did (drift review 27 Dec 2026: the card gave one figure with no range). More growth than forecast
@@ -158,10 +161,10 @@
           (fin(f.covLow) && fin(f.covHigh) ? ' If growth misses the forecast as past ones did, about ' + Math.round(f.covLow * 100) + '% to ' + Math.round(f.covHigh * 100) + '%.' : ''),
         graphic: cov ? per100Bar(f.coverage * 100, Math.round(f.coverage * 100) + '% of new low-income renter households covered by new tax-credit homes').replace('homes</span><span>per <b>100</b> households', 'covered</span><span>of each year’s <b>100</b> new renters') : '',
         how: 'New LIHTC construction (' + (cov ? num(f.newPerYr) : '—') + ' homes a year, 10-year average) covers this share of projected new ≤60% AMI renter households (' + (cov ? num(f.renterGrowth) : '—') +
-          ' a year: DOLA household growth × the share of all households that are renters at ≤60% AMI, from ACS 2020–2024), before any losses from the existing affordable stock, which no source here measures.' +
+          ' a year: DOLA household growth × the share of all households that are renters at ≤60% AMI, ' + (f.le60Chas ? 'from HUD CHAS ' + f.le60Years + ', each household at the limit for its size' : 'from ACS 2020–2024') + '), before any losses from the existing affordable stock, which no source here measures.' +
           (fin(f.covLow) && fin(f.covHigh) ? ' The range: in two of three of ' + f.growthN + ' ten-year spans launched ' + f.growthFirst + ' to ' + f.growthLast + ', Colorado grew ' + f.growthLow.toFixed(2) + ' to ' + f.growthHigh.toFixed(2) +
             ' times what a trend forecast gave (State Demography Office estimates); faster growth than forecast gives the low end. It tests trend forecasts, not the State’s own, for which no track record is published.' : '') + ' Acquisition and rehab (' + (fin(f.presPerYr) ? num(f.presPerYr) : '—') + ' a year) preserves homes; it does not add to them.',
-        src: '<a href="' + HSRC.b25118 + '">ACS 2020–2024 (B25118)</a> · <a href="' + HSRC.dola + '">State Demography Office household forecast' + (f.sdoVintage ? ', Vintage ' + esc(f.sdoVintage) : '') + ', from 2024</a> · <a href="' + HSRC.chfa + '">CHFA tax credit properties</a>' })
+        src: (f.le60Chas ? '<a href="https://www.huduser.gov/portal/datasets/cp.html">HUD CHAS ' + f.le60Years + '</a>' : '<a href="' + HSRC.b25118 + '">ACS 2020–2024 (B25118)</a>') + ' · <a href="' + HSRC.dola + '">State Demography Office household forecast' + (f.sdoVintage ? ', Vintage ' + esc(f.sdoVintage) : '') + ', from 2024</a> · <a href="' + HSRC.chfa + '">CHFA tax credit properties</a>' })
     ];
     return '<section class="home-glance" aria-labelledby="h-glance"><h2 id="h-glance">A closer look at Colorado’s numbers</h2><p class="hg-lede">Three of these are the figures at the top, with how each is counted and where it comes from. Two are new: owners who pay too much, and how far new tax-credit homes keep up with new low-income renters.</p><div class="hg-grid">' + cards.join('') + '</div>' +
       '<div class="hg-read"><p><strong>Why this matters.</strong> The shortfall is deepest for the lowest-income renters. At the forecast pace, new tax-credit homes cover only part of each year’s growth in low-income renters' +

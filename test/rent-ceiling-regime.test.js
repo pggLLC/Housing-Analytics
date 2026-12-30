@@ -14,7 +14,8 @@ const read = (p) => fs.readFileSync(p, 'utf8');
 const plain = (v) => JSON.parse(JSON.stringify(v));
 const settle = () => new Promise((r) => setImmediate(r));
 const bedrooms = [['studio', 'efficiency', '0br'], ['1br', '1BR', '1br'], ['2br', '2BR', '2br'], ['3br', '3BR', '3br'], ['4br', '4BR', '4br']];
-const tiers = [20, 30, 40, 50, 60, 70, 80, 100, 110, 120];
+// 130% and 140% rows show only in rural resort counties; counties[0] (Denver) is not one.
+const tiers = [20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120];
 const counties = ['08031', '08077', chfa.counties.find((c) => c.hera_special).fips];
 const formulaMethod = 'Formula ceiling for a non-CHFA AMI-restricted rental — not a published program limit';
 const money = (n) => '$' + Math.round(n).toLocaleString('en-US');

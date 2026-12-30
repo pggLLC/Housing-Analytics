@@ -121,10 +121,13 @@ test('no headline claims more than the digest does', () => {
 });
 
 test('an insufficient conclusion names what is missing and asserts nothing', () => {
-  // Aetna Estates: cost burden reported as 0% on 201 households, median home
-  // value $52,038 carried over from the county. A page that printed those as
-  // this CDP's answer would be the exact failure step 7 exists to prevent.
-  const contract = Contract.build({ digest: digest('0800620'), project: null, generatedAt: 'x' });
+  // Coal Creek CDP: cost burden reported as 0% on a low-confidence sample and
+  // 15 renter households at or under 30% AMI, under the 50-household minimum
+  // for a gap rate. A page that printed those as this CDP's answer would be the
+  // exact failure step 7 exists to prevent. (Aetna Estates was the case until
+  // 29 Dec 2026: on HUD CHAS it has 55 such households and a gap rate, so its
+  // need conclusion is provisional now, HA #3552.)
+  const contract = Contract.build({ digest: digest('0815302'), project: null, generatedAt: 'x' });
   const need = contract.conclusions.find((c) => c.id === 'need');
   assert.strictEqual(need.state, Contract.INSUFFICIENT);
   assert.strictEqual(need.verdict, null, 'an insufficient conclusion still asserted a verdict');

@@ -224,6 +224,17 @@
       "published": "2026-12-10"
     },
     {
+      "id": "site-guide",
+      "section": "reference",
+      "type": "Guide",
+      "title": "How to use this site",
+      "url": "site-guide.html",
+      "summary": "How to find your way around COHO Analytics: the four menus, the five steps from a town to a deal for tax credit, middle-income and for-sale homes, and eight short how-tos, from testing a tax credit deal to finding rent help. Walked on the live site 29 December 2026.",
+      "sources": ["COHO Analytics", "2-1-1 Colorado"],
+      "maintenance": "dated",
+      "published": "2026-12-29"
+    },
+    {
       "id": "colorado-deep-dive",
       "section": "data",
       "type": "Data exploration",

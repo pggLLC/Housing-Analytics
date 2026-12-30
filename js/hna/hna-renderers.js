@@ -8568,13 +8568,16 @@
       const totalGap    = gapCum[100]    != null ? gapCum[100]    : lastNonNull(gapCum);
       const totalDemand = demandCum[100] != null ? demandCum[100] : lastNonNull(demandCum);
       if (usingAcs && totalGap != null && totalDemand != null) {
+        // On a HUD CHAS record the counts at 30% to 80% are CHAS; only the 80% to 100% step is ACS (Codex on #3552).
+        const netMeta = ((acsIsPlace ? placeAmiData : acsAmiData) || {}).meta || {};
+        const netOnChas = ((acsRecord && acsRecord.demand_source) || netMeta.demand_source) === 'chas_renter_by_hamfi';
         const parts = BANDS.filter(b => gapTier[b] != null && gapTier[b] > 0)
           .map(b => 'up to ' + b + '% AMI +' + fmt(gapTier[b]));
         netLineEl.innerHTML =
-          '<strong>Band-by-band Census estimate:</strong> ~' + fmt(totalGap) +
+          '<strong>Band-by-band ' + (netOnChas ? 'HUD CHAS estimate' : 'Census estimate') + ':</strong> ~' + fmt(totalGap) +
           ' of these ' + fmt(totalDemand) + ' renter households at up to 100% AMI are in bands with fewer rentals priced for them than households' +
           (parts.length ? ' <span style="color:var(--muted)">(' + parts.join(', ') + ')</span>' : '') +
-          '. <span style="color:var(--muted)">It adds only the bands that are short, and counts every rental at a band&rsquo;s rent as available, so it does not match HUD&rsquo;s count above. Quote HUD&rsquo;s count; use this to see which bands are tightest. Supply from ACS B25063 gross rent; treat as directional.</span>';
+          '. <span style="color:var(--muted)">It adds only the bands that are short, and counts every rental at a band&rsquo;s rent as available, so it does not match HUD&rsquo;s count above. Quote HUD&rsquo;s count; use this to see which bands are tightest. ' + (netOnChas ? 'Households and supply from HUD CHAS ' + escHtml(String(netMeta.chas_vintage || '2019-2023').replace('-', '\u2013')) + ' rent groups at 30% to 80% AMI; the 80% to 100% step from ACS B25118 and B25063' : 'Supply from ACS B25063 gross rent') + '; treat as directional.</span>';
         explainGapFigure(netLineEl, 'rental-shortfall-summary', { displayedValue: totalGap,
           rows: gapExplanationRows, sourceContext: explanationSource });
       } else if (usingChasFallback) {
@@ -8722,11 +8725,18 @@
         const ilLabel = ilMeta.hud_income_limits_year
           ? 'HUD ' + ilMeta.hud_income_limits_year + ' income limits'
           : 'HUD income limits (year unavailable)';
-        confEl.textContent = acsIsPlace ? 'ACS-derived (place)'
+        // Since 29 Dec 2026 tiers 30-80 come from HUD CHAS on both sides
+        // (scripts/hna/apply_chas_renter_demand.py); 100 adds the ACS step from 80.
+        // The record's own source first: one record can fall back to ACS in a CHAS file (Codex on #3552).
+        const gapIsChas = ((acsRecord && acsRecord.demand_source) || ilMeta.demand_source) === 'chas_renter_by_hamfi';
+        confEl.textContent = acsIsPlace ? (gapIsChas ? 'HUD CHAS (place)' : 'ACS-derived (place)')
                             : placeFellBackToCounty ? 'County (no place data)'
-                            : 'ACS-derived';
+                            : (gapIsChas ? 'HUD CHAS' : 'ACS-derived');
         confEl.className   = 'data-reliability-badge ' + (placeFellBackToCounty ? 'drb--warn' : 'drb--ok');
-        confEl.title       = (acsIsPlace
+        confEl.title       = (gapIsChas
+            ? (placeFellBackToCounty ? 'No place-level AMI-gap data for this jurisdiction — showing its CONTAINING COUNTY’s shortfall as a fallback. Place totals will be smaller. ' : '') +
+              'Renter households and rental homes by income from HUD CHAS ' + (ilMeta.chas_vintage || '2019–2023') + ', each household matched to the limit for its own size. 40, 60 and 70% split CHAS groups by the ACS shape; 100% uses Census ACS against ' + ilLabel + '. '
+            : acsIsPlace
             ? 'Place-level rental shortfall for the selected jurisdiction (Census ACS B25118 renter households + B25063 gross rent at place geography vs ' + ilLabel + '). '
             : placeFellBackToCounty
             ? 'No place-level AMI-gap data for this jurisdiction — showing its CONTAINING COUNTY’s shortfall as a fallback. Place totals will be smaller. '
@@ -8792,7 +8802,9 @@
         // M3 — the income-limit year comes from the file the figures came from.
         const ilMetaNote = ((acsIsPlace ? placeAmiData : acsAmiData) || {}).meta || {};
         const ilYearNote = ilMetaNote.hud_income_limits_year ? 'HUD FY' + ilMetaNote.hud_income_limits_year + ' income limits' : 'HUD income limits';
-        const sourceNote = usingAcs
+        const sourceNote = usingAcs && ((acsRecord && acsRecord.demand_source) || ilMetaNote.demand_source) === 'chas_renter_by_hamfi'
+          ? 'HUD CHAS ' + (ilMetaNote.chas_vintage || '2019–2023') + ' renter households and rental homes by income (100% AMI from ACS, ' + ilYearNote + ') · per-tier cohorts'
+          : usingAcs
           ? 'ACS-derived (B25118 renter households by income and B25063 gross rent, compared with ' + ilYearNote + ') · per-tier cohorts'
           : usingChasFallback
             ? 'HUD CHAS · only 30/50/80/100% tiers have data (40/60/70 blank)'
@@ -8868,6 +8880,8 @@
       const acsYear = meta.acs_year ? Number(meta.acs_year) : null;
       const file = acsIsPlace ? 'data/co_ami_gap_by_place.json' : 'data/co_ami_gap_by_county.json';
       srcEl.innerHTML = 'Source: ' +
+        (((acsRecord && acsRecord.demand_source) || meta.demand_source) === 'chas_renter_by_hamfi'
+          ? link('https://www.huduser.gov/portal/datasets/cp.html', 'HUD CHAS ' + (meta.chas_vintage || '2019–2023')) + ' at 30–80% AMI; 100% from ' : '') +
         link('https://data.census.gov/table/ACSDT5Y' + (acsYear || '') + '.B25118', 'Census ACS ' + (acsYear ? (acsYear - 4) + '–' + acsYear + ' ' : '') + '5-year (B25118, B25063)') +
         ' scored against ' + link('https://www.huduser.gov/portal/datasets/il.html', 'HUD FY' + (meta.hud_income_limits_year || '') + ' income limits') +
         ' · ' + link(file, 'site file') + (meta.generated_at ? ', built ' + String(meta.generated_at).slice(0, 10) : ', date unconfirmed');

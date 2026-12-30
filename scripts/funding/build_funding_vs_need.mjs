@@ -35,6 +35,7 @@ const INPUTS = {
   permits: path.join(ROOT, 'data', 'hna', 'permits.json'),
   limits: path.join(ROOT, 'data', 'chfa-income-rent-limits-2026.json'),
   feed: path.join(ROOT, 'data', 'chfa-lihtc.json'),
+  chas: path.join(ROOT, 'data', 'hna', 'chas_affordable_available.json'),
 };
 const OUTPUT = path.join(ROOT, 'data', 'derived', 'funding-vs-need.json');
 
@@ -240,7 +241,7 @@ export function matchBondDeals(feedProps, awards, { firstYear, lastYear }) {
 // returned by sponsor."). No home was built, so it is not counted.
 export const RETURNED = /did not proceed|award returned/i;
 
-export function build({ ledger, documents, ranking, permits, limits, feed }) {
+export function build({ ledger, documents, ranking, permits, limits, feed, chas }) {
   const awards = ledger.awards.filter((a) => !RETURNED.test(a.detail || ''));
   const years = awards.map((a) => a.year).filter(Number.isInteger);
   const firstYear = Math.min(...years);
@@ -270,7 +271,14 @@ export function build({ ledger, documents, ranking, permits, limits, feed }) {
     const p123 = mine.filter(isProp123);
     const sum = (list, f) => list.reduce((s, a) => s + (f(a) ?? 0), 0);
 
-    const gap30 = num(m.housing_gap_units);
+    // Need is HUD's own shortfall: renters at or below 30% HAMFI minus homes
+    // both affordable to them and vacant or rented by them (CHAS affordable and
+    // available, homes_short). The price-only count the ranking index carries
+    // counts homes rented by higher earners as supply, so it reads 0 in counties
+    // HUD finds short (paul card, 29 Dec 2026: "Use HUD's shortfall count").
+    const aa30 = chas?.counties?.[fips]?.tiers?.['30'] || null;
+    const gap30 = num(aa30?.homes_short);
+    const gapPriced = num(m.housing_gap_units);
     const population = num(m.population);
     const roundUnits = sum(credit.filter((a) => a.program.startsWith('LIHTC')), units);
     const bondDeals = bondByFips[fips] || [];
@@ -314,6 +322,8 @@ export function build({ ledger, documents, ranking, permits, limits, feed }) {
       population,
       need: {
         gap_units_30ami: gap30,
+        gap_units_30ami_moe_90: num(aa30?.homes_short_moe_90),
+        gap_units_30ami_price_only: gapPriced,
         gap_units_50ami: num(m.ami_gap_50pct),
         overall_need_score: num(m.overall_need_score),
         pct_renter_severe_burdened: num(m.pct_renter_severe_burdened),
@@ -354,10 +364,10 @@ export function build({ ledger, documents, ranking, permits, limits, feed }) {
     const f = row.funding;
     if (gap30 === null) {
       f.lihtc_units_per_100_gap = null;
-      f.lihtc_units_per_100_gap_unavailable_reason = 'no ≤30% AMI gap measured for this county';
+      f.lihtc_units_per_100_gap_unavailable_reason = 'no HUD CHAS shortfall count for this county';
     } else if (gap30 === 0) {
       f.lihtc_units_per_100_gap = null;
-      f.lihtc_units_per_100_gap_unavailable_reason = 'the measured ≤30% AMI gap is zero';
+      f.lihtc_units_per_100_gap_unavailable_reason = 'HUD counts no homes short at or below 30% AMI here';
     } else {
       f.lihtc_units_per_100_gap = round((creditUnits / gap30) * 100);
     }
@@ -425,7 +435,8 @@ export function build({ ledger, documents, ranking, permits, limits, feed }) {
       generator: 'scripts/funding/build_funding_vs_need.mjs',
       window: { first_year: firstYear, last_year: lastYear },
       inputs: Object.values(INPUTS).map((p) => path.relative(ROOT, p)),
-      need_measure: 'housing_gap_units from the ranking index: renter households at or below 30% AMI minus rental homes priced affordable to them (ACS 5-year B25118 and B25063, with HUD income limits; data/co_ami_gap_by_county.json). Priced-affordable, not HUD CHAS affordable-and-available.',
+      need_source: 'chas_affordable_available',
+      need_measure: `Homes short at or below 30% AMI: HUD CHAS ${chas?.meta?.vintage || '2019-2023'} affordable and available count (homes_short, data/hna/chas_affordable_available.json). Renter households at or below 30% of HUD area median family income minus rental homes that are affordable to them and vacant or rented by a household at or below that income, floored at 0. A home rented by a higher earner is not counted as available. Small counties carry wide margins (gap_units_30ami_moe_90). The price-only count (gap_units_30ami_price_only, from the ranking index) is kept for reference.`,
       coverage_measure: 'LIHTC units awarded in the window per 100 households in the ≤30% AMI gap. Units are round award units (restricted units where the report prints them, else total units) plus the low-income units of 4% bond deals on CHFA\'s property list that no round award accounts for. LIHTC mostly serves 60% AMI, so this is a scale comparison, not a claim that each unit closes a ≤30% gap.',
       bond_deal_method: `CHFA's round award reports leave out most 4% credits paired with private activity bonds, which CHFA awards outside the rounds. Every 4% property on CHFA's tax credit property list (data/chfa-lihtc.json) with an award year from ${firstYear} to ${lastYear} is matched to the round award ledger: same county, award within two years, and alike names (or partly alike names with the same number of homes, or one building of a larger award, or the same homes and year when a deal was renamed). The ${bond.added.length} properties no round award accounts for add their low-income units (LI_UNITS) to their county. Matching errs toward a match, so a doubtful pair is not counted twice. From 2021 CHFA also prints bond-only deals in its federal 4% award report, which the ledger reads, so most added deals are from 2016 to 2022. The property list runs through ${feedLastYear}.`,
       bond_feed_last_year: Number.isFinite(feedLastYear) ? feedLastYear : null,

@@ -11,7 +11,8 @@ const ROOT = path.resolve(__dirname, '..');
 const PAGE = fs.readFileSync(path.join(ROOT, 'colorado-deep-dive.html'), 'utf8');
 const MODULE = fs.readFileSync(path.join(ROOT, 'js/co-ami-gap.js'), 'utf8');
 const PAYLOAD = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/co_ami_gap_by_county.json'), 'utf8'));
-const CAVEAT = 'Renter-occupied units with gross rent at or below the affordability threshold (30% of income) for each AMI band (ACS B25063). Not necessarily vacant or available.';
+// Since 29 Dec 2026 tiers 30-80 are HUD CHAS homes rented or vacant for rent (scripts/hna/apply_chas_renter_demand.py).
+const CAVEAT = 'Rental homes, rented or vacant for rent, with gross rent at or below 30% of income at each AMI band (HUD CHAS 2019–2023; the step from 80% to 100% uses ACS B25063). Not necessarily available: a higher-income household may live there.';
 
 class ChartStub {
   constructor(element, config) {

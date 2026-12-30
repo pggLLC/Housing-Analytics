@@ -211,6 +211,7 @@ test:survey-rent-basis
 test:acs-rent-by-bedrooms
 test:flood-zones-coverage
 test:pma-chfa-qualified-renters
+test:pma-mihtc-qualified-renters
 test:pma-suppressed-acs-not-zero
 test:pma-map-integrity
 test:osm-buildings-not-zoning
@@ -518,6 +519,7 @@ test:incommuter-where-they-live
 test:housing-need-face-validity
 test:deal-calc-absence
 test:deal-tornado-gap-credit
+test:tornado-sensitivity-equity
 test:deal-p123-gap-limits
 test:deal-calc-permit-cost-context
 test:ranking-augmentation
@@ -565,6 +567,7 @@ test:hna-assumption-defaults
 test:lihtc-award-year
 test:housing-outcome-score-absence
 test:ami-gap-sign-convention
+test:ami-gap-chas-tiers
 test:ami-gap-contract
 test:region-membership
 test:finder-and-narrative-agree

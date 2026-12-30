@@ -83,6 +83,27 @@
       "methods_text_approved_on": "2026-12-29 (paul card, 'Approve as written')"
     },
     {
+      "id": "ami-gap-acs-four-person-limit",
+      "what": "Counting renter households and priced rental homes at or below each AMI band from ACS 2020-2024 (B25118, B25063) against HUD's FY2026 four-person income limit for every household.",
+      "status": "retired",
+      "retired": "2026-12-29",
+      "pr": "HA #3552",
+      "why": "Statistical test 29 Dec 2026 against HUD CHAS 2019-2023, HUD's own tabulation of the same survey that matches each household to the limit for its size: the four-person count found more renter households at or below 30% AMI in 58 of 64 counties (median 1.42 times; 1.30 at 50%, 1.23 at 80%). Moving only the households to CHAS would have read as a surplus where HUD's affordable-and-available count is short (Pitkin at or below 30%: 169 to spare against 330 short), so both sides moved.",
+      "analysis": "scripts/hna/apply_chas_renter_demand.py; drift review 27 Dec 2026 and why-doc 29 Dec 2026 item 5 (project records).",
+      "replaced_by": "Tiers 30 to 80: HUD CHAS 2019-2023 renter households and rental homes (rented or vacant for rent) by HAMFI, both sides; 40, 60 and 70 split CHAS groups by the geography's ACS shape; homes not split by rent count as housing someone at every tier. Tier 100 stays on ACS. The ACS counts stay as households_le_ami_pct_acs and units_priced_affordable_le_ami_pct_acs.",
+      "might_return_if": "A CHAS release lags the ACS by more than two vintages, or a recheck on a new CHAS release finds the four-person ACS count within 10% of CHAS in most counties.",
+      "rerun": "python3 scripts/hna/apply_chas_renter_demand.py after scripts/hna/build_place_ami_gap.py (build-hna-data.yml Phase 6.5).",
+      "recheck_on": [
+        "next HUD CHAS release (2020-2024)",
+        "ACS 2021-2025 5-year (21 Jan 2027)"
+      ],
+      "next_recheck": "2027-12-29",
+      "methods_anchor": "#m-retired-ami-gap-acs-four-person-2026-12",
+      "methods_text_approved": true,
+      "rechecks": [],
+      "methods_text_approved_on": "2026-12-29 (paul card, 'Approve as written')"
+    },
+    {
       "id": "ownership-flat-property-tax",
       "what": "A flat 0.65% property tax rate of home value for every Colorado county in the ownership affordability engine (js/hna/ownership-finance.js, hna-utils, hna-ownership-need, the model registry, the digest builder).",
       "why": "Drift review 27 Dec 2026: against ACS 2020-2024 median real estate taxes paid over median value (B25103/B25077), 0.65% was above all 64 counties; state 0.482%, middle county 0.386%.",
@@ -122,6 +143,27 @@
       "methods_text_approved": true,
       "rechecks": [],
       "methods_text_approved_on": "2026-12-29"
+    },
+    {
+      "id": "concept-screen-hard-cost",
+      "what": "The concept screen's cost a home (js/lihtc-deal-predictor.js): a $275,000 hard cost (seniors $260,000, mixed-use $310,000, supportive $295,000; data/policy/lihtc-assumptions.json hardCostPerUnit, a March 2026 screening figure) plus 22% soft cost and the developer fee, times a county factor (0.75 plains to 1.35 Pitkin, _HARD_COST_MULTIPLIERS_BY_FIPS).",
+      "why": "No published source for the cost or the county factors (drift review 27 Dec 2026). On the 32 applications js/deal-start-cost.js reads (2025-26), the rule ran about 23% low (median miss 23.4%, lean -23.0%).",
+      "analysis": "Leave-one-out on js/deal-start-cost.js COST_DEALS: start median miss 10.7%, lean 0.0%. Mountain test on 10 applications 2022-26 in the old factor counties (quick-cost combined.json, 29 Dec 2026): no factor 13.4%, 3% factor 14.2-15.6%, old factors 20.0%. test/lihtc-deal-predictor-backtest.test.js reruns the first.",
+      "replaced_by": "The Deal Calculator's starting cost a home (js/deal-start-cost.js, Methods #m-quick-cost), with no county factor.",
+      "might_return_if": "A county or mountain factor returns only if a larger set (older CHFA narratives, Census permit values) shows one that predicts left-out applications clearly better than none.",
+      "recheck_on": [
+        "new CHFA application narratives",
+        "Census building permits annual release"
+      ],
+      "methods_anchor": "#m-retired-concept-cost-2026-12",
+      "status": "retired",
+      "retired": "2026-12-29",
+      "pr": "HA #3568; member Methods coho-backend #337",
+      "rerun": "node test/lihtc-deal-predictor-backtest.test.js; mountain factor: leave-one-out of a mountain ratio over applications in the old factor counties.",
+      "next_recheck": "2027-12-29",
+      "methods_text_approved": true,
+      "rechecks": [],
+      "methods_text_approved_on": "2026-12-29 (paul card, 'Approve as written')"
     }
   ]
 }

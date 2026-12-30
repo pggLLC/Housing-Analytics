@@ -409,24 +409,41 @@ class TestRankingScoreNormalization:
         assert not bad, 'B1 factor score missing or outside [0, 100]:\n' + '\n'.join(bad[:10])
 
     def test_gap_rate_uses_low_income_household_denominator(self, entries):
-        # Golden values for Silt under methodology v2 (renter-household
-        # demand, ACS 2024 5-year) using the FY2026 county Income Limits
-        # thresholds regenerated in PR #1616. The invariant under test is
-        # that the rate divides the gap by the low-income-household count,
-        # not the specific vintage numbers; recompute all three from the
-        # committed data if a data refresh moves them.
+        # Golden values for Silt since the AMI gap moved to HUD CHAS
+        # (renters by HAMFI on both sides, CHAS 2019-2023, HA #3552). Under
+        # the ACS renter basis Silt was 67 renter households at or under
+        # 30% AMI and a 44-home gap (65.7%). On CHAS it is 15 households and
+        # an 11-home gap, which is under the 50-household minimum, so the
+        # rate is left blank rather than computed on a tiny count. Recompute
+        # these from the committed data if a data refresh moves them.
         silt = next((e for e in entries if e.get('geoid') == '0870195'), None)
         assert silt is not None, 'Silt missing from ranking-index'
         metrics = silt['metrics']
 
-        assert metrics['low_income_households_lte30'] == 67
-        assert metrics['housing_gap_units'] == 44
-        assert metrics['housing_gap_rate_lte30'] == pytest.approx(65.7, abs=0.1)
-        # The actual invariant: rate = gap / low-income HH, in percent.
-        assert metrics['housing_gap_rate_lte30'] == pytest.approx(
-            100.0 * metrics['housing_gap_units'] / metrics['low_income_households_lte30'],
-            abs=0.1,
-        )
+        assert metrics['low_income_households_lte30'] == 15
+        assert metrics['housing_gap_units'] == 11
+        assert metrics['housing_gap_rate_lte30'] is None
+
+        # The actual invariant, on every place with a rate: rate = gap /
+        # low-income households, in percent, and only when the count meets
+        # the minimum; a blank rate only when it does not.
+        rated = 0
+        bad = []
+        for entry in entries:
+            m = entry.get('metrics', {})
+            rate = m.get('housing_gap_rate_lte30')
+            denom = m.get('low_income_households_lte30') or 0
+            if rate is None:
+                if denom >= 50:
+                    bad.append(f"{entry['geoid']} blank rate with {denom} households")
+                continue
+            rated += 1
+            if denom < 50:
+                bad.append(f"{entry['geoid']} rate on only {denom} households")
+            elif abs(rate - 100.0 * m['housing_gap_units'] / denom) > 0.1:
+                bad.append(f"{entry['geoid']} rate {rate} != gap/households")
+        assert not bad, '\n'.join(bad[:10])
+        assert rated > 100, f'only {rated} places carry a gap rate'
 
     def test_confidence_multiplier_reflects_imputed_inputs(self, entries):
         bad = []
