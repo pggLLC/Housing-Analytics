@@ -2700,30 +2700,30 @@
                Default 2BR for every tier (matches the old single-rent
                behavior). For mixed deals (typical: 30% at 1BR, 60% at
                2BR, 80% at 3BR), change the dropdown per tier. -->
-          <p id="dc-ami-rows-key" style="font-size:var(--tiny);color:var(--muted);margin:0 0 .4rem;">Middle-income rows carry Colorado's middle-income credit (MIHTC) and Prop 123; they are not LIHTC-credit-eligible, so they earn no federal credit. To count 70% and 80% homes as federal tax credit homes, choose the Average Income Test in the federal minimum set-aside election.</p>
+          <p id="dc-ami-rows-key" style="font-size:var(--tiny);color:var(--muted);margin:0 0 .4rem;">Middle-income rows carry Colorado's middle-income credit (MIHTC) and Prop 123; they are not LIHTC-credit-eligible, so they earn no federal credit. To count 70% and 80% homes as federal tax credit homes, choose the Average Income Test in the federal minimum set-aside election. Each row starts with 2BR homes as an assumption, and the counts are a worked example: change them for your deal.</p>
           <div id="dc-rr-assume-wrap" hidden style="font-size:var(--tiny);margin:0 0 .4rem;">
             <label style="display:inline-flex;gap:.4rem;align-items:flex-start;min-height:44px;"><input id="dc-rural-resort-assume" type="checkbox" aria-describedby="dc-rr-assume-help"><span>Treat this county as rural resort (your assumption)</span></label>
             <span id="dc-rr-assume-help" style="display:block;color:var(--muted);">Opens the 130% and 140% AMI rows with estimated limits. Only the state Division of Housing classifies a county (<a href="https://cdola.colorado.gov/colorado-community-classification" target="_blank" rel="noopener">see the list</a>); the middle-income credit follows that list, not this box.</span>
           </div>
           <p id="dc-rr-note" hidden style="font-size:var(--tiny);color:var(--muted);margin:0 0 .4rem;"></p>
-          <div style="display:grid;grid-template-columns:minmax(0,1fr) 70px 100px;gap:0.25rem 0.5rem;font-size:var(--tiny);color:var(--muted);margin-bottom:.2rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;">
-            <span>AMI tier</span><span style="text-align:center;">Units</span><span>Bedrooms</span>
+          <div class="dc-ami-head" style="display:grid;gap:0.25rem 0.5rem;font-size:var(--tiny);color:var(--muted);margin-bottom:.2rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;">
+            <span>AMI tier</span><span style="text-align:center;">Units</span><span>Bedrooms</span><span aria-hidden="true"></span>
           </div>
-          <div id="dc-ami-rows" style="display:grid;grid-template-columns:minmax(0,1fr) 70px 100px;gap:0.4rem 0.5rem;align-items:center;">
+          <div id="dc-ami-rows" class="dc-ami-grid" style="display:grid;gap:0.25rem 0.5rem;align-items:center;">
             ${DEAL_AMI_BANDS.map(pct => {
               var lihtcEligible = isLihtcCreditEligiblePct(pct, DEFAULT_MINIMUM_SET_ASIDE_ELECTION);
               var defaultUnits = pct === 20 ? 0 : (lihtcEligible ? 15 : 0);
               var tierLabel = amiBandLabelHtml(pct, DEFAULT_MINIMUM_SET_ASIDE_ELECTION);
               var brOptions = [
                 ['studio', 'Studio'], ['1br', '1BR'],
-                ['2br', '2BR (default)'], ['3br', '3BR'], ['4br', '4BR']
+                ['2br', '2BR'], ['3br', '3BR'], ['4br', '4BR']
               ].map(function (b) {
                 var sel = b[0] === '2br' ? ' selected' : '';
                 return '<option value="' + b[0] + '"' + sel + '>' + b[1] + '</option>';
               }).join('');
               var resortOnly = !!RURAL_RESORT_ONLY_AMI_BANDS[pct];
-              return (resortOnly ? '<div id="dc-ami-row-' + pct + '" data-rural-resort-only style="display:none;grid-column:1 / -1;"><div style="display:grid;grid-template-columns:minmax(0,1fr) 70px 100px;gap:0.4rem 0.5rem;align-items:center;">' : '') + `
-              <label style="display:flex;flex-wrap:wrap;align-items:center;gap:0.4rem;min-height:44px;font-size:var(--small);white-space:normal;min-width:0;">
+              return (resortOnly ? '<div id="dc-ami-row-' + pct + '" data-rural-resort-only style="display:none;grid-column:1 / -1;"><div class="dc-ami-grid" style="display:grid;gap:0.25rem 0.5rem;align-items:center;">' : '') + `
+              <label class="dc-ami-tier" style="display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-start;text-align:left;gap:0.4rem;min-height:44px;font-size:var(--small);white-space:normal;min-width:0;">
                 <input id="dc-chk-${pct}" type="checkbox" ${lihtcEligible ? 'checked' : ''} style="width:16px;height:16px;">
                 <span id="dc-ami-label-${pct}">${tierLabel}</span>
               </label>
@@ -2735,7 +2735,7 @@
                 style="padding:0.35rem 0.4rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);color:var(--text);font-size:var(--small);">
                 ${brOptions}
               </select>
-              <details id="dc-mix-${pct}" class="dc-mix" style="grid-column:1 / -1;margin:0 0 .2rem;">
+              <details id="dc-mix-${pct}" class="dc-mix">
                 <summary style="cursor:pointer;min-height:44px;display:flex;flex-wrap:wrap;align-items:center;gap:0 .4rem;font-size:var(--small);color:var(--link, var(--accent));">Mix sizes<span id="dc-mix-sum-${pct}" style="color:var(--muted);font-size:var(--tiny);"></span></summary>
               <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(60px,1fr));gap:0.35rem;padding:0.2rem 0 0.35rem;">
                 ${SPLIT_BR_TYPES.map(function (br) {

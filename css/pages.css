@@ -1194,3 +1194,20 @@ mark {
 .hna-dev-context > summary { min-height: 44px; padding: .5rem .85rem; font-weight: 600; }
 .hna-dev-context > p { margin: .6rem .85rem 0; }
 .hna-dev-context > p:last-child { margin-bottom: .75rem; }
+
+/* Deal calculator income-level rows: one line a row, like the hub's unit grid (paul 30 Dec 2026: "so wide!"). */
+.dc-ami-head, .dc-ami-grid { grid-template-columns: minmax(0, 1fr) 70px 84px 6.5rem; }
+.dc-ami-grid > .dc-mix { grid-column: 4; margin: 0; border: 0; border-radius: 0; background: none; overflow: visible; }
+.dc-ami-grid > .dc-mix > summary { padding: 0; min-height: 44px; background: none; justify-content: flex-start; gap: 0 .3rem; flex-wrap: wrap; font-weight: 400; font-size: var(--small); color: var(--link, var(--accent)) !important; border: 0; }
+.dc-ami-grid > .dc-mix[open] { grid-column: 1 / -1; padding-bottom: .35rem; }
+.dc-ami-grid > .dc-mix[open] > summary { background: none; border: 0; }
+.dc-ami-grid .input-prov--illustrative, .dc-ami-grid .input-prov--assumption { display: none !important; }
+.dc-ami-grid > .dc-ami-tier { flex-wrap: nowrap; align-items: center; }
+#dc-rr-assume-help a { display: inline; min-height: 0; padding: 0; }
+@media (max-width: 600px) {
+  .dc-ami-head, .dc-ami-grid { grid-template-columns: minmax(0, 1fr) 52px 72px; gap: .2rem .35rem; }
+  .dc-ami-head > span:last-child { display: none; }
+  .dc-ami-grid > .dc-mix { grid-column: 1 / -1; }
+  .dc-ami-grid > .dc-mix > summary { min-height: 32px; justify-content: flex-end; }
+  .dc-ami-grid > .dc-mix[open] > summary { justify-content: flex-start; }
+}
