@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-30T04:43:32.603Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-30T06:09:32.315Z. Do not edit by hand.
 
 ---
 
@@ -85,7 +85,7 @@
 | `recommendation.html` | Recommendation | COHO Analytics | 15.0 KB |
 | `regional.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
 | `research-brief.html` | Research Brief | COHO Analytics | 36.4 KB |
-| `resident-services.html` | Services in affordable housing | COHO Analytics | 27.9 KB |
+| `resident-services.html` | Services in affordable housing | COHO Analytics | 28.0 KB |
 | `search.html` | Search · COHO Analytics | 8.6 KB |
 | `select-jurisdiction.html` | Select Jurisdiction | COHO Analytics | 24.6 KB |
 | `site-guide.html` | How to use this site | COHO Analytics | 22.6 KB |
@@ -2064,7 +2064,7 @@
 | `data/policy/prop123_jurisdictions.json` | 189.5 KB | ✅ | — |
 | `data/policy/resale-conventions.json` | 7.6 KB | ✅ | — |
 | `data/policy/research-orgs-housing.json` | 7.8 KB | ✅ | — |
-| `data/policy/resident-services.json` | 36.8 KB | ✅ | — |
+| `data/policy/resident-services.json` | 37.9 KB | ✅ | — |
 | `data/policy/soft-funding-status.json` | 47.1 KB | ✅ | — |
 | `data/policy/state-housing-laws.json` | 196.8 KB | ✅ | — |
 | `data/policy/stewardship-providers.json` | 1.8 KB | ✅ | — |

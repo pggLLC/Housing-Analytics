@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-30T04:44:17.353502Z",
+  "generated": "2026-12-30T06:10:17.345847Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -9964,7 +9964,7 @@
     "data/policy/resident-services.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 37683
+      "bytes": 38775
     },
     "data/policy/soft-funding-status.json": {
       "featureCount": 0,
