@@ -56,7 +56,7 @@ for (const f of files) {
     // The shared commit helpers run `git push` themselves, so a step that
     // calls one pushes too.
     const pushIdx = steps.findIndex((s) =>
-      /(^|[\s;&|(])git push\b|scripts\/(push-data-commit|commit-with-derived-chain)\.sh\b/m.test(s.run || ''));
+      /(^|[\s;&|(])git push\b|scripts\/(push-update-pr|push-data-commit|commit-with-derived-chain)\.sh\b/m.test(s.run || ''));
     if (pushIdx === -1) continue;
     pushing.push({ f, jobId, doc, job, steps, pushIdx });
   }

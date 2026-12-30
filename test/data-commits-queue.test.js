@@ -99,7 +99,8 @@ function pushesToMain(f, doc) {
   return /(^|[\s;&|(])git push\b/m.test(text)
     || /commit-with-derived-chain\.sh(?![^\n]*--no-push)/.test(text)
     || /push-inventory-sync\.sh/.test(text)
-    || /push-data-commit\.sh/.test(text);
+    || /push-data-commit\.sh/.test(text)
+    || /push-update-pr\.sh/.test(text);
 }
 
 const queued = Object.keys(docs).filter((f) => inDataCommits(docs[f]));
@@ -195,7 +196,7 @@ test('a refused push fetches, rebases and rebuilds the manifests again', () => {
   const src = fs.readFileSync(path.join(ROOT, 'scripts', 'push-data-commit.sh'), 'utf8');
   const loop = (src.match(/^for attempt in [^\n]*\n([\s\S]*?)^done$/m) || [])[1];
   assert.ok(loop, 'the push runs inside a retry loop');
-  const order = [/git fetch origin/, /git rebase /, /audit:file-manifest/, /rebuild_manifest\.py/, /if git push origin/, /git checkout HEAD~1 -- "\$\{MANIFESTS\[@\]\}"/]
+  const order = [/git fetch origin/, /git rebase /, /audit:file-manifest/, /rebuild_manifest\.py/, /if bash scripts\/push-update-pr\.sh origin/, /git checkout HEAD~1 -- "\$\{MANIFESTS\[@\]\}"/]
     .map((re) => loop.search(re));
   assert.ok(order.every((i) => i >= 0), 'fetch, rebase, both manifests, push and manifest reset are all in the loop: ' + order);
   assert.deepStrictEqual([...order].sort((a, b) => a - b), order, 'in that order');

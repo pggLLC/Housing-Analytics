@@ -36,6 +36,9 @@ concurrency:
   # group and silently cancels the others (10 dropped data runs, Aug-Oct 2026).
   queue: max
 
+env:
+  GH_TOKEN: ${{ github.token }}
+
 jobs:
   build:
     # The deploy key lives in the data-bots environment, which only main can use, so a
@@ -99,7 +102,7 @@ jobs:
             data/processed/rent_burden_crosscheck.json
 
       - name: Dispatch Pages deploy for this run's commit
-        if: steps.commit.outputs.pushed == 'true'
+        if: ${{ env.AUTOMATION_UPDATE_PR != 'true' && (steps.commit.outputs.pushed == 'true') }}
         # A workflow-token push does not trigger deploy.yml (#1875).
         uses: ./.github/actions/dispatch-pages-deploy
 

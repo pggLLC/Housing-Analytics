@@ -29,6 +29,7 @@ const PUSH_SCRIPT = path.join('scripts', 'audit', 'push-inventory-sync.sh');
 const DOCS_SYNC_WORKFLOW = path.join('.github', 'workflows', 'docs-sync.yml');
 const COPIED = [
   PUSH_SCRIPT,
+  "scripts/push-update-pr.sh",
   path.join('scripts', 'audit', 'refresh-inventory-mtimes.mjs'),
   path.join('scripts', 'audit', 'inventory-count-paths.cjs'),
   path.join('scripts', 'audit', 'sync-manifest-mtimes.mjs'),
@@ -88,7 +89,7 @@ const GIT_ENV = {
 };
 
 function git(cwd, ...args) {
-  return execFileSync('git', args, { cwd, encoding: 'utf8', env: { ...process.env, ...GIT_ENV } }).trim();
+  return execFileSync('git', args, { cwd, encoding: 'utf8', env: { ...process.env, GITHUB_ACTIONS: "false", ...GIT_ENV } }).trim();
 }
 
 function seedRepo(dir, initialCounties, declaredFeatures) {
@@ -124,7 +125,7 @@ function runSync(cwd) {
 }
 
 function runPush(cwd, branch = 'main') {
-  const r = spawnSync('bash', [PUSH_SCRIPT, branch], { cwd, encoding: 'utf8' });
+  const r = spawnSync('bash', [PUSH_SCRIPT, branch], { cwd, encoding: 'utf8', env: { ...process.env, GITHUB_ACTIONS: 'false' } });
   return { ...r, output: `${r.stdout}${r.stderr}` };
 }
 
@@ -338,7 +339,7 @@ check('the docs-sync lease rejects a concurrent stable-branch update', () => {
       `--force-with-lease=refs/heads/docs/generated-inventory:${observed}`,
       'origin',
       'docs/generated-inventory',
-    ], { cwd: runner, encoding: 'utf8', env: { ...process.env, ...GIT_ENV } });
+    ], { cwd: runner, encoding: 'utf8', env: { ...process.env, GITHUB_ACTIONS: "false", ...GIT_ENV } });
     assert.notStrictEqual(rejected.status, 0,
       'a stale lease must fail instead of overwriting another run');
     assert.strictEqual(

@@ -10,7 +10,14 @@
 //   - Codex finished a review of the PR's current head, no review thread Codex
 //     started is still unresolved, and no open codex-review issue names the PR.
 // Pending while Codex has not reviewed the head (or is still running); red while
-// a Codex finding is open. It reads GitHub and writes only the status: it never
+// a Codex finding is open.
+//
+// Also red, before anything else, while a generated update PR (a bot PR from an
+// automation/ branch; docs/runbooks/automated-update-prs.md) is built on an older main: main's
+// ruleset does not require branches to be up to date, so a candidate whose base
+// moved would otherwise merge on checks it passed against data that is gone
+// (two derived-chain rebuilds, or an update made before a generator fix). Every
+// push to main re-judges those PRs; the next run of the workflow rebuilds them. It reads GitHub and writes only the status: it never
 // asks Codex, comments, dispatches or merges.
 //
 // Env: GITHUB_TOKEN, GITHUB_REPOSITORY, GITHUB_EVENT_NAME, GITHUB_EVENT_PATH,
@@ -26,6 +33,9 @@ const API = 'https://api.github.com';
 const NO_CODEX = [
   /\.html$/i, /^css\//, /\.md$/i, /^docs\//, /\.(png|jpe?g|gif|svg|webp|ico|avif)$/i, /\.(woff2?|ttf|otf)$/i,
 ];
+/** A generated update PR: opened by the Actions token from an automation/ branch. */
+export const isBotUpdate = (pr) => Boolean(pr && pr.user && pr.user.login === 'github-actions[bot]'
+  && pr.head && /^automation\/(update-|generated-reconciliation$)/.test(pr.head.ref || ''));
 export const needsCodex = (files) => files.some((f) => !NO_CODEX.some((re) => re.test(f)));
 
 /** The Codex review state Codex keeps in its summary comment, or null. */
@@ -52,9 +62,11 @@ export function namedPrs(text, repo) {
 
 /**
  * Decide the status from what GitHub says about one PR.
- * { files, headSha, state (codexState), openThreads (unresolved Codex threads), issues (open codex-review issues naming it) }
+ * { files, headSha, state (codexState), openThreads (unresolved Codex threads), issues (open codex-review issues naming it),
+ *   behindBy (for a generated update PR: commits on main the candidate lacks) }
  */
-export function judge({ files, headSha, state, openThreads, issues }) {
+export function judge({ files, headSha, state, openThreads, issues, behindBy = 0 }) {
+  if (behindBy > 0) return { state: 'failure', description: `Update built on an older main (${behindBy} commit(s) behind): rerun its workflow to rebuild it.` };
   if (!needsCodex(files)) return { state: 'success', description: 'Wording, layout or docs only: Codex not required.' };
   if (issues.length) return { state: 'failure', description: `Open codex-review issue #${issues[0]} names this PR.` };
   if (openThreads > 0) return { state: 'failure', description: `${openThreads} Codex finding(s) not resolved.` };
@@ -138,7 +150,23 @@ export async function evaluate(gh, repo, number) {
   if (!complete) throw new Error(`#${number}: review threads not fully read; not judged`);
   const open = await gh.all(`/repos/${repo}/issues?state=open&labels=codex-review`);
   const issues = open.filter((i) => !i.pull_request && namedPrs(`${i.title}\n${i.body || ''}`, repo).includes(number)).map((i) => i.number);
-  const verdict = judge({ files, headSha: pr.head.sha, state: codexState(comments), openThreads, issues });
+  // Base, then head: behind_by counts the commits on main the candidate lacks.
+  // A comparison that fails must not leave an earlier green status standing on a
+  // candidate whose base may have moved (Codex, #3566): judge it red instead.
+  let behindBy = 0;
+  if (isBotUpdate(pr)) {
+    let compared;
+    try {
+      compared = await gh.rest(`/repos/${repo}/compare/${encodeURIComponent(pr.base.ref)}...${pr.head.sha}`);
+    } catch (e) {
+      return { number, sha: pr.head.sha, state: 'failure', description: 'Could not compare this update with main; rerun codex-clean.' };
+    }
+    behindBy = Number(compared && compared.behind_by);
+    if (!Number.isFinite(behindBy)) {
+      return { number, sha: pr.head.sha, state: 'failure', description: 'Could not compare this update with main; rerun codex-clean.' };
+    }
+  }
+  const verdict = judge({ files, headSha: pr.head.sha, state: codexState(comments), openThreads, issues, behindBy });
   return { number, sha: pr.head.sha, ...verdict };
 }
 
@@ -191,8 +219,12 @@ async function main() {
     numbers = prs.map((p) => p.number);
   }
   // On the timer, every open PR: a resolved review thread starts no event.
-  const sweep = name === 'schedule' && !numbers.length;
-  if (sweep) numbers = (await gh.all(`/repos/${repo}/pulls?state=open`, 5)).map((p) => p.number);
+  // After a push to main, only the generated update PRs, whose base just moved.
+  const sweep = (name === 'schedule' || name === 'push') && !numbers.length;
+  if (sweep) {
+    const open = await gh.all(`/repos/${repo}/pulls?state=open`, 5);
+    numbers = (name === 'push' ? open.filter(isBotUpdate) : open).map((p) => p.number);
+  }
   if (!numbers.length) { console.log('codex-clean: no open PR for this event.'); return; }
   const failed = await judgeAll(gh, repo, numbers, sweep);
   if (failed.length) throw new Error(`could not judge ${failed.map((n) => `#${n}`).join(', ')}`);

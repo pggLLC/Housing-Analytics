@@ -1,0 +1,103 @@
+#!/usr/bin/env bash
+# Publish a generated update for review. Arguments match git push.
+set -euo pipefail
+# Local helper regression fixtures use disposable remotes without GitHub.
+if [ "${GITHUB_ACTIONS:-}" != true ]; then exec git push "$@"; fi
+# Preserve explicitly selected non-main branches, including local helper fixtures.
+target="${DATA_COMMIT_BRANCH:-${DERIVED_COMMIT_BRANCH:-${GITHUB_REF_NAME:-main}}}"
+for arg in "$@"; do
+  case "$arg" in HEAD:*) target="${arg#HEAD:}" ;; esac
+done
+target="${target#refs/heads/}"
+if [ "$target" != main ]; then
+  exec git push "$@"
+fi
+: "${GITHUB_REPOSITORY:?repository required}"
+: "${GITHUB_RUN_ID:?run id required}"
+export GH_TOKEN="${GH_TOKEN:-${GITHUB_TOKEN:-}}"
+: "${GH_TOKEN:?actions token required}"
+base=main
+git fetch origin "$base"
+# All main-bound update paths wait for review, including a generated-only no-op.
+if [ -n "${GITHUB_ENV:-}" ]; then
+  echo "AUTOMATION_UPDATE_PR=true" >> "$GITHUB_ENV"
+fi
+if git diff --quiet "origin/$base" HEAD; then
+  echo "Update already present on main."
+  exit 0
+fi
+git merge-base --is-ancestor "origin/$base" HEAD || {
+  echo "::error::main moved. Regenerate the update from its current tip before opening a PR."
+  exit 1
+}
+# Ordinary update PRs carry source data and its specific derived outputs, not
+# repo-wide generated files. CI regenerates these for verification. The post-
+# merge reconciliation job owns their separate, single review branch.
+if [ "${AUTOMATION_GENERATED_RECONCILIATION:-}" != true ]; then
+  shared=(AGENTS.md README.md data/paper methods.html working-paper.html data/_manifest.json data/manifest.json)
+  for path in "${shared[@]}"; do
+    if [ -n "$(git ls-files -- "$path")" ]; then
+      git restore --source="origin/$base" --staged --worktree -- "$path"
+    fi
+  done
+  if git diff --cached --quiet "origin/$base"; then
+    echo "Only shared generated changes remain; reconciliation owns them."
+    exit 0
+  fi
+  if ! git diff --cached --quiet; then
+    BOT_PR_BRANCH=1 git -c core.hooksPath=/dev/null commit --amend --no-edit --no-gpg-sign
+  fi
+fi
+# Older callers and the deploy-key commit hook may have added a skip marker.
+# Remove it from the candidate tip so explicitly dispatched checks can run.
+msg=$(mktemp)
+body=$(mktemp)
+trap 'rm -f "$msg" "$body"' EXIT
+git log -1 --format=%B | sed -E 's/\[(skip ci|ci skip|no ci|skip actions|actions skip)\]//Ig' > "$msg"
+git log -1 --format=%B > "$body"
+if ! cmp -s "$msg" "$body"; then
+  BOT_PR_BRANCH=1 git -c core.hooksPath=/dev/null commit --amend -F "$msg" --no-gpg-sign
+fi
+# One branch, and so one open PR, per workflow and job. Each run regenerates
+# its candidate from the current main and replaces the previous candidate, so
+# tomorrow's run refreshes today's PR instead of opening another beside it.
+workflow="${GITHUB_WORKFLOW_REF:-}"
+workflow="${workflow%%@*}"
+workflow="${workflow##*/}"
+workflow="${workflow%.yml}"
+workflow="${workflow%.yaml}"
+[ -n "$workflow" ] || workflow="${GITHUB_WORKFLOW:-update}"
+slug=$(printf '%s-%s' "$workflow" "${GITHUB_JOB:-update}" | tr 'A-Z' 'a-z' | sed -E 's/[^a-z0-9._-]+/-/g; s/^-+//; s/-+$//')
+branch="automation/update-${slug}"
+if [ "${AUTOMATION_GENERATED_RECONCILIATION:-}" = true ]; then
+  branch=automation/generated-reconciliation
+fi
+git check-ref-format --branch "$branch" >/dev/null
+# The lease names the tip observed just now (empty: the branch must not exist),
+# so a concurrent writer makes this push fail instead of being overwritten.
+# Replacing this job's own earlier candidate is intended. It is also what lets
+# a caller's retry succeed after a PR or check-dispatch failure past the push:
+# the retry's amended commit replaces the one already published.
+previous=$(git ls-remote origin "refs/heads/$branch" | awk '{print $1}')
+git push --force-with-lease="refs/heads/$branch:$previous" origin "HEAD:refs/heads/$branch"
+sha=$(git rev-parse HEAD)
+on_main=$(git rev-parse --short "origin/$base")
+cat > "$body" <<EOF
+Generated update from workflow run ${GITHUB_RUN_ID} (attempt ${GITHUB_RUN_ATTEMPT:-1}), built on main at ${on_main}.
+
+Each run of this job replaces this candidate with one rebuilt from the current main. codex-clean fails while the candidate is built on an older main: rerun the workflow to rebuild it. Required checks are dispatched on the candidate branch. Merge requires owner review.
+
+Candidate branch: $branch
+Candidate commit: $sha
+EOF
+title=$(git log -1 --format=%s)
+number=$(gh pr list --repo "$GITHUB_REPOSITORY" --base "$base" --head "$branch" --state open --json number --jq '.[0].number // empty')
+if [ -z "$number" ]; then
+  gh pr create --repo "$GITHUB_REPOSITORY" --base "$base" --head "$branch" --title "$title" --body-file "$body"
+else
+  gh pr edit "$number" --repo "$GITHUB_REPOSITORY" --title "$title" --body-file "$body"
+fi
+if [ -n "${GITHUB_OUTPUT:-}" ]; then
+  printf 'update_branch=%s\nupdate_sha=%s\n' "$branch" "$sha" >> "$GITHUB_OUTPUT"
+fi
+bash .github/actions/dispatch-ci-checks/dispatch.sh "$branch" "$sha"

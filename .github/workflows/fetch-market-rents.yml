@@ -29,6 +29,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  pull-requests: write
   actions: write   # dispatch deploy.yml after the data push
   contents: write
   issues: write    # failure issue, and the AAMD publication reminder
@@ -39,6 +40,9 @@ concurrency:
   # Hold every waiting run. Without this GitHub keeps one pending run per
   # group and silently cancels the others (10 dropped data runs, Aug-Oct 2026).
   queue: max
+
+env:
+  GH_TOKEN: ${{ github.token }}
 
 jobs:
   fetch-rents:
@@ -108,7 +112,7 @@ jobs:
             data/market/zori_rents_co.json data/market/apartment_list_co.json data/market/realtor_inventory_co.json
 
       - name: Dispatch Pages deploy for this run's commit
-        if: steps.commit.outputs.pushed == 'true'
+        if: ${{ env.AUTOMATION_UPDATE_PR != 'true' && (steps.commit.outputs.pushed == 'true') }}
         # A workflow-token push does not trigger deploy.yml (#1875).
         uses: ./.github/actions/dispatch-pages-deploy
 

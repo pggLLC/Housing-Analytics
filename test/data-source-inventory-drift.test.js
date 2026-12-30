@@ -177,12 +177,13 @@ assert.throws(
   // PRs regenerate the same manifest without committing generated output.
   // H2 adds 66 data files: leaving the old count behind fails before pytest.
   const ci = fs.readFileSync(path.join(ROOT, '.github/workflows/ci-checks.yml'), 'utf8');
-  const ciRebuild = ci.indexOf('python3 scripts/rebuild_manifest.py');
-  const ciResync = ci.indexOf('node scripts/audit/refresh-inventory-mtimes.mjs');
-  // test:ci runs as a matrix of its ci:part-N groups; the anchored rebuild and
-  // re-sync steps above it are reused verbatim by the other job.
+  const prepare = fs.readFileSync(path.join(ROOT, 'scripts/prepare-generated-artifacts.sh'), 'utf8');
+  const ciRebuild = prepare.indexOf('python3 scripts/rebuild_manifest.py');
+  const ciResync = prepare.indexOf('node scripts/audit/refresh-inventory-mtimes.mjs');
+  const ciPrepare = ci.indexOf('run: bash scripts/prepare-generated-artifacts.sh');
+  // The shared preparation step is anchored and reused by each CI job.
   const ciGate = ci.indexOf('run: ${{ matrix.suite }}');
-  assert(ciRebuild > 0 && ciResync > ciRebuild && ciGate > ciResync,
+  assert(ciRebuild > 0 && ciResync > ciRebuild && ciPrepare > 0 && ciGate > ciPrepare,
     'PR CI must re-sync generated inventory counts after rebuilding manifests and before the drift gate');
 }
 

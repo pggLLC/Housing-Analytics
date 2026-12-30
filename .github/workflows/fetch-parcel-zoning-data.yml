@@ -40,6 +40,7 @@ on:
         default: false
 
 permissions:
+  pull-requests: write
   contents: write
   actions: write
 
@@ -49,6 +50,9 @@ concurrency:
   # Hold every waiting run. Without this GitHub keeps one pending run per
   # group and silently cancels the others (10 dropped data runs, Aug-Oct 2026).
   queue: max
+
+env:
+  GH_TOKEN: ${{ github.token }}
 
 jobs:
   fetch-parcel-zoning:
@@ -432,13 +436,13 @@ jobs:
               git add data/
               git commit --amend --no-edit
             fi
-            git push
+            bash scripts/push-update-pr.sh
             echo "pushed=true" >> "$GITHUB_OUTPUT"
           fi
 
       # Bot pushes with [skip ci] do not trigger deploy.yml automatically.
       - name: Trigger Pages deploy
-        if: steps.data-commit.outputs.pushed == 'true'
+        if: ${{ env.AUTOMATION_UPDATE_PR != 'true' && (steps.data-commit.outputs.pushed == 'true') }}
         uses: actions/github-script@v9
         with:
           script: |

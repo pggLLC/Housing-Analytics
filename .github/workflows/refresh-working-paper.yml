@@ -16,6 +16,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  pull-requests: write
   contents: write
   actions: write   # to dispatch deploy.yml — a workflow-token push does not
 
@@ -24,6 +25,9 @@ permissions:
 concurrency:
   group: paper-figures-refresh
   cancel-in-progress: false
+
+env:
+  GH_TOKEN: ${{ github.token }}
 
 jobs:
   refresh:
@@ -78,7 +82,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add working-paper.html methods.html data/paper data/_manifest.json data/manifest.json
           git commit -m "chore(paper): refresh working-paper figures $(date -u +%Y-%m-%d)"
-          git push
+          bash scripts/push-update-pr.sh
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
       - name: Dispatch the Pages deploy
@@ -86,7 +90,7 @@ jobs:
         # never sees this commit unless it is asked explicitly. That gap is
         # issue #1654; every data workflow in this repo now closes it the same
         # way.
-        if: steps.commit.outputs.changed == 'true'
+        if: ${{ env.AUTOMATION_UPDATE_PR != 'true' && (steps.commit.outputs.changed == 'true') }}
         uses: actions/github-script@v9
         with:
           script: |
