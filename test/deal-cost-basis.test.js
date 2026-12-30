@@ -394,11 +394,16 @@ test('state credits stay a separate source with CHFA\'s limit; pay-in schedules 
   }
   assert.equal(cb.stateCredit({ annual: 400000, price: '', creditType: '9', rules }).equity, null);
   assert.equal(cb.stateCredit({ annual: null, rules }).entered, false);
-  // The state three-test is not modeled, so a proposed amount within the limit is still not a source.
+  // The state three-test is not modeled, so a proposed amount within the limit is still not a source: it counts $0
+  // and says so, and the gap stays known (paul's card, 30 Dec 2026).
   const proposed = cb.stateCredit({ annual: 650000, price: 0.8, creditType: '9', units: 60, rules });
   assert.equal(proposed.allowedAnnual, 650000, 'non-vacuous: the amount passes the application limit');
-  assert.equal(proposed.equity, null, 'a proposed state credit is not equity');
-  assert.match(proposed.reason, /three-test/);
+  assert.equal(proposed.equity, 0, 'a proposed state credit counts $0');
+  assert.equal(proposed.pending, true);
+  assert.equal(proposed.reason, null, 'the gap is not left unknown');
+  assert.match(proposed.pendingNote, /three-test/);
+  assert.match(proposed.pendingNote, /3\.M\.1/);
+  assert.equal(cb.stateCredit({ annual: 650000, price: 0.8, creditType: '9', units: 60, rules, awarded: true }).equity, 650000 * rules.rules.state_credit_term.years * 0.8, 'an award is a source');
   const p = cb.payIn(1000000, { closing: 20, completion: 40, stabilization: 40 });
   assert.deepEqual(p.installments.map((i) => i.amount), [200000, 400000, 400000]);
   assert.match(cb.payIn(1000000, { closing: 20, completion: 40, stabilization: 30 }).reason, /90%/);

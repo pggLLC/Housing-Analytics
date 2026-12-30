@@ -211,8 +211,9 @@ async function test(name, fn) {
     setField(p, 'dc-state-annual', 650000); setField(p, 'dc-state-price', 0.8);
     let r = p.w.__DealCalc.getResult();
     assert.equal(r.costBasis.stateCredit.allowedAnnual, 650000, 'non-vacuous: within the 9% pairing');
-    assert(!Number.isFinite(r.stateEquity), 'a proposed amount is not equity');
-    assert.match(r.costBasis.stateCredit.reason, /three-test/);
+    assert.equal(r.stateEquity, 0, 'a proposed amount counts $0');
+    assert(Number.isFinite(r.fundingGap), 'the gap stays known');
+    assert.match(r.costBasis.stateCredit.pendingNote, /three-test/);
     setField(p, 'dc-state-awarded', true);
     r = p.w.__DealCalc.getResult();
     assert.equal(r.stateEquity, 650000 * rules.rules.state_credit_term.years * 0.8, 'an award is a source');

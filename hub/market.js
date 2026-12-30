@@ -26,7 +26,10 @@
     help: 'data/policy/homeownership-programs.json',
     // Recorded home sales from county assessor records (paul, 3 Dec 2026: "what about the mesa county assessors sales
     // data?"), the same file and rules as the needs assessment's home value readings (hna.js homeValueNote).
-    sales: 'data/hna/assessor-sales.json'
+    sales: 'data/hna/assessor-sales.json',
+    // Tenant vouchers beside homes with rental help (paul, 30 Dec 2026, "build the rental help plan"): HUD's count of
+    // vouchers in use by county, and HUD's Fair Market Rents, which payment standards are set from.
+    vouchers: 'data/history/hud-subsidized-co.json', fmr: 'data/hud-fmr-income-limits.json'
   };
   // The engine options the live page uses, built once per load.
   var engineOpts = null;
@@ -201,15 +204,45 @@
     if (raw.length === 4 && raw.some(function (x) { return x > 0; })) MIX_TIERS.forEach(function (t, i) { mix[t] = Math.min(raw[i], 1000 - n); n += mix[t]; });
     else { var each = Math.floor(units / 4); MIX_TIERS.forEach(function (t) { mix[t] = each; }); mix[60] += units - each * 4; n = units; start = true; }
     var top = 30; MIX_TIERS.forEach(function (t) { if (mix[t] > 0) top = t; });
-    return { units: Math.max(1, n), tier: top, mix: mix, start: start };
+    return { units: Math.max(1, n), tier: top, mix: mix, start: start, help: helpOf(params, mix) };
+  }
+  // Homes with rental help (paul, 30 Dec 2026, "build the rental help plan"): rh=a.b.c.d is how many of the homes at
+  // 30, 40, 50 and 60% AMI carry rental help tied to the home (project-based vouchers or a rent contract), each at most
+  // the homes at that level. Those homes count renters down to $0 income (no 40% rent rule); the rate without help
+  // stays first. Default none, so no figure moves unless a reader sets it. null without any.
+  function helpOf(params, mix) {
+    var raw = String(params.get('rh') || '').split('.').map(function (n) { return Math.max(0, Math.round(+n) || 0); }), h = {}, any = false;
+    if (raw.length !== 4 || !mix) return null;
+    MIX_TIERS.forEach(function (t, i) { h[t] = Math.min(raw[i], mix[t] || 0); if (h[t] > 0) any = true; });
+    return any ? h : null;
   }
   function mixLevels(mix) { return MIX_TIERS.filter(function (t) { return mix[t] > 0; }); }
   function mixSpreadWords(mix) { var l = mixLevels(mix); return l.length > 1 ? l[0] + '–' + l[l.length - 1] + '% AMI' : l[0] + '% AMI'; }
-  function mixForm(mix, start) {
-    return MIX_TIERS.map(function (t) { return '<label>Homes at ' + t + '% AMI <input name="m' + t + '" type="number" min="0" max="1000" step="1" value="' + (mix[t] || 0) + '"></label>'; }).join('') +
-      '<p class="note mk-mix-note">' + num(MIX_TIERS.reduce(function (n, t) { return n + (mix[t] || 0); }, 0)) + ' homes in all.' + (start ? ' Starting spread, not yours: an even split over 30, 40, 50 and 60% AMI, as the deal calculator starts.' : '') + '</p>';
+  // Tenant vouchers, a context line only, never in a count: how many households in the county hold a Housing Choice
+  // Voucher (HUD Picture of Subsidized Households, 2025), and whether the 60% AMI two-bedroom tax credit rent is within
+  // HUD's Fair Market Rent, which housing authorities set their payment standards from (24 CFR 982.503: usually 90% to
+  // 110% of it). How many voucher holders move each year is left out until a dated HUD figure is found.
+  function voucherLine(s) {
+    var v = s.x && s.x.vouchers && s.x.vouchers.years, yrs = v ? Object.keys(v).sort() : [], y = yrs[yrs.length - 1];
+    var c = y && v[y].counties && v[y].counties[s.fips], n = c && c.units && c.units['Housing Choice Vouchers'];
+    if (!(n > 0)) return '';
+    var f = ((s.x.fmr && s.x.fmr.counties) || []).filter(function (r) { return r.fips === s.fips; })[0], fy = s.x.fmr && s.x.fmr.meta && s.x.fmr.meta.fiscal_year;
+    var fmr2 = f && f.fmr && f.fmr.two_br, rec = (s.d.chfa.counties || []).filter(function (r) { return r.fips === s.fips; })[0];
+    var rent = rec && rec.regular_tiers && rec.regular_tiers['60'] && rec.regular_tiers['60'].max_rents && rec.regular_tiers['60'].max_rents['2br'];
+    var cmp = fmr2 > 0 && rent > 0 ? ' A voucher pays up to the housing authority’s payment standard, usually 90% to 110% of HUD’s Fair Market Rent (<a href="https://www.law.cornell.edu/cfr/text/24/982.503" rel="noopener">24 CFR 982.503</a>): ' + money(fmr2) + ' a month for a two-bedroom here (<a href="https://www.huduser.gov/portal/datasets/fmr.html" rel="noopener">HUD Fair Market Rents, FY' + esc(fy || '') + '</a>). The 60% AMI tax credit rent for a two-bedroom is ' + money(rent) + ' (CHFA 2026, with utilities), ' +
+      (rent <= fmr2 ? 'within it, so a voucher holder could rent one.' : 'above it, so a voucher holder may pay more or not be able to use the voucher there.') : '';
+    return '<p class="note mk-vouchers"><strong>Tenant vouchers, not counted above.</strong> About ' + num(n) + ' households in ' + esc(s.countyName) + ' use a Housing Choice Voucher (<a href="https://www.huduser.gov/portal/datasets/assthsg.html" rel="noopener">HUD Picture of Subsidized Households, ' + esc(y) + '</a>).' + cmp +
+      ' They are already counted as renters at their income, so this is not extra demand. How many move each year is not shown until we have a dated HUD figure.</p>';
   }
-  function capturePart(s, units, tier, noForm, mix, start) {
+  function mixForm(mix, start, help, vouch) {
+    return MIX_TIERS.map(function (t) { return '<label>Homes at ' + t + '% AMI <input name="m' + t + '" type="number" min="0" max="1000" step="1" value="' + (mix[t] || 0) + '"></label>'; }).join('') +
+      '<p class="note mk-mix-note">' + num(MIX_TIERS.reduce(function (n, t) { return n + (mix[t] || 0); }, 0)) + ' homes in all.' + (start ? ' Starting spread, not yours: an even split over 30, 40, 50 and 60% AMI, as the deal calculator starts.' : '') + '</p>' +
+      '<details class="mk-help"' + (help ? ' open' : '') + '><summary>Homes with rental help (optional)</summary>' +
+      '<p class="note">If some homes will carry project-based vouchers or another rent contract, enter how many at each level. Tenants in those homes pay about 30% of their income and the help pays the rest, so renters with very low or no income can live there. Those homes count every renter under the income limit; the rest count only renters who can pay the rent with 40% of their income, CHFA’s rule. Both capture rates are shown, the one without help first.</p>' +
+      '<div class="mk-help-row">' + MIX_TIERS.map(function (t) { return '<label>With help at ' + t + '% AMI <input name="h' + t + '" type="number" min="0" max="' + (mix[t] || 0) + '" step="1" value="' + ((help && help[t]) || 0) + '"></label>'; }).join('') + '</div>' +
+      '<p class="note">Counting renters down to $0 for the assisted homes of a partly assisted project is COHO’s assumption, not a CHFA rule, until CHFA’s staff appraiser confirms it. CHFA asks for that count only for fully subsidized projects (2027–28 QAP, Appendix A, 7. Demand Analysis). A tenant voucher a household already holds does not change the count: those households are counted as renters at their income.</p>' + (vouch || '') + '</details>';
+  }
+  function capturePart(s, units, tier, noForm, mix, start, help) {
     var E = global.PMAMarketScoring, V = global.LabViz;
     if (!E || !E.chfaQualifiedRenters) return { html: '<p class="note">The site\u2019s capture engine did not load.</p>' };
     var limits = {}; (s.d.chfa.counties || []).forEach(function (c) { limits[c.fips] = c; });
@@ -223,7 +256,7 @@
     var p1 = function (x) { return (Math.round(x * 1000) / 10).toFixed(1).replace(/\.0$/, '') + '%'; };
     var form = noForm ? '' : '<form class="capture-form" data-capture="' + esc(s.entry.geoid) + '">' +
       '<label>How the homes are spread <select name="sp"><option value="mix"' + (mix ? ' selected' : '') + '>Across AMI levels (a mix)</option><option value="one"' + (mix ? '' : ' selected') + '>All at one level</option></select></label>' +
-      (mix ? mixForm(mix, start) : '<label>Homes in the project <input name="u" type="number" min="1" max="1000" step="1" value="' + units + '"></label>' +
+      (mix ? mixForm(mix, start, help, voucherLine(s)) : '<label>Homes in the project <input name="u" type="number" min="1" max="1000" step="1" value="' + units + '"></label>' +
       '<label>Rent and income level <select name="t">' + CAP_TIERS.map(function (t) { return '<option value="' + t + '"' + (t === tier ? ' selected' : '') + '>' + t + '% AMI</option>'; }).join('') + '</select></label>') + '</form>' +
       (mix ? '<p class="note">The county-wide rate below puts all ' + num(units) + ' homes at ' + tier + '% AMI, the mix’s top level. The market area at the top reads the mix level by level.</p>' : '');
     if (capture == null) return { html: form + '<p class="callout">No capture rate: ' + esc(q.reason || 'no renter household in ' + s.countyName + ' qualifies for a ' + tier + '% AMI home under CHFA\u2019s rules') + '.</p>', capture: null, reason: q.reason || null };
@@ -269,10 +302,12 @@
       var left = 1000, mx = MIX_TIERS.map(function (t) { var n = Math.min(left, Math.max(0, Math.round(+form['m' + t].value) || 0)); left -= n; return n; });
       if (mx.some(function (x) { return x > 0; })) { keep.set('mx', mx.join('.')); keep.set('u', Math.max(1, Math.min(1000, mx.reduce(function (a, x) { return a + x; }, 0)))); }
       else keep.delete('mx');
+      var rh = form.h30 ? MIX_TIERS.map(function (t, i) { return Math.min(mx[i], Math.max(0, Math.round(+form['h' + t].value) || 0)); }) : [];
+      if (rh.some(function (x) { return x > 0; })) keep.set('rh', rh.join('.')); else keep.delete('rh');
     } else if (sp === 'mix') {
-      keep.delete('mx'); // from one level to a mix: the starting spread of the same homes
+      keep.delete('mx'); keep.delete('rh'); // from one level to a mix: the starting spread of the same homes
     } else {
-      keep.delete('mx');
+      keep.delete('mx'); keep.delete('rh');
       if (form.u) keep.set('u', Math.max(1, Math.min(1000, Math.round(+form.u.value) || 60)));
       keep.set('t', form.t ? form.t.value : (keep.get('t') || 60));
     }
@@ -326,7 +361,7 @@
     var vac = metric(s.c, 'active_market_vacancy_rate_pct');
     var rent = rentPart(s), supply = supplyPart(s);
     var pj = projectOf(params), units = pj.units, tier = pj.tier, mix = pj.mix;
-    var cap = capturePart(s, units, tier, false, mix, pj.start);
+    var cap = capturePart(s, units, tier, false, mix, pj.start, pj.help);
     // The Deal calculator takes what the visitor set: one level (u, t) or a mix (mx). The starting spread is not kept,
     // since the calculator starts on the same even split.
     if (!mix && (params.get('u') || params.get('t'))) keepScenario(g, units, tier, null);
@@ -991,7 +1026,8 @@
       num(now.all.existing) + ' comparable) over ' + num(now.all.qualified) + ' renters who qualify at any level to ' + now.all.top + '% AMI' : null;
     var spread = ul.getAttribute('data-mix'), one = rg ? shareBox(rg.capLo) + '–' + shareBox(rg.capHi) : m && m.capture != null ? shareBox(m.capture) : 'no capture rate (no renter household qualifies at that level)';
     if (mx) set('capture', mx.capRange ? shareBox(mx.capRange[0]) + '–' + shareBox(mx.capRange[1]) : shareBox(mx.capture), 'Capture rate, ' + num(units) + ' homes over renters who qualify at any of ' + spread +
-      (mx.capRange ? ', by HUD’s and the Census’s income counts' : '') + '. If all ' + num(units) + ' were at ' + tier + '% AMI: ' + one);
+      (mx.capRange ? ', by HUD’s and the Census’s income counts' : '') + '. If all ' + num(units) + ' were at ' + tier + '% AMI: ' + one +
+      (mx.help && mx.help.capture != null ? '. With rental help on ' + num(mx.help.homes) + ' of the homes (COHO’s assumption, below): ' + shareBox(mx.help.capture) : ''));
     else set('capture', m && m.capture != null ? (rg ? shareBox(rg.capLo) + '–' + shareBox(rg.capHi) : shareBox(m.capture)) : '—', 'Capture rate, ' + num(units) + ' homes over renters who qualify at ' + tier + '% AMI' + (rg ? ', by the Census’s and HUD’s income counts' : '') +
       (cc ? ' (' + ul.getAttribute('data-county') + ': ' + cc + ')' : '') + (all ? '. ' + all : ''));
     set('existing', m ? num(m.existing) : '—', 'Tax credit homes in the market area' + (m ? ', ' + num(m.projects) + (m.projects === 1 ? ' property' : ' properties') : ''));
@@ -1068,7 +1104,7 @@
         '<button type="button" class="button-link secondary" data-mk-pick="map">Pick on the map</button></div>' : '<p><a href="#mk-use">Place the site below</a>.</p>');
     var pj = projectOf(params), units = pj.units, tier = pj.tier, mix = pj.mix;
     return head + '<p>Whole census tracts round ' + (site.centre ? 'the center of ' + esc(s.entry.label) + ' (no site picked; distances are from the town’s center)' : esc(site.label)) + ', each with the reason it is in or out. Tap a tract to see what it does to the capture rate; the project is ' + num(units) + ' homes ' + (mix ? 'spread ' + mixLevels(mix).map(function (t) { return num(mix[t]) + ' at ' + t + '%'; }).join(', ') + ' AMI' : 'at ' + tier + '% AMI') + ', as set under Capture rate.</p>' +
-      TC.section({ s: s, site: site, units: units, tier: tier, mix: mix, edited: TC.parseList(params.get('tr')), ta: params.get('ta'), pop: popOf(params), mig: popOf(params) === 'older' ? Math.max(0, Math.min(50, Math.round(+params.get('im')) || 0)) : 0 });
+      TC.section({ s: s, site: site, units: units, tier: tier, mix: mix, edited: TC.parseList(params.get('tr')), help: pj.help, ta: params.get('ta'), pop: popOf(params), mig: popOf(params) === 'older' ? Math.max(0, Math.min(50, Math.round(+params.get('im')) || 0)) : 0 });
   }
   // The site box: an address (US Census Geocoder, then OpenStreetMap), where you are, or a tap on a map. start: the
   // Market check's first screen, where it is the first way in rather than an option under a place.

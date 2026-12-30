@@ -5264,8 +5264,10 @@
   // What usually fills a gap like this (paul, 28 Dec 2026: "how can we get this logic into the workbook and site pro
   // forma?", then "check project qualifications for gap funding"). The same rules as the quick estimate, from
   // js/gap-fillers.js: each usual source with whether this project qualifies and why. Nothing is counted until the reader
-  // enters it; "Enter the ones that fit" fills the state credit inputs (left unawarded, as only an award counts here)
-  // and adds the pilot award as a soft-funding row. The gap shown "with them" counts the state credit as awarded.
+  // enters it; "Enter the ones that fit" fills the state credit inputs, leaving "CHFA has awarded" unticked (only an
+  // award counts in the funding gap, and only the reader can say CHFA awarded it: Codex, 30 Dec 2026), and adds the
+  // pilot award as a pending soft-funding row. The gap shown "with them" and "Gap if these come through" count the
+  // state credit as awarded, including one entered but not yet ticked.
   var GAP_STATE_PRICE = 0.72; // COHO's starting price for state credit, as the quick estimate uses (hub/deal-quick.js)
   var _gapFillPlan = null;
   // What the gap-filler box showed, for the downloads: suggested, never counted (js/deal-calculator-share.js).
@@ -5307,7 +5309,11 @@
     var ha = fields['dc-ha-partner'], owner = !ha ? null : (ha === 'gp' || ha === 'sponsor' || ha === 'nonprofit' || ha === 'slp_nonprofit') ? 'nonprofit' : 'for_profit';
     var plan = GF.evaluate({ rules: _costRules, soft: _softFundingStatus, year: year, credit: credit, stateRoundTwo: fields['dc-state-path'] === 'round_two',
       units: mp.units, midpoint: mp.midpoint, psh: !!fields['dc-fill-psh'], owner: owner, j123: j123, pilotOff: fields['dc-pilot-gap'] === 'no',
-      entered: { state: !!fields['dc-state-awarded'] && Number(fields['dc-state-annual']) > 0, doh: has('doh_hdg'), p123: has('prop123'), cmf: has('chfa_cmf'), hof: has('chfa_hof'), local: has('local_pha') } });
+      entered: { state: Number(fields['dc-state-annual']) > 0, doh: has('doh_hdg'), p123: has('prop123'), cmf: has('chfa_cmf'), hof: has('chfa_hof'), local: has('local_pha') } });
+    // A state credit entered but not ticked as awarded: out of the funding gap, not offered again, and counted in the
+    // gap "if these come through" (paul's card, 30 Dec 2026).
+    var statePending = Number(fields['dc-state-annual']) > 0 && !fields['dc-state-awarded'];
+    if (statePending) plan.rows.forEach(function (x) { if (x.k === 'state') x.text = 'not yet awarded, so it counts $0 in the funding gap until you tick that CHFA has awarded it.'; });
     // The gap with the sources that fit, the state credit counted as if awarded.
     var add = plan.rows.filter(function (x) { return x.fit === 'yes'; }), after = null, seniorTerm = parseFloat(fields['dc-senior-maturity']) > 0 ? parseFloat(fields['dc-senior-maturity']) : (parseInt(fields['dc-term'], 10) || 35);
     // The DOH loan runs the senior loan's term plus six months (QAP 3.B.9): its maturity, not its amortization (Codex on #3514).
@@ -5341,9 +5347,10 @@
         add = add.filter(function (x) { return x.k !== 'state'; });
       }
     }
-    if (add.length) {
+    if (add.length || statePending) {
       try {
         var hyp = readDealInputs(), st = add.filter(function (x) { return x.k === 'state'; })[0];
+        if (statePending) hyp.fields['dc-state-awarded'] = true;
         if (st) { hyp.fields['dc-state-path'] = st.path; hyp.fields['dc-state-annual'] = String(st.annual || ''); hyp.fields['dc-state-awarded'] = true;
           if (!(Number(hyp.fields['dc-state-price']) > 0)) hyp.fields['dc-state-price'] = String(GAP_STATE_PRICE); }
         hyp.tranches = (hyp.tranches || []).concat(newRows.map(function (t, i) { return Object.assign({ id: 900 + i }, t); }));
@@ -5361,12 +5368,17 @@
     }).join('');
     var afterEl = document.getElementById('dc-fill-after'), btn = document.getElementById('dc-fill-enter');
     var units = mp.units || 1;
-    if (afterEl) afterEl.textContent = add.length && after != null && isFinite(after)
+    if (afterEl) afterEl.textContent = !add.length && statePending && after != null && isFinite(after)
+      ? 'With the state credit you entered awarded, ' + (Math.abs(after) < 1000 ? 'sources would cover the cost' : after > 0 ? 'the gap would be ' + fmt(after) + ' (' + fmt(after / units) + ' a home)' : 'sources would run ' + fmt(-after) + ' above the cost') +
+        '. It counts in the funding gap once you tick that CHFA has awarded it.'
+      : add.length && after != null && isFinite(after)
       ? 'With the ' + (add.length > 1 ? add.length + ' that fit' : 'one that fits') + ', ' + (Math.abs(after) < 1000 ? 'sources would cover the cost' : after > 0 ? 'the gap would be ' + fmt(after) + ' (' + fmt(after / units) + ' a home)' : 'sources would run ' + fmt(-after) + ' above the cost') +
         ', counting the state credit as awarded' + (add.some(function (x) { return x.k === 'state'; }) && !(Number(fields['dc-state-price']) > 0) ? ' at $' + GAP_STATE_PRICE.toFixed(2) + ', COHO\u2019s starting price (enter your syndicator\u2019s)' : '') +
         '. Nothing is counted until you enter it: each is awarded in competition.'
       : 'None of the sources that can be sized here fits this project as entered. Nothing is counted until you enter it.';
-    if (btn) { btn.hidden = !add.length; btn.textContent = add.length > 1 ? 'Enter the ' + add.length + ' that fit' : 'Enter the one that fits'; }
+    if (afterEl && add.length && statePending && after != null && isFinite(after)) afterEl.textContent += ' This also counts the state credit you entered, not yet awarded.';
+    // .btn sets display, which beats the hidden attribute, so the style hides it too (a spent button stayed shown).
+    if (btn) { btn.hidden = !add.length; btn.style.display = add.length ? '' : 'none'; btn.textContent = add.length > 1 ? 'Enter the ' + add.length + ' that fit' : 'Enter the one that fits'; }
     var srcEl = document.getElementById('dc-fill-source');
     if (srcEl) srcEl.textContent = 'Rules: CHFA 2027-2028 QAP 3.L, 3.M.1 and 3.B.9; CHFA program records in data/policy/soft-funding-status.json' +
       (j123 && j123.asOf ? '; Prop 123 commitments from DOLA\u2019s status sheet as of ' + j123.asOf : '') + '. The AMI midpoint counts every income-restricted home (QAP 3.B.9).' +
@@ -5380,12 +5392,14 @@
           (Math.round(mp.midpoint * 10) / 10) + '% over the ' + mp.units + ' income-restricted homes (used here), or ' + allUnits + '% if the market-rate homes count in the total at no AMI. Ask CHFA which it means before relying on the DOH line.';
       })();
     _gapFillPlan = { add: add, rows: newRows };
-    renderIfAwardedGap(add.length && after != null && isFinite(after) ? { gap: after, tdc: numeric(result.tdc), names: add.map(function (x) { return x.label; }) } : null);
+    var ifNames = add.map(function (x) { return x.label; });
+    if (statePending) ifNames.unshift('CHFA\u2019s state credit (entered, not yet awarded)');
+    renderIfAwardedGap((add.length || statePending) && after != null && isFinite(after) ? { gap: after, tdc: numeric(result.tdc), names: ifNames } : null);
     _gapFillExport = {
       counted: false,
       note: 'Suggested sources, not counted in this deal: each is awarded in competition, and only what you enter counts.',
       gapNow: gap,
-      gapWithFits: add.length && after != null && isFinite(after) ? after : null,
+      gapWithFits: (add.length || statePending) && after != null && isFinite(after) ? after : null,
       stateCreditPrice: add.some(function (x) { return x.k === 'state'; }) ? (Number(fields['dc-state-price']) > 0 ? Number(fields['dc-state-price']) : GAP_STATE_PRICE) : null,
       rules: srcEl ? srcEl.textContent : '',
       rows: plan.rows.map(function (x) {
@@ -5415,7 +5429,7 @@
     var cell = document.getElementById('dc-su-gap-ifawarded'), pc = document.getElementById('dc-su-gap-ifawarded-pct'), note = document.getElementById('dc-su-gap-ifawarded-note');
     if (cell) { cell.textContent = fm(Math.max(g, 0)); cell.style.color = g > 0 ? 'var(--chart-7)' : 'var(--accent)'; }
     if (pc) pc.textContent = w.tdc > 0 && g > 0 ? (g / w.tdc * 100).toFixed(1) + '%' : '\u2014';
-    if (note) note.textContent = 'If ' + w.names.join(' and ') + ' are awarded' + (g < 0 ? ', with ' + fm(-g) + ' to spare' : '') +
+    if (note) note.textContent = 'If ' + w.names.join(' and ') + (w.names.length > 1 ? ' are' : ' is') + ' awarded' + (g < 0 ? ', with ' + fm(-g) + ' to spare' : '') +
       '. Not counted in the gap above.';
   }
   document.addEventListener('click', function (ev) {
@@ -5427,7 +5441,7 @@
       if (p) p.value = st.path;
       if (a && st.annual) a.value = String(st.annual);
       if (pr && !(Number(pr.value) > 0)) pr.value = String(GAP_STATE_PRICE);
-      var aw = document.getElementById('dc-state-awarded'); if (aw) aw.checked = true;
+      // "CHFA has awarded" stays as the reader left it: entering the amount is not an award (Codex, 30 Dec 2026).
       var w = document.getElementById('dc-state-credit-wrap'); if (w) w.open = true;
     }
     var missed = plan.rows.filter(function (t) { return !(typeof window.DealCalcAddTranche === 'function' && window.DealCalcAddTranche(Object.assign({}, t))); });
@@ -5988,7 +6002,7 @@
           p[1].installments ? 'Closing / completion / stabilization' : null);
       });
       if (cbr.stateCredit.entered) row('State credit allowed (annual)', money(cbr.stateCredit.allowedAnnual, cbr.stateCredit.reason),
-        [cbr.stateCredit.capReason, cbr.stateCredit.years ? 'Claimed over the ' + cbr.stateCredit.years + '-year allocation (' + cbr.stateCredit.termCitation + ').' : null,
+        [cbr.stateCredit.pending ? cbr.stateCredit.pendingNote : null, cbr.stateCredit.capReason, cbr.stateCredit.years ? 'Claimed over the ' + cbr.stateCredit.years + '-year allocation (' + cbr.stateCredit.termCitation + ').' : null,
           cbr.stateCredit.fees ? 'Equity ' + fmt(cbr.stateCredit.grossEquity) + ' less ' + fmt(cbr.stateCredit.fees) + ' investor fees.' : null].filter(Boolean).join(' ') || null);
       var sgt = cbr.stateCredit.gapTrim;
       if (sgt && sgt.applied) row('State credit trimmed to the need', fmt(sgt.annualBefore - cbr.stateCredit.allowedAnnual) + ' a year',
