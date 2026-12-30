@@ -645,10 +645,18 @@
       // ACS 2024 households) and blends it half and half with where county growth landed, 2010-2024 (Codex, HA #3492).
       // Since 28 Dec 2026 (paul, "Build with 190", then "go") the count itself uses the half-and-half share
       // (shares.growth_2010_2024 present); the second figure is then the household share alone.
-      var used = rec && rec.shares ? rec.shares.blended : null, inCount = !!(rec && rec.shares && (rec.shares.basis ? rec.shares.basis === 'household_growth_blend' : rec.shares.growth_2010_2024 != null));
+      // Since 29 Dec 2026 (paul, card "Both fixes") the count takes four fifths of that split and one fifth the middle of
+      // the town's recent shares (basis household_growth_recent), or for a built-out town its 2010-2024 growth share alone
+      // (growth_built_out); the half-and-half split is then shown beside the count too.
+      var basis = rec && rec.shares ? rec.shares.basis : null;
+      var used = rec && rec.shares ? rec.shares.blended : null, inCount = !!(rec && rec.shares && (basis ? /^(household_growth_blend|household_growth_recent|growth_built_out)$/.test(basis) : rec.shares.growth_2010_2024 != null));
+      var scale = rec && rec.shares && rec.shares.scale != null ? rec.shares.scale : 1;
       t.townSplit = srec && srec.town_split && srec.town_split.growth_share_2010_2024 != null && used > 0 ?
-        { used: used, growth: srec.town_split.growth_share_2010_2024, household: rec.shares.household, inCount: inCount,
-          blend: inCount ? rec.shares.household : 0.5 * used + 0.5 * srec.town_split.growth_share_2010_2024, period: (rec.household_inputs || {}).period || null } : null;
+        { used: used, growth: srec.town_split.growth_share_2010_2024, household: rec.shares.household, inCount: inCount, basis: basis,
+          recent: rec.shares.recent != null ? rec.shares.recent : null,
+          blend: inCount ? rec.shares.household : 0.5 * used + 0.5 * srec.town_split.growth_share_2010_2024,
+          half: basis === 'household_growth_recent' || basis === 'growth_built_out' ? (0.5 * rec.shares.household + 0.5 * srec.town_split.growth_share_2010_2024) * scale : null,
+          period: (rec.household_inputs || {}).period || null } : null;
       t.moverArea = mrec ? { pumas: mrec.pumas, county: countyName } : null;
       // The forecast check DOLA asks for (guide p. 45): this place's own 2020-2025 household gain at the same pace.
       var hs = isCounty ? (scr && scr.households ? scr.households : null) : null, hrec = null;
@@ -816,7 +824,9 @@
       var ts = t.townSplit, blend = !isCounty && ts ? g.total * ts.blend / ts.used : null;
       var rows = [['State forecast, 2026\u20132036 (used)', r10(g.total)]];
       if (g.range) { rows.push(['High end of past forecasts (1.38\u00d7)', r10(g.range.high)]); rows.push(['Low end of past forecasts (0.07\u00d7)', r10(g.range.low)]); }
+      var halfFig = !isCounty && ts && ts.half != null ? g.total * ts.half / ts.used : null;
       if (blend != null && Math.abs(blend - g.total) >= 10) rows.push([ts.inCount ? 'By today\u2019s household share alone' : 'By where county growth landed since 2010', r10(blend)]);
+      if (halfFig != null && Math.abs(halfFig - g.total) >= 10) rows.push(['Half by households, half by growth since 2010 (the count until 29 Dec 2026)', r10(halfFig)]);
       var p10 = t.pace10;
       if (p10) rows.push([nm + '\u2019s ' + p10.from + '\u2013' + p10.to + ' pace, 10 years', r10(p10.tenYear)]);
       if (pc) rows.push([nm + '\u2019s ' + pc.from + '\u2013' + pc.to + ' pace, 10 years', r10(pc.tenYear)]);
@@ -826,7 +836,11 @@
         (p10 ? ' At ' + nm + '\u2019s own pace since ' + p10.from + ' (about ' + num(Math.round(p10.perYear)) + ' households a year) it would be about ' + num(r10(p10.tenYear)) + '.' : '') +
         (pc ? ' At ' + nm + '\u2019s own pace since ' + pc.from + ' (about ' + num(Math.round(pc.perYear)) + ' households a year) it would be about ' + num(r10(pc.tenYear)) + '.' : '');
       var note = (g.range ? 'Range: across 1,177 county trend forecasts launched 1980\u20132015, actual 10-year growth came in at 0.07 to 1.38 times the forecast in two of three cases, more often over than under (COHO backtest, 26 Dec 2026, State Demography Office estimates 1970\u20132025). ' : '') +
-        (blend != null && Math.abs(blend - g.total) >= 10 ? (ts.inCount
+        (ts && !isCounty && ts.basis === 'household_growth_recent' && ts.recent != null
+          ? nm + ' holds ' + (ts.household * 100).toFixed(1) + '% of ' + countyName + '\u2019s households (Census ACS 2020\u20132024) and took ' + (ts.growth * 100).toFixed(1) + '% of its household growth from 2010 to 2024 (Census 2010, State Demography Office 2024). Lately it took about ' + (ts.recent * 100).toFixed(1) + '% of the county\u2019s change: the middle of its shares of households added 2020\u20132025 (State Demography Office), of homes permitted 2016\u20132025 (Census, years it reported in full) and of workers living there (Census LODES). The count gives it four fifths of half by each and one fifth the recent share, ' + (ts.used * 100).toFixed(1) + '%: tested on 2015\u20132020 and 2020\u20132024 in 50 county tests, that mix placed 21.3% of county growth in the wrong town or outside the towns, against 22.0% for half by each (COHO backtest, 29 Dec 2026). By the household share alone, and by half each, it would get the figures shown. '
+          : ts && !isCounty && ts.basis === 'growth_built_out'
+          ? nm + ' holds ' + (ts.household * 100).toFixed(1) + '% of ' + countyName + '\u2019s households (Census ACS 2020\u20132024), but since 2020 it has added almost none of the county\u2019s households or permits (State Demography Office, Census), so the count gives it its share of the county\u2019s household growth from 2010 to 2024 alone, ' + (ts.growth * 100).toFixed(1) + '% (Census 2010, State Demography Office 2024): tested on 2015\u20132020 and 2020\u20132024 in 50 county tests, this rule for towns that have stopped growing, with the recent share for the rest, placed 21.3% of county growth in the wrong town or outside the towns, against 22.0% (COHO backtest, 29 Dec 2026). By the household share alone, and by half each, it would get the figures shown. '
+          : blend != null && Math.abs(blend - g.total) >= 10 ? (ts.inCount
           ? nm + ' holds ' + (ts.household * 100).toFixed(1) + '% of ' + countyName + '\u2019s households (Census ACS 2020\u20132024) and took ' + (ts.growth * 100).toFixed(1) + '% of its household growth from 2010 to 2024 (Census 2010, State Demography Office 2024). The count gives it county growth half by each, ' + (ts.used * 100).toFixed(1) + '%: tested on 2010\u20132020 and 2020\u20132024, that split beat the household share alone in 5 of 6 county tests (COHO backtest, 26 Dec 2026). By the household share alone it would get the figure shown. '
           : nm + ' holds ' + (ts.used * 100).toFixed(1) + '% of ' + countyName + '\u2019s households (Census ACS 2020\u20132024), the share the count uses, and took ' + (ts.growth * 100).toFixed(1) + '% of its household growth from 2010 to 2024 (Census 2010, State Demography Office 2024). The count gives it county growth by its household share; split half by that and half by where growth landed, it would get the figure shown. Where growth lands follows where homes get built, so the count keeps the household share. ') : '') +
         (p10 ? 'Pace since ' + p10.from + ': Census ' + p10.from + ' households and the State Demography Office\u2019s ' + p10.to + ' estimate. ' : '') +
