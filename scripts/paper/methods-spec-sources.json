@@ -252,6 +252,16 @@
           "sha": "ff957b112535937e"
         },
         {
+          "file": "scripts/hna/apply_chas_renter_demand.py",
+          "function": "apply",
+          "sha": "f0186574539f00df"
+        },
+        {
+          "file": "scripts/hna/apply_chas_renter_demand.py",
+          "function": "finish",
+          "sha": "edb2299911dae7b0"
+        },
+        {
           "file": "scripts/hna/build_place_chas.py",
           "function": "aggregate_place",
           "sha": "095d3e0bcf389340"
@@ -297,7 +307,7 @@
           "sha": "e16719c5d9a3048a"
         }
       ],
-      "reviewed": "2026-12-28"
+      "reviewed": "2026-12-29"
     },
     {
       "section": "m-footprint",

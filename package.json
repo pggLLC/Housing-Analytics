@@ -164,6 +164,7 @@
     "test:utility-allowance-basis": "node test/utility-allowance-basis.test.js",
     "test:utility-allowance-absence": "node test/utility-allowance-absence.test.mjs",
     "test:ami-gap-sign-convention": "node test/ami-gap-sign-convention.test.js",
+    "test:ami-gap-chas-tiers": "node test/ami-gap-chas-tiers.test.js",
     "test:place-pages": "node test/place-pages.test.js",
     "test:place-pages-fresh": "python3 scripts/check-place-pages-fresh.py",
     "test:hna-views-fresh": "python3 scripts/hna/build_hna_views.py --check && node test/hna-cdp-deep-link.test.js",
