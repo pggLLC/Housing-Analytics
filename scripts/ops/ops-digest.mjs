@@ -132,7 +132,7 @@ export function classifyFailures({ failures, history, openPulls, defaultBranch =
   const startMs = windowStart ? windowStart.getTime() : -Infinity;
   for (const run of failures) {
     const carried = Date.parse(run.created_at) < startMs;
-    const key = runKey(run);
+    const key = run.historyKey || runKey(run);
     const runs = history.get(key) || [];
     const latest = runs[0];
     const onMain = run.head_branch === defaultBranch && !runFromFork(run);
@@ -161,7 +161,7 @@ export function classifyFailures({ failures, history, openPulls, defaultBranch =
     // push re-runs a live check, so an old red with nothing after it means
     // the workflow no longer runs that way. Scheduled and deploy jobs carry.
     if (carried && section === 'main' && (!latest || Date.parse(latest.created_at) < startMs - 12 * 3600000)) continue;
-    const gkey = `${section}|${runKey(run)}|${pr ? pr.number : ''}`;
+    const gkey = `${section}|${run.historyKey || runKey(run)}|${pr ? pr.number : ''}`;
     const g = groups.get(gkey) || {
       section, name: run.name, branch: run.head_branch, event: run.event,
       count: 0, first: run.created_at, last: run.created_at, url: run.html_url, pr,
@@ -209,16 +209,18 @@ export function runKey(run) {
 export const DEFAULT_CEILING_MINUTES = 360;
 export function workflowCeilings(yamlText) {
   const byJob = new Map();
+  const jobIds = new Set();
   let max = 0;
   const lines = String(yamlText || '').split('\n');
   const start = lines.findIndex((l) => /^jobs:\s*$/.test(l));
-  if (start < 0) return { byJob, max: DEFAULT_CEILING_MINUTES };
+  if (start < 0) return { byJob, jobIds, max: DEFAULT_CEILING_MINUTES };
   let cur = null;
   const close = () => {
     if (!cur) return;
     const t = cur.timeout || DEFAULT_CEILING_MINUTES;
     if (cur.name) byJob.set(cur.name, t);
     byJob.set(cur.id, t);
+    jobIds.add(cur.id);
     max = Math.max(max, t);
   };
   for (const line of lines.slice(start + 1)) {
@@ -232,7 +234,7 @@ export function workflowCeilings(yamlText) {
     if (t) cur.timeout = Number(t[1]);
   }
   close();
-  return { byJob, max: max || DEFAULT_CEILING_MINUTES };
+  return { byJob, jobIds, max: max || DEFAULT_CEILING_MINUTES };
 }
 const ceilingCache = new Map();
 export function ceilingFor(workflowPath, jobName = null) {
@@ -278,12 +280,61 @@ export function jobOutcomes(workflowPath, jobs, ceilingOf = ceilingFor) {
   }, ceilingOf(workflowPath, j.name)));
 }
 
+/** One job's outcome: 'failure' | 'success' | null (skipped, evicted, stopped by hand). */
+export function jobOutcome(workflowPath, job, ceilingOf = ceilingFor) {
+  if (job.conclusion === 'failure' || job.conclusion === 'timed_out') return 'failure';
+  if (job.conclusion === 'success') return 'success';
+  if (job.conclusion === 'cancelled') return jobOutcomes(workflowPath, [job], ceilingOf)[0] === OUTCOME.TIMED_OUT ? 'failure' : null;
+  return null;
+}
+
+/** Workflows with more than one job may run different jobs on different crons. */
+export function jobCount(workflowPath) {
+  ceilingFor(workflowPath);
+  return Math.max(1, ceilingCache.get(workflowPath).jobIds.size);
+}
+
+/**
+ * Per-job histories of a workflow's runs (newest first): job name -> list of
+ * { ...run, conclusion, outcome } holding only runs where that job really ran.
+ * A later success of a different job never counts as this job's recovery.
+ */
+export function perJobHistory(workflowPath, runsWithJobs, ceilingOf = ceilingFor) {
+  const byJob = new Map();
+  for (const { run, jobs } of runsWithJobs) {
+    for (const job of jobs || []) {
+      const outcome = jobOutcome(workflowPath, job, ceilingOf);
+      if (!outcome) continue;
+      if (!byJob.has(job.name)) byJob.set(job.name, []);
+      byJob.get(job.name).push({ ...run, conclusion: outcome, outcome, job: job.name, html_url: job.html_url || run.html_url });
+    }
+  }
+  return byJob;
+}
+
+const JOB_SPLIT_EVENTS = new Set(['schedule', 'workflow_dispatch']);
+const jobsCache = new Map();
+async function runJobs(gh, runId) {
+  if (!jobsCache.has(runId)) jobsCache.set(runId, ((await gh.get(`/actions/runs/${runId}/jobs?per_page=100`)).jobs) || []);
+  return jobsCache.get(runId);
+}
+
+/**
+ * Judge a run only by the named jobs: 'failure' if any of them failed (or
+ * timed out), 'success' if they ran clean, null if none of them ran.
+ */
+export function outcomeForJobs(workflowPath, jobs, names, ceilingOf = ceilingFor) {
+  const outs = (jobs || []).filter((j) => names.includes(j.name)).map((j) => jobOutcome(workflowPath, j, ceilingOf)).filter(Boolean);
+  if (outs.includes('failure')) return 'failure';
+  return outs.length ? 'success' : null;
+}
+
 /** Read steps and ceilings for the cancelled runs in a list (others unchanged). */
 export async function withCancelDetail(gh, runs) {
   const out = [];
   for (const run of runs) {
     if (run.conclusion !== 'cancelled') { out.push(run); continue; }
-    const jobs = await gh.get(`/actions/runs/${run.id}/jobs`);
+    const jobs = { jobs: await runJobs(gh, run.id) };
     out.push({ ...run, stepsRun: stepsRunOf(jobs.jobs), jobOutcomes: jobOutcomes(run.path, jobs.jobs) });
   }
   return out;
@@ -558,14 +609,20 @@ async function fetchLive(siteUrl) {
   } catch { return null; }
 }
 
+// Each probe gets 20 seconds: four probes plus the retry wait stay well
+// inside the job's 10-minute limit, leaving time to send the alert.
+export const SITE_PROBE_TIMEOUT_MS = 20000;
 async function checkSite(siteUrl, retryDelayMs) {
   async function once() {
     const out = [];
     for (const path of ['/', '/version.json']) {
       try {
-        const res = await fetch(`${siteUrl}${path}?ts=${Date.now()}`, { redirect: 'follow' });
+        const res = await fetch(`${siteUrl}${path}?ts=${Date.now()}`, { redirect: 'follow', signal: AbortSignal.timeout(SITE_PROBE_TIMEOUT_MS) });
         if (!res.ok) out.push(`${path} answered ${res.status}`);
-      } catch (e) { out.push(`${path} ${e.cause?.code || e.message}`); }
+        else await res.arrayBuffer();
+      } catch (e) {
+        out.push(e.name === 'TimeoutError' ? `${path} gave no answer in ${SITE_PROBE_TIMEOUT_MS / 1000} seconds` : `${path} ${e.cause?.code || e.message}`);
+      }
     }
     return out;
   }
@@ -676,12 +733,38 @@ async function runSummary(gh, { siteUrl, defaultBranch, now, windowStart }) {
   const cancelled = Math.max(0, cancelledAll - timeoutsInWindow);
   const { total: skipped } = await gh.runs(`status=skipped&${created}`, 1);
 
+  // A workflow with several jobs may run them on different crons, so each
+  // failure there is tracked by the jobs that failed: only a later clean run
+  // of those same jobs counts as fixed.
+  // (Scheduled and hand-started runs only: PR and push checks run all their jobs every time.)
+  // Each failed job becomes its own entry, so it groups with the same job's
+  // other failures and is fixed only by that job's next clean run.
+  const expanded = [];
+  for (const run of failures) {
+    if (!JOB_SPLIT_EVENTS.has(run.event) || jobCount(run.path) < 2) { expanded.push(run); continue; }
+    const failed = (await runJobs(gh, run.id)).filter((j) => jobOutcome(run.path, j) === 'failure');
+    if (!failed.length) { expanded.push(run); continue; }
+    for (const j of failed) {
+      expanded.push({ ...run, name: `${run.name} / ${j.name}`, html_url: j.html_url || run.html_url,
+        failedJobs: [j.name], historyKey: `${runKey(run)}|job:${j.name}` });
+    }
+  }
+  failures.splice(0, failures.length, ...expanded);
   const history = new Map();
   for (const run of failures) {
-    const key = runKey(run);
+    const key = run.historyKey || runKey(run);
     if (history.has(key)) continue;
     const r = await gh.get(`/actions/workflows/${run.workflow_id}/runs?branch=${encodeURIComponent(run.head_branch)}&status=completed&per_page=20`);
-    const same = (r.workflow_runs || []).filter((x) => runKey(x) === key);
+    const same = (r.workflow_runs || []).filter((x) => runKey(x) === runKey(run));
+    if (run.failedJobs) {
+      const judged = [];
+      for (const x of same.filter((y) => JOB_SPLIT_EVENTS.has(y.event)).slice(0, 10)) {
+        const outcome = outcomeForJobs(run.path, await runJobs(gh, x.id), run.failedJobs);
+        if (outcome) judged.push({ ...x, conclusion: outcome });
+      }
+      history.set(key, judged);
+      continue;
+    }
     history.set(key, (await withCancelDetail(gh, same.filter((x) => x.event === 'schedule' || x.conclusion !== 'cancelled')))
       .map((x) => ({ ...x, conclusion: x.event === 'schedule' ? scheduledOutcome(x) : x.conclusion }))
       .filter((x) => ['success', 'failure'].includes(x.conclusion)));
@@ -741,6 +824,17 @@ async function gatherAlertInputs(gh, { siteUrl, defaultBranch, now, retryDelayMs
     const r = await gh.get(`/actions/workflows/${workflowId}/runs?event=schedule&branch=${defaultBranch}&status=completed&per_page=10`);
     const runs = r.workflow_runs || [];
     const name = knownName || (runs[0] && runs[0].name) || `workflow ${workflowId}`;
+    const wfPath = runs[0] && runs[0].path;
+    if (wfPath && jobCount(wfPath) > 1) {
+      // Several jobs, possibly on different crons: each job keeps its own
+      // record, so one job's success never clears another job's failures.
+      const withJobs = [];
+      for (const run of runs) withJobs.push({ run, jobs: await runJobs(gh, run.id) });
+      for (const [job, list] of perJobHistory(wfPath, withJobs)) {
+        scheduledPairs.push({ name: `${name} / ${job}`, workflowId, runs: list.slice(0, 2) });
+      }
+      continue;
+    }
     scheduledPairs.push({ name, workflowId, runs: lastTwoOutcomes(await withCancelDetail(gh, runs)) });
   }
 

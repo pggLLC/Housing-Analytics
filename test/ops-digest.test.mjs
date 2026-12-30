@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 import {
   summaryWindow, classifyFailures, evaluateAlerts, buildSummary, buildAlertEmail,
   textToHtml, MIN_GAP_HOURS, ALERT_LABEL, scheduledOutcome, lastTwoOutcomes, WORKFLOW_MARKER,
-  latestSlot, summaryDue, auditJobOutcome, runKey, runFromFork, workflowCeilings, ceilingFor, stepsRunOf, jobOutcomes,
+  latestSlot, summaryDue, auditJobOutcome, runKey, runFromFork, workflowCeilings, ceilingFor, stepsRunOf, jobOutcomes, perJobHistory, outcomeForJobs, evaluateAlerts as evalAlerts, SITE_PROBE_TIMEOUT_MS,
 } from '../scripts/ops/ops-digest.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -390,4 +390,34 @@ test('two fork PRs on the same branch name stay two problems', () => {
   ];
   const c = classifyFailures({ failures: [a, b], history: new Map([[runKey(a), [a]], [runKey(b), [b]]]), openPulls: prs });
   assert.deepEqual(c.open.map((g) => g.pr.number).sort(), [1, 2]);
+});
+
+test('jobs on separate crons keep separate records (chfa-qap-watch shape)', () => {
+  const yaml = 'on: push\njobs:\n  watch:\n    timeout-minutes: 20\n  funding-watch:\n    timeout-minutes: 30\n';
+  const ceil = (p, name) => { const c = workflowCeilings(yaml); return (name && c.byJob.get(name)) || c.max; };
+  const j = (name, conclusion) => ({ name, conclusion, steps: [{ conclusion: 'success' }] });
+  const r = (id, day) => ({ id, created_at: `2026-12-${day}T14:00:00Z`, html_url: `https://x/${id}` });
+  // newest first: daily funding passes, weekly watch failed twice.
+  const runs = [
+    { run: r(5, 30), jobs: [j('watch', 'skipped'), j('funding-watch', 'success')] },
+    { run: r(4, 29), jobs: [j('watch', 'skipped'), j('funding-watch', 'success')] },
+    { run: r(3, 23), jobs: [j('watch', 'failure'), j('funding-watch', 'skipped')] },
+    { run: r(2, 16), jobs: [j('watch', 'failure'), j('funding-watch', 'skipped')] },
+  ];
+  const by = perJobHistory('x.yml', runs, ceil);
+  const pairs = [...by].map(([job, list]) => ({ name: `CHFA / ${job}`, workflowId: 1, runs: list.slice(0, 2) }));
+  const alerts = evalAlerts({ scheduledPairs: pairs, now: NOW });
+  assert.deepEqual(alerts.map((a) => a.key), ['scheduled-chfa-watch'], 'funding passes do not clear the watch failures');
+  assert.equal(outcomeForJobs('x.yml', runs[0].jobs, ['watch'], ceil), null, 'a run where watch was skipped says nothing about watch');
+  assert.equal(outcomeForJobs('x.yml', runs[2].jobs, ['watch'], ceil), 'failure');
+});
+
+test('site probes have a deadline well inside the job limit', () => {
+  assert.ok(SITE_PROBE_TIMEOUT_MS <= 30000);
+  const src = fs.readFileSync(path.join(root, 'scripts/ops/ops-digest.mjs'), 'utf8');
+  assert.match(src, /signal: AbortSignal\.timeout\(SITE_PROBE_TIMEOUT_MS\)/);
+  const wf = fs.readFileSync(path.join(root, '.github/workflows/ops-digest.yml'), 'utf8');
+  const limit = Number(/timeout-minutes:\s*(\d+)/.exec(wf)[1]);
+  // 4 probes + retry wait (default 180 s) must leave several minutes.
+  assert.ok((4 * SITE_PROBE_TIMEOUT_MS + 180000) / 60000 < limit - 4, `probes fit in ${limit} min with room to send`);
 });
