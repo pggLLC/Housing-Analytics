@@ -210,7 +210,7 @@ test('a combined area resets HUD\'s cells, not just hides the card', () => {
   const body = src.slice(i, src.indexOf('\n  }\n', i));
   assert.ok(/renderChasAvailableShortfall\(null, null\)/.test(body), 'the combined path does not reset HUD\'s cells');
   const fn = src.slice(src.indexOf('function renderChasAvailableShortfall'));
-  assert.ok(/vEl\.textContent = ok\(short\) \? fmt\(short\) : '—'/.test(fn), 'a missing figure is not written as a dash');
+  assert.ok(/vEl\.textContent = ok\(short\)( && !tiny)? \? fmt\(short\) : '—'/.test(fn), 'a missing figure is not written as a dash');
 });
 
 console.log(failures === 0
