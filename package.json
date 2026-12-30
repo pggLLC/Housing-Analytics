@@ -11,6 +11,7 @@
     "test:member-sign-in": "node test/member-sign-in.test.mjs",
     "test:gap-fillers": "node test/gap-fillers.test.js",
     "test:gap-fillers-downloads": "node test/gap-fillers-downloads.test.js",
+    "test:gap-fillers-award": "node test/gap-fillers-award.test.js",
     "serve": "http-server . -p 3000",
     "build": "npm run validate",
     "build:public": "node scripts/build-public-site.mjs",
