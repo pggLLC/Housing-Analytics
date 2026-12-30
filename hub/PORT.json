@@ -21,7 +21,7 @@
   "policy-hub.html"
  ],
  "lab": {
-  "commit": "7817a786df23a53a0e14b708e3cb0c84b41bbbfa",
+  "commit": "5da6f04e1501df58ae2efda803d70b04428f54d3",
   "dirty": false
  },
  "files": {
@@ -96,7 +96,7 @@
   "hub/map-reset.js": "496c78df7745a05c22ca57db5608fb8897ddb84d7d95758a5f8da383fa0dd989",
   "hub/map-zoom.js": "305777fd30b0de23942b0d6e8a65df09c34b80914538182777dfa1e012f47e26",
   "hub/market-pull.js": "2201bcb027f7258cabeb5362a7731f83e347deb4586996b0413486186e905c95",
-  "hub/market.js": "bd14f2be5e2d96df69c9e2b5709c6e64379a8a6df5d9b312580797df7a5bc1f6",
+  "hub/market.js": "e394fe63ff1fcc3ad299ef676e27f8873e36fb1dc3d69b7c21d6ee585e1ba5d8",
   "hub/middle-income.css": "d6ee8edc88955d68fc798e4ed247954c3d0900fd11bf62fba990ad09855ed22e",
   "hub/middle-income.js": "d721ff3767d826611a60bfaf2cee7c5c27302c8513e0598aa3b23d062f720604",
   "hub/nav.js": "8fb4be19d0c2bd0dc998c86867125c6175348193aff288a733fa7bf57556ec3e",

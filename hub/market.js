@@ -431,11 +431,15 @@
   // floor, not a forecast: each household is counted at the bottom of its income band, so it can pay at least what
   // the band's lower limit can. Renters only, as the likely first-time buyers; no pace or capture (those stay in the
   // member study).
+  // The buying counts price every band at the 4-person income limit, so they read the 4-person ACS bands. Since HA #3552
+  // households_le_ami_pct holds HUD CHAS counts sized to each household, which mixed with the ACS renter total gave Vilas
+  // "19 of the 34" though it has 28 renters (Codex P1 on HA #3547). Older records without the ACS copy keep the one field.
+  function acsBands(rec) { return rec && (rec.households_le_ami_pct_acs || rec.households_le_ami_pct); }
   var BUY_FLOORS = [['30', '40', 0.3], ['40', '50', 0.4], ['50', '60', 0.5], ['60', '70', 0.6], ['70', '80', 0.7], ['80', '100', 0.8]];
   // Renter households here who could pay a price from income alone, counted the buyer count's way (each band at its
   // floor), with the renters at or below 100% AMI and those above it, who are not priced. Null without the record.
   function renterReach(s, ami, price) {
-    var OF = global.OwnershipFinance, rec = s.place && s.place.rec, hh = rec && rec.households_le_ami_pct;
+    var OF = global.OwnershipFinance, rec = s.place && s.place.rec, hh = acsBands(rec);
     if (!OF || !hh || !ami || !(price > 0)) return null;
     // edge: households in a band whose floor can't pay the price but whose top can, so some of them could
     // (Codex on HA #3547: Aurora read "none" though 95% AMI could pay its $463,000 home).
@@ -467,7 +471,7 @@
       ' The capture rate above does not change. <a href="#/for-sale?g=' + esc(encodeURIComponent(g)) + '">Buyer market check →</a>';
   }
   function buyerPart(s, r, price, sold) {
-    var OF = global.OwnershipFinance, rec = s.place && s.place.rec, hh = rec && rec.households_le_ami_pct;
+    var OF = global.OwnershipFinance, rec = s.place && s.place.rec, hh = acsBands(rec);
     if (!OF || !hh || !r.ami) return '';
     var rows = BUY_FLOORS.map(function (b) {
       var lo = +hh[b[0]], hi = +hh[b[1]];
