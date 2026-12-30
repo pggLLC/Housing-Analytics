@@ -846,7 +846,7 @@ async function gatherAlertInputs(gh, { siteUrl, defaultBranch, now, retryDelayMs
   const { runs: timedOutScheduled } = await gh.runs(`status=timed_out&event=schedule&branch=${defaultBranch}&created=%3E%3D${since}`, 2);
   const candidates = new Map();
   for (const run of [...failedScheduled, ...timedOutScheduled, ...cancelledScheduled.filter((r) => scheduledOutcome(r) === 'failure')]) {
-    if (run.path !== AUDIT_WORKFLOW_PATH && !candidates.has(run.workflow_id)) candidates.set(run.workflow_id, run.name);
+    if (!candidates.has(run.workflow_id)) candidates.set(run.workflow_id, run.name);
   }
   for (const issue of existing) {
     const m = WORKFLOW_MARKER.exec(issue.body || '');
@@ -882,6 +882,9 @@ async function gatherAlertInputs(gh, { siteUrl, defaultBranch, now, retryDelayMs
         cur = await pageOf(workflowId, page);
       }
       for (const [job, list] of perJobHistory(wfPath, withJobs)) {
+        // The audit's main job has its own alert (daily-audit-failed); its
+        // other jobs, such as Chart Axes, are judged here like any job.
+        if (wfPath === AUDIT_WORKFLOW_PATH && job === AUDIT_JOB_NAME) continue;
         scheduledPairs.push({ name: `${name} / ${job}`, workflowId, runs: list.slice(0, 2) });
       }
       continue;

@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 import {
   summaryWindow, classifyFailures, evaluateAlerts, buildSummary, buildAlertEmail,
   textToHtml, MIN_GAP_HOURS, ALERT_LABEL, scheduledOutcome, lastTwoOutcomes, WORKFLOW_MARKER,
-  latestSlot, summaryDue, auditJobOutcome, runKey, runFromFork, workflowCeilings, ceilingFor, stepsRunOf, jobOutcomes, perJobHistory, outcomeForJobs, evaluateAlerts as evalAlerts, SITE_PROBE_TIMEOUT_MS, scheduledHoldKeys, longEnoughToTimeOut,
+  latestSlot, summaryDue, auditJobOutcome, runKey, runFromFork, workflowCeilings, ceilingFor, stepsRunOf, jobOutcomes, perJobHistory, outcomeForJobs, evaluateAlerts as evalAlerts, SITE_PROBE_TIMEOUT_MS, scheduledHoldKeys, longEnoughToTimeOut, jobCount,
 } from '../scripts/ops/ops-digest.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -477,4 +477,11 @@ test('a push run that passes the same job fixes a scheduled per-job failure', ()
   const c = classifyFailures({ failures: [f], history: new Map([['k', [pass, f]]]), openPulls: [] });
   assert.equal(c.open.length, 0);
   assert.equal(c.fixed, 1);
+});
+
+test('the audit workflow\'s other jobs get the twice-in-a-row alert; its main job keeps its own', () => {
+  const src = fs.readFileSync(path.join(root, 'scripts/ops/ops-digest.mjs'), 'utf8');
+  assert.doesNotMatch(src, /run\.path !== AUDIT_WORKFLOW_PATH/);
+  assert.match(src, /if \(wfPath === AUDIT_WORKFLOW_PATH && job === AUDIT_JOB_NAME\) continue;/);
+  assert.ok(jobCount('.github/workflows/daily-audit-system.yml') > 1, 'audit workflow is multi-job, so it goes the per-job path');
 });
