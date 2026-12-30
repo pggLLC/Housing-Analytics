@@ -194,7 +194,7 @@
       interestRate: safeVal('dc-rate'),
       loanTerm:     safeVal('dc-term'),
       countyFips:   safeVal('dc-county-select'),
-      unitMix: [20, 30, 40, 50, 60, 70, 80, 100, 110, 120].reduce(function (acc, pct) {
+      unitMix: [20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140].reduce(function (acc, pct) {
         acc[pct] = {
           units: safeVal('dc-units-' + pct),
           enabled: safeChecked('dc-chk-' + pct),

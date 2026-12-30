@@ -217,8 +217,18 @@
     return '';
   }
 
-  function srcLine(m) {
-    var list = m.src.slice();
+  // The AMI gap's source per county (Codex on HA #3552): in a CHAS file one county can fall back to ACS, so its
+  // tooltip and panel name its own basis, and the map-wide line says when the file mixes the two.
+  var GAP_ACS = SRC.acsGap.slice(), GAP_CHAS = null, GAP_BY_FIPS = {};
+  function gapSrcFor(geoid) {
+    if (!GAP_CHAS) return GAP_ACS;
+    var c = GAP_BY_FIPS[geoid];
+    return c && c.demand_source && c.demand_source !== 'chas_renter_by_hamfi' ? GAP_ACS : GAP_CHAS;
+  }
+  function srcOf(m, geoid) { return m.id === 'per10' && geoid ? [gapSrcFor(geoid)] : m.src; }
+
+  function srcLine(m, geoid) {
+    var list = srcOf(m, geoid).slice();
     if (m.id === 'need' && ext.needDate) list = [[SRC.rank[0] + ', ' + ext.needDate, SRC.rank[1]], ['built from Census ACS, HUD CHAS, the State Demography Office and others', null]];
     return list.map(function (x) { return x[1] ? '<a href="' + esc(x[1]) + '" rel="noopener">' + esc(x[0]) + '</a>' : esc(x[0]); }).join(' · ');
   }
@@ -258,11 +268,11 @@
     if (trendOn(m)) return { fill: NONE, tip: name + (v != null ? ': ' + fmt(m, v) + ' today' : '') };
     if (!s.ready) return { fill: NONE, tip: name + ': loading' };
     if (v == null) return { fill: NONE, tip: name + ': ' + (m.blank || 'not published') };
-    if (s.unreliable[geoid]) return { fill: GREY, tip: name + ' · ' + m.tenure + ': ' + m.label.toLowerCase() + ' · ' + fmt(m, v) + (m.unit ? ' ' + m.unit : '') + ', too uncertain to rank · ' + m.src[0][0] };
+    if (s.unreliable[geoid]) return { fill: GREY, tip: name + ' · ' + m.tenure + ': ' + m.label.toLowerCase() + ' · ' + fmt(m, v) + (m.unit ? ' ' + m.unit : '') + ', too uncertain to rank · ' + srcOf(m, geoid)[0][0] };
     // The tooltip standard (paul, 15 Nov): place, who it counts, the value with its unit, its rank, and the source.
     var r = rankOf(m, s, geoid);
     return { fill: sc.color(v), tip: name + ' · ' + m.tenure + ': ' + m.label.toLowerCase() + ' · ' + fmt(m, v) + (m.unit ? ' ' + m.unit : '') +
-      (r ? ' · ' + ordinal(r.n) + ' of ' + r.of + ' (1st = most need)' : '') + ' · ' + m.src[0][0] };
+      (r ? ' · ' + ordinal(r.n) + ' of ' + r.of + ' (1st = most need)' : '') + ' · ' + srcOf(m, geoid)[0][0] };
   }
 
   // ---- trend (rent as a share of income only: the one measure with Census history back to 1980) ----
@@ -383,7 +393,7 @@
     return '<h3 class="cn-title" tabindex="-1">' + esc(name) + '</h3>' +
       '<p class="cn-now-label">' + tenureTag(m) + ' ' + esc(m.label) + '</p>' + now +
       (m.id === 'rent_to_income' ? trendLine(g, name) : '') +
-      '<p class="note cn-src metric-source">Source: ' + srcLine(m) + '</p>' +
+      '<p class="note cn-src metric-source">Source: ' + srcLine(m, g) + '</p>' +
       countyList(names, g) +
       '<h4>All measures for ' + esc(name) + '</h4><p class="note">Rank 1 is the most need. Pick one to map it.</p><ul class="cn-list">' + list + '</ul>' +
       '<div class="actions"><a class="button-link" href="#/place/' + esc(g) + '">Needs assessment for ' + esc(name) + '</a>' +
@@ -407,6 +417,17 @@
   // The whole figure, for the first draw of the page.
   function figure(d, params) {
     lastData = d;
+    var gm = d && d.gapCounty && d.gapCounty.meta;
+    // Since 29 Dec 2026 the AMI gap's 30-80% tiers are HUD CHAS on both sides (HA apply_chas_renter_demand.py).
+    // SRC.acsGap is shared by reference with MEASURES, so one change relabels every use.
+    GAP_BY_FIPS = {};
+    ((d && d.gapCounty && d.gapCounty.counties) || []).forEach(function (c) { GAP_BY_FIPS[c.fips] = c; });
+    if (gm && gm.demand_source === 'chas_renter_by_hamfi') {
+      GAP_CHAS = ['HUD CHAS ' + String(gm.chas_vintage || '2019-2023').replace('-', '\u2013') + ' renters and rental homes by income', SRC.chas[1]];
+      var mixed = Object.keys(GAP_BY_FIPS).some(function (k) { return gapSrcFor(k) === GAP_ACS; });
+      SRC.acsGap[0] = GAP_CHAS[0] + (mixed ? '; ' + GAP_ACS[0] + ' for counties CHAS does not cover' : '');
+      SRC.acsGap[1] = GAP_CHAS[1];
+    } else { GAP_CHAS = null; SRC.acsGap[0] = GAP_ACS[0]; SRC.acsGap[1] = GAP_ACS[1]; }
     fromParams(params);
     start();
     var m = BY_ID[state.m], s = series(m.id, d), sc = scale(m, s), names = namesOf(d);

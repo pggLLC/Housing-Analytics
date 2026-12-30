@@ -78,7 +78,7 @@
     return head + '<p>' + esc(names.join(' + ') + ' combines ' + picked.length + ' jurisdictions. Aggregated values are screening estimates from summed CHAS and AMI-gap inputs; panels that cannot be safely aggregated are marked unavailable.') + '</p>' +
       cards + quality + bands + gapHtml + notAdded +
       '<p class="source-line"><span>Source</span> <a href="' + CHAS_URL + '">HUD CHAS ' + esc(cm.vintage || '') + '</a>' + (pm.generated_at ? ', town figures from HUD’s place table (apportioned from tracts only where HUD publishes no place row) ' + esc(String(pm.generated_at).slice(0, 10)) : '') +
-      '; <a href="' + ACS_URL + '">Census ACS 5-year ' + esc(gm.acs_year || '') + '</a> against HUD ' + esc(gm.hud_income_limits_year || '') + ' income limits, built ' + esc(String(gm.generated_at || '').slice(0, 10)) + '</p></section>';
+      (gm.demand_source === 'chas_renter_by_hamfi' ? '; AMI gap from <a href="' + CHAS_URL + '">HUD CHAS ' + esc(gm.chas_vintage || '') + '</a> at 30% to 80% AMI and ' : '; ') + '<a href="' + ACS_URL + '">Census ACS 5-year ' + esc(gm.acs_year || '') + '</a> against HUD ' + esc(gm.hud_income_limits_year || '') + ' income limits' + (gm.demand_source === 'chas_renter_by_hamfi' ? ' at 100%' : '') + ', built ' + esc(String(gm.generated_at || '').slice(0, 10)) + '</p></section>';
   }
 
   global.LabCombine = { section: section, FILES: FILES };

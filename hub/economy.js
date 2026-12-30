@@ -11,6 +11,12 @@
 // reading on or before the same date a year back, so a month FRED never published is not miscounted.
 (function (global) {
   'use strict';
+  // AAMD's quarter as "Q2 2026", with the file's vintage_note ("latest public", paul 29 Dec 2026) while AAMD
+  // posts newer quarters for members only (data/market/aamd-denver-vacancy.json meta).
+  function aamdQuarter(meta) {
+    var q = String(meta && meta.vintage || '').replace(/^(\d{4})-(Q\d)$/, '$2 $1');
+    return q && meta.vintage_note ? q + ', ' + meta.vintage_note : q;
+  }
 
   var Shell = global.LabShell, T = global.LabTpl, UI = global.LabUI;
   var esc = Shell.esc, num = UI.num;
@@ -284,13 +290,13 @@
     if (m) {
       var rows = Object.keys(aamd.counties || {}).map(function (k) { return { county: k, vac: aamd.counties[k].stabilized_vacancy_pct, rent: aamd.counties[k].average_rent }; });
       out += '<h3>Apartment vacancy in metro Denver</h3>' +
-        '<p>Stabilized vacancy is ' + esc(pct(m.stabilized_vacancy_pct)) + ' in ' + esc(String(meta.vintage || '').replace(/^(\d{4})-(Q\d)$/, '$2 $1')) + ', against ' + esc(pct(m.stabilized_vacancy_prior_quarter_pct)) + ' the quarter before and ' + esc(pct(m.stabilized_vacancy_year_ago_pct)) + ' a year earlier. Counting buildings still leasing up, it is ' + esc(pct(m.overall_vacancy_pct)) + '.</p>' +
+        '<p>Stabilized vacancy is ' + esc(pct(m.stabilized_vacancy_pct)) + ' in ' + esc(aamdQuarter(meta)) + ', against ' + esc(pct(m.stabilized_vacancy_prior_quarter_pct)) + ' the quarter before and ' + esc(pct(m.stabilized_vacancy_year_ago_pct)) + ' a year earlier. Counting buildings still leasing up, it is ' + esc(pct(m.overall_vacancy_pct)) + '.</p>' +
         tiles([[pct(m.stabilized_vacancy_pct), 'Stabilized vacancy', ''], [pct(m.overall_vacancy_pct), 'Including lease-up', ''], ['$' + num(m.average_rent), 'Average asking rent (' + '$' + num(m.average_rent_year_ago) + ' a year earlier)', ''],
           ['$' + num(m.average_concession), 'Average concession a month (' + pct(m.concession_pct_of_gross_rent) + ' of rent)', ''], [signed(m.effective_rent_yoy_pct), 'Rent after concessions, on a year', '']]) +
         UI.table('econ-aamd', 'Stabilized vacancy and average rent by county, metro Denver', [
           { key: 'county', label: 'County' }, { key: 'vac', label: 'Stabilized vacancy', num: true, fmt: function (v) { return pct(v); }, tip: 'Share of units empty in buildings past lease-up.' },
           { key: 'rent', label: 'Average rent', num: true, fmt: function (v) { return '$' + num(v); }, tip: 'Gross asking rent; does not take concessions off.' }], rows, { noun: 'counties', placeholder: 'County' }) +
-        '<p class="metric-source">' + link(meta.source || 'Apartment Association of Metro Denver', meta.source_url) + ', ' + esc(String(meta.vintage || '').replace(/^(\d{4})-(Q\d)$/, '$2 $1')) + '. Next report expected ' + esc(String(meta.next_expected_update || '').replace(/^(\d{4})-(Q\d)$/, '$2 $1')) + '.</p>';
+        '<p class="metric-source">' + link(meta.source || 'Apartment Association of Metro Denver', meta.source_url) + ', ' + esc(aamdQuarter(meta)) + '. Next report expected ' + esc(String(meta.next_expected_update || '').replace(/^(\d{4})-(Q\d)$/, '$2 $1')) + '.</p>';
     }
     var act = obs(fred, 'ACTLISCOUCO'), cut = obs(fred, 'PRIREDCOUCO');
     if (act.length) {
@@ -552,7 +558,7 @@
         ytd ? { value: signed(ytd.v), label: 'Colorado homes permitted, Jan–' + MON[ytd.lm - 1] + ' ' + ytd.ly + ' vs ' + (ytd.ly - 1), source: 'Census via FRED', href: fredLink('COBPPRIV') } : null,
         labor && labor.summary ? { value: signed(labor.summary.laborWageYoyPct), label: 'Colorado construction pay on a year, ' + MON[+labor.summary.period.slice(5, 7) - 1] + ' ' + labor.summary.period.slice(0, 4) + ' (preliminary)', source: 'BLS', href: 'https://www.bls.gov/sae/' } : null,
         cour ? { value: pct(cour.value), label: 'Colorado unemployment, ' + when(cour.date), source: 'BLS via FRED', href: fredLink('COUR') } : null,
-        m ? { value: pct(m.stabilized_vacancy_pct), label: 'Metro Denver apartment vacancy, ' + String(aamd.meta.vintage).replace(/^(\d{4})-(Q\d)$/, '$2 $1'), source: 'AAMD', href: aamd.meta.source_url } : null
+        m ? { value: pct(m.stabilized_vacancy_pct), label: 'Metro Denver apartment vacancy, ' + aamdQuarter(aamd.meta), source: 'AAMD', href: aamd.meta.source_url } : null
       ].filter(Boolean)
     });
     var otp = T.onThisPage([
@@ -564,7 +570,7 @@
       '<details class="fold econ-odds"><summary><span class="fold-title">Market-priced macro expectations (Kalshi prediction markets)</span><span class="fold-take">Colorado home prices and permits first, then U.S. housing figures.</span></summary><div class="panel">' + kalshi(got('kalshi')) + '</div></details>' +
       '<details class="fold econ-odds"><summary><span class="fold-title">Prediction markets: real estate, finance and economic outlook (Polymarket)</span><span class="fold-take">The Fed, the 10-year, mortgages, recession, growth, inflation and jobs.</span></summary><div class="panel">' + polymarket(got('poly'), got('curated')) + '</div></details>');
     var rents = section('econ-rents', 'Colorado apartment rents', '',
-      '<p>' + (m ? 'Metro Denver’s average asking rent is $' + num(m.average_rent) + ' (' + esc(String(aamd.meta.vintage).replace(/^(\d{4})-(Q\d)$/, '$2 $1')) + ', AAMD), down from $' + num(m.average_rent_year_ago) + ' a year earlier. ' : '') +
+      '<p>' + (m ? 'Metro Denver’s average asking rent is $' + num(m.average_rent) + ' (' + esc(aamdQuarter(aamd.meta)) + ', AAMD), down from $' + num(m.average_rent_year_ago) + ' a year earlier. ' : '') +
       'Rents for every county (Zillow’s observed rent index and Apartment List) are on the <a href="#/places/deep-dive">Colorado deep dive</a> and <a href="#/places/county-costs">housing costs by county</a>; what a household can afford is in each place’s <a href="#/places">needs assessment</a>.</p>');
     // The page story (paul 11-06): after the four questions, what they add up to for a deal, from the same figures.
     var up = t10 && yi > -1 ? t10.value - t10s[yi].value : null;

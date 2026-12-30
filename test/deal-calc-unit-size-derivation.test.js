@@ -128,7 +128,7 @@ assert.strictEqual(field.value, '70000', 'typed value is kept');
 // Partial data: a 4BR unit under the WA reference blocks the estimate.
 select.value = 'wa-rcw-36-70a-819';
 select.dispatchEvent(new Event('input', { bubbles: true }));
-const firstChecked = [20, 30, 40, 50, 60, 70, 80, 100, 110, 120].find(p => document.getElementById('dc-chk-' + p).checked);
+const firstChecked = [20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140].find(p => document.getElementById('dc-chk-' + p).checked);
 document.getElementById('dc-units-' + firstChecked + '-4br').value = '2';
 document.getElementById('dc-units-' + firstChecked + '-4br').dispatchEvent(new Event('input', { bubbles: true }));
 assert.strictEqual(apply.disabled, true, 'apply disables when the reference lacks a size for a unit type in the mix');

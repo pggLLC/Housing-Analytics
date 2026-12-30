@@ -336,6 +336,8 @@
     // Renters against homes priced for them.
     var amiRec = isCounty ? d.amiCounty.counties.filter(function (c) { return c.fips === g; })[0] : d.amiPlace.places[g];
     var bands = (d.amiPlace.bands || []).map(String).filter(function (b) { return +b <= 100; });
+    // On CHAS the dollar rent is a reference, not the cutoff that counted the homes (Codex on HA #3552).
+    var amiOnChas = amiRec && amiRec.demand_source ? amiRec.demand_source === 'chas_renter_by_hamfi' : !!(d.amiPlace.meta && d.amiPlace.meta.demand_source === 'chas_renter_by_hamfi');
     var amiRows = amiRec ? bands.map(function (b) {
       var hh = amiRec.households_le_ami_pct[b], u = amiRec.units_priced_affordable_le_ami_pct[b];
       return { band: b + '% AMI', rent: amiRec.affordable_rent_monthly[b], hh: hh, units: u, short: hh != null && u != null ? hh - u : null };
@@ -440,6 +442,12 @@
       (at60 && at60.short != null ? (at60.short > 0 ? num(at60.short) + ' more renter household' + (at60.short === 1 ? '' : 's') + ' at or below 60% AMI than homes priced for them. ' : 'At 60% AMI, homes priced for renters outnumber renter households. ') : '') +
       num(near.length) + ' tax credit ' + (near.length === 1 ? 'property' : 'properties') + ' (' + num(nearUnits) + ' affordable homes) ' + (near.length === 1 ? 'sits ' : 'sit ') + where + '.';
     var survey = d.amiPlace.meta.acs_year ? 'ACS ' + (d.amiPlace.meta.acs_year - 4) + '–' + d.amiPlace.meta.acs_year : 'ACS five-year';
+    // On a HUD CHAS record the counts at 30% to 80% are CHAS, each household at its own size's limit, and 100% is CHAS 80%
+    // plus the ACS step from 80% to 100% (Codex on HA #3552).
+    var amiMeta = (isCounty ? d.amiCounty.meta : d.amiPlace.meta) || d.amiPlace.meta;
+    var amiSrc = amiOnChas
+      ? 'HUD CHAS ' + String(amiMeta.chas_vintage || '2019-2023').replace('-', '–') + ' renters and rental homes by income, each household at its own size’s limit, at 30% to 80% AMI; 100% AMI is CHAS at or below 80% plus the ' + survey + ' step from 80% to 100% with HUD ' + amiMeta.hud_income_limits_year + ' income limits, for '
+      : survey + ' with HUD ' + d.amiPlace.meta.hud_income_limits_year + ' income limits for ';
     return head('A one-page view of ' + name + ' for lenders and investors: market, need, competition and local partners.',
       '<span class="scope-tag">' + esc(TYPE[r.type]) + (isCounty ? '' : ' in ' + esc(cname)) + '</span> ' + esc(r.region || '') + ' region. Every figure links to its public source.') +
       picker(list, g) + T.printBar() + UI.intro('Is there a case for affordable rental homes in ' + name + '?', finding) +
@@ -452,8 +460,8 @@
         { key: 'band', label: 'Income band' },
         { key: 'gap', label: 'Short, everyone up to this income', num: true, fmt: gapText, tip: 'Renter households up to the band’s top income less the homes priced for them. It never falls as the band widens: homes priced above what lower incomes can pay do not close their shortfall.' },
         { key: 'hh', label: 'Renters in this band', num: true, fmt: num }, { key: 'units', label: 'Homes priced for this band', num: true, fmt: num },
-        { key: 'rent', label: 'Rent the top of the band can pay', num: true, fmt: money }
-      ], bandRows, { noun: 'income bands', placeholder: 'Income' }) + '<p class="note metric-source">' + esc(survey) + ' with HUD ' + esc(d.amiPlace.meta.hud_income_limits_year) + ' income limits for ' + esc(cname) + '. ' +
+        { key: 'rent', label: amiOnChas ? 'Reference rent at the top of the band (HUD four-person)' : 'Rent the top of the band can pay', num: true, fmt: money }
+      ], bandRows, { noun: 'income bands', placeholder: 'Income' }) + '<p class="note metric-source">' + esc(amiSrc) + esc(cname) + '. ' +
         'Renters and homes are counted in each band. Short counts everyone up to the band’s top income and never falls as the band widens: homes priced above what lower incomes can pay do not close their shortfall. ' +
         'A home priced for a band may be rented by someone who earns more, so short is a minimum.</p>' :
         '<p class="note">No income-band figures on file for ' + esc(name) + '.</p>') +

@@ -2044,11 +2044,21 @@
     var m = (f && f.meta) || {};
     var acs = m.acs_year ? 'Census ACS ' + (Number(m.acs_year) - 4) + '–' + m.acs_year : 'Census ACS 5-year';
     var hud = m.hud_income_limits_year ? 'HUD FY' + m.hud_income_limits_year + ' income limits' : 'HUD income limits';
+    // On HUD CHAS (since 29 Dec 2026, HA #3552): 30-80% are CHAS counts of renters and of homes rented or vacant
+    // for rent, each household held to its own size's limit; 100% adds the Census step from 80%. The rents shown
+    // stay the FY four-person figures, for reference only (Codex on #3552).
+    // The record's own source first: one record can fall back to ACS in a CHAS file (Codex on #3552).
+    var onChas = (rec.demand_source || m.demand_source) === 'chas_renter_by_hamfi';
+    if (lead && onChas) lead = lead.replace('On price alone (Census), ', 'On price alone (HUD CHAS), ');
     return {
       dataUrl: pic.canvas.toDataURL('image/png'), w: W, h: H, lead: lead,
       title: 'Renter households and the homes priced for them, by income' + (name ? ', ' + name : ''),
-      note: 'Each row is one income band. A home is priced for a band when its gross rent is no more than 30% of the band’s income limit; renters with higher incomes can also rent it. Every home counted here is already rented, so more homes than renters in a band does not mean spare homes.',
-      source: acs + ' (B25118) · ' + hud
+      note: onChas
+        ? 'Each row is one income band. From 30% to 80%, HUD CHAS counts renters at or below each income limit for their own household size, and homes rented or vacant for rent whose rent fits that limit; 81% to 100% is the Census count’s own step. Renters with higher incomes can also rent these homes, so more homes than renters in a band does not mean spare homes. The rents shown are the ' + (m.hud_income_limits_year ? 'FY' + m.hud_income_limits_year + ' ' : '') + 'four-person figures, for reference; CHAS did not count homes against them.'
+        : 'Each row is one income band. A home is priced for a band when its gross rent is no more than 30% of the band’s income limit; renters with higher incomes can also rent it. Every home counted here is already rented, so more homes than renters in a band does not mean spare homes.',
+      source: onChas
+        ? 'HUD CHAS ' + (m.chas_vintage || '2019–2023').replace('-', '–') + ' (30–80% AMI) · ' + acs + ' (B25118, B25063) step from 80% to 100% · ' + hud
+        : acs + ' (B25118) · ' + hud
     };
   }
 
@@ -2153,16 +2163,28 @@
     var gp = (gr && gr.rec) || {};
     var le30 = (gp.households_le_ami_pct || {})['30'], homes30 = (gp.units_priced_affordable_le_ami_pct || {})['30'], rent30 = (gp.affordable_rent_monthly || {})['30'];
     var mm = (gp.min_shortfall_matched_le_ami_pct || {})['30'], short30 = fin(mm) && mm >= 0 ? mm : null;
-    var noCash = gp.renter_units_no_cash_rent, ami = gp.ami_4person;
+    var ami = gp.ami_4person;
+    // On HUD CHAS (HA #3552): the counts are CHAS 2019-2023, homes include vacant for rent, the dollar figure is the
+    // FY four-person rent for reference, and the allowance is CHAS's homes not split by rent: homes lacking a complete
+    // kitchen or plumbing, kept as renter_units_unsplit_chas, not no-cash-rent homes (Codex on #3552).
+    var gfs = got[2] || _gapFilesCache || {};
+    var gm = ((String(g).length === 5 ? gfs.county : gfs.place) || {}).meta || {};
+    var gChas = (gp.demand_source || gm.demand_source) === 'chas_renter_by_hamfi';
+    var noCash = gChas && gp.renter_units_unsplit_chas != null ? gp.renter_units_unsplit_chas : gp.renter_units_no_cash_rent;
+    var gSrc = gChas ? '(HUD CHAS ' + String(gm.chas_vintage || '2019–2023').replace('-', '–') + ', each household at its own size’s limit)'
+      : '(Census ACS 2020–2024; HUD FY2026 income limits)';
+    var rentWords = gChas ? ', about ' + money(rent30) + ' a month or less at the four-person limit' : ', ' + money(rent30) + ' a month or less';
+    var homeWords = gChas ? ' homes, rented or vacant for rent,' : ' homes';
+    var cashWords = gChas ? ' homes lacking a complete kitchen or plumbing, which CHAS does not split by rent' : ' homes rented for no cash rent';
     if (short30 != null && le30 != null && homes30 != null) {
       out.push(short30 > 0
         ? { kind: '', head: 'The deepest shortage is for the lowest-income renters.',
-            body: num(le30) + ' renter households earn 30% of area median income or less (about ' + money(ami * 0.3) + ' a year for a family of four). Only ' + num(homes30) + ' homes rent for what they can pay, ' + money(rent30) + ' a month or less. Even if all of them' +
-              (noCash > 0 ? ', and the ' + num(noCash) + ' homes rented for no cash rent,' : '') + ' went to these households, at least ' + num(short30) + ' would be short (Census ACS 2020–2024; HUD FY2026 income limits).' }
+            body: num(le30) + ' renter households earn 30% of area median income or less (about ' + money(ami * 0.3) + ' a year for a family of four). Only ' + num(homes30) + homeWords + ' rent for what they can pay' + rentWords + '. Even if all of them' +
+              (noCash > 0 ? ', and the ' + num(noCash) + cashWords + ',' : '') + ' went to these households, at least ' + num(short30) + ' would be short ' + gSrc + '.' }
         : { kind: '', head: 'At 30% of area median income, the count finds no minimum shortfall, which does not mean no need.',
-            body: num(le30) + ' renter households earn 30% of area median income or less. ' + num(homes30) + ' homes rent for what they can pay, ' + money(rent30) + ' a month or less' +
-              (noCash > 0 ? ', and ' + num(noCash) + ' more are rented for no cash rent: ' + num(homes30 + noCash) + ' homes in all' : '') +
-              '. That makes the shortfall at least zero, a lower bound: those homes may be rented by higher earners or not open to these households, so it does not show that every household can get a home it can afford (Census ACS 2020–2024; HUD FY2026 income limits).' });
+            body: num(le30) + ' renter households earn 30% of area median income or less. ' + num(homes30) + homeWords + ' rent for what they can pay' + rentWords +
+              (noCash > 0 ? ', and ' + num(noCash) + ' more are' + (gChas ? ' homes lacking a complete kitchen or plumbing, which CHAS does not split by rent' : ' rented for no cash rent') + ': ' + num(homes30 + noCash) + ' homes in all' : '') +
+              '. That makes the shortfall at least zero, a lower bound: those homes may be rented by higher earners or not open to these households, so it does not show that every household can get a home it can afford ' + gSrc + '.' });
     }
     return out;
   }
@@ -2845,6 +2867,8 @@
   // ---------------------------------------------------------------------------
 
   window.__HNA_buildReportData = buildReportData;
+  // Tests read the AMI gap picture's lead, note and source against the gap file's meta (Codex on #3552).
+  window.__HNA_gapPicture = _gapPicture;
   window.__HNA_neverFallsCensusShort = _neverFallsCensusShort; // pure, for the agreement test
   window.__HNA_amiGapRows = _amiGapRows;
   window.__HNA_readableSheet = _readableSheet; // for the workbook layout test

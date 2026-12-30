@@ -265,6 +265,13 @@ async function marketPage() {
           if(context.displayedValue!==oldContext.displayedValue) changed++;
           longmontChecked++;
         }
+        // Shortfall rows that Longmont has and Fruita did not are new figures,
+        // not carried contexts: check that each carries Longmont's record.
+        for (const row of h.document.querySelectorAll('[id^="hnaGapToday"]')) {
+          if (frutaContexts.has(row.id)) continue;
+          assert.strictEqual(row.methodologyContext.sourceContext.record,placeGap.places[LONGMONT.geoid],'new Longmont row carries Longmont: '+row.id);
+          longmontChecked++;
+        }
         assert.equal(longmontChecked,14+1+h.document.querySelectorAll('#hnaProjectedDeficit tbody tr').length,'every Longmont figure checked');
         assert(changed>0,'jurisdiction fixture must change figures');
         // An unavailable displayed household count is handed off as null.

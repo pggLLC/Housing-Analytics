@@ -173,7 +173,7 @@
   ['dc-gross-sf', 'dc-county-select', 'dc-coords-lat', 'dc-coords-lon'].forEach(function (id) {
     fields[id].status = 'needs-source'; fields[id].why = 'No project-specific source has been supplied.';
   });
-  [20, 30, 40, 50, 60, 70, 80, 100, 110, 120].forEach(function (tier) {
+  [20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140].forEach(function (tier) {
     add('dc-units-' + tier, 'Homes assigned to the ' + tier + '% AMI tier.', 'illustrative',
       'An example unit allocation; replace it with your project mix or prefill from local need.');
     add('dc-br-' + tier, 'Bedroom size for the ' + tier + '% AMI tier when the split grid is off.');
