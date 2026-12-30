@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 const yaml = createRequire(import.meta.url)('js-yaml');
 import {
-  needsCodex, codexState, namedPrs, judge, prsForEvent, evaluate, judgeAll, isBotUpdate, CODEX_LOGIN,
+  needsCodex, codexState, namedPrs, judge, prsForEvent, evaluate, judgeAll, judgeOne, behindByOf, isBotUpdate, CODEX_LOGIN,
 } from '../scripts/audit/codex-clean.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -121,6 +121,71 @@ check(prsForEvent('workflow_run', { workflow_run: { pull_requests: [{ number: 9 
   compared.length = 0;
   await evaluate(noIssue, 'o/r', 12);
   check(compared.length === 0, 'a person\'s PR is not compared with main');
+}
+
+// Failures never leave an earlier green status standing (Codex, #3566 follow-up).
+{
+  const botPr = { state: 'open', head: { sha: SHA, ref: 'automation/update-fetch-fred-data-fetch' }, base: { ref: 'main' }, user: { login: 'github-actions[bot]' } };
+  // A fake GitHub whose head already carries a green codex-clean status; `fail`
+  // names the one read that errors, `compare` is the compare API's answer.
+  const world = ({ fail = null, compare = { behind_by: 0 }, pr = botPr } = {}) => {
+    const writes = [];
+    const boom = (what) => { throw new Error(`GET ${what}: HTTP 502`); };
+    const gh = {
+      rest: async (q, opts = {}) => {
+        if (opts.method === 'POST' && q.includes('/statuses/')) { writes.push({ sha: q.split('/statuses/')[1], ...JSON.parse(opts.body) }); return {}; }
+        if (q.endsWith('/pulls/12')) return fail === 'pr' ? boom('pull') : pr;
+        if (q.includes('/compare/')) return fail === 'compare' ? boom('compare') : compare;
+        if (q.includes('/commits/') && q.endsWith('/status')) {
+          return fail === 'status' ? boom('status') : { statuses: [{ context: 'codex-clean', state: 'success', description: `Codex reviewed ${SHA.slice(0, 7)} with no open findings.` }] };
+        }
+        return [];
+      },
+      all: async (q) => {
+        if (q.includes('/files')) return fail === 'files' ? boom('files') : [{ filename: 'data/fred-data.json' }];
+        if (q.includes('/issues/12/comments')) return fail === 'comments' ? boom('comments') : [stateComment(SHA, 'completed')];
+        if (q.includes('labels=codex-review')) return fail === 'issues' ? boom('issues') : [];
+        return [];
+      },
+      graphql: async () => {
+        if (fail === 'threads') throw new Error('graphql: 502');
+        return { repository: { pullRequest: { reviewThreads: { pageInfo: { hasNextPage: false }, nodes: [] } } } };
+      },
+    };
+    return { gh, writes };
+  };
+  const run = async (opts, sweep = true, knownSha = SHA) => {
+    const w = world(opts);
+    let threw = false;
+    try { await judgeOne(w.gh, 'o/r', 12, sweep, knownSha); } catch { threw = true; }
+    return { threw, writes: w.writes };
+  };
+  for (const fail of ['files', 'comments', 'threads', 'issues']) {
+    const r = await run({ fail });
+    check(r.threw && r.writes.length === 1 && r.writes[0].state === 'error' && r.writes[0].sha === SHA,
+      `a failed ${fail} read over a green status writes error on the head and fails the run`);
+  }
+  const prFail = await run({ fail: 'pr' });
+  check(prFail.threw && prFail.writes.length === 1 && prFail.writes[0].state === 'error', 'a failed PR read writes error on the head the sweep already knows');
+  const prFailUnknown = await run({ fail: 'pr' }, false, null);
+  check(prFailUnknown.threw && prFailUnknown.writes.length === 0, 'with no known head, a failed PR read writes nothing and fails the run');
+  const staleThenStatus = await run({ fail: 'status', compare: { behind_by: 2 } });
+  check(!staleThenStatus.threw && staleThenStatus.writes.length === 1 && staleThenStatus.writes[0].state === 'failure'
+    && /older main/.test(staleThenStatus.writes[0].description), 'a stale comparison followed by a failed status read still writes red');
+  const compareFail = await run({ fail: 'compare' });
+  check(compareFail.writes.length === 1 && compareFail.writes[0].state === 'failure', 'a failed comparison writes red over green');
+  const fresh = await run({});
+  check(fresh.writes.length === 0, 'an unchanged green verdict is not rewritten by the sweep');
+
+  // Only a genuine nonnegative integer behind_by counts (Codex, #3566 follow-up).
+  check(behindByOf({ behind_by: 0 }) === 0 && behindByOf({ behind_by: 7 }) === 7, 'zero and positive integers are read');
+  const bad = [null, undefined, 'x', [], {}, { behind_by: null }, { behind_by: '' }, { behind_by: '3' }, { behind_by: true },
+    { behind_by: false }, { behind_by: -1 }, { behind_by: 1.5 }, { behind_by: NaN }, { behind_by: Infinity }];
+  check(bad.every((c) => behindByOf(c) === null), 'null, missing, empty, string, boolean, negative, fractional and non-finite behind_by are rejected');
+  for (const compare of [null, {}, { behind_by: null }, { behind_by: '' }, { behind_by: true }, { behind_by: -1 }]) {
+    const r = await run({ compare });
+    check(r.writes.length === 1 && r.writes[0].state === 'failure', `a malformed comparison (${JSON.stringify(compare)}) is red, not fresh`);
+  }
 }
 
 // The workflow: least privilege, default-branch script, and a bot branch can run it.

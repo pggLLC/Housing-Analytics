@@ -1,0 +1,140 @@
+# Proposal: make update PRs verifiable and merges atomic
+
+Status: **proposal for paul's decision (30 Dec 2026). Nothing here is applied.**
+No ruleset, required check, secret, environment or bypass actor has been changed.
+The `DeployKey` bypass on the "Required checks" ruleset stays exactly as it is.
+
+This covers the two #3566 follow-up findings that code alone cannot close:
+
+1. **Bot update PRs cannot satisfy main's required checks today.**
+2. **The stale-candidate check is asynchronous, so it is not merge-time protection.**
+
+## What is true now (checked 30 Dec 2026)
+
+- Repository: public, owned by an organization (`pggLLC`). Auto-merge is allowed.
+- Ruleset "Required checks" (id 30794824, active, main): required contexts
+  `ci-checks` (GitHub Actions app, id 15368), `nothing-lost`, `site-audit`,
+  `codex-clean`. `strict_required_status_checks_policy: false`. Bypass: `DeployKey`, always.
+  Rulesets "Protection" and "nothing lost" block deletion and force-push; no bypass.
+- GitHub documents that checks from workflow jobs count toward a required check only when
+  the run was triggered by `push`, `pull_request`, `pull_request_review`,
+  `pull_request_target`, `deployment` or `deployment_status`. For `workflow_dispatch`:
+  "Even if the checks pass for the head commit, they do not satisfy a required status
+  check in a branch ruleset." ([Troubleshooting required status checks](https://docs.github.com/en/enterprise-cloud@latest/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks))
+  So `.github/actions/dispatch-ci-checks/dispatch.sh` gives a signal, not a passing
+  required check. `codex-clean` is a commit status, not a workflow-job check, and is not
+  affected.
+- PRs opened by `github-actions[bot]` can run `pull_request` workflows once a user with
+  write access approves them ([changelog, 21 May 2026](https://github.blog/changelog/2026-05-21-bot-created-pull-requests-can-run-workflows-if-approved)).
+  Those runs are `pull_request` events, so their checks are eligible.
+- Cost of one full set of required checks on a PR (recent successful runs): `ci-checks`
+  about 70 job-minutes (22 min wall), `nothing-lost` about 155 job-minutes (41 min wall;
+  0 routes and under a minute for a data-only change), `site-audit` about 11
+  job-minutes (14 min wall). 29 PRs merged on 29 Dec. The queue jammed at 172 runs that day.
+
+Not verified by a real run: the disposable bot-PR probe (open a PR with the Actions
+token, dispatch `site-audit`, read `mergeable_state`) was blocked in this session because
+it would have posted stand-in success statuses for required checks. The first real
+scheduled update PR after #3566 will show the same thing. Expect it to stay
+"blocked" on `ci-checks`, `nothing-lost` and `site-audit` until one of the paths below is
+in place.
+
+## Finding 1: an eligible path for bot PRs (pick one)
+
+### A. Approve each update PR's runs (no new secret, available now)
+
+Each update PR shows "Approve workflows to run". paul clicks it as part of reviewing the
+PR. The `pull_request` runs that follow give eligible checks. Each later push to the same
+PR (the next run of that job) needs approving again.
+
+- Gain: nothing to set up; it fits "the owner reviews each update".
+- Cost: one click per candidate. Until clicked, the PR can't merge (it fails closed). The
+  dispatched runs then duplicate the approved ones, so dispatch of `ci-checks`,
+  `nothing-lost` and `site-audit` should be dropped in the PR that adopts this path.
+  Closing a PR with unapproved runs emails once per run (the 26 Dec email-flood trap).
+
+### B. A GitHub App opens update PRs (recommended)
+
+PRs and pushes made with a GitHub App installation token start `pull_request` runs
+normally, with no approval click and no dispatch.
+
+paul's steps (Organization settings > Developer settings > GitHub Apps > New GitHub App):
+
+1. Name it, for example, "CoHO update bot". Turn the webhook off.
+2. Repository permissions: Contents read and write, Pull requests read and write,
+   Commit statuses read and write, Metadata read. Nothing else.
+3. "Only on this account". Create it, then generate a private key.
+4. Install it on **Housing-Analytics only**.
+5. In Housing-Analytics > Settings > Environments > `data-bots` (already limited to
+   main), add variable `UPDATE_APP_ID` (the App ID) and secret `UPDATE_APP_KEY`
+   (the private key file's contents).
+6. Do **not** add the App to any ruleset's bypass list. Its PRs must pass the required
+   checks like anyone else's.
+
+The PR that adopts this (Claude builds it after paul's go) mints a token with
+`actions/create-github-app-token` in the jobs that already run in `data-bots`, and passes it
+to `scripts/push-update-pr.sh` for the push and `gh pr create`. It drops the dispatch of
+the three job-check workflows (the `codex-clean` dispatch stays). The key never leaves an
+environment that only main can use.
+
+- Gain: no clicks, no duplicate runs. Checks are eligible by construction.
+- Cost: a new secret paul holds and rotates, and about 15 minutes of setup by paul.
+
+## Finding 3: merge-time freshness (pick one)
+
+The `codex-clean` stale check runs after each push to main and every 30 minutes. In that
+window a stale candidate can still show green, so it is an early warning, not protection.
+
+### C. Merge queue (recommended)
+
+The merge queue builds each PR on top of the latest main plus the PRs ahead of it, runs
+the required checks on that merge commit, and merges only if they pass. That is atomic
+protection. It also catches a stale derived chain, because `test:ranking-fresh` and the
+other freshness gates run on the merged result. It is available because the repository
+is public and owned by an organization ([Managing a merge queue](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue)).
+
+Code first (a reviewed PR, before the setting): add `merge_group:` to `ci-checks.yml`,
+`nothing-lost.yml`, `site-audit.yml` and `codex-clean.yml`. For `codex-clean` on
+`merge_group`, the job reads the PR number from `merge_group.head_ref`
+(`gh-readonly-queue/main/pr-<N>-<sha>`). It writes `codex-clean` on `merge_group.head_sha`:
+success only when that PR's own head has a current green `codex-clean`, otherwise failure.
+Without these triggers the queue waits for checks that never come.
+
+paul's steps, after that PR merges (Housing-Analytics > Settings > Rules > Rulesets >
+"Required checks" > Edit):
+
+1. Add rule "Require merge queue". Merge method: squash. Build concurrency: 2. Group size:
+   minimum 1, maximum 3. Wait time to meet minimum group size: 5 minutes. Status check
+   timeout: 90 minutes. "Only merge non-failing pull requests": on.
+2. Keep the required status checks as they are. Keep `strict_required_status_checks_policy`
+   off (the queue makes it unnecessary).
+3. Leave "Bypass list" exactly as it is (`DeployKey`, always). Save.
+
+Effect on how merges happen: a merge becomes "add to queue". The Daily PR check, and
+Claude threads on paul's "merge N", then enable auto-merge
+(`PUT /repos/{owner}/{repo}/pulls/{n}/ccr/auto_merge`) instead of calling the merge API.
+Direct deploy-key pushes are unchanged.
+
+Runner cost: one extra full set of required checks per queue group, so about 236
+job-minutes per group at most. At 29 merges a day in groups of up to 3, that's about 10
+groups, or about 2,400 job-minutes a day at the very most. Data-only groups cost far less,
+because `nothing-lost` plans 0 routes. Build concurrency 2 caps how much of the runner
+pool the queue can hold.
+
+### D. Strict up-to-date (not recommended)
+
+Ticking "Require branches to be up to date before merging" makes every PR merge main and
+rerun all four checks after each merge to main. With about 20 open PRs and 29 merges a day,
+each merge forces every open PR that wants to land next to rerun about 236 job-minutes.
+Every human PR needs "Update branch" before it can land, and nothing serializes the
+updates, so the PRs race each other. That is the 29 Dec queue jam made permanent. The
+merge queue gives the same guarantee with one run per group.
+
+## What paul is asked to decide
+
+1. Finding 1: **B** (App, recommended) or **A** (approve each update PR).
+2. Finding 3: **C** (merge queue, recommended) or **D** (strict).
+
+Until both are decided and in place, finding 3 is not resolved. Update PRs fail closed:
+they can't merge on dispatched checks, so a stale or unverified candidate can't merge
+except through an approval click (A) or an admin action.
