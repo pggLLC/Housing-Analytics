@@ -119,7 +119,7 @@ async function test(name, fn) {
       assert(STUDY && text(w, 'dc-unit-mix-status').includes(STUDY), 'the status names the market study page: ' + STUDY);
       assert(w.document.getElementById('dc-manual-unit-mix').hidden);
       assert(w.document.getElementById('dc-vacancy').readOnly && w.document.getElementById('dc-units').readOnly);
-      assert.equal(w.document.getElementById('dc-units-90-1br'), null, 'there is no 90% grid column');
+      assert(w.document.getElementById('dc-units-90-1br'), 'the 90% middle-income grid column exists (paul, 29 Dec 2026)');
       const rows = [...w.document.querySelectorAll('#dc-schedule-table tbody tr')];
       assert.equal(rows.length, s.unit_mix.length);
       assert.equal(rows.find(r => r.dataset.tier === '90').dataset.rent, String(schedule(s).rows[1].contractRent));
@@ -220,15 +220,16 @@ async function test(name, fn) {
       try {
         w.document.getElementById('dc-edit-unit-mix').click();
         assert.equal(w.__DealCalc.getUtilityAllowanceMetadata().applied, true);
-        const expected = s.unit_mix.filter(r => [60, 110, 120].includes(r.ami_tier)).reduce((sum, r) => {
+        const expected = s.unit_mix.filter(r => [60, 90, 110, 120].includes(r.ami_tier)).reduce((sum, r) => {
           const gross = limits.maxGrossRent(chfa, fips, r.ami_tier, r.bedrooms).grossRent;
           return sum + limits.maxContractRent({ grossRent: gross, utilityAllowance: r.utility_allowance, fees: r.fees }).contractRent * r.count * 12;
         }, 0);
-        // Manual mode leaves three unrestricted homes after copying supported
-        // tiers. The 5:1:1 grid bedroom mix allocates two to 2BR and one to
-        // efficiency (the first column wins the equal remainder).
+        // Manual mode leaves the two unrestricted homes after copying supported
+        // tiers (90% has its own row since 29 Dec 2026). The 5:1:1:1 grid
+        // bedroom mix allocates one to 2BR and one to efficiency (the first
+        // column wins the equal remainder).
         const market = w.__DealCalc.getZoriPerBrRent(fips);
-        const marketRevenue = (2 * market['2br'] + market.studio) * 12;
+        const marketRevenue = (market['2br'] + market.studio) * 12;
         assert.equal(text(w, 'dc-r-rents'), money(expected + marketRevenue));
       } finally { w.close(); }
     }
@@ -238,12 +239,12 @@ async function test(name, fn) {
     try {
       w.document.getElementById('dc-edit-unit-mix').click();
       assert.equal(w.document.getElementById('dc-unit-mix-source').value, 'manual');
-      for (const [id, expected] of [['dc-units-60-2br', 5], ['dc-units-110-3br', 1], ['dc-units-120-studio', 1], ['dc-units', 10], ['dc-vacancy', 4]]) {
+      for (const [id, expected] of [['dc-units-60-2br', 5], ['dc-units-90-1br', 1], ['dc-units-110-3br', 1], ['dc-units-120-studio', 1], ['dc-units', 10], ['dc-vacancy', 4]]) {
         assert.equal(+w.document.getElementById(id).value, expected, id);
       }
       const omitted = JSON.parse(w.document.getElementById('dc-unrepresented-schedule-rows').value);
-      assert.deepEqual(omitted.map(r => r.tier), [90, 'market']);
-      assert(text(w, 'dc-unrepresented-schedule-notice').includes('90%') && text(w, 'dc-unrepresented-schedule-notice').includes('not representable'));
+      assert.deepEqual(omitted.map(r => r.tier), ['market']);
+      assert(!text(w, 'dc-unrepresented-schedule-notice').includes('90%') && text(w, 'dc-unrepresented-schedule-notice').includes('Market rate') && text(w, 'dc-unrepresented-schedule-notice').includes('not representable'));
       const s = w.SubjectProject.get(); s.unit_mix[0].count = 8; s.total_units = 13; w.SubjectProject.set(s);
       assert.equal(+w.document.getElementById('dc-units-60-2br').value, 5, 'manual choice survives subject edits');
       change(w, 'dc-units-60-2br', 4, 'input');
@@ -255,7 +256,7 @@ async function test(name, fn) {
     try {
       assert.equal(restored.document.getElementById('dc-unit-mix-status').dataset.mode, 'manual');
       assert.equal(+restored.document.getElementById('dc-units-60-2br').value, 4);
-      assert(text(restored, 'dc-unrepresented-schedule-notice').includes('90%'));
+      assert(text(restored, 'dc-unrepresented-schedule-notice').includes('Market rate'));
     } finally { restored.close(); }
   });
   await test('same-page and storage changes recalculate the resolved schedule and vacancy', async () => {

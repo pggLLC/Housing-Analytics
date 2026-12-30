@@ -180,6 +180,22 @@
     var t = ev.target.closest && ev.target.closest('[data-to-picker]'), p = t && pagePicker();
     if (p) { ev.preventDefault(); toPicker(p); }
   });
+  // The plain link to the other market check (site/templates.js o.other, data-page-other="rent" or "own") also sets the
+  // Building choice, as the Building switch does, so the step bar and its Next link follow the check the visitor opened
+  // (Codex on HA #3545: from For sale, "Renting? Rental market check" kept the for-sale path). A choice that already fits
+  // stays: Middle income is a rental, Some of each walks both.
+  function otherKind(kind) {
+    var p = product();
+    if (kind === 'own' && p !== 'for-sale' && p !== 'mixed') return 'own';
+    if (kind === 'rent' && p === 'for-sale') return 'rent';
+    return null;
+  }
+  if (global.document && global.document.addEventListener) global.document.addEventListener('click', function (ev) {
+    var t = ev.target.closest && ev.target.closest('[data-page-other]'), k = t && otherKind(t.getAttribute('data-page-other'));
+    if (!k) return;
+    var want = setTenure(k);
+    try { global.dispatchEvent(new global.CustomEvent('coho:product', { detail: want })); } catch (e) { /* old browser: the bar redraws on the new page */ }
+  });
   // The button's words and arrow: this page's picker's own words, and which way it is from here.
   function needLabel() {
     var d = global.document, btns = d ? d.querySelectorAll('[data-sp-need]') : [];
@@ -548,6 +564,6 @@
   }
   if (global.LabShell) bindStepBar();
 
-  global.LabStep = { PATH: PATH, OWN: OWN, product: product, placed: placed, withPlace: withPlace, WORK_KEY: WORK_KEY, MEMBER_KEY: MEMBER_KEY, working: working, setWorking: setWorking, viewing: viewing, keptSite: keptSite, nameFor: nameFor, headerPlace: headerPlace, clearWorking: clearWorking, path: stepPath, tenureHref: tenureHref, mount: mount, bind: bindStepBar,
+  global.LabStep = { PATH: PATH, OWN: OWN, product: product, placed: placed, withPlace: withPlace, WORK_KEY: WORK_KEY, MEMBER_KEY: MEMBER_KEY, working: working, setWorking: setWorking, viewing: viewing, keptSite: keptSite, nameFor: nameFor, headerPlace: headerPlace, clearWorking: clearWorking, path: stepPath, tenureHref: tenureHref, otherKind: otherKind, mount: mount, bind: bindStepBar,
     refresh: function () { if (bindStepBar.check) bindStepBar.check(); } };
 })(window);

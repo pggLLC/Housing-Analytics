@@ -122,6 +122,27 @@
       "methods_text_approved": true,
       "rechecks": [],
       "methods_text_approved_on": "2026-12-29"
+    },
+    {
+      "id": "concept-screen-hard-cost",
+      "what": "The concept screen's cost a home (js/lihtc-deal-predictor.js): a $275,000 hard cost (seniors $260,000, mixed-use $310,000, supportive $295,000; data/policy/lihtc-assumptions.json hardCostPerUnit, a March 2026 screening figure) plus 22% soft cost and the developer fee, times a county factor (0.75 plains to 1.35 Pitkin, _HARD_COST_MULTIPLIERS_BY_FIPS).",
+      "why": "No published source for the cost or the county factors (drift review 27 Dec 2026). On the 32 applications js/deal-start-cost.js reads (2025-26), the rule ran about 23% low (median miss 23.4%, lean -23.0%).",
+      "analysis": "Leave-one-out on js/deal-start-cost.js COST_DEALS: start median miss 10.7%, lean 0.0%. Mountain test on 10 applications 2022-26 in the old factor counties (quick-cost combined.json, 29 Dec 2026): no factor 13.4%, 3% factor 14.2-15.6%, old factors 20.0%. test/lihtc-deal-predictor-backtest.test.js reruns the first.",
+      "replaced_by": "The Deal Calculator's starting cost a home (js/deal-start-cost.js, Methods #m-quick-cost), with no county factor.",
+      "might_return_if": "A county or mountain factor returns only if a larger set (older CHFA narratives, Census permit values) shows one that predicts left-out applications clearly better than none.",
+      "recheck_on": [
+        "new CHFA application narratives",
+        "Census building permits annual release"
+      ],
+      "methods_anchor": "#m-retired-concept-cost-2026-12",
+      "status": "retired",
+      "retired": "2026-12-29",
+      "pr": "HA #3568; member Methods coho-backend #337",
+      "rerun": "node test/lihtc-deal-predictor-backtest.test.js; mountain factor: leave-one-out of a mountain ratio over applications in the old factor counties.",
+      "next_recheck": "2027-12-29",
+      "methods_text_approved": true,
+      "rechecks": [],
+      "methods_text_approved_on": "2026-12-29 (paul card, 'Approve as written')"
     }
   ]
 }

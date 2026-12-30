@@ -1,12 +1,12 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-29T18:07:10.375Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-30T00:27:22.988Z. Do not edit by hand.
 
 ---
 
 ## Root HTML Pages
 
-84 pages found.
+85 pages found.
 
 | File | Title | Size |
 |------|-------|------|
@@ -72,9 +72,9 @@
 | `market-analysis.html` | Full market study | COHO Analytics | 9.5 KB |
 | `market-intelligence.html` | Colorado Deep Dive | COHO Analytics | 1.1 KB |
 | `member-sign-in.html` | Member sign in | COHO Analytics | 9.9 KB |
-| `methods.html` | Computational Methods | COHO Analytics | 76.2 KB |
+| `methods.html` | Computational Methods | COHO Analytics | 78.5 KB |
 | `og-card.html` | Share card — COHO Analytics | 2.1 KB |
-| `opportunities-hub.html` | Opportunities · COHO Analytics | 12.3 KB |
+| `opportunities-hub.html` | Find a site · COHO Analytics | 12.3 KB |
 | `pipeline.html` | How Affordable Housing Gets Built in Colorado | COHO Analytics | 2.2 KB |
 | `places-hub.html` | Places and need · COHO Analytics | 14.9 KB |
 | `policy-briefs.html` | Housing News | COHO Analytics | 54.1 KB |
@@ -88,7 +88,8 @@
 | `resident-services.html` | Services in affordable housing | COHO Analytics | 27.9 KB |
 | `search.html` | Search · COHO Analytics | 8.6 KB |
 | `select-jurisdiction.html` | Select Jurisdiction | COHO Analytics | 24.6 KB |
-| `sitemap.html` | Sitemap | COHO Analytics | 23.9 KB |
+| `site-guide.html` | How to use this site | COHO Analytics | 22.6 KB |
+| `sitemap.html` | Sitemap | COHO Analytics | 24.7 KB |
 | `state-allocation-map.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
 | `sunday-digest.html` | Sunday Digest | COHO Analytics | 4.2 KB |
 | `terms-of-use.html` | Terms of Use | COHO Analytics | 9.9 KB |
@@ -1833,7 +1834,7 @@
 | `data/hud-home-rent-limits-co-2026.json` | 60.4 KB | ✅ | — |
 | `data/hud-lihtc-co-match.json` | 225.7 KB | ✅ | — |
 | `data/insights-meta.json` | 970 B | ✅ | — |
-| `data/insights/catalog.json` | 14.0 KB | ✅ | — |
+| `data/insights/catalog.json` | 14.6 KB | ✅ | — |
 | `data/jurisdiction-briefs/_lihtc-applications-excluded.json` | 465 B | ✅ | — |
 | `data/jurisdiction-briefs/_lihtc-applications.json` | 438.9 KB | ✅ | — |
 | `data/kalshi/prediction-market.json` | 8.7 KB | ✅ | — |
@@ -2013,7 +2014,7 @@
 | `data/policy/chfa-awards-historical.json` | 10.7 KB | ✅ | — |
 | `data/policy/chfa-common-app-tables.json` | 14.1 KB | ✅ | — |
 | `data/policy/chfa-watchlist.json` | 9.5 KB | ✅ | — |
-| `data/policy/co-developer-funding-guide.json` | 436.4 KB | ✅ | — |
+| `data/policy/co-developer-funding-guide.json` | 441.1 KB | ✅ | — |
 | `data/policy/colorado-deal-rules.json` | 2.5 KB | ✅ | — |
 | `data/policy/county-ownership.json` | 8.0 KB | ✅ | — |
 | `data/policy/county-parcel-sources.json` | 22.5 KB | ✅ | — |
@@ -2047,7 +2048,7 @@
 | `data/policy/jurisdiction-housing-progress.json` | 39.6 KB | ✅ | — |
 | `data/policy/land-disposition-models.json` | 20.5 KB | ✅ | — |
 | `data/policy/leading-signals.json` | 216.3 KB | ✅ | — |
-| `data/policy/lihtc-assumptions.json` | 5.7 KB | ✅ | — |
+| `data/policy/lihtc-assumptions.json` | 5.0 KB | ✅ | — |
 | `data/policy/lihtc-underwriting-rules.json` | 32.3 KB | ✅ | — |
 | `data/policy/local-commitment.json` | 67.1 KB | ✅ | — |
 | `data/policy/local-housing-funds.json` | 152.3 KB | ✅ | — |
@@ -2106,7 +2107,7 @@
 
 ## Test Files
 
-853 test files found.
+856 test files found.
 
 | File | Size |
 |------|------|
@@ -2188,7 +2189,7 @@
 | `test/chfa-rent-limits.test.js` | 11.4 KB |
 | `test/chfa-round-two-brief.test.mjs` | 7.4 KB |
 | `test/chrome-working-place.test.mjs` | 5.3 KB |
-| `test/ci-suite.txt` | 14.9 KB |
+| `test/ci-suite.txt` | 15.0 KB |
 | `test/ci-tools-are-declared.test.mjs` | 9.3 KB |
 | `test/ci-verifies-bot-commits.test.js` | 5.8 KB |
 | `test/co-construction-labor-cost.test.js` | 16.2 KB |
@@ -2214,10 +2215,11 @@
 | `test/cost-per-sf-absence.test.js` | 7.0 KB |
 | `test/count-reality-check.test.py` | 6.5 KB |
 | `test/county-demographics-contract.test.js` | 23.3 KB |
+| `test/county-demographics-no-downgrade.test.js` | 1.5 KB |
 | `test/county-from-coords.test.js` | 6.2 KB |
 | `test/county-housing-indicators-sourced.test.mjs` | 12.9 KB |
 | `test/county-trends-acs-agreement.test.js` | 4.5 KB |
-| `test/cross-county-disclosure.test.js` | 6.0 KB |
+| `test/cross-county-disclosure.test.js` | 6.4 KB |
 | `test/cross-surface-vintage-labels.test.js` | 10.5 KB |
 | `test/daily-audit-check-noise.test.js` | 11.5 KB |
 | `test/daily-audit-operations.test.js` | 26.3 KB |
@@ -2350,7 +2352,7 @@
 | `test/export-panel-pdf.test.mjs` | 4.4 KB |
 | `test/f116-r1-matching.test.js` | 7.2 KB |
 | `test/fee-reductions-surfaces.test.js` | 11.2 KB |
-| `test/feed-guard.test.mjs` | 5.9 KB |
+| `test/feed-guard.test.mjs` | 7.4 KB |
 | `test/fetch-chfa-lihtc-fips.js` | 10.3 KB |
 | `test/fetch-error-surface.test.js` | 4.2 KB |
 | `test/fetch-helper-cache-size.test.js` | 2.9 KB |
@@ -2391,7 +2393,7 @@
 | `test/funding-eligibility-claims.test.js` | 13.8 KB |
 | `test/funding-fit.test.js` | 12.6 KB |
 | `test/funding-links-land-on-funding.test.js` | 2.0 KB |
-| `test/funding-rounds-clock.test.js` | 9.6 KB |
+| `test/funding-rounds-clock.test.js` | 10.3 KB |
 | `test/funding-vs-need.test.mjs` | 20.6 KB |
 | `test/gap-fillers-downloads.test.js` | 7.1 KB |
 | `test/gap-fillers.test.js` | 9.8 KB |
@@ -2557,7 +2559,7 @@
 | `test/leading-signals.test.mjs` | 4.8 KB |
 | `test/lighthouse-audit.js` | 4.6 KB |
 | `test/lihtc-award-year-not-pis.test.js` | 10.2 KB |
-| `test/lihtc-deal-predictor-backtest.test.js` | 6.0 KB |
+| `test/lihtc-deal-predictor-backtest.test.js` | 7.5 KB |
 | `test/lihtc-deal-predictor.test.js` | 15.4 KB |
 | `test/lihtc-guide-accuracy.test.js` | 5.9 KB |
 | `test/lihtc-practice-claims.test.js` | 5.9 KB |
@@ -2661,9 +2663,10 @@
 | `test/pma-flood-absence.test.js` | 4.7 KB |
 | `test/pma-map-integrity.test.js` | 2.5 KB |
 | `test/pma-methodology-language.test.js` | 4.7 KB |
+| `test/pma-mihtc-qualified-renters.test.js` | 8.5 KB |
 | `test/pma-narrative-claims.test.js` | 7.7 KB |
 | `test/pma-real-schools.test.js` | 6.7 KB |
-| `test/pma-scoring.test.js` | 32.9 KB |
+| `test/pma-scoring.test.js` | 33.0 KB |
 | `test/pma-suppressed-acs-not-zero.test.js` | 18.6 KB |
 | `test/pma-tract-display.test.js` | 8.7 KB |
 | `test/pma-transit-stops.test.js` | 32.0 KB |
@@ -2700,7 +2703,7 @@
 | `test/public-facing-numbers.test.js` | 12.5 KB |
 | `test/public-jobs.test.mjs` | 4.4 KB |
 | `test/public-land-contract.test.js` | 9.4 KB |
-| `test/qa-recent-changes.js` | 22.3 KB |
+| `test/qa-recent-changes.js` | 22.2 KB |
 | `test/qap-tod-points.test.js` | 17.0 KB |
 | `test/qct-dda-designation-unknown.test.js` | 10.2 KB |
 | `test/qct-dda-embedded-agreement.test.js` | 8.3 KB |
@@ -2811,6 +2814,7 @@
 | `test/tigerweb-timeout.test.js` | 6.2 KB |
 | `test/tool-real-inputs.test.js` | 17.8 KB |
 | `test/tool-watch.test.js` | 4.6 KB |
+| `test/tornado-sensitivity-equity.test.js` | 1.5 KB |
 | `test/tract-drive-times.test.js` | 3.5 KB |
 | `test/tract-geometry-integrity.test.js` | 18.0 KB |
 | `test/tract-market-reasons.test.js` | 6.0 KB |

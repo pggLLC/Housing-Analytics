@@ -13,6 +13,10 @@
 //      the same content is the source confirming nothing changed, which is allowed.)
 //   3. No silent shrink: a count down by more than maxDrop from the copy on main fails.
 //   4. Sane values: a ranges entry outside its bounds fails.
+//   5. No older vintage: a rule's vintage path (e.g. meta.dataset "2024/acs/acs5") must not
+//      name an earlier year than the copy on main, and every sameYear path (e.g.
+//      counties.*.acs_year) must equal it. On 29 Dec 2026 a Census timeout on ACS 2024 made the
+//      data refresh fall back to 2023 and overwrite data/co-county-demographics.json.
 //   A rule may name allowZeroWhen ("len:<path>"): when that count is above zero the
 //   source has confirmed an empty result, and a count of zero passes.
 //
@@ -88,10 +92,48 @@ function checkCount(label, newDoc, oldDoc, rule) {
   return problems;
 }
 
+/** The first four-digit year in a value ("2024/acs/acs5" -> 2024, 2024 -> 2024), or null. */
+export function yearOf(v) {
+  const m = /(?:^|\D)((?:19|20)\d{2})(?:\D|$)/.exec(String(v == null ? '' : v));
+  return m ? Number(m[1]) : null;
+}
+
+/** Values at a dotted path where a "*" segment stands for every key or item. */
+function valuesAt(doc, dotted) {
+  let cur = [doc];
+  for (const k of dotted.split('.')) {
+    const next = [];
+    for (const c of cur) {
+      if (c == null || typeof c !== 'object') continue;
+      if (k === '*') next.push(...Object.values(c));
+      else next.push(c[k]);
+    }
+    cur = next;
+  }
+  return cur;
+}
+
+function checkVintage(file, newDoc, oldDoc, v) {
+  const problems = [];
+  const now = yearOf(get(newDoc, v.path));
+  if (now == null) {
+    problems.push(`${file}: ${v.path} names no year`);
+    return problems;
+  }
+  const was = oldDoc ? yearOf(get(oldDoc, v.path)) : null;
+  if (was != null && now < was) problems.push(`${file}: ${v.path} went back from ${was} to ${now}; keep the newer file`);
+  for (const p of v.sameYear || []) {
+    const off = valuesAt(newDoc, p).filter((x) => yearOf(x) !== now);
+    if (off.length) problems.push(`${file}: ${off.length} value(s) at ${p} are not ${now}`);
+  }
+  return problems;
+}
+
 /** Every problem with one feed file, as plain sentences. Empty means it passes. */
 export function checkFeed(file, newDoc, oldDoc, rule) {
   const problems = [...checkCount(file, newDoc, oldDoc, rule)];
   for (const extra of rule.also || []) problems.push(...checkCount(file, newDoc, oldDoc, extra));
+  if (rule.vintage) problems.push(...checkVintage(file, newDoc, oldDoc, rule.vintage));
   for (const r of rule.ranges || []) {
     const v = get(newDoc, r.path);
     if (typeof v !== 'number' || !Number.isFinite(v)) {
