@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 import {
   summaryWindow, classifyFailures, evaluateAlerts, buildSummary, buildAlertEmail,
   textToHtml, MIN_GAP_HOURS, ALERT_LABEL, scheduledOutcome, lastTwoOutcomes, WORKFLOW_MARKER,
-  TIMEOUT_CANCEL_MINUTES, latestSlot, summaryDue, auditJobOutcome,
+  latestSlot, summaryDue, auditJobOutcome, runKey, runFromFork, workflowCeilings, ceilingFor, stepsRunOf,
 } from '../scripts/ops/ops-digest.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -260,14 +260,45 @@ test('a failure from before the window stays listed while still failing, and is 
   assert.equal(c.replaced, 0, 'old replaced failures are not counted again');
 });
 
-test('a scheduled run that ran out of time counts as a failure; an early cancel does not', () => {
-  const long = { conclusion: 'cancelled', run_started_at: '2026-12-30T01:00:00Z', updated_at: `2026-12-30T01:${String(TIMEOUT_CANCEL_MINUTES + 20).padStart(2, '0')}:00Z` };
-  const short = { conclusion: 'cancelled', run_started_at: '2026-12-30T01:00:00Z', updated_at: '2026-12-30T01:01:00Z' };
-  assert.equal(scheduledOutcome(long), 'failure');
-  assert.equal(scheduledOutcome(short), null);
+test('a cancelled run is a failure only at its own ceiling after running steps (shared monitor rule)', () => {
+  const at = (mins, stepsRun, ceilingMinutes = 75) => ({ conclusion: 'cancelled', run_started_at: '2026-12-30T01:00:00Z',
+    updated_at: new Date(Date.parse('2026-12-30T01:00:00Z') + mins * 60000).toISOString(), stepsRun, ceilingMinutes });
+  // Real cases from test/fixtures/workflow-cancelled-runs.json.
+  const fixture = JSON.parse(fs.readFileSync(path.join(root, 'test/fixtures/workflow-cancelled-runs.json'), 'utf8'));
+  for (const r of fixture.runs) {
+    const got = scheduledOutcome(at(r.durationMinutes, r.stepsRun, r.ceilingMinutes));
+    assert.equal(got, r.expect === 'timed_out' ? 'failure' : null, `${r.workflow} ${r.durationMinutes}/${r.ceilingMinutes} min, ${r.stepsRun} steps`);
+  }
+  assert.equal(scheduledOutcome(at(31, 0)), null, 'queue eviction (data-refresh 31/75, no steps) is not a failure');
+  assert.equal(scheduledOutcome(at(74, 6)), 'failure', 'ran and reached its ceiling');
+  assert.equal(scheduledOutcome({ conclusion: 'cancelled', run_started_at: '2026-12-30T01:00:00Z', updated_at: '2026-12-30T03:00:00Z' }), null, 'steps not read: no outcome');
   assert.equal(scheduledOutcome({ conclusion: 'skipped' }), null);
-  const two = lastTwoOutcomes([short, long, { conclusion: 'failure' }, { conclusion: 'success' }]);
-  assert.deepEqual(two.map((r) => r.outcome), ['failure', 'failure'], 'early cancels are skipped over');
+  const two = lastTwoOutcomes([at(31, 0), at(74, 6), { conclusion: 'failure' }, { conclusion: 'success' }]);
+  assert.deepEqual(two.map((r) => r.outcome), ['failure', 'failure'], 'evictions are skipped over');
+});
+
+test('ceilings come from the workflow file; steps run skip skipped steps', () => {
+  const c = workflowCeilings('on: push\njobs:\n  audit:\n    name: Full Diagnostic Audit\n    timeout-minutes: 30\n    steps: []\n  other:\n    runs-on: x\n');
+  assert.equal(c.byJob.get('Full Diagnostic Audit'), 30);
+  assert.equal(c.byJob.get('other'), 360, 'GitHub default');
+  assert.equal(c.max, 360);
+  assert.equal(ceilingFor('.github/workflows/daily-audit-system.yml', 'Full Diagnostic Audit'), 30, 'reads the real audit workflow');
+  assert.equal(stepsRunOf([{ steps: [{ conclusion: 'success' }, { conclusion: 'skipped' }, { conclusion: null }] }]), 1);
+});
+
+test('fork PR runs on a branch named main stay apart from real main', () => {
+  const repo = { full_name: 'pggLLC/Housing-Analytics' };
+  const fork = run({ head_branch: 'main', event: 'pull_request', head_sha: 'fk1', repository: repo, head_repository: { full_name: 'someone/Housing-Analytics' } });
+  const mainPass = run({ conclusion: 'success', created_at: '2026-12-30T13:00:00Z', repository: repo, head_repository: repo });
+  assert.equal(runFromFork(fork), true);
+  assert.notEqual(runKey(fork), runKey(mainPass));
+  const pr = { number: 99, title: 'Fork', head: { ref: 'main', sha: 'fk1', repo: { full_name: 'someone/Housing-Analytics' } }, base: { repo } };
+  const hist = new Map([[runKey(fork), [fork]], [runKey(mainPass), [mainPass]]]);
+  const c = classifyFailures({ failures: [fork], history: hist, openPulls: [pr] });
+  assert.equal(c.open.length, 1);
+  assert.equal(c.open[0].section, 'pr', 'not "Checks on main"');
+  assert.equal(c.open[0].pr.number, 99);
+  assert.equal(c.fixed, 0, 'a pass on real main does not fix the fork PR');
 });
 
 test('scheduled alert issues carry the workflow id so the alert is re-checked until a real pass', () => {
@@ -328,8 +359,10 @@ test('summary counts scheduled timeouts as failures, not as harmless cancels', (
 test('audit job: a timeout is a failure, an early cancel is no outcome', () => {
   assert.equal(auditJobOutcome({ conclusion: 'failure' }), 'failure');
   assert.equal(auditJobOutcome({ conclusion: 'timed_out' }), 'failure');
-  assert.equal(auditJobOutcome({ conclusion: 'cancelled', started_at: '2026-12-30T01:00:00Z', completed_at: '2026-12-30T01:30:00Z' }), 'failure');
-  assert.equal(auditJobOutcome({ conclusion: 'cancelled', started_at: '2026-12-30T01:00:00Z', completed_at: '2026-12-30T01:02:00Z' }), null);
+  const ran = [{ conclusion: 'success' }, { conclusion: 'success' }];
+  assert.equal(auditJobOutcome({ conclusion: 'cancelled', started_at: '2026-12-30T01:00:00Z', completed_at: '2026-12-30T01:30:00Z', steps: ran }), 'failure', 'hit its 30-minute ceiling');
+  assert.equal(auditJobOutcome({ conclusion: 'cancelled', started_at: '2026-12-30T01:00:00Z', completed_at: '2026-12-30T01:12:00Z', steps: ran }), null, 'cancelled by hand at 12 minutes');
+  assert.equal(auditJobOutcome({ conclusion: 'cancelled', started_at: '2026-12-30T01:00:00Z', completed_at: '2026-12-30T01:40:00Z', steps: [] }), null, 'never ran a step');
   assert.equal(auditJobOutcome({ conclusion: 'success' }), 'success');
   const src = fs.readFileSync(path.join(root, 'scripts/ops/ops-digest.mjs'), 'utf8');
   assert.match(src, /const outcome = job \? auditJobOutcome\(job\) : null;\n\s*if \(!outcome\) continue;/, 'early cancels are skipped, not read as healthy');

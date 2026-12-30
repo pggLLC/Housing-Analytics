@@ -22,7 +22,10 @@
  * when this file is executed directly.
  */
 
-import { pathToFileURL } from 'node:url';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { classifyCancelled, OUTCOME } from '../monitoring/workflow-outcome-monitor.mjs';
 
 export const TZ = 'America/Denver';
 export const ALERT_LABEL = 'ops-alert';
@@ -35,10 +38,7 @@ const AUDIT_WORKFLOW_PATH = '.github/workflows/daily-audit-system.yml';
 const AUDIT_JOB_NAME = 'Full Diagnostic Audit';
 const STUCK_DEPLOY_MINUTES = 60;
 const CARRY_DAYS = 7;
-// A scheduled run that ends "cancelled" after this long almost always hit its
-// job timeout (AGENTS.md: cancelled on a data workflow usually means
-// timeout-minutes). Scheduled runs here are not superseded by newer pushes.
-export const TIMEOUT_CANCEL_MINUTES = 10;
+const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
 // ── time helpers ───────────────────────────────────────────────────────────
 
@@ -119,7 +119,11 @@ export function summaryWindow(lastSentAt, now = new Date()) {
  *        while still open: they are never counted again as fixed or replaced.
  */
 export function classifyFailures({ failures, history, openPulls, defaultBranch = 'main', windowStart = null }) {
-  const prByRef = new Map(openPulls.map((pr) => [pr.head.ref, pr]));
+  // Same-repository PRs by branch; a fork PR is matched by its own repository too.
+  const prByRef = new Map(openPulls.filter((pr) => !prFromFork(pr)).map((pr) => [pr.head.ref, pr]));
+  const prFor = (run) => (runFromFork(run)
+    ? openPulls.find((pr) => prFromFork(pr) && pr.head.ref === run.head_branch && pr.head.repo.full_name === run.head_repository.full_name) || null
+    : prByRef.get(run.head_branch) || null);
   const groups = new Map();
   let fixed = 0;
   let replaced = 0;
@@ -128,14 +132,14 @@ export function classifyFailures({ failures, history, openPulls, defaultBranch =
   const startMs = windowStart ? windowStart.getTime() : -Infinity;
   for (const run of failures) {
     const carried = Date.parse(run.created_at) < startMs;
-    const key = `${run.workflow_id}|${run.head_branch}`;
+    const key = runKey(run);
     const runs = history.get(key) || [];
     const latest = runs[0];
-    const onMain = run.head_branch === defaultBranch;
+    const onMain = run.head_branch === defaultBranch && !runFromFork(run);
     let pr = null;
 
     if (!onMain) {
-      pr = prByRef.get(run.head_branch) || null;
+      pr = prFor(run);
       if (!pr) { if (!carried) replaced += 1; continue; } // PR merged or closed, or a branch with no PR
       // Judge the PR by its current head only.
       const headRuns = runs.filter((r) => r.head_sha === pr.head.sha);
@@ -184,24 +188,103 @@ export function sectionFor(run, onMain) {
 
 // ── alert rules ────────────────────────────────────────────────────────────
 
-/** 'failure' | 'success' | null (cancelled early, skipped: not an outcome). */
+/** A run (or PR) whose code comes from another repository. */
+export function runFromFork(run) {
+  return Boolean(run.head_repository && run.repository && run.head_repository.full_name !== run.repository.full_name);
+}
+function prFromFork(pr) {
+  return Boolean(pr.head && pr.head.repo && pr.base && pr.base.repo && pr.head.repo.full_name !== pr.base.repo.full_name);
+}
+/** History key: workflow + branch, with a fork's repository kept apart. */
+export function runKey(run) {
+  return runFromFork(run)
+    ? `${run.workflow_id}|fork:${run.head_repository.full_name}:${run.head_branch}`
+    : `${run.workflow_id}|${run.head_branch}`;
+}
+
+/**
+ * Job ceilings from a workflow file: timeout-minutes per job name, and the
+ * largest. A job with none gets GitHub's default of 360 minutes.
+ */
+export const DEFAULT_CEILING_MINUTES = 360;
+export function workflowCeilings(yamlText) {
+  const byJob = new Map();
+  let max = 0;
+  const lines = String(yamlText || '').split('\n');
+  const start = lines.findIndex((l) => /^jobs:\s*$/.test(l));
+  if (start < 0) return { byJob, max: DEFAULT_CEILING_MINUTES };
+  let cur = null;
+  const close = () => {
+    if (!cur) return;
+    const t = cur.timeout || DEFAULT_CEILING_MINUTES;
+    if (cur.name) byJob.set(cur.name, t);
+    byJob.set(cur.id, t);
+    max = Math.max(max, t);
+  };
+  for (const line of lines.slice(start + 1)) {
+    if (/^\S/.test(line)) break;
+    const job = /^  ([\w-]+):\s*$/.exec(line);
+    if (job) { close(); cur = { id: job[1], name: null, timeout: null }; continue; }
+    if (!cur) continue;
+    const name = /^    name:\s*['"]?(.+?)['"]?\s*$/.exec(line);
+    if (name) cur.name = name[1];
+    const t = /^    timeout-minutes:\s*(\d+)/.exec(line);
+    if (t) cur.timeout = Number(t[1]);
+  }
+  close();
+  return { byJob, max: max || DEFAULT_CEILING_MINUTES };
+}
+const ceilingCache = new Map();
+export function ceilingFor(workflowPath, jobName = null) {
+  if (!ceilingCache.has(workflowPath)) {
+    let text = '';
+    try { text = fs.readFileSync(path.join(REPO_ROOT, workflowPath), 'utf8'); } catch { /* unknown file: default ceiling */ }
+    ceilingCache.set(workflowPath, workflowCeilings(text));
+  }
+  const c = ceilingCache.get(workflowPath);
+  return (jobName && c.byJob.get(jobName)) || c.max;
+}
+
+/** Steps a job really ran (finished and not skipped). */
+export function stepsRunOf(jobs) {
+  return (jobs || []).reduce((n, j) => n + (j.steps || []).filter((st) => st.conclusion && st.conclusion !== 'skipped').length, 0);
+}
+
+/**
+ * 'failure' | 'success' | null (not an outcome). A cancelled run counts as a
+ * failure only when the shared monitor calls it a timeout: it ran steps AND
+ * reached 95% of its own timeout-minutes. A run evicted from a queue (no
+ * steps) or stopped early by hand is not an outcome. A cancelled run whose
+ * steps were not read (no stepsRun) is not an outcome either.
+ */
 export function scheduledOutcome(run) {
   if (run.conclusion === 'failure' || run.conclusion === 'timed_out') return 'failure';
   if (run.conclusion === 'success') return 'success';
   if (run.conclusion === 'cancelled') {
-    const start = Date.parse(run.run_started_at || run.created_at);
-    const end = Date.parse(run.updated_at || run.created_at);
-    if (end - start >= TIMEOUT_CANCEL_MINUTES * 60000) return 'failure';
+    return classifyCancelled(run, run.ceilingMinutes) === OUTCOME.TIMED_OUT ? 'failure' : null;
   }
   return null;
 }
 
+/** Read steps and ceilings for the cancelled runs in a list (others unchanged). */
+export async function withCancelDetail(gh, runs) {
+  const out = [];
+  for (const run of runs) {
+    if (run.conclusion !== 'cancelled') { out.push(run); continue; }
+    const jobs = await gh.get(`/actions/runs/${run.id}/jobs`);
+    out.push({ ...run, stepsRun: stepsRunOf(jobs.jobs), ceilingMinutes: ceilingFor(run.path) });
+  }
+  return out;
+}
+
 /** The audit job's outcome, with a timeout counted as a failure. */
-export function auditJobOutcome(job) {
+export function auditJobOutcome(job, ceilingMinutes = ceilingFor(AUDIT_WORKFLOW_PATH, AUDIT_JOB_NAME)) {
   return scheduledOutcome({
     conclusion: job.conclusion,
     run_started_at: job.started_at,
     updated_at: job.completed_at,
+    stepsRun: stepsRunOf([job]),
+    ceilingMinutes,
   });
 }
 
@@ -572,7 +655,8 @@ async function runSummary(gh, { siteUrl, defaultBranch, now, windowStart }) {
   failures.push(...timedOut.map((r) => ({ ...r, conclusion: 'failure', timedOut: true })));
   // A scheduled run that ran out of time ends "cancelled": count it as a
   // failure here too, and not among the harmless cancelled runs.
-  const { runs: cancelledScheduled } = await gh.runs(`status=cancelled&event=schedule&created=%3E%3D${carrySince}`, 3);
+  const { runs: cancelledRaw } = await gh.runs(`status=cancelled&event=schedule&created=%3E%3D${carrySince}`, 3);
+  const cancelledScheduled = await withCancelDetail(gh, cancelledRaw);
   const timeouts = cancelledScheduled.filter((r) => scheduledOutcome(r) === 'failure');
   failures.push(...timeouts.map((r) => ({ ...r, conclusion: 'failure', timedOut: true })));
   const timeoutsInWindow = timeouts.filter((r) => Date.parse(r.created_at) >= windowStart.getTime()).length;
@@ -582,10 +666,11 @@ async function runSummary(gh, { siteUrl, defaultBranch, now, windowStart }) {
 
   const history = new Map();
   for (const run of failures) {
-    const key = `${run.workflow_id}|${run.head_branch}`;
+    const key = runKey(run);
     if (history.has(key)) continue;
     const r = await gh.get(`/actions/workflows/${run.workflow_id}/runs?branch=${encodeURIComponent(run.head_branch)}&status=completed&per_page=20`);
-    history.set(key, (r.workflow_runs || [])
+    const same = (r.workflow_runs || []).filter((x) => runKey(x) === key);
+    history.set(key, (await withCancelDetail(gh, same.filter((x) => x.event === 'schedule' || x.conclusion !== 'cancelled')))
       .map((x) => ({ ...x, conclusion: x.event === 'schedule' ? scheduledOutcome(x) : x.conclusion }))
       .filter((x) => ['success', 'failure'].includes(x.conclusion)));
   }
@@ -629,7 +714,7 @@ async function gatherAlertInputs(gh, { siteUrl, defaultBranch, now, retryDelayMs
   // alert already open are always re-checked, however old their failures, so
   // a weekly job's alert clears only on a real passing run.
   const { runs: failedScheduled } = await gh.runs(`status=failure&event=schedule&branch=${defaultBranch}&created=%3E%3D${since}`, 2);
-  const { runs: cancelledScheduled } = await gh.runs(`status=cancelled&event=schedule&branch=${defaultBranch}&created=%3E%3D${since}`, 2);
+  const cancelledScheduled = await withCancelDetail(gh, (await gh.runs(`status=cancelled&event=schedule&branch=${defaultBranch}&created=%3E%3D${since}`, 2)).runs);
   const { runs: timedOutScheduled } = await gh.runs(`status=timed_out&event=schedule&branch=${defaultBranch}&created=%3E%3D${since}`, 2);
   const candidates = new Map();
   for (const run of [...failedScheduled, ...timedOutScheduled, ...cancelledScheduled.filter((r) => scheduledOutcome(r) === 'failure')]) {
@@ -644,7 +729,7 @@ async function gatherAlertInputs(gh, { siteUrl, defaultBranch, now, retryDelayMs
     const r = await gh.get(`/actions/workflows/${workflowId}/runs?event=schedule&branch=${defaultBranch}&status=completed&per_page=10`);
     const runs = r.workflow_runs || [];
     const name = knownName || (runs[0] && runs[0].name) || `workflow ${workflowId}`;
-    scheduledPairs.push({ name, workflowId, runs: lastTwoOutcomes(runs) });
+    scheduledPairs.push({ name, workflowId, runs: lastTwoOutcomes(await withCancelDetail(gh, runs)) });
   }
 
   // The newest finished audit on main, scheduled or started by hand, judged
