@@ -2,7 +2,8 @@
 """
 generate_policy_briefs.py — Generate AI-assisted policy briefs from alerts and housing data.
 
-Reads data/alerts/alerts_archive.json plus key housing datasets, then produces
+Reads the news archive (data/alerts/archive/YYYY-MM.json, one file per month; see
+scripts/news/alerts_archive.py) plus key housing datasets, then produces
 structured policy brief summaries written to data/policy_briefs.json.
 
 This script generates rule-based briefs when no LLM API is configured, and
@@ -39,7 +40,7 @@ sys.path.insert(0, str(REPO_ROOT / 'scripts' / 'news'))
 import outlets as outlet_register  # noqa: E402  (scripts/news/outlets.py)
 import agency_releases  # noqa: E402  (scripts/news/agency_releases.py)
 import story_summaries  # noqa: E402  (scripts/news/story_summaries.py)
-ALERTS_FILE = REPO_ROOT / 'data' / 'alerts' / 'alerts_archive.json'
+import alerts_archive  # noqa: E402  (scripts/news/alerts_archive.py)
 TOOL_WATCH_FILE = REPO_ROOT / 'data' / 'policy' / 'tool-watch.json'
 OUT_FILE = REPO_ROOT / 'data' / 'policy_briefs.json'
 BRIEFS_MAX = int(os.environ.get('BRIEFS_MAX', '20'))
@@ -1092,12 +1093,10 @@ def _offline(url: str) -> str:
 
 
 def load_alerts() -> list[dict]:
-    alerts_data = load_json_safe(ALERTS_FILE)
-    if isinstance(alerts_data, dict):
-        return list(alerts_data.get('alerts', []))
-    if isinstance(alerts_data, list):
-        return list(alerts_data)
-    return []
+    """Every archived alert, newest first (month files, plus the old single file while
+    it exists). A broken archive file stops the run (alerts_archive.ArchiveUnreadable)
+    rather than publishing a news page with that month's stories missing."""
+    return alerts_archive.load()
 
 
 def refresh_stories_only() -> int:

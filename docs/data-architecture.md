@@ -108,7 +108,7 @@ Housing-Analytics/
 | `scripts/fetch_fmr_api.py` | HUD Fair Market Rents | `data/market/fmr_co.json` |
 | `scripts/fetch_chas.py` | HUD CHAS affordability data | `data/market/chas_co.json` |
 | `scripts/fetch_nhpd.py` | NHPD preservation data | `data/market/nhpd_co.geojson` |
-| `scripts/fetch_google_alerts.py` | News RSS feed aggregation | `data/alerts/alerts_archive.json` |
+| `scripts/fetch_google_alerts.py` | News RSS feed aggregation | `data/alerts/archive/YYYY-MM.json` (one per month) |
 | `scripts/generate_policy_briefs.py` | AI policy brief generation | `data/policy_briefs.json` |
 | `scripts/fetch-car-data.js` | CAR monthly market reports | `data/car-market-report-*.json` |
 | `scripts/fetch-chfa-lihtc.js` | CHFA LIHTC portfolio | `data/chfa-lihtc.json` |

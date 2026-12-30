@@ -7,7 +7,6 @@ refreshed, so the backup run skipped. These tests use no network.
 
 import importlib.util
 import io
-import json
 import email.utils
 import urllib.error
 from datetime import datetime, timedelta, timezone
@@ -22,7 +21,8 @@ def load(tmp_path, monkeypatch):
     spec.loader.exec_module(fga)
     waits = []
     monkeypatch.setattr(fga, '_sleep', waits.append)
-    monkeypatch.setattr(fga, 'OUT_FILE', tmp_path / 'alerts_archive.json')
+    monkeypatch.setattr(fga, 'ARCHIVE_DIR', tmp_path / 'archive')
+    monkeypatch.setattr(fga, 'LEGACY_FILE', tmp_path / 'alerts_archive.json')
     return fga, waits
 
 
@@ -68,14 +68,15 @@ def test_gone_feed_is_not_retried(tmp_path, monkeypatch):
 def test_every_google_search_failing_fails_the_run_and_keeps_the_archive(tmp_path, monkeypatch):
     fga, waits = load(tmp_path, monkeypatch)
     before = '{"meta":{},"alerts":[\n{"title":"old","date":"2026-12-25T11:02:00Z","url":"u"}\n]}\n'
-    fga.OUT_FILE.write_text(before)
+    fga.LEGACY_FILE.write_text(before)
 
     def fake_open(url):
         raise http_error(503)
     monkeypatch.setattr(fga, '_open', fake_open)
     monkeypatch.setenv('ALERT_FEEDS', ','.join(FEEDS + ['https://www.ncsha.org/feed/']))
     assert fga.main() == 1
-    assert fga.OUT_FILE.read_text() == before
+    assert fga.LEGACY_FILE.read_text() == before
+    assert not fga.ARCHIVE_DIR.exists()
     assert sum(waits) <= fga.RETRY_BUDGET + fga.FEED_SPACING * len(FEEDS)
 
 
@@ -90,8 +91,7 @@ def test_searches_are_spaced_and_a_partial_failure_still_writes(tmp_path, monkey
     monkeypatch.setenv('ALERT_FEEDS', ','.join(FEEDS))
     assert fga.main() == 0
     assert waits == [fga.FEED_SPACING]
-    data = json.loads(fga.OUT_FILE.read_text())
-    assert [a['title'] for a in data['alerts']] == ['Town OKs 48 homes - Gazette']
+    assert [a['title'] for a in fga.load_archive()] == ['Town OKs 48 homes - Gazette']
 
 
 def test_retry_budget_caps_waiting(tmp_path, monkeypatch):
