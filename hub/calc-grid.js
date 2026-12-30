@@ -12,7 +12,8 @@
   var esc = Shell.esc;
   var VENDOR = global.LAB_VENDOR;
 
-  var BANDS = [20, 30, 40, 50, 60, 70, 80, 100, 110, 120];
+  var BANDS = [20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140];
+  var RESORT_ONLY = [130, 140];
   var BR = ['studio', '1br', '2br', '3br', '4br'];
   var RENT_BEDROOMS = { studio: 'efficiency', '1br': '1BR', '2br': '2BR', '3br': '3BR', '4br': '4BR' };
   var BR_SHORT = { studio: 'Studio', '1br': '1BR', '2br': '2BR', '3br': '3BR', '4br': '4BR' };
@@ -134,9 +135,33 @@
       return income.type !== 'none' && income.max_ami_pct != null && p.id.indexOf('lihtc') === -1;
     });
   }
+  // An approved petition holds only for the commitment cycle it was approved in (DOLA: valid "for the duration
+  // of the current 3-year commitment cycle"); one whose valid_through date is past no longer applies. Uses the
+  // deal calculator's own rule (js/chfa-rent-limits.js) when the page has it; tests pin the date with COHO_TODAY.
+  function petitionToday() {
+    var pinned = global.COHO_TODAY;
+    if (typeof pinned === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(pinned)) return pinned;
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function petitionInForce(x) {
+    var L = global.ChfaRentLimits;
+    if (L && typeof L.petitionInForce === 'function') return L.petitionInForce(x);
+    if (!x || x.status !== 'approved') return false;
+    return !(typeof x.valid_through === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x.valid_through)) || petitionToday() <= x.valid_through;
+  }
+  function petitionEnded(x) { return !!x && x.status === 'approved' && !petitionInForce(x); }
   function prop123Petitions(fips) {
     var list = src.prop123 && src.prop123.rural_resort_petitions && src.prop123.rural_resort_petitions.petitions || [];
-    return list.filter(function (x) { return x.status === 'approved' && Array.isArray(x.county_fips) && x.county_fips.indexOf(fips) !== -1; });
+    return list.filter(function (x) { return petitionInForce(x) && Array.isArray(x.county_fips) && x.county_fips.indexOf(fips) !== -1; });
+  }
+  function prop123EndedPetitions(fips) {
+    var list = src.prop123 && src.prop123.rural_resort_petitions && src.prop123.rural_resort_petitions.petitions || [];
+    return list.filter(function (x) { return petitionEnded(x) && Array.isArray(x.county_fips) && x.county_fips.indexOf(fips) !== -1; });
+  }
+  function endedNote(x) {
+    var cycle = String(x.approval_cycle || '').replace('-', ' to ');
+    return x.jurisdiction + ': ' + (cycle ? cycle + ' approval ended, renewal pending' : 'approval ended, renewal pending');
   }
   // A program or petition that is no longer offered reads as not chosen, as the live page's lists drop it.
   function prop123Choice(g) {
@@ -154,6 +179,10 @@
     };
   }
   function rentBurden(g) { var v = parseFloat(g['dc-const-rent-burden']); return isFinite(v) && v >= 0 ? v * 0.01 : 0.30; }
+  function ruralResort(fin, fips) {
+    var c = fips && fin && fin.chfa && (fin.chfa.counties || []).filter(function (x) { return x.fips === fips; })[0];
+    return !!(c && c.rural_resort);
+  }
   function ceiling(g, fin, tier, br) {
     var choice = prop123Choice(g);
     return global.ChfaRentLimits.rentCeiling({ regime: g['dc-rent-limit-regime'], chfaTable: fin.chfa,
@@ -291,7 +320,7 @@
       h += '<label class="field"><span>Prop 123 program</span><select name="dc-prop123-program">' + opts([['', 'Choose a program']].concat(prop123Programs().map(function (x) { return [x.id, x.name]; })), choice.program || '') + '</select></label>' +
         '<label class="field"><span>Approved rural resort petition</span><select name="dc-prop123-petition">' +
         opts([['', 'None']].concat(prop123Petitions(fips).map(function (x) { return [x.jurisdiction, x.jurisdiction + ' (' + x.ami_pct_rental + '% AMI rental)']; })), choice.petition || '') +
-        '</select><small class="note">Only petitions filed from the chosen county are listed; pick one only if the project is inside that jurisdiction. Prop 123 tax credit gap and predevelopment loans follow the CHFA LIHTC setting, because those projects carry tax credits.</small></label>';
+        '</select><small class="note">' + prop123EndedPetitions(fips).map(function (x) { return esc(endedNote(x)) + '. '; }).join('') + 'Only petitions filed from the chosen county are listed; pick one only if the project is inside that jurisdiction. Prop 123 tax credit gap and predevelopment loans follow the CHFA LIHTC setting, because those projects carry tax credits.</small></label>';
     }
     h += '<label class="field"><span>Rent burden (% of income)</span><input name="dc-const-rent-burden" type="number" min="20" max="50" step="1" inputmode="numeric" value="' + esc(g['dc-const-rent-burden']) + '"' + (regime === 'ami_formula' ? '' : ' disabled') + '>' +
       '<small class="note">' + esc(BURDEN_HELP[regime] || '') + '</small></label>' +
@@ -304,19 +333,23 @@
     // The live page's site coordinates and "Pre-fill from local need", from calc-site.js.
     if (global.LabCalcSite && global.LabFinancials) h += global.LabCalcSite.coords(p, s, global.LabFinancials.draftFor(p, s.scenarioId)) + global.LabCalcSite.prefillBar(p, s);
 
-    h += '<div class="cg-grid" data-role="unit-grid" data-no-source="the visitor’s own inputs"><div class="cg-head" aria-hidden="true"><span>Income level</span><span>Homes</span><span>Size</span></div>' +
+    h += '<div class="cg-grid" data-role="unit-grid" data-no-source="the visitor’s own inputs"><div class="cg-head" aria-hidden="true"><span>Income level</span><span class="cg-wide">Rent limit</span><span>Homes</span><span>Size</span><span class="cg-wide"></span></div>' +
       BANDS.map(function (t) {
         var on = g['dc-chk-' + t] === 'yes', br = g['dc-br-' + t] || '2br';
+        // 130% and 140% AMI: middle-income levels only in CHFA's 12 rural resort counties (C.R.S. 39-22-5402(9)),
+        // shown there, or wherever the row already holds homes, as the Deal calculator does.
+        var resortOnly = RESORT_ONLY.indexOf(t) >= 0;
+        if (resortOnly && !on && rowHomes(g, t) === 0 && !ruralResort(fin, g['dc-county-select'])) return '';
         var split = BR.reduce(function (n, b) { return n + int(g['dc-units-' + t + '-' + b]); }, 0);
         var credit = regime === 'chfa_lihtc' && E && E.isLihtcCreditEligiblePct ? (E.isLihtcCreditEligiblePct(t, election) ? '' : 'no federal credit') : '';
         var lim = inp.amiLimitsByBr && inp.amiLimitsByBr[t] ? inp.amiLimitsByBr[t][br] : null;
         var hint = regime === 'market' ? '' : (typeof lim === 'number' ? BR_SHORT[br] + ' limit ' + money(lim) : fips ? BR_SHORT[br] + ': ' + limitText(ceiling(g, fin, t, br)) : '');
         return '<div class="cg-row' + (on ? ' on' : '') + '" data-band="' + t + '">' +
-          '<label class="cg-on"><input type="checkbox" name="dc-chk-' + t + '" value="yes"' + (on ? ' checked' : '') + '><span>' + t + '% AMI' + (credit ? ' <small>' + esc(credit) + '</small>' : '') + '</span></label>' +
+          '<label class="cg-on"><input type="checkbox" name="dc-chk-' + t + '" value="yes"' + (on ? ' checked' : '') + '><span>' + t + '% AMI' + (credit ? ' <small>' + esc(credit) + '</small>' : '') + (resortOnly ? ' <small>resort counties only</small>' : '') + '</span></label>' +
           '<input name="dc-units-' + t + '" type="number" min="0" step="1" inputmode="numeric" value="' + esc(g['dc-units-' + t]) + '" aria-label="Homes at ' + t + '% AMI">' +
           '<select name="dc-br-' + t + '" aria-label="Size of the homes at ' + t + '% AMI">' + opts(BR.map(function (b) { return [b, BR_SHORT[b]]; }), br) + '</select>' +
           '<p class="cg-hint">' + esc(hint) + (split > 0 ? (hint ? '. ' : '') + 'The size split is used: ' + split + ' homes.' : '') + (!on && rowHomes(g, t) > 0 ? ' Not ticked: these homes count in the total and earn no rent.' : '') + '</p>' +
-          '<details class="cg-split" id="cg-split-' + t + '"' + (split > 0 ? ' open' : '') + '><summary>Split ' + t + '% AMI by size</summary><div class="cg-cells">' +
+          '<details class="cg-split" id="cg-split-' + t + '"' + (split > 0 ? ' open' : '') + '><summary><span>Split<span class="sr-only"> ' + t + '% AMI</span> by size</span></summary><div class="cg-cells">' +
           BR.map(function (b) {
             return '<label><span>' + BR_SHORT[b] + '</span><input name="dc-units-' + t + '-' + b + '" type="number" min="0" step="1" inputmode="numeric" value="' + esc(g['dc-units-' + t + '-' + b]) + '" aria-label="' + BR_SHORT[b] + ' homes at ' + t + '% AMI"></label>';
           }).join('') + '</div></details></div>';
@@ -488,6 +521,7 @@
       h += '<div class="table-scroll" role="region" aria-label="Rent limits against HUD Fair Market Rent" tabindex="0"><table data-role="rent-ach"><thead><tr><th scope="col">Income level</th><th scope="col" class="num">Rent limit</th><th scope="col" class="num">HUD fair market rent</th><th scope="col" class="num">Difference</th><th scope="col">Reading</th></tr></thead><tbody>' +
         BANDS.map(function (t) {
           var x = ach.tiers.filter(function (e) { return e.pct === t; })[0];
+          if (!x && RESORT_ONLY.indexOf(t) >= 0 && !ruralResort(fin, G && G.grid ? G.grid['dc-county-select'] : null)) return '';
           if (!x) return '<tr><td>' + t + '% AMI</td><td colspan="4">' + esc(G ? limitText(ceiling(G.grid, fin, t, '2br')) : 'Not published for this income level') + '</td></tr>';
           return '<tr data-status="' + esc(x.status) + '"><td>' + x.pct + '% AMI</td><td class="num">' + esc(money(x.ceiling)) + '</td><td class="num">' + esc(money(x.fmr2br)) + '</td><td class="num">' +
             esc((x.gap > 0 ? '+' : x.gap < 0 ? '−' : '') + money(Math.abs(x.gap))) + '</td><td>' + esc(ACH_LABEL[x.status] || x.status) + '</td></tr>';
@@ -504,5 +538,5 @@
   }
 
   global.LabCalcGrid = { load: load, ready: ready, ctx: ctx, read: read, inputs: inputs, section: section, sub: sub, tables: tables, blank: blank, seed: seed, stored: stored,
-    gridHomes: gridHomes, rowHomes: rowHomes, findPeerDeals: findPeerDeals, prop123Programs: prop123Programs, prop123Petitions: prop123Petitions, BANDS: BANDS, BR: BR, REGIMES: REGIMES, KEYS: KEYS, _src: src };
+    gridHomes: gridHomes, rowHomes: rowHomes, findPeerDeals: findPeerDeals, prop123Programs: prop123Programs, prop123Petitions: prop123Petitions, prop123EndedPetitions: prop123EndedPetitions, BANDS: BANDS, BR: BR, REGIMES: REGIMES, KEYS: KEYS, _src: src };
 })(window);

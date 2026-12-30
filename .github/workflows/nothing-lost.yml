@@ -20,6 +20,9 @@ on:
   # page (data only, docs) is planned with 0 routes, skips the crawl and passes in under a minute.
   pull_request:
     branches: [ main ]
+  # The merge queue: main plus the queued PR(s), against the queue's base. Inert until a
+  # merge queue rule is on (docs/runbooks/update-pr-enforcement-proposal.md).
+  merge_group:
   workflow_dispatch:
 
 permissions:
@@ -36,20 +39,39 @@ jobs:
     outputs:
       routes: ${{ steps.pick.outputs.routes }}
       base: ${{ steps.pick.outputs.base }}
+      pr: ${{ steps.allow.outputs.pr }}
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Check the allow list and the retired-methods register
+        id: allow
+        shell: bash
         run: |
+          # In the merge queue the PR number comes from the queue ref (gh-readonly-queue/main/pr-<N>-<sha>),
+          # so the queued PR's own allow lines are honoured there as on its PR.
+          pr="${{ github.event.pull_request.number }}"
+          ref="${{ github.event.merge_group.head_ref }}"
+          if [ -z "$pr" ] && [[ "$ref" =~ /pr-([0-9]+)-[0-9a-f]+$ ]]; then
+            pr="${BASH_REMATCH[1]}"
+            # The queue build also holds the PRs queued ahead of this one (their squash
+            # subjects end "(#N)"); their approved lines count too, and nothing older does.
+            ahead=$(git log --format=%s "${{ github.event.merge_group.base_sha }}..HEAD" | sed -nE 's/.*\(#([0-9]+)\)$/\1/p' | sort -u | paste -sd, -)
+            [ -n "$ahead" ] && pr="$pr,$ahead"
+          fi
+          echo "pr=$pr" >> "$GITHUB_OUTPUT"
           python3 scripts/audit/nothing-lost/score.py --check-allow scripts/audit/nothing-lost/allow.tsv \
-            --methods methods.html --register scripts/audit/nothing-lost/retired-methods.json --pr "${{ github.event.pull_request.number }}"
+            --methods methods.html --register scripts/audit/nothing-lost/retired-methods.json --pr "$pr"
           python3 scripts/audit/nothing-lost/retired-methods-due.py
       - name: Count the routes this PR can reach
         id: pick
         run: |
           if [ -n "${{ github.event.pull_request.base.sha }}" ]; then
             git diff --name-only "${{ github.event.pull_request.base.sha }}" HEAD > changed.txt
+          elif [ -n "${{ github.event.merge_group.base_sha }}" ]; then
+            base="${{ github.event.merge_group.base_sha }}"
+            echo "base=$base" >> "$GITHUB_OUTPUT"
+            git diff --name-only "$base" HEAD > changed.txt
           elif [ "${{ github.ref }}" != "refs/heads/main" ]; then
             # a bot PR's branch, dispatched by .github/actions/dispatch-ci-checks: judge what it changed since main
             base=$(git merge-base origin/main HEAD)
@@ -142,7 +164,7 @@ jobs:
           allow=""
           [ -f scripts/audit/nothing-lost/allow.tsv ] && allow="--allow scripts/audit/nothing-lost/allow.tsv"
           # allow lines count only in the PR they name; a manual run (no PR) honours none
-          python3 scripts/audit/nothing-lost/confirm.py ../base.json ../head.json http://127.0.0.1:8082 $allow --pr "${{ github.event.pull_request.number || 'none' }}" --report ../losses.md
+          python3 scripts/audit/nothing-lost/confirm.py ../base.json ../head.json http://127.0.0.1:8082 $allow --pr "${{ github.event.pull_request.number || needs.plan.outputs.pr || 'none' }}" --report ../losses.md
 
       - name: Upload report
         if: always()

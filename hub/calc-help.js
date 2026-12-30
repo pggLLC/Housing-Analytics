@@ -21,7 +21,7 @@
 
   // A Financials box's name, as the live page names the same box (its id in the registry).
   var TRANCHE = { program: 'prog', amount: 'amount', loanType: 'type', rate: 'rate', term: 'term', maturity: 'maturity', ioYears: 'io',
-    cashflowPayPct: 'cfpay', priority: 'priority', fundSource: 'fed', doh: 'doh', activity: 'activity', status: 'status', stateRequest: 'state' };
+    cashflowPayPct: 'cfpay', priority: 'priority', fundSource: 'fed', doh: 'doh', activity: 'activity', status: 'status', stateRequest: 'state', pathway: 'p123path' };
   function liveId(name) {
     var m;
     if ((m = /^cost:([a-z_]+)$/.exec(name))) return 'dc-cost-' + m[1];

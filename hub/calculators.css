@@ -218,6 +218,29 @@ form[data-action="financials"] .field-grid .field { align-content: start; }
 .cg-start .link-button { padding: 0; border: 0; background: none; color: var(--green); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; min-height: 44px; text-align: left; }
 table[data-role="rent-ach"] tr[data-status="concerning"] td:last-child, table[data-role="rent-ach"] tr[data-status="misaligned"] td:last-child { color: var(--caution, var(--text-rust)); font-weight: 600; }
 table[data-role="rent-ach"] tr[data-status="clear"] td:last-child { color: var(--good, var(--text-green)); font-weight: 600; }
+/* Wide screens: one line a row, the limit beside its level, inputs close to the label (paul 30 Dec: "so wide!"). */
+.cg-head .cg-wide { display: none; }
+.cg-split > summary .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Phone: the limit and the split toggle share one line under the level. */
+@media (max-width: 759px) {
+  .cg-head, .cg-row { grid-template-columns: minmax(0, 1fr) 76px 88px; }
+  .cg-row > .cg-hint { grid-column: 1; }
+  .cg-row > .cg-split { grid-column: 2 / -1; justify-self: end; }
+  .cg-row > .cg-split[open] { grid-column: 1 / -1; justify-self: stretch; }
+}
+.cg-on > span { overflow-wrap: normal; }
+@media (min-width: 760px) {
+  .cg-grid { max-width: 50rem; }
+  .cg-head, .cg-row { grid-template-columns: minmax(11rem, 1.3fr) minmax(8rem, 1fr) 84px 96px 7.5rem; gap: .25rem .75rem; }
+  .cg-head .cg-wide { display: block; }
+  .cg-row > .cg-on { grid-column: 1; grid-row: 1; }
+  .cg-row > .cg-hint { grid-column: 2; grid-row: 1; }
+  .cg-row > input { grid-column: 3; grid-row: 1; }
+  .cg-row > select { grid-column: 4; grid-row: 1; }
+  .cg-row > .cg-split { grid-column: 5; grid-row: 1; }
+  .cg-row > .cg-split[open] { grid-column: 1 / -1; grid-row: 2; }
+  .cg-hint:empty { display: block; }
+}
 .cg-flag { display: inline-block; margin-right: .25rem; padding: 0 .35rem; border: 1px solid var(--line); border-radius: 4px; font-size: 12px; font-weight: 600; }
 table[data-role="peers"] td[data-near="yes"] { font-weight: 700; }
 table[data-role="peers"] small { color: var(--muted); font-weight: 400; }
