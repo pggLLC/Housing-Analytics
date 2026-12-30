@@ -352,6 +352,10 @@ test('summary counts scheduled timeouts as failures, not as harmless cancels', (
   const src = fs.readFileSync(path.join(root, 'scripts/ops/ops-digest.mjs'), 'utf8');
   const body = src.slice(src.indexOf('async function runSummary'));
   assert.match(body, /timeouts = cancelledScheduled\.filter\(\(r\) => scheduledOutcome\(r\) === 'failure'\)/);
+  assert.match(body, /for \(const ev of TIMEOUT_EVENTS\) cancelledRaw\.push/, 'hand-started runs are checked for timeouts too');
+  assert.match(src, /const TIMEOUT_EVENTS = JOB_SPLIT_EVENTS;/);
+  assert.match(src, /JOB_SPLIT_EVENTS = new Set\(\['schedule', 'workflow_dispatch'\]\)/);
+  assert.match(src, /version\.json\?ts=\$\{Date\.now\(\)\}`, \{ cache: 'no-store', signal: AbortSignal\.timeout/, 'live version read has a deadline');
   assert.match(body, /failures\.push\(\.\.\.timeouts/);
   assert.match(body, /cancelledAll - timeoutsInWindow/);
 });

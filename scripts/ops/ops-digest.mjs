@@ -313,6 +313,8 @@ export function perJobHistory(workflowPath, runsWithJobs, ceilingOf = ceilingFor
 }
 
 const JOB_SPLIT_EVENTS = new Set(['schedule', 'workflow_dispatch']);
+// Events whose cancelled runs may be timeouts (not superseded by a push).
+const TIMEOUT_EVENTS = JOB_SPLIT_EVENTS;
 const jobsCache = new Map();
 async function runJobs(gh, runId) {
   if (!jobsCache.has(runId)) jobsCache.set(runId, ((await gh.get(`/actions/runs/${runId}/jobs?per_page=100`)).jobs) || []);
@@ -578,6 +580,7 @@ function makeGh(token, repo, { readOnly = false } = {}) {
     }
     const res = await fetch(path.startsWith('http') ? path : `${base}${path}`, {
       method,
+      signal: AbortSignal.timeout(30000),
       headers: {
         Authorization: `Bearer ${token}`,
         Accept: 'application/vnd.github+json',
@@ -611,7 +614,8 @@ function makeGh(token, repo, { readOnly = false } = {}) {
 
 async function fetchLive(siteUrl) {
   try {
-    const res = await fetch(`${siteUrl}/version.json?ts=${Date.now()}`, { cache: 'no-store' });
+    // The deadline covers the body read too.
+    const res = await fetch(`${siteUrl}/version.json?ts=${Date.now()}`, { cache: 'no-store', signal: AbortSignal.timeout(SITE_PROBE_TIMEOUT_MS) });
     if (!res.ok) return null;
     return await res.json();
   } catch { return null; }
@@ -730,9 +734,11 @@ async function runSummary(gh, { siteUrl, defaultBranch, now, windowStart }) {
   // A run GitHub marks "timed_out" is a failure too.
   const { runs: timedOut } = await gh.runs(`status=timed_out&created=%3E%3D${carrySince}`, 2);
   failures.push(...timedOut.map((r) => ({ ...r, conclusion: 'failure', timedOut: true })));
-  // A scheduled run that ran out of time ends "cancelled": count it as a
-  // failure here too, and not among the harmless cancelled runs.
-  const { runs: cancelledRaw } = await gh.runs(`status=cancelled&event=schedule&created=%3E%3D${carrySince}`, 3);
+  // A scheduled or hand-started run that ran out of time ends "cancelled":
+  // count it as a failure here too, and not among the harmless cancelled runs.
+  // (PR and push runs are cancelled by newer pushes, which is harmless.)
+  const cancelledRaw = [];
+  for (const ev of TIMEOUT_EVENTS) cancelledRaw.push(...(await gh.runs(`status=cancelled&event=${ev}&created=%3E%3D${carrySince}`, 3)).runs);
   const cancelledScheduled = await withCancelDetail(gh, cancelledRaw);
   const timeouts = cancelledScheduled.filter((r) => scheduledOutcome(r) === 'failure');
   failures.push(...timeouts.map((r) => ({ ...r, conclusion: 'failure', timedOut: true })));
@@ -773,8 +779,8 @@ async function runSummary(gh, { siteUrl, defaultBranch, now, windowStart }) {
       history.set(key, judged);
       continue;
     }
-    history.set(key, (await withCancelDetail(gh, same.filter((x) => x.event === 'schedule' || x.conclusion !== 'cancelled')))
-      .map((x) => ({ ...x, conclusion: x.event === 'schedule' ? scheduledOutcome(x) : x.conclusion }))
+    history.set(key, (await withCancelDetail(gh, same.filter((x) => TIMEOUT_EVENTS.has(x.event) || x.conclusion !== 'cancelled')))
+      .map((x) => ({ ...x, conclusion: TIMEOUT_EVENTS.has(x.event) ? scheduledOutcome(x) : x.conclusion }))
       .filter((x) => ['success', 'failure'].includes(x.conclusion)));
   }
 
