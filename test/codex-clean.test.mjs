@@ -44,6 +44,9 @@ check(isBotUpdate({ user: { login: 'github-actions[bot]' }, head: { ref: 'automa
 check(isBotUpdate({ user: { login: 'github-actions[bot]' }, head: { ref: 'automation/generated-reconciliation' } }), 'the reconciliation PR');
 check(!isBotUpdate({ user: { login: 'paulglasow' }, head: { ref: 'automation/update-local-1' } }), 'a person\'s PR from an automation/ branch is not judged on its base');
 check(!isBotUpdate({ user: { login: 'github-actions[bot]' }, head: { ref: 'docs/generated-inventory' } }), 'other bot PR branches keep their own process');
+check(isBotUpdate({ user: { login: 'coho-update-bot[bot]' }, head: { ref: 'automation/update-fetch-fred-data-fetch' } }), 'an update PR opened by the update app is judged on its base');
+check(!isBotUpdate({ user: { login: 'coho-update-bot[bot]' }, head: { ref: 'feature/x' } }), "the update app's PR from another branch is not");
+check(!isBotUpdate({ user: { login: 'dependabot[bot]' }, head: { ref: 'automation/update-x' } }), 'another bot is not an update PR');
 
 // PRs an issue names.
 check(JSON.stringify(namedPrs('Codex: #3536 rounds a figure; see https://github.com/pggLLC/Housing-Analytics/pull/3530', 'pggLLC/Housing-Analytics').sort()) === '[3530,3536]',

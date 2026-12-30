@@ -154,6 +154,147 @@ process.stdout.write(JSON.stringify(bad));
         out = subprocess.run(['node', '-e', script, str(ROOT)], cwd=ROOT, capture_output=True, text=True, check=True)
         self.assertEqual(json.loads(out.stdout), [], 'update workflows without a non-cancelling concurrency group (one run at a time, in order)')
 
+class UpdateAppPublication(unittest.TestCase):
+    """With the update app set up, the candidate is pushed and its PR opened with the
+    app's token, and only codex-clean is dispatched, with the workflow token; a
+    failed mint falls back to the workflow token and dispatches all four."""
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        tmp = self.tmp = Path(self.dir.name)
+        self.remote, self.work = tmp / 'remote.git', tmp / 'work'
+        self.sh('git', 'init', '--bare', str(self.remote), cwd=tmp)
+        self.sh('git', 'clone', str(self.remote), str(self.work), cwd=tmp)
+        for args in (['checkout', '-b', 'main'], ['config', 'user.name', 'Fixture'], ['config', 'user.email', 'fixture@example.invalid']):
+            self.sh('git', *args)
+        (self.work / 'source.txt').write_text('base\n')
+        self.sh('git', 'add', '.'); self.sh('git', 'commit', '-m', 'base'); self.sh('git', 'push', '-u', 'origin', 'main')
+        for name in ['scripts/push-update-pr.sh', '.github/actions/dispatch-ci-checks/dispatch.sh']:
+            dest = self.work / name; dest.parent.mkdir(parents=True, exist_ok=True); shutil.copy(ROOT / name, dest)
+        bin_dir = tmp / 'bin'; bin_dir.mkdir()
+        (bin_dir / 'gh').write_text('''#!/usr/bin/env python3
+import json, os, subprocess, sys
+args=sys.argv[1:]
+with open(os.environ['CALLS'], 'a') as f: f.write(json.dumps({'args': args, 'token': os.environ.get('GH_TOKEN')})+'\\n')
+if args[:2]==['pr','create']: print('https://fixture.localhost/pr/1')
+elif args[0]=='api': print(subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip())
+''')
+        (bin_dir / 'gh').chmod(0o755)
+        key = tmp / 'app.pem'; key.write_text('not used by the stub\n')
+        self.calls = tmp / 'calls'
+        self.env = dict(os.environ, PATH=str(bin_dir)+os.pathsep+os.environ['PATH'],
+                        GITHUB_ACTIONS='true', GITHUB_REPOSITORY='fixture/repo', GITHUB_RUN_ID='9', GITHUB_JOB='refresh',
+                        GITHUB_WORKFLOW_REF='fixture/repo/.github/workflows/fetch-fixture.yml@refs/heads/main',
+                        GH_TOKEN='workflow-token', CALLS=str(self.calls), GITHUB_ENV=str(tmp / 'env'), DISPATCH_SLEEP='0',
+                        UPDATE_APP_ID='42', UPDATE_APP_KEY_FILE=str(key), UPDATE_APP_PUSH_URL=str(self.remote))
+        (self.work / 'source.txt').write_text('updated\n')
+        self.sh('git', 'commit', '-am', 'fixture update')
+    def tearDown(self): self.dir.cleanup()
+    def sh(self, *args, cwd=None, env=None, check=True):
+        return subprocess.run(args, cwd=cwd or self.work, env=env, check=check, text=True, capture_output=True)
+    def seen(self): return [json.loads(x) for x in self.calls.read_text().splitlines()]
+    def test_app_token_opens_the_pr_and_only_codex_clean_is_dispatched(self):
+        self.env['UPDATE_APP_TOKEN_CMD'] = 'echo app-token'
+        out = self.sh('bash', 'scripts/push-update-pr.sh', 'origin', 'HEAD:main', env=self.env)
+        self.assertEqual(self.sh('git', '--git-dir', str(self.remote), 'show', 'automation/update-fetch-fixture-refresh:source.txt').stdout, 'updated\n')
+        seen = self.seen()
+        prs = [c for c in seen if c['args'][:1] == ['pr']]
+        self.assertTrue(prs and all(c['token'] == 'app-token' for c in prs), 'PR list and create use the app token')
+        runs = [c for c in seen if c['args'][:2] == ['workflow', 'run']]
+        self.assertEqual([c['args'][2] for c in runs], ['codex-clean.yml'], 'only codex-clean is dispatched')
+        self.assertTrue(all(c['token'] == 'workflow-token' for c in runs), 'and with the workflow token')
+        self.assertIn('::add-mask::app-token', out.stdout)
+    def test_app_push_drops_the_checkout_token_header(self):
+        # actions/checkout persists the workflow token as an http extraheader; the app's
+        # push must not send it (Codex, #3599). A local server records what Git sends.
+        import http.server, threading
+        seen = []
+        class H(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                seen.append(self.headers.get('Authorization'))
+                self.send_response(403); self.end_headers()
+            def log_message(self, *a): pass
+        srv = http.server.HTTPServer(('127.0.0.1', 0), H)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        port = srv.server_address[1]
+        try:
+            self.sh('git', 'config', f'http.http://127.0.0.1:{port}/.extraheader', 'AUTHORIZATION: basic workflow-token')
+            self.env['UPDATE_APP_TOKEN_CMD'] = 'echo app-token'
+            self.env['UPDATE_APP_PUSH_URL'] = f'http://x-access-token:app-token@127.0.0.1:{port}/repo.git'
+            self.env['GIT_TERMINAL_PROMPT'] = '0'
+            self.sh('bash', 'scripts/push-update-pr.sh', 'origin', 'HEAD:main', env=self.env, check=False)
+        finally:
+            srv.shutdown()
+        self.assertTrue(seen, 'the push reached the server')
+        self.assertFalse(any(h and 'workflow-token' in h for h in seen), f'the checkout header was sent: {seen}')
+    def test_failed_mint_falls_back_to_the_workflow_token(self):
+        self.env['UPDATE_APP_TOKEN_CMD'] = 'false'
+        out = self.sh('bash', 'scripts/push-update-pr.sh', 'origin', 'HEAD:main', env=self.env)
+        seen = self.seen()
+        self.assertTrue(all(c['token'] == 'workflow-token' for c in seen))
+        self.assertEqual(sum(c['args'][:2] == ['workflow', 'run'] for c in seen), 4)
+        self.assertIn('Could not mint', out.stdout)
+
+class UpdateAppToken(unittest.TestCase):
+    """scripts/lib/update-app-token.sh signs a valid RS256 JWT for the app and asks for a
+    token for this repository only."""
+    def test_signs_a_jwt_and_scopes_the_token_to_the_repo(self):
+        with tempfile.TemporaryDirectory() as folder:
+            tmp = Path(folder)
+            key = tmp / 'k.pem'
+            subprocess.run(['openssl', 'genrsa', '-out', str(key), '2048'], check=True, capture_output=True)
+            pub = tmp / 'k.pub'
+            subprocess.run(['openssl', 'rsa', '-in', str(key), '-pubout', '-out', str(pub)], check=True, capture_output=True)
+            bin_dir = tmp / 'bin'; bin_dir.mkdir()
+            (bin_dir / 'curl').write_text('''#!/usr/bin/env python3
+import json, os, sys
+a=sys.argv[1:]
+with open(os.environ['CURLS'],'a') as f: f.write(json.dumps(a)+'\\n')
+url=[x for x in a if x.startswith('http')][0]
+print(json.dumps({'id': 77} if url.endswith('/installation') else {'token': 'ghs_fixture'}))
+''')
+            (bin_dir / 'curl').chmod(0o755)
+            curls = tmp / 'curls'
+            env = dict(os.environ, PATH=str(bin_dir)+os.pathsep+os.environ['PATH'], CURLS=str(curls),
+                       UPDATE_APP_ID='42', UPDATE_APP_KEY_FILE=str(key), GITHUB_REPOSITORY='pggLLC/Housing-Analytics')
+            out = subprocess.run(['bash', str(ROOT / 'scripts/lib/update-app-token.sh')], env=env, check=True, text=True, capture_output=True)
+            self.assertEqual(out.stdout.strip(), 'ghs_fixture')
+            calls = [json.loads(x) for x in curls.read_text().splitlines()]
+            self.assertTrue(calls[0][-1].endswith('/repos/pggLLC/Housing-Analytics/installation'))
+            self.assertTrue(calls[1][-1].endswith('/app/installations/77/access_tokens') or any(x.endswith('/app/installations/77/access_tokens') for x in calls[1]))
+            self.assertIn('{"repositories":["Housing-Analytics"]}', calls[1])
+            jwt = [x for x in calls[0] if x.startswith('Authorization: Bearer ')][0].split(' ', 2)[2]
+            h, p, sig = jwt.split('.')
+            import base64
+            dec = lambda s: base64.urlsafe_b64decode(s + '=' * (-len(s) % 4))
+            self.assertEqual(json.loads(dec(p))['iss'], '42')
+            (tmp / 'data').write_bytes(f'{h}.{p}'.encode()); (tmp / 'sig').write_bytes(dec(sig))
+            ok = subprocess.run(['openssl', 'dgst', '-sha256', '-verify', str(pub), '-signature', str(tmp / 'sig'), str(tmp / 'data')], capture_output=True, text=True)
+            self.assertIn('Verified OK', ok.stdout)
+
+class UpdateAppWiring(unittest.TestCase):
+    """Every workflow that sets up the bot push key also passes the update app, from the
+    data-bots environment only (it holds the key; only main can use it)."""
+    def test_every_bot_push_key_step_passes_the_app(self):
+        import glob, re
+        for p in glob.glob(str(ROOT / '.github/workflows/*.yml')):
+            text = Path(p).read_text()
+            steps = len(re.findall(r'uses: \./\.github/actions/bot-push-key', text))
+            if not steps: continue
+            self.assertEqual(text.count('app-key: ${{ secrets.UPDATE_APP_KEY }}'), steps, p)
+            self.assertEqual(text.count('app-id: ${{ vars.UPDATE_APP_ID }}'), steps, p)
+            self.assertIn("'data-bots'", text, p)
+    def test_setup_writes_a_private_key_file_and_never_prints_the_key(self):
+        with tempfile.TemporaryDirectory() as folder:
+            tmp = Path(folder)
+            env = dict(os.environ, APP_ID='42', APP_KEY='-----BEGIN FIXTURE-----', RUNNER_TEMP=str(tmp), GITHUB_ENV=str(tmp / 'env'), BOT_KEY='')
+            out = subprocess.run(['bash', str(ROOT / '.github/actions/bot-push-key/setup.sh')], env=env, check=True, text=True, capture_output=True)
+            key = tmp / 'update-app-key.pem'
+            self.assertEqual(key.read_text(), '-----BEGIN FIXTURE-----\n')
+            self.assertEqual(oct(key.stat().st_mode & 0o777), '0o600')
+            self.assertIn('UPDATE_APP_ID=42', (tmp / 'env').read_text())
+            self.assertIn(f'UPDATE_APP_KEY_FILE={key}', (tmp / 'env').read_text())
+            self.assertNotIn('BEGIN FIXTURE', out.stdout + out.stderr + (tmp / 'env').read_text())
+
 class MergeQueueAllowLines(unittest.TestCase):
     """A queue build holds the queued PR and the PRs ahead of it: each one's approved
     nothing-lost lines count there, and no other PR's (Codex, #3580)."""

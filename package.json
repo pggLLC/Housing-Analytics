@@ -515,6 +515,7 @@
     "test:parcel-source-honesty": "node test/parcel-source-honesty.test.js",
     "test:regrid-cache-honesty": "node test/regrid-cache-honesty.test.js",
     "test:daily-audit-signal": "node test/daily-audit-signal.test.js",
+    "test:owner-lists-check": "node test/owner-lists-check.test.js",
     "test:daily-audit-repo-health": "node test/daily-audit-repo-health.test.js",
     "test:daily-audit-check-noise": "node test/daily-audit-check-noise.test.js",
     "test:daily-audit-pr-progress": "node test/daily-audit-pr-progress.test.js",

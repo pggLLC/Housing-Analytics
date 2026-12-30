@@ -79,13 +79,38 @@ git check-ref-format --branch "$branch" >/dev/null
 # a caller's retry succeed after a PR or check-dispatch failure past the push:
 # the retry's amended commit replaces the one already published.
 previous=$(git ls-remote origin "refs/heads/$branch" | awk '{print $1}')
-git push --force-with-lease="refs/heads/$branch:$previous" origin "HEAD:refs/heads/$branch"
+# With the update app set up (.github/actions/bot-push-key), push and open the PR as
+# the app: then GitHub runs the PR's own pull_request checks, which count toward the
+# ruleset, instead of dispatched runs that do not (probe, #3580). Otherwise, as before.
+dispatch_token="$GH_TOKEN"
+push_to=origin
+as_app=
+if [ -n "${UPDATE_APP_ID:-}" ] && [ -n "${UPDATE_APP_KEY_FILE:-}" ]; then
+  if app_token=$(${UPDATE_APP_TOKEN_CMD:-bash scripts/lib/update-app-token.sh}); then
+    echo "::add-mask::$app_token"
+    push_to="${UPDATE_APP_PUSH_URL:-https://x-access-token:${app_token}@github.com/${GITHUB_REPOSITORY}.git}"
+    export GH_TOKEN="$app_token"
+    as_app=1
+  else
+    echo "::warning::Could not mint the update app's token; this update PR uses the workflow token, and its checks will need dispatching by hand."
+  fi
+fi
+# actions/checkout persists the workflow token as an http extraheader, which Git sends
+# ahead of the token in the URL; an empty value resets it, so the app really pushes
+# (Codex, #3599). Without the app, origin and its own credentials are used as before.
+reset_auth=()
+if [ -n "$as_app" ]; then
+  site=$(printf '%s' "$push_to" | sed -nE 's#^(https?://)([^@/]*@)?([^/]+)/.*#\1\3/#p')
+  reset_auth=(-c http.extraHeader=)
+  [ -n "$site" ] && reset_auth+=(-c "http.${site}.extraheader=")
+fi
+git "${reset_auth[@]}" push --force-with-lease="refs/heads/$branch:$previous" "$push_to" "HEAD:refs/heads/$branch"
 sha=$(git rev-parse HEAD)
 on_main=$(git rev-parse --short "origin/$base")
 cat > "$body" <<EOF
 Generated update from workflow run ${GITHUB_RUN_ID} (attempt ${GITHUB_RUN_ATTEMPT:-1}), built on main at ${on_main}.
 
-Each run of this job replaces this candidate with one rebuilt from the current main. codex-clean fails while the candidate is built on an older main: rerun the workflow to rebuild it. Required checks are dispatched on the candidate branch. Merge requires owner review.
+Each run of this job replaces this candidate with one rebuilt from the current main. codex-clean fails while the candidate is built on an older main: rerun the workflow to rebuild it. Required checks run on the candidate branch. Merge requires owner review.
 
 Candidate branch: $branch
 Candidate commit: $sha
@@ -100,4 +125,10 @@ fi
 if [ -n "${GITHUB_OUTPUT:-}" ]; then
   printf 'update_branch=%s\nupdate_sha=%s\n' "$branch" "$sha" >> "$GITHUB_OUTPUT"
 fi
-bash .github/actions/dispatch-ci-checks/dispatch.sh "$branch" "$sha"
+if [ -n "$as_app" ]; then
+  # The app's push and PR start ci-checks, nothing-lost and site-audit themselves.
+  # codex-clean is still told at once, with the workflow token (it needs actions: write).
+  GH_TOKEN="$dispatch_token" REQUIRED_WORKFLOWS=codex-clean.yml bash .github/actions/dispatch-ci-checks/dispatch.sh "$branch" "$sha"
+else
+  bash .github/actions/dispatch-ci-checks/dispatch.sh "$branch" "$sha"
+fi

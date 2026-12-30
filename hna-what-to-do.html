@@ -787,6 +787,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
               <div class="stat stat--hud"><div class="k">≤80% AMI</div><div class="v" id="statChasShort80">—</div><div class="s" id="statChasShort80Note">homes short</div><div class="s stat-src" id="statChasShort80Src"></div></div>
             </div>
             <p id="hnaChasShortfallScope" style="font-size:var(--fs-body, 16px);color:var(--muted);margin:.4rem 0 .6rem;">Counts renters living here today. People who commute in are counted separately in <a href="hna-what-to-do.html">What to do about it</a>. The Census rows below are newer (2020&ndash;2024) but cruder: they count every cheap rental as available.</p>
+            <p id="hnaChasShortfallNot" style="font-size:var(--fs-body, 16px);margin:.2rem 0 .6rem;">This is a gap in price today, for renters already here. It is not the number of homes to build: <a id="hnaChasShortfallTen" href="places-hub.html">COHO&rsquo;s 10-year count of homes at all incomes, 2026&ndash;2036</a>, answers that, and the two are read apart, not added.</p>
           </div>
 
           <h4 style="margin:.75rem 0 .35rem;">Renter households who need affordable rental units — cumulative <span style="font-weight:400;color:var(--muted);font-size:var(--fs-note, 13px);">(≤ this AMI; includes everyone below)</span></h4>
@@ -1136,7 +1137,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
             <h3>Unit Goal (2024–2026 cycle)</h3>
             <div id="prop123GrowthContent">
               <p style="color:var(--muted);font-size:1.133rem">Baseline required before growth targets can be set.</p>
-              <div class="timeline-chart" data-source="DOLA Prop 123 Baseline + 2024–2026 Unit Goal" data-source-url="https://cdola.colorado.gov/prop123" data-vintage="Prop 123 2024" data-source-type="transformed"><canvas id="chartProp123Growth" role="img" aria-label="Proposition 123 annual growth target tracking chart"></canvas></div>
+              <div class="timeline-chart" data-source="DOLA Prop 123 filings (verified requirement, else the homes the filing projects)" data-source-url="https://cdola.colorado.gov/prop123" data-vintage="Prop 123 2024" data-source-type="transformed"><canvas id="chartProp123Growth" role="img" aria-label="Proposition 123 annual growth target tracking chart"></canvas></div>
             </div>
           </div>
 

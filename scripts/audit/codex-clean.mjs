@@ -33,8 +33,9 @@ const API = 'https://api.github.com';
 const NO_CODEX = [
   /\.html$/i, /^css\//, /\.md$/i, /^docs\//, /\.(png|jpe?g|gif|svg|webp|ico|avif)$/i, /\.(woff2?|ttf|otf)$/i,
 ];
-/** A generated update PR: opened by the Actions token from an automation/ branch. */
-export const isBotUpdate = (pr) => Boolean(pr && pr.user && pr.user.login === 'github-actions[bot]'
+/** A generated update PR: opened by the Actions token or the update app, from an automation/ branch. */
+export const UPDATE_LOGINS = ['github-actions[bot]', 'coho-update-bot[bot]'];
+export const isBotUpdate = (pr) => Boolean(pr && pr.user && UPDATE_LOGINS.includes(pr.user.login)
   && pr.head && /^automation\/(update-|generated-reconciliation$)/.test(pr.head.ref || ''));
 /**
  * Head SHAs the event itself names, by PR number, so a failed PR read can still mark
