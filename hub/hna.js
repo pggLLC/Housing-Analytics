@@ -606,6 +606,12 @@
     // The ownership screen's price class (data/hna/ownership-need.json): in a "priced-out" place, owner growth at or
     // below 80% AMI is counted as rentals (paul 24 Dec 2026, Fruita; kept beside the strain rule, paul 26 Dec 2026).
     var OWN_NEED = 'data/hna/ownership-need.json';
+    // Whether buying here is out of reach at 100% AMI, by the same class the price rule reads; false until it loads.
+    // peek: read it only if already loaded, so the town's first screen never waits on it or redraws when it lands.
+    function pricedOutHere(peek) {
+      var on = peek ? (extraFailed(OWN_NEED) ? null : extra[OWN_NEED]) : extraFile(OWN_NEED);
+      return !!on && !extraFailed(OWN_NEED) && (((on.records || {})[geoid] || {}).affordability_classification === 'priced-out');
+    }
     function tenYearRun() {
       var D = global.LabHnaDola;
       if (!D || !D.tenYear || smallRec() || typeof dolaInputs !== 'function') return null;
@@ -851,7 +857,9 @@
       if (q) src.push([d.title || 'Local study', d.url]);
       return Viz.orderedBars({ title: 'Homes for growth over ten years, counted several ways', label: 'Homes for growth over ten years: state forecast, its range, recent pace and local study', scope: Pl.scope({ level: 'estimate', metric: 'Homes for growth over ten years', from: 'the State Demography Office forecast and household estimates' + (q ? ', and the local study' : '') }),
         rows: rows, noShare: true, unit: 'homes', answer: answer, note: note, source: Pl.srcLine(src),
-        colorOf: function (row, i) { return i === 0 ? Viz.COLORS.households : '#8a94a6'; } }) + rentalsCompare(t);
+        colorOf: function (row, i) { return i === 0 ? Viz.COLORS.households : '#8a94a6'; } }) + rentalsCompare(t) +
+        // How renting and buying affect each other (paul 27 Dec 2026, plan step 1): the shared part, beside the split.
+        (global.LabTpl && global.LabTpl.rentOwn ? global.LabTpl.rentOwn({ counts: 'both', id: 'hna-rent-own', movers: extraFailed(MOVERS) ? null : extraFile(MOVERS), other: [{ href: '#/market?g=' + encodeURIComponent(geoid), label: 'Rental market check' }, { href: '#/for-sale?g=' + encodeURIComponent(geoid), label: 'Buyer market check' }] }) : '');
     }
     // Growth's rentals, counted three ways (paul 26 Dec 2026, "do the plan", step 2): the count (today's split, lifted
     // by the strain rule where a town is flagged), today's split before the lift, and the recent-mover split as the high end.
@@ -2590,7 +2598,7 @@
       var gapNote = need != null && inc != null ? (need > inc ? 'The median household earns ' + money(need - inc) + ' less.' : 'The median household earns enough.') : null;
       // Gemini round 10, picks A and B (paul 11-05): the ladder strip leads; the band-by-band chart folds under it.
       var Tf = global.LabTpl;
-      var gapPart = place ? (Tf && Tf.fold && Pl.ladder && Pl.ladder(place) ? Tf.fold('Show the numbers: renters and homes in every income band', '', Pl.gapChart(place), { level: 3 }) : Pl.gapChart(place)) : '';
+      var gapPart = place ? (Tf && Tf.fold && Pl.ladder && Pl.ladder(place) ? Tf.fold('Show the numbers: renters and homes in every income band', '', Pl.gapChart(place, null, null, { pricedOut: pricedOutHere(true) }), { level: 3 }) : Pl.gapChart(place, null, null, { pricedOut: pricedOutHere(true) })) : '';
       // The snapshot and the county comparison share one fold under the answer (simplicity check, paul 1 Dec 2026);
       // every figure stays on the page and opens on tap, find-in-page and print.
       var snapFold = function (html) { return Tf && Tf.fold ? Tf.fold('More numbers: households, jobs, rents, home values, and the county side by side', '', html, { id: 'more-numbers' }) : html; };
@@ -3217,7 +3225,7 @@
         'COHO works the shortfall out from HUD’s rounded estimates; it is the figure to quote. The Census cards below answer a different question: they count every rental priced for the band, whoever rents it, so they read lower.</p>';
     }
     t.afford = function () {
-      return hudShort() + (place ? '<div class="metrics">' + Pl.gapCard(place.bands[0]) + Pl.gapCard(place.bands[2]) + Pl.gapCard(place.bands[3]) + '</div>' + Pl.gapChart(place) : '') +
+      return hudShort() + (place ? '<div class="metrics">' + Pl.gapCard(place.bands[0]) + Pl.gapCard(place.bands[2]) + Pl.gapCard(place.bands[3]) + '</div>' + Pl.gapChart(place, null, null, { pricedOut: pricedOutHere() }) : '') +
         rentalGap() + rentBurdenChart() +
         '<h2>Who is paying too much: renters and owners</h2><p class="note">These come from two surveys with different years, the Census ACS and HUD’s CHAS. Each card names its own.</p><div class="metrics">' +
         mc('Renters paying over 30% of income', 'pct_cost_burdened', function (x) { return pct(x); }) +
