@@ -36,6 +36,33 @@ const NO_CODEX = [
 /** A generated update PR: opened by the Actions token from an automation/ branch. */
 export const isBotUpdate = (pr) => Boolean(pr && pr.user && pr.user.login === 'github-actions[bot]'
   && pr.head && /^automation\/(update-|generated-reconciliation$)/.test(pr.head.ref || ''));
+/**
+ * Head SHAs the event itself names, by PR number, so a failed PR read can still mark
+ * that head (Codex, #3580: a workflow_run can list several PRs, each with its head).
+ */
+export function knownShas(name, ev) {
+  const shas = {};
+  const add = (p) => { if (p && p.number && p.head && typeof p.head.sha === 'string' && p.head.sha) shas[p.number] = p.head.sha; };
+  if (!ev) return shas;
+  if (name === 'workflow_run' && ev.workflow_run) {
+    const list = Array.isArray(ev.workflow_run.pull_requests) ? ev.workflow_run.pull_requests : [];
+    list.forEach(add);
+    if (list.length === 1 && !shas[list[0].number] && list[0].number && ev.workflow_run.head_sha) shas[list[0].number] = ev.workflow_run.head_sha;
+  }
+  if (ev.pull_request) add(ev.pull_request);
+  return shas;
+}
+/**
+ * The compare API's behind_by, only when it is a genuine nonnegative integer;
+ * otherwise null, which the caller treats as "could not compare" (Codex, #3566
+ * follow-up: a null response, or a missing, null, empty, boolean, negative or
+ * fractional value, must never read as "fresh").
+ */
+export function behindByOf(compared) {
+  if (!compared || typeof compared !== 'object') return null;
+  const v = compared.behind_by;
+  return typeof v === 'number' && Number.isInteger(v) && v >= 0 ? v : null;
+}
 export const needsCodex = (files) => files.some((f) => !NO_CODEX.some((re) => re.test(f)));
 
 /** The Codex review state Codex keeps in its summary comment, or null. */
@@ -125,10 +152,21 @@ function client(token, fetchImpl = globalThis.fetch) {
 const THREADS = `query($owner:String!,$name:String!,$n:Int!,$after:String){repository(owner:$owner,name:$name){pullRequest(number:$n){
   reviewThreads(first:100,after:$after){pageInfo{hasNextPage endCursor} nodes{isResolved comments(first:1){nodes{author{login}}}}}}}}`;
 
-export async function evaluate(gh, repo, number) {
+export async function evaluate(gh, repo, number, opts = {}) {
   const [owner, name] = repo.split('/');
   const pr = await gh.rest(`/repos/${repo}/pulls/${number}`);
   if (pr.state !== 'open') return null;
+  try {
+    return await evaluateOpen(gh, repo, number, owner, name, pr, opts.base);
+  } catch (e) {
+    // judgeOne writes a non-success status on this head, so an earlier green
+    // status cannot stand when this judgment could not be made.
+    if (e && typeof e === 'object' && !e.sha) e.sha = pr.head && pr.head.sha;
+    throw e;
+  }
+}
+
+async function evaluateOpen(gh, repo, number, owner, name, pr, base) {
   // A rename counts on both sides: moving code into docs/ still needs Codex (Codex, #3539).
   const listed = await gh.all(`/repos/${repo}/pulls/${number}/files`);
   if (listed.length >= 3000) throw new Error(`#${number}: GitHub lists at most 3000 changed files; not judged`);
@@ -157,12 +195,12 @@ export async function evaluate(gh, repo, number) {
   if (isBotUpdate(pr)) {
     let compared;
     try {
-      compared = await gh.rest(`/repos/${repo}/compare/${encodeURIComponent(pr.base.ref)}...${pr.head.sha}`);
+      compared = await gh.rest(`/repos/${repo}/compare/${encodeURIComponent(base || pr.base.ref)}...${pr.head.sha}`);
     } catch (e) {
       return { number, sha: pr.head.sha, state: 'failure', description: 'Could not compare this update with main; rerun codex-clean.' };
     }
-    behindBy = Number(compared && compared.behind_by);
-    if (!Number.isFinite(behindBy)) {
+    behindBy = behindByOf(compared);
+    if (behindBy === null) {
       return { number, sha: pr.head.sha, state: 'failure', description: 'Could not compare this update with main; rerun codex-clean.' };
     }
   }
@@ -170,34 +208,100 @@ export async function evaluate(gh, repo, number) {
   return { number, sha: pr.head.sha, ...verdict };
 }
 
-async function judgeOne(gh, repo, n, sweep) {
-  const r = await evaluate(gh, repo, n);
+function writeStatus(gh, repo, n, sha, state, description) {
+  return gh.rest(`/repos/${repo}/statuses/${sha}`, {
+    method: 'POST',
+    body: JSON.stringify({ state, context: CONTEXT, description: description.slice(0, 140), target_url: `https://github.com/${repo}/pull/${n}` }),
+  });
+}
+
+/**
+ * Judges one PR and writes its status. knownSha is the head the caller already
+ * read (the sweep's PR list, a bot branch's PR, a workflow_run's commit).
+ * Any failure to judge writes "error" on the head when one is known, before
+ * rethrowing, so a read that fails never leaves an earlier green status
+ * standing (Codex, #3566 follow-up). Only a failure to read the PR itself with
+ * no head from the caller writes nothing; the run still fails.
+ */
+export async function judgeOne(gh, repo, n, sweep, knownSha) {
+  let r;
+  try {
+    r = await evaluate(gh, repo, n);
+  } catch (e) {
+    const sha = (e && e.sha) || knownSha;
+    if (sha && process.env.CODEX_DRY !== '1') {
+      try {
+        await writeStatus(gh, repo, n, sha, 'error', 'Could not judge this head (a GitHub read failed); rerun codex-clean.');
+      } catch (w) {
+        e.message = `${e.message}; the error status could not be written either: ${w.message}`;
+      }
+    }
+    throw e;
+  }
   if (!r) { console.log(`#${n}: not open, skipped.`); return; }
   console.log(`#${n} ${r.sha.slice(0, 7)}: ${r.state} (${r.description})`);
   if (process.env.CODEX_DRY === '1') return;
   if (sweep) {
     // Write only a change, so the timer does not pile up identical statuses.
-    const now = (await gh.rest(`/repos/${repo}/commits/${r.sha}/status`)).statuses.find((st) => st.context === CONTEXT);
+    // A failed read of the current status writes the verdict anyway.
+    let now = null;
+    try {
+      now = (await gh.rest(`/repos/${repo}/commits/${r.sha}/status`)).statuses.find((st) => st.context === CONTEXT);
+    } catch (e) {
+      console.warn(`::warning::codex-clean #${n}: could not read the current status (${e.message}); writing the verdict.`);
+    }
     if (now && now.state === r.state && now.description === r.description.slice(0, 140)) return;
   }
-  await gh.rest(`/repos/${repo}/statuses/${r.sha}`, {
-    method: 'POST',
-    body: JSON.stringify({ state: r.state, context: CONTEXT, description: r.description.slice(0, 140), target_url: `https://github.com/${repo}/pull/${n}` }),
-  });
+  await writeStatus(gh, repo, n, r.sha, r.state, r.description);
 }
 
 /** Judges each PR; one PR's error (a file or page limit) must not stop the rest (Codex, #3543). */
-export async function judgeAll(gh, repo, numbers, sweep = false, judge1 = judgeOne) {
+export async function judgeAll(gh, repo, numbers, sweep = false, judge1 = judgeOne, shas = {}) {
   const failed = [];
   for (const n of numbers) {
     try {
-      await judge1(gh, repo, n, sweep);
+      await judge1(gh, repo, n, sweep, shas[n]);
     } catch (e) {
       failed.push(n);
       console.error(`::error::codex-clean #${n}: ${e.message}`);
     }
   }
   return failed;
+}
+
+/** The PR a merge-queue ref is for: gh-readonly-queue/<base>/pr-<N>-<sha>. */
+export function queuedPr(headRef) {
+  const m = /^(?:refs\/heads\/)?gh-readonly-queue\/.+\/pr-(\d+)-[0-9a-f]{7,40}$/.exec(headRef || '');
+  return m ? Number(m[1]) : null;
+}
+
+/**
+ * Merge queue: judge the queued PR afresh (never copy its earlier status) and, for an
+ * update PR, require it to be built on the exact commit the queue merges onto
+ * (merge_group.base_sha). The verdict goes on the queue commit; anything but a
+ * success, or a failed read, fails it (Codex, #3580).
+ */
+export async function judgeMergeGroup(gh, repo, mg) {
+  const target = mg && typeof mg.head_sha === 'string' && mg.head_sha;
+  if (!target) throw new Error('merge_group event without head_sha');
+  const n = queuedPr(mg.head_ref);
+  const write = (state, description) => (process.env.CODEX_DRY === '1' ? null : writeStatus(gh, repo, n || 0, target, state, description));
+  if (!n || typeof mg.base_sha !== 'string' || !mg.base_sha) {
+    await write('failure', 'Merge queue entry not recognised; not judged.');
+    return { state: 'failure' };
+  }
+  let r;
+  try {
+    r = await evaluate(gh, repo, n, { base: mg.base_sha });
+  } catch (e) {
+    await write('error', `Could not judge #${n} in the queue (a GitHub read failed).`);
+    throw e;
+  }
+  const state = r && r.state === 'success' ? 'success' : 'failure';
+  const description = r ? `#${n}: ${r.description}` : `#${n} is not open.`;
+  console.log(`merge group ${target.slice(0, 7)} (#${n}): ${state} (${description})`);
+  await write(state, description);
+  return { state, description };
 }
 
 async function main() {
@@ -208,7 +312,9 @@ async function main() {
   const name = process.env.GITHUB_EVENT_NAME || '';
   let ev = null;
   try { ev = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8')); } catch { /* manual */ }
+  if (name === 'merge_group') { await judgeMergeGroup(gh, repo, ev && ev.merge_group); return; }
   let numbers = prsForEvent(name, ev, repo);
+  const shas = knownShas(name, ev);
   if (process.env.CODEX_PR) numbers = [Number(process.env.CODEX_PR)];
   // A bot PR's branch (.github/actions/dispatch-ci-checks dispatches this on main with
   // the branch), or a workflow_run whose PR list GitHub left empty.
@@ -217,16 +323,19 @@ async function main() {
     const [owner] = repo.split('/');
     const prs = await gh.rest(`/repos/${repo}/pulls?state=open&head=${owner}:${encodeURIComponent(branch)}`);
     numbers = prs.map((p) => p.number);
+    for (const p of prs) shas[p.number] = p.head && p.head.sha;
   }
   // On the timer, every open PR: a resolved review thread starts no event.
   // After a push to main, only the generated update PRs, whose base just moved.
   const sweep = (name === 'schedule' || name === 'push') && !numbers.length;
   if (sweep) {
     const open = await gh.all(`/repos/${repo}/pulls?state=open`, 5);
-    numbers = (name === 'push' ? open.filter(isBotUpdate) : open).map((p) => p.number);
+    const chosen = name === 'push' ? open.filter(isBotUpdate) : open;
+    numbers = chosen.map((p) => p.number);
+    for (const p of chosen) shas[p.number] = p.head && p.head.sha;
   }
   if (!numbers.length) { console.log('codex-clean: no open PR for this event.'); return; }
-  const failed = await judgeAll(gh, repo, numbers, sweep);
+  const failed = await judgeAll(gh, repo, numbers, sweep, judgeOne, shas);
   if (failed.length) throw new Error(`could not judge ${failed.map((n) => `#${n}`).join(', ')}`);
 }
 

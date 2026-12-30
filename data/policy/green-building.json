@@ -15,7 +15,7 @@
       }
     },
     "last_verified": "2026-10-23",
-    "review_by": "2026-12-15"
+    "review_by": "2027-01-23"
   },
   "status_text": {
     "open": "Open",
@@ -184,13 +184,13 @@
       "kind": "qap",
       "qap_doc": "draft",
       "qap_section": "Section 8.A (2027-28 QAP)",
-      "review_by": "2026-12-15",
+      "review_by": "2027-03-28",
       "title": "Higher programs CHFA names",
       "finding": "DOE Efficient New Homes, Phius or PHI Passive House, and, new in the adopted plan, Enterprise Green Communities Plus (EGC+).",
       "quotes": [
         "To achieve a higher level of energy performance, the project must obtain certification under programs such as DOE Efficient New Homes, PHIUS/PHI or EGC+."
       ],
-      "last_verified": "2026-10-23",
+      "last_verified": "2026-12-28",
       "source_url": "https://www.chfainfo.com/getContentAsset/fc0028b4-7a54-457d-9a68-050da03ffb89/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-2028-QAP.pdf?language=en-US",
       "source_title": "2027-28 QAP (adopted; CHFA Board September 25, 2026, Governor October 23, 2026)",
       "publisher": "CHFA"
@@ -783,15 +783,18 @@
       "id": "ceo-home-energy-rebates",
       "section": "programs",
       "kind": "program",
-      "status": "closed",
-      "last_verified": "2026-11-03",
-      "review_by": "2027-01-23",
+      "status": "open",
+      "last_verified": "2026-12-28",
+      "review_by": "2027-01-28",
       "title": "Home Energy Rebates (federal IRA, run by the Energy Office)",
-      "finding": "Colorado's versions of the Inflation Reduction Act HOMES and HEEHRA rebates. The Energy Office now lists the program as closed: single-family appliance rebates ended with applications taken November 13, 2025 to August 1, 2026, and the page no longer describes any multifamily phase or rebate cap.",
-      "fits": "Nothing while closed. It paid for upgrades to existing homes, not new construction.",
-      "caveat": "Federally funded and closed; do not count on it unless the Energy Office publishes a new phase.",
+      "finding": "Colorado's versions of the Inflation Reduction Act HOMES and HEEHRA rebates. The Energy Office lists three parts open through summer 2029 or until funds are spent: whole-building efficiency rebates (HER) for multifamily buildings of 50,000 square feet or more covered by Building Performance Colorado, appliance and upgrade rebates (HEAR) for multifamily buildings under 50,000 square feet, and HER for manufactured and mobile homes. Single-family appliance rebates closed August 1, 2026.",
+      "fits": "Upgrades to existing apartment buildings and manufactured homes, through a registered contractor. Not new construction.",
+      "caveat": "Federally funded. Amounts depend on the building, household incomes and the upgrades, and the money can run out before summer 2029. Confirm with the Energy Office before counting on it.",
       "quotes": [
-        "Program Status: Closed",
+        "Supports whole-building energy efficiency improvements for multifamily buildings 50,000 square feet or larger that are covered by the BPC program.",
+        "Supports high-efficiency electric appliances and other upgrades for multifamily buildings smaller than 50,000 square feet.",
+        "Rebates through the HER Program for large multifamily buildings are now available through the summer of 2029 or until funds are spent, whichever occurs first.",
+        "Rebates through the HEAR Program for small multifamily buildings are now available through the summer of 2029 or until funds are spent, whichever occurs first.",
         "Rebates through the HEAR Program for single-family homes are no longer available. CEO accepted applications for rebates through this program from November 13, 2025 - August 1, 2026."
       ],
       "source_url": "https://energyoffice.colorado.gov/home-energy-rebates",

@@ -502,7 +502,7 @@
     fields['dc-achievable-cap'] = false; fields['dc-qct-dda'] = false;
     fields['dc-gross-sf'] = ''; fields['dc-gsf-standard'] = ''; fields['dc-gsf-efficiency'] = '0.8';
     fields['dc-market-rent-mode'] = 'zori'; fields['dc-market-bedroom'] = '2br'; fields['dc-market-rent-source'] = '';
-    [20, 30, 40, 50, 60, 70, 80, 100, 110, 120].forEach(function (t) {
+    [20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140].forEach(function (t) {
       var n = TIERS.indexOf(t) !== -1 && q.tiers[t] > 0 ? Math.round(q.tiers[t]) : 0;
       // The live grid starts with 20 to 60% ticked; a tier given homes here is ticked too.
       fields['dc-chk-' + t] = (t >= 20 && t <= 60) || n > 0;
@@ -537,7 +537,7 @@
     }
 
     var byBr = {}, limits = {};
-    [20, 30, 40, 50, 60, 70, 80, 100, 110, 120].forEach(function (t) {
+    [20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140].forEach(function (t) {
       byBr[t] = {};
       [['studio', 'efficiency'], ['1br', '1BR'], ['2br', '2BR'], ['3br', '3BR'], ['4br', '4BR']].forEach(function (b) {
         byBr[t][b[0]] = C.rentCeiling({ regime: 'chfa_lihtc', chfaTable: src.chfa, fips: fips, tier: t, bedrooms: b[1], rentBurden: 0.30, useHera: false }).grossRent;

@@ -10,7 +10,7 @@
   var VENDOR = global.LAB_VENDOR;
 
   // Same constants and defaults as js/deal-calculator.js at the pin (qa/financials.test.js checks the fixture agrees).
-  var DEAL_AMI_BANDS = [20, 30, 40, 50, 60, 70, 80, 100, 110, 120];
+  var DEAL_AMI_BANDS = [20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140];
   var SPLIT_BR_TYPES = ['studio', '1br', '2br', '3br', '4br'];
   var RENT_BEDROOMS = { studio: 'efficiency', '1br': '1BR', '2br': '2BR', '3br': '3BR', '4br': '4BR' };
   var CONSTANTS = { rentBurdenPct: 0.30, rentStressPct: 0.10, vacStressPp: 0.05, opexStressPct: 0.10, combinedRentPct: 0.05, combinedVacPp: 0.03, combinedOpexPct: 0.05 };
@@ -297,8 +297,13 @@
   var IMPACT_FEE_NOTE = 'C.R.S. 29-20-104.5(5): a local government \"may waive\" an impact fee on low- or moderate-income or affordable employee housing as it defines it — permitted, not required. Subsection (6) allows deferring collection to building permit or certificate of occupancy. Water/sewer taps are often charged by a separate district.';
   // The live page's first row and the row its "Add" button makes.
   function seedTranche() { return { program: 'other', amount: '0', mode: 'loan', loanType: 'amortizing', rate: '3', term: '30', maturity: '30', ioYears: '2', cashflowPayPct: '100', priority: '5', fundSource: '' }; }
-  function addedTranche() { return { program: 'prop123', amount: '0', mode: 'loan', loanType: 'amortizing', rate: '2.5', term: '40', maturity: '40', ioYears: '0', cashflowPayPct: '100', priority: '8', fundSource: 'nonfederal' }; }
-  var TRANCHE_KEYS = ['program', 'amount', 'mode', 'loanType', 'rate', 'term', 'maturity', 'ioYears', 'cashflowPayPct', 'priority', 'fundSource'];
+  function addedTranche() { return { program: 'prop123', pathway: 'pilot', amount: '0', mode: 'loan', loanType: 'amortizing', rate: '2.5', term: '40', maturity: '40', ioYears: '0', cashflowPayPct: '100', priority: '8', fundSource: 'nonfederal' }; }
+  var TRANCHE_KEYS = ['program', 'amount', 'mode', 'loanType', 'rate', 'term', 'maturity', 'ioYears', 'cashflowPayPct', 'priority', 'fundSource', 'pathway'];
+  // Prop 123 money reaches a tax credit deal two ways with different limits (HA #3534): the QAP 3.B.9 pilot award, a
+  // fixed amount a home offered with the credit award, and OEDIT's open-round LIHTC Gap Finance loan for a deal already
+  // awarded (1.05 coverage on all must-pay debt, 10% of cost, $6,000,000; Guidelines 18 Oct 2026). As on the live page,
+  // a Prop 123 row starts as the pilot award; only the open round is held to those limits.
+  var P123_PATHS = [['pilot', 'Award with the tax credit application (QAP 3.B.9 pilot)'], ['open_round', 'Open-round Gap Finance loan, after a credit award']];
   // Finding 6: where each starting value comes from. "rule" cites the adopted rule in the pinned
   // data/policy/lihtc-underwriting-rules.json, with its source link and the file's check date; "tool" is the live
   // calculator's own screening default; "example" is the live page's illustration; "agreement" and "lender" are terms
@@ -523,6 +528,7 @@
         var row = { id: i + 1, program: t.program, amount: n(t.amount), mode: t.mode === 'grant' ? 'grant' : 'loan', loanType: t.loanType,
           rate: n(t.rate), term: n(t.term), maturity: n(t.maturity), ioYears: n(t.ioYears), cashflowPayPct: n(t.cashflowPayPct), priority: n(t.priority),
           fundSource: t.fundSource || '' };
+        if (t.program === 'prop123') row.pathway = t.pathway || 'pilot';
         // Where the source counts for DOH, what it pays for, its status and whether it is a state request. The
         // engine carries these through to the DOH tables; it prices nothing from them.
         if (DOH()) { var doh = DOH().engine(t); row.doh = doh.doh; row.stateRequest = doh.stateRequest; row.status = doh.status; row.activity = doh.activity; }
@@ -834,6 +840,8 @@
       (grant ? '' : '<label class="field"><span>Repayment</span><select name="' + name('loanType') + '">' + LOAN_TYPE_OPTIONS.map(function (o) {
         return '<option value="' + o[0] + '"' + (o[0] === (t.loanType || 'amortizing') ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select></label>' +
         num('rate', 'Rate (%)', ' min="0" max="20" step="0.1"') + num('term', 'Amortization (years)', ' min="1" max="50" step="1"')) +
+      (t.program === 'prop123' ? '<label class="field"><span>Prop 123 route</span><select name="' + name('pathway') + '">' + P123_PATHS.map(function (o) {
+        return '<option value="' + o[0] + '"' + (o[0] === (t.pathway || 'pilot') ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select></label>' : '') +
       '<label class="field"><span>Federal money in this source?</span><select name="' + name('fundSource') + '">' +
         [['', 'Not answered'], ['federal', 'Yes: a grant with federal money reduces eligible basis'], ['nonfederal', 'No federal money']].map(function (o) {
           return '<option value="' + o[0] + '"' + ((t.fundSource || '') === o[0] ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select></label></div>' +
@@ -1479,6 +1487,7 @@
       TRANCHE_KEYS.forEach(function (k) { var v = fd.get('tr:' + i + ':' + k); if (v != null) t[k] = String(v); });
       // As on the live page, picking another program resets the federal-money answer to that program's default.
       if (t.program !== before) t.fundSource = FEDERAL_FUND_DEFAULTS[t.program] || '';
+      if (t.program === 'prop123' && !t.pathway) t.pathway = 'pilot';
       // The DOH answers follow the same rule: read from the row, and reset to the new program's own when it changes.
       if (DOH()) { DOH().read(fd, t, i); if (t.program !== before) DOH().programChanged(t); }
     });
@@ -1577,5 +1586,5 @@
     Shell.render();
   });
 
-  global.LabFinancials = { carryNote: carryNote, FIELDS: FIELDS, TRANCHE_KEYS: TRANCHE_KEYS, setAsideStatus: setAsideStatus, SET_ASIDE_HELP: SET_ASIDE_HELP, boostTag: boostTag, basisSection: basisSection, LS_INPUTS: LS_INPUTS, fieldGrid: function (d, g) { return fieldGrid(d, g); }, SOFT_REFERENCE: SOFT_REFERENCE, AMOUNT_SOURCE: AMOUNT_SOURCE, IMPACT_FEE_NOTE: IMPACT_FEE_NOTE, programReference: programReference, _data: data, LOAN_INPUTS: LOAN_INPUTS, SOFT_PROGRAMS: SOFT_PROGRAMS, FEDERAL_FUND_DEFAULTS: FEDERAL_FUND_DEFAULTS, seedTranche: seedTranche, addedTranche: addedTranche, readDraft: readDraft, WF_INPUTS: WF_INPUTS, STRESS_INPUTS: STRESS_INPUTS, RATE_STEPS: RATE_STEPS, PRICE_STEPS: PRICE_STEPS, buildInputs: buildInputs, inputsFor: inputsFor, currentSchedule: currentSchedule, emptyDraft: emptyDraft, draftFor: draftFor, equityDefault: equityDefault, INPUTS: INPUTS, exitSummary: exitSummary, costIds: costIds, lineBasis: lineBasis, costGroupsHtml: costGroupsHtml, fieldGridIds: fieldGridIds, resultCards: resultCards, mostLikely: mostLikely, rateGrid: rateGrid, rateField: rateField, loanTable: loanTable, stressSliders: stressSliders, waterfallSection: waterfallSection, combinedLabel: combinedLabel, creditInputs: creditInputs, loanStackInputs: loanStackInputs, operatingBudget: function (d, inputs, r) { return operatingBudget(d, inputs, r); }, projectionTable: projectionTable, BASIS_CHOICES: BASIS_CHOICES, money: money, pct: pct, ratio: ratio, programLabel: programLabel, CONSTANTS: CONSTANTS, CREDIT_RATES: CREDIT_RATES, SOURCE_TAGS: SOURCE_TAGS, sourceTag: sourceTag, CREDIT_INPUTS: CREDIT_INPUTS, RENT_CAP_INPUTS: RENT_CAP_INPUTS, rentCapInputs: rentCapInputs, homesByBand: homesByBand, captureSection: captureSection, captureMarket: captureMarket, bedroomsOffered: bedroomsOffered, bedroomsByBand: bedroomsByBand, CHECKBOX_IDS: CHECKBOX_IDS, NOI_INPUTS: NOI_INPUTS, CONST_INPUTS: CONST_INPUTS, constantsFrom: constantsFrom, stressTable: stressTable, rentLimitsFixed: rentLimitsFixed, creditChecks: creditChecks, sourcesUses: sourcesUses, sourcesUsesRows: sourcesUsesRows, unavailable: unavailable };
+  global.LabFinancials = { carryNote: carryNote, FIELDS: FIELDS, TRANCHE_KEYS: TRANCHE_KEYS, setAsideStatus: setAsideStatus, SET_ASIDE_HELP: SET_ASIDE_HELP, boostTag: boostTag, basisSection: basisSection, LS_INPUTS: LS_INPUTS, fieldGrid: function (d, g) { return fieldGrid(d, g); }, SOFT_REFERENCE: SOFT_REFERENCE, AMOUNT_SOURCE: AMOUNT_SOURCE, IMPACT_FEE_NOTE: IMPACT_FEE_NOTE, programReference: programReference, _data: data, LOAN_INPUTS: LOAN_INPUTS, SOFT_PROGRAMS: SOFT_PROGRAMS, P123_PATHS: P123_PATHS, FEDERAL_FUND_DEFAULTS: FEDERAL_FUND_DEFAULTS, seedTranche: seedTranche, addedTranche: addedTranche, readDraft: readDraft, WF_INPUTS: WF_INPUTS, STRESS_INPUTS: STRESS_INPUTS, RATE_STEPS: RATE_STEPS, PRICE_STEPS: PRICE_STEPS, buildInputs: buildInputs, inputsFor: inputsFor, currentSchedule: currentSchedule, emptyDraft: emptyDraft, draftFor: draftFor, equityDefault: equityDefault, INPUTS: INPUTS, exitSummary: exitSummary, costIds: costIds, lineBasis: lineBasis, costGroupsHtml: costGroupsHtml, fieldGridIds: fieldGridIds, resultCards: resultCards, mostLikely: mostLikely, rateGrid: rateGrid, rateField: rateField, loanTable: loanTable, stressSliders: stressSliders, waterfallSection: waterfallSection, combinedLabel: combinedLabel, creditInputs: creditInputs, loanStackInputs: loanStackInputs, operatingBudget: function (d, inputs, r) { return operatingBudget(d, inputs, r); }, projectionTable: projectionTable, BASIS_CHOICES: BASIS_CHOICES, money: money, pct: pct, ratio: ratio, programLabel: programLabel, CONSTANTS: CONSTANTS, CREDIT_RATES: CREDIT_RATES, SOURCE_TAGS: SOURCE_TAGS, sourceTag: sourceTag, CREDIT_INPUTS: CREDIT_INPUTS, RENT_CAP_INPUTS: RENT_CAP_INPUTS, rentCapInputs: rentCapInputs, homesByBand: homesByBand, captureSection: captureSection, captureMarket: captureMarket, bedroomsOffered: bedroomsOffered, bedroomsByBand: bedroomsByBand, CHECKBOX_IDS: CHECKBOX_IDS, NOI_INPUTS: NOI_INPUTS, CONST_INPUTS: CONST_INPUTS, constantsFrom: constantsFrom, stressTable: stressTable, rentLimitsFixed: rentLimitsFixed, creditChecks: creditChecks, sourcesUses: sourcesUses, sourcesUsesRows: sourcesUsesRows, unavailable: unavailable };
 })(window);

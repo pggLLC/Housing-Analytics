@@ -244,8 +244,8 @@
       "level": "colorado",
       "kind": "grant",
       "status": "VERIFY",
-      "plain_summary": "Only one part is open. Owners of a manufactured or mobile home can get whole-home efficiency rebates (HER) through registered contractors until summer 2029 or until the money runs out. Single-family appliance rebates (HEAR) closed on August 1, 2026, and the multifamily rebates have not opened yet.",
-      "who_its_for": "Households living in a manufactured or mobile home, for whole-home efficiency upgrades. Single-family appliance rebates are closed.",
+      "plain_summary": "Two kinds of rebate are open. Owners of a manufactured or mobile home can get whole-home efficiency rebates (HER) through registered contractors until summer 2029 or until the money runs out, and apartment building owners can get the multifamily rebates on the same terms. Single-family appliance rebates (HEAR) closed on August 1, 2026.",
+      "who_its_for": "Households living in a manufactured or mobile home, for whole-home efficiency upgrades, and owners of multifamily buildings. Single-family appliance rebates are closed.",
       "what_its_worth": "VERIFY: the amount depends on the home, household income and the upgrades. The Energy Office does not publish a per-home cap on this page; ask a registered contractor.",
       "benefit_amount": null,
       "benefit_unit": null,
@@ -255,9 +255,9 @@
         "https://www.energy.gov/cmei/scep/home-energy-rebates-program",
         "https://content.govdelivery.com/accounts/USDOESCEP/bulletins/3bf14ad"
       ],
-      "source_note": "The Colorado Energy Office Home Energy Rebates page (\"Last Updated: December 2026\"), read in a browser on 2026-12-05 (it answers a plain fetch from here with 403), says: \"HER Program for Manufactured/Mobile Homes ... Program Status: Open\" and \"Rebates for manufactured/mobile homes through the HER Program are now available through the summer of 2029 or until funds are spent, whichever occurs first. Current Funding Total: $5.2M\"; \"Rebates through the HEAR Program for single-family homes are no longer available. CEO accepted applications for rebates through this program from November 13, 2025 - August 1, 2026. Program Status: Closed\"; and both multifamily programs (HER for buildings 50,000 square feet or larger covered by Building Performance Colorado, and HEAR for smaller buildings) show \"Program Status: Coming Soon\". DOE says the rebates are state-administered and available only in select states.",
-      "last_verified": "2026-12-05",
-      "review_by": "2027-03-05"
+      "source_note": "The Colorado Energy Office Home Energy Rebates page (\"Last Updated: December 2026\"), read in a browser on 2026-12-28 (it answers a plain fetch from here with 403), says: \"HER Program for Manufactured/Mobile Homes ... Program Status: Open\" and \"Rebates for manufactured/mobile homes through the HER Program are now available through the summer of 2029 or until funds are spent, whichever occurs first. Current Funding Total: $5.2M\"; \"Rebates through the HEAR Program for single-family homes are no longer available. CEO accepted applications for rebates through this program from November 13, 2025 - August 1, 2026. Program Status: Closed\"; \"HER Program for Large Multifamily Buildings ... Program Status: Open ... Rebates through the HER Program for large multifamily buildings are now available through the summer of 2029 or until funds are spent, whichever occurs first. Current Funding Total: $40M\"; and \"HEAR Program for Small Multifamily Buildings ... Program Status: Open ... Rebates through the HEAR Program for small multifamily buildings are now available through the summer of 2029 or until funds are spent, whichever occurs first. Current Funding Total: $14M\". It adds: \"Rebates for multifamily buildings will be available statewide regardless of region.\" On the earlier read, 2026-12-05, both multifamily programs showed \"Program Status: Coming Soon\". DOE says the rebates are state-administered and available only in select states.",
+      "last_verified": "2026-12-28",
+      "review_by": "2027-01-28"
     },
     {
       "id": "colorado-solar-for-all-watch",

@@ -154,5 +154,30 @@ process.stdout.write(JSON.stringify(bad));
         out = subprocess.run(['node', '-e', script, str(ROOT)], cwd=ROOT, capture_output=True, text=True, check=True)
         self.assertEqual(json.loads(out.stdout), [], 'update workflows without a non-cancelling concurrency group (one run at a time, in order)')
 
+class MergeQueueAllowLines(unittest.TestCase):
+    """A queue build holds the queued PR and the PRs ahead of it: each one's approved
+    nothing-lost lines count there, and no other PR's (Codex, #3580)."""
+    def test_comma_list_honours_only_the_named_prs(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location('nl_score', ROOT / 'scripts/audit/nothing-lost/score.py')
+        score = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(score)
+        with tempfile.TemporaryDirectory() as folder:
+            allow = Path(folder) / 'allow.tsv'
+            allow.write_text('\n'.join([
+                '*\tlink\tA\tmoved\tnew place\t3504',
+                '*\tlink\tB\tmoved\tnew place\t#3600',
+                '*\tlink\tC\tmoved\tnew place\t3700',
+            ]) + '\n')
+            self.assertEqual(score.load_allow(str(allow), '3600'), {('*', 'link', 'B')})
+            self.assertEqual(score.load_allow(str(allow), '3600,3504'), {('*', 'link', 'A'), ('*', 'link', 'B')})
+            self.assertEqual(score.load_allow(str(allow), ''), set())
+            self.assertEqual(len(score.load_allow(str(allow), None)), 3)
+
+    def test_workflow_adds_the_prs_queued_ahead(self):
+        text = (ROOT / '.github/workflows/nothing-lost.yml').read_text()
+        self.assertIn('merge_group.base_sha }}..HEAD', text)
+        self.assertIn('pr="$pr,$ahead"', text)
+
 if __name__ == '__main__':
     unittest.main()
