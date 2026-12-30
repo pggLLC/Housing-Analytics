@@ -345,7 +345,7 @@
         {
           "file": "hub/tract-capture.js",
           "function": "mixOn",
-          "sha": "f1005e6c717046e5"
+          "sha": "54a47a3e7cd780d2"
         },
         {
           "file": "hub/tract-capture.js",
@@ -355,7 +355,7 @@
         {
           "file": "hub/market.js",
           "function": "projectOf",
-          "sha": "b9e8b6aa3685551e"
+          "sha": "a10254ec6771292a"
         }
       ],
       "reviewed": "2026-12-30"
