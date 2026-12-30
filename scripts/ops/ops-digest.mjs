@@ -196,6 +196,15 @@ export function scheduledOutcome(run) {
   return null;
 }
 
+/** The audit job's outcome, with a timeout counted as a failure. */
+export function auditJobOutcome(job) {
+  return scheduledOutcome({
+    conclusion: job.conclusion,
+    run_started_at: job.started_at,
+    updated_at: job.completed_at,
+  });
+}
+
 /** Newest two real outcomes of a scheduled workflow (runs newest first). */
 export function lastTwoOutcomes(runs) {
   return runs.map((r) => ({ ...r, outcome: scheduledOutcome(r) })).filter((r) => r.outcome).slice(0, 2);
@@ -630,14 +639,19 @@ async function gatherAlertInputs(gh, { siteUrl, defaultBranch, now, retryDelayMs
     scheduledPairs.push({ name, workflowId, runs: lastTwoOutcomes(runs) });
   }
 
-  // The newest finished audit on main, scheduled or started by hand.
+  // The newest finished audit on main, scheduled or started by hand, judged
+  // by its Full Diagnostic Audit job. A job that ran out of time counts as a
+  // failure; one cancelled early (by hand) is skipped, so it neither raises
+  // nor clears the alert.
   let auditRun = null;
-  const audits = await gh.get(`/actions/workflows/daily-audit-system.yml/runs?branch=${defaultBranch}&status=completed&per_page=1`);
-  const latestAudit = (audits.workflow_runs || [])[0];
-  if (latestAudit && latestAudit.conclusion === 'failure') {
-    const jobs = await gh.get(`/actions/runs/${latestAudit.id}/jobs`);
-    const failed = (jobs.jobs || []).find((j) => j.name === AUDIT_JOB_NAME && j.conclusion === 'failure');
-    if (failed) auditRun = { created_at: latestAudit.created_at, url: failed.html_url || latestAudit.html_url, failedJob: failed.name };
+  const audits = await gh.get(`/actions/workflows/daily-audit-system.yml/runs?branch=${defaultBranch}&status=completed&per_page=5`);
+  for (const audit of audits.workflow_runs || []) {
+    const jobs = await gh.get(`/actions/runs/${audit.id}/jobs`);
+    const job = (jobs.jobs || []).find((j) => j.name === AUDIT_JOB_NAME);
+    const outcome = job ? auditJobOutcome(job) : null;
+    if (!outcome) continue;
+    if (outcome === 'failure') auditRun = { created_at: audit.created_at, url: job.html_url || audit.html_url, failedJob: job.name };
+    break;
   }
 
   return { site, live, mainHead, lastDeploy, scheduledPairs, auditRun, now };

@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 import {
   summaryWindow, classifyFailures, evaluateAlerts, buildSummary, buildAlertEmail,
   textToHtml, MIN_GAP_HOURS, ALERT_LABEL, scheduledOutcome, lastTwoOutcomes, WORKFLOW_MARKER,
-  TIMEOUT_CANCEL_MINUTES, latestSlot, summaryDue,
+  TIMEOUT_CANCEL_MINUTES, latestSlot, summaryDue, auditJobOutcome,
 } from '../scripts/ops/ops-digest.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -301,4 +301,14 @@ test('summary counts scheduled timeouts as failures, not as harmless cancels', (
   assert.match(body, /timeouts = cancelledScheduled\.filter\(\(r\) => scheduledOutcome\(r\) === 'failure'\)/);
   assert.match(body, /failures\.push\(\.\.\.timeouts/);
   assert.match(body, /cancelledAll - timeoutsInWindow/);
+});
+
+test('audit job: a timeout is a failure, an early cancel is no outcome', () => {
+  assert.equal(auditJobOutcome({ conclusion: 'failure' }), 'failure');
+  assert.equal(auditJobOutcome({ conclusion: 'timed_out' }), 'failure');
+  assert.equal(auditJobOutcome({ conclusion: 'cancelled', started_at: '2026-12-30T01:00:00Z', completed_at: '2026-12-30T01:30:00Z' }), 'failure');
+  assert.equal(auditJobOutcome({ conclusion: 'cancelled', started_at: '2026-12-30T01:00:00Z', completed_at: '2026-12-30T01:02:00Z' }), null);
+  assert.equal(auditJobOutcome({ conclusion: 'success' }), 'success');
+  const src = fs.readFileSync(path.join(root, 'scripts/ops/ops-digest.mjs'), 'utf8');
+  assert.match(src, /const outcome = job \? auditJobOutcome\(job\) : null;\n\s*if \(!outcome\) continue;/, 'early cancels are skipped, not read as healthy');
 });
