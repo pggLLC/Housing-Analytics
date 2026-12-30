@@ -199,6 +199,81 @@ async function test(name, fn) {
     } finally { w.close(); }
   });
 
+  // Codex on HA #3582 against #3583: the rural resort box and the state's list must not bring back an ended or
+  // denied petition, on a county switch, a reopened deal, a download, or either side of the 2026 cycle's last day.
+  const LAKE = '08065', MESA = '08077', PITKIN = '08097';
+  const LAKE_PET = 'Lake County (regional)';
+  const petitionOpt = (w, name) => [...w.document.getElementById('dc-prop123-petition').options].find((o) => o.value === name);
+  const lakeAt80 = (today, petition) => limits.rentCeiling({ regime: 'prop123', chfaTable: chfa, prop123Rules: rules, program: 'land_banking',
+    fips: LAKE, tier: 80, bedrooms: '2BR', petitionJurisdiction: petition, today, useHera: false });
+
+  await test('Lake (on the state\'s rural resort list): its petition holds through 31 Dec 2026 and survives a county switch with the box', async () => {
+    const w = await calculator('2026-12-31');
+    try {
+      w.__DealCalc.updateAmiLimitsFromFmr(LAKE);
+      change(w, 'dc-rent-limit-regime', 'prop123');
+      change(w, 'dc-prop123-program', 'land_banking');
+      const opt = petitionOpt(w, LAKE_PET);
+      assert(opt && !opt.disabled, 'Lake petition offered on its last day');
+      change(w, 'dc-prop123-petition', LAKE_PET);
+      const want = lakeAt80('2026-12-31', LAKE_PET).grossRent;
+      assert(want > 0, 'engine prices Lake 80% with the petition');
+      assert.equal(w.__DealCalc.getAmiLimitsByBr()[80]['2br'], want, 'page matches the engine');
+      // To Mesa with the box ticked: Lake's petition is not offered there, and the box adds no petition.
+      w.__DealCalc.updateAmiLimitsFromFmr(MESA);
+      change(w, 'dc-rural-resort-assume', true);
+      assert.equal(w.document.getElementById('dc-prop123-petition').value, '', 'petition cleared outside Lake');
+      assert(!petitionOpt(w, LAKE_PET), 'Lake petition not offered in Mesa');
+      assert.equal(w.__DealCalc.getRentLimitsMetadata().ruralResort.basis, 'assumed');
+      change(w, 'dc-rural-resort-assume', false);
+      w.__DealCalc.updateAmiLimitsFromFmr(LAKE);
+      assert(petitionOpt(w, LAKE_PET) && !petitionOpt(w, LAKE_PET).disabled, 'offered again back in Lake');
+    } finally { w.close(); }
+  });
+
+  await test('from 1 Jan 2027 Lake\'s petition is ended: listed disabled, refused on a reopened deal, and left out of the download', async () => {
+    const w = await calculator('2027-01-01');
+    try {
+      w.__DealCalc.updateAmiLimitsFromFmr(LAKE);
+      change(w, 'dc-rent-limit-regime', 'prop123');
+      change(w, 'dc-prop123-program', 'land_banking');
+      const opt = petitionOpt(w, LAKE_PET);
+      assert(opt && opt.disabled, 'ended petition listed but disabled');
+      assert.equal(opt.textContent, 'Lake County (regional): 2024 to 2026 approval ended, renewal pending');
+      assert.equal(w.__DealCalc.getAmiLimitsByBr()[80]['2br'], null, 'no 80% limit without a petition in force');
+      // A deal saved in 2026 with the petition, reopened now: the value is put back, then refused on the next sync.
+      const sel = w.document.getElementById('dc-prop123-petition');
+      sel.value = LAKE_PET;
+      const ceiling = lakeAt80('2027-01-01', LAKE_PET);
+      assert.equal(ceiling.grossRent, null, 'the engine itself refuses the ended petition');
+      assert.equal(ceiling.unavailableReason, 'prop123_petition_ended');
+      sel.dispatchEvent(new w.Event('change', { bubbles: true }));
+      assert.equal(sel.value, '', 'reopened deal drops the ended petition');
+      assert.equal(w.__DealCalc.getAmiLimitsByBr()[80]['2br'], null);
+      // Lake stays rural resort on the state's word (that is not a petition), so its 130/140% rows still show, estimated.
+      const meta = w.__DealCalc.getRentLimitsMetadata();
+      assert.equal(meta.ruralResort.basis, 'state');
+      assert(!JSON.stringify(meta).includes(LAKE_PET), 'the download names no ended petition');
+    } finally { w.close(); }
+  });
+
+  await test('denied petitions are never offered, on either side of the cycle end, with or without the box', async () => {
+    for (const today of ['2026-12-31', '2027-01-01']) {
+      const w = await calculator(today);
+      try {
+        change(w, 'dc-rent-limit-regime', 'prop123');
+        change(w, 'dc-prop123-program', 'equity');
+        w.__DealCalc.updateAmiLimitsFromFmr(PITKIN);
+        assert(!petitionOpt(w, 'Town of Basalt'), today + ': Basalt (denied) not offered in Pitkin');
+        w.__DealCalc.updateAmiLimitsFromFmr('08067');
+        assert(!petitionOpt(w, 'La Plata County (regional)'), today + ': La Plata (denied) not offered');
+        w.__DealCalc.updateAmiLimitsFromFmr('08069');
+        change(w, 'dc-rural-resort-assume', true);
+        assert(!petitionOpt(w, 'Town of Estes Park'), today + ': Estes Park (did not meet requirements) not offered, box ticked');
+      } finally { w.close(); }
+    }
+  });
+
   console.log(`\ndeal-calc-rent-programs: ${passed} passed, ${failed} failed`);
   if (failed) process.exit(1);
 })();
