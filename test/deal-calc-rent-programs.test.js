@@ -8,6 +8,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const { JSDOM, VirtualConsole } = require('jsdom');
 const limits = require('../js/chfa-rent-limits.js');
+globalThis.COHO_TODAY = '2026-12-30';
 const chfa = require('../data/chfa-income-rent-limits-2026.json');
 const hud = require('../data/hud-fmr-income-limits.json');
 const home = require('../data/hud-home-rent-limits-co-2026.json');
@@ -30,11 +31,13 @@ function change(w, id, value, event = 'change') {
   el.dispatchEvent(new w.Event(event, { bubbles: true }));
 }
 
-async function calculator() {
+async function calculator(today = '2026-12-30') {
   const errors = [];
   const vc = new VirtualConsole();
   vc.on('jsdomError', (e) => { if (!e.message.startsWith('Not implemented')) errors.push(e.message); });
   const w = new JSDOM('<main><div id="dealCalcMount"></div></main>', { url: 'https://example.org/deal-calculator.html', runScripts: 'outside-only', virtualConsole: vc }).window;
+  // Petitions hold for their 2024-2026 cycle; pin the page's date.
+  w.COHO_TODAY = today;
   w.setTimeout = () => 0;
   w.setInterval = () => 0;
   const files = [['chfa-income-rent-limits', chfa], ['hud-fmr-income-limits', hud], ['hud-home-rent-limits', home],
@@ -149,6 +152,20 @@ async function test(name, fn) {
       assert.equal(w.document.getElementById('dc-prop123-petition').value, '', 'petition cleared outside its county');
       assert(![...w.document.getElementById('dc-prop123-petition').options].some((o) => o.value === summit.jurisdiction), 'Summit petition not offered in Denver');
       assert.equal(w.__DealCalc.getAmiLimitsByBr()[80]['2br'], null, 'above 60% again outside Summit County');
+    } finally { w.close(); }
+  });
+
+  await test('after the 2024-2026 cycle an approved petition is listed as ended and cannot be chosen', async () => {
+    const w = await calculator('2027-01-01');
+    try {
+      w.__DealCalc.updateAmiLimitsFromFmr(SUMMIT);
+      change(w, 'dc-rent-limit-regime', 'prop123');
+      change(w, 'dc-prop123-program', 'land_banking');
+      const opt = [...w.document.getElementById('dc-prop123-petition').options].find((o) => o.value === 'Summit County');
+      assert(opt, 'Summit County still listed');
+      assert(opt.disabled, 'ended petition cannot be chosen');
+      assert.equal(opt.textContent, 'Summit County: 2024 to 2026 approval ended, renewal pending');
+      assert.equal(w.__DealCalc.getAmiLimitsByBr()[80]['2br'], null, 'above 60% without a petition in force');
     } finally { w.close(); }
   });
 
