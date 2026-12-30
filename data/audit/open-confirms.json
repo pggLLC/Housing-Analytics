@@ -1,0 +1,47 @@
+{
+  "about": "Open \"confirm this\" notes from QA reviews. Any review line that says \"confirm\" or \"check against\" becomes a row here. Each row names what to check, the owner source, the thread that owns it and the date opened. scripts/audit/owner-lists/check.py lists every open row older than 7 days in the weekly stale-content report until someone closes it: set status to \"closed\", closed_on to the date, and quote to the owner's own words that settle it. Added 30 Dec 2026 (paul: \"build the owner-list check\").",
+  "rows": [
+    {
+      "id": "dda-2027-vs-hud-pdf",
+      "what": "The 2027 DDA list matches HUD's published list, not only HUD's map feed.",
+      "owner_source": "https://www.huduser.gov/portal/sadda/sadda_qct.html",
+      "thread": "Review stale site content regularly",
+      "opened": "2026-12-30",
+      "status": "open",
+      "note": "huduser.gov blocks the cloud; read in paul's Mac browser."
+    },
+    {
+      "id": "land-banking-awards",
+      "what": "Prop 123 Land Banking awards match the fund's current award list.",
+      "owner_source": "https://coloradoaffordablehousingfinancingfund.com/land-banking/",
+      "thread": "Review stale site content regularly",
+      "opened": "2026-12-30",
+      "status": "open",
+      "note": "OEDIT shows a human check; never bypassed."
+    },
+    {
+      "id": "urban-renewal-authorities",
+      "what": "Find an owner source for the urban renewal authority list, or label it unconfirmed on the page.",
+      "owner_source": "",
+      "thread": "Review stale site content regularly",
+      "opened": "2026-12-30",
+      "status": "open"
+    },
+    {
+      "id": "inclusionary-zoning",
+      "what": "Find a current source for the inclusionary zoning list (2024 study), or label it with its year on the page.",
+      "owner_source": "",
+      "thread": "Review stale site content regularly",
+      "opened": "2026-12-30",
+      "status": "open"
+    },
+    {
+      "id": "chfa-lihtc-properties",
+      "what": "The CHFA tax credit property list matches CHFA's feed today.",
+      "owner_source": "https://services3.arcgis.com/gSW3qyxbcpEXSMfe/arcgis/rest/services/HousingTaxCreditProperties_view/FeatureServer",
+      "thread": "Review stale site content regularly",
+      "opened": "2026-12-30",
+      "status": "open"
+    }
+  ]
+}

@@ -1,0 +1,312 @@
+{
+  "about": "Every list on the site that an agency owns, with the owner's own copy and how to compare them. scripts/audit/owner-lists/check.py reads this file each Monday (stale-content sweep, step 5) and reports each list as match, mismatch or unconfirmed. An owner copy that could not be read is unconfirmed, never a match. Added 30 Dec 2026 after the agency lists audit found the site's rural resort list behind DOLA's (paul: \"these errors should be caught claude or the site become errant\").",
+  "how": {
+    "members": "The owner's set of names or ids against the site's set. A name on one and not the other is a mismatch.",
+    "statuses": "The owner's status for each name against the site's. A missing name or a different status is a mismatch.",
+    "count": "The owner's count against the site's count.",
+    "rebuild": "Run the site's own builder on today's owner copy. Any change to the built file, apart from the dates it stamps, is a mismatch. The file is put back afterwards.",
+    "manual": "No machine-readable owner copy. Reported as unconfirmed every week, with the reason, until someone reads it and records it in data/audit/open-confirms.json."
+  },
+  "read_via": {
+    "cloud": "Read by the checker itself.",
+    "browser": "The agency blocks the cloud. Read the owner page in paul's Mac built-in browser and save the result as <snapshots>/<id>.json: {\"read_at\": \"YYYY-MM-DD\", \"url\": \"...\", \"quote\": \"the owner's own words\", \"members\": [...]} or {\"statuses\": {\"name\": \"status\"}}. A missing or stale snapshot (older than 8 days) is unconfirmed."
+  },
+  "lists": [
+    {
+      "id": "rural-resort-counties",
+      "title": "Rural resort counties",
+      "owner": "Colorado Division of Housing (DOLA)",
+      "owner_page": "https://cdola.colorado.gov/colorado-community-classification",
+      "owner_copy": {
+        "read_via": "browser",
+        "what": "County names under \"Rural Resort\" (not the municipalities)."
+      },
+      "compare": "members",
+      "site": [
+        {
+          "file": "data/chfa-income-rent-limits-2026.json",
+          "extract": "chfa_rural_resort_counties"
+        },
+        {
+          "file": "data/policy/rural-resort-classification.json",
+          "extract": "classification_counties",
+          "optional": true
+        }
+      ],
+      "why": "The middle-income credit's 140% cap and Prop 123's 130-160% tiers follow DOH's classification \"including updates and modifications\" (C.R.S. 39-22-5402(9)(c)). CHFA's own table lagged DOLA by two counties in 2026."
+    },
+    {
+      "id": "prop123-rural-resort-petitions",
+      "title": "Prop 123 rural resort income limit petitions",
+      "owner": "Colorado Division of Housing (DOLA)",
+      "owner_page": "https://cdola.colorado.gov/rural-resort-income-limit-petition-process",
+      "owner_copy": {
+        "read_via": "browser",
+        "what": "Each jurisdiction in the petition table with its status (Approved, Denied, In review)."
+      },
+      "compare": "statuses",
+      "site": [
+        {
+          "file": "data/policy/prop123-rental-rules.json",
+          "extract": "prop123_petition_statuses"
+        }
+      ],
+      "why": "An approved petition raises a Prop 123 rent ceiling in the calculator and the hub grid."
+    },
+    {
+      "id": "prop123-jurisdictions",
+      "title": "Prop 123 commitments, statuses and fast track (2027-2029)",
+      "owner": "Colorado Division of Housing (DOLA)",
+      "owner_page": "https://cdola.colorado.gov/commitment-filings",
+      "owner_copy": {
+        "read_via": "cloud",
+        "what": "DOLA's Google sheets (status, compliant, fast track, cycle 1), read by the builder."
+      },
+      "compare": "rebuild",
+      "rebuild": {
+        "cmd": [
+          "python3",
+          "scripts/policy/build_prop123_jurisdictions.py",
+          "--skip-filings-page"
+        ],
+        "file": "data/policy/prop123_jurisdictions.json",
+        "ignore_keys": [
+          "checked",
+          "fetched",
+          "generated",
+          "generated_at",
+          "last_checked",
+          "read",
+          "retrieved",
+          "review_by",
+          "sheet_last_updated",
+          "updated"
+        ]
+      },
+      "why": "Statuses move between the Saturday builds; the 30 Dec audit found five towns one sheet behind."
+    },
+    {
+      "id": "state-housing-laws",
+      "title": "State housing laws by jurisdiction",
+      "owner": "Colorado Division of Housing (DOLA)",
+      "owner_page": "https://docs.google.com/spreadsheets/d/1dGcQTZ9X_3CUipeQ1q15xZLFMtGvzFgwfWrGDSkYo04",
+      "owner_copy": {
+        "read_via": "cloud",
+        "what": "DOLA's state housing laws sheet, read by the builder."
+      },
+      "compare": "rebuild",
+      "rebuild": {
+        "cmd": [
+          "python3",
+          "scripts/policy/build_state_housing_laws.py"
+        ],
+        "file": "data/policy/state-housing-laws.json",
+        "ignore_keys": [
+          "checked",
+          "fetched",
+          "generated",
+          "generated_at",
+          "last_checked",
+          "read",
+          "retrieved",
+          "review_by",
+          "sheet_last_updated",
+          "updated"
+        ]
+      }
+    },
+    {
+      "id": "local-commitment",
+      "title": "SB24-174 approved housing needs assessments",
+      "owner": "Colorado Division of Housing (DOLA)",
+      "owner_page": "https://docs.google.com/spreadsheets/d/1ea3SU0IQSw6CYARg-YblGj9Iy2y8LUefT-NCCoWtzR4",
+      "owner_copy": {
+        "read_via": "cloud",
+        "csv": "https://docs.google.com/spreadsheets/d/1ea3SU0IQSw6CYARg-YblGj9Iy2y8LUefT-NCCoWtzR4/export?format=csv",
+        "header": "Jurisdiction",
+        "fields": [
+          "Jurisdiction",
+          "Date Approved"
+        ],
+        "what": "DOLA's approved HNA sheet, each jurisdiction with its approval date."
+      },
+      "compare": "members",
+      "site": [
+        {
+          "file": "data/policy/local-commitment/dola-approved-hna-{DOLA_COPY}.csv",
+          "from_builder": "scripts/policy/build_local_commitment.py",
+          "extract": "csv_rows"
+        }
+      ],
+      "why": "scripts/policy/build_local_commitment.py reads a saved copy of DOLA's sheet (its DOLA_COPY setting), so the check compares today's sheet with that exact copy; a difference means the copy needs refreshing and the builder re-running (Codex on HA #3592)."
+    },
+    {
+      "id": "qct-2027",
+      "title": "Qualified Census Tracts (2027 designations)",
+      "owner": "HUD",
+      "owner_page": "https://www.huduser.gov/portal/sadda/sadda_qct.html",
+      "owner_copy": {
+        "read_via": "cloud",
+        "arcgis": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/Qualified_Census_Tracts_2026/FeatureServer/0",
+        "where": "STATE='08'",
+        "field": "GEOID",
+        "what": "HUD's own layer, which holds the 2027 designations since 23 Oct 2026."
+      },
+      "compare": "members",
+      "site": [
+        {
+          "file": "data/qct-colorado-2027.json",
+          "extract": "feature_field:GEOID"
+        }
+      ]
+    },
+    {
+      "id": "dda-2027",
+      "title": "Difficult Development Areas (2027 designations)",
+      "owner": "HUD",
+      "owner_page": "https://www.huduser.gov/portal/sadda/sadda_qct.html",
+      "owner_copy": {
+        "read_via": "cloud",
+        "arcgis": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/Difficult_Development_Areas_2026/FeatureServer/0",
+        "where": "DDA_CODE LIKE 'NCNTY08%' OR (DDA_TYPE = 'SA' AND (ZCTA5 LIKE '80%' OR ZCTA5 LIKE '81%'))",
+        "field": "DDA_CODE,ZCTA5",
+        "what": "HUD's own layer: non-metro Colorado counties and Colorado ZIP areas."
+      },
+      "compare": "members",
+      "site": [
+        {
+          "file": "data/dda-colorado-2027.json",
+          "extract": "feature_field:DDA_CODE,ZCTA5"
+        }
+      ]
+    },
+    {
+      "id": "opportunity-zones-2027",
+      "title": "Opportunity Zones (2027 round)",
+      "owner": "U.S. Treasury, CDFI Fund",
+      "owner_page": "https://www.cdfifund.gov/opportunity-zones",
+      "owner_copy": {
+        "read_via": "cloud",
+        "xlsx": "https://www.cdfifund.gov/system/files/2026-11/final_oz2_designations.xlsx",
+        "filter": {
+          "column": "State or Territory",
+          "equals": "Colorado"
+        },
+        "field": "Census Tract Number",
+        "what": "Treasury's final designations spreadsheet, Colorado rows."
+      },
+      "compare": "members",
+      "site": [
+        {
+          "file": "data/market/opportunity_zones_co_2027.json",
+          "extract": "oz_tracts"
+        }
+      ],
+      "why": "The site's source link went dead once (media/8018881 returned 404 on 30 Dec 2026). A dead owner link reads as unconfirmed here."
+    },
+    {
+      "id": "thiz-facilities",
+      "title": "Transit and Housing Investment Zone facilities",
+      "owner": "Colorado OEDIT",
+      "owner_page": "https://experience.arcgis.com/experience/e6147b1935764243814c801b14d6d411",
+      "owner_copy": {
+        "read_via": "cloud",
+        "arcgis": "https://services3.arcgis.com/DgjqnJA1rgO92Soi/arcgis/rest/services/OEDIT_Transit_Facility/FeatureServer/0",
+        "where": "1=1",
+        "what": "OEDIT's facility layer behind its map."
+      },
+      "compare": "count",
+      "site": [
+        {
+          "file": "data/policy/thiz-zones.geojson",
+          "extract": "len:facilities"
+        }
+      ]
+    },
+    {
+      "id": "doh-mobile-home-parks",
+      "title": "DOH mobile home park registry",
+      "owner": "Colorado Division of Housing, Mobile Home Park Oversight",
+      "owner_page": "https://doh.colorado.gov/mobile-home-parks",
+      "owner_copy": {
+        "read_via": "browser",
+        "what": "Park count from DOH's registry export."
+      },
+      "compare": "manual",
+      "manual_reason": "Built by scripts/fetch-doh-mobile-home-parks.js; matched 767 parks on 30 Dec 2026. Rebuild comparison not wired yet.",
+      "site": [
+        {
+          "file": "data/affordable-housing/preservation/doh-mobile-home-parks.json"
+        }
+      ]
+    },
+    {
+      "id": "prop123-land-banking-awards",
+      "title": "Prop 123 Land Banking awards",
+      "owner": "Colorado Affordable Housing Financing Fund (OEDIT)",
+      "owner_page": "https://coloradoaffordablehousingfinancingfund.com/land-banking/",
+      "owner_copy": {
+        "read_via": "browser",
+        "what": "Award list."
+      },
+      "compare": "manual",
+      "manual_reason": "OEDIT shows a human check, even in paul's Mac browser; it is never bypassed.",
+      "site": [
+        {
+          "file": "data/policy/prop123-land-banking-awards.json"
+        }
+      ]
+    },
+    {
+      "id": "urban-renewal-authorities",
+      "title": "Urban renewal authorities",
+      "owner": "None (no agency keeps a registry)",
+      "owner_page": "",
+      "owner_copy": {
+        "read_via": "browser",
+        "what": "No owner copy."
+      },
+      "compare": "manual",
+      "manual_reason": "No agency keeps a registry, and the site file has no source link (June 2026).",
+      "site": [
+        {
+          "file": "data/market/co-urban-renewal-authorities.json"
+        }
+      ]
+    },
+    {
+      "id": "inclusionary-zoning",
+      "title": "Inclusionary zoning jurisdictions",
+      "owner": "Furman Center (2024 study)",
+      "owner_page": "",
+      "owner_copy": {
+        "read_via": "browser",
+        "what": "No current owner copy found."
+      },
+      "compare": "manual",
+      "manual_reason": "From a 2024 study; not found on any current page.",
+      "site": [
+        {
+          "file": "data/market/inclusionary_zoning_co.json"
+        }
+      ]
+    },
+    {
+      "id": "chfa-lihtc-properties",
+      "title": "CHFA tax credit property list",
+      "owner": "CHFA",
+      "owner_page": "https://services3.arcgis.com/gSW3qyxbcpEXSMfe/arcgis/rest/services/HousingTaxCreditProperties_view/FeatureServer",
+      "owner_copy": {
+        "read_via": "cloud",
+        "what": "CHFA's feed, fetched by scripts/fetch-chfa-lihtc.js."
+      },
+      "compare": "manual",
+      "manual_reason": "Fetched from CHFA's feed weekly; count comparison not wired yet.",
+      "site": [
+        {
+          "file": "data/chfa-lihtc.json"
+        }
+      ]
+    }
+  ]
+}
