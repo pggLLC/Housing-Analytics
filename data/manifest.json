@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29T22:06:06.667914Z",
+  "generated": "2026-12-29T23:14:27.412473Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -1309,7 +1309,7 @@
     "data/hna/cross-county-places.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 9931
+      "bytes": 9937
     },
     "data/hna/derived/geo-derived.json": {
       "featureCount": 0,
@@ -8924,7 +8924,7 @@
     "data/market/development-activity.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 1378911
+      "bytes": 1378907
     },
     "data/market/displacement-baseline-tracts.json": {
       "featureCount": 0,
@@ -9079,7 +9079,7 @@
     "data/market/market-direction.json": {
       "featureCount": 64,
       "placeholder": false,
-      "bytes": 788449
+      "bytes": 788459
     },
     "data/market/market-types.json": {
       "featureCount": 0,
@@ -9934,7 +9934,7 @@
     "data/policy/prop123-land-banking-status.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 36906
+      "bytes": 36902
     },
     "data/policy/prop123-money-ledger.json": {
       "featureCount": 0,
