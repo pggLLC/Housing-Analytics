@@ -65,13 +65,30 @@ def load(path):
         return json.load(f)
 
 
-def norm(name):
-    """Compare names the way the owners and the site both write them."""
-    s = str(name).strip().lower()
-    s = re.sub(r'\s+', ' ', s)
-    s = re.sub(r'^(town|city|city and county|county) of ', '', s)
-    s = re.sub(r' (county|town|city)$', '', s)
-    return s
+def norm_county(name):
+    """A county name the way DOLA and CHFA both write it: "Lake County" and "Lake" are one county."""
+    s = re.sub(r'\s+', ' ', str(name).strip().lower())
+    return re.sub(r' county$', '', s)
+
+
+JURIS = (('city and county of ', 'city and county'), ('town of ', 'town'), ('city of ', 'city'),
+         ('county of ', 'county'))
+
+
+def norm_jurisdiction(name):
+    """A jurisdiction with its type kept: "City of Ouray" and "Ouray County" stay two places
+    (Codex on HA #3592). Only spelling differences fold together."""
+    s = re.sub(r'\s+', ' ', str(name).strip().lower())
+    tail = ''
+    m = re.search(r' (\([^)]*\))$', s)
+    if m:
+        tail, s = ' ' + m.group(1), s[:m.start()]
+    for prefix, kind in JURIS:
+        if s.startswith(prefix):
+            return '%s [%s]%s' % (s[len(prefix):], kind, tail)
+    if s.endswith(' county'):
+        return '%s [county]%s' % (s[:-len(' county')], tail)
+    return s + tail
 
 
 # ---- site side -------------------------------------------------------------
@@ -121,11 +138,11 @@ def site_values(spec, row=None):
                 raise ValueError('%s: %s' % (spec['file'], e))
     data = load(path)
     if ex == 'chfa_rural_resort_counties':
-        return {norm(c.get('county_name') or c.get('name')) for c in data['counties'] if c.get('rural_resort')}
+        return {norm_county(c.get('county_name') or c.get('name')) for c in data['counties'] if c.get('rural_resort')}
     if ex == 'classification_counties':
-        return {norm(c['name']) for c in data['counties']}
+        return {norm_county(c['name']) for c in data['counties']}
     if ex == 'prop123_petition_statuses':
-        return {norm(p['jurisdiction']): str(p.get('status', '')).lower().replace(' ', '_')
+        return {norm_jurisdiction(p['jurisdiction']): str(p.get('status', '')).lower().replace(' ', '_')
                 for p in data['rural_resort_petitions']['petitions']}
     if ex == 'oz_tracts':
         return {str(t['geoid']) for t in data['tracts']}
@@ -233,11 +250,11 @@ def owner_values(row, snapdir, today, offline):
     kind = row['compare']
     if snap is not None:
         if kind == 'statuses':
-            vals = {norm(k): str(v).lower().replace(' ', '_') for k, v in snap['statuses'].items()}
+            vals = {norm_jurisdiction(k): str(v).lower().replace(' ', '_') for k, v in snap['statuses'].items()}
         elif kind == 'count':
             vals = int(snap['count'])
         else:
-            vals = {norm(m) if row['id'] in NAME_LISTS else str(m) for m in snap['members']}
+            vals = {NAME_LISTS[row['id']](m) if row['id'] in NAME_LISTS else str(m) for m in snap['members']}
         return vals, snap['read_at'][:10], snap.get('quote', '')
     copy = row.get('owner_copy', {})
     if copy.get('read_via') == 'browser':
@@ -259,7 +276,7 @@ def owner_values(row, snapdir, today, offline):
     raise Unreadable('no reader for this owner copy')
 
 
-NAME_LISTS = {'rural-resort-counties', 'prop123-rural-resort-petitions'}
+NAME_LISTS = {'rural-resort-counties': norm_county}
 
 
 # ---- rebuild ---------------------------------------------------------------

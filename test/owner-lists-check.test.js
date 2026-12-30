@@ -15,10 +15,10 @@ function test(name, fn) {
   try { fn(); passed++; console.log('  PASS ' + name); }
   catch (e) { failed++; console.log('  FAIL ' + name + '\n    ' + (e && e.message)); }
 }
-function run(args) {
+function run(args, snapDir) {
   const out = path.join(os.tmpdir(), 'owner-lists-' + process.pid + '.json');
   execFileSync('python3', ['scripts/audit/owner-lists/check.py', '--offline', '--today', '2027-01-04',
-    '--snapshots', 'test/fixtures/owner-lists', '--json', out].concat(args || []), { cwd: root, stdio: 'pipe' });
+    '--snapshots', snapDir || 'test/fixtures/owner-lists', '--json', out].concat(args || []), { cwd: root, stdio: 'pipe' });
   const r = JSON.parse(fs.readFileSync(out, 'utf8'));
   fs.unlinkSync(out);
   return r;
@@ -67,7 +67,21 @@ test('a status that differs is a mismatch; matching statuses are not reported', 
   const p = res['prop123-rural-resort-petitions'];
   assert.strictEqual(p.status, 'mismatch');
   assert.deepStrictEqual(p.differences.length, 1, p.differences.join('; '));
-  assert(/frisco is approved on the site, in_review on the owner/.test(p.differences[0]), p.differences[0]);
+  assert(/frisco \[town\] is approved on the site, in_review on the owner/.test(p.differences[0]), p.differences[0]);
+});
+
+test('a city and a county of the same name stay two places (Codex, HA #3592)', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'owner-lists-'));
+  const snap = JSON.parse(fs.readFileSync(path.join(root, 'test/fixtures/owner-lists/prop123-rural-resort-petitions.json'), 'utf8'));
+  snap.statuses['Town of Frisco'] = 'Approved';
+  snap.statuses['Ouray County'] = snap.statuses['City of Ouray'];
+  delete snap.statuses['City of Ouray'];
+  fs.writeFileSync(path.join(dir, 'prop123-rural-resort-petitions.json'), JSON.stringify(snap));
+  const p = byId(run(['--only', 'prop123-rural-resort-petitions'], dir))['prop123-rural-resort-petitions'];
+  fs.rmSync(dir, { recursive: true });
+  assert.strictEqual(p.status, 'mismatch');
+  assert(p.differences.some((d) => /ouray \[city\] is on the site/.test(d)), p.differences.join('; '));
+  assert(p.differences.some((d) => /ouray \[county\] is withdrawn on the owner's list, missing on the site/.test(d)), p.differences.join('; '));
 });
 
 test('a missing and an extra id are both named', () => {
