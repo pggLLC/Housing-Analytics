@@ -224,7 +224,7 @@ async function main() {
   assert.strictEqual(document.getElementById('dc-ami-row-140').style.display, 'none', '140% AMI row hidden outside a rural resort county');
   setInput('dc-units-130', 2);
   dc.recalculate();
-  assert.strictEqual(document.getElementById('dc-ami-row-130').style.display, 'contents', 'a 130% row that holds homes stays visible');
+  assert.strictEqual(document.getElementById('dc-ami-row-130').style.display, 'block', 'a 130% row that holds homes stays visible');
   setInput('dc-units-130', 0);
   dc.recalculate();
 

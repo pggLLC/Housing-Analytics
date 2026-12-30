@@ -1411,7 +1411,7 @@
       var chk = document.getElementById('dc-chk-' + pct);
       var held = (chk && chk.checked) || ['dc-units-' + pct].concat(SPLIT_BR_TYPES.map(function (br) { return 'dc-units-' + pct + '-' + br; }))
         .some(function (id) { var el = document.getElementById(id); return el && Number(el.value) > 0; });
-      wrap.style.display = (resort || held) ? 'contents' : 'none';
+      wrap.style.display = (resort || held) ? 'block' : 'none';
     });
   }
 
@@ -2649,7 +2649,7 @@
                 return '<option value="' + b[0] + '"' + sel + '>' + b[1] + '</option>';
               }).join('');
               var resortOnly = !!RURAL_RESORT_ONLY_AMI_BANDS[pct];
-              return (resortOnly ? '<div id="dc-ami-row-' + pct + '" data-rural-resort-only style="display:none;">' : '') + `
+              return (resortOnly ? '<div id="dc-ami-row-' + pct + '" data-rural-resort-only style="display:none;grid-column:1 / -1;"><div style="display:grid;grid-template-columns:minmax(0,1fr) 70px 100px;gap:0.4rem 0.5rem;align-items:center;">' : '') + `
               <label style="display:flex;flex-wrap:wrap;align-items:center;gap:0.4rem;min-height:44px;font-size:var(--small);white-space:normal;min-width:0;">
                 <input id="dc-chk-${pct}" type="checkbox" ${lihtcEligible ? 'checked' : ''} style="width:16px;height:16px;">
                 <span id="dc-ami-label-${pct}">${tierLabel}</span>
@@ -2671,7 +2671,7 @@
                   '</label>';
                 }).join('')}
               </div>
-            ` + (resortOnly ? '</div>' : '');}).join('')}
+            ` + (resortOnly ? '</div></div>' : '');}).join('')}
           </div>
           <div style="font-size:var(--tiny);color:var(--muted);margin:.4rem 0;line-height:1.45;">
             Credit-eligible tiers depend on the elected minimum set-aside; 90% AMI and up
