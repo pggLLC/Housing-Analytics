@@ -30,7 +30,7 @@ GitHub Copilot is an AI assistant that can suggest or make code changes when you
 |---|---|
 | `data/*.json` | Cached data files updated by automated workflows |
 | `data/market/*.json` / `.geojson` | Market analysis data |
-| `data/alerts/alerts_archive.json` | News / policy alerts feed |
+| `data/alerts/archive/*.json` | News / policy alerts feed, one file per month |
 | `data/policy_briefs.json` | AI-generated policy brief summaries |
 | `js/*.js` | Site logic and chart rendering |
 | `*.html` | Page content and layout |
@@ -190,7 +190,7 @@ deleted so they can be recovered if needed. This folder is excluded from the liv
 | File | Purpose |
 |------|---------|
 | `scripts/alert_feeds.txt` | Template for adding Google Alerts RSS feeds. Edit this to activate the alerts pipeline. |
-| `data/alerts/alerts_archive.json` | Starting file for the alerts pipeline. Will be updated automatically once feeds are configured. |
+| `data/alerts/archive/` | The alerts archive, one file per month, updated by the daily news run. |
 | `data/policy_briefs.json` | Starting file for the policy briefs pipeline. Updated automatically after alerts flow. |
 | `docs/fix-scripts-audit.md` | Documents the status of all fix_*.py scripts. |
 | `docs/repo-audit-summary.md` | High-level summary of all cleanup actions taken. |
