@@ -1015,7 +1015,7 @@
         esc(x.context || '') + ' <a href="' + esc(x.url) + '" rel="noopener">' + esc(x.source) + '</a>.</li>');
     });
     if (R.aamd) li.push('<li><strong>Apartment Association of Metro Denver, ' + esc(R.aamd.county) + ' County: ' + pctOf(R.aamd.pct) + ' stabilized vacancy</strong>' + (R.aamd.metro != null ? '; metro Denver ' + pctOf(R.aamd.metro) : '') +
-      ' (' + esc(quarterWords(R.aamd.meta.vintage)) + ', as of ' + esc(dayMonthYear(R.aamd.meta.as_of)) + '). Market-rate apartments.</li>');
+      ' (' + esc(quarterWords(R.aamd.meta.vintage) + (R.aamd.meta.vintage_note ? ', ' + R.aamd.meta.vintage_note : '')) + ', as of ' + esc(dayMonthYear(R.aamd.meta.as_of)) + '). Market-rate apartments.</li>');
     if (!li.length) return '';
     return '<h4>Vacancy reports, dated</h4><p class="note">No public report gives tax credit vacancy for each Colorado market area. These are the dated reports for the counties these tracts are in, matched by county; each says what it surveys, which may not include these tracts.</p><ul class="tc-vac-list">' + li.join('') + '</ul>' +
       (R.survey.length || (R.nearby && R.nearby.length) ? '<p class="note">CHFA survey: <a href="' + esc(sm.source_url || sm.landing_url || '') + '" rel="noopener">Colorado Statewide Apartment Survey, ' + esc(quarterWords(sm.quarter)) + '</a>, ' + esc(sm.credit || 'Colorado Housing and Finance Authority and 1876 Analytics') + '. Stabilized market-rate apartments; it leaves out affordable, age-restricted and employee housing.</p>' : '');

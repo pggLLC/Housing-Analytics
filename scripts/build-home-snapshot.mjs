@@ -83,6 +83,10 @@ export function deriveLe60HouseholdGrowth({ projections, amiGap, summary }) {
       dola_household_growth_per_year: Math.round(growthPerYear),
       projection_years: [Number(years[0]), Number(years[years.length - 1])],
       le60_households_renter: le60Renters,
+      // Since 29 Dec 2026 the AMI gap's 30-80% tiers are HUD CHAS (scripts/hna/apply_chas_renter_demand.py);
+      // the total below is still ACS 2020-2024, one year newer.
+      le60_source: amiGap && amiGap.meta && amiGap.meta.demand_source === 'chas_renter_by_hamfi'
+        ? 'HUD CHAS ' + String(amiGap.meta.chas_vintage || '2019-2023') : 'ACS ' + String((amiGap && amiGap.meta && amiGap.meta.acs_year) || ''),
       total_households_acs: totalHouseholds,
       le60_renter_share_of_all_households: Number(le60Share.toFixed(4)),
       tenure: 'renter',

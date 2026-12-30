@@ -155,6 +155,10 @@ const CHAS_PLACE = 'HUD CHAS ' + placeChasMeta.vintage_chas;
 const CHAS_COUNTY = 'HUD CHAS ' + countyChasMeta.vintage;
 const AMI_PLACE = acsLabel(readJson('data/co_ami_gap_by_place.json').meta.acs_year, 'acs5');
 const AMI_COUNTY = acsLabel(readJson('data/co_ami_gap_by_county.json').meta.acs_year, 'acs5');
+// Records on HUD CHAS (demand_source chas_renter_by_hamfi) are labelled with
+// the file's CHAS vintage, and only those.
+const AMI_CHAS_PLACE = `HUD CHAS ${readJson('data/co_ami_gap_by_place.json').meta.chas_vintage}`;
+const AMI_CHAS_COUNTY = `HUD CHAS ${readJson('data/co_ami_gap_by_county.json').meta.chas_vintage}`;
 
 function summaryAcs(geoid) {
   const f = `data/hna/summary/${geoid}.json`;
@@ -241,6 +245,8 @@ function summaryAcs(geoid) {
         else if (src === 'hud-chas-county') { want = CHAS_COUNTY; cls = 'chas'; }
         else if (src === 'ami-gap-place-acs') { want = AMI_PLACE; cls = 'ami'; }
         else if (src === 'ami-gap-county-acs') { want = AMI_COUNTY; cls = 'ami'; }
+        else if (src === 'ami-gap-place-chas') { want = AMI_CHAS_PLACE; cls = 'ami'; }
+        else if (src === 'ami-gap-county-chas') { want = AMI_CHAS_COUNTY; cls = 'ami'; }
         else if (src === 'acs-grapi-and-hud-chas-blend') {
           checked.blend += 1;
           const chas = d.geography.type === 'county' ? CHAS_COUNTY : [CHAS_PLACE, CHAS_COUNTY];
