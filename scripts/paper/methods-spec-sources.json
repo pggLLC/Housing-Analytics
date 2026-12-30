@@ -574,7 +574,7 @@
         {
           "file": "scripts/fetch_chfa_limits.py",
           "function": "apply_state_classification",
-          "sha": "9456c1d0ff2cf0ab"
+          "sha": "fe226585359dfe90"
         },
         {
           "file": "js/deal-calculator.js",
