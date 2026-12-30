@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-30T00:10:26.510Z",
+    "generated_at": "2026-12-30T00:28:11.409Z",
     "root": "data/",
     "file_count": 2051,
-    "total_size_bytes": 255623131,
+    "total_size_bytes": 255622411,
     "kinds": {
       "json": 1997,
       "geojson": 35,
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-30T00:10:23.122Z",
+      "mtime": "2026-12-30T00:28:06.157Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -40028,7 +40028,7 @@
       "path": "paper/figures.json",
       "kind": "json",
       "size_bytes": 16289,
-      "mtime": "2026-12-30T00:10:24.582Z",
+      "mtime": "2026-12-30T00:28:08.647Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -40052,7 +40052,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6288,
-      "mtime": "2026-12-30T00:10:24.228Z",
+      "mtime": "2026-12-30T00:28:08.079Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
@@ -42821,15 +42821,14 @@
     {
       "path": "policy/lihtc-assumptions.json",
       "kind": "json",
-      "size_bytes": 5886,
-      "mtime": "2026-12-29T16:40:02.235Z",
+      "size_bytes": 5166,
+      "mtime": "2026-12-30T00:27:03.956Z",
       "shape": "object",
       "keys": [
         "version",
         "lastUpdated",
         "meta",
         "equityPricing",
-        "hardCostPerUnit",
         "softCostPct",
         "devFeePct",
         "permRateSpreadOverTreasury",
@@ -42838,9 +42837,10 @@
         "conceptTypicalMixes",
         "competitiveSaturation",
         "creditTypeThresholds",
-        "basisBoost"
+        "basisBoost",
+        "pmaScoreThresholds"
       ],
-      "key_count": 16,
+      "key_count": 15,
       "primary_array_key": null,
       "primary_array_length": null,
       "primary_array_first_keys": null

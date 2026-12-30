@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-30T00:09:55.437Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-30T00:27:22.988Z. Do not edit by hand.
 
 ---
 
@@ -72,7 +72,7 @@
 | `market-analysis.html` | Full market study | COHO Analytics | 9.5 KB |
 | `market-intelligence.html` | Colorado Deep Dive | COHO Analytics | 1.1 KB |
 | `member-sign-in.html` | Member sign in | COHO Analytics | 9.9 KB |
-| `methods.html` | Computational Methods | COHO Analytics | 77.6 KB |
+| `methods.html` | Computational Methods | COHO Analytics | 78.5 KB |
 | `og-card.html` | Share card — COHO Analytics | 2.1 KB |
 | `opportunities-hub.html` | Find a site · COHO Analytics | 12.3 KB |
 | `pipeline.html` | How Affordable Housing Gets Built in Colorado | COHO Analytics | 2.2 KB |
@@ -2048,7 +2048,7 @@
 | `data/policy/jurisdiction-housing-progress.json` | 39.6 KB | ✅ | — |
 | `data/policy/land-disposition-models.json` | 20.5 KB | ✅ | — |
 | `data/policy/leading-signals.json` | 216.3 KB | ✅ | — |
-| `data/policy/lihtc-assumptions.json` | 5.7 KB | ✅ | — |
+| `data/policy/lihtc-assumptions.json` | 5.0 KB | ✅ | — |
 | `data/policy/lihtc-underwriting-rules.json` | 32.3 KB | ✅ | — |
 | `data/policy/local-commitment.json` | 67.1 KB | ✅ | — |
 | `data/policy/local-housing-funds.json` | 152.3 KB | ✅ | — |
@@ -2107,7 +2107,7 @@
 
 ## Test Files
 
-855 test files found.
+856 test files found.
 
 | File | Size |
 |------|------|
@@ -2559,7 +2559,7 @@
 | `test/leading-signals.test.mjs` | 4.8 KB |
 | `test/lighthouse-audit.js` | 4.6 KB |
 | `test/lihtc-award-year-not-pis.test.js` | 10.2 KB |
-| `test/lihtc-deal-predictor-backtest.test.js` | 6.0 KB |
+| `test/lihtc-deal-predictor-backtest.test.js` | 7.5 KB |
 | `test/lihtc-deal-predictor.test.js` | 15.4 KB |
 | `test/lihtc-guide-accuracy.test.js` | 5.9 KB |
 | `test/lihtc-practice-claims.test.js` | 5.9 KB |
@@ -2703,7 +2703,7 @@
 | `test/public-facing-numbers.test.js` | 12.5 KB |
 | `test/public-jobs.test.mjs` | 4.4 KB |
 | `test/public-land-contract.test.js` | 9.4 KB |
-| `test/qa-recent-changes.js` | 22.3 KB |
+| `test/qa-recent-changes.js` | 22.2 KB |
 | `test/qap-tod-points.test.js` | 17.0 KB |
 | `test/qct-dda-designation-unknown.test.js` | 10.2 KB |
 | `test/qct-dda-embedded-agreement.test.js` | 8.3 KB |
@@ -2814,6 +2814,7 @@
 | `test/tigerweb-timeout.test.js` | 6.2 KB |
 | `test/tool-real-inputs.test.js` | 17.8 KB |
 | `test/tool-watch.test.js` | 4.6 KB |
+| `test/tornado-sensitivity-equity.test.js` | 1.5 KB |
 | `test/tract-drive-times.test.js` | 3.5 KB |
 | `test/tract-geometry-integrity.test.js` | 18.0 KB |
 | `test/tract-market-reasons.test.js` | 6.0 KB |
