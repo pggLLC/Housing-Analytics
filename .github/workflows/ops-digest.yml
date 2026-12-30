@@ -53,7 +53,7 @@ jobs:
     # Only main's runs: a workflow_run from a PR branch deploy check is not ours.
     if: github.event_name != 'workflow_run' || github.event.workflow_run.head_branch == 'main'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v7

@@ -634,7 +634,7 @@ async function fetchLive(siteUrl) {
 }
 
 // Each probe gets 20 seconds: four probes plus the retry wait stay well
-// inside the job's 10-minute limit, leaving time to send the alert.
+// inside the job's 15-minute limit, leaving time to send the alert.
 export const SITE_PROBE_TIMEOUT_MS = 20000;
 async function checkSite(siteUrl, retryDelayMs) {
   async function once() {
