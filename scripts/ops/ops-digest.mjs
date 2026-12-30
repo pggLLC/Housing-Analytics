@@ -553,8 +553,11 @@ export function buildAlertEmail(alert) {
 function truncate(s, n) { s = String(s || ''); return s.length > n ? `${s.slice(0, n - 1)}…` : s; }
 
 export function textToHtml(text) {
-  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const linked = esc(text).replace(/https:\/\/[^\s<]+/g, (u) => `<a href="${u}">${u}</a>`);
+  // Quotes are escaped too: PR titles and run names are other people's text,
+  // and a link's address goes inside an attribute.
+  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  const linked = esc(text).replace(/https:\/\/[^\s<>"']+/g, (u) => `<a href="${u}">${u}</a>`);
   return `<div style="font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-size:15px;line-height:1.45;white-space:pre-wrap">${linked}</div>`;
 }
 

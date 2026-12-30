@@ -433,3 +433,11 @@ test('a scheduled alert is held open until a real pass is seen', () => {
   assert.match(src, /for \(const key of scheduledHoldKeys\(inputs\.scheduledPairs\)\) activeKeys\.add/);
   assert.match(src, /counts\.every\(\(n\) => n >= 2\)/, 'pages back until each job has two outcomes');
 });
+
+test('HTML escapes quotes so a title cannot break out of a link', () => {
+  const html = textToHtml('PR "x" https://evil.example/a"onmouseover="alert(1) done');
+  assert.doesNotMatch(html, /"onmouseover=/);
+  for (const m of html.matchAll(/<a href="([^"]*)">/g)) assert.doesNotMatch(m[1], /["'<>]/, 'no raw quote inside the attribute');
+  assert.equal((html.match(/<a /g) || []).length, 1);
+  assert.match(html, /&quot;x&quot;/);
+});
