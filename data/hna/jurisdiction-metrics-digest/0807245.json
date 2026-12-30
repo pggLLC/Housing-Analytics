@@ -13,7 +13,7 @@
     "region": "Front Range",
     "containingCounty": "08101"
   },
-  "metric_count": 155,
+  "metric_count": 159,
   "min_rate_denominator": 50,
   "metrics": {
     "housing_gap_units": {
@@ -1399,6 +1399,46 @@
       "range": "90% range",
       "rounding": "nearest 10 (whole number under 100)",
       "households_basis": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)"
+    },
+    "hud_homes_short_lte30": {
+      "value": 50,
+      "geography_level": "place",
+      "confidence": "medium",
+      "source_id": "hud-chas-affordable-available",
+      "as_of": "HUD CHAS 2019-2023",
+      "measure_type": "level",
+      "range": null,
+      "min_renters": 50
+    },
+    "hud_homes_short_lte30_low": {
+      "value": 0,
+      "geography_level": "place",
+      "confidence": "medium",
+      "source_id": "hud-chas-affordable-available",
+      "as_of": "HUD CHAS 2019-2023",
+      "measure_type": "estimate",
+      "range": "approximate 90% range (COHO, from HUD margins; rounded to 10)",
+      "min_renters": 50
+    },
+    "hud_homes_short_lte30_high": {
+      "value": 100,
+      "geography_level": "place",
+      "confidence": "medium",
+      "source_id": "hud-chas-affordable-available",
+      "as_of": "HUD CHAS 2019-2023",
+      "measure_type": "estimate",
+      "range": "approximate 90% range (COHO, from HUD margins; rounded to 10)",
+      "min_renters": 50
+    },
+    "hud_renter_households_lte30": {
+      "value": 50,
+      "geography_level": "place",
+      "confidence": "medium",
+      "source_id": "hud-chas-affordable-available",
+      "as_of": "HUD CHAS 2019-2023",
+      "measure_type": "level",
+      "range": null,
+      "min_renters": 50
     }
   }
 }

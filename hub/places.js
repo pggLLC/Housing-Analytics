@@ -356,7 +356,7 @@
       var short = first.households - first.homes, r = first.homes / first.households * 10;
       var cr = county && county.households > 0 && county.homes != null ? county.homes / county.households * 10 : null;
       // "build both" (paul, 1 Dec): this chart is the Census count; its title says so beside HUD's on the same page.
-      lead = 'On price alone (Census), ' + (name || 'this place') + (short > 0 ? ' has ' + num(short) + ' more renter household' + (short === 1 ? '' : 's') + ' at or below 30% AMI than homes priced for them' : ' has as many homes priced for renters at or below 30% AMI as such renters') +
+      lead = 'On price alone (' + (gapChas(f.rec) ? 'HUD CHAS' : 'Census') + '), ' + (name || 'this place') + (short > 0 ? ' has ' + num(short) + ' more renter household' + (short === 1 ? '' : 's') + ' at or below 30% AMI than homes priced for them' : ' has as many homes priced for renters at or below 30% AMI as such renters') +
         ': ' + r.toFixed(1) + ' homes for every 10' + (cr != null ? ' (' + county.name + ': ' + cr.toFixed(1) + ')' : '') + '.';
     }
     // Gemini round 16, picks 1 and 2 (paul 11-05): the finding is the title, and the figure's label is the
@@ -458,7 +458,7 @@
           (x ? '<span class="ladder-t ladder-t-hud"><span class="ladder-b ladder-b-hud' + (hp < 100 ? ' is-short' : '') + '" style="width:' + w(hp) + '%"></span><span class="ladder-100"></span></span>' +
             '<span class="ladder-v ladder-v-hud"><b>' + hp + '</b> per 100 they can get' + (hs > 0 ? ' · ' + esc(num(hs)) + ' short' + (ok(x.homes_short) && hs > x.homes_short ? ', counting the gap at lower incomes' : '') : '') + ' (HUD)</span>' : '') + '</li>';
       }).join('') + '</ul>' + (hudRows.length ? '<p class="note ladder-note">Over 100 on price means homes at that price exist, not that these renters can get them: higher-income households rent many. The thinner bar counts only homes vacant or rented by renters at that income.</p>' : '') + '<p class="metric-source">' + (hudRows.length
-        ? 'Thick bar: homes priced for renters per 100 renter households at or below each income, whoever rents them (Census). Thin bar: homes affordable and available to those renters, vacant or rented by them (HUD CHAS, at 30, 50 and 80% AMI; both shortfalls never fall as the income band widens). Small places carry wide margins. The black tick is 100. '
+        ? 'Thick bar: homes priced for renters per 100 renter households at or below each income, whoever rents them (' + (gapChas(f.rec) ? 'HUD CHAS, price alone' : 'Census') + '). Thin bar: homes affordable and available to those renters, vacant or rented by them (HUD CHAS, at 30, 50 and 80% AMI; both shortfalls never fall as the income band widens). Small places carry wide margins. The black tick is 100. '
         : 'Homes priced for renters per 100 renter households, at or below each income, whoever rents them; over 100 means homes at that price exist, not that these renters can get them. Homes short never falls as the income band widens. The black tick is 100. HUD’s count of homes affordable and available to these renters is under What households can afford. ') +
       srcLine(srcs) + '</p></figure>';
   }
@@ -554,7 +554,7 @@
       '<ul class="lw-key"><li><i class="lw-get"></i>Left for them: ' + n(st.get) + '</li><li><i class="lw-oth"></i>Rented by higher earners: ' + n(st.others) + '</li>' + (without > 0 ? '<li><i class="lw-hh"></i>' + (isShort ? 'Short' : 'Without one') + ': ' + n(without) + '</li>' : '') + '</ul></div>';
     var lifted = rows.filter(function (r) { return r.own != null && r.short > r.own; });
     var hasCensus = rows.some(function (r) { return r.census != null; });
-    var table = '<table class="lw-table" data-nosort><caption>Every income band</caption><thead><tr><th scope="col">Renters</th><th scope="col">Households</th><th scope="col">Homes priced for them</th><th scope="col">Higher earners rent</th><th scope="col">Left for them</th><th scope="col">Short (HUD)</th>' + (hasCensus ? '<th scope="col">Short on price alone (Census)</th>' : '') + '</tr></thead><tbody>' +
+    var table = '<table class="lw-table" data-nosort><caption>Every income band</caption><thead><tr><th scope="col">Renters</th><th scope="col">Households</th><th scope="col">Homes priced for them</th><th scope="col">Higher earners rent</th><th scope="col">Left for them</th><th scope="col">Short (HUD)</th>' + (hasCensus ? '<th scope="col">Short on price alone' + (gapChas(wr) ? '' : ' (Census)') + '</th>' : '') + '</tr></thead><tbody>' +
       rows.map(function (r) {
         return '<tr' + (r === st ? ' class="is-story"' : '') + '><th scope="row">≤' + r.band + '% AMI</th><td data-l="Households">' + n(r.hh) + '</td><td data-l="Homes priced for them">' + n(r.priced) + '</td><td data-l="Higher earners rent">' + n(r.others) + '</td><td data-l="Left for them">' + n(r.get) + '</td><td class="lw-s" data-l="Short (HUD)">' + (r.short > 0 ? n(r.short) + (r.own != null && r.short > r.own ? '*' : '') : '0') + '</td>' +
           (hasCensus ? '<td class="lw-c" data-l="Short on price alone' + (gapChas(wr) ? '' : ' (Census)') + '">' + (r.census == null ? '\u2014' : n(r.census)) + '</td>' : '') + '</tr>';
@@ -580,7 +580,7 @@
       '</ul><p class="note">' + (gapChas(wr) ? 'Price-only shortfall' : 'Census price-only shortfall') + ': renter households minus homes priced for them, at or below each band, never falling as the band widens. Each band\u2019s detail is under Show the numbers.</p></div>' : '';
     // One answer, one next step (paul 2 Dec 2026, "build 1 to 3"): the story band, its bars and how we know stay open;
     // every band and the Census count beside HUD's fold under one summary, so the first screen holds one answer.
-    var more = '<details class="lw-bands"><summary>Every income band' + (hasCensus ? ', with the Census count beside HUD\u2019s' : '') + '</summary>' + table + census + '</details>';
+    var more = '<details class="lw-bands"><summary>Every income band' + (hasCensus ? ', with the ' + (gapChas(wr) ? 'price-only' : 'Census') + ' count beside HUD\u2019s' : '') + '</summary>' + table + census + '</details>';
     // Need-vs-market audit F1 (paul card 20 Dec 2026, "Fixes now, new parts in redesign"): three different "short"
     // counts sit on a place's pages (this HUD price gap, the 10-year count's DOLA crowding-and-vacancy test, the market
     // check's Census price-only gap). Say once, beside this one, that it is a price gap today, not homes to build.
