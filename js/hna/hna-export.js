@@ -2163,17 +2163,19 @@
     var gp = (gr && gr.rec) || {};
     var le30 = (gp.households_le_ami_pct || {})['30'], homes30 = (gp.units_priced_affordable_le_ami_pct || {})['30'], rent30 = (gp.affordable_rent_monthly || {})['30'];
     var mm = (gp.min_shortfall_matched_le_ami_pct || {})['30'], short30 = fin(mm) && mm >= 0 ? mm : null;
-    var noCash = gp.renter_units_no_cash_rent, ami = gp.ami_4person;
+    var ami = gp.ami_4person;
     // On HUD CHAS (HA #3552): the counts are CHAS 2019-2023, homes include vacant for rent, the dollar figure is the
-    // FY four-person rent for reference, and the no-cash allowance is CHAS's homes not split by rent.
+    // FY four-person rent for reference, and the allowance is CHAS's homes not split by rent: homes lacking a complete
+    // kitchen or plumbing, kept as renter_units_unsplit_chas, not no-cash-rent homes (Codex on #3552).
     var gfs = got[2] || _gapFilesCache || {};
     var gm = ((String(g).length === 5 ? gfs.county : gfs.place) || {}).meta || {};
     var gChas = (gp.demand_source || gm.demand_source) === 'chas_renter_by_hamfi';
+    var noCash = gChas && gp.renter_units_unsplit_chas != null ? gp.renter_units_unsplit_chas : gp.renter_units_no_cash_rent;
     var gSrc = gChas ? '(HUD CHAS ' + String(gm.chas_vintage || '2019–2023').replace('-', '–') + ', each household at its own size’s limit)'
       : '(Census ACS 2020–2024; HUD FY2026 income limits)';
     var rentWords = gChas ? ', about ' + money(rent30) + ' a month or less at the four-person limit' : ', ' + money(rent30) + ' a month or less';
     var homeWords = gChas ? ' homes, rented or vacant for rent,' : ' homes';
-    var cashWords = gChas ? ' homes CHAS does not split by rent (mostly no cash rent)' : ' homes rented for no cash rent';
+    var cashWords = gChas ? ' homes lacking a complete kitchen or plumbing, which CHAS does not split by rent' : ' homes rented for no cash rent';
     if (short30 != null && le30 != null && homes30 != null) {
       out.push(short30 > 0
         ? { kind: '', head: 'The deepest shortage is for the lowest-income renters.',
@@ -2181,7 +2183,7 @@
               (noCash > 0 ? ', and the ' + num(noCash) + cashWords + ',' : '') + ' went to these households, at least ' + num(short30) + ' would be short ' + gSrc + '.' }
         : { kind: '', head: 'At 30% of area median income, the count finds no minimum shortfall, which does not mean no need.',
             body: num(le30) + ' renter households earn 30% of area median income or less. ' + num(homes30) + homeWords + ' rent for what they can pay' + rentWords +
-              (noCash > 0 ? ', and ' + num(noCash) + ' more are' + (gChas ? ' homes CHAS does not split by rent (mostly no cash rent)' : ' rented for no cash rent') + ': ' + num(homes30 + noCash) + ' homes in all' : '') +
+              (noCash > 0 ? ', and ' + num(noCash) + ' more are' + (gChas ? ' homes lacking a complete kitchen or plumbing, which CHAS does not split by rent' : ' rented for no cash rent') + ': ' + num(homes30 + noCash) + ' homes in all' : '') +
               '. That makes the shortfall at least zero, a lower bound: those homes may be rented by higher earners or not open to these households, so it does not show that every household can get a home it can afford ' + gSrc + '.' });
     }
     return out;

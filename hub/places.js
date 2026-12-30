@@ -198,7 +198,10 @@
       bands: BANDS.map(function (b) {
         return { band: b, at: AT.gap(isCounty), rec: rec, households: rec.households_le_ami_pct[b], homes: rec.units_priced_affordable_le_ami_pct[b], net: netGap(rec, b, sign), shortfall: shortNested(rec, b, sign), ownShortfall: shortfall(rec, b, sign), rent: rec.affordable_rent_monthly[b], matched: matched(rec, b) };
       }),
-      noCash: rec.renter_units_no_cash_rent,
+      // On HUD CHAS the allowance is CHAS's homes not split by rent (lacking a complete kitchen or plumbing), kept apart
+      // from the ACS no-cash-rent count from HA #3552 (Codex); an older pin stores it under the no-cash name.
+      noCash: rec.renter_units_unsplit_chas != null ? rec.renter_units_unsplit_chas : rec.renter_units_no_cash_rent,
+      noCashWords: rec.renter_units_unsplit_chas != null ? 'homes lacking a complete kitchen or plumbing, which CHAS does not split by rent' : 'homes rented for no cash rent',
       county: countyFacts(rec.containing_county_fips, d)
     };
   }
@@ -396,7 +399,7 @@
   function matchedNote(f, first, short) {
     var m = first && first.matched, nc = f && f.noCash;
     if (!(short > 0) || m == null || !(m < short) || !(nc > 0)) return '';
-    return '. Counting the ' + num(nc) + ' homes rented for no cash rent, ' + (m === 0 ? 'the count finds no minimum shortfall, which does not mean no need' : 'at least ' + num(m) + ' short');
+    return '. Counting the ' + num(nc) + ' ' + (f.noCashWords || 'homes rented for no cash rent') + ', ' + (m === 0 ? 'the count finds no minimum shortfall, which does not mean no need' : 'at least ' + num(m) + ' short');
   }
   function ladder(f, hud, want) {
     var steps = (f.bands || []).filter(function (b) { return ['30', '50', '80', '100'].indexOf(String(b.band)) > -1 && b.households > 0 && b.homes != null; });

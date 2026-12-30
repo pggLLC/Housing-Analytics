@@ -65,6 +65,13 @@ ok(back.demand_source !== 'chas_renter_by_hamfi' && T.every((k) => back.gap_unit
   'Adams fallback: the gap is the ACS homes minus ACS households at every tier (30%: ' + back.gap_units_minus_households_le_ami_pct['30'] + ' vs ' + acsGap('30') + ')');
 ok(T.every((k) => back.households_le_ami_pct[k] === back.households_le_ami_pct_acs[k]), 'Adams fallback: households are the ACS counts');
 ok(!('renter_units_no_cash_rent_acs' in back), 'Adams fallback: the ACS no-cash count is put back');
+ok(!('renter_units_unsplit_chas' in back), 'Adams fallback: no CHAS unsplit allowance is left beside the ACS counts');
+// Codex on #3552: CHAS's homes not split by rent lack a complete kitchen or plumbing; they are not no-cash-rent homes.
+{
+  const adams = county.counties.find((r) => r.fips === '08001');
+  ok(adams.renter_units_unsplit_chas === JSON.parse(require('fs').readFileSync(require('path').join(ROOT, 'data/hna/chas_affordable_available.json'), 'utf8')).counties['08001'].renter_homes_not_split_by_rent && adams.renter_units_no_cash_rent !== adams.renter_units_unsplit_chas && !('renter_units_no_cash_rent_acs' in adams),
+    'Adams: CHAS unsplit homes kept as renter_units_unsplit_chas (' + adams.renter_units_unsplit_chas + '), no-cash-rent stays the ACS count (' + adams.renter_units_no_cash_rent + ')');
+}
 // Codex on #3552: a CHAS file with one record fallen back to ACS: that record's table and CSV do not name CHAS.
 const mixed = JSON.parse(JSON.stringify(county)); mixed.counties = mixed.counties.map((r) => (r.fips === '08001' ? back : r));
 const dm = disclosure(mixed, '08001');

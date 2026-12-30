@@ -204,7 +204,7 @@ assert(/#\/places\/deep-dive/.test(card30.html), 'the ≤30% card links to the d
   const deep = home.text(await home.renderRoute('#/places/deep-dive'));
   const sw = amiGapData.statewide;
   for (const [what, v] of [['renter households at or below 30% AMI', sw.households_le_ami_pct['30']], ['homes priced for them', sw.units_priced_affordable_le_ami_pct['30']],
-    ['the ACS shortfall', -sw.gap_units_minus_households_le_ami_pct['30']], ['homes rented for no cash rent', sw.renter_units_no_cash_rent], ['the ACS ≤30% minimum', sw.min_shortfall_matched_le_ami_pct['30']]]) {
+    ['the ACS shortfall', -sw.gap_units_minus_households_le_ami_pct['30']], sw.renter_units_unsplit_chas != null ? ['homes CHAS does not split by rent (lacking a kitchen or plumbing)', sw.renter_units_unsplit_chas] : ['homes rented for no cash rent', sw.renter_units_no_cash_rent], ['the ACS ≤30% minimum', sw.min_shortfall_matched_le_ami_pct['30']]]) {
     assert(Number.isFinite(v) && deep.includes(n(v)), `the deep dive shows ${what} from data/co_ami_gap_by_county.json (${n(v)})`);
   }
 }

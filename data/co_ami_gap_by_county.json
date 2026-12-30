@@ -72,7 +72,7 @@
       "80": 126659,
       "100": 112942
     },
-    "renter_units_no_cash_rent": 12352,
+    "renter_units_no_cash_rent": 26412,
     "min_shortfall_matched_le_ami_pct": {
       "30": 75613,
       "40": 82164,
@@ -120,7 +120,7 @@
       "100": "chas_80_plus_acs_80_to_100"
     },
     "demand_source": "chas_renter_by_hamfi",
-    "renter_units_no_cash_rent_acs": 26412
+    "renter_units_unsplit_chas": 12352
   },
   "counties": [
     {
@@ -173,7 +173,7 @@
         "80": 10340,
         "100": 7986
       },
-      "renter_units_no_cash_rent": 870,
+      "renter_units_no_cash_rent": 1593,
       "min_shortfall_matched_le_ami_pct": {
         "30": 7910,
         "40": 9242,
@@ -221,7 +221,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 1593
+      "renter_units_unsplit_chas": 870
     },
     {
       "fips": "08003",
@@ -273,7 +273,7 @@
         "80": 570,
         "100": 419
       },
-      "renter_units_no_cash_rent": 210,
+      "renter_units_no_cash_rent": 119,
       "min_shortfall_matched_le_ami_pct": {
         "30": 0,
         "40": 0,
@@ -321,7 +321,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 119
+      "renter_units_unsplit_chas": 210
     },
     {
       "fips": "08005",
@@ -373,7 +373,7 @@
         "80": 13720,
         "100": 11157
       },
-      "renter_units_no_cash_rent": 1145,
+      "renter_units_no_cash_rent": 2219,
       "min_shortfall_matched_le_ami_pct": {
         "30": 11880,
         "40": 14785,
@@ -421,7 +421,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 2219
+      "renter_units_unsplit_chas": 1145
     },
     {
       "fips": "08007",
@@ -473,7 +473,7 @@
         "80": 334,
         "100": 385
       },
-      "renter_units_no_cash_rent": 4,
+      "renter_units_no_cash_rent": 118,
       "min_shortfall_matched_le_ami_pct": {
         "30": 0,
         "40": 0,
@@ -521,7 +521,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 118
+      "renter_units_unsplit_chas": 4
     },
     {
       "fips": "08009",
@@ -573,7 +573,7 @@
         "80": 127,
         "100": 107
       },
-      "renter_units_no_cash_rent": 10,
+      "renter_units_no_cash_rent": 53,
       "min_shortfall_matched_le_ami_pct": {
         "30": 0,
         "40": 0,
@@ -621,7 +621,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 53
+      "renter_units_unsplit_chas": 10
     },
     {
       "fips": "08011",
@@ -673,7 +673,7 @@
         "80": 55,
         "100": 56
       },
-      "renter_units_no_cash_rent": 50,
+      "renter_units_no_cash_rent": 122,
       "min_shortfall_matched_le_ami_pct": {
         "30": 0,
         "40": 0,
@@ -721,7 +721,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 122
+      "renter_units_unsplit_chas": 50
     },
     {
       "fips": "08013",
@@ -773,7 +773,7 @@
         "80": 2925,
         "100": 1379
       },
-      "renter_units_no_cash_rent": 760,
+      "renter_units_no_cash_rent": 1262,
       "min_shortfall_matched_le_ami_pct": {
         "30": 9905,
         "40": 11051,
@@ -821,7 +821,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 1262
+      "renter_units_unsplit_chas": 760
     },
     {
       "fips": "08014",
@@ -873,7 +873,7 @@
         "80": 1005,
         "100": 692
       },
-      "renter_units_no_cash_rent": 220,
+      "renter_units_no_cash_rent": 248,
       "min_shortfall_matched_le_ami_pct": {
         "30": 795,
         "40": 1211,
@@ -921,7 +921,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 248
+      "renter_units_unsplit_chas": 220
     },
     {
       "fips": "08015",
@@ -973,7 +973,7 @@
         "80": 94,
         "100": 219
       },
-      "renter_units_no_cash_rent": 115,
+      "renter_units_no_cash_rent": 175,
       "min_shortfall_matched_le_ami_pct": {
         "30": 71,
         "40": 182,
@@ -1021,7 +1021,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 175
+      "renter_units_unsplit_chas": 115
     },
     {
       "fips": "08017",
@@ -1073,7 +1073,7 @@
         "80": 127,
         "100": 117
       },
-      "renter_units_no_cash_rent": 0,
+      "renter_units_no_cash_rent": 54,
       "min_shortfall_matched_le_ami_pct": {
         "30": 0,
         "40": 0,
@@ -1121,7 +1121,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 54
+      "renter_units_unsplit_chas": 0
     },
     {
       "fips": "08019",
@@ -1173,7 +1173,7 @@
         "80": 203,
         "100": 190
       },
-      "renter_units_no_cash_rent": 0,
+      "renter_units_no_cash_rent": 69,
       "min_shortfall_matched_le_ami_pct": {
         "30": 91,
         "40": 91,
@@ -1221,7 +1221,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 69
+      "renter_units_unsplit_chas": 0
     },
     {
       "fips": "08021",
@@ -1273,7 +1273,7 @@
         "80": 139,
         "100": 118
       },
-      "renter_units_no_cash_rent": 25,
+      "renter_units_no_cash_rent": 244,
       "min_shortfall_matched_le_ami_pct": {
         "30": 0,
         "40": 0,
@@ -1321,7 +1321,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 244
+      "renter_units_unsplit_chas": 25
     },
     {
       "fips": "08023",
@@ -1373,7 +1373,7 @@
         "80": 38,
         "100": 12
       },
-      "renter_units_no_cash_rent": 0,
+      "renter_units_no_cash_rent": 143,
       "min_shortfall_matched_le_ami_pct": {
         "30": 5,
         "40": 5,
@@ -1421,7 +1421,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 143
+      "renter_units_unsplit_chas": 0
     },
     {
       "fips": "08025",
@@ -1473,7 +1473,7 @@
         "80": 33,
         "100": 7
       },
-      "renter_units_no_cash_rent": 0,
+      "renter_units_no_cash_rent": 96,
       "min_shortfall_matched_le_ami_pct": {
         "30": 15,
         "40": 15,
@@ -1521,7 +1521,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 96
+      "renter_units_unsplit_chas": 0
     },
     {
       "fips": "08027",
@@ -1573,7 +1573,7 @@
         "80": 45,
         "100": 13
       },
-      "renter_units_no_cash_rent": 15,
+      "renter_units_no_cash_rent": 71,
       "min_shortfall_matched_le_ami_pct": {
         "30": 0,
         "40": 0,
@@ -1621,7 +1621,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 71
+      "renter_units_unsplit_chas": 15
     },
     {
       "fips": "08029",
@@ -1673,7 +1673,7 @@
         "80": 459,
         "100": 428
       },
-      "renter_units_no_cash_rent": 95,
+      "renter_units_no_cash_rent": 276,
       "min_shortfall_matched_le_ami_pct": {
         "30": 20,
         "40": 20,
@@ -1721,7 +1721,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 276
+      "renter_units_unsplit_chas": 95
     },
     {
       "fips": "08031",
@@ -1773,7 +1773,7 @@
         "80": 20785,
         "100": 16449
       },
-      "renter_units_no_cash_rent": 2325,
+      "renter_units_no_cash_rent": 2506,
       "min_shortfall_matched_le_ami_pct": {
         "30": 16640,
         "40": 18429,
@@ -1821,7 +1821,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 2506
+      "renter_units_unsplit_chas": 2325
     },
     {
       "fips": "08033",
@@ -1873,7 +1873,7 @@
         "80": 36,
         "100": 55
       },
-      "renter_units_no_cash_rent": 0,
+      "renter_units_no_cash_rent": 53,
       "min_shortfall_matched_le_ami_pct": {
         "30": 0,
         "40": 0,
@@ -1921,7 +1921,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 53
+      "renter_units_unsplit_chas": 0
     },
     {
       "fips": "08035",
@@ -1973,7 +1973,7 @@
         "80": 2265,
         "100": 1860
       },
-      "renter_units_no_cash_rent": 375,
+      "renter_units_no_cash_rent": 817,
       "min_shortfall_matched_le_ami_pct": {
         "30": 1945,
         "40": 3829,
@@ -2021,7 +2021,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 817
+      "renter_units_unsplit_chas": 375
     },
     {
       "fips": "08037",
@@ -2073,7 +2073,7 @@
         "80": 495,
         "100": 550
       },
-      "renter_units_no_cash_rent": 4,
+      "renter_units_no_cash_rent": 438,
       "min_shortfall_matched_le_ami_pct": {
         "30": 546,
         "40": 881,
@@ -2121,7 +2121,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 438
+      "renter_units_unsplit_chas": 4
     },
     {
       "fips": "08039",
@@ -2173,7 +2173,7 @@
         "80": 133,
         "100": 95
       },
-      "renter_units_no_cash_rent": 0,
+      "renter_units_no_cash_rent": 144,
       "min_shortfall_matched_le_ami_pct": {
         "30": 0,
         "40": 0,
@@ -2221,7 +2221,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 144
+      "renter_units_unsplit_chas": 0
     },
     {
       "fips": "08041",
@@ -2273,7 +2273,7 @@
         "80": 15920,
         "100": 18879
       },
-      "renter_units_no_cash_rent": 1065,
+      "renter_units_no_cash_rent": 2566,
       "min_shortfall_matched_le_ami_pct": {
         "30": 8970,
         "40": 11217,
@@ -2321,7 +2321,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 2566
+      "renter_units_unsplit_chas": 1065
     },
     {
       "fips": "08043",
@@ -2373,7 +2373,7 @@
         "80": 1040,
         "100": 760
       },
-      "renter_units_no_cash_rent": 100,
+      "renter_units_no_cash_rent": 244,
       "min_shortfall_matched_le_ami_pct": {
         "30": 0,
         "40": 0,
@@ -2421,7 +2421,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 244
+      "renter_units_unsplit_chas": 100
     },
     {
       "fips": "08045",
@@ -2473,7 +2473,7 @@
         "80": 1219,
         "100": 1468
       },
-      "renter_units_no_cash_rent": 35,
+      "renter_units_no_cash_rent": 184,
       "min_shortfall_matched_le_ami_pct": {
         "30": 751,
         "40": 751,
@@ -2521,7 +2521,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 184
+      "renter_units_unsplit_chas": 35
     },
     {
       "fips": "08047",
@@ -2573,7 +2573,7 @@
         "80": 128,
         "100": 80
       },
-      "renter_units_no_cash_rent": 35,
+      "renter_units_no_cash_rent": 125,
       "min_shortfall_matched_le_ami_pct": {
         "30": 40,
         "40": 44,
@@ -2621,7 +2621,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 125
+      "renter_units_unsplit_chas": 35
     },
     {
       "fips": "08049",
@@ -2673,7 +2673,7 @@
         "80": 695,
         "100": 709
       },
-      "renter_units_no_cash_rent": 35,
+      "renter_units_no_cash_rent": 102,
       "min_shortfall_matched_le_ami_pct": {
         "30": 0,
         "40": 0,
@@ -2721,7 +2721,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 102
+      "renter_units_unsplit_chas": 35
     },
     {
       "fips": "08051",
@@ -2773,7 +2773,7 @@
         "80": 715,
         "100": 648
       },
-      "renter_units_no_cash_rent": 75,
+      "renter_units_no_cash_rent": 69,
       "min_shortfall_matched_le_ami_pct": {
         "30": 215,
         "40": 215,
@@ -2821,7 +2821,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 69
+      "renter_units_unsplit_chas": 75
     },
     {
       "fips": "08053",
@@ -2873,7 +2873,7 @@
         "80": 35,
         "100": 13
       },
-      "renter_units_no_cash_rent": 0,
+      "renter_units_no_cash_rent": 9,
       "min_shortfall_matched_le_ami_pct": {
         "30": 0,
         "40": 0,
@@ -2921,7 +2921,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 9
+      "renter_units_unsplit_chas": 0
     },
     {
       "fips": "08055",
@@ -2973,7 +2973,7 @@
         "80": 183,
         "100": 182
       },
-      "renter_units_no_cash_rent": 0,
+      "renter_units_no_cash_rent": 128,
       "min_shortfall_matched_le_ami_pct": {
         "30": 0,
         "40": 0,
@@ -3021,7 +3021,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 128
+      "renter_units_unsplit_chas": 0
     },
     {
       "fips": "08057",
@@ -3073,7 +3073,7 @@
         "80": 63,
         "100": 70
       },
-      "renter_units_no_cash_rent": 0,
+      "renter_units_no_cash_rent": 95,
       "min_shortfall_matched_le_ami_pct": {
         "30": 0,
         "40": 0,
@@ -3121,7 +3121,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 95
+      "renter_units_unsplit_chas": 0
     },
     {
       "fips": "08059",
@@ -3173,7 +3173,7 @@
         "80": 12470,
         "100": 10280
       },
-      "renter_units_no_cash_rent": 1275,
+      "renter_units_no_cash_rent": 1892,
       "min_shortfall_matched_le_ami_pct": {
         "30": 7350,
         "40": 9225,
@@ -3221,7 +3221,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 1892
+      "renter_units_unsplit_chas": 1275
     },
     {
       "fips": "08061",
@@ -3273,7 +3273,7 @@
         "80": 53,
         "100": 29
       },
-      "renter_units_no_cash_rent": 10,
+      "renter_units_no_cash_rent": 55,
       "min_shortfall_matched_le_ami_pct": {
         "30": 0,
         "40": 0,
@@ -3321,7 +3321,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 55
+      "renter_units_unsplit_chas": 10
     },
     {
       "fips": "08063",
@@ -3373,7 +3373,7 @@
         "80": 345,
         "100": 278
       },
-      "renter_units_no_cash_rent": 25,
+      "renter_units_no_cash_rent": 157,
       "min_shortfall_matched_le_ami_pct": {
         "30": 0,
         "40": 0,
@@ -3421,7 +3421,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 157
+      "renter_units_unsplit_chas": 25
     },
     {
       "fips": "08065",
@@ -3473,7 +3473,7 @@
         "80": 209,
         "100": 224
       },
-      "renter_units_no_cash_rent": 10,
+      "renter_units_no_cash_rent": 44,
       "min_shortfall_matched_le_ami_pct": {
         "30": 60,
         "40": 60,
@@ -3521,7 +3521,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 44
+      "renter_units_unsplit_chas": 10
     },
     {
       "fips": "08067",
@@ -3573,7 +3573,7 @@
         "80": 1720,
         "100": 1805
       },
-      "renter_units_no_cash_rent": 85,
+      "renter_units_no_cash_rent": 333,
       "min_shortfall_matched_le_ami_pct": {
         "30": 540,
         "40": 540,
@@ -3621,7 +3621,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 333
+      "renter_units_unsplit_chas": 85
     },
     {
       "fips": "08069",
@@ -3673,7 +3673,7 @@
         "80": 12170,
         "100": 11774
       },
-      "renter_units_no_cash_rent": 955,
+      "renter_units_no_cash_rent": 1676,
       "min_shortfall_matched_le_ami_pct": {
         "30": 6530,
         "40": 6784,
@@ -3721,7 +3721,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 1676
+      "renter_units_unsplit_chas": 955
     },
     {
       "fips": "08071",
@@ -3773,7 +3773,7 @@
         "80": 519,
         "100": 434
       },
-      "renter_units_no_cash_rent": 15,
+      "renter_units_no_cash_rent": 297,
       "min_shortfall_matched_le_ami_pct": {
         "30": 0,
         "40": 0,
@@ -3821,7 +3821,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 297
+      "renter_units_unsplit_chas": 15
     },
     {
       "fips": "08073",
@@ -3873,7 +3873,7 @@
         "80": 134,
         "100": 98
       },
-      "renter_units_no_cash_rent": 35,
+      "renter_units_no_cash_rent": 88,
       "min_shortfall_matched_le_ami_pct": {
         "30": 0,
         "40": 0,
@@ -3921,7 +3921,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 88
+      "renter_units_unsplit_chas": 35
     },
     {
       "fips": "08075",
@@ -3973,7 +3973,7 @@
         "80": 760,
         "100": 619
       },
-      "renter_units_no_cash_rent": 15,
+      "renter_units_no_cash_rent": 434,
       "min_shortfall_matched_le_ami_pct": {
         "30": 0,
         "40": 0,
@@ -4021,7 +4021,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 434
+      "renter_units_unsplit_chas": 15
     },
     {
       "fips": "08077",
@@ -4073,7 +4073,7 @@
         "80": 4830,
         "100": 4312
       },
-      "renter_units_no_cash_rent": 800,
+      "renter_units_no_cash_rent": 1386,
       "min_shortfall_matched_le_ami_pct": {
         "30": 190,
         "40": 190,
@@ -4121,7 +4121,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 1386
+      "renter_units_unsplit_chas": 800
     },
     {
       "fips": "08079",
@@ -4173,7 +4173,7 @@
         "80": 6,
         "100": -4
       },
-      "renter_units_no_cash_rent": 0,
+      "renter_units_no_cash_rent": 14,
       "min_shortfall_matched_le_ami_pct": {
         "30": 22,
         "40": 22,
@@ -4221,7 +4221,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 14
+      "renter_units_unsplit_chas": 0
     },
     {
       "fips": "08081",
@@ -4273,7 +4273,7 @@
         "80": 714,
         "100": 556
       },
-      "renter_units_no_cash_rent": 4,
+      "renter_units_no_cash_rent": 58,
       "min_shortfall_matched_le_ami_pct": {
         "30": 22,
         "40": 22,
@@ -4321,7 +4321,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 58
+      "renter_units_unsplit_chas": 4
     },
     {
       "fips": "08083",
@@ -4373,7 +4373,7 @@
         "80": 554,
         "100": 517
       },
-      "renter_units_no_cash_rent": 10,
+      "renter_units_no_cash_rent": 198,
       "min_shortfall_matched_le_ami_pct": {
         "30": 155,
         "40": 155,
@@ -4421,7 +4421,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 198
+      "renter_units_unsplit_chas": 10
     },
     {
       "fips": "08085",
@@ -4473,7 +4473,7 @@
         "80": 1415,
         "100": 1342
       },
-      "renter_units_no_cash_rent": 25,
+      "renter_units_no_cash_rent": 191,
       "min_shortfall_matched_le_ami_pct": {
         "30": 95,
         "40": 95,
@@ -4521,7 +4521,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 191
+      "renter_units_unsplit_chas": 25
     },
     {
       "fips": "08087",
@@ -4573,7 +4573,7 @@
         "80": 1360,
         "100": 1081
       },
-      "renter_units_no_cash_rent": 20,
+      "renter_units_no_cash_rent": 409,
       "min_shortfall_matched_le_ami_pct": {
         "30": 5,
         "40": 5,
@@ -4621,7 +4621,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 409
+      "renter_units_unsplit_chas": 20
     },
     {
       "fips": "08089",
@@ -4673,7 +4673,7 @@
         "80": 640,
         "100": 563
       },
-      "renter_units_no_cash_rent": 15,
+      "renter_units_no_cash_rent": 118,
       "min_shortfall_matched_le_ami_pct": {
         "30": 0,
         "40": 0,
@@ -4721,7 +4721,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 118
+      "renter_units_unsplit_chas": 15
     },
     {
       "fips": "08091",
@@ -4773,7 +4773,7 @@
         "80": 194,
         "100": 217
       },
-      "renter_units_no_cash_rent": 0,
+      "renter_units_no_cash_rent": 33,
       "min_shortfall_matched_le_ami_pct": {
         "30": 60,
         "40": 67,
@@ -4821,7 +4821,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 33
+      "renter_units_unsplit_chas": 0
     },
     {
       "fips": "08093",
@@ -4873,7 +4873,7 @@
         "80": 254,
         "100": 153
       },
-      "renter_units_no_cash_rent": 0,
+      "renter_units_no_cash_rent": 114,
       "min_shortfall_matched_le_ami_pct": {
         "30": 80,
         "40": 176,
@@ -4921,7 +4921,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 114
+      "renter_units_unsplit_chas": 0
     },
     {
       "fips": "08095",
@@ -4973,7 +4973,7 @@
         "80": 107,
         "100": 105
       },
-      "renter_units_no_cash_rent": 0,
+      "renter_units_no_cash_rent": 30,
       "min_shortfall_matched_le_ami_pct": {
         "30": 15,
         "40": 15,
@@ -5021,7 +5021,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 30
+      "renter_units_unsplit_chas": 0
     },
     {
       "fips": "08097",
@@ -5073,7 +5073,7 @@
         "80": 145,
         "100": -240
       },
-      "renter_units_no_cash_rent": 70,
+      "renter_units_no_cash_rent": 344,
       "min_shortfall_matched_le_ami_pct": {
         "30": 75,
         "40": 75,
@@ -5121,7 +5121,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 344
+      "renter_units_unsplit_chas": 70
     },
     {
       "fips": "08099",
@@ -5173,7 +5173,7 @@
         "80": 273,
         "100": 156
       },
-      "renter_units_no_cash_rent": 75,
+      "renter_units_no_cash_rent": 104,
       "min_shortfall_matched_le_ami_pct": {
         "30": 0,
         "40": 0,
@@ -5221,7 +5221,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 104
+      "renter_units_unsplit_chas": 75
     },
     {
       "fips": "08101",
@@ -5273,7 +5273,7 @@
         "80": 4250,
         "100": 3912
       },
-      "renter_units_no_cash_rent": 370,
+      "renter_units_no_cash_rent": 1162,
       "min_shortfall_matched_le_ami_pct": {
         "30": 2420,
         "40": 2420,
@@ -5321,7 +5321,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 1162
+      "renter_units_unsplit_chas": 370
     },
     {
       "fips": "08103",
@@ -5373,7 +5373,7 @@
         "80": 220,
         "100": 119
       },
-      "renter_units_no_cash_rent": 0,
+      "renter_units_no_cash_rent": 166,
       "min_shortfall_matched_le_ami_pct": {
         "30": 0,
         "40": 0,
@@ -5421,7 +5421,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 166
+      "renter_units_unsplit_chas": 0
     },
     {
       "fips": "08105",
@@ -5473,7 +5473,7 @@
         "80": 398,
         "100": 339
       },
-      "renter_units_no_cash_rent": 30,
+      "renter_units_no_cash_rent": 198,
       "min_shortfall_matched_le_ami_pct": {
         "30": 0,
         "40": 0,
@@ -5521,7 +5521,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 198
+      "renter_units_unsplit_chas": 30
     },
     {
       "fips": "08107",
@@ -5573,7 +5573,7 @@
         "80": 770,
         "100": 796
       },
-      "renter_units_no_cash_rent": 55,
+      "renter_units_no_cash_rent": 232,
       "min_shortfall_matched_le_ami_pct": {
         "30": 0,
         "40": 0,
@@ -5621,7 +5621,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 232
+      "renter_units_unsplit_chas": 55
     },
     {
       "fips": "08109",
@@ -5673,7 +5673,7 @@
         "80": 115,
         "100": 132
       },
-      "renter_units_no_cash_rent": 15,
+      "renter_units_no_cash_rent": 119,
       "min_shortfall_matched_le_ami_pct": {
         "30": 0,
         "40": 0,
@@ -5721,7 +5721,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 119
+      "renter_units_unsplit_chas": 15
     },
     {
       "fips": "08111",
@@ -5773,7 +5773,7 @@
         "80": 67,
         "100": 60
       },
-      "renter_units_no_cash_rent": 0,
+      "renter_units_no_cash_rent": 10,
       "min_shortfall_matched_le_ami_pct": {
         "30": 1,
         "40": 1,
@@ -5821,7 +5821,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 10
+      "renter_units_unsplit_chas": 0
     },
     {
       "fips": "08113",
@@ -5873,7 +5873,7 @@
         "80": 303,
         "100": 344
       },
-      "renter_units_no_cash_rent": 65,
+      "renter_units_no_cash_rent": 75,
       "min_shortfall_matched_le_ami_pct": {
         "30": 22,
         "40": 22,
@@ -5921,7 +5921,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 75
+      "renter_units_unsplit_chas": 65
     },
     {
       "fips": "08115",
@@ -5973,7 +5973,7 @@
         "80": 6,
         "100": 15
       },
-      "renter_units_no_cash_rent": 20,
+      "renter_units_no_cash_rent": 56,
       "min_shortfall_matched_le_ami_pct": {
         "30": 0,
         "40": 0,
@@ -6021,7 +6021,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 56
+      "renter_units_unsplit_chas": 20
     },
     {
       "fips": "08117",
@@ -6073,7 +6073,7 @@
         "80": 1115,
         "100": 1129
       },
-      "renter_units_no_cash_rent": 130,
+      "renter_units_no_cash_rent": 123,
       "min_shortfall_matched_le_ami_pct": {
         "30": 0,
         "40": 0,
@@ -6121,7 +6121,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 123
+      "renter_units_unsplit_chas": 130
     },
     {
       "fips": "08119",
@@ -6173,7 +6173,7 @@
         "80": -186,
         "100": 112
       },
-      "renter_units_no_cash_rent": 130,
+      "renter_units_no_cash_rent": 198,
       "min_shortfall_matched_le_ami_pct": {
         "30": 0,
         "40": 0,
@@ -6221,7 +6221,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 198
+      "renter_units_unsplit_chas": 130
     },
     {
       "fips": "08121",
@@ -6273,7 +6273,7 @@
         "80": 240,
         "100": 230
       },
-      "renter_units_no_cash_rent": 0,
+      "renter_units_no_cash_rent": 184,
       "min_shortfall_matched_le_ami_pct": {
         "30": 0,
         "40": 0,
@@ -6321,7 +6321,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 184
+      "renter_units_unsplit_chas": 0
     },
     {
       "fips": "08123",
@@ -6373,7 +6373,7 @@
         "80": 6270,
         "100": 6190
       },
-      "renter_units_no_cash_rent": 510,
+      "renter_units_no_cash_rent": 1457,
       "min_shortfall_matched_le_ami_pct": {
         "30": 1700,
         "40": 1700,
@@ -6421,7 +6421,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 1457
+      "renter_units_unsplit_chas": 510
     },
     {
       "fips": "08125",
@@ -6473,7 +6473,7 @@
         "80": 293,
         "100": 162
       },
-      "renter_units_no_cash_rent": 15,
+      "renter_units_no_cash_rent": 115,
       "min_shortfall_matched_le_ami_pct": {
         "30": 0,
         "40": 0,
@@ -6521,7 +6521,7 @@
         "100": "chas_80_plus_acs_80_to_100"
       },
       "demand_source": "chas_renter_by_hamfi",
-      "renter_units_no_cash_rent_acs": 115
+      "renter_units_unsplit_chas": 15
     }
   ],
   "methodology": [

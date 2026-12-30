@@ -24,8 +24,9 @@ CHAS's 31-50 and 51-80 groups by the same place's ACS shape. Tier 100 has no CHA
 group: it is CHAS's 80 plus ACS's own step from 80 to 100, so the 81-100 band
 is ACS on both ends (tier_source says so per record). The ACS counts stay
 as households_le_ami_pct_acs and units_priced_affordable_le_ami_pct_acs
-(and ACS no-cash-rent homes as renter_units_no_cash_rent_acs; the matched
-shortfall now allows for CHAS's homes not split by rent). Gap,
+(renter_units_no_cash_rent stays the ACS no-cash-rent count; the matched
+shortfall now allows for CHAS's homes not split by rent, kept as
+renter_units_unsplit_chas: homes lacking a complete kitchen or plumbing). Gap,
 coverage and matched shortfall are recomputed. Statewide is the sum of the
 64 county records tier by tier (170,494 at or below 30%), not CHAS's own
 state row (170,372).
@@ -151,15 +152,23 @@ def finish(rec, hh, units, sign, not_split=None, method=METHOD):
     rec['gap_units_minus_households_le_ami_pct'] = gap
     if sign == 'units_minus_households':
         rec['coverage_le_ami_pct'] = cov
-    # Occupied rental homes that CHAS does not split by rent (no cash rent,
-    # mostly) house renter households counted at every tier, so they count as
-    # housing someone at every tier, as build_place_ami_gap.py does with ACS's
-    # no-cash-rent homes: the most generous assumption, so it stays a minimum.
-    # CHAS's own count is used so both sides stay on one source.
+    # Occupied rental homes that CHAS does not split by rent (homes lacking a
+    # complete kitchen or plumbing, Table 15C) house renter households counted
+    # at every tier, so they count as housing someone at every tier, as
+    # build_place_ami_gap.py does with ACS's no-cash-rent homes: the most
+    # generous assumption, so it stays a minimum. CHAS's own count is used so
+    # both sides stay on one source. It is kept as renter_units_unsplit_chas,
+    # not under the no-cash-rent name, which keeps the ACS no-cash count: they
+    # are different homes (Codex on #3552).
+    if 'renter_units_no_cash_rent_acs' in rec:
+        rec['renter_units_no_cash_rent'] = rec.pop('renter_units_no_cash_rent_acs')
     if not_split is not None:
-        rec['renter_units_no_cash_rent_acs'] = rec.get('renter_units_no_cash_rent_acs', rec.get('renter_units_no_cash_rent'))
-        rec['renter_units_no_cash_rent'] = int(not_split)
-    rec['min_shortfall_matched_le_ami_pct'] = matched_shortfall_le(hh, units, int(rec.get('renter_units_no_cash_rent') or 0))
+        rec['renter_units_unsplit_chas'] = int(not_split)
+        allowance = int(not_split)
+    else:
+        rec.pop('renter_units_unsplit_chas', None)
+        allowance = int(rec.get('renter_units_no_cash_rent') or 0)
+    rec['min_shortfall_matched_le_ami_pct'] = matched_shortfall_le(hh, units, allowance)
 
 
 NOTE = ('Since 29 Dec 2026, tiers 30 to 80 use HUD CHAS 2019-2023 on both sides: renter households matched to '
