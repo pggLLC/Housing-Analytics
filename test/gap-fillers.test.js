@@ -138,11 +138,8 @@ test('the nonprofit grant says its state-money treatment is an assumption', () =
   assert.ok(r.grant); assert.match(r.text, /assumption/);
 });
 
-// The tap and the award box are tested on the whole page in test/gap-fillers-award.test.js (Codex, 30 Dec 2026).
-test('the full calculator keeps the "Not needed" pill', () => {
-  const src = fs.readFileSync(path.join(root, 'js/deal-calculator.js'), 'utf8');
-  assert.match(src, /skip: 'Not needed'/);
-});
+// The tap, the award box and the state credit the pilot award leaves no need for are tested on the whole page in
+// test/gap-fillers-award.test.js (Codex, 30 Dec 2026).
 
 test('with the pilot marked unavailable, the 9% state credit is 3.L\'s no-pilot amount', () => {
   const by = rules.rules.credit_cap_state_with_9pct.by_year;

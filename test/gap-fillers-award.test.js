@@ -7,7 +7,8 @@
 //   - "CHFA has awarded this state credit" stays unticked, so the state credit is not in the funding gap;
 //   - "Gap if these come through" still counts it, named "entered, not yet awarded", and the box does not offer it again;
 //   - the pilot award enters as a Pending gap funding row, as before;
-//   - ticking "CHFA has awarded" by hand then counts it: the funding gap drops to the if-awarded figure.
+//   - ticking "CHFA has awarded" by hand then counts it: the funding gap drops to the if-awarded figure;
+//   - a state credit the pilot award leaves no need for is not offered, and the tap leaves it out.
 // Uses a neutral invented deal in Pueblo County (08101), never a real project's figures.
 const assert = require('node:assert/strict');
 const { openPage, setField, sleep, close } = require('./helpers/deal-calculator-page.cjs');
@@ -109,6 +110,29 @@ async function pressEnter(p) {
     assert.equal(q.d.getElementById('dc-state-awarded').checked, false);
   });
   close(q);
+
+  // 4. When the pilot award alone covers what is left, the state credit is not offered and the tap leaves it out.
+  const n = await openPage('', null);
+  setField(n, 'dc-county-select', '08101');
+  await sleep(2500);
+  const g0 = n.w.__DealCalc.getResult().fundingGap;
+  // An invented local grant that leaves $1,000,000 of gap, less than the pilot award.
+  n.w.DealCalcAddTranche({ program: 'other', amount: Math.round(g0 - 1000000), mode: 'grant', rate: 0, term: 0, maturity: 0, ioYears: 0,
+    loanType: 'amortizing', cashflowPayPct: 100, priority: 7, fundSource: 'nonfederal' });
+  n.d.getElementById('dc-state-price').dispatchEvent(new n.w.Event('input', { bubbles: true }));
+  await sleep(1500);
+  await check('a state credit the pilot award leaves no need for is not offered, and the tap does not enter it', async () => {
+    const g = n.w.__DealCalc.getGapFillers();
+    const st = g.rows.find(r => r.key === 'state'), pilot = g.rows.find(r => r.fit === 'yes');
+    assert(n.w.__DealCalc.getResult().fundingGap > 0, 'non-vacuous: a gap is left');
+    assert(pilot && pilot.key !== 'state', 'the pilot award still fits: ' + JSON.stringify(pilot));
+    assert.notEqual(st.fit, 'yes', 'state credit not offered: ' + st.fit);
+    assert(/QAP 3\.M\.1/.test(st.text), st.text);
+    await pressEnter(n);
+    assert(!(Number(n.d.getElementById('dc-state-annual').value) > 0), 'no state credit entered');
+    assert.equal(n.d.getElementById('dc-state-awarded').checked, false);
+  });
+  close(n);
 
   console.log(`\n${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);
