@@ -1,10 +1,10 @@
 {
-  "generated_from_commit": "ceda2aac4d",
+  "generated_from_commit": "5209871308",
   "repo": {
     "ref": "origin/main",
     "first_commit": "2026-02-20",
     "last_commit": "2026-12-30",
-    "total_commits": 11464,
+    "total_commits": 11469,
     "partial_month": "2026-12",
     "commits_by_month": [
       {
@@ -59,8 +59,8 @@
       },
       {
         "month": "2026-12",
-        "commits": 1059,
-        "pct_of_peak": 67.8
+        "commits": 1064,
+        "pct_of_peak": 68.1
       }
     ]
   },
@@ -69,7 +69,7 @@
     "html_pages_toplevel": 85,
     "html_pages_total": 580,
     "workflows": 94,
-    "scripts": 457,
+    "scripts": 458,
     "docs": 509,
     "data_files": 2101,
     "geographies": 546,
@@ -78,7 +78,7 @@
     "cdps": 210,
     "place_pages": 484,
     "scheduled_workflows": 78,
-    "test_files": 771,
+    "test_files": 772,
     "absence_test_cases": 303,
     "absence_tests": 120,
     "lihtc_features": 926
@@ -256,7 +256,7 @@
     ]
   },
   "scope": {
-    "hand_written_lines": 496624,
+    "hand_written_lines": 497043,
     "generated_place_page_lines": 291355,
     "top_level_pages": 85,
     "html_nonblank_lines": 45199,
@@ -325,7 +325,7 @@
     }
   },
   "methods": {
-    "extracted_at_commit": "ceda2aac4d",
+    "extracted_at_commit": "5209871308",
     "ranking": {
       "source_file": "scripts/hna/build_ranking_index.py",
       "axis_weights": {
