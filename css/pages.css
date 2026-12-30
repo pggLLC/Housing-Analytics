@@ -1201,7 +1201,11 @@ mark {
 .dc-ami-grid > .dc-mix > summary { padding: 0; min-height: 44px; background: none; justify-content: flex-start; gap: 0 .3rem; flex-wrap: wrap; font-weight: 400; font-size: var(--small); color: var(--link, var(--accent)) !important; border: 0; }
 .dc-ami-grid > .dc-mix[open] { grid-column: 1 / -1; padding-bottom: .35rem; }
 .dc-ami-grid > .dc-mix[open] > summary { background: none; border: 0; }
-.dc-ami-grid .input-prov--illustrative, .dc-ami-grid .input-prov--assumption { display: none !important; }
+.dc-ami-grid .input-prov-field { position: relative; }
+/* The provenance button stays (its definition and source panel open from it), drawn as a small "i" on the field's corner. */
+body.tool-page main .dc-ami-grid .input-prov--illustrative, body.tool-page main .dc-ami-grid .input-prov--assumption { position: absolute !important; top: -8px; left: -8px; width: 22px; height: 22px; min-width: 0; min-height: 0 !important; padding: 0 !important; margin: 0 !important; border: 1px solid var(--border) !important; border-radius: 50% !important; background: var(--card) !important; color: transparent !important; font-size: 0 !important; overflow: visible; display: block !important; z-index: 1; }
+body.tool-page main .dc-ami-grid .input-prov--illustrative::before, body.tool-page main .dc-ami-grid .input-prov--assumption::before { inset: -6px; }
+body.tool-page main .dc-ami-grid .input-prov--illustrative::after, body.tool-page main .dc-ami-grid .input-prov--assumption::after { content: "i"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 700 12px/1 Georgia, serif; font-style: italic; color: var(--muted); }
 .dc-ami-grid > .dc-ami-tier { flex-wrap: nowrap; align-items: center; }
 #dc-rr-assume-help a { display: inline; min-height: 0; padding: 0; }
 @media (max-width: 600px) {
