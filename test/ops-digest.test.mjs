@@ -457,3 +457,13 @@ test('main push and workflow_run cancels are checked for timeouts; short ones sk
   assert.equal(longEnoughToTimeOut(r(25)), true);
   assert.equal(scheduledOutcome({ conclusion: 'cancelled', jobOutcomes: ['stopped'] }), null, 'cancelled early by hand stays neutral');
 });
+
+test('a successful hand-started run clears a scheduled alert', () => {
+  const src = fs.readFileSync(path.join(root, 'scripts/ops/ops-digest.mjs'), 'utf8');
+  const body = src.slice(src.indexOf('const scheduledPairs = [];'));
+  assert.doesNotMatch(body.slice(0, 2500), /runs\?event=schedule/, 'recovery history is not limited to scheduled runs');
+  assert.match(body, /runs: raw\.filter\(\(x\) => JOB_SPLIT_EVENTS\.has\(x\.event\)\)/);
+  const pair = { name: 'Build HNA', runs: lastTwoOutcomes([{ event: 'workflow_dispatch', conclusion: 'success' }, { event: 'schedule', conclusion: 'failure' }, { event: 'schedule', conclusion: 'failure' }]) };
+  assert.deepEqual(evalAlerts({ scheduledPairs: [pair], now: NOW }), []);
+  assert.deepEqual(scheduledHoldKeys([pair]), []);
+});

@@ -850,26 +850,33 @@ async function gatherAlertInputs(gh, { siteUrl, defaultBranch, now, retryDelayMs
     if (m && !candidates.has(Number(m[1]))) candidates.set(Number(m[1]), null);
   }
   const scheduledPairs = [];
+  // Scheduled and hand-started runs both count: a successful manual rerun
+  // after a fix clears the alert (judged on the same job for multi-job
+  // workflows); push and PR runs of the same workflow are left out.
+  const pageOf = async (workflowId, page) => {
+    const raw = (await gh.get(`/actions/workflows/${workflowId}/runs?branch=${defaultBranch}&status=completed&per_page=30&page=${page}`)).workflow_runs || [];
+    return { raw, runs: raw.filter((x) => JOB_SPLIT_EVENTS.has(x.event)) };
+  };
   for (const [workflowId, knownName] of candidates) {
-    const r = await gh.get(`/actions/workflows/${workflowId}/runs?event=schedule&branch=${defaultBranch}&status=completed&per_page=10`);
-    const runs = r.workflow_runs || [];
-    const name = knownName || (runs[0] && runs[0].name) || `workflow ${workflowId}`;
-    const wfPath = runs[0] && runs[0].path;
+    const first = await pageOf(workflowId, 1);
+    const runs = first.runs.slice(0, 10);
+    const name = knownName || (first.raw[0] && first.raw[0].name) || `workflow ${workflowId}`;
+    const wfPath = first.raw[0] && first.raw[0].path;
     if (wfPath && jobCount(wfPath) > 1) {
       // Several jobs, possibly on different crons: each job keeps its own
       // record, so one job's success never clears another job's failures.
-      // Page back (up to 100 runs) until every job that ran has two outcomes:
+      // Page back (up to 10 pages) until every job that ran has two outcomes:
       // a daily job's runs must not push a weekly job's history off the page.
       const withJobs = [];
       let page = 1;
-      let batch = runs;
-      while (batch.length) {
-        for (const run of batch) withJobs.push({ run, jobs: await runJobs(gh, run.id) });
+      let cur = first;
+      for (;;) {
+        for (const run of cur.runs) withJobs.push({ run, jobs: await runJobs(gh, run.id) });
         const counts = [...perJobHistory(wfPath, withJobs).values()].map((l) => l.length);
         if (counts.length && counts.every((n) => n >= 2)) break;
-        if (batch.length < 10 || page >= 10) break;
+        if (cur.raw.length < 30 || page >= 10) break;
         page += 1;
-        batch = (await gh.get(`/actions/workflows/${workflowId}/runs?event=schedule&branch=${defaultBranch}&status=completed&per_page=10&page=${page}`)).workflow_runs || [];
+        cur = await pageOf(workflowId, page);
       }
       for (const [job, list] of perJobHistory(wfPath, withJobs)) {
         scheduledPairs.push({ name: `${name} / ${job}`, workflowId, runs: list.slice(0, 2) });
