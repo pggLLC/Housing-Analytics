@@ -85,7 +85,10 @@ const PAGE_URLS = {
   'state-allocation-map.html': 'colorado-deep-dive.html?classic=1#tab-state-comparison',
   // The decade affordability chart renders only for a place (#2387), so the
   // county slot above cannot see it; this slot keeps it under a floor.
-  'housing-needs-assessment.html#place': 'housing-needs-assessment.html?geoType=place&geoid=0831660&auto=1&classic=1'
+  'housing-needs-assessment.html#place': 'housing-needs-assessment.html?geoType=place&geoid=0831660&auto=1&classic=1',
+  // The two Prop 123 goal charts draw only where DOLA lists a filing (#3550), never statewide, so this slot keeps them
+  // under a floor (Grand Junction files; 5 charts, both goal charts among them).
+  'hna-what-to-do.html#place': 'hna-what-to-do.html?geoType=place&geoid=0831660&auto=1&classic=1'
 };
 
 // Extra slots audited whenever their base page is: a second geography for a
