@@ -1738,9 +1738,12 @@
 
       // \u2500\u2500 AMI Gap Analysis \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
       ['SECTION', 'AMI Gap Analysis'],
-    ].concat(_amiGapRows(d).map(function (r) {
-      return [r.label, r.reason ? r.display + ' \u2014 ' + r.reason : r.display];
-    })).concat([
+    ].concat(_amiGapRows(d).reduce(function (out, r) {
+      out.push([r.label, r.reason ? r.display + ' \u2014 ' + r.reason : r.display]);
+      // COHO's likely range or, where it reaches 0, the margin line (paul 30 Dec 2026), on its own row so the value stays a number.
+      if (r.likely) out.push(['  How sure (' + r.label.replace(/ \(.*$/, '') + ')', r.likely.charAt(0).toUpperCase() + r.likely.slice(1)]);
+      return out;
+    }, [])).concat([
       ['Missing AMI Tiers',                      (gap.missingAmiTiers || []).join(', ')],
       ['AMI Gap Source',                         _amiGapSourceLine(gap)],
       ['AMI Gap Source (code)',                  gap.source || ''],

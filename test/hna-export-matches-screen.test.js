@@ -733,6 +733,10 @@ async function exportAll(c) {
       if (smallS) assert(String(row.n || '').startsWith('HUD\u2019s sample here is small: margin about \u00b1' + mTxt + ' (COHO estimate from HUD CHAS data') && !/Likely/.test(String(row.n)), `HUD ${t}%: the workbook note lacks the margin line: ${row.n}`);
       else if (rangeTxt) assert(String(row.n || '').startsWith('Likely ' + rangeTxt.slice(9, -1).replace('-', '\u2013')) && /COHO estimate from HUD CHAS data/.test(String(row.n)) && !/HUD\u2019s margin/.test(String(row.n)), `HUD ${t}%: the workbook note lacks COHO's likely range: ${row.n}`);
       assert(csvRow && csvRow[1] === Number(want).toLocaleString('en-US'), `HUD ${t}%: CSV ${csvRow ? csvRow[1] : 'no row'}`);
+      // Codex on HA #3588: the CSV carries the same range or margin line, on its own row.
+      const sure = r.csvRows.find((x) => typeof x[0] === 'string' && x[0].startsWith('  How sure (Homes short, ≤' + t + '% AMI'));
+      if (smallS) assert(sure && sure[1].startsWith('HUD\u2019s sample here is small: margin about \u00b1' + mTxt), `HUD ${t}%: CSV lacks the margin line: ${sure && sure[1]}`);
+      else if (rangeTxt) assert(sure && sure[1].startsWith('Likely ' + rangeTxt.slice(9, -1).replace('-', '\u2013')), `HUD ${t}%: CSV lacks the likely range: ${sure && sure[1]}`);
     }
     const first = r.csvRows.findIndex((x) => typeof x[0] === 'string' && x[0].startsWith('Homes short, ≤30% AMI (HUD CHAS'));
     const census = r.csvRows.findIndex((x) => typeof x[0] === 'string' && x[0].startsWith('Homes short, ≤30% AMI (Census)'));

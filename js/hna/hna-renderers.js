@@ -8385,9 +8385,9 @@
     });
     // The 10-year count's place page, beside HUD's price gap (low count check, 30 Dec 2026).
     const ten = document.getElementById('hnaChasShortfallTen');
-    if (ten && (type === 'place' || type === 'cdp' || type === 'county') && geo.geoid) {
-      ten.setAttribute('href', 'places-hub.html#/place/' + encodeURIComponent(geo.geoid) + (type === 'county' ? '/overview' : ''));
-    }
+    // Codex on HA #3588: any other geography (statewide, combined) resets the link, so it never keeps an earlier place's.
+    if (ten) ten.setAttribute('href', (type === 'place' || type === 'cdp' || type === 'county') && geo.geoid
+      ? 'places-hub.html#/place/' + encodeURIComponent(geo.geoid) + (type === 'county' ? '/overview' : '') : 'places-hub.html');
     box.hidden = shown === 0;
   }
 
