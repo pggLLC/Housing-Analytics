@@ -52,6 +52,16 @@ assert(mihtcRange && Number.isFinite(mihtcRange.min_ami_pct) && Number.isFinite(
 
 const MIHTC_LINE = /MIHTC|Middle[- ]Income Housing Tax Credit|middle-income credit/i;
 const RANGE = /(\d{2,3})\s*%?\s*(?:&ndash;|\u2013|-|to)\s*(\d{2,3})\s*%/g;
+// The rent-rows key and the middle-income credit section must name the same credit, by its acronym.
+function checkKeyNamesSection(keyText, sectionText) {
+  const acronym = (text) => { const m = text.match(/\(([A-Z]{3,})\)/); return m ? m[1] : null; };
+  const section = acronym(sectionText);
+  assert(section, 'the middle-income credit section names its credit: ' + sectionText);
+  const key = acronym(keyText);
+  assert(key, 'rows key names no credit: ' + keyText);
+  assert.strictEqual(key, section, 'rows key names ' + key + ' but the credit section is ' + section);
+}
+
 function checkMihtcDisclosure(src, rule) {
   let found = 0;
   src.split('\n').filter((line) => MIHTC_LINE.test(line)).forEach((line) => {
@@ -196,7 +206,15 @@ async function main() {
   // like LIHTC, so naming it here (as this label once did) was wrong.
   assert(/middle-income/.test(document.getElementById('dc-ami-label-110').textContent), '110% AMI row is labelled middle-income');
   // The program is named once, in the key above the rows, so the row labels stay short (paul, 30 Dec 2026).
-  assert(document.getElementById('dc-ami-rows-key').textContent.includes("Colorado's middle-income credit (MIHTC)"), 'middle-income program named in the rows key');
+  // Agreement, not copy (AGENTS.md "Guards: pin the agreement"): the key must name the same credit as the
+  // calculator's own middle-income credit section, which sizes it.
+  const mihtcSection = document.querySelector('#dc-mihtc-wrap summary').textContent;
+  checkKeyNamesSection(document.getElementById('dc-ami-rows-key').textContent, mihtcSection);
+  checkKeyNamesSection('Rows marked middle-income carry the Colorado Middle Income Housing Tax Credit (MIHTC).', mihtcSection);
+  assert.throws(() => checkKeyNamesSection('Middle-income rows carry the transit-oriented credit (TOC).', mihtcSection),
+    /names TOC/, 'a key naming another credit must fail the guard');
+  assert.throws(() => checkKeyNamesSection('Middle-income rows carry a state credit.', mihtcSection),
+    /names no credit/, 'a key naming no credit must fail the guard');
   assert(!/MIHTC\/TOC/.test(document.body.textContent), 'the TOC credit is not a middle-income program');
 
   const rentLimits = buildRentLimits();
