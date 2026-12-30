@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-30T10:56:28.452295Z",
+  "generated": "2026-12-30T11:02:50.610076Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 1034664
+      "bytes": 1035662
     },
     "data/_qa-status.json": {
       "featureCount": 0,
@@ -101,10 +101,20 @@
       "placeholder": false,
       "bytes": 957
     },
-    "data/alerts/alerts_archive.json": {
+    "data/alerts/archive/2026-10.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 3930571
+      "bytes": 836048
+    },
+    "data/alerts/archive/2026-11.json": {
+      "featureCount": 0,
+      "placeholder": false,
+      "bytes": 1622948
+    },
+    "data/alerts/archive/2026-12.json": {
+      "featureCount": 0,
+      "placeholder": false,
+      "bytes": 1523178
     },
     "data/alerts/outlet-decisions.json": {
       "featureCount": 0,
@@ -119,7 +129,7 @@
     "data/alerts/outlet-review.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 46771
+      "bytes": 47992
     },
     "data/alerts/owner-news.json": {
       "featureCount": 0,
@@ -9819,7 +9829,7 @@
     "data/policy/housing-events.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 147416
+      "bytes": 147771
     },
     "data/policy/housing-policy-scorecard.json": {
       "featureCount": 0,
@@ -10034,7 +10044,7 @@
     "data/policy_briefs.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 1067303
+      "bytes": 1059705
     },
     "data/policy_briefs_curated.json": {
       "featureCount": 0,

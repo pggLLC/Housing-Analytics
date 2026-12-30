@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generated_at": "2026-12-30T10:56:23.832Z",
+    "generated_at": "2026-12-30T11:02:46.894Z",
     "root": "data/",
-    "file_count": 2051,
-    "total_size_bytes": 256723594,
+    "file_count": 2053,
+    "total_size_bytes": 256769175,
     "kinds": {
-      "json": 1997,
+      "json": 1999,
       "geojson": 35,
       "csv": 19
     }
@@ -398,10 +398,10 @@
       "primary_array_first_keys": null
     },
     {
-      "path": "alerts/alerts_archive.json",
+      "path": "alerts/archive/2026-10.json",
       "kind": "json",
-      "size_bytes": 3930571,
-      "mtime": "2026-12-29T11:43:04.250Z",
+      "size_bytes": 836048,
+      "mtime": "2026-12-30T11:02:45.277Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -409,7 +409,53 @@
       ],
       "key_count": 2,
       "primary_array_key": "alerts",
-      "primary_array_length": 8005,
+      "primary_array_length": 1749,
+      "primary_array_first_keys": [
+        "title",
+        "date",
+        "source",
+        "source_domain",
+        "url",
+        "topic",
+        "region"
+      ]
+    },
+    {
+      "path": "alerts/archive/2026-11.json",
+      "kind": "json",
+      "size_bytes": 1622948,
+      "mtime": "2026-12-30T11:02:45.284Z",
+      "shape": "object",
+      "keys": [
+        "meta",
+        "alerts"
+      ],
+      "key_count": 2,
+      "primary_array_key": "alerts",
+      "primary_array_length": 3279,
+      "primary_array_first_keys": [
+        "title",
+        "date",
+        "source",
+        "source_domain",
+        "url",
+        "topic",
+        "region"
+      ]
+    },
+    {
+      "path": "alerts/archive/2026-12.json",
+      "kind": "json",
+      "size_bytes": 1523178,
+      "mtime": "2026-12-30T11:02:45.290Z",
+      "shape": "object",
+      "keys": [
+        "meta",
+        "alerts"
+      ],
+      "key_count": 2,
+      "primary_array_key": "alerts",
+      "primary_array_length": 3080,
       "primary_array_first_keys": [
         "title",
         "date",
@@ -424,7 +470,7 @@
       "path": "alerts/outlet-decisions.json",
       "kind": "json",
       "size_bytes": 5909,
-      "mtime": "2026-12-29T11:43:04.250Z",
+      "mtime": "2026-12-30T11:02:45.290Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -466,8 +512,8 @@
     {
       "path": "alerts/outlet-review.json",
       "kind": "json",
-      "size_bytes": 46771,
-      "mtime": "2026-12-29T11:43:04.250Z",
+      "size_bytes": 47992,
+      "mtime": "2026-12-30T11:02:45.290Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -475,7 +521,7 @@
       ],
       "key_count": 2,
       "primary_array_key": "outlets",
-      "primary_array_length": 57,
+      "primary_array_length": 58,
       "primary_array_first_keys": [
         "id",
         "name",
@@ -491,7 +537,7 @@
       "path": "alerts/owner-news.json",
       "kind": "json",
       "size_bytes": 324,
-      "mtime": "2026-12-29T11:43:04.250Z",
+      "mtime": "2026-12-30T11:02:45.290Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -42569,8 +42615,8 @@
     {
       "path": "policy/housing-events.json",
       "kind": "json",
-      "size_bytes": 147416,
-      "mtime": "2026-12-29T11:43:04.251Z",
+      "size_bytes": 147771,
+      "mtime": "2026-12-30T11:02:45.291Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -43606,8 +43652,8 @@
     {
       "path": "policy_briefs.json",
       "kind": "json",
-      "size_bytes": 1067303,
-      "mtime": "2026-12-29T11:43:04.255Z",
+      "size_bytes": 1059705,
+      "mtime": "2026-12-30T11:02:45.294Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -43619,7 +43665,7 @@
       ],
       "key_count": 6,
       "primary_array_key": "stories",
-      "primary_array_length": 793,
+      "primary_array_length": 797,
       "primary_array_first_keys": [
         "title",
         "source",
