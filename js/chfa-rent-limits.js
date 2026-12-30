@@ -203,8 +203,42 @@
       familySize: familySize,
       tableYear: meta.fiscal_year == null ? null : meta.fiscal_year,
       effectiveDate: meta.effective_date || null,
-      sourceUrl: meta.source_url || null
+      sourceUrl: meta.source_url || null,
+      // A 130-160% tier CHFA did not print for this county: worked out by CHFA's method (estimateTier), not published.
+      estimated: !!(hit.row && hit.row.estimated)
     };
+  }
+
+  // Rural resort tiers by CHFA's own method, from the county's 100% AMI row: the income limit for each household
+  // size times the level, and the maximum gross rent at 30% of the income for 1 person (studio) or 1.5 people a
+  // bedroom, over 12, rounded down. It reproduces every 130-160% figure CHFA printed for its 12 rural resort counties
+  // in 2026 (test/rural-resort-classification.test.js). Used where the state's Division of Housing classifies a
+  // county CHFA's table does not (scripts/fetch_chfa_limits.py) and where a user assumes it (assumeRuralResort).
+  var ESTIMATED_TIERS = [130, 140, 150, 160];
+  var EST_PERSONS = { '0br': 1, '1br': 1.5, '2br': 3, '3br': 4.5, '4br': 6 };
+  function estimateTier(county, level) {
+    var base = county && county.regular_tiers && county.regular_tiers['100'] && county.regular_tiers['100'].income_limits;
+    if (!base) return null;
+    var inc = {};
+    Object.keys(base).forEach(function (k) { inc[k] = Math.round(base[k] * level / 100); });
+    var at = function (n) { var lo = Math.floor(n), hi = Math.ceil(n); return lo === hi ? inc[lo + 'p'] : (inc[lo + 'p'] + inc[hi + 'p']) / 2; };
+    var rents = {};
+    Object.keys(EST_PERSONS).forEach(function (br) { rents[br] = Math.floor(at(EST_PERSONS[br]) * 0.30 / 12); });
+    return { tier: level, max_rents: rents, income_limits: inc, estimated: true };
+  }
+  // A copy of the CHFA table with one county treated as rural resort on the user's own assumption: its missing
+  // 130-160% tiers estimated and marked, and rural_resort_basis 'assumed'. The table itself is not changed.
+  function assumeRuralResort(table, fips) {
+    if (!table || !Array.isArray(table.counties) || !fips) return table;
+    var hit = false;
+    var counties = table.counties.map(function (c) {
+      if (c.fips !== fips || c.rural_resort) return c;
+      hit = true;
+      var tiers = Object.assign({}, c.regular_tiers);
+      ESTIMATED_TIERS.forEach(function (t) { if (!tiers[String(t)]) { var e = estimateTier(c, t); if (e) tiers[String(t)] = e; } });
+      return Object.assign({}, c, { rural_resort: true, rural_resort_basis: 'assumed', regular_tiers: tiers });
+    });
+    return hit ? Object.assign({}, table, { counties: counties }) : table;
   }
 
   // CHFA meta.hera_special_note is the authority for the PIS cutoff.
@@ -275,6 +309,10 @@
         { useHera: args.useHera, pisDate: args.pisDate });
       result.grossRent = published.grossRent;
       result.unavailableReason = published.unavailableReason || null;
+      if (published.estimated) {
+        result.estimated = true;
+        result.method = 'Estimated by CHFA\u2019s method (100% AMI limit \u00d7 level); CHFA does not publish this level here';
+      }
       return result;
     }
     if (HOME_REGIMES[regime]) return _homeCeiling(result, args, blocked);
@@ -634,7 +672,10 @@
     dealMixFromSchedule: dealMixFromSchedule,
     // County picker metadata and the existing SubjectProject public constant.
     countyRow: _countyRow,
-    BR_HH_SIZE: BR_HH_SIZE
+    BR_HH_SIZE: BR_HH_SIZE,
+    ESTIMATED_TIERS: ESTIMATED_TIERS,
+    estimateTier: estimateTier,
+    assumeRuralResort: assumeRuralResort
   };
   return api;
 });

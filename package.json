@@ -335,6 +335,7 @@
     "test:deal-calc-share-roundtrip": "node test/deal-calc-share-roundtrip.test.js",
     "test:pma-chfa-qualified-renters": "node test/pma-chfa-qualified-renters.test.js",
     "test:pma-mihtc-qualified-renters": "node test/pma-mihtc-qualified-renters.test.js",
+    "test:rural-resort-classification": "node test/rural-resort-classification.test.js",
     "test:pma-map-integrity": "node test/pma-map-integrity.test.js",
     "test:qap-tod-points": "node test/qap-tod-points.test.js",
     "test:transit-stops-consumers": "node test/transit-stops-consumers.test.js",

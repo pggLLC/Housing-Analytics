@@ -358,7 +358,7 @@
           "sha": "b9e8b6aa3685551e"
         }
       ],
-      "reviewed": "2026-12-29"
+      "reviewed": "2026-12-30"
     },
     {
       "section": "m-need-demand",
@@ -556,6 +556,33 @@
         }
       ],
       "reviewed": "2026-12-29"
+    },
+    {
+      "section": "m-rural-resort",
+      "title": "Rural resort counties and their 130% to 160% AMI limits",
+      "sources": [
+        {
+          "file": "js/chfa-rent-limits.js",
+          "function": "estimateTier",
+          "sha": "3919a7e400d8c679"
+        },
+        {
+          "file": "js/chfa-rent-limits.js",
+          "function": "assumeRuralResort",
+          "sha": "fa7e2c1397a5e0f9"
+        },
+        {
+          "file": "scripts/fetch_chfa_limits.py",
+          "function": "apply_state_classification",
+          "sha": "9456c1d0ff2cf0ab"
+        },
+        {
+          "file": "js/deal-calculator.js",
+          "function": "deriveChfaRentTable",
+          "sha": "21da7395258024ee"
+        }
+      ],
+      "reviewed": "2026-12-30"
     },
     {
       "section": "m-price-pace",

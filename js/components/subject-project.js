@@ -15,7 +15,8 @@
  * LIHTC underwriting. CHFA republishes HUD MTSP with any HERA-Special
  * adjustments and the Prop 123 rural-resort extensions (130-160% AMI for
  * 12 rural-resort counties: Archuleta, Chaffee, Eagle, Grand, Gunnison,
- * La Plata, Ouray, Pitkin, Routt, San Juan, San Miguel, Summit).
+ * La Plata, Ouray, Pitkin, Routt, San Juan, San Miguel, Summit). The state Division of Housing's list adds
+ * Hinsdale and Lake, whose 130-160% tiers the file carries as estimates (data/policy/rural-resort-classification.json).
  *
  * The CHFA table publishes rents DIRECTLY by AMI tier × bedroom (no
  * formula needed) and income limits by 1-8 person household size.

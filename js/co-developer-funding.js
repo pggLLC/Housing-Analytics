@@ -479,7 +479,9 @@
       }).join('');
       if (note) {
         var bits = [];
-        if (c.rural_resort) bits.push(c.county_name + ' County is a rural resort county, so CHFA also publishes the 130% to 160% AMI tiers shown above for Prop 123.');
+        if (c.rural_resort) bits.push(c.rural_resort_basis === 'state'
+          ? c.county_name + ' County is rural resort on the state Division of Housing\'s list but not in CHFA\'s table, so the 130% to 160% AMI tiers shown above are estimates by CHFA\'s method, not figures CHFA publishes.'
+          : c.county_name + ' County is a rural resort county, so CHFA also publishes the 130% to 160% AMI tiers shown above for Prop 123.');
         if (c.hera_special) bits.push('HERA Special limits also exist here, for tax credit projects placed in service on or before December 31, 2008.');
         note.textContent = bits.join(' ');
       }

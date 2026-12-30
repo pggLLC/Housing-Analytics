@@ -212,6 +212,7 @@ test:acs-rent-by-bedrooms
 test:flood-zones-coverage
 test:pma-chfa-qualified-renters
 test:pma-mihtc-qualified-renters
+test:rural-resort-classification
 test:pma-suppressed-acs-not-zero
 test:pma-map-integrity
 test:osm-buildings-not-zoning
