@@ -30,7 +30,9 @@ Added 30 Dec 2026 (paul: "build the owner-list check"). Runs in the weekly
 stale-content sweep, step 5.
 """
 import argparse
+import csv
 import datetime as dt
+import glob
 import io
 import json
 import os
@@ -70,11 +72,39 @@ def norm(name):
 
 # ---- site side -------------------------------------------------------------
 
-def site_values(spec):
+def site_path(spec):
+    """The site file, or the newest match when the name carries a date (a glob)."""
+    hits = sorted(glob.glob(os.path.join(ROOT, spec['file'])))
+    return hits[-1] if hits else None
+
+
+def csv_members(text, copy):
+    """Rows below the header row whose first cell is copy['header'], as 'a | b' over copy['fields']."""
+    lines = list(csv.reader(io.StringIO(text)))
+    try:
+        at = next(i for i, r in enumerate(lines) if r and r[0].strip() == copy['header'])
+    except StopIteration:
+        raise Unreadable('no header row starting %r' % copy['header'])
+    head = [h.strip() for h in lines[at]]
+    try:
+        cols = [head.index(f) for f in copy['fields']]
+    except ValueError as e:
+        raise Unreadable('column missing (%s); headers now %s' % (e, head))
+    return {' | '.join(re.sub(r'\s+', ' ', r[c]).strip() for c in cols)
+            for r in lines[at + 1:] if r and r[0].strip()}
+
+
+def site_values(spec, row=None):
     """The site's set (members/count) or mapping (statuses) for one site file."""
-    path = os.path.join(ROOT, spec['file'])
-    data = load(path)
+    path = site_path(spec)
     ex = spec.get('extract', '')
+    if ex == 'csv_rows':
+        with open(path, encoding='utf-8') as f:
+            try:
+                return csv_members(f.read(), row['owner_copy'])
+            except Unreadable as e:
+                raise ValueError('%s: %s' % (spec['file'], e))
+    data = load(path)
     if ex == 'chfa_rural_resort_counties':
         return {norm(c.get('county_name') or c.get('name')) for c in data['counties'] if c.get('rural_resort')}
     if ex == 'classification_counties':
@@ -105,8 +135,13 @@ def fetch(url, timeout=60):
 
 def arcgis_query(layer, params):
     q = dict(params, f='json')
-    body = fetch(layer.rstrip('/') + '/query?' + urllib.parse.urlencode(q))
-    out = json.loads(body)
+    url = layer.rstrip('/') + '/query?' + urllib.parse.urlencode(q)
+    try:
+        out = json.loads(fetch(url))
+    except ValueError as e:
+        raise Unreadable('%s did not answer with JSON (%s)' % (layer, e))
+    if not isinstance(out, dict):
+        raise Unreadable('%s answered with %s, not an object' % (layer, type(out).__name__))
     if 'error' in out:
         raise Unreadable('%s: %s' % (layer, out['error'].get('message', out['error'])))
     return out
@@ -137,9 +172,14 @@ def xlsx_members(copy):
         import openpyxl  # noqa: PLC0415 - only this kind needs it
     except ImportError:
         raise Unreadable('openpyxl is not installed (pip install openpyxl)')
-    wb = openpyxl.load_workbook(io.BytesIO(fetch(copy['xlsx'], timeout=120)), read_only=True)
-    rows = wb.worksheets[0].iter_rows(values_only=True)
-    head = [str(h).strip() if h is not None else '' for h in next(rows)]
+    try:
+        wb = openpyxl.load_workbook(io.BytesIO(fetch(copy['xlsx'], timeout=120)), read_only=True)
+        rows = wb.worksheets[0].iter_rows(values_only=True)
+        head = [str(h).strip() if h is not None else '' for h in next(rows)]
+    except Unreadable:
+        raise
+    except Exception as e:  # noqa: BLE001 - a bad workbook means "could not read"
+        raise Unreadable('%s is not a readable workbook (%s)' % (copy['xlsx'], e))
     try:
         fcol = head.index(copy['filter']['column'])
         vcol = head.index(copy['field'])
@@ -156,8 +196,11 @@ def snapshot(row, snapdir, today):
     path = os.path.join(snapdir, row['id'] + '.json')
     if not os.path.exists(path):
         return None
-    snap = load(path)
-    read_at = dt.date.fromisoformat(snap['read_at'][:10])
+    try:
+        snap = load(path)
+        read_at = dt.date.fromisoformat(snap['read_at'][:10])
+    except (ValueError, KeyError, TypeError) as e:
+        raise Unreadable('snapshot %s is unreadable (%s)' % (os.path.basename(path), e))
     age = (today - read_at).days
     if age > SNAPSHOT_MAX_DAYS:
         raise Unreadable('snapshot read %s is %d days old (more than %d)' % (snap['read_at'], age, SNAPSHOT_MAX_DAYS))
@@ -187,6 +230,12 @@ def owner_values(row, snapdir, today, offline):
         return arcgis_members(copy), today.isoformat(), ''
     if 'xlsx' in copy:
         return xlsx_members(copy), today.isoformat(), ''
+    if 'csv' in copy:
+        try:
+            text = fetch(copy['csv']).decode('utf-8-sig')
+        except UnicodeDecodeError as e:
+            raise Unreadable('%s is not text (%s)' % (copy['csv'], e))
+        return csv_members(text, copy), today.isoformat(), ''
     raise Unreadable('no reader for this owner copy')
 
 
@@ -248,10 +297,15 @@ def rebuild(row, offline):
     spec = row['rebuild']
     if offline:
         raise Unreadable('offline run')
+    dirty_before = git_dirty()
+    dirty_data = sorted(f for f in dirty_before if f.startswith(('data/', 'scripts/')) and not f.startswith('data/audit/'))
+    if dirty_data:
+        # A builder writes side files too, and would overwrite uncommitted edits in them.
+        raise Unreadable('not run: uncommitted changes in %s; run on a clean checkout of main'
+                         % ', '.join(dirty_data[:5]) + (' and %d more' % (len(dirty_data) - 5) if len(dirty_data) > 5 else ''))
     path = os.path.join(ROOT, spec['file'])
     with open(path, 'rb') as f:
         before = f.read()
-    dirty_before = git_dirty()
     try:
         r = subprocess.run(spec['cmd'], cwd=ROOT, capture_output=True, text=True, timeout=600)
         if r.returncode != 0:
@@ -262,7 +316,7 @@ def rebuild(row, offline):
     finally:
         with open(path, 'wb') as f:
             f.write(before)
-        put_back(dirty_before | {os.path.relpath(path, ROOT)})
+        put_back(dirty_before | {os.path.relpath(path, ROOT)})  # dirty_before has nothing under data/ or scripts/
     ignore = set(spec.get('ignore_keys', []))
     a = strip_keys(json.loads(before), ignore)
     b = strip_keys(json.loads(after), ignore)
@@ -272,6 +326,15 @@ def rebuild(row, offline):
 # ---- one list --------------------------------------------------------------
 
 def check_row(row, snapdir, today, offline):
+    try:
+        return _check_row(row, snapdir, today, offline)
+    except Exception as e:  # noqa: BLE001 - one broken list must not stop the others
+        return {'id': row['id'], 'title': row['title'], 'owner': row['owner'],
+                'owner_page': row.get('owner_page', ''), 'differences': [],
+                'status': 'unconfirmed', 'detail': 'check failed: %s: %s' % (type(e).__name__, e)}
+
+
+def _check_row(row, snapdir, today, offline):
     res = {'id': row['id'], 'title': row['title'], 'owner': row['owner'],
            'owner_page': row.get('owner_page', ''), 'differences': []}
     kind = row['compare']
@@ -293,13 +356,13 @@ def check_row(row, snapdir, today, offline):
         res.update(status='unconfirmed', detail=str(e))
         return res
     for spec in row.get('site', []):
-        if not os.path.exists(os.path.join(ROOT, spec['file'])):
+        if not site_path(spec):
             if spec.get('optional'):
                 continue
             res['differences'].append('%s is missing' % spec['file'])
             continue
-        site = site_values(spec)
-        f = spec['file']
+        site = site_values(spec, row)
+        f = os.path.relpath(site_path(spec), ROOT)
         if kind == 'count':
             if site != owner:
                 res['differences'].append('%s: site %d, owner %d' % (f, site, owner))

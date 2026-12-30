@@ -34,7 +34,14 @@ test('every registry row names an owner, a way to compare, and site files that e
     assert(['cloud', 'browser'].includes(l.owner_copy && l.owner_copy.read_via), l.id + ' read_via');
     if (l.compare === 'manual') assert(l.manual_reason, l.id + ' says why it is manual');
     if (l.compare === 'rebuild') assert(fs.existsSync(path.join(root, l.rebuild.file)), l.rebuild.file);
-    for (const s of l.site || []) if (!s.optional) assert(fs.existsSync(path.join(root, s.file)), l.id + ': ' + s.file);
+    for (const s of l.site || []) {
+      if (s.optional) continue;
+      if (s.file.includes('*')) {
+        const dir = path.join(root, path.dirname(s.file));
+        const re = new RegExp('^' + path.basename(s.file).replace(/[.]/g, '\\.').replace('*', '.*') + '$');
+        assert(fs.readdirSync(dir).some((f) => re.test(f)), l.id + ': nothing matches ' + s.file);
+      } else assert(fs.existsSync(path.join(root, s.file)), l.id + ': ' + s.file);
+    }
   }
 });
 
@@ -68,6 +75,12 @@ test('a stale browser read, a blocked page and an offline cloud read are unconfi
   assert.strictEqual(res['dda-2027'].status, 'unconfirmed');
   assert.strictEqual(res['prop123-jurisdictions'].status, 'unconfirmed');
   assert(!r.results.some((x) => x.status === 'match' && !x.read_at), 'a match always carries the date read');
+});
+
+test('an owner copy that is not what it should be (an HTML page) is unconfirmed, and the run goes on (Codex, HA #3592)', () => {
+  assert.strictEqual(res['opportunity-zones-2027'].status, 'unconfirmed');
+  assert(/unreadable/.test(res['opportunity-zones-2027'].detail), res['opportunity-zones-2027'].detail);
+  assert.strictEqual(r.results.length, reg.lists.length, 'every list is reported');
 });
 
 test('lists with no machine-readable owner copy are reported every week', () => {
