@@ -30,8 +30,8 @@ B1 metric-digest data spine generated from the committed HNA ranking index and p
 | acs-profile-dp04 | 1054 |
 | acs-profile-dp04-grapi | 546 |
 | acs-profile-dp05 | 1092 |
-| ami-gap-county-acs | 582 |
-| ami-gap-place-acs | 4332 |
+| ami-gap-county-chas | 582 |
+| ami-gap-place-chas | 4332 |
 | chfa-2026-r1-awards | 546 |
 | chfa-2026-r2-awards | 546 |
 | chfa-lihtc-and-2026-r1-awards | 2184 |

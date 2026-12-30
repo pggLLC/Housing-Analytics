@@ -570,7 +570,7 @@
   var QUAD = {
     underserved: ['High need, little funding', 'Need above the middle county, tax credit homes below it.'],
     aligned: ['High need, funded', 'Need and tax credit homes both above the middle county.'],
-    'funded-above-need': ['Above-median awards per gap, below-median gap per resident', 'Tax credit homes per 100 homes short above the middle county; homes short at 30% AMI (ACS, price-only) per 1,000 residents below it. Awards span years; the gap is today. It does not show that need is met.'],
+    'funded-above-need': ['Above-median awards per gap, below-median gap per resident', 'Tax credit homes per 100 homes short above the middle county; homes short at 30% AMI per 1,000 residents below it. Awards span years; the gap is today. It does not show that need is met.'],
     'low-need-low-funding': ['Low need, little funding', 'Need and tax credit homes both below the middle county.'],
     'not-computable': ['Not computable', 'Too few renters at 30% AMI to compare.']
   };
@@ -581,6 +581,7 @@
     if (!s.data) return waiting(title, s);
     var fvn = s.data.fvn, ami = s.data.ami, st = ami.statewide, sw = fvn.statewide;
     var bands = ami.bands.filter(function (b) { return b <= 80; });
+    var onChas = st && st.demand_source ? st.demand_source === 'chas_renter_by_hamfi' : ami.meta.demand_source === 'chas_renter_by_hamfi';
     var quadOn = params.get('quad');
     var amiRows = bands.map(function (b) {
       return { band: b + '% AMI', rent: st.affordable_rent_monthly[b], hh: st.households_le_ami_pct[b], units: st.units_priced_affordable_le_ami_pct[b], gap: st.gap_units_minus_households_le_ami_pct[b] };
@@ -601,9 +602,9 @@
     return T.head({
       kind: 'data', crumbs: T.trail('places', title), title: title,
       answer: 'Colorado’s renters against the homes they can afford, and where tax credit and Prop 123 money has gone against need.',
-      meta: '<span class="scope-tag">Scope: Colorado and its counties</span> Renter households and rents from the Census five-year survey; income limits from HUD.',
+      meta: '<span class="scope-tag">Scope: Colorado and its counties</span> ' + (ami.meta.demand_source === 'chas_renter_by_hamfi' ? 'Renter households and rents by income from HUD’s CHAS tables of the Census five-year survey.' : 'Renter households and rents from the Census five-year survey; income limits from HUD.'),
       facts: [
-        { value: num(gap30), label: 'Renter households at 30% AMI without a home priced for them', source: 'ACS ' + ami.meta.acs_year + ' with HUD limits', href: ami.sources[2].url },
+        { value: num(gap30), label: 'Renter households at 30% AMI without a home priced for them', source: ami.meta.demand_source === 'chas_renter_by_hamfi' ? 'HUD CHAS ' + String(ami.meta.chas_vintage || '2019-2023').replace('-', '\u2013') : 'ACS ' + ami.meta.acs_year + ' with HUD limits', href: ami.meta.demand_source === 'chas_renter_by_hamfi' ? 'https://www.huduser.gov/portal/datasets/cp.html' : ami.sources[2].url },
         { value: money(st.ami_4person), label: 'Colorado median income, family of four, ' + ami.meta.hud_income_limits_year, source: 'HUD', href: ami.sources[1].url },
         { value: num(sw.lihtc_units), label: 'Tax credit homes awarded, ' + w.first_year + '–' + w.last_year, source: 'CHFA award reports', href: '#/money?agency=CHFA' }
       ]
@@ -612,15 +613,18 @@
         ' homes priced for them. The shortfall shrinks with income and turns to a surplus near 70% AMI.') +
       '<h2>Renters and the homes priced for them, statewide</h2>' +
       UI.bars('Renter households at or below each income', 'Cumulative: each band includes the ones below it', amiRows.map(function (r) { return [r.band, r.hh]; }), num, 'households') +
-      UI.bars('Homes renting at a price each band can pay', 'Rent at or below 30% of the band’s income', amiRows.map(function (r) { return [r.band + ' (' + money(r.rent) + ' a month)', r.units]; }), num, 'homes') +
+      (onChas
+        // On CHAS the dollar rent is a HUD four-person reference, not the cutoff that counted the homes (Codex on HA #3552).
+        ? UI.bars('Homes priced for each band', 'HUD CHAS rent groups; the dollar figure is a HUD FY' + ami.meta.hud_income_limits_year + ' four-person reference rent, not the cutoff', amiRows.map(function (r) { return [r.band + ' (reference ' + money(r.rent) + ' a month)', r.units]; }), num, 'homes')
+        : UI.bars('Homes renting at a price each band can pay', 'Rent at or below 30% of the band’s income', amiRows.map(function (r) { return [r.band + ' (' + money(r.rent) + ' a month)', r.units]; }), num, 'homes')) +
       UI.table('dd-ami', 'Renters against homes priced for them, by income', [
-        { key: 'band', label: 'Income' }, { key: 'rent', label: 'Rent they can pay', num: true, fmt: money },
+        { key: 'band', label: 'Income' }, { key: 'rent', label: onChas ? 'Reference rent (HUD FY' + ami.meta.hud_income_limits_year + ', 4 people)' : 'Rent they can pay', num: true, fmt: money },
         { key: 'hh', label: 'Renter households', num: true, fmt: num }, { key: 'units', label: 'Homes priced for them', num: true, fmt: num },
         { key: 'gap', label: 'Homes minus households', num: true, fmt: function (v) { return (v > 0 ? '+' : '') + num(v); }, tip: 'Negative means more households than homes' }
       ], amiRows, { noun: 'income bands', placeholder: 'Income' }) +
       '<p class="note">A home priced for a band can be rented by a household above it, so the real shortfall for the lowest incomes is larger than the count alone shows.</p>' +
       '<h2>Funding against need, by county</h2>' +
-      '<p>Counties are split at the middle county on two measures: homes short at 30% AMI per 1,000 residents (' + esc(fvn.meta.quadrant_split.gap_per_1000_residents) + '), and tax credit homes awarded per 100 homes short (' + esc(fvn.meta.quadrant_split.lihtc_units_per_100_gap) + '). Select a group to list its counties.</p>' +
+      '<p>Counties are split at the middle county on two measures: homes short at 30% AMI per 1,000 residents (' + esc(fvn.meta.quadrant_split.gap_per_1000_residents) + '), and tax credit homes awarded per 100 homes short (' + esc(fvn.meta.quadrant_split.lihtc_units_per_100_gap) + '). ' + (fvn.meta.need_source === 'chas_affordable_available' ? 'Homes short is HUD\u2019s affordable-and-available count, which leaves out cheap homes rented by higher earners. ' : '') + 'Select a group to list its counties.</p>' +
       '<div class="agency-cards">' + ['underserved', 'aligned', 'funded-above-need', 'low-need-low-funding'].map(function (k) {
         return '<a class="agency-card' + (quadOn === k ? ' is-on' : '') + '" href="' + esc(q('deep-dive', params, 'quad', quadOn === k ? null : k)) + '"><p class="lever-title">' + esc(QUAD[k][0]) + '</p><p class="metric-value">' + num(sw.quadrants[k]) + ' counties</p><p class="dq-what">' + esc(QUAD[k][1]) + '</p></a>';
       }).join('') + '</div>' +
@@ -630,7 +634,7 @@
         { key: 'gap', label: 'Homes short at 30% AMI', num: true, fmt: num },
         { key: 'per1000', label: 'Short per 1,000 residents', num: true, fmt: function (v) { return v.toFixed(1); } },
         { key: 'units', label: 'Tax credit homes', num: true, fmt: num, tip: 'Awarded ' + w.first_year + '–' + w.last_year },
-        { key: 'per100', label: 'Per 100 short', num: true, fmt: function (v) { return v.toFixed(1); }, tip: 'Tax credit homes per 100 households in the 30% AMI shortfall' },
+        { key: 'per100', label: 'Per 100 short', num: true, fmt: function (v) { return v == null ? '\u2014' : v.toFixed(1); }, tip: 'Tax credit homes per 100 households in the 30% AMI shortfall' },
         { key: 'p123', label: 'Prop 123 dollars', num: true, fmt: money },
         { key: 'quadText', label: 'Group' },
         { key: 'flags', label: 'Market notes', tip: 'high-vacancy: vacancy in the top quarter of counties. building-ahead: permits at least twice projected household growth.' }
@@ -645,7 +649,7 @@
         ['#/opportunity/preservation', 'Preservation inventory', 'Affordable homes whose restrictions end, and when.']
       ].map(function (c) { return '<a class="hub-card research-card" href="' + c[0] + '"><span class="hub-card-title">' + esc(c[1]) + '</span><span class="hub-card-desc">' + esc(c[2]) + '</span></a>'; }).join('') + '</div>' +
       '<p>Concessions, foreclosure, lender volume and market confidence stay on <a href="' + DD_SRC + '">the full Colorado Deep Dive ↗</a>.</p>' +
-      T.source('HUD income limits, Census ACS B25118 and B25063, CHFA and OEDIT award lists', DD_SRC, String(fvn.meta.generatedAt).slice(0, 10)) +
+      T.source((ami.meta.demand_source === 'chas_renter_by_hamfi' ? 'HUD CHAS renters and rental homes by income, ' : '') + 'HUD income limits, Census ACS B25118 and B25063, CHFA and OEDIT award lists', DD_SRC, String(fvn.meta.generatedAt).slice(0, 10)) +
       T.next('Next', [{ href: '#/places/ranking', label: 'HNA ranking →' }, { href: '#/money', label: 'Where the money goes', secondary: true }]);
   }
 

@@ -40,14 +40,21 @@ const INPUTS = {
   permits: 'data/hna/permits.json',
   limits: 'data/chfa-income-rent-limits-2026.json',
   feed: 'data/chfa-lihtc.json',
+  chas: 'data/hna/chas_affordable_available.json',
 };
 const USABLE = new Set(['ok', 'no_total_line', 'accepted_by_review', 'units_withheld']);
 const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
 const clone = (o) => JSON.parse(JSON.stringify(o));
 
-function checks({ out, ledger, documents, ranking, feed, html, js }) {
+function checks({ out, ledger, documents, ranking, feed, chas, html, js }) {
   const fails = [];
   const fail = (m) => fails.push(m);
+
+  // need is HUD's affordable-and-available shortfall at 30% HAMFI, county by county
+  for (const c of out.counties) {
+    const want = num(chas.counties?.[c.fips]?.tiers?.['30']?.homes_short);
+    if (c.need.gap_units_30ami !== want) fail(`${c.name}: need ${c.need.gap_units_30ami} != HUD CHAS homes_short ${want}`);
+  }
 
   // counties: exactly the index's, as 5-digit strings
   const want = ranking.rankings.filter((r) => r.type === 'county').map((r) => r.geoid).sort();
@@ -172,6 +179,7 @@ const real = {
   documents: readJson(INPUTS.documents),
   ranking: readJson(INPUTS.ranking),
   feed: readJson(INPUTS.feed),
+  chas: readJson(INPUTS.chas),
   html: read('colorado-deep-dive.html'),
   js: read('js/funding-vs-need.js'),
 };
@@ -208,6 +216,10 @@ function sabotage(name, mutate, expect) {
   });
 }
 
+sabotage('need read from the price-only count', (c) => {
+  const r = c.out.counties.find((x) => x.need.gap_units_30ami_price_only !== x.need.gap_units_30ami);
+  r.need.gap_units_30ami = r.need.gap_units_30ami_price_only;
+}, /HUD CHAS homes_short/);
 sabotage('a county dropped', (c) => { c.out.counties.pop(); }, /county FIPS differ/);
 sabotage('a FIPS stored as a number', (c) => { c.out.counties[0].fips = Number(c.out.counties[0].fips); }, /5-digit|differ/);
 sabotage('statewide units off by one', (c) => { c.out.statewide.lihtc_units += 1; }, /statewide LIHTC units/);

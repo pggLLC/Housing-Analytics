@@ -1113,6 +1113,41 @@ async function exportAll(c) {
     } finally { el.innerHTML = was; }
   });
 
+  // Codex on #3552: the export's AMI gap picture and its ≤30% narrative name the source the gap file says it is on,
+  // read from the file's meta.demand_source, so an ACS file reads ACS and a CHAS file reads CHAS.
+  await test('the AMI gap picture and narrative name the gap file\'s own source (CHAS or ACS, Codex on #3552)', async () => {
+    const files = ['data/co_ami_gap_by_place.json', 'data/co_ami_gap_by_county.json'];
+    // recSource: the Mesa record's own source (a CHAS file can hold one record fallen back to ACS).
+    const run = async (source, recSource) => {
+      files.forEach((f) => { const j = readJson(f); j.meta.demand_source = source;
+        if (j.counties) j.counties.forEach((r) => { r.demand_source = r.fips === '08077' && recSource ? recSource : source; });
+        FETCH_OVERRIDES[f] = j; });
+      freshRequire('js/hna/hna-export.js');
+      const text = (await exportAll(CASES[0])).pdf.join(' '); // the county lead carries the ≤30% narrative
+      // jsdom draws no canvas: a stub context lets the picture build, so its words can be read.
+      const proto = window.HTMLCanvasElement.prototype, was = [proto.getContext, proto.toDataURL];
+      proto.getContext = () => new Proxy({}, { get: (t, k) => (k === 'measureText' ? () => ({ width: 10 }) : (k in t ? t[k] : () => {})), set: (t, k, v) => { t[k] = v; return true; } });
+      proto.toDataURL = () => 'data:image/png;base64,';
+      let pic;
+      try { pic = window.__HNA_gapPicture('08077'); } finally { [proto.getContext, proto.toDataURL] = was; }
+      assert(pic, 'the gap picture did not build');
+      return { text, pic: [pic.lead, pic.note, pic.source].join(' ') };
+    };
+    try {
+      const chas = await run('chas_renter_by_hamfi');
+      const acs = await run('acs_b25118_four_person_limit');
+      const mixed = await run('chas_renter_by_hamfi', 'acs_b25118_four_person_limit');
+      assert(/HUD CHAS 2019–2023 \(30–80% AMI\)/.test(chas.pic) && /rented or vacant for rent/.test(chas.pic), 'a CHAS file: the picture does not name CHAS: ' + chas.pic);
+      assert(/each household at its own size’s limit/.test(chas.text), 'a CHAS file: the ≤30% narrative does not name CHAS');
+      assert(!/CHAS/.test(acs.pic) && !/each household at its own size’s limit/.test(acs.text), 'an ACS file still names CHAS as the gap source: ' + acs.pic);
+      assert(!/CHAS/.test(mixed.pic) && !/each household at its own size’s limit/.test(mixed.text), 'a CHAS file whose Mesa record fell back to ACS still names CHAS for Mesa: ' + mixed.pic);
+      assert(/Census ACS/.test(acs.pic) && /Census ACS 2020–2024; HUD FY2026 income limits/.test(acs.text), 'an ACS file: the picture or narrative does not name ACS');
+    } finally {
+      files.forEach((f) => { delete FETCH_OVERRIDES[f]; });
+      freshRequire('js/hna/hna-export.js');
+    }
+  });
+
   await test('a 0 AMI gap is exercised: Mesa\'s 60% AMI gap is 0 in the data', async () => {
     assert.strictEqual(rankOf('08077').metrics.ami_gap_60pct, 0, 'fixture changed: pick another zero-gap jurisdiction');
   });
