@@ -4,6 +4,8 @@ On 27 Dec 2026 data/alerts/alerts_archive.json reached 5.03 MiB at 90 days and
 the guard (scripts/check-data-file-sizes.mjs) turned main red. The writer now
 drops a feed summary only when it repeats the headline and writes one compact
 alert per line. It never drops an alert for size; past ALERTS_WARN_BYTES it warns.
+Since 30 Dec 2026 the archive is one file per month (tests/test_alerts_archive_months.py),
+and the warning mark applies to each month file.
 """
 
 import importlib.util
@@ -58,9 +60,14 @@ def test_no_alert_is_dropped_for_size():
 
 
 def test_committed_archive_rewrites_under_the_warning_mark():
-    archive = ROOT / 'data' / 'alerts' / 'alerts_archive.json'
-    data = json.loads(archive.read_text(encoding='utf-8'))
-    body, warning = fga.archive_body(data['meta'], data['alerts'])
-    assert len(json.loads(body)['alerts']) == len(data['alerts'])
-    assert not warning, warning
+    """Every month of the committed archive, in either layout, rewrites under the mark."""
+    alerts = fga.load_archive()
+    assert alerts, 'no committed news archive found'
+    months = {}
+    for alert in alerts:
+        months.setdefault(fga.alerts_archive.month_of(alert), []).append(dict(alert))
+    for month, group in months.items():
+        body, warning = fga.archive_body({'month': month, 'alert_count': len(group)}, group)
+        assert len(json.loads(body)['alerts']) == len(group)
+        assert not warning, warning
     assert fga.WARN_BYTES < 5 * 1024 * 1024, 'the warning must come before the 5 MiB size guard fails'

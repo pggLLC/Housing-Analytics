@@ -10,8 +10,9 @@ name: Daily Housing News Update
 #
 # What this workflow still does:
 #   1. Populates scripts/alert_feeds.txt with the canonical RSS URL list.
-#   2. Runs scripts/fetch_google_alerts.py to refresh
-#      data/alerts/alerts_archive.json.
+#   2. Runs scripts/fetch_google_alerts.py to refresh the news archive,
+#      one file per month in data/alerts/archive/ (until 30 Dec 2026 one
+#      file, data/alerts/alerts_archive.json, which the first run removes).
 #   3. Runs scripts/generate_policy_briefs.py to refresh
 #      data/policy_briefs.json — the file that powers the
 #      policy-briefs.html page on the public site.
@@ -248,7 +249,12 @@ jobs:
           # workflow still ships a private brief. It doesn't.
           node scripts/validate-schemas.js
           git add scripts/alert_feeds.txt
-          git add data/alerts/alerts_archive.json
+          # The news archive is one file per month. -A stages a month that rolled
+          # off (past 90 days) as removed, and the old single file's removal.
+          git add -A -- data/alerts/archive
+          if git ls-files --error-unmatch data/alerts/alerts_archive.json >/dev/null 2>&1; then
+            git add -A -- data/alerts/alerts_archive.json
+          fi
           git add data/policy_briefs.json
           git add data/policy/housing-events.json
           git add data/alerts/owner-news.json

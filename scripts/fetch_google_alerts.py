@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """
-fetch_google_alerts.py — Fetch housing news from RSS feeds and archive to alerts_archive.json.
+fetch_google_alerts.py — Fetch housing news from RSS feeds into the news archive.
 
 Reads RSS feed URLs (one per line) from ALERT_FEEDS_FILE or the ALERT_FEEDS environment
-variable (comma-separated), fetches each feed, and appends new items to
-data/alerts/alerts_archive.json.
+variable (comma-separated), fetches each feed, and adds new items to the archive:
+one file per month at data/alerts/archive/YYYY-MM.json (scripts/news/alerts_archive.py).
+The first run after the split (30 Dec 2026) also moves the old single file,
+data/alerts/alerts_archive.json, into month files and removes it.
 
 Usage:
     python3 scripts/fetch_google_alerts.py
@@ -14,7 +16,7 @@ Environment variables:
     ALERT_FEEDS_FILE  — path to newline-delimited file of RSS feed URLs
                         (default: scripts/alert_feeds.txt)
     ALERTS_MAX_AGE_DAYS — maximum age of alerts to keep in archive (default: 90)
-    ALERTS_WARN_BYTES — archive size that prints a workflow warning (default: 4.5 MiB;
+    ALERTS_WARN_BYTES — month file size that prints a workflow warning (default: 4.5 MiB;
                         nothing is dropped, the 5 MiB data size guard is the limit)
     ALERTS_FEED_SPACING — seconds to wait between two feeds on the same host (default: 2)
 
@@ -22,9 +24,10 @@ Exit status:
     1 when every Google News search failed (the archive is left as it was), so the
     run shows as failed and the backup schedule in weekly_housing_brief.yml tries
     again the same day instead of treating the news as refreshed.
+    1 when an archive file cannot be read (nothing is written, so no month is lost).
 
 Output:
-    data/alerts/alerts_archive.json
+    data/alerts/archive/YYYY-MM.json (and undated.json for alerts with no date)
 """
 
 import email.utils
@@ -42,7 +45,11 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-OUT_FILE = REPO_ROOT / 'data' / 'alerts' / 'alerts_archive.json'
+sys.path.insert(0, str(REPO_ROOT / 'scripts' / 'news'))
+import alerts_archive  # noqa: E402  (scripts/news/alerts_archive.py)
+
+ARCHIVE_DIR = alerts_archive.ARCHIVE_DIR   # one file per month
+LEGACY_FILE = alerts_archive.LEGACY_FILE   # the single file used until 30 Dec 2026
 DEFAULT_FEEDS_FILE = Path(__file__).parent / 'alert_feeds.txt'
 TIMEOUT = 20
 # On 28 Dec 2026 news.google.com answered all 32 searches of the 11:53 UTC run with
@@ -64,9 +71,10 @@ _retry_spent = 0.0
 _started: float | None = None
 MAX_AGE_DAYS = int(os.environ.get('ALERTS_MAX_AGE_DAYS', '90'))
 # The data size guard (scripts/check-data-file-sizes.mjs) fails CI on any data file over
-# 5 MiB, and on 27 Dec 2026 this archive reached 5.03 MiB at 90 days. The writer below
-# keeps every alert and sheds only repeated text. Nothing is ever dropped for size
-# (AGENTS.md "Nothing is lost"): past this mark the run warns, well before the guard fails.
+# 5 MiB, and on 27 Dec 2026 the single archive file reached 5.03 MiB at 90 days. The
+# writer below keeps every alert, sheds only repeated text, and since 30 Dec 2026 writes
+# one file per month (November 2026: 1.55 MiB). Nothing is ever dropped for size
+# (AGENTS.md "Nothing is lost"): past this mark a month file warns, well before the guard.
 WARN_BYTES = int(os.environ.get('ALERTS_WARN_BYTES', str(int(4.5 * 1024 * 1024))))
 
 # Default topic keyword map — used to auto-tag items
@@ -291,14 +299,16 @@ def archive_body(meta: dict, alerts: list[dict], warn_bytes: int | None = None) 
         if summary_repeats_title(a):
             a.pop('summary', None)
     body = serialize_archive(meta, alerts)
-    json.loads(body)  # load_archive() reads a broken file as empty, so never write one
+    json.loads(body)  # never write a file the next run cannot read
     limit = WARN_BYTES if warn_bytes is None else warn_bytes
     size = len(body.encode('utf-8'))
     warning = ''
     if size > limit:
-        warning = (f'::warning::alerts archive is {size} bytes, over {limit}: every alert is kept, '
-                   f'but the 5 MiB data size guard will fail soon; split the archive or shorten '
-                   f'ALERTS_MAX_AGE_DAYS with paul\'s OK')
+        month = meta.get('month')
+        name = f'alerts archive {month}' if month else 'alerts archive'
+        warning = (f'::warning::{name} is {size} bytes, over {limit}: every alert is kept, '
+                   f'but the 5 MiB data size guard will fail soon; split the month files '
+                   f'further or shorten ALERTS_MAX_AGE_DAYS with paul\'s OK')
     return body, warning
 
 
@@ -307,14 +317,52 @@ def is_google_news(url: str) -> bool:
 
 
 def load_archive() -> list[dict]:
-    if OUT_FILE.exists():
-        try:
-            with open(OUT_FILE, encoding='utf-8') as f:
-                data = json.load(f)
-            return data.get('alerts', [])
-        except Exception:
-            pass
-    return []
+    """Every archived alert: the month files, plus the old single file while it exists.
+
+    Raises alerts_archive.ArchiveUnreadable for a broken file. Until 30 Dec 2026 a
+    broken archive was read as empty, which the next write would have made permanent.
+    """
+    return alerts_archive.load(ARCHIVE_DIR, LEGACY_FILE)
+
+
+def write_archive(meta: dict, alerts: list[dict]) -> list[str]:
+    """Write the archive as one file per month and remove the files it replaces.
+
+    `alerts` is the whole archive, newest first. Every month file is built and
+    checked before any is written. A month file left with no alerts (all past
+    MAX_AGE_DAYS) is removed, and so is the old single file, whose alerts are all in
+    `alerts`. Returns the workflow warnings for month files past WARN_BYTES.
+    """
+    months: dict[str, list[dict]] = {}
+    for alert in alerts:
+        months.setdefault(alerts_archive.month_of(alert), []).append(alert)
+    bodies: dict[str, str] = {}
+    warnings: list[str] = []
+    for month, group in months.items():
+        month_meta = {
+            'generated': meta.get('generated'),
+            'month': month,
+            'alert_count': len(group),
+            'archive_alert_count': len(alerts),
+            'feed_count': meta.get('feed_count'),
+            'max_age_days': meta.get('max_age_days'),
+        }
+        bodies[month], warning = archive_body(month_meta, group)
+        if warning:
+            warnings.append(warning)
+
+    ARCHIVE_DIR.mkdir(parents=True, exist_ok=True)
+    for month, body in bodies.items():
+        path = ARCHIVE_DIR / f'{month}.json'
+        tmp = path.with_name(path.name + '.tmp')
+        tmp.write_text(body, encoding='utf-8')
+        os.replace(tmp, path)
+    for path in alerts_archive.month_files(ARCHIVE_DIR):
+        if path.stem not in bodies:
+            path.unlink()
+    if LEGACY_FILE.exists():
+        LEGACY_FILE.unlink()
+    return warnings
 
 
 def main() -> int:
@@ -331,8 +379,13 @@ def main() -> int:
         print('ℹ No feeds configured. Create scripts/alert_feeds.txt or set ALERT_FEEDS env var.', file=sys.stderr)
         feeds = []
 
-    print(f'Fetching {len(feeds)} RSS feed(s)…')
-    existing = load_archive()
+    try:
+        existing = load_archive()
+    except alerts_archive.ArchiveUnreadable as exc:
+        print(f'::error::The news archive could not be read ({exc}); nothing was fetched or '
+              f'written, so no month of stories is lost. Fix or restore that file.', file=sys.stderr)
+        return 1
+    print(f'Fetching {len(feeds)} RSS feed(s)… ({len(existing)} alerts archived)')
     existing_urls = {a.get('url') for a in existing if a.get('url')}
 
     new_items = []
@@ -382,15 +435,11 @@ def main() -> int:
         'alert_count': len(all_alerts),
         'max_age_days': MAX_AGE_DAYS,
     }
-    body, warning = archive_body(meta, all_alerts)
-    if warning:
+    for warning in write_archive(meta, all_alerts):
         print(warning, file=sys.stderr)
 
-    OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
-    with open(OUT_FILE, 'w', encoding='utf-8') as f:
-        f.write(body)
-
-    print(f'✓ Archive has {len(all_alerts)} alerts → {OUT_FILE}')
+    files = alerts_archive.month_files(ARCHIVE_DIR)
+    print(f'✓ Archive has {len(all_alerts)} alerts in {len(files)} month file(s) → {ARCHIVE_DIR}')
     return 0
 
 
