@@ -9,6 +9,7 @@
   var Pl = global.LabPlaces;
   var esc = Shell.esc, num = Pl.num, money = Pl.money;
   var VENDOR = global.LAB_VENDOR;
+  var ownerCostsWait = false;   // one re-render once the county owner-cost file arrives (buyIncome)
 
   // Chapter names as the live site's HNA uses them.
   var TABS = [
@@ -2075,7 +2076,7 @@
     // inputs: the place's CHAS (the town's estimate or the county's), its AMI gap row, and its home value.
     // The live chapter's developer decision chain, as far as it goes on that page: the price context (shown above) and
     // demand by price band, from the same screen (js/hna/hna-ownership-need.js priceBandDemandScreen). The per-home
-    // subsidy gap and resale steps are worked in the Deal Calculator and the for-sale page.
+    // subsidy gap and resale steps are worked in the Deal calculator and the for-sale page.
     function takeFurther(r, src) {
       var rows = (r.priceBandScreen && r.priceBandScreen.rows) || [];
       var NAME = { lte80: '80% AMI or less', '81to100': '81–100% AMI', '101to120': '101–120% AMI' };
@@ -2093,7 +2094,7 @@
         : '<p class="note">No price bands here: there is no four-person AMI to set them.</p>';
       return '<h3>If you are taking this further</h3>' +
         '<p>Renter households who could afford to buy in each price band, against owner homes valued in that band. A buyer pool to test, not buyers ready to purchase.</p>' + table +
-        '<p>Next, for a for-sale project: the per-home subsidy gap is worked in the <a href="' + Pl.LIVE + 'deal-calculator.html?geoid=' + esc(geoid) + '" target="_blank" rel="noopener">Deal Calculator’s for-sale mode ↗</a>, and how deed-restricted resale formulas play out is on <a href="#/for-sale?g=' + esc(geoid) + '">For-sale and ownership</a>.</p>';
+        '<p>Next, for a for-sale project: the per-home subsidy gap is worked in the <a href="' + Pl.LIVE + 'for-sale-calculator.html?geoid=' + esc(geoid) + '" target="_blank" rel="noopener">For-sale deal calculator ↗</a>, and how deed-restricted resale formulas play out is on <a href="#/for-sale?g=' + esc(geoid) + '">For-sale and ownership</a>.</p>';
     }
     function ownershipNeed() {
       var O = global.HNAOwnershipNeed, U = global.HNAUtils;
@@ -2957,10 +2958,17 @@
     // Income needed to buy the typical home with the public site's ownership engine, against the median household income.
     // Yearly income to buy a home at this price: 30-year fixed at the dated rate, 10% down, with the payment,
     // property tax, insurance and mortgage insurance held to 30% of income (the live HNA's assumptions).
+    // Property tax and insurance are the county's measured rates (data/hna/county-owner-costs.json, HA #3551),
+    // passed as countyFips so the engine picks them; before that file loads it uses the state row.
     function buyIncome(price) {
       var OF = global.OwnershipFinance;
       if (!OF || !OF.incomeRequiredForPrice || price == null) return null;
-      var r = OF.incomeRequiredForPrice(price, { rateAnnual: OF.MORTGAGE_RATE.rateAnnual, termYears: 30, downPaymentRate: 0.10, propertyTaxRate: 0.0065, insuranceRate: 0.0035, pmiRate: 0.005, frontEndRatio: 0.30, pmiLtvGate: true });
+      var cf = isCounty ? geoid : fips;
+      if (OF.ownerCostsFor && OF.ownerCostsReady && !OF.ownerCostsFor(cf) && !ownerCostsWait) {
+        ownerCostsWait = true;
+        OF.ownerCostsReady.then(function (doc) { if (doc) Shell.render(); });
+      }
+      var r = OF.incomeRequiredForPrice(price, { rateAnnual: OF.MORTGAGE_RATE.rateAnnual, termYears: 30, downPaymentRate: 0.10, pmiRate: 0.005, frontEndRatio: 0.30, pmiLtvGate: true, countyFips: cf });
       return r ? r.annualIncome : null;
     }
     // "Income needed to buy" is calculated, not measured: it is the ownership engine run on the typical home value.
@@ -3359,8 +3367,8 @@
           if (!(hs.short > 0)) return 'HUD counts no shortfall of rental homes renters can get up to ' + hs.band + '% AMI.' + cbLine;
           return 'Closing the gap takes homes that renters at or below ' + hs.band + '% AMI can get and higher earners cannot take: rentals with rents and incomes held to that level. ' +
             (+hs.band <= 30 ? 'At 30% AMI rents that needs deep subsidy, such as project-based vouchers on top of tax credits.'
-              : +hs.band <= 50 ? 'Tax credit rentals with some homes held at 30 to 50% AMI can reach them, if a site and the funding work; test one in the Deal Calculator.'
-              : 'Tax credit rentals at 60% AMI and below can reach them, if a site and the funding work; test one in the Deal Calculator.') + cbLine;
+              : +hs.band <= 50 ? 'Tax credit rentals with some homes held at 30 to 50% AMI can reach them, if a site and the funding work; test one in the deal calculator.'
+              : 'Tax credit rentals at 60% AMI and below can reach them, if a site and the funding work; test one in the deal calculator.') + cbLine;
         }
         // Lead with where the gap is widest and what kind of homes meet it. The need rank stays in the scorecard.
         var bs = place && place.bands ? place.bands.filter(function (x) { return x.shortfall != null; }) : [];
@@ -3380,7 +3388,7 @@
         var wide = short.reduce(function (a, x) { return x.shortfall > a.shortfall ? x : a; }), top = (own.length ? own : short)[(own.length ? own : short).length - 1], b30 = bs[0];
         var reach = top === bs[bs.length - 1] ? 'at every income up to ' + top.band + '% AMI' : 'up to ' + top.band + '% AMI';
         var fit = +wide.band <= 30 ? ' Closing it takes homes at 30% AMI rents, which need deep subsidy such as project-based vouchers on top of tax credits.'
-          : +wide.band <= 60 ? ' Tax credit rentals with rents set at or below ' + wide.band + '% AMI could help close it, if a site and the funding work; test one in the Deal Calculator.'
+          : +wide.band <= 60 ? ' Tax credit rentals with rents set at or below ' + wide.band + '% AMI could help close it, if a site and the funding work; test one in the deal calculator.'
           : ' That is above the usual 60% AMI tax credit limit, where workforce rentals and ownership fit.';
         return name + ' is short of homes renters can afford ' + reach + '. The gap is widest at or below ' + wide.band + '% AMI: ' + num(wide.households) + (wide.households === 1 ? ' renter household and ' : ' renter households and ') + num(wide.homes) +
           (wide.homes === 1 ? ' home at ' : ' homes at ') + money(wide.rent) + ' a month or less, ' + num(wide.shortfall) + ' short.' + fit +

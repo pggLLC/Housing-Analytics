@@ -17,19 +17,17 @@
     "last_verified": "2026-10-20",
     "verified_against": "data/market/novogradac-equity-pricing.json pricing.national_avg (Novogradac Q2 2026, captured 2026-10-08): $0.82 for 9% and $0.83 for 4%, equal to these fallbacks"
   },
-  "hardCostPerUnit": {
-    "family": 275000,
-    "seniors": 260000,
-    "mixedUse": 310000,
-    "supportive": 295000,
-    "source": "COHO screening assumption set in March 2026. The earlier label cited a Colorado construction cost survey for Q4 2025, but no such survey is on file, so these are not sourced figures; replace them with a local cost estimate.",
-    "cost_trend_note": "Since Q4 2025 the PPI for net inputs to multifamily construction (FRED WPUIP231120, data/fred-data.json) rose about 7.6% (155.7 average for Oct-Dec 2025 to 167.5 in August 2026), and Colorado construction hourly earnings rose 4.5% year over year (data/market/co-construction-labor-cost.json). These figures have not been escalated."
-  },
+
   "softCostPct": 0.22,
   "devFeePct": 0.15,
   "permRateSpreadOverTreasury": {
-    "spreadPct": 1.65,
-    "note": "a COHO screening assumption (percentage points over the 10-year Treasury) carried over from the retired Freddie Mac outlook snapshot; no published source is cited for it, so change it to your lender's quote.",
+    "spreadPct": 2.18,
+    "note": "2.18 points, the midpoint of this range: Agency forward loans priced 2.03 to 2.33 over the 10-year Treasury (Citi Community Capital rate sheet, 16 Dec 2026). Use your lender's quote.",
+    "range": [2.03, 2.33],
+    "source": "Citi Community Capital External Rate Sheet, 16 December 2026: 9% LIHTC Forward Funding Loan, lender Agency, spread 2.03% to 2.33% over the 10-year Treasury (4.89% that day), all-in 7.06% to 7.36% (the sheet's footnote dates the agency spread 3 Sep 2026). The same sheet's Immediate Funding Loan, which funds at closing, prices 1.54 to 1.79; a new building's permanent loan is committed forward and funds after construction. https://www.citibank.com/icg/sa/citicommunitycapital/assets/docs/rates/2026/ExternalRateSheet20261216.pdf",
+    "source_url": "https://www.citibank.com/icg/sa/citicommunitycapital/assets/docs/rates/2026/ExternalRateSheet20261216.pdf",
+    "as_of": "2026-12-16",
+    "replaced": "1.65 until 29 Dec 2026: a COHO screening figure carried over from the retired Freddie Mac outlook snapshot, with no published source (paul approved 2.18 on 29 Dec 2026).",
     "usedBy": "js/deal-calculator.js sets the perm rate to the latest FRED DGS10 plus this spread. It replaced a fixed permanentDebtRate of 6.5% that nothing read."
   },
   "permanentDebtAmortYears": 35,

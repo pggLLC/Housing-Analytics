@@ -61,6 +61,88 @@
       "methods_text_approved": true,
       "rechecks": [],
       "methods_text_approved_on": "2026-12-28 (paul card, 'Approve as written')"
+    },
+    {
+      "id": "prop123-baseline-six-percent",
+      "what": "Estimating a jurisdiction's Prop 123 baseline as 6% of all homes (ACS DP04_0001E) and its 2024-2026 goal as 9% of that.",
+      "status": "retired",
+      "retired": "2026-12-29",
+      "pr": "HA PR for the Prop 123 goal HA #3550; lab #726, then its port",
+      "why": "Drift review 27 Dec 2026 and its QA: against DOLA's filings the estimate ran low in all four places tested (homes the goal adds: Durango 52 vs 184, Grand Junction 169 vs 374, Bayfield 12 vs 14, Denver 1,942 vs 4,631 filed and 3,405 verified); implied baselines are 7% to 21% of all homes.",
+      "analysis": "Why-doc for the drift choices, 29 Dec 2026 (project records), reproduced by the QA of 29 Dec 2026; data/policy/prop123_jurisdictions.json (DOLA commitment filings, 217 jurisdictions).",
+      "replaced_by": "DOLA's own figure for the jurisdiction: compliance_verified.required_units_met, else proposed_units, with next_cycle.unit_goal for 2027-2029. No goal is shown where DOLA has no filing.",
+      "might_return_if": "Never as the shown goal; an estimate could return only for places with no filing, and only if a test against DOLA's filed baselines put a share-of-homes estimate within a stated error.",
+      "rerun": "Compare the share-of-homes estimate with each filer's proposed_units and required_units_met on the next DOLA filing list.",
+      "recheck_on": [
+        "next DOLA commitment filing list"
+      ],
+      "next_recheck": "2027-12-29",
+      "methods_anchor": "#m-retired-prop123-proxy-2026-12",
+      "methods_text_approved": true,
+      "rechecks": [],
+      "methods_text_approved_on": "2026-12-29 (paul card, 'Approve as written')"
+    },
+    {
+      "id": "ownership-flat-property-tax",
+      "what": "A flat 0.65% property tax rate of home value for every Colorado county in the ownership affordability engine (js/hna/ownership-finance.js, hna-utils, hna-ownership-need, the model registry, the digest builder).",
+      "why": "Drift review 27 Dec 2026: against ACS 2020-2024 median real estate taxes paid over median value (B25103/B25077), 0.65% was above all 64 counties; state 0.482%, middle county 0.386%.",
+      "analysis": "data/hna/county-owner-costs.json from data/hna/source/owner-costs/acs_b25103_b25077_county.csv; why-doc for the drift choices, 29 Dec 2026, reproduced by its QA.",
+      "replaced_by": "The county's measured rate (countyFips), else the state's 0.482%.",
+      "might_return_if": "Never as a flat rate; a recheck on ACS 2021-2025 compares the measured rates again.",
+      "recheck_on": [
+        "ACS 2021-2025 5-year (21 Jan 2027)"
+      ],
+      "methods_anchor": "#m-retired-flat-tax-2026-12",
+      "status": "retired",
+      "retired": "2026-12-29",
+      "pr": "HA #3551; member Methods coho-backend #329; lab callers after re-pin",
+      "rerun": "python3 scripts/hna/build_owner_costs.py on new sources; compare the flat rate with each county's measured rate (test/owner-costs.test.js).",
+      "next_recheck": "2027-12-29",
+      "methods_text_approved": true,
+      "rechecks": [],
+      "methods_text_approved_on": "2026-12-29"
+    },
+    {
+      "id": "ownership-flat-insurance",
+      "what": "Homeowners insurance at a flat 0.35% of home value (0.85% in the first_time_buyer, conventional_dti, fha_insured and usda_rd models).",
+      "why": "Drift review 27 Dec 2026: Treasury FIO 2022 premiums per policy, owner-weighted, carried to Nov 2026 by BLS PPI PCU5241265241262 (+33.2%), give about $3,680 a year on the state median home ($539,400), against $1,888 at 0.35%.",
+      "analysis": "data/hna/county-owner-costs.json from data/hna/source/owner-costs/ (FIO ZIP premiums, ACS B25003 by ZCTA, Census ZCTA-county file, FRED PPI); why-doc for the drift choices, 29 Dec 2026, reproduced by its QA.",
+      "replaced_by": "The county's FIO premium carried forward by the PPI, over its ACS median value (countyFips), else the state's 0.683%.",
+      "might_return_if": "Never as a flat rate; a new FIO release or a year of PPI moves the measured rates.",
+      "recheck_on": [
+        "new Treasury FIO homeowners data",
+        "ACS 2021-2025 5-year"
+      ],
+      "methods_anchor": "#m-retired-flat-insurance-2026-12",
+      "status": "retired",
+      "retired": "2026-12-29",
+      "pr": "HA #3551; member Methods coho-backend #329; lab callers after re-pin",
+      "rerun": "python3 scripts/hna/build_owner_costs.py on new sources; compare the flat rate with each county's measured rate (test/owner-costs.test.js).",
+      "next_recheck": "2027-12-29",
+      "methods_text_approved": true,
+      "rechecks": [],
+      "methods_text_approved_on": "2026-12-29"
+    },
+    {
+      "id": "concept-screen-hard-cost",
+      "what": "The concept screen's cost a home (js/lihtc-deal-predictor.js): a $275,000 hard cost (seniors $260,000, mixed-use $310,000, supportive $295,000; data/policy/lihtc-assumptions.json hardCostPerUnit, a March 2026 screening figure) plus 22% soft cost and the developer fee, times a county factor (0.75 plains to 1.35 Pitkin, _HARD_COST_MULTIPLIERS_BY_FIPS).",
+      "why": "No published source for the cost or the county factors (drift review 27 Dec 2026). On the 32 applications js/deal-start-cost.js reads (2025-26), the rule ran about 23% low (median miss 23.4%, lean -23.0%).",
+      "analysis": "Leave-one-out on js/deal-start-cost.js COST_DEALS: start median miss 10.7%, lean 0.0%. Mountain test on 10 applications 2022-26 in the old factor counties (quick-cost combined.json, 29 Dec 2026): no factor 13.4%, 3% factor 14.2-15.6%, old factors 20.0%. test/lihtc-deal-predictor-backtest.test.js reruns the first.",
+      "replaced_by": "The Deal Calculator's starting cost a home (js/deal-start-cost.js, Methods #m-quick-cost), with no county factor.",
+      "might_return_if": "A county or mountain factor returns only if a larger set (older CHFA narratives, Census permit values) shows one that predicts left-out applications clearly better than none.",
+      "recheck_on": [
+        "new CHFA application narratives",
+        "Census building permits annual release"
+      ],
+      "methods_anchor": "#m-retired-concept-cost-2026-12",
+      "status": "retired",
+      "retired": "2026-12-29",
+      "pr": "HA #3568; member Methods coho-backend #337",
+      "rerun": "node test/lihtc-deal-predictor-backtest.test.js; mountain factor: leave-one-out of a mountain ratio over applications in the old factor counties.",
+      "next_recheck": "2027-12-29",
+      "methods_text_approved": true,
+      "rechecks": [],
+      "methods_text_approved_on": "2026-12-29 (paul card, 'Approve as written')"
     }
   ]
 }

@@ -1,0 +1,27 @@
+name: Push with the data bots' deploy key
+description: >
+  Makes later git pushes in this checkout go over SSH with the BOT_DEPLOY_KEY
+  deploy key, which main's "Required checks" ruleset lets past (self-updating
+  plan, stop 3). Pushes made with a deploy key start other workflows, unlike the
+  built-in token, so every commit made here after this step carries the skip-CI
+  marker, keeping today's behaviour: bot commits start nothing, and the bots
+  dispatch deploy themselves. With no key set it does nothing, and pushes keep
+  using the workflow token. Steps: docs/OWNER-MANUAL.md, "Checks that block a merge".
+inputs:
+  key:
+    description: The private deploy key (secrets.BOT_DEPLOY_KEY). Empty means do nothing.
+    required: false
+    default: ''
+  path:
+    description: The checkout to set up.
+    required: false
+    default: '.'
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        BOT_KEY: ${{ inputs.key }}
+        CHECKOUT: ${{ inputs.path }}
+        GH_TOKEN: ${{ github.token }}
+      run: bash "$GITHUB_ACTION_PATH/setup.sh"

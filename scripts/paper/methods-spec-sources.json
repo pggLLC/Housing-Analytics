@@ -119,8 +119,23 @@
         },
         {
           "file": "js/hna/ownership-finance.js",
+          "function": "ownerCostsFor",
+          "sha": "3a6d4ef990029af5"
+        },
+        {
+          "file": "js/hna/ownership-finance.js",
+          "function": "withCountyCosts",
+          "sha": "bbaa375c3e0f85d5"
+        },
+        {
+          "file": "scripts/hna/build_owner_costs.py",
+          "function": "main",
+          "sha": "72fc636ec67f4781"
+        },
+        {
+          "file": "js/hna/ownership-finance.js",
           "function": "resolveInput",
-          "sha": "7a0ac7fd0f18dadd"
+          "sha": "9da379b2f915e0a8"
         },
         {
           "file": "js/hna/ownership-finance.js",
@@ -130,10 +145,10 @@
         {
           "file": "js/hna/ownership-finance.js",
           "region": "affordability-defaults",
-          "sha": "51f95128673246e9"
+          "sha": "fae613bf5c9bd830"
         }
       ],
-      "reviewed": "2026-12-28"
+      "reviewed": "2026-12-29"
     },
     {
       "section": "m-score",
@@ -310,7 +325,7 @@
         {
           "file": "js/market-analysis-scoring.js",
           "function": "chfaQualifiedRenters",
-          "sha": "48a933a180fdd8e7"
+          "sha": "efc27b4c3c962c12"
         },
         {
           "file": "hub/tract-capture.js",
@@ -333,7 +348,7 @@
           "sha": "b9e8b6aa3685551e"
         }
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-29"
     },
     {
       "section": "m-need-demand",
@@ -355,12 +370,17 @@
           "sha": "32dd2982b68fadd5"
         },
         {
+          "file": "hub/home.js",
+          "function": "homeFigures",
+          "sha": "fb6f461c393a8db0"
+        },
+        {
           "file": "scripts/hna/build_place_projections.py",
           "region": "place-share",
           "sha": "49c65c30394d9463"
         }
       ],
-      "reviewed": "2026-12-28"
+      "reviewed": "2026-12-29"
     },
     {
       "section": "m-rent-own",
@@ -423,7 +443,7 @@
     },
     {
       "section": "m-quick-cost",
-      "title": "Quick estimate starting cost (Deal calculator)",
+      "title": "Quick tax credit estimate: starting cost",
       "sources": [
         {
           "file": "hub/deal-quick.js",
@@ -470,7 +490,7 @@
     },
     {
       "section": "m-quick-fill",
-      "title": "Quick estimate gap suggestion (Deal calculator)",
+      "title": "Quick tax credit estimate: gap suggestion",
       "sources": [
         {
           "file": "hub/deal-quick.js",
@@ -502,7 +522,7 @@
     },
     {
       "section": "m-calc-fill",
-      "title": "Full calculator gap suggestion (Deal calculator)",
+      "title": "Tax credit deal calculator: gap suggestion",
       "sources": [
         {
           "file": "js/gap-fillers.js",
@@ -553,8 +573,20 @@
       "reviewed": "2026-12-28"
     },
     {
+      "section": "m-calc-rate",
+      "title": "Tax credit deal calculator: first mortgage rate hint",
+      "sources": [
+        {
+          "file": "js/deal-calculator.js",
+          "function": "_initFreddieBenchmark",
+          "sha": "7700de768c2039ad"
+        }
+      ],
+      "reviewed": "2026-12-29"
+    },
+    {
       "section": "m-price-pace",
-      "title": "Tax credit price panel (Deal calculator)",
+      "title": "Tax credit deal calculator: tax credit price panel",
       "sources": [
         {
           "file": "js/components/equity-forecast-panel.js",
@@ -571,7 +603,7 @@
     },
     {
       "section": "m-partnership-split",
-      "title": "Partnership split and exit (Deal calculator)",
+      "title": "Tax credit deal calculator: partnership split and exit",
       "sources": [
         {
           "file": "js/deal-engine.js",

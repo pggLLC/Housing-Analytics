@@ -56,15 +56,15 @@
     // different question, and they deliberately differ:
     //
     //   downPaymentPct  0.05 here | 0.10 in the HNA path
-    //   propertyTaxRate 0.006 here | 0.0065 in the HNA path
+    //   propertyTaxRate 0.006 here | 0.00482 (or the county's) in the HNA path
     //   insurance       DOLLARS here | a RATE OF VALUE in the HNA path
     //
     // That last one is a UNIT difference, not a value difference.
     // insuranceAnnual is flat annual dollars; js/hna/ownership-finance.js uses
-    // insuranceRate as a fraction of home value (0.0035). Substituting one for
+    // insuranceRate as a fraction of home value (0.00683, or the county's). Substituting one for
     // the other produces a monthly payment wrong by a factor that depends on
-    // price — on a $250,000 home the flat figure is ~2.7x the rate-based one,
-    // and they cross near $686,000. Convert deliberately; never copy across.
+    // price — on a $250,000 home the flat figure is ~1.4x the rate-based one
+    // (0.00683, Colorado's measured rate), and they cross near $351,000. Convert deliberately; never copy across.
     //
     // test/affordability-defaults-inventory.test.js pins every one of these and
     // fails if a new competing default appears anywhere in js/.

@@ -130,7 +130,7 @@
       // Dead-end fix (paul 26 Dec "finish the small tasks"): the report used to end with a member link only.
       // Free next steps for the same place first; the member edition callout stays above.
       '<div class="no-print">' + T.next('Next', [{ href: '#/market?g=' + encodeURIComponent(g), label: 'Market check →' },
-        { href: '#/deal-calculator?g=' + encodeURIComponent(g), label: 'Deal calculator', secondary: true },
+        { href: '#/deal-calculator?g=' + encodeURIComponent(g), label: 'Quick tax credit estimate', secondary: true },
         { href: '#/places/plan/' + encodeURIComponent(g), label: 'Prop 123 and housing plan', secondary: true }]) + '</div>';
   }
 

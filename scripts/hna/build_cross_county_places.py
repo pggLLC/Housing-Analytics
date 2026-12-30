@@ -37,7 +37,7 @@ Format::
       "meta": {
         "generated_at": "...",
         "source": "Census ACS county-(or-part) hierarchy",
-        "vintage": 2023,
+        "vintage": 2024,
         "count_total_places": 513,
         "count_cross_county": 37
       },
@@ -78,7 +78,7 @@ REPO_ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', '..')
 GEO_REGISTRY = os.path.join(REPO_ROOT, 'data', 'hna', 'geography-registry.json')
 OUT_FILE = os.path.join(REPO_ROOT, 'data', 'hna', 'cross-county-places.json')
 
-DEFAULT_VINTAGE = 2023
+DEFAULT_VINTAGE = 2024  # ACS 5-year 2020-2024, the vintage the rest of the site reads
 COLORADO_FIPS = '08'
 REQ_DELAY = 0.20
 TIMEOUT = 8
@@ -176,9 +176,22 @@ def main() -> int:
                 print(f'  ✗ {geoid} {p_entry.get("name", "?")[:30]}: {err}')
             continue
         if len(parts) > 1:
+            # The registry's containingCounty is the place's county everywhere else on the site
+            # (page headings, AMI, every county join), so it stays the primary county when it is
+            # one of the parts. A place whose largest part is now another county is reported, not
+            # switched: moving it is a registry change (scripts/hna/fix_place_county_mappings.py),
+            # with its outputs rebuilt, never a side effect of a population refresh.
+            reg_cc = str(p_entry.get('containingCounty') or '').zfill(5)
+            primary = reg_cc if any(pt['fips'] == reg_cc for pt in parts) else parts[0]['fips']
+            if primary != parts[0]['fips']:
+                # Renderers read all_counties[0] as the primary (place pages, CrossCountyDisclosure),
+                # so the kept primary goes first and the rest stay largest first.
+                parts = [pt for pt in parts if pt['fips'] == primary] + [pt for pt in parts if pt['fips'] != primary]
+                print(f'  ! {geoid} {p_entry.get("name", "?")[:25]}: largest part is {parts[1]["name"]}, '
+                      f'registry county {reg_cc} kept as primary')
             cross_county[geoid] = {
                 'name': p_entry.get('name', '?'),
-                'primary_county': parts[0]['fips'],
+                'primary_county': primary,
                 'all_counties': parts,
             }
             if len(cross_county) <= 30 or i % 50 == 0:
@@ -190,6 +203,10 @@ def main() -> int:
 
     print()
     print(f'Summary: {len(cross_county)} cross-county places out of {len(places)} ({api_failures} API failures)')
+    # A place that failed would silently drop out of the list, so a run with any failure keeps the old file.
+    if api_failures and not args.limit:
+        print(f'✗ {api_failures} place(s) failed; {OUT_FILE} left as it was')
+        return 1
 
     payload = {
         'meta': {
