@@ -12,6 +12,17 @@ inputs:
     description: The private deploy key (secrets.BOT_DEPLOY_KEY). Empty means do nothing.
     required: false
     default: ''
+  app-id:
+    description: >
+      The update app's ID (vars.UPDATE_APP_ID). With app-key, update PRs are pushed and
+      opened as the app, so their own pull_request checks run and count
+      (docs/runbooks/update-pr-enforcement-proposal.md). Empty means the workflow token, as before.
+    required: false
+    default: ''
+  app-key:
+    description: The update app's private key (secrets.UPDATE_APP_KEY). Empty means the workflow token.
+    required: false
+    default: ''
   path:
     description: The checkout to set up.
     required: false
@@ -22,6 +33,8 @@ runs:
     - shell: bash
       env:
         BOT_KEY: ${{ inputs.key }}
+        APP_ID: ${{ inputs.app-id }}
+        APP_KEY: ${{ inputs.app-key }}
         CHECKOUT: ${{ inputs.path }}
         GH_TOKEN: ${{ github.token }}
       run: bash "$GITHUB_ACTION_PATH/setup.sh"

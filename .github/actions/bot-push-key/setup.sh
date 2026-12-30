@@ -1,6 +1,14 @@
 #!/usr/bin/env bash
 # See action.yml. Inputs: BOT_KEY, CHECKOUT, GH_TOKEN, GITHUB_REPOSITORY.
 set -euo pipefail
+# The update app (optional): its key goes to a private file for scripts/push-update-pr.sh,
+# which mints a short-lived token just before it pushes. Never echoed or put in the env.
+if [ -n "${APP_ID:-}" ] && [ -n "${APP_KEY:-}" ]; then
+  appkey="${RUNNER_TEMP:-$HOME}/update-app-key.pem"
+  ( umask 077; printf '%s\n' "$APP_KEY" > "$appkey" )
+  { echo "UPDATE_APP_ID=$APP_ID"; echo "UPDATE_APP_KEY_FILE=$appkey"; } >> "${GITHUB_ENV:-/dev/null}"
+  echo "Update PRs will be opened as the update app."
+fi
 if [ -z "${BOT_KEY:-}" ]; then
   echo "No BOT_DEPLOY_KEY set: pushes use the workflow token."
   exit 0

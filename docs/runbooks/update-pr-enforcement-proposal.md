@@ -77,25 +77,26 @@ normally, with no approval click and no dispatch.
 
 paul's steps (Organization settings > Developer settings > GitHub Apps > New GitHub App):
 
-1. Name it, for example, "CoHO update bot". Turn the webhook off.
-2. Repository permissions: Contents read and write, Pull requests read and write,
-   Commit statuses read and write, Metadata read. Nothing else.
-3. "Only on this account". Create it, then generate a private key.
+1. Name it exactly `coho-update-bot` (codex-clean recognises `coho-update-bot[bot]`), homepage
+   `https://cohoanalytics.com`, webhook off.
+2. Repository permissions: Contents read and write, Pull requests read and write. Nothing else
+   (Metadata read is automatic).
+3. "Only on this account". Create it, note the App ID, then generate a private key.
 4. Install it on **Housing-Analytics only**.
-5. In Housing-Analytics > Settings > Environments > `data-bots` (already limited to
-   main), add variable `UPDATE_APP_ID` (the App ID) and secret `UPDATE_APP_KEY`
-   (the private key file's contents).
+5. In Housing-Analytics > Settings > Environments > `data-bots` (only main can use it), add
+   variable `UPDATE_APP_ID` (the App ID) and secret `UPDATE_APP_KEY` (the private key file's
+   contents, pasted in GitHub only). Then delete the downloaded key file.
 6. Do **not** add the App to any ruleset's bypass list. Its PRs must pass the required
    checks like anyone else's.
 
-The PR that adopts this (Claude builds it after paul's go) mints a token with
-`actions/create-github-app-token` in the jobs that already run in `data-bots`, and passes it
-to `scripts/push-update-pr.sh` for the push and `gh pr create`. It drops the dispatch of
-the three job-check workflows (the `codex-clean` dispatch stays). The key never leaves an
-environment that only main can use. The same PR widens `isBotUpdate` in
-`scripts/audit/codex-clean.mjs` to accept the App's bot login (`<app-slug>[bot]`) as well as
-`github-actions[bot]`, still only on `automation/` branches, with tests for both. Without that,
-App-opened update PRs would skip the stale check and the push-to-main sweep.
+Adopted in the PR after #3580: every `bot-push-key` step passes `vars.UPDATE_APP_ID` and
+`secrets.UPDATE_APP_KEY`; the action writes the key to a private file in the runner's temp
+folder. `scripts/push-update-pr.sh` mints a short-lived token with
+`scripts/lib/update-app-token.sh` just before it pushes (so a long build never outlives the
+token's hour), pushes the candidate and opens or edits the PR with it, and dispatches only
+`codex-clean`, with the workflow token. If the mint fails it says so and falls back to
+today's path. `isBotUpdate` accepts `coho-update-bot[bot]` as well as `github-actions[bot]`,
+still only on `automation/` branches.
 
 - Gain: no clicks, no duplicate runs. Checks are eligible by construction.
 - Cost: a new secret paul holds and rotates, and about 15 minutes of setup by paul.
