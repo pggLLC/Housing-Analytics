@@ -8,7 +8,8 @@
 set -euo pipefail
 : "${UPDATE_APP_ID:?}" "${UPDATE_APP_KEY_FILE:?}" "${GITHUB_REPOSITORY:?}"
 [ -s "$UPDATE_APP_KEY_FILE" ] || { echo "update app key file is empty" >&2; exit 1; }
-api="${GITHUB_API_URL:-https://api.github.com}"
+api="${GITHUB_API_URL:-}"
+[ -n "$api" ] || api=https://api.github.com
 b64url() { openssl base64 -A | tr '+/' '-_' | tr -d '='; }
 now=$(date +%s)
 header=$(printf '{"alg":"RS256","typ":"JWT"}' | b64url)
