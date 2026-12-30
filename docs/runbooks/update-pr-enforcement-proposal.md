@@ -32,12 +32,29 @@ This covers the two #3566 follow-up findings that code alone cannot close:
   0 routes and under a minute for a data-only change), `site-audit` about 11
   job-minutes (14 min wall). 29 PRs merged on 29 Dec. The queue jammed at 172 runs that day.
 
-Not verified by a real run: the disposable bot-PR probe (open a PR with the Actions
-token, dispatch `site-audit`, read `mergeable_state`) was blocked in this session because
-it would have posted stand-in success statuses for required checks. The first real
-scheduled update PR after #3566 will show the same thing. Expect it to stay
-"blocked" on `ci-checks`, `nothing-lost` and `site-audit` until one of the paths below is
-in place.
+Verified on a real bot PR (30 Dec 2026, probe run 52748118526). A disposable workflow on
+`probe/required-checks-1` opened PR #3581 as `github-actions[bot]` against `ruleset-probe`,
+which has the same "Required checks" ruleset as main, so it could never reach main or deploy.
+It closed the PR and deleted its branch when done:
+
+| Step | What the head commit had | `mergeable_state` |
+|---|---|---|
+| S0 | nothing | blocked |
+| S2 | dispatched `site-audit` check run: success (GitHub Actions app, 15368), plus `GITHUB_TOKEN` commit statuses `ci-checks`, `nothing-lost`, `codex-clean`: success | **blocked** |
+| S3 | S2 plus a `GITHUB_TOKEN` commit status `site-audit`: success | unstable (required checks met) |
+
+So:
+- A dispatched check run does **not** satisfy a required check, even when it passes on the
+  PR's head. Finding 1 holds on a real bot PR, and today's update PRs can't merge on their
+  own checks.
+- The bot PR's own `pull_request` runs (ci-checks, codex-clean trigger, redeploy-zip)
+  were created but waited for approval with no jobs. Closing the PR turned them into
+  "No jobs were run" failures, which is the email trap from 26 Dec. That confirms path A below.
+- A commit status written with `GITHUB_TOKEN` does satisfy a required context, including
+  `ci-checks`. That makes it possible to mirror results by status, but it also means **any
+  workflow that has `statuses: write` and runs on main can mark a required check green**.
+  The paths below don't rely on that. Keeping `statuses: write` to the few workflows that
+  need it (codex-clean, and the dispatch helper today) is worth a later audit.
 
 ## Finding 1: an eligible path for bot PRs (pick one)
 
