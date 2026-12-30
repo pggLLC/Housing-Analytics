@@ -15,7 +15,7 @@ const underwritingRules = JSON.parse(read('data/policy/lihtc-underwriting-rules.
 const plain = (v) => JSON.parse(JSON.stringify(v));
 const settle = () => new Promise((r) => setImmediate(r));
 const fips = '08031';
-const tiers = [20, 30, 40, 50, 60, 70, 80, 100, 110, 120];
+const tiers = [20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140];
 const bedrooms = { studio: 'efficiency', '1br': '1BR', '2br': '2BR', '3br': '3BR', '4br': '4BR' };
 const money = (n) => '$' + Math.round(n).toLocaleString('en-US');
 const basis = () => ({ method: 'pha', reference: 'County PHA schedule', effective_date: '2026-01-01', resident_paid: ['heat'], bound_county_fips: fips });
