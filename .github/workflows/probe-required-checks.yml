@@ -1,0 +1,108 @@
+name: Probe required-check eligibility (disposable)
+
+# Disposable probe for the #3566 follow-up. It lives only on a probe/ branch and
+# is never merged. It opens one PR as github-actions[bot] (the way the update
+# helper does), dispatches site-audit on it (the way dispatch-ci-checks does),
+# and reads the PR's mergeable_state at each step:
+#   S0  just opened, nothing reported
+#   S2  dispatched site-audit has passed, and stand-in commit statuses
+#       (posted with GITHUB_TOKEN) cover ci-checks, nothing-lost, codex-clean
+#   S3  a stand-in commit status for site-audit is added too
+# S2 "clean"            -> a workflow_dispatch check satisfies the ruleset.
+# S2 blocked, S3 clean  -> it does not, and GITHUB_TOKEN commit statuses do
+#                          (including ci-checks, bound to the Actions app).
+# S3 blocked            -> GITHUB_TOKEN statuses do not satisfy ci-checks.
+# The stand-ins exist only for the seconds between S2 and closing the PR.
+# The PR targets ruleset-probe (same "Required checks" ruleset as main), never main,
+# so it cannot merge into main or deploy. It is closed and its branch deleted on every exit.
+on:
+  push:
+    branches: ['probe/required-checks-*']
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+  statuses: write
+
+concurrency:
+  group: probe-required-checks
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Probe
+        run: |
+          set -euo pipefail
+          R="$GITHUB_REPOSITORY"
+          CB="probe/candidate-$GITHUB_RUN_ID"
+          N=""
+          cleanup() {
+            if [ -n "$N" ]; then gh pr close "$N" --repo "$R" --comment "Probe finished; closed automatically. Never merge." || true; fi
+            git push origin --delete "$CB" 2>/dev/null || true
+          }
+          trap cleanup EXIT
+          log() { echo "$*" | tee -a "$GITHUB_STEP_SUMMARY"; }
+          state() {
+            local s=unknown
+            for i in $(seq 1 30); do
+              s=$(gh api "repos/$R/pulls/$N" --jq .mergeable_state)
+              [ "$s" != unknown ] && break
+              sleep 5
+            done
+            echo "$s"
+          }
+          stand_in() {
+            gh api "repos/$R/statuses/$SHA" -f state=success -f context="$1" \
+              -f description="Probe $GITHUB_RUN_ID stand-in; this PR is closed at once" >/dev/null
+          }
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin ruleset-probe
+          git checkout -B probe-candidate origin/ruleset-probe
+          mkdir -p docs/probes
+          printf 'Disposable required-check probe, run %s. Never merge.\n' "$GITHUB_RUN_ID" > "docs/probes/required-checks-$GITHUB_RUN_ID.md"
+          git add docs/probes
+          git commit -q -m "[probe] Required-check eligibility for bot PRs (do not merge)"
+          git push origin "HEAD:refs/heads/$CB"
+          SHA=$(git rev-parse HEAD)
+          url=$(gh pr create --repo "$R" --base ruleset-probe --head "$CB" \
+            --title "[probe] Required-check eligibility for bot PRs (do not merge)" \
+            --body "Disposable probe for the #3566 follow-up. Opened by the Actions token, closed automatically when the probe ends. Never merge.")
+          N="${url##*/}"
+          log "PR #$N opened by $(gh api "repos/$R/pulls/$N" --jq .user.login) at ${SHA:0:7}"
+          log "S0 (nothing reported): $(state)"
+
+          before=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          gh workflow run site-audit.yml --repo "$R" --ref "$CB"
+          run_id=""
+          for i in $(seq 1 60); do
+            run_id=$(gh api "repos/$R/actions/workflows/site-audit.yml/runs?branch=$CB&event=workflow_dispatch&per_page=1" --jq '.workflow_runs[0].id // empty')
+            [ -n "$run_id" ] && break
+            sleep 10
+          done
+          [ -n "$run_id" ] || { log "site-audit dispatch never appeared"; exit 1; }
+          for i in $(seq 1 100); do
+            st=$(gh api "repos/$R/actions/runs/$run_id" --jq '.status + " " + (.conclusion // "")')
+            [ "${st%% *}" = completed ] && break
+            sleep 60
+          done
+          log "dispatched site-audit run $run_id: $st"
+          log "check runs on head: $(gh api "repos/$R/commits/$SHA/check-runs" --jq '[.check_runs[] | .name + "=" + (.conclusion // .status) + " app " + (.app.id|tostring)] | join(", ")')"
+
+          stand_in ci-checks; stand_in nothing-lost; stand_in codex-clean
+          sleep 15
+          log "S2 (dispatched site-audit + stand-in statuses for the other three): $(state)"
+          stand_in site-audit
+          sleep 15
+          log "S3 (stand-in status for site-audit too): $(state)"
+          log "statuses on head: $(gh api "repos/$R/commits/$SHA/status" --jq '[.statuses[] | .context + "=" + .state + " by " + .creator.login] | join(", ")')"
