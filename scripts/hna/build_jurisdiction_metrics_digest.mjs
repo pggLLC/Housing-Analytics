@@ -79,6 +79,12 @@ function readVintages() {
     // B25063); acs_year is the endpoint year of that 5-year series.
     amiGapPlace: acsVintageLabel(amiPlace.acs_year, 'acs5'),
     amiGapCounty: acsVintageLabel(amiCounty.acs_year, 'acs5'),
+    // Since 29 Dec 2026 tiers 30 to 80 of a record whose demand_source is
+    // chas_renter_by_hamfi are HUD CHAS on both sides
+    // (scripts/hna/apply_chas_renter_demand.py); the file names the CHAS
+    // vintage. A file with no CHAS records needs none.
+    amiGapChasPlace: amiPlace.demand_source ? chasVintageLabel(amiPlace.chas_vintage) : 'none',
+    amiGapChasCounty: amiCounty.demand_source ? chasVintageLabel(amiCounty.chas_vintage) : 'none',
     // data/hna/workforce-need.json records both of its sources' vintages.
     workforceNeed: lodesYear && pumsYears ? `LEHD LODES ${lodesYear} and ACS PUMS ${pumsYears} 5-year` : null,
   };
@@ -111,8 +117,43 @@ function chasAsOf(chasSource) {
   return chasSource === 'place' ? VINTAGES.chasPlace : VINTAGES.chasCounty;
 }
 
-function amiGapAsOf(amiGapSource) {
-  return String(amiGapSource || '').startsWith('place') ? VINTAGES.amiGapPlace : VINTAGES.amiGapCounty;
+const AMI_GAP_CHAS = 'chas_renter_by_hamfi';
+let AMI_GAP_FILES = null;
+function amiGapFiles() {
+  if (!AMI_GAP_FILES) {
+    AMI_GAP_FILES = {
+      place: loadOptionalJson(AMI_GAP_PLACE_PATH)?.places || {},
+      county: loadOptionalJson(AMI_GAP_COUNTY_PATH) || {},
+    };
+  }
+  return AMI_GAP_FILES;
+}
+
+/**
+ * Whether the AMI gap record a jurisdiction's gap figures came from is on
+ * HUD CHAS. The record's own demand_source decides, so a record the CHAS
+ * step left on ACS (no CHAS row) keeps its ACS label. A place on the county
+ * fallback reads its county's record.
+ */
+function amiGapIsChas(entry, amiGapSource) {
+  const files = amiGapFiles();
+  const rec = String(amiGapSource || '').startsWith('place')
+    ? files.place[entry.geoid]
+    : countyAmiGap(files.county, countyFipsForEntry(entry));
+  return !!rec && rec.demand_source === AMI_GAP_CHAS;
+}
+
+function amiGapSourceId(entry, amiGapSource) {
+  const src = String(amiGapSource || '');
+  const level = src.startsWith('place') ? 'place' : src.startsWith('county') ? 'county' : null;
+  if (!level) return 'ami-gap-unknown';
+  return `ami-gap-${level}-${amiGapIsChas(entry, src) ? 'chas' : 'acs'}`;
+}
+
+function amiGapAsOf(amiGapSource, entry) {
+  const place = String(amiGapSource || '').startsWith('place');
+  if (entry && amiGapIsChas(entry, amiGapSource)) return place ? VINTAGES.amiGapChasPlace : VINTAGES.amiGapChasCounty;
+  return place ? VINTAGES.amiGapPlace : VINTAGES.amiGapCounty;
 }
 // Recency fields written by scripts/augment_ranking_index_recency.mjs whose
 // names do not contain "lihtc". The R1 subset folds in 2026 Round One awards.
@@ -371,9 +412,9 @@ function sourceForMetric(metric, entry, summary) {
   if (metric.startsWith('ami_gap_') || metric === 'housing_gap_units' || metric === 'low_income_households_lte30' || metric === 'housing_gap_rate_lte30') {
     const src = m._ami_gap_source || 'none';
     return {
-      source_id: src.startsWith('place') ? 'ami-gap-place-acs' : src.startsWith('county') ? 'ami-gap-county-acs' : 'ami-gap-unknown',
+      source_id: amiGapSourceId(entry, src),
       geography_level: contextLevel(entry, src.startsWith('county') ? 'county_context' : 'place'),
-      as_of: amiGapAsOf(src),
+      as_of: amiGapAsOf(src, entry),
     };
   }
   // pct_cost_burdened is NOT CHAS, despite sitting in the family below. The
@@ -502,12 +543,13 @@ function sourceForMetric(metric, entry, summary) {
     };
   }
   if (metric === 'affordable_units_lte60' || metric === 'renter_households_lte60') {
-    // Supply side: the same ACS-derived AMI gap file the resident gap uses.
+    // Supply side: the same AMI gap file the resident gap uses (HUD CHAS
+    // where the record is on CHAS, else ACS).
     const place = (m.workforce_gap_basis || '').startsWith('place');
     return {
-      source_id: place ? 'ami-gap-place-acs' : 'ami-gap-county-acs',
+      source_id: amiGapSourceId(entry, place ? 'place' : 'county'),
       geography_level: contextLevel(entry, place ? 'place' : 'county_context'),
-      as_of: amiGapAsOf(place ? 'place' : 'county'),
+      as_of: amiGapAsOf(place ? 'place' : 'county', entry),
     };
   }
   if (metric === 'workforce_gap_units' || metric === 'workforce_gap_pct' || metric === 'workforce_gap_basis'
@@ -516,7 +558,7 @@ function sourceForMetric(metric, entry, summary) {
     return {
       source_id: 'workforce-gap-renters-incommuters-vs-ami-gap',
       geography_level: contextLevel(entry, place ? 'place' : 'county_context'),
-      as_of: amiGapAsOf(place ? 'place' : 'county') + ' and ' + VINTAGES.workforceNeed,
+      as_of: amiGapAsOf(place ? 'place' : 'county', entry) + ' and ' + VINTAGES.workforceNeed,
     };
   }
   if (metric === 'overcrowding_rate_pct') {

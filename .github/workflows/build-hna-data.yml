@@ -381,6 +381,10 @@ jobs:
         run: |
           echo "── Rebuilding place-level AMI gap from ACS ──"
           python3 scripts/hna/build_place_ami_gap.py 2>&1 || echo "::warning::Place AMI gap rebuild failed (non-critical; build_ranking_index.py will fall back to county-scaled)"
+          # Tiers 30-80 on HUD CHAS for both households and homes (29 Dec 2026,
+          # Methods section 16 row m-retired-ami-gap-acs-four-person-2026-12).
+          # Local, no network: a failure here is a real bug.
+          python3 scripts/hna/apply_chas_renter_demand.py 2>&1
 
       - name: Phase 6.6 — Rebuild place-level decade affordability trends
         if: ${{ inputs.statewide_only != true }}

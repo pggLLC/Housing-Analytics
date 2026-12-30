@@ -261,7 +261,8 @@
   function rentOwnSharesFrom(mv) {
     var a = mv && mv.colorado && mv.colorado.groups && mv.colorado.groups.all;
     var hi = a && a['100plus'], own = hi && typeof hi.owner_share === 'number' && hi.owner_share > 0 && hi.owner_share < 1 ? hi.owner_share : null;
-    return own == null ? null : { own: own, rent: 1 - own, households: hi.households, source: mv.meta && mv.meta.source };
+    var mfi = mv && mv.colorado && +mv.colorado.median_family_income_2024;
+    return own == null || !(mfi > 0) ? null : { own: own, rent: 1 - own, households: hi.households, mfi: mfi, source: mv.meta && mv.meta.source };
   }
   function rentOwnShares() {
     var UI = global.LabUI, x = UI && UI.load ? UI.load({ mv: RO_FILE }) : null;
@@ -282,11 +283,11 @@
     var who = '<ul class="ro-who">' +
       li('Some renters stay renters whatever prices do.', 'These include people who could buy but don’t want the upkeep, repairs or ties of owning, students, workers early in a job, people who expect to move within a few years, older adults who sold a home, seasonal and contract workers, and people whose housing comes with their job.') +
       li('Some want to buy, but income isn’t what stops them.', 'Down payment savings, credit history, other debts or a job too new for a loan can each block a purchase. COHO’s buyer counts look at income only and assume a 10% down payment from savings, so they count more households as ready than really are.') +
-      (sh ? li('Not every household that earns enough rents by need.', esc(p(sh.rent)) + ' of Colorado households earning over area median income rent. Some choose to; some can’t afford local prices; the Census can’t say which.') +
-        li(esc(p(sh.own)) + ' of Colorado households earning over area median income own their home.', '') : '') +
+      (sh ? li('Not every household that earns enough rents by need.', esc(p(sh.rent)) + ' of Colorado households earning over the statewide median family income ($' + esc(String(Math.round(sh.mfi)).replace(/\B(?=(\d{3})+(?!\d))/g, ',')) + ', sized to the household) rent. Some choose to; some can’t afford local prices; the Census can’t say which.') +
+        li(esc(p(sh.own)) + ' of Colorado households earning over that statewide median own their home.', '') : '') +
       li('A sale frees a rental only sometimes.', 'It does when the buyer rented nearby. A buyer moving in from elsewhere, or one leaving a shared home or a parent’s home, frees none.') +
       '</ul>' +
-      (sh ? '<p class="metric-source">Source: <a href="' + PUMS + '">Census ACS 2020–2024 microdata (PUMS)</a>, every Colorado household, income against the area’s median family income, sized to the household.</p>' : '');
+      (sh ? '<p class="metric-source">Source: <a href="' + PUMS + '">Census ACS 2020–2024 microdata (PUMS)</a>, every Colorado household, income against one statewide median family income (2024 dollars), sized to the household.</p>' : '');
     var counts = o.counts === 'buyers' ? 'counts households who could buy' : o.counts === 'both' ? 'weighs renters and owners side by side, never added together' : 'counts renters';
     return '<section class="ro-link" aria-labelledby="' + esc(o.id || 'rent-own') + '"><h2 id="' + esc(o.id || 'rent-own') + '" data-tab="Renting and buying">Renting and buying affect each other, but not one for one</h2>' +
       '<p>When buying costs far more than renting, households who would buy keep renting, and fewer rentals come open. But many renters will not buy even when they can, and many who want to buy can’t for reasons other than income. So COHO never assumes that a renter who could pay a price will buy, or that each home sold frees a rental.</p>' +

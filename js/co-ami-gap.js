@@ -55,8 +55,8 @@
 
   // Methodology tooltip definitions
   const TOOLTIPS = {
-    households: "Renter households whose income falls at or below the specified % of Area Median Income (AMI), per ACS B25118 (Tenure × Household Income).",
-    units: "Renter-occupied units with gross rent at or below the affordability threshold (30% of income) for each AMI band (ACS B25063). Not necessarily vacant or available.",
+    households: "Renter households whose income falls at or below the specified % of Area Median Income (AMI) for their own household size (HUD CHAS 2019–2023; the step from 80% to 100% uses ACS B25118 at the four-person limit).",
+    units: "Rental homes, rented or vacant for rent, with gross rent at or below 30% of income at each AMI band (HUD CHAS 2019–2023; the step from 80% to 100% uses ACS B25063). Not necessarily available: a higher-income household may live there.",
     gap: "Difference: affordable units minus eligible households. Negative = shortage; positive = apparent surplus.",
     coverage: "Ratio of affordable units to eligible households at this AMI band.",
     affordableRent: "Maximum gross rent (including utilities) considered affordable at 30% of income for a household at the specified AMI level.",
@@ -104,7 +104,8 @@
     if (!el || !meta) return;
     const parts = [];
     if (meta.hud_income_limits_year) parts.push(`HUD Income Limits: ${meta.hud_income_limits_year}`);
-    if (meta.acs_year) parts.push(`ACS: ${meta.acs_year} (5-year)`);
+    if (meta.demand_source === "chas_renter_by_hamfi") parts.push(`HUD CHAS: ${meta.chas_vintage || "2019–2023"} (30–80% AMI)`);
+    if (meta.acs_year) parts.push(`ACS: ${meta.acs_year} (5-year${meta.demand_source === "chas_renter_by_hamfi" ? ", 80–100% AMI step" : ""})`);
     if (meta.generated_at) parts.push(`Updated: ${meta.generated_at}`);
     el.textContent = parts.join(" • ");
   }
@@ -176,6 +177,13 @@
     const tb = $("#amiGapTableBody");
     if (!tb) return;
     tb.innerHTML = "";
+    // On CHAS (30-80%) the dollar column is the FY four-person rent, kept for reference: CHAS sorted the homes by
+    // HUD's 2019-2023 limit for each household's size, not by this cutoff (Codex on #3552).
+    const onChas = (item.demand_source || payload.meta?.demand_source) === "chas_renter_by_hamfi"; // the record first: a record can fall back to ACS
+    const headNote = $("#amiGapRentHeadNote");
+    if (headNote) headNote.textContent = onChas
+      ? "(4-person, 30% of income; for reference: CHAS counts homes by each household’s own limit)"
+      : "(4-person, 30% of income)";
 
     bands.forEach(b => {
       const key = String(b);
@@ -218,7 +226,8 @@
   /* CSV export for AMI gap data */
   function exportCsv(payload, item, geoLabel) {
     const bands = payload.bands || DEFAULT_BANDS;
-    const rows = [["AMI Band", "Affordable Rent", "Households", "Affordable Units", "Gap", "Coverage"]];
+    const onChas = (item.demand_source || payload.meta?.demand_source) === "chas_renter_by_hamfi"; // the record first: a record can fall back to ACS
+    const rows = [["AMI Band", onChas ? "Reference rent (FY four-person limit; CHAS counts homes by each household's own limit, 30-80% AMI)" : "Affordable Rent", "Households", "Affordable Units", "Gap", "Coverage"]];
     bands.forEach(b => {
       const key = String(b);
       const hh = item.households_le_ami_pct?.[key];
@@ -632,6 +641,7 @@
     });
   }
 
-  window.CoAmiGap = { init };
+  // renderTable and exportCsv are read by test/ami-gap-chas-tiers.test.js against the file's meta (Codex on #3552).
+  window.CoAmiGap = { init, _renderTable: renderTable, _exportCsv: exportCsv };
 
 })();

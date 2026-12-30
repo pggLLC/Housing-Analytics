@@ -199,7 +199,7 @@ try {
       e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true })); };
     set('dc-unit-mix-source', 'manual');
     set('dc-units', 60);
-    for (const t of [20, 30, 40, 50, 60, 70, 80, 100, 110, 120]) {
+    for (const t of [20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140]) {
       set('dc-chk-' + t, false); set('dc-units-' + t, 0);
       for (const br of ['studio', '1br', '2br', '3br', '4br']) set('dc-units-' + t + '-' + br, '');
     }

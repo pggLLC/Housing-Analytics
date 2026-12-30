@@ -23,7 +23,9 @@ function checkRecord(record, bands, sign) {
   // homes count as housing someone at every band; without that the "minimum"
   // could exceed the true shortfall. Recomputed here from the same series.
   if (!('min_shortfall_matched_le_ami_pct' in record)) return; // the null-component fixtures below
-  const noCash = record.renter_units_no_cash_rent;
+  // On HUD CHAS records the allowance is CHAS's homes not split by rent (lacking a complete kitchen or plumbing),
+  // kept apart from the ACS no-cash-rent count (Codex on #3552).
+  const noCash = record.demand_source === 'chas_renter_by_hamfi' && 'renter_units_unsplit_chas' in record ? record.renter_units_unsplit_chas : record.renter_units_no_cash_rent;
   assert(Number.isInteger(noCash) && noCash >= 0, `${record.fips}: no-cash-rent homes are a count`);
   let worst = 0;
   for (const band of [...bands].sort((a, b) => a - b)) {
