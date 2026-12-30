@@ -11,9 +11,9 @@
     "params": {
       "min_rate_denominator": 50
     },
-    "generated_at": "2026-12-29T23:05:14Z",
-    "source_commit": "1c039f4794",
-    "based_on": "2026-12-29T23:04:18Z"
+    "generated_at": "2026-12-30T00:01:28Z",
+    "source_commit": "2b621322d5",
+    "based_on": "2026-12-30T00:00:37Z"
   },
   "rankings": [
     {
@@ -37,14 +37,14 @@
       "overall_need_score": 87.0
     },
     {
-      "geoid": "0841835",
+      "geoid": "0823300",
       "rank": 5,
-      "overall_need_score": 86.7
+      "overall_need_score": 86.6
     },
     {
-      "geoid": "0823300",
+      "geoid": "0841835",
       "rank": 6,
-      "overall_need_score": 86.6
+      "overall_need_score": 86.5
     },
     {
       "geoid": "0857630",
@@ -74,7 +74,7 @@
     {
       "geoid": "0845255",
       "rank": 12,
-      "overall_need_score": 82.6
+      "overall_need_score": 82.8
     },
     {
       "geoid": "0826270",
@@ -157,19 +157,19 @@
       "overall_need_score": 78.5
     },
     {
-      "geoid": "08117",
+      "geoid": "0845970",
       "rank": 29,
-      "overall_need_score": 78.3
+      "overall_need_score": 78.4
     },
     {
-      "geoid": "0830780",
+      "geoid": "08117",
       "rank": 30,
       "overall_need_score": 78.3
     },
     {
-      "geoid": "0845970",
+      "geoid": "0830780",
       "rank": 31,
-      "overall_need_score": 78.2
+      "overall_need_score": 78.3
     },
     {
       "geoid": "0877290",
@@ -302,14 +302,14 @@
       "overall_need_score": 74.0
     },
     {
-      "geoid": "0828690",
+      "geoid": "0883120",
       "rank": 58,
-      "overall_need_score": 74.0
+      "overall_need_score": 73.9
     },
     {
-      "geoid": "0883120",
+      "geoid": "0828690",
       "rank": 59,
-      "overall_need_score": 73.9
+      "overall_need_score": 73.8
     },
     {
       "geoid": "0824785",
@@ -457,12 +457,12 @@
       "overall_need_score": 69.0
     },
     {
-      "geoid": "0833640",
+      "geoid": "0825550",
       "rank": 89,
-      "overall_need_score": 69.0
+      "overall_need_score": 68.8
     },
     {
-      "geoid": "0825550",
+      "geoid": "0833640",
       "rank": 90,
       "overall_need_score": 68.8
     },
@@ -507,14 +507,14 @@
       "overall_need_score": 67.4
     },
     {
-      "geoid": "0820000",
+      "geoid": "0808675",
       "rank": 99,
       "overall_need_score": 67.1
     },
     {
-      "geoid": "0808675",
+      "geoid": "0820000",
       "rank": 100,
-      "overall_need_score": 66.9
+      "overall_need_score": 67.1
     },
     {
       "geoid": "0883230",
@@ -572,7 +572,7 @@
       "overall_need_score": 65.9
     },
     {
-      "geoid": "0855980",
+      "geoid": "0848445",
       "rank": 112,
       "overall_need_score": 65.0
     },
@@ -582,19 +582,19 @@
       "overall_need_score": 65.0
     },
     {
-      "geoid": "0812635",
+      "geoid": "0855980",
       "rank": 114,
-      "overall_need_score": 64.7
+      "overall_need_score": 64.9
     },
     {
-      "geoid": "0848445",
+      "geoid": "0812635",
       "rank": 115,
-      "overall_need_score": 64.5
+      "overall_need_score": 64.8
     },
     {
       "geoid": "0862000",
       "rank": 116,
-      "overall_need_score": 64.5
+      "overall_need_score": 64.8
     },
     {
       "geoid": "0857465",
@@ -607,14 +607,14 @@
       "overall_need_score": 64.4
     },
     {
-      "geoid": "0852570",
+      "geoid": "0833695",
       "rank": 119,
-      "overall_need_score": 64.2
+      "overall_need_score": 64.1
     },
     {
-      "geoid": "0833695",
+      "geoid": "0852570",
       "rank": 120,
-      "overall_need_score": 64.1
+      "overall_need_score": 64.0
     },
     {
       "geoid": "0874080",
@@ -639,7 +639,7 @@
     {
       "geoid": "0824950",
       "rank": 125,
-      "overall_need_score": 63.4
+      "overall_need_score": 63.6
     },
     {
       "geoid": "0801740",
@@ -662,17 +662,17 @@
       "overall_need_score": 62.9
     },
     {
-      "geoid": "0874375",
+      "geoid": "0875640",
       "rank": 130,
+      "overall_need_score": 62.9
+    },
+    {
+      "geoid": "0874375",
+      "rank": 131,
       "overall_need_score": 62.8
     },
     {
       "geoid": "0867280",
-      "rank": 131,
-      "overall_need_score": 62.7
-    },
-    {
-      "geoid": "0875640",
       "rank": 132,
       "overall_need_score": 62.7
     },
@@ -704,7 +704,7 @@
     {
       "geoid": "0870195",
       "rank": 138,
-      "overall_need_score": 61.6
+      "overall_need_score": 61.4
     },
     {
       "geoid": "08091",
@@ -722,24 +722,24 @@
       "overall_need_score": 61.0
     },
     {
-      "geoid": "0825280",
+      "geoid": "08077",
       "rank": 142,
-      "overall_need_score": 60.9
+      "overall_need_score": 60.7
+    },
+    {
+      "geoid": "0825280",
+      "rank": 143,
+      "overall_need_score": 60.7
     },
     {
       "geoid": "0871755",
-      "rank": 143,
-      "overall_need_score": 60.9
+      "rank": 144,
+      "overall_need_score": 60.7
     },
     {
       "geoid": "0817375",
-      "rank": 144,
-      "overall_need_score": 60.8
-    },
-    {
-      "geoid": "08077",
       "rank": 145,
-      "overall_need_score": 60.7
+      "overall_need_score": 60.6
     },
     {
       "geoid": "0828360",
@@ -752,34 +752,34 @@
       "overall_need_score": 60.4
     },
     {
-      "geoid": "0812045",
+      "geoid": "0828745",
       "rank": 148,
-      "overall_need_score": 60.2
+      "overall_need_score": 60.3
     },
     {
-      "geoid": "0827700",
+      "geoid": "0812045",
       "rank": 149,
       "overall_need_score": 60.2
     },
     {
-      "geoid": "0828745",
+      "geoid": "0827700",
       "rank": 150,
       "overall_need_score": 60.2
     },
     {
-      "geoid": "0806970",
-      "rank": 151,
-      "overall_need_score": 59.7
-    },
-    {
       "geoid": "0837820",
-      "rank": 152,
-      "overall_need_score": 59.6
+      "rank": 151,
+      "overall_need_score": 60.0
     },
     {
       "geoid": "0850920",
+      "rank": 152,
+      "overall_need_score": 59.8
+    },
+    {
+      "geoid": "0806970",
       "rank": 153,
-      "overall_need_score": 59.4
+      "overall_need_score": 59.7
     },
     {
       "geoid": "0815935",
@@ -792,12 +792,12 @@
       "overall_need_score": 59.3
     },
     {
-      "geoid": "0852550",
+      "geoid": "0812945",
       "rank": 156,
-      "overall_need_score": 59.2
+      "overall_need_score": 59.0
     },
     {
-      "geoid": "0812945",
+      "geoid": "0852550",
       "rank": 157,
       "overall_need_score": 59.0
     },
@@ -832,9 +832,9 @@
       "overall_need_score": 58.0
     },
     {
-      "geoid": "0818310",
+      "geoid": "0851745",
       "rank": 164,
-      "overall_need_score": 57.9
+      "overall_need_score": 57.8
     },
     {
       "geoid": "0847070",
@@ -847,9 +847,9 @@
       "overall_need_score": 57.7
     },
     {
-      "geoid": "0851745",
+      "geoid": "0818310",
       "rank": 167,
-      "overall_need_score": 57.6
+      "overall_need_score": 57.5
     },
     {
       "geoid": "0822860",
@@ -867,49 +867,49 @@
       "overall_need_score": 57.1
     },
     {
-      "geoid": "0882130",
+      "geoid": "0886750",
       "rank": 171,
+      "overall_need_score": 57.0
+    },
+    {
+      "geoid": "0882130",
+      "rank": 172,
       "overall_need_score": 56.9
     },
     {
       "geoid": "0886117",
-      "rank": 172,
+      "rank": 173,
       "overall_need_score": 56.8
     },
     {
-      "geoid": "0838535",
-      "rank": 173,
-      "overall_need_score": 56.5
-    },
-    {
-      "geoid": "0886750",
-      "rank": 174,
-      "overall_need_score": 56.5
-    },
-    {
       "geoid": "0828800",
-      "rank": 175,
+      "rank": 174,
       "overall_need_score": 56.4
     },
     {
-      "geoid": "0845145",
-      "rank": 176,
-      "overall_need_score": 55.8
+      "geoid": "0838535",
+      "rank": 175,
+      "overall_need_score": 56.1
     },
     {
       "geoid": "0829185",
+      "rank": 176,
+      "overall_need_score": 56.0
+    },
+    {
+      "geoid": "0845145",
       "rank": 177,
+      "overall_need_score": 55.8
+    },
+    {
+      "geoid": "0844320",
+      "rank": 178,
       "overall_need_score": 55.7
     },
     {
       "geoid": "08101",
-      "rank": 178,
-      "overall_need_score": 55.6
-    },
-    {
-      "geoid": "0844320",
       "rank": 179,
-      "overall_need_score": 55.4
+      "overall_need_score": 55.6
     },
     {
       "geoid": "0828305",
@@ -1034,7 +1034,7 @@
     {
       "geoid": "0853120",
       "rank": 204,
-      "overall_need_score": 52.0
+      "overall_need_score": 51.8
     },
     {
       "geoid": "0821390",
@@ -1062,22 +1062,22 @@
       "overall_need_score": 51.4
     },
     {
-      "geoid": "0855540",
+      "geoid": "0858510",
       "rank": 210,
       "overall_need_score": 51.3
     },
     {
-      "geoid": "0858510",
-      "rank": 211,
-      "overall_need_score": 51.3
-    },
-    {
       "geoid": "0842055",
-      "rank": 212,
+      "rank": 211,
       "overall_need_score": 51.2
     },
     {
       "geoid": "0839855",
+      "rank": 212,
+      "overall_need_score": 51.1
+    },
+    {
+      "geoid": "0855540",
       "rank": 213,
       "overall_need_score": 51.1
     },
@@ -1147,24 +1147,24 @@
       "overall_need_score": 49.5
     },
     {
-      "geoid": "0877757",
+      "geoid": "0843110",
       "rank": 227,
       "overall_need_score": 49.5
     },
     {
-      "geoid": "08011",
+      "geoid": "0877757",
       "rank": 228,
-      "overall_need_score": 49.4
+      "overall_need_score": 49.5
     },
     {
-      "geoid": "0808070",
+      "geoid": "08011",
       "rank": 229,
       "overall_need_score": 49.4
     },
     {
-      "geoid": "0843110",
+      "geoid": "0808070",
       "rank": 230,
-      "overall_need_score": 49.3
+      "overall_need_score": 49.4
     },
     {
       "geoid": "0858400",
@@ -1192,44 +1192,44 @@
       "overall_need_score": 48.5
     },
     {
-      "geoid": "0827175",
+      "geoid": "0815605",
       "rank": 236,
+      "overall_need_score": 48.4
+    },
+    {
+      "geoid": "0827175",
+      "rank": 237,
       "overall_need_score": 48.3
     },
     {
       "geoid": "0816385",
-      "rank": 237,
-      "overall_need_score": 47.9
-    },
-    {
-      "geoid": "0843550",
       "rank": 238,
       "overall_need_score": 47.9
     },
     {
-      "geoid": "08019",
+      "geoid": "0843550",
       "rank": 239,
-      "overall_need_score": 47.7
+      "overall_need_score": 47.9
     },
     {
-      "geoid": "0815605",
+      "geoid": "08019",
       "rank": 240,
       "overall_need_score": 47.7
     },
     {
-      "geoid": "0856420",
+      "geoid": "0803950",
       "rank": 241,
       "overall_need_score": 47.6
     },
     {
-      "geoid": "0857850",
+      "geoid": "0856420",
       "rank": 242,
-      "overall_need_score": 47.5
+      "overall_need_score": 47.6
     },
     {
-      "geoid": "0803950",
+      "geoid": "0857850",
       "rank": 243,
-      "overall_need_score": 47.4
+      "overall_need_score": 47.5
     },
     {
       "geoid": "0841560",
@@ -1287,19 +1287,19 @@
       "overall_need_score": 46.6
     },
     {
-      "geoid": "0835070",
-      "rank": 255,
-      "overall_need_score": 46.4
-    },
-    {
       "geoid": "0858592",
-      "rank": 256,
+      "rank": 255,
       "overall_need_score": 46.3
     },
     {
       "geoid": "0859885",
-      "rank": 257,
+      "rank": 256,
       "overall_need_score": 46.3
+    },
+    {
+      "geoid": "0835070",
+      "rank": 257,
+      "overall_need_score": 46.2
     },
     {
       "geoid": "0873715",
@@ -1309,7 +1309,7 @@
     {
       "geoid": "0829955",
       "rank": 259,
-      "overall_need_score": 45.9
+      "overall_need_score": 46.1
     },
     {
       "geoid": "0853875",
@@ -1354,7 +1354,7 @@
     {
       "geoid": "0801530",
       "rank": 268,
-      "overall_need_score": 44.8
+      "overall_need_score": 44.6
     },
     {
       "geoid": "0864255",
@@ -1367,32 +1367,32 @@
       "overall_need_score": 44.3
     },
     {
-      "geoid": "0886310",
-      "rank": 271,
-      "overall_need_score": 44.3
-    },
-    {
       "geoid": "0867040",
-      "rank": 272,
-      "overall_need_score": 44.2
-    },
-    {
-      "geoid": "0882735",
-      "rank": 273,
+      "rank": 271,
       "overall_need_score": 44.2
     },
     {
       "geoid": "0874275",
-      "rank": 274,
+      "rank": 272,
+      "overall_need_score": 44.1
+    },
+    {
+      "geoid": "0886310",
+      "rank": 273,
       "overall_need_score": 44.1
     },
     {
       "geoid": "0837215",
-      "rank": 275,
+      "rank": 274,
       "overall_need_score": 44.0
     },
     {
       "geoid": "08109",
+      "rank": 275,
+      "overall_need_score": 43.9
+    },
+    {
+      "geoid": "0882735",
       "rank": 276,
       "overall_need_score": 43.9
     },
@@ -1467,34 +1467,34 @@
       "overall_need_score": 42.2
     },
     {
-      "geoid": "0844695",
+      "geoid": "0812900",
       "rank": 291,
       "overall_need_score": 42.1
     },
     {
-      "geoid": "0872320",
+      "geoid": "0844695",
       "rank": 292,
       "overall_need_score": 42.1
     },
     {
-      "geoid": "08007",
+      "geoid": "0872320",
       "rank": 293,
-      "overall_need_score": 42.0
+      "overall_need_score": 42.1
     },
     {
-      "geoid": "0809555",
+      "geoid": "08007",
       "rank": 294,
       "overall_need_score": 42.0
     },
     {
-      "geoid": "0880095",
+      "geoid": "0809555",
       "rank": 295,
       "overall_need_score": 42.0
     },
     {
-      "geoid": "0812900",
+      "geoid": "0880095",
       "rank": 296,
-      "overall_need_score": 41.9
+      "overall_need_score": 42.0
     },
     {
       "geoid": "0860600",
@@ -1547,79 +1547,79 @@
       "overall_need_score": 40.6
     },
     {
-      "geoid": "0866895",
+      "geoid": "0869150",
       "rank": 307,
       "overall_need_score": 40.6
     },
     {
-      "geoid": "0869150",
-      "rank": 308,
-      "overall_need_score": 40.6
-    },
-    {
-      "geoid": "0851250",
-      "rank": 309,
-      "overall_need_score": 40.4
-    },
-    {
       "geoid": "0844375",
-      "rank": 310,
+      "rank": 308,
       "overall_need_score": 40.3
     },
     {
       "geoid": "0882900",
-      "rank": 311,
+      "rank": 309,
       "overall_need_score": 40.3
     },
     {
       "geoid": "0836610",
-      "rank": 312,
+      "rank": 310,
       "overall_need_score": 40.2
     },
     {
       "geoid": "0819795",
-      "rank": 313,
+      "rank": 311,
       "overall_need_score": 40.1
     },
     {
       "geoid": "0839800",
-      "rank": 314,
+      "rank": 312,
       "overall_need_score": 40.1
     },
     {
       "geoid": "0865190",
-      "rank": 315,
+      "rank": 313,
       "overall_need_score": 40.1
     },
     {
+      "geoid": "0851250",
+      "rank": 314,
+      "overall_need_score": 40.0
+    },
+    {
       "geoid": "0845695",
-      "rank": 316,
+      "rank": 315,
       "overall_need_score": 39.8
     },
     {
       "geoid": "0852820",
-      "rank": 317,
+      "rank": 316,
       "overall_need_score": 39.8
     },
     {
       "geoid": "0802905",
+      "rank": 317,
+      "overall_need_score": 39.6
+    },
+    {
+      "geoid": "0866895",
       "rank": 318,
       "overall_need_score": 39.6
     },
     {
-      "geoid": "0807410",
-      "rank": 319,
-      "overall_need_score": 39.6
-    },
-    {
       "geoid": "0860765",
-      "rank": 320,
+      "rank": 319,
       "overall_need_score": 39.5
     },
     {
       "geoid": "0883450",
-      "rank": 321,
+      "rank": 320,
       "overall_need_score": 39.5
+    },
+    {
+      "geoid": "0807410",
+      "rank": 321,
+      "overall_need_score": 39.4
     },
     {
       "geoid": "0820770",
@@ -1692,19 +1692,19 @@
       "overall_need_score": 37.7
     },
     {
-      "geoid": "0818640",
-      "rank": 336,
-      "overall_need_score": 37.1
-    },
-    {
       "geoid": "08099",
-      "rank": 337,
+      "rank": 336,
       "overall_need_score": 37.0
     },
     {
       "geoid": "0870635",
-      "rank": 338,
+      "rank": 337,
       "overall_need_score": 37.0
+    },
+    {
+      "geoid": "0818640",
+      "rank": 338,
+      "overall_need_score": 36.9
     },
     {
       "geoid": "0882460",
@@ -1722,17 +1722,17 @@
       "overall_need_score": 36.7
     },
     {
-      "geoid": "0844980",
-      "rank": 342,
-      "overall_need_score": 36.7
-    },
-    {
       "geoid": "0878610",
-      "rank": 343,
+      "rank": 342,
       "overall_need_score": 36.6
     },
     {
       "geoid": "0838810",
+      "rank": 343,
+      "overall_need_score": 36.5
+    },
+    {
+      "geoid": "0844980",
       "rank": 344,
       "overall_need_score": 36.5
     },
@@ -1742,22 +1742,22 @@
       "overall_need_score": 36.5
     },
     {
-      "geoid": "0867005",
-      "rank": 346,
-      "overall_need_score": 36.5
-    },
-    {
       "geoid": "08125",
-      "rank": 347,
+      "rank": 346,
       "overall_need_score": 36.4
     },
     {
       "geoid": "0859520",
-      "rank": 348,
+      "rank": 347,
       "overall_need_score": 36.4
     },
     {
       "geoid": "0863320",
+      "rank": 348,
+      "overall_need_score": 36.3
+    },
+    {
+      "geoid": "0867005",
       "rank": 349,
       "overall_need_score": 36.3
     },
@@ -1812,24 +1812,24 @@
       "overall_need_score": 35.0
     },
     {
-      "geoid": "0831605",
-      "rank": 360,
-      "overall_need_score": 35.0
-    },
-    {
       "geoid": "08003",
-      "rank": 361,
+      "rank": 360,
       "overall_need_score": 34.9
     },
     {
       "geoid": "0852210",
-      "rank": 362,
+      "rank": 361,
       "overall_need_score": 34.9
     },
     {
       "geoid": "0864870",
-      "rank": 363,
+      "rank": 362,
       "overall_need_score": 34.9
+    },
+    {
+      "geoid": "0831605",
+      "rank": 363,
+      "overall_need_score": 34.7
     },
     {
       "geoid": "0811260",
@@ -1842,14 +1842,14 @@
       "overall_need_score": 34.6
     },
     {
-      "geoid": "0842110",
+      "geoid": "0878345",
       "rank": 366,
-      "overall_need_score": 34.4
+      "overall_need_score": 34.3
     },
     {
-      "geoid": "0878345",
+      "geoid": "0842110",
       "rank": 367,
-      "overall_need_score": 34.3
+      "overall_need_score": 34.2
     },
     {
       "geoid": "0851690",
@@ -1867,14 +1867,14 @@
       "overall_need_score": 33.7
     },
     {
-      "geoid": "0834960",
+      "geoid": "0864970",
       "rank": 371,
       "overall_need_score": 33.5
     },
     {
-      "geoid": "0864970",
+      "geoid": "0807025",
       "rank": 372,
-      "overall_need_score": 33.5
+      "overall_need_score": 33.4
     },
     {
       "geoid": "0884770",
@@ -1887,27 +1887,27 @@
       "overall_need_score": 33.3
     },
     {
-      "geoid": "0850040",
+      "geoid": "0834960",
       "rank": 375,
       "overall_need_score": 33.3
     },
     {
-      "geoid": "0807025",
+      "geoid": "0838370",
       "rank": 376,
       "overall_need_score": 33.2
     },
     {
-      "geoid": "0838370",
+      "geoid": "0884000",
       "rank": 377,
       "overall_need_score": 33.2
     },
     {
-      "geoid": "0884000",
+      "geoid": "08021",
       "rank": 378,
-      "overall_need_score": 33.2
+      "overall_need_score": 33.1
     },
     {
-      "geoid": "08021",
+      "geoid": "0850040",
       "rank": 379,
       "overall_need_score": 33.1
     },
@@ -1937,14 +1937,14 @@
       "overall_need_score": 32.9
     },
     {
-      "geoid": "0883500",
+      "geoid": "0861315",
       "rank": 385,
-      "overall_need_score": 32.8
+      "overall_need_score": 32.9
     },
     {
-      "geoid": "0861315",
+      "geoid": "0883500",
       "rank": 386,
-      "overall_need_score": 32.7
+      "overall_need_score": 32.8
     },
     {
       "geoid": "0879105",
@@ -1952,19 +1952,19 @@
       "overall_need_score": 32.7
     },
     {
-      "geoid": "0868105",
+      "geoid": "0851635",
       "rank": 388,
-      "overall_need_score": 32.6
+      "overall_need_score": 32.5
     },
     {
-      "geoid": "0851635",
+      "geoid": "0868105",
       "rank": 389,
-      "overall_need_score": 32.5
+      "overall_need_score": 32.4
     },
     {
       "geoid": "0869700",
       "rank": 390,
-      "overall_need_score": 32.5
+      "overall_need_score": 32.3
     },
     {
       "geoid": "08071",
@@ -2007,14 +2007,14 @@
       "overall_need_score": 31.5
     },
     {
-      "geoid": "0856475",
+      "geoid": "08089",
       "rank": 399,
-      "overall_need_score": 31.5
+      "overall_need_score": 31.4
     },
     {
-      "geoid": "08089",
+      "geoid": "0856475",
       "rank": 400,
-      "overall_need_score": 31.4
+      "overall_need_score": 31.3
     },
     {
       "geoid": "0860655",
@@ -2037,12 +2037,12 @@
       "overall_need_score": 30.7
     },
     {
-      "geoid": "08025",
+      "geoid": "0863045",
       "rank": 405,
-      "overall_need_score": 30.6
+      "overall_need_score": 30.7
     },
     {
-      "geoid": "0806530",
+      "geoid": "08025",
       "rank": 406,
       "overall_need_score": 30.6
     },
@@ -2052,17 +2052,17 @@
       "overall_need_score": 30.6
     },
     {
-      "geoid": "0849325",
+      "geoid": "0806530",
       "rank": 408,
       "overall_need_score": 30.5
     },
     {
-      "geoid": "0806090",
+      "geoid": "0849325",
       "rank": 409,
-      "overall_need_score": 30.4
+      "overall_need_score": 30.5
     },
     {
-      "geoid": "0863045",
+      "geoid": "0806090",
       "rank": 410,
       "overall_need_score": 30.4
     },
@@ -2082,14 +2082,14 @@
       "overall_need_score": 30.0
     },
     {
-      "geoid": "0834520",
+      "geoid": "0849875",
       "rank": 414,
       "overall_need_score": 30.0
     },
     {
-      "geoid": "0849875",
+      "geoid": "0834520",
       "rank": 415,
-      "overall_need_score": 30.0
+      "overall_need_score": 29.8
     },
     {
       "geoid": "0857300",
@@ -2194,7 +2194,7 @@
     {
       "geoid": "0802355",
       "rank": 436,
-      "overall_need_score": 27.0
+      "overall_need_score": 26.9
     },
     {
       "geoid": "0878335",
@@ -2207,39 +2207,39 @@
       "overall_need_score": 26.8
     },
     {
-      "geoid": "0882350",
+      "geoid": "0819355",
       "rank": 439,
       "overall_need_score": 26.6
     },
     {
-      "geoid": "0800760",
+      "geoid": "0882350",
       "rank": 440,
+      "overall_need_score": 26.6
+    },
+    {
+      "geoid": "0800760",
+      "rank": 441,
       "overall_need_score": 26.5
     },
     {
       "geoid": "0878280",
-      "rank": 441,
+      "rank": 442,
       "overall_need_score": 26.2
     },
     {
       "geoid": "0824290",
-      "rank": 442,
+      "rank": 443,
       "overall_need_score": 26.0
     },
     {
       "geoid": "08033",
-      "rank": 443,
+      "rank": 444,
       "overall_need_score": 25.9
     },
     {
       "geoid": "08111",
-      "rank": 444,
-      "overall_need_score": 25.8
-    },
-    {
-      "geoid": "0819355",
       "rank": 445,
-      "overall_need_score": 25.5
+      "overall_need_score": 25.8
     },
     {
       "geoid": "0841065",
@@ -2247,42 +2247,42 @@
       "overall_need_score": 25.5
     },
     {
-      "geoid": "08027",
+      "geoid": "0839195",
       "rank": 447,
+      "overall_need_score": 25.4
+    },
+    {
+      "geoid": "08027",
+      "rank": 448,
       "overall_need_score": 25.3
     },
     {
       "geoid": "0808620",
-      "rank": 448,
+      "rank": 449,
       "overall_need_score": 25.2
     },
     {
       "geoid": "0812855",
-      "rank": 449,
-      "overall_need_score": 24.9
-    },
-    {
-      "geoid": "0831550",
       "rank": 450,
       "overall_need_score": 24.9
     },
     {
-      "geoid": "0841010",
+      "geoid": "0831550",
       "rank": 451,
       "overall_need_score": 24.9
     },
     {
-      "geoid": "0826875",
+      "geoid": "0841010",
       "rank": 452,
+      "overall_need_score": 24.9
+    },
+    {
+      "geoid": "0826875",
+      "rank": 453,
       "overall_need_score": 24.8
     },
     {
       "geoid": "08095",
-      "rank": 453,
-      "overall_need_score": 24.7
-    },
-    {
-      "geoid": "0839195",
       "rank": 454,
       "overall_need_score": 24.7
     },
@@ -2409,7 +2409,7 @@
     {
       "geoid": "0807190",
       "rank": 479,
-      "overall_need_score": 21.7
+      "overall_need_score": 21.6
     },
     {
       "geoid": "0879270",
@@ -2457,39 +2457,39 @@
       "overall_need_score": 20.7
     },
     {
-      "geoid": "0824235",
+      "geoid": "0807795",
       "rank": 489,
       "overall_need_score": 20.6
     },
     {
-      "geoid": "0828830",
+      "geoid": "0824235",
       "rank": 490,
       "overall_need_score": 20.6
     },
     {
-      "geoid": "0850380",
+      "geoid": "0828830",
       "rank": 491,
       "overall_need_score": 20.6
     },
     {
-      "geoid": "0839745",
+      "geoid": "0850380",
       "rank": 492,
+      "overall_need_score": 20.6
+    },
+    {
+      "geoid": "0839745",
+      "rank": 493,
       "overall_need_score": 20.5
     },
     {
       "geoid": "0821265",
-      "rank": 493,
+      "rank": 494,
       "overall_need_score": 20.4
     },
     {
       "geoid": "08055",
-      "rank": 494,
-      "overall_need_score": 20.1
-    },
-    {
-      "geoid": "0817925",
       "rank": 495,
-      "overall_need_score": 20.0
+      "overall_need_score": 20.1
     },
     {
       "geoid": "0844100",
@@ -2512,7 +2512,7 @@
       "overall_need_score": 19.8
     },
     {
-      "geoid": "0848555",
+      "geoid": "0817925",
       "rank": 500,
       "overall_need_score": 19.8
     },
@@ -2527,12 +2527,12 @@
       "overall_need_score": 19.7
     },
     {
-      "geoid": "0807795",
+      "geoid": "0835860",
       "rank": 503,
       "overall_need_score": 19.7
     },
     {
-      "geoid": "0835860",
+      "geoid": "0848555",
       "rank": 504,
       "overall_need_score": 19.7
     },
@@ -2602,19 +2602,19 @@
       "overall_need_score": 18.8
     },
     {
-      "geoid": "0837380",
-      "rank": 518,
-      "overall_need_score": 18.7
-    },
-    {
       "geoid": "0829680",
-      "rank": 519,
+      "rank": 518,
       "overall_need_score": 18.6
     },
     {
       "geoid": "0867500",
-      "rank": 520,
+      "rank": 519,
       "overall_need_score": 18.6
+    },
+    {
+      "geoid": "0837380",
+      "rank": 520,
+      "overall_need_score": 18.5
     },
     {
       "geoid": "0858960",
@@ -2687,14 +2687,14 @@
       "overall_need_score": 14.8
     },
     {
-      "geoid": "0829845",
+      "geoid": "0818420",
       "rank": 535,
       "overall_need_score": 14.6
     },
     {
-      "geoid": "0818420",
+      "geoid": "0829845",
       "rank": 536,
-      "overall_need_score": 14.5
+      "overall_need_score": 14.6
     },
     {
       "geoid": "0817485",
@@ -2704,7 +2704,7 @@
     {
       "geoid": "0842330",
       "rank": 538,
-      "overall_need_score": 13.8
+      "overall_need_score": 13.9
     },
     {
       "geoid": "0808530",
@@ -2724,7 +2724,7 @@
     {
       "geoid": "0807571",
       "rank": 542,
-      "overall_need_score": 10.5
+      "overall_need_score": 10.4
     },
     {
       "geoid": "0829240",

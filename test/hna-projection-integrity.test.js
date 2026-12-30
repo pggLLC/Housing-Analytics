@@ -994,17 +994,27 @@ function assertPermitNeedFollowsPlaceProjections() {
 }
 
 // Wear-out follows a town's existing homes (household share), not the growth split: a built-out town with a zero
-// growth share still loses old homes (Codex on HA #3560). Manitou Springs, El Paso County.
+// growth share still loses old homes (Codex on HA #3560). Calhan, El Paso County. A town needs a recorded permit
+// share to count as built out (paul, 29 Dec 2026): Manitou Springs has none, so it keeps the mix.
 function assertWearOutFollowsHouseholdShare() {
   const places = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/hna/projections/places.json'), 'utf8')).places;
   const county = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/hna/projections/08041.json'), 'utf8'));
-  const m = places['0848445'];
-  assert(m && m.shares.blended === 0 && m.shares.basis === 'growth_built_out', 'Manitou Springs is a built-out town with a zero growth share');
+  const m = places['0811260'];
+  assert(m && m.shares.blended === 0 && m.shares.basis === 'growth_built_out' && m.shares.recent_signals.permits_16_25 != null,
+    'Calhan is a built-out town with a zero growth share and a recorded permit share');
   const i = m.years.indexOf(2036), j = county.years.indexOf(2036);
   const want = county.housing_need.replacement.cumulative_units[j] * m.shares.household;
-  assert(m.replacement_cumulative[i] > 0, 'Manitou Springs still has homes that wear out');
+  assert(m.replacement_cumulative[i] > 0, 'Calhan still has homes that wear out');
   assert(Math.abs(m.replacement_cumulative[i] - want) < 0.5 + 0.001 * want,
-    `Manitou Springs wear-out ${m.replacement_cumulative[i]} = county ${county.housing_need.replacement.cumulative_units[j]} x household share ${m.shares.household}`);
+    `Calhan wear-out ${m.replacement_cumulative[i]} = county ${county.housing_need.replacement.cumulative_units[j]} x household share ${m.shares.household}`);
+  for (const [id, r] of Object.entries(places)) {
+    if (r.shares && r.shares.basis === 'growth_built_out') {
+      const sig = r.shares.recent_signals || {};
+      assert(Object.keys(sig).some((k) => k.startsWith('permits_') && sig[k] != null), `${id} counts as built out without a permit share`);
+    }
+  }
+  const ms = places['0848445'];
+  assert(ms && ms.shares.basis === 'household_growth_recent', 'Manitou Springs (no permit share) keeps the mix');
 }
 
 (async function main() {

@@ -1,7 +1,7 @@
 {
   "schema": "hna-ownership-need/v1",
   "generated_from": {
-    "ranking_index_generated_at": "2026-12-29T23:04:18Z",
+    "ranking_index_generated_at": "2026-12-30T00:00:37Z",
     "engine": "js/hna/hna-ownership-need.js",
     "builder": "scripts/hna/build_jurisdiction_metrics_digest.mjs"
   },
@@ -1884,6 +1884,37 @@
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
+    "0824785": {
+      "geoid": "0824785",
+      "name": "Englewood (city)",
+      "type": "place",
+      "recommendation": "Deep affordability priority",
+      "recommendation_detail": "Severe burden among the lowest-income renter households points first to deep rental affordability and supportive subsidy tools.",
+      "data_quality": "High",
+      "renter_cost_burdened": 4153,
+      "owner_cost_burdened": 1431,
+      "severe_renter_cost_burdened": 1804,
+      "moderate_income_renter_households": 2985,
+      "moderate_income_owner_cost_burdened": 463,
+      "existing_rental_gap_lte80": 0,
+      "rental_pressure_tier": "Very High",
+      "rental_pressure_raised_by_crowding": false,
+      "overcrowding_rate": 0.0251,
+      "ownership_pressure_tier": "Low",
+      "ownership_fit_tier": "Very High",
+      "affordability_classification": "priced-out",
+      "affordability_near_line": {
+        "amiPct": 100,
+        "linePrice": 482508,
+        "pct": 2.5,
+        "becomes": "stretch"
+      },
+      "caveats": [
+        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
+        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
+        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
+      ]
+    },
     "0846465": {
       "geoid": "0846465",
       "name": "Loveland (city)",
@@ -1956,37 +1987,6 @@
       "ownership_fit_tier": "High",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
-      "caveats": [
-        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
-        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
-      ]
-    },
-    "0824785": {
-      "geoid": "0824785",
-      "name": "Englewood (city)",
-      "type": "place",
-      "recommendation": "Deep affordability priority",
-      "recommendation_detail": "Severe burden among the lowest-income renter households points first to deep rental affordability and supportive subsidy tools.",
-      "data_quality": "High",
-      "renter_cost_burdened": 4153,
-      "owner_cost_burdened": 1431,
-      "severe_renter_cost_burdened": 1804,
-      "moderate_income_renter_households": 2985,
-      "moderate_income_owner_cost_burdened": 463,
-      "existing_rental_gap_lte80": 0,
-      "rental_pressure_tier": "Very High",
-      "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": 0.0251,
-      "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "Very High",
-      "affordability_classification": "priced-out",
-      "affordability_near_line": {
-        "amiPct": 100,
-        "linePrice": 482508,
-        "pct": 2.5,
-        "becomes": "stretch"
-      },
       "caveats": [
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
         "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
@@ -2129,32 +2129,6 @@
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
-    "0803455": {
-      "geoid": "0803455",
-      "name": "Arvada (city)",
-      "type": "place",
-      "recommendation": "Deep affordability priority",
-      "recommendation_detail": "Severe burden among the lowest-income renter households points first to deep rental affordability and supportive subsidy tools.",
-      "data_quality": "High",
-      "renter_cost_burdened": 6078,
-      "owner_cost_burdened": 6624,
-      "severe_renter_cost_burdened": 3218,
-      "moderate_income_renter_households": 4045,
-      "moderate_income_owner_cost_burdened": 3130,
-      "existing_rental_gap_lte80": 0,
-      "rental_pressure_tier": "High",
-      "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": 0.0068,
-      "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "High",
-      "affordability_classification": "priced-out",
-      "affordability_near_line": null,
-      "caveats": [
-        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
-        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
-      ]
-    },
     "0875585": {
       "geoid": "0875585",
       "name": "Sunshine (CDP)",
@@ -2180,6 +2154,32 @@
         "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
         "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
+      ]
+    },
+    "0803455": {
+      "geoid": "0803455",
+      "name": "Arvada (city)",
+      "type": "place",
+      "recommendation": "Deep affordability priority",
+      "recommendation_detail": "Severe burden among the lowest-income renter households points first to deep rental affordability and supportive subsidy tools.",
+      "data_quality": "High",
+      "renter_cost_burdened": 6078,
+      "owner_cost_burdened": 6624,
+      "severe_renter_cost_burdened": 3218,
+      "moderate_income_renter_households": 4045,
+      "moderate_income_owner_cost_burdened": 3130,
+      "existing_rental_gap_lte80": 0,
+      "rental_pressure_tier": "High",
+      "rental_pressure_raised_by_crowding": false,
+      "overcrowding_rate": 0.0068,
+      "ownership_pressure_tier": "Low",
+      "ownership_fit_tier": "High",
+      "affordability_classification": "priced-out",
+      "affordability_near_line": null,
+      "caveats": [
+        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
+        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
+        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
     "0812470": {
@@ -2444,6 +2444,32 @@
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
+    "0833640": {
+      "geoid": "0833640",
+      "name": "Gunnison (city)",
+      "type": "place",
+      "recommendation": "Deep affordability priority",
+      "recommendation_detail": "Severe burden among the lowest-income renter households points first to deep rental affordability and supportive subsidy tools.",
+      "data_quality": "High",
+      "renter_cost_burdened": 834,
+      "owner_cost_burdened": 328,
+      "severe_renter_cost_burdened": 580,
+      "moderate_income_renter_households": 690,
+      "moderate_income_owner_cost_burdened": 59,
+      "existing_rental_gap_lte80": 0,
+      "rental_pressure_tier": "Very High",
+      "rental_pressure_raised_by_crowding": false,
+      "overcrowding_rate": 0,
+      "ownership_pressure_tier": "Moderate",
+      "ownership_fit_tier": "Very High",
+      "affordability_classification": "priced-out",
+      "affordability_near_line": null,
+      "caveats": [
+        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
+        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
+        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
+      ]
+    },
     "08123": {
       "geoid": "08123",
       "name": "Weld County",
@@ -2488,32 +2514,6 @@
       "overcrowding_rate": 0.0185,
       "ownership_pressure_tier": "Very High",
       "ownership_fit_tier": "Low",
-      "affordability_classification": "priced-out",
-      "affordability_near_line": null,
-      "caveats": [
-        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
-        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
-      ]
-    },
-    "0833640": {
-      "geoid": "0833640",
-      "name": "Gunnison (city)",
-      "type": "place",
-      "recommendation": "Deep affordability priority",
-      "recommendation_detail": "Severe burden among the lowest-income renter households points first to deep rental affordability and supportive subsidy tools.",
-      "data_quality": "High",
-      "renter_cost_burdened": 834,
-      "owner_cost_burdened": 328,
-      "severe_renter_cost_burdened": 580,
-      "moderate_income_renter_households": 690,
-      "moderate_income_owner_cost_burdened": 59,
-      "existing_rental_gap_lte80": 0,
-      "rental_pressure_tier": "Very High",
-      "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": 0,
-      "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "Very High",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -2764,37 +2764,6 @@
         "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
       ]
     },
-    "0808675": {
-      "geoid": "0808675",
-      "name": "Brighton (city)",
-      "type": "place",
-      "recommendation": "Rental + ownership mix",
-      "recommendation_detail": "This may support a mixed strategy: LIHTC rental for lower-income and rent-burdened households, paired with deed-restricted or shared-equity homes for moderate-income households that cannot access market ownership. Deep need too: 63.1% of renter households at or below 30% AMI (590 households) pay more than half their income on housing, so deep rental subsidy belongs in the mix.",
-      "data_quality": "High",
-      "renter_cost_burdened": 1819,
-      "owner_cost_burdened": 2848,
-      "severe_renter_cost_burdened": 690,
-      "moderate_income_renter_households": 1290,
-      "moderate_income_owner_cost_burdened": 994,
-      "existing_rental_gap_lte80": 0,
-      "rental_pressure_tier": "High",
-      "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": 0.041,
-      "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "High",
-      "affordability_classification": "priced-out",
-      "affordability_near_line": {
-        "amiPct": 100,
-        "linePrice": 482508,
-        "pct": 0.4,
-        "becomes": "stretch"
-      },
-      "caveats": [
-        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
-        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
-      ]
-    },
     "0820000": {
       "geoid": "0820000",
       "name": "Denver (city)",
@@ -2893,6 +2862,37 @@
       "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
+      "caveats": [
+        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
+        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
+        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
+      ]
+    },
+    "0808675": {
+      "geoid": "0808675",
+      "name": "Brighton (city)",
+      "type": "place",
+      "recommendation": "Rental + ownership mix",
+      "recommendation_detail": "This may support a mixed strategy: LIHTC rental for lower-income and rent-burdened households, paired with deed-restricted or shared-equity homes for moderate-income households that cannot access market ownership. Deep need too: 63.1% of renter households at or below 30% AMI (590 households) pay more than half their income on housing, so deep rental subsidy belongs in the mix.",
+      "data_quality": "High",
+      "renter_cost_burdened": 1819,
+      "owner_cost_burdened": 2848,
+      "severe_renter_cost_burdened": 690,
+      "moderate_income_renter_households": 1290,
+      "moderate_income_owner_cost_burdened": 994,
+      "existing_rental_gap_lte80": 0,
+      "rental_pressure_tier": "High",
+      "rental_pressure_raised_by_crowding": false,
+      "overcrowding_rate": 0.041,
+      "ownership_pressure_tier": "Very High",
+      "ownership_fit_tier": "High",
+      "affordability_classification": "priced-out",
+      "affordability_near_line": {
+        "amiPct": 100,
+        "linePrice": 482508,
+        "pct": 0.4,
+        "becomes": "stretch"
+      },
       "caveats": [
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
         "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
@@ -3008,6 +3008,32 @@
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
+    "0848445": {
+      "geoid": "0848445",
+      "name": "Manitou Springs (city)",
+      "type": "place",
+      "recommendation": "Deep affordability priority",
+      "recommendation_detail": "Severe burden among the lowest-income renter households points first to deep rental affordability and supportive subsidy tools.",
+      "data_quality": "High",
+      "renter_cost_burdened": 579,
+      "owner_cost_burdened": 288,
+      "severe_renter_cost_burdened": 300,
+      "moderate_income_renter_households": 380,
+      "moderate_income_owner_cost_burdened": 100,
+      "existing_rental_gap_lte80": 0,
+      "rental_pressure_tier": "Very High",
+      "rental_pressure_raised_by_crowding": false,
+      "overcrowding_rate": 0,
+      "ownership_pressure_tier": "Moderate",
+      "ownership_fit_tier": "High",
+      "affordability_classification": "priced-out",
+      "affordability_near_line": null,
+      "caveats": [
+        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
+        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
+        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
+      ]
+    },
     "0857465": {
       "geoid": "0857465",
       "name": "Park Center (CDP)",
@@ -3061,32 +3087,6 @@
         "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
       ]
     },
-    "0852570": {
-      "geoid": "0852570",
-      "name": "Mount Crested Butte (town)",
-      "type": "place",
-      "recommendation": "Rental + ownership mix",
-      "recommendation_detail": "This may support a mixed strategy: LIHTC rental for lower-income and rent-burdened households, paired with deed-restricted or shared-equity homes for moderate-income households that cannot access market ownership.",
-      "data_quality": "High",
-      "renter_cost_burdened": 55,
-      "owner_cost_burdened": 95,
-      "severe_renter_cost_burdened": 45,
-      "moderate_income_renter_households": 25,
-      "moderate_income_owner_cost_burdened": 20,
-      "existing_rental_gap_lte80": 0,
-      "rental_pressure_tier": "High",
-      "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": 0,
-      "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Low",
-      "affordability_classification": "priced-out",
-      "affordability_near_line": null,
-      "caveats": [
-        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
-        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
-      ]
-    },
     "0824950": {
       "geoid": "0824950",
       "name": "Erie (town)",
@@ -3113,6 +3113,32 @@
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
+    "0852570": {
+      "geoid": "0852570",
+      "name": "Mount Crested Butte (town)",
+      "type": "place",
+      "recommendation": "Rental + ownership mix",
+      "recommendation_detail": "This may support a mixed strategy: LIHTC rental for lower-income and rent-burdened households, paired with deed-restricted or shared-equity homes for moderate-income households that cannot access market ownership.",
+      "data_quality": "High",
+      "renter_cost_burdened": 55,
+      "owner_cost_burdened": 95,
+      "severe_renter_cost_burdened": 45,
+      "moderate_income_renter_households": 25,
+      "moderate_income_owner_cost_burdened": 20,
+      "existing_rental_gap_lte80": 0,
+      "rental_pressure_tier": "High",
+      "rental_pressure_raised_by_crowding": false,
+      "overcrowding_rate": 0,
+      "ownership_pressure_tier": "Very High",
+      "ownership_fit_tier": "Low",
+      "affordability_classification": "priced-out",
+      "affordability_near_line": null,
+      "caveats": [
+        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
+        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
+        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
+      ]
+    },
     "0831660": {
       "geoid": "0831660",
       "name": "Grand Junction (city)",
@@ -3131,32 +3157,6 @@
       "overcrowding_rate": 0.0118,
       "ownership_pressure_tier": "Moderate",
       "ownership_fit_tier": "Very High",
-      "affordability_classification": "priced-out",
-      "affordability_near_line": null,
-      "caveats": [
-        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
-        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
-      ]
-    },
-    "0848445": {
-      "geoid": "0848445",
-      "name": "Manitou Springs (city)",
-      "type": "place",
-      "recommendation": "Deep affordability priority",
-      "recommendation_detail": "Severe burden among the lowest-income renter households points first to deep rental affordability and supportive subsidy tools.",
-      "data_quality": "High",
-      "renter_cost_burdened": 579,
-      "owner_cost_burdened": 288,
-      "severe_renter_cost_burdened": 300,
-      "moderate_income_renter_households": 380,
-      "moderate_income_owner_cost_burdened": 100,
-      "existing_rental_gap_lte80": 0,
-      "rental_pressure_tier": "Very High",
-      "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": 0,
-      "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "High",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -3558,32 +3558,6 @@
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
-    "0870195": {
-      "geoid": "0870195",
-      "name": "Silt (town)",
-      "type": "place",
-      "recommendation": "Subsidized ownership strategy",
-      "recommendation_detail": "Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs 1.60 times what a 100% AMI household can buy. Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.",
-      "data_quality": "High",
-      "renter_cost_burdened": 229,
-      "owner_cost_burdened": 302,
-      "severe_renter_cost_burdened": 69,
-      "moderate_income_renter_households": 165,
-      "moderate_income_owner_cost_burdened": 142,
-      "existing_rental_gap_lte80": 26,
-      "rental_pressure_tier": "Moderate",
-      "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": 0.0129,
-      "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Moderate",
-      "affordability_classification": "priced-out",
-      "affordability_near_line": null,
-      "caveats": [
-        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
-        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
-      ]
-    },
     "0868875": {
       "geoid": "0868875",
       "name": "Sedalia (CDP)",
@@ -3629,6 +3603,32 @@
       "overcrowding_rate": 0.0014,
       "ownership_pressure_tier": "Low",
       "ownership_fit_tier": "Low",
+      "affordability_classification": "priced-out",
+      "affordability_near_line": null,
+      "caveats": [
+        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
+        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
+        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
+      ]
+    },
+    "0870195": {
+      "geoid": "0870195",
+      "name": "Silt (town)",
+      "type": "place",
+      "recommendation": "Subsidized ownership strategy",
+      "recommendation_detail": "Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs 1.60 times what a 100% AMI household can buy. Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.",
+      "data_quality": "High",
+      "renter_cost_burdened": 229,
+      "owner_cost_burdened": 302,
+      "severe_renter_cost_burdened": 69,
+      "moderate_income_renter_households": 165,
+      "moderate_income_owner_cost_burdened": 142,
+      "existing_rental_gap_lte80": 26,
+      "rental_pressure_tier": "Moderate",
+      "rental_pressure_raised_by_crowding": false,
+      "overcrowding_rate": 0.0129,
+      "ownership_pressure_tier": "Very High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -3795,32 +3795,6 @@
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
-    "0817375": {
-      "geoid": "0817375",
-      "name": "Cortez (city)",
-      "type": "place",
-      "recommendation": "Rental priority",
-      "recommendation_detail": "Rental pressure is the clearest signal; ownership-oriented strategies should be secondary unless local verification shows a specific moderate-income path. Deep need too: 65.1% of renter households at or below 30% AMI (280 households) pay more than half their income on housing, so deep rental subsidy belongs in the mix.",
-      "data_quality": "High",
-      "renter_cost_burdened": 724,
-      "owner_cost_burdened": 394,
-      "severe_renter_cost_burdened": 280,
-      "moderate_income_renter_households": 390,
-      "moderate_income_owner_cost_burdened": 160,
-      "existing_rental_gap_lte80": 0,
-      "rental_pressure_tier": "High",
-      "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": 0.0153,
-      "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "Low",
-      "affordability_classification": "priced-out",
-      "affordability_near_line": null,
-      "caveats": [
-        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
-        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
-      ]
-    },
     "08077": {
       "geoid": "08077",
       "name": "Mesa County",
@@ -3847,24 +3821,24 @@
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
-    "0871755": {
-      "geoid": "0871755",
-      "name": "Snowmass Village (town)",
+    "0817375": {
+      "geoid": "0817375",
+      "name": "Cortez (city)",
       "type": "place",
-      "recommendation": "Subsidized ownership strategy",
-      "recommendation_detail": "Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs 5.35 times what a 100% AMI household can buy. Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.",
+      "recommendation": "Rental priority",
+      "recommendation_detail": "Rental pressure is the clearest signal; ownership-oriented strategies should be secondary unless local verification shows a specific moderate-income path. Deep need too: 65.1% of renter households at or below 30% AMI (280 households) pay more than half their income on housing, so deep rental subsidy belongs in the mix.",
       "data_quality": "High",
-      "renter_cost_burdened": 190,
-      "owner_cost_burdened": 315,
-      "severe_renter_cost_burdened": 40,
-      "moderate_income_renter_households": 200,
-      "moderate_income_owner_cost_burdened": 200,
+      "renter_cost_burdened": 724,
+      "owner_cost_burdened": 394,
+      "severe_renter_cost_burdened": 280,
+      "moderate_income_renter_households": 390,
+      "moderate_income_owner_cost_burdened": 160,
       "existing_rental_gap_lte80": 0,
-      "rental_pressure_tier": "Moderate",
+      "rental_pressure_tier": "High",
       "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": 0,
-      "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "High",
+      "overcrowding_rate": 0.0153,
+      "ownership_pressure_tier": "Low",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -3898,6 +3872,32 @@
         "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
         "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
+      ]
+    },
+    "0871755": {
+      "geoid": "0871755",
+      "name": "Snowmass Village (town)",
+      "type": "place",
+      "recommendation": "Subsidized ownership strategy",
+      "recommendation_detail": "Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs 5.35 times what a 100% AMI household can buy. Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.",
+      "data_quality": "High",
+      "renter_cost_burdened": 190,
+      "owner_cost_burdened": 315,
+      "severe_renter_cost_burdened": 40,
+      "moderate_income_renter_households": 200,
+      "moderate_income_owner_cost_burdened": 200,
+      "existing_rental_gap_lte80": 0,
+      "rental_pressure_tier": "Moderate",
+      "rental_pressure_raised_by_crowding": false,
+      "overcrowding_rate": 0,
+      "ownership_pressure_tier": "Very High",
+      "ownership_fit_tier": "High",
+      "affordability_classification": "priced-out",
+      "affordability_near_line": null,
+      "caveats": [
+        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
+        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
+        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
     "0812945": {
@@ -3950,6 +3950,32 @@
       "caveats": [
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
         "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
+        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
+      ]
+    },
+    "0850920": {
+      "geoid": "0850920",
+      "name": "Minturn (town)",
+      "type": "place",
+      "recommendation": "Verify locally",
+      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
+      "data_quality": "Medium",
+      "renter_cost_burdened": 48,
+      "owner_cost_burdened": 73,
+      "severe_renter_cost_burdened": 8,
+      "moderate_income_renter_households": 30,
+      "moderate_income_owner_cost_burdened": 29,
+      "existing_rental_gap_lte80": 0,
+      "rental_pressure_tier": "Moderate",
+      "rental_pressure_raised_by_crowding": false,
+      "overcrowding_rate": 0,
+      "ownership_pressure_tier": "Very High",
+      "ownership_fit_tier": "Low",
+      "affordability_classification": null,
+      "affordability_near_line": null,
+      "caveats": [
+        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
+        "Usable home-value input was unavailable or flagged for review; affordability classification omitted.",
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
@@ -4010,29 +4036,29 @@
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
-    "0850920": {
-      "geoid": "0850920",
-      "name": "Minturn (town)",
+    "0837820": {
+      "geoid": "0837820",
+      "name": "Hudson (town)",
       "type": "place",
-      "recommendation": "Verify locally",
-      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
-      "data_quality": "Medium",
-      "renter_cost_burdened": 48,
-      "owner_cost_burdened": 73,
-      "severe_renter_cost_burdened": 8,
-      "moderate_income_renter_households": 30,
-      "moderate_income_owner_cost_burdened": 29,
+      "recommendation": "Rental + ownership mix",
+      "recommendation_detail": "This may support a mixed strategy: LIHTC rental for lower-income and rent-burdened households, paired with deed-restricted or shared-equity homes for moderate-income households that cannot access market ownership.",
+      "data_quality": "High",
+      "renter_cost_burdened": 63,
+      "owner_cost_burdened": 102,
+      "severe_renter_cost_burdened": 55,
+      "moderate_income_renter_households": 35,
+      "moderate_income_owner_cost_burdened": 35,
       "existing_rental_gap_lte80": 0,
-      "rental_pressure_tier": "Moderate",
-      "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": 0,
-      "ownership_pressure_tier": "Very High",
+      "rental_pressure_tier": "High",
+      "rental_pressure_raised_by_crowding": true,
+      "overcrowding_rate": 0.276,
+      "ownership_pressure_tier": "High",
       "ownership_fit_tier": "Low",
-      "affordability_classification": null,
+      "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Usable home-value input was unavailable or flagged for review; affordability classification omitted.",
+        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
@@ -4088,32 +4114,6 @@
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
-    "0837820": {
-      "geoid": "0837820",
-      "name": "Hudson (town)",
-      "type": "place",
-      "recommendation": "Rental + ownership mix",
-      "recommendation_detail": "This may support a mixed strategy: LIHTC rental for lower-income and rent-burdened households, paired with deed-restricted or shared-equity homes for moderate-income households that cannot access market ownership.",
-      "data_quality": "High",
-      "renter_cost_burdened": 63,
-      "owner_cost_burdened": 102,
-      "severe_renter_cost_burdened": 55,
-      "moderate_income_renter_households": 35,
-      "moderate_income_owner_cost_burdened": 35,
-      "existing_rental_gap_lte80": 0,
-      "rental_pressure_tier": "High",
-      "rental_pressure_raised_by_crowding": true,
-      "overcrowding_rate": 0.276,
-      "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "Low",
-      "affordability_classification": "priced-out",
-      "affordability_near_line": null,
-      "caveats": [
-        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
-        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
-      ]
-    },
     "0828250": {
       "geoid": "0828250",
       "name": "Franktown (CDP)",
@@ -4141,32 +4141,6 @@
         "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
       ]
     },
-    "0829735": {
-      "geoid": "0829735",
-      "name": "Georgetown (town)",
-      "type": "place",
-      "recommendation": "Rental + ownership mix",
-      "recommendation_detail": "This may support a mixed strategy: LIHTC rental for lower-income and rent-burdened households, paired with deed-restricted or shared-equity homes for moderate-income households that cannot access market ownership.",
-      "data_quality": "High",
-      "renter_cost_burdened": 120,
-      "owner_cost_burdened": 124,
-      "severe_renter_cost_burdened": 95,
-      "moderate_income_renter_households": 25,
-      "moderate_income_owner_cost_burdened": 24,
-      "existing_rental_gap_lte80": 0,
-      "rental_pressure_tier": "Very High",
-      "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": 0,
-      "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Low",
-      "affordability_classification": "stretch",
-      "affordability_near_line": null,
-      "caveats": [
-        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Modeled home value falls between the 80% and 100% AMI purchase thresholds; verify current listings and carrying costs locally.",
-        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
-      ]
-    },
     "0840790": {
       "geoid": "0840790",
       "name": "Kiowa (town)",
@@ -4185,32 +4159,6 @@
       "overcrowding_rate": 0.0321,
       "ownership_pressure_tier": "Moderate",
       "ownership_fit_tier": "Low",
-      "affordability_classification": "priced-out",
-      "affordability_near_line": null,
-      "caveats": [
-        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
-        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
-      ]
-    },
-    "0822860": {
-      "geoid": "0822860",
-      "name": "Eaton (town)",
-      "type": "place",
-      "recommendation": "Verify locally",
-      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
-      "data_quality": "High",
-      "renter_cost_burdened": 70,
-      "owner_cost_burdened": 489,
-      "severe_renter_cost_burdened": 0,
-      "moderate_income_renter_households": 60,
-      "moderate_income_owner_cost_burdened": 134,
-      "existing_rental_gap_lte80": 0,
-      "rental_pressure_tier": "Moderate",
-      "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": 0.0195,
-      "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -4242,6 +4190,58 @@
       "caveats": [
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
         "Modeled home value falls between the 80% and 100% AMI purchase thresholds; verify current listings and carrying costs locally.",
+        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
+      ]
+    },
+    "0829735": {
+      "geoid": "0829735",
+      "name": "Georgetown (town)",
+      "type": "place",
+      "recommendation": "Rental + ownership mix",
+      "recommendation_detail": "This may support a mixed strategy: LIHTC rental for lower-income and rent-burdened households, paired with deed-restricted or shared-equity homes for moderate-income households that cannot access market ownership.",
+      "data_quality": "High",
+      "renter_cost_burdened": 120,
+      "owner_cost_burdened": 124,
+      "severe_renter_cost_burdened": 95,
+      "moderate_income_renter_households": 25,
+      "moderate_income_owner_cost_burdened": 24,
+      "existing_rental_gap_lte80": 0,
+      "rental_pressure_tier": "Very High",
+      "rental_pressure_raised_by_crowding": false,
+      "overcrowding_rate": 0,
+      "ownership_pressure_tier": "Very High",
+      "ownership_fit_tier": "Low",
+      "affordability_classification": "stretch",
+      "affordability_near_line": null,
+      "caveats": [
+        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
+        "Modeled home value falls between the 80% and 100% AMI purchase thresholds; verify current listings and carrying costs locally.",
+        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
+      ]
+    },
+    "0822860": {
+      "geoid": "0822860",
+      "name": "Eaton (town)",
+      "type": "place",
+      "recommendation": "Verify locally",
+      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
+      "data_quality": "High",
+      "renter_cost_burdened": 70,
+      "owner_cost_burdened": 489,
+      "severe_renter_cost_burdened": 0,
+      "moderate_income_renter_households": 60,
+      "moderate_income_owner_cost_burdened": 134,
+      "existing_rental_gap_lte80": 0,
+      "rental_pressure_tier": "Moderate",
+      "rental_pressure_raised_by_crowding": false,
+      "overcrowding_rate": 0.0195,
+      "ownership_pressure_tier": "Moderate",
+      "ownership_fit_tier": "Moderate",
+      "affordability_classification": "priced-out",
+      "affordability_near_line": null,
+      "caveats": [
+        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
+        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
@@ -5342,6 +5342,32 @@
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
+    "0873935": {
+      "geoid": "0873935",
+      "name": "Sterling (city)",
+      "type": "place",
+      "recommendation": "Verify locally",
+      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
+      "data_quality": "High",
+      "renter_cost_burdened": 520,
+      "owner_cost_burdened": 643,
+      "severe_renter_cost_burdened": 180,
+      "moderate_income_renter_households": 645,
+      "moderate_income_owner_cost_burdened": 89,
+      "existing_rental_gap_lte80": 3,
+      "rental_pressure_tier": "Moderate",
+      "rental_pressure_raised_by_crowding": false,
+      "overcrowding_rate": 0.0416,
+      "ownership_pressure_tier": "Moderate",
+      "ownership_fit_tier": "Moderate",
+      "affordability_classification": "market-attainable",
+      "affordability_near_line": null,
+      "caveats": [
+        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
+        "Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.",
+        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
+      ]
+    },
     "0853120": {
       "geoid": "0853120",
       "name": "Naturita (town)",
@@ -5367,32 +5393,6 @@
         "Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.",
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
         "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
-      ]
-    },
-    "0873935": {
-      "geoid": "0873935",
-      "name": "Sterling (city)",
-      "type": "place",
-      "recommendation": "Verify locally",
-      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
-      "data_quality": "High",
-      "renter_cost_burdened": 520,
-      "owner_cost_burdened": 643,
-      "severe_renter_cost_burdened": 180,
-      "moderate_income_renter_households": 645,
-      "moderate_income_owner_cost_burdened": 89,
-      "existing_rental_gap_lte80": 3,
-      "rental_pressure_tier": "Moderate",
-      "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": 0.0416,
-      "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "Moderate",
-      "affordability_classification": "market-attainable",
-      "affordability_near_line": null,
-      "caveats": [
-        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.",
-        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
     "0862220": {
@@ -5451,37 +5451,6 @@
         "Modeled home value falls between the 80% and 100% AMI purchase thresholds; verify current listings and carrying costs locally.",
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
         "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
-      ]
-    },
-    "0854935": {
-      "geoid": "0854935",
-      "name": "Nucla (town)",
-      "type": "place",
-      "recommendation": "Rental priority",
-      "recommendation_detail": "Rental pressure is the clearest signal; ownership-oriented strategies should be secondary unless local verification shows a specific moderate-income path.",
-      "data_quality": "High",
-      "renter_cost_burdened": 43,
-      "owner_cost_burdened": 16,
-      "severe_renter_cost_burdened": 43,
-      "moderate_income_renter_households": 14,
-      "moderate_income_owner_cost_burdened": 4,
-      "existing_rental_gap_lte80": 0,
-      "rental_pressure_tier": "High",
-      "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": 0,
-      "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "Low",
-      "affordability_classification": "market-attainable",
-      "affordability_near_line": {
-        "amiPct": 80,
-        "linePrice": 261090,
-        "pct": -0.3,
-        "becomes": "stretch"
-      },
-      "caveats": [
-        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.",
-        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
     "0873943": {
@@ -5562,6 +5531,37 @@
         "Usable home-value input was unavailable or flagged for review; affordability classification omitted.",
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
         "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
+      ]
+    },
+    "0854935": {
+      "geoid": "0854935",
+      "name": "Nucla (town)",
+      "type": "place",
+      "recommendation": "Rental priority",
+      "recommendation_detail": "Rental pressure is the clearest signal; ownership-oriented strategies should be secondary unless local verification shows a specific moderate-income path.",
+      "data_quality": "High",
+      "renter_cost_burdened": 43,
+      "owner_cost_burdened": 16,
+      "severe_renter_cost_burdened": 43,
+      "moderate_income_renter_households": 14,
+      "moderate_income_owner_cost_burdened": 4,
+      "existing_rental_gap_lte80": 0,
+      "rental_pressure_tier": "High",
+      "rental_pressure_raised_by_crowding": false,
+      "overcrowding_rate": 0,
+      "ownership_pressure_tier": "Low",
+      "ownership_fit_tier": "Low",
+      "affordability_classification": "market-attainable",
+      "affordability_near_line": {
+        "amiPct": 80,
+        "linePrice": 261090,
+        "pct": -0.3,
+        "becomes": "stretch"
+      },
+      "caveats": [
+        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
+        "Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.",
+        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
     "0855540": {
@@ -5696,6 +5696,32 @@
         "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
       ]
     },
+    "0859005": {
+      "geoid": "0859005",
+      "name": "Pierce (town)",
+      "type": "place",
+      "recommendation": "Verify locally",
+      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
+      "data_quality": "High",
+      "renter_cost_burdened": 50,
+      "owner_cost_burdened": 79,
+      "severe_renter_cost_burdened": 25,
+      "moderate_income_renter_households": 25,
+      "moderate_income_owner_cost_burdened": 37,
+      "existing_rental_gap_lte80": 0,
+      "rental_pressure_tier": "High",
+      "rental_pressure_raised_by_crowding": false,
+      "overcrowding_rate": 0,
+      "ownership_pressure_tier": "Low",
+      "ownership_fit_tier": "Moderate",
+      "affordability_classification": "priced-out",
+      "affordability_near_line": null,
+      "caveats": [
+        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
+        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
+        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
+      ]
+    },
     "0820275": {
       "geoid": "0820275",
       "name": "Derby (CDP)",
@@ -5747,32 +5773,6 @@
         "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
         "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
-      ]
-    },
-    "0859005": {
-      "geoid": "0859005",
-      "name": "Pierce (town)",
-      "type": "place",
-      "recommendation": "Verify locally",
-      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
-      "data_quality": "High",
-      "renter_cost_burdened": 50,
-      "owner_cost_burdened": 79,
-      "severe_renter_cost_burdened": 25,
-      "moderate_income_renter_households": 25,
-      "moderate_income_owner_cost_burdened": 37,
-      "existing_rental_gap_lte80": 0,
-      "rental_pressure_tier": "High",
-      "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": 0,
-      "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "Moderate",
-      "affordability_classification": "priced-out",
-      "affordability_near_line": null,
-      "caveats": [
-        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
-        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
     "0840515": {
@@ -5905,37 +5905,6 @@
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
-    "0843605": {
-      "geoid": "0843605",
-      "name": "La Salle (town)",
-      "type": "place",
-      "recommendation": "Verify locally",
-      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
-      "data_quality": "High",
-      "renter_cost_burdened": 84,
-      "owner_cost_burdened": 184,
-      "severe_renter_cost_burdened": 50,
-      "moderate_income_renter_households": 45,
-      "moderate_income_owner_cost_burdened": 81,
-      "existing_rental_gap_lte80": 0,
-      "rental_pressure_tier": "High",
-      "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": 0.0029,
-      "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "Moderate",
-      "affordability_classification": "priced-out",
-      "affordability_near_line": {
-        "amiPct": 100,
-        "linePrice": 418508,
-        "pct": 2.1,
-        "becomes": "stretch"
-      },
-      "caveats": [
-        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
-        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
-      ]
-    },
     "0834630": {
       "geoid": "0834630",
       "name": "Hartsel (CDP)",
@@ -5981,6 +5950,37 @@
       "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
+      "caveats": [
+        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
+        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
+        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
+      ]
+    },
+    "0843605": {
+      "geoid": "0843605",
+      "name": "La Salle (town)",
+      "type": "place",
+      "recommendation": "Verify locally",
+      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
+      "data_quality": "High",
+      "renter_cost_burdened": 84,
+      "owner_cost_burdened": 184,
+      "severe_renter_cost_burdened": 50,
+      "moderate_income_renter_households": 45,
+      "moderate_income_owner_cost_burdened": 81,
+      "existing_rental_gap_lte80": 0,
+      "rental_pressure_tier": "High",
+      "rental_pressure_raised_by_crowding": false,
+      "overcrowding_rate": 0.0029,
+      "ownership_pressure_tier": "Moderate",
+      "ownership_fit_tier": "Moderate",
+      "affordability_classification": "priced-out",
+      "affordability_near_line": {
+        "amiPct": 100,
+        "linePrice": 418508,
+        "pct": 2.1,
+        "becomes": "stretch"
+      },
       "caveats": [
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
         "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
@@ -6142,6 +6142,33 @@
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Moderate",
       "ownership_fit_tier": "Moderate",
+      "affordability_classification": "priced-out",
+      "affordability_near_line": null,
+      "caveats": [
+        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
+        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
+        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
+        "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
+      ]
+    },
+    "0815605": {
+      "geoid": "0815605",
+      "name": "Collbran (town)",
+      "type": "place",
+      "recommendation": "Insufficient data - verify locally",
+      "recommendation_detail": "This place has 18 renter households, too few for a stable rate, so that pressure is not measured and rental and ownership need are not compared. The counts are shown as reported.",
+      "data_quality": "Low",
+      "renter_cost_burdened": 10,
+      "owner_cost_burdened": 24,
+      "severe_renter_cost_burdened": 0,
+      "moderate_income_renter_households": 4,
+      "moderate_income_owner_cost_burdened": 12,
+      "existing_rental_gap_lte80": 0,
+      "rental_pressure_tier": "Not measured",
+      "rental_pressure_raised_by_crowding": false,
+      "overcrowding_rate": 0.0408,
+      "ownership_pressure_tier": "Moderate",
+      "ownership_fit_tier": "Low",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -6315,6 +6342,37 @@
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
+    "0803950": {
+      "geoid": "0803950",
+      "name": "Ault (town)",
+      "type": "place",
+      "recommendation": "Verify locally",
+      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
+      "data_quality": "High",
+      "renter_cost_burdened": 55,
+      "owner_cost_burdened": 210,
+      "severe_renter_cost_burdened": 0,
+      "moderate_income_renter_households": 30,
+      "moderate_income_owner_cost_burdened": 102,
+      "existing_rental_gap_lte80": 0,
+      "rental_pressure_tier": "Moderate",
+      "rental_pressure_raised_by_crowding": true,
+      "overcrowding_rate": 0.0744,
+      "ownership_pressure_tier": "High",
+      "ownership_fit_tier": "Low",
+      "affordability_classification": "priced-out",
+      "affordability_near_line": {
+        "amiPct": 100,
+        "linePrice": 418508,
+        "pct": 2.6,
+        "becomes": "stretch"
+      },
+      "caveats": [
+        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
+        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
+        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
+      ]
+    },
     "0855925": {
       "geoid": "0855925",
       "name": "Orchard (CDP)",
@@ -6367,37 +6425,6 @@
         "Usable home-value input was unavailable or flagged for review; affordability classification omitted.",
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
         "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
-      ]
-    },
-    "0803950": {
-      "geoid": "0803950",
-      "name": "Ault (town)",
-      "type": "place",
-      "recommendation": "Verify locally",
-      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
-      "data_quality": "High",
-      "renter_cost_burdened": 55,
-      "owner_cost_burdened": 210,
-      "severe_renter_cost_burdened": 0,
-      "moderate_income_renter_households": 30,
-      "moderate_income_owner_cost_burdened": 102,
-      "existing_rental_gap_lte80": 0,
-      "rental_pressure_tier": "Moderate",
-      "rental_pressure_raised_by_crowding": true,
-      "overcrowding_rate": 0.0744,
-      "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "Low",
-      "affordability_classification": "priced-out",
-      "affordability_near_line": {
-        "amiPct": 100,
-        "linePrice": 418508,
-        "pct": 2.6,
-        "becomes": "stretch"
-      },
-      "caveats": [
-        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
-        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
     "0805120": {
@@ -6484,31 +6511,30 @@
         "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
       ]
     },
-    "0815605": {
-      "geoid": "0815605",
-      "name": "Collbran (town)",
+    "0841560": {
+      "geoid": "0841560",
+      "name": "Kremmling (town)",
       "type": "place",
-      "recommendation": "Insufficient data - verify locally",
-      "recommendation_detail": "This place has 18 renter households, too few for a stable rate, so that pressure is not measured and rental and ownership need are not compared. The counts are shown as reported.",
-      "data_quality": "Low",
-      "renter_cost_burdened": 10,
-      "owner_cost_burdened": 24,
-      "severe_renter_cost_burdened": 0,
-      "moderate_income_renter_households": 4,
-      "moderate_income_owner_cost_burdened": 12,
+      "recommendation": "Subsidized ownership strategy",
+      "recommendation_detail": "Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs 1.28 times what a 100% AMI household can buy. Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.",
+      "data_quality": "High",
+      "renter_cost_burdened": 37,
+      "owner_cost_burdened": 154,
+      "severe_renter_cost_burdened": 22,
+      "moderate_income_renter_households": 70,
+      "moderate_income_owner_cost_burdened": 46,
       "existing_rental_gap_lte80": 0,
-      "rental_pressure_tier": "Not measured",
+      "rental_pressure_tier": "Low",
       "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": 0.0408,
-      "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "Low",
+      "overcrowding_rate": 0.0098,
+      "ownership_pressure_tier": "Very High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
         "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
-        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
-        "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
+        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
     "0843110": {
@@ -6562,32 +6588,6 @@
         "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
         "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
-      ]
-    },
-    "0841560": {
-      "geoid": "0841560",
-      "name": "Kremmling (town)",
-      "type": "place",
-      "recommendation": "Subsidized ownership strategy",
-      "recommendation_detail": "Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs 1.28 times what a 100% AMI household can buy. Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.",
-      "data_quality": "High",
-      "renter_cost_burdened": 37,
-      "owner_cost_burdened": 154,
-      "severe_renter_cost_burdened": 22,
-      "moderate_income_renter_households": 70,
-      "moderate_income_owner_cost_burdened": 46,
-      "existing_rental_gap_lte80": 0,
-      "rental_pressure_tier": "Low",
-      "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": 0.0098,
-      "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Moderate",
-      "affordability_classification": "priced-out",
-      "affordability_near_line": null,
-      "caveats": [
-        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
-        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
     "0850480": {
@@ -6749,32 +6749,6 @@
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
-    "0835070": {
-      "geoid": "0835070",
-      "name": "Hayden (town)",
-      "type": "place",
-      "recommendation": "Verify locally",
-      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
-      "data_quality": "High",
-      "renter_cost_burdened": 70,
-      "owner_cost_burdened": 171,
-      "severe_renter_cost_burdened": 30,
-      "moderate_income_renter_households": 49,
-      "moderate_income_owner_cost_burdened": 82,
-      "existing_rental_gap_lte80": 0,
-      "rental_pressure_tier": "Low",
-      "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": 0,
-      "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "Low",
-      "affordability_classification": "priced-out",
-      "affordability_near_line": null,
-      "caveats": [
-        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
-        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
-      ]
-    },
     "0840185": {
       "geoid": "0840185",
       "name": "Keenesburg (town)",
@@ -6855,6 +6829,32 @@
         "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
       ]
     },
+    "0835070": {
+      "geoid": "0835070",
+      "name": "Hayden (town)",
+      "type": "place",
+      "recommendation": "Verify locally",
+      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
+      "data_quality": "High",
+      "renter_cost_burdened": 70,
+      "owner_cost_burdened": 171,
+      "severe_renter_cost_burdened": 30,
+      "moderate_income_renter_households": 49,
+      "moderate_income_owner_cost_burdened": 82,
+      "existing_rental_gap_lte80": 0,
+      "rental_pressure_tier": "Low",
+      "rental_pressure_raised_by_crowding": false,
+      "overcrowding_rate": 0,
+      "ownership_pressure_tier": "High",
+      "ownership_fit_tier": "Low",
+      "affordability_classification": "priced-out",
+      "affordability_near_line": null,
+      "caveats": [
+        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
+        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
+        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
+      ]
+    },
     "0858592": {
       "geoid": "0858592",
       "name": "Perry Park (CDP)",
@@ -6878,33 +6878,6 @@
       "caveats": [
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
         "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
-        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
-        "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
-      ]
-    },
-    "0827535": {
-      "geoid": "0827535",
-      "name": "Fort Garland (CDP)",
-      "type": "cdp",
-      "recommendation": "Insufficient data - verify locally",
-      "recommendation_detail": "This place has 43 renter households, too few for a stable rate, so that pressure is not measured and rental and ownership need are not compared. The counts are shown as reported.",
-      "data_quality": "Low",
-      "renter_cost_burdened": 24,
-      "owner_cost_burdened": 49,
-      "severe_renter_cost_burdened": 20,
-      "moderate_income_renter_households": 8,
-      "moderate_income_owner_cost_burdened": 0,
-      "existing_rental_gap_lte80": 8,
-      "rental_pressure_tier": "Not measured",
-      "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": 0.0479,
-      "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "Low",
-      "affordability_classification": "market-attainable",
-      "affordability_near_line": null,
-      "caveats": [
-        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.",
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
         "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
       ]
@@ -6935,6 +6908,33 @@
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
+    "0827535": {
+      "geoid": "0827535",
+      "name": "Fort Garland (CDP)",
+      "type": "cdp",
+      "recommendation": "Insufficient data - verify locally",
+      "recommendation_detail": "This place has 43 renter households, too few for a stable rate, so that pressure is not measured and rental and ownership need are not compared. The counts are shown as reported.",
+      "data_quality": "Low",
+      "renter_cost_burdened": 24,
+      "owner_cost_burdened": 49,
+      "severe_renter_cost_burdened": 20,
+      "moderate_income_renter_households": 8,
+      "moderate_income_owner_cost_burdened": 0,
+      "existing_rental_gap_lte80": 8,
+      "rental_pressure_tier": "Not measured",
+      "rental_pressure_raised_by_crowding": false,
+      "overcrowding_rate": 0.0479,
+      "ownership_pressure_tier": "Moderate",
+      "ownership_fit_tier": "Low",
+      "affordability_classification": "market-attainable",
+      "affordability_near_line": null,
+      "caveats": [
+        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
+        "Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.",
+        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
+        "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
+      ]
+    },
     "0873925": {
       "geoid": "0873925",
       "name": "Stepping Stone (CDP)",
@@ -6960,32 +6960,6 @@
         "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
         "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
-      ]
-    },
-    "0801530": {
-      "geoid": "0801530",
-      "name": "Alma (town)",
-      "type": "place",
-      "recommendation": "Rental + ownership mix",
-      "recommendation_detail": "This may support a mixed strategy: LIHTC rental for lower-income and rent-burdened households, paired with deed-restricted or shared-equity homes for moderate-income households that cannot access market ownership.",
-      "data_quality": "High",
-      "renter_cost_burdened": 52,
-      "owner_cost_burdened": 18,
-      "severe_renter_cost_burdened": 34,
-      "moderate_income_renter_households": 35,
-      "moderate_income_owner_cost_burdened": 4,
-      "existing_rental_gap_lte80": 0,
-      "rental_pressure_tier": "Very High",
-      "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": 0,
-      "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Moderate",
-      "affordability_classification": "priced-out",
-      "affordability_near_line": null,
-      "caveats": [
-        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
-        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
     "0853875": {
@@ -7033,6 +7007,32 @@
       "overcrowding_rate": 0.0126,
       "ownership_pressure_tier": "Moderate",
       "ownership_fit_tier": "Low",
+      "affordability_classification": "priced-out",
+      "affordability_near_line": null,
+      "caveats": [
+        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
+        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
+        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
+      ]
+    },
+    "0801530": {
+      "geoid": "0801530",
+      "name": "Alma (town)",
+      "type": "place",
+      "recommendation": "Rental + ownership mix",
+      "recommendation_detail": "This may support a mixed strategy: LIHTC rental for lower-income and rent-burdened households, paired with deed-restricted or shared-equity homes for moderate-income households that cannot access market ownership.",
+      "data_quality": "High",
+      "renter_cost_burdened": 52,
+      "owner_cost_burdened": 18,
+      "severe_renter_cost_burdened": 34,
+      "moderate_income_renter_households": 35,
+      "moderate_income_owner_cost_burdened": 4,
+      "existing_rental_gap_lte80": 0,
+      "rental_pressure_tier": "Very High",
+      "rental_pressure_raised_by_crowding": false,
+      "overcrowding_rate": 0,
+      "ownership_pressure_tier": "Very High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -7553,32 +7553,6 @@
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
-    "0852350": {
-      "geoid": "0852350",
-      "name": "Mountain View (town)",
-      "type": "place",
-      "recommendation": "Verify locally",
-      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
-      "data_quality": "High",
-      "renter_cost_burdened": 20,
-      "owner_cost_burdened": 32,
-      "severe_renter_cost_burdened": 12,
-      "moderate_income_renter_households": 30,
-      "moderate_income_owner_cost_burdened": 8,
-      "existing_rental_gap_lte80": 0,
-      "rental_pressure_tier": "Moderate",
-      "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": 0.0115,
-      "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "Moderate",
-      "affordability_classification": "priced-out",
-      "affordability_near_line": null,
-      "caveats": [
-        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
-        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
-      ]
-    },
     "08083": {
       "geoid": "08083",
       "name": "Montezuma County",
@@ -7679,6 +7653,32 @@
       "rental_pressure_tier": "Low",
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0187,
+      "ownership_pressure_tier": "Moderate",
+      "ownership_fit_tier": "Moderate",
+      "affordability_classification": "priced-out",
+      "affordability_near_line": null,
+      "caveats": [
+        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
+        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
+        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
+      ]
+    },
+    "0852350": {
+      "geoid": "0852350",
+      "name": "Mountain View (town)",
+      "type": "place",
+      "recommendation": "Verify locally",
+      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
+      "data_quality": "High",
+      "renter_cost_burdened": 20,
+      "owner_cost_burdened": 32,
+      "severe_renter_cost_burdened": 12,
+      "moderate_income_renter_households": 30,
+      "moderate_income_owner_cost_burdened": 8,
+      "existing_rental_gap_lte80": 0,
+      "rental_pressure_tier": "Moderate",
+      "rental_pressure_raised_by_crowding": false,
+      "overcrowding_rate": 0.0115,
       "ownership_pressure_tier": "Moderate",
       "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
@@ -7952,32 +7952,6 @@
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
-    "0824620": {
-      "geoid": "0824620",
-      "name": "Empire (town)",
-      "type": "place",
-      "recommendation": "Rental + ownership mix",
-      "recommendation_detail": "This may support a mixed strategy: LIHTC rental for lower-income and rent-burdened households, paired with deed-restricted or shared-equity homes for moderate-income households that cannot access market ownership.",
-      "data_quality": "High",
-      "renter_cost_burdened": 91,
-      "owner_cost_burdened": 58,
-      "severe_renter_cost_burdened": 18,
-      "moderate_income_renter_households": 65,
-      "moderate_income_owner_cost_burdened": 16,
-      "existing_rental_gap_lte80": 0,
-      "rental_pressure_tier": "High",
-      "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": 0.1302,
-      "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Moderate",
-      "affordability_classification": "market-attainable",
-      "affordability_near_line": null,
-      "caveats": [
-        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.",
-        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
-      ]
-    },
     "0819080": {
       "geoid": "0819080",
       "name": "Dacono (city)",
@@ -8001,6 +7975,32 @@
       "caveats": [
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
         "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
+        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
+      ]
+    },
+    "0824620": {
+      "geoid": "0824620",
+      "name": "Empire (town)",
+      "type": "place",
+      "recommendation": "Rental + ownership mix",
+      "recommendation_detail": "This may support a mixed strategy: LIHTC rental for lower-income and rent-burdened households, paired with deed-restricted or shared-equity homes for moderate-income households that cannot access market ownership.",
+      "data_quality": "High",
+      "renter_cost_burdened": 91,
+      "owner_cost_burdened": 58,
+      "severe_renter_cost_burdened": 18,
+      "moderate_income_renter_households": 65,
+      "moderate_income_owner_cost_burdened": 16,
+      "existing_rental_gap_lte80": 0,
+      "rental_pressure_tier": "High",
+      "rental_pressure_raised_by_crowding": false,
+      "overcrowding_rate": 0.1302,
+      "ownership_pressure_tier": "Very High",
+      "ownership_fit_tier": "Moderate",
+      "affordability_classification": "market-attainable",
+      "affordability_near_line": null,
+      "caveats": [
+        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
+        "Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.",
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
@@ -8117,38 +8117,6 @@
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
         "Modeled home value falls between the 80% and 100% AMI purchase thresholds; verify current listings and carrying costs locally.",
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
-      ]
-    },
-    "0866895": {
-      "geoid": "0866895",
-      "name": "Rye (town)",
-      "type": "place",
-      "recommendation": "Insufficient data - verify locally",
-      "recommendation_detail": "This place has 14 renter households and 49 owner households, too few for a stable rate, so that pressure is not measured and rental and ownership need are not compared. The counts are shown as reported.",
-      "data_quality": "Low",
-      "renter_cost_burdened": 8,
-      "owner_cost_burdened": 24,
-      "severe_renter_cost_burdened": 8,
-      "moderate_income_renter_households": 0,
-      "moderate_income_owner_cost_burdened": 12,
-      "existing_rental_gap_lte80": 0,
-      "rental_pressure_tier": "Not measured",
-      "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": 0,
-      "ownership_pressure_tier": "Not measured",
-      "ownership_fit_tier": "Low",
-      "affordability_classification": "priced-out",
-      "affordability_near_line": {
-        "amiPct": 100,
-        "linePrice": 326363,
-        "pct": 1.1,
-        "becomes": "stretch"
-      },
-      "caveats": [
-        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
-        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
-        "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
       ]
     },
     "0802905": {
@@ -8282,6 +8250,38 @@
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
         "Modeled home value falls between the 80% and 100% AMI purchase thresholds; verify current listings and carrying costs locally.",
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
+      ]
+    },
+    "0866895": {
+      "geoid": "0866895",
+      "name": "Rye (town)",
+      "type": "place",
+      "recommendation": "Insufficient data - verify locally",
+      "recommendation_detail": "This place has 14 renter households and 49 owner households, too few for a stable rate, so that pressure is not measured and rental and ownership need are not compared. The counts are shown as reported.",
+      "data_quality": "Low",
+      "renter_cost_burdened": 8,
+      "owner_cost_burdened": 24,
+      "severe_renter_cost_burdened": 8,
+      "moderate_income_renter_households": 0,
+      "moderate_income_owner_cost_burdened": 12,
+      "existing_rental_gap_lte80": 0,
+      "rental_pressure_tier": "Not measured",
+      "rental_pressure_raised_by_crowding": false,
+      "overcrowding_rate": 0,
+      "ownership_pressure_tier": "Not measured",
+      "ownership_fit_tier": "Low",
+      "affordability_classification": "priced-out",
+      "affordability_near_line": {
+        "amiPct": 100,
+        "linePrice": 326363,
+        "pct": 1.1,
+        "becomes": "stretch"
+      },
+      "caveats": [
+        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
+        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
+        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
+        "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
       ]
     },
     "0844375": {
@@ -8469,32 +8469,6 @@
         "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
       ]
     },
-    "0807410": {
-      "geoid": "0807410",
-      "name": "Blue River (town)",
-      "type": "place",
-      "recommendation": "Verify locally",
-      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
-      "data_quality": "High",
-      "renter_cost_burdened": 8,
-      "owner_cost_burdened": 81,
-      "severe_renter_cost_burdened": 4,
-      "moderate_income_renter_households": 14,
-      "moderate_income_owner_cost_burdened": 4,
-      "existing_rental_gap_lte80": 1,
-      "rental_pressure_tier": "Low",
-      "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": 0.0157,
-      "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "Low",
-      "affordability_classification": "priced-out",
-      "affordability_near_line": null,
-      "caveats": [
-        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
-        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
-      ]
-    },
     "0819795": {
       "geoid": "0819795",
       "name": "Del Norte (town)",
@@ -8575,32 +8549,6 @@
         "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
       ]
     },
-    "0865190": {
-      "geoid": "0865190",
-      "name": "Rocky Ford (city)",
-      "type": "place",
-      "recommendation": "Rental + ownership mix",
-      "recommendation_detail": "This may support a mixed strategy: LIHTC rental for lower-income and rent-burdened households, paired with deed-restricted or shared-equity homes for moderate-income households that cannot access market ownership.",
-      "data_quality": "High",
-      "renter_cost_burdened": 240,
-      "owner_cost_burdened": 286,
-      "severe_renter_cost_burdened": 140,
-      "moderate_income_renter_households": 110,
-      "moderate_income_owner_cost_burdened": 4,
-      "existing_rental_gap_lte80": 3,
-      "rental_pressure_tier": "Very High",
-      "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": 0.0446,
-      "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "Low",
-      "affordability_classification": "market-attainable",
-      "affordability_near_line": null,
-      "caveats": [
-        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.",
-        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
-      ]
-    },
     "0827095": {
       "geoid": "0827095",
       "name": "Florissant (CDP)",
@@ -8655,6 +8603,32 @@
         "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
       ]
     },
+    "0807410": {
+      "geoid": "0807410",
+      "name": "Blue River (town)",
+      "type": "place",
+      "recommendation": "Verify locally",
+      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
+      "data_quality": "High",
+      "renter_cost_burdened": 8,
+      "owner_cost_burdened": 81,
+      "severe_renter_cost_burdened": 4,
+      "moderate_income_renter_households": 14,
+      "moderate_income_owner_cost_burdened": 4,
+      "existing_rental_gap_lte80": 1,
+      "rental_pressure_tier": "Low",
+      "rental_pressure_raised_by_crowding": false,
+      "overcrowding_rate": 0.0157,
+      "ownership_pressure_tier": "High",
+      "ownership_fit_tier": "Low",
+      "affordability_classification": "priced-out",
+      "affordability_near_line": null,
+      "caveats": [
+        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
+        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
+        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
+      ]
+    },
     "0845750": {
       "geoid": "0845750",
       "name": "Loma (CDP)",
@@ -8678,6 +8652,32 @@
       "caveats": [
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
         "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
+        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
+      ]
+    },
+    "0865190": {
+      "geoid": "0865190",
+      "name": "Rocky Ford (city)",
+      "type": "place",
+      "recommendation": "Rental + ownership mix",
+      "recommendation_detail": "This may support a mixed strategy: LIHTC rental for lower-income and rent-burdened households, paired with deed-restricted or shared-equity homes for moderate-income households that cannot access market ownership.",
+      "data_quality": "High",
+      "renter_cost_burdened": 240,
+      "owner_cost_burdened": 286,
+      "severe_renter_cost_burdened": 140,
+      "moderate_income_renter_households": 110,
+      "moderate_income_owner_cost_burdened": 4,
+      "existing_rental_gap_lte80": 3,
+      "rental_pressure_tier": "Very High",
+      "rental_pressure_raised_by_crowding": false,
+      "overcrowding_rate": 0.0446,
+      "ownership_pressure_tier": "High",
+      "ownership_fit_tier": "Low",
+      "affordability_classification": "market-attainable",
+      "affordability_near_line": null,
+      "caveats": [
+        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
+        "Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.",
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
@@ -8792,32 +8792,6 @@
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
-    "0811810": {
-      "geoid": "0811810",
-      "name": "Cañon City (city)",
-      "type": "place",
-      "recommendation": "Verify locally",
-      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
-      "data_quality": "High",
-      "renter_cost_burdened": 709,
-      "owner_cost_burdened": 1247,
-      "severe_renter_cost_burdened": 314,
-      "moderate_income_renter_households": 420,
-      "moderate_income_owner_cost_burdened": 313,
-      "existing_rental_gap_lte80": 0,
-      "rental_pressure_tier": "Low",
-      "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": 0.008,
-      "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "Low",
-      "affordability_classification": "stretch",
-      "affordability_near_line": null,
-      "caveats": [
-        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Modeled home value falls between the 80% and 100% AMI purchase thresholds; verify current listings and carrying costs locally.",
-        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
-      ]
-    },
     "0848115": {
       "geoid": "0848115",
       "name": "Mancos (town)",
@@ -8841,6 +8815,32 @@
       "caveats": [
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
         "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
+        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
+      ]
+    },
+    "0811810": {
+      "geoid": "0811810",
+      "name": "Cañon City (city)",
+      "type": "place",
+      "recommendation": "Verify locally",
+      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
+      "data_quality": "High",
+      "renter_cost_burdened": 709,
+      "owner_cost_burdened": 1247,
+      "severe_renter_cost_burdened": 314,
+      "moderate_income_renter_households": 420,
+      "moderate_income_owner_cost_burdened": 313,
+      "existing_rental_gap_lte80": 0,
+      "rental_pressure_tier": "Low",
+      "rental_pressure_raised_by_crowding": false,
+      "overcrowding_rate": 0.008,
+      "ownership_pressure_tier": "High",
+      "ownership_fit_tier": "Low",
+      "affordability_classification": "stretch",
+      "affordability_near_line": null,
+      "caveats": [
+        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
+        "Modeled home value falls between the 80% and 100% AMI purchase thresholds; verify current listings and carrying costs locally.",
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
@@ -9171,32 +9171,6 @@
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
-    "0867005": {
-      "geoid": "0867005",
-      "name": "Saguache (town)",
-      "type": "place",
-      "recommendation": "Verify locally",
-      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
-      "data_quality": "High",
-      "renter_cost_burdened": 44,
-      "owner_cost_burdened": 20,
-      "severe_renter_cost_burdened": 15,
-      "moderate_income_renter_households": 29,
-      "moderate_income_owner_cost_burdened": 0,
-      "existing_rental_gap_lte80": 0,
-      "rental_pressure_tier": "Moderate",
-      "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": 0,
-      "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "Low",
-      "affordability_classification": "market-attainable",
-      "affordability_near_line": null,
-      "caveats": [
-        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.",
-        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
-      ]
-    },
     "0870635": {
       "geoid": "0870635",
       "name": "Simla (town)",
@@ -9214,32 +9188,6 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0749,
       "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Low",
-      "affordability_classification": "market-attainable",
-      "affordability_near_line": null,
-      "caveats": [
-        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.",
-        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
-      ]
-    },
-    "0882460": {
-      "geoid": "0882460",
-      "name": "Walsh (town)",
-      "type": "place",
-      "recommendation": "Verify locally",
-      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
-      "data_quality": "High",
-      "renter_cost_burdened": 24,
-      "owner_cost_burdened": 20,
-      "severe_renter_cost_burdened": 20,
-      "moderate_income_renter_households": 0,
-      "moderate_income_owner_cost_burdened": 12,
-      "existing_rental_gap_lte80": 4,
-      "rental_pressure_tier": "Moderate",
-      "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": 0,
-      "ownership_pressure_tier": "Low",
       "ownership_fit_tier": "Low",
       "affordability_classification": "market-attainable",
       "affordability_near_line": null,
@@ -9306,6 +9254,58 @@
         "Modeled home value falls between the 80% and 100% AMI purchase thresholds; verify current listings and carrying costs locally.",
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
         "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
+      ]
+    },
+    "0867005": {
+      "geoid": "0867005",
+      "name": "Saguache (town)",
+      "type": "place",
+      "recommendation": "Verify locally",
+      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
+      "data_quality": "High",
+      "renter_cost_burdened": 44,
+      "owner_cost_burdened": 20,
+      "severe_renter_cost_burdened": 15,
+      "moderate_income_renter_households": 29,
+      "moderate_income_owner_cost_burdened": 0,
+      "existing_rental_gap_lte80": 0,
+      "rental_pressure_tier": "Moderate",
+      "rental_pressure_raised_by_crowding": false,
+      "overcrowding_rate": 0,
+      "ownership_pressure_tier": "Low",
+      "ownership_fit_tier": "Low",
+      "affordability_classification": "market-attainable",
+      "affordability_near_line": null,
+      "caveats": [
+        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
+        "Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.",
+        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
+      ]
+    },
+    "0882460": {
+      "geoid": "0882460",
+      "name": "Walsh (town)",
+      "type": "place",
+      "recommendation": "Verify locally",
+      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
+      "data_quality": "High",
+      "renter_cost_burdened": 24,
+      "owner_cost_burdened": 20,
+      "severe_renter_cost_burdened": 20,
+      "moderate_income_renter_households": 0,
+      "moderate_income_owner_cost_burdened": 12,
+      "existing_rental_gap_lte80": 4,
+      "rental_pressure_tier": "Moderate",
+      "rental_pressure_raised_by_crowding": false,
+      "overcrowding_rate": 0,
+      "ownership_pressure_tier": "Low",
+      "ownership_fit_tier": "Low",
+      "affordability_classification": "market-attainable",
+      "affordability_near_line": null,
+      "caveats": [
+        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
+        "Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.",
+        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
     "08115": {
@@ -9493,33 +9493,6 @@
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
-    "0818750": {
-      "geoid": "0818750",
-      "name": "Crowley (town)",
-      "type": "place",
-      "recommendation": "Insufficient data - verify locally",
-      "recommendation_detail": "This place has 16 renter households and 42 owner households, too few for a stable rate, so that pressure is not measured and rental and ownership need are not compared. The counts are shown as reported.",
-      "data_quality": "Low",
-      "renter_cost_burdened": 8,
-      "owner_cost_burdened": 8,
-      "severe_renter_cost_burdened": 0,
-      "moderate_income_renter_households": 8,
-      "moderate_income_owner_cost_burdened": 4,
-      "existing_rental_gap_lte80": 7,
-      "rental_pressure_tier": "Not measured",
-      "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": 0.1053,
-      "ownership_pressure_tier": "Not measured",
-      "ownership_fit_tier": "Moderate",
-      "affordability_classification": "market-attainable",
-      "affordability_near_line": null,
-      "caveats": [
-        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.",
-        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
-        "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
-      ]
-    },
     "0838480": {
       "geoid": "0838480",
       "name": "Idledale (CDP)",
@@ -9571,6 +9544,33 @@
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
         "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
+      ]
+    },
+    "0818750": {
+      "geoid": "0818750",
+      "name": "Crowley (town)",
+      "type": "place",
+      "recommendation": "Insufficient data - verify locally",
+      "recommendation_detail": "This place has 16 renter households and 42 owner households, too few for a stable rate, so that pressure is not measured and rental and ownership need are not compared. The counts are shown as reported.",
+      "data_quality": "Low",
+      "renter_cost_burdened": 8,
+      "owner_cost_burdened": 8,
+      "severe_renter_cost_burdened": 0,
+      "moderate_income_renter_households": 8,
+      "moderate_income_owner_cost_burdened": 4,
+      "existing_rental_gap_lte80": 7,
+      "rental_pressure_tier": "Not measured",
+      "rental_pressure_raised_by_crowding": false,
+      "overcrowding_rate": 0.1053,
+      "ownership_pressure_tier": "Not measured",
+      "ownership_fit_tier": "Moderate",
+      "affordability_classification": "market-attainable",
+      "affordability_near_line": null,
+      "caveats": [
+        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
+        "Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.",
+        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
+        "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
       ]
     },
     "0852210": {
@@ -9731,6 +9731,33 @@
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
+    "0864970": {
+      "geoid": "0864970",
+      "name": "Rockvale (town)",
+      "type": "place",
+      "recommendation": "Insufficient data - verify locally",
+      "recommendation_detail": "This place has 33 renter households, too few for a stable rate, so that pressure is not measured and rental and ownership need are not compared. The counts are shown as reported.",
+      "data_quality": "Low",
+      "renter_cost_burdened": 16,
+      "owner_cost_burdened": 77,
+      "severe_renter_cost_burdened": 4,
+      "moderate_income_renter_households": 10,
+      "moderate_income_owner_cost_burdened": 47,
+      "existing_rental_gap_lte80": 0,
+      "rental_pressure_tier": "Not measured",
+      "rental_pressure_raised_by_crowding": false,
+      "overcrowding_rate": 0.1231,
+      "ownership_pressure_tier": "High",
+      "ownership_fit_tier": "Low",
+      "affordability_classification": "market-attainable",
+      "affordability_near_line": null,
+      "caveats": [
+        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
+        "Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.",
+        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
+        "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
+      ]
+    },
     "08065": {
       "geoid": "08065",
       "name": "Lake County",
@@ -9749,6 +9776,32 @@
       "overcrowding_rate": 0.0195,
       "ownership_pressure_tier": "Low",
       "ownership_fit_tier": "Low",
+      "affordability_classification": "priced-out",
+      "affordability_near_line": null,
+      "caveats": [
+        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
+        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
+        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
+      ]
+    },
+    "0831605": {
+      "geoid": "0831605",
+      "name": "Granby (town)",
+      "type": "place",
+      "recommendation": "Subsidized ownership strategy",
+      "recommendation_detail": "Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs 1.84 times what a 100% AMI household can buy. Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.",
+      "data_quality": "High",
+      "renter_cost_burdened": 44,
+      "owner_cost_burdened": 184,
+      "severe_renter_cost_burdened": 34,
+      "moderate_income_renter_households": 115,
+      "moderate_income_owner_cost_burdened": 110,
+      "existing_rental_gap_lte80": 0,
+      "rental_pressure_tier": "Low",
+      "rental_pressure_raised_by_crowding": false,
+      "overcrowding_rate": 0,
+      "ownership_pressure_tier": "High",
+      "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
@@ -9781,59 +9834,6 @@
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
         "Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.",
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
-      ]
-    },
-    "0831605": {
-      "geoid": "0831605",
-      "name": "Granby (town)",
-      "type": "place",
-      "recommendation": "Subsidized ownership strategy",
-      "recommendation_detail": "Owners here are cost-burdened and many renters earn 51–100% AMI, but the typical home costs 1.84 times what a 100% AMI household can buy. Ownership works only with deed restriction, shared equity or buyer subsidy. Rentals with income limits reach these renters with no price gap.",
-      "data_quality": "High",
-      "renter_cost_burdened": 44,
-      "owner_cost_burdened": 184,
-      "severe_renter_cost_burdened": 34,
-      "moderate_income_renter_households": 115,
-      "moderate_income_owner_cost_burdened": 110,
-      "existing_rental_gap_lte80": 0,
-      "rental_pressure_tier": "Low",
-      "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": 0,
-      "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "Moderate",
-      "affordability_classification": "priced-out",
-      "affordability_near_line": null,
-      "caveats": [
-        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
-        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
-      ]
-    },
-    "0864970": {
-      "geoid": "0864970",
-      "name": "Rockvale (town)",
-      "type": "place",
-      "recommendation": "Insufficient data - verify locally",
-      "recommendation_detail": "This place has 33 renter households, too few for a stable rate, so that pressure is not measured and rental and ownership need are not compared. The counts are shown as reported.",
-      "data_quality": "Low",
-      "renter_cost_burdened": 16,
-      "owner_cost_burdened": 77,
-      "severe_renter_cost_burdened": 4,
-      "moderate_income_renter_households": 10,
-      "moderate_income_owner_cost_burdened": 47,
-      "existing_rental_gap_lte80": 0,
-      "rental_pressure_tier": "Not measured",
-      "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": 0.1231,
-      "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "Low",
-      "affordability_classification": "market-attainable",
-      "affordability_near_line": null,
-      "caveats": [
-        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.",
-        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
-        "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
       ]
     },
     "0878345": {
@@ -9886,6 +9886,33 @@
       "caveats": [
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
         "Modeled home value falls between the 80% and 100% AMI purchase thresholds; verify current listings and carrying costs locally.",
+        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
+        "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
+      ]
+    },
+    "0851690": {
+      "geoid": "0851690",
+      "name": "Montezuma (town)",
+      "type": "place",
+      "recommendation": "Insufficient data - verify locally",
+      "recommendation_detail": "This place has 8 renter households and 23 owner households, too few for a stable rate, so that pressure is not measured and rental and ownership need are not compared. The counts are shown as reported.",
+      "data_quality": "Low",
+      "renter_cost_burdened": 4,
+      "owner_cost_burdened": 8,
+      "severe_renter_cost_burdened": 4,
+      "moderate_income_renter_households": 0,
+      "moderate_income_owner_cost_burdened": 4,
+      "existing_rental_gap_lte80": 0,
+      "rental_pressure_tier": "Not measured",
+      "rental_pressure_raised_by_crowding": false,
+      "overcrowding_rate": null,
+      "ownership_pressure_tier": "Not measured",
+      "ownership_fit_tier": "Low",
+      "affordability_classification": "priced-out",
+      "affordability_near_line": null,
+      "caveats": [
+        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
+        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
         "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
       ]
@@ -9951,32 +9978,6 @@
         "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
         "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
-      ]
-    },
-    "0834960": {
-      "geoid": "0834960",
-      "name": "Haxtun (town)",
-      "type": "place",
-      "recommendation": "Verify locally",
-      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
-      "data_quality": "High",
-      "renter_cost_burdened": 39,
-      "owner_cost_burdened": 98,
-      "severe_renter_cost_burdened": 10,
-      "moderate_income_renter_households": 15,
-      "moderate_income_owner_cost_burdened": 32,
-      "existing_rental_gap_lte80": 0,
-      "rental_pressure_tier": "Moderate",
-      "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": 0.0091,
-      "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Low",
-      "affordability_classification": "market-attainable",
-      "affordability_near_line": null,
-      "caveats": [
-        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.",
-        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
     "0837270": {
@@ -10056,31 +10057,30 @@
         "Ownership data unavailable for this geography."
       ]
     },
-    "0851690": {
-      "geoid": "0851690",
-      "name": "Montezuma (town)",
+    "0834960": {
+      "geoid": "0834960",
+      "name": "Haxtun (town)",
       "type": "place",
-      "recommendation": "Insufficient data - verify locally",
-      "recommendation_detail": "This place has 8 renter households and 23 owner households, too few for a stable rate, so that pressure is not measured and rental and ownership need are not compared. The counts are shown as reported.",
-      "data_quality": "Low",
-      "renter_cost_burdened": 4,
-      "owner_cost_burdened": 8,
-      "severe_renter_cost_burdened": 4,
-      "moderate_income_renter_households": 0,
-      "moderate_income_owner_cost_burdened": 4,
+      "recommendation": "Verify locally",
+      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
+      "data_quality": "High",
+      "renter_cost_burdened": 39,
+      "owner_cost_burdened": 98,
+      "severe_renter_cost_burdened": 10,
+      "moderate_income_renter_households": 15,
+      "moderate_income_owner_cost_burdened": 32,
       "existing_rental_gap_lte80": 0,
-      "rental_pressure_tier": "Not measured",
+      "rental_pressure_tier": "Moderate",
       "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": null,
-      "ownership_pressure_tier": "Not measured",
+      "overcrowding_rate": 0.0091,
+      "ownership_pressure_tier": "Very High",
       "ownership_fit_tier": "Low",
-      "affordability_classification": "priced-out",
+      "affordability_classification": "market-attainable",
       "affordability_near_line": null,
       "caveats": [
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
-        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
-        "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
+        "Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.",
+        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
     "0874485": {
@@ -10138,6 +10138,33 @@
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
         "Modeled home value falls between the 80% and 100% AMI purchase thresholds; verify current listings and carrying costs locally.",
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
+      ]
+    },
+    "0855705": {
+      "geoid": "0855705",
+      "name": "Olney Springs (town)",
+      "type": "place",
+      "recommendation": "Insufficient data - verify locally",
+      "recommendation_detail": "This place has 31 renter households, too few for a stable rate, so that pressure is not measured and rental and ownership need are not compared. The counts are shown as reported.",
+      "data_quality": "Low",
+      "renter_cost_burdened": 16,
+      "owner_cost_burdened": 30,
+      "severe_renter_cost_burdened": 12,
+      "moderate_income_renter_households": 8,
+      "moderate_income_owner_cost_burdened": 14,
+      "existing_rental_gap_lte80": 0,
+      "rental_pressure_tier": "Not measured",
+      "rental_pressure_raised_by_crowding": false,
+      "overcrowding_rate": 0,
+      "ownership_pressure_tier": "Very High",
+      "ownership_fit_tier": "Low",
+      "affordability_classification": "market-attainable",
+      "affordability_near_line": null,
+      "caveats": [
+        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
+        "Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.",
+        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
+        "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
       ]
     },
     "0838370": {
@@ -10252,50 +10279,23 @@
         "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
       ]
     },
-    "0855705": {
-      "geoid": "0855705",
-      "name": "Olney Springs (town)",
+    "0842110": {
+      "geoid": "0842110",
+      "name": "La Junta (city)",
       "type": "place",
-      "recommendation": "Insufficient data - verify locally",
-      "recommendation_detail": "This place has 31 renter households, too few for a stable rate, so that pressure is not measured and rental and ownership need are not compared. The counts are shown as reported.",
-      "data_quality": "Low",
-      "renter_cost_burdened": 16,
-      "owner_cost_burdened": 30,
-      "severe_renter_cost_burdened": 12,
-      "moderate_income_renter_households": 8,
-      "moderate_income_owner_cost_burdened": 14,
-      "existing_rental_gap_lte80": 0,
-      "rental_pressure_tier": "Not measured",
-      "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": 0,
-      "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Low",
-      "affordability_classification": "market-attainable",
-      "affordability_near_line": null,
-      "caveats": [
-        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.",
-        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
-        "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
-      ]
-    },
-    "0868105": {
-      "geoid": "0868105",
-      "name": "San Luis (town)",
-      "type": "place",
-      "recommendation": "Rental priority",
-      "recommendation_detail": "Rental pressure is the clearest signal; ownership-oriented strategies should be secondary unless local verification shows a specific moderate-income path.",
+      "recommendation": "Rental + ownership mix",
+      "recommendation_detail": "This may support a mixed strategy: LIHTC rental for lower-income and rent-burdened households, paired with deed-restricted or shared-equity homes for moderate-income households that cannot access market ownership.",
       "data_quality": "High",
-      "renter_cost_burdened": 39,
-      "owner_cost_burdened": 14,
-      "severe_renter_cost_burdened": 35,
-      "moderate_income_renter_households": 15,
-      "moderate_income_owner_cost_burdened": 0,
-      "existing_rental_gap_lte80": 8,
+      "renter_cost_burdened": 489,
+      "owner_cost_burdened": 489,
+      "severe_renter_cost_burdened": 250,
+      "moderate_income_renter_households": 275,
+      "moderate_income_owner_cost_burdened": 125,
+      "existing_rental_gap_lte80": 0,
       "rental_pressure_tier": "High",
       "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": 0.0159,
-      "ownership_pressure_tier": "Low",
+      "overcrowding_rate": 0.0248,
+      "ownership_pressure_tier": "High",
       "ownership_fit_tier": "Low",
       "affordability_classification": "market-attainable",
       "affordability_near_line": null,
@@ -10411,23 +10411,23 @@
         "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
       ]
     },
-    "0842110": {
-      "geoid": "0842110",
-      "name": "La Junta (city)",
+    "0868105": {
+      "geoid": "0868105",
+      "name": "San Luis (town)",
       "type": "place",
-      "recommendation": "Rental + ownership mix",
-      "recommendation_detail": "This may support a mixed strategy: LIHTC rental for lower-income and rent-burdened households, paired with deed-restricted or shared-equity homes for moderate-income households that cannot access market ownership.",
+      "recommendation": "Rental priority",
+      "recommendation_detail": "Rental pressure is the clearest signal; ownership-oriented strategies should be secondary unless local verification shows a specific moderate-income path.",
       "data_quality": "High",
-      "renter_cost_burdened": 489,
-      "owner_cost_burdened": 489,
-      "severe_renter_cost_burdened": 250,
-      "moderate_income_renter_households": 275,
-      "moderate_income_owner_cost_burdened": 125,
-      "existing_rental_gap_lte80": 0,
+      "renter_cost_burdened": 39,
+      "owner_cost_burdened": 14,
+      "severe_renter_cost_burdened": 35,
+      "moderate_income_renter_households": 15,
+      "moderate_income_owner_cost_burdened": 0,
+      "existing_rental_gap_lte80": 8,
       "rental_pressure_tier": "High",
       "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": 0.0248,
-      "ownership_pressure_tier": "High",
+      "overcrowding_rate": 0.0159,
+      "ownership_pressure_tier": "Low",
       "ownership_fit_tier": "Low",
       "affordability_classification": "market-attainable",
       "affordability_near_line": null,
@@ -10435,31 +10435,6 @@
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
         "Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.",
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
-      ]
-    },
-    "0880755": {
-      "geoid": "0880755",
-      "name": "Vernon (CDP)",
-      "type": "cdp",
-      "recommendation": "Insufficient data - verify locally",
-      "recommendation_detail": "Ownership data unavailable for this geography.",
-      "data_quality": "Unavailable",
-      "renter_cost_burdened": 0,
-      "owner_cost_burdened": 0,
-      "severe_renter_cost_burdened": 0,
-      "moderate_income_renter_households": 0,
-      "moderate_income_owner_cost_burdened": 0,
-      "existing_rental_gap_lte80": null,
-      "rental_pressure_tier": null,
-      "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": null,
-      "ownership_pressure_tier": null,
-      "ownership_fit_tier": null,
-      "affordability_classification": null,
-      "affordability_near_line": null,
-      "caveats": [
-        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Ownership data unavailable for this geography."
       ]
     },
     "0869700": {
@@ -10487,6 +10462,31 @@
         "Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.",
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
         "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
+      ]
+    },
+    "0880755": {
+      "geoid": "0880755",
+      "name": "Vernon (CDP)",
+      "type": "cdp",
+      "recommendation": "Insufficient data - verify locally",
+      "recommendation_detail": "Ownership data unavailable for this geography.",
+      "data_quality": "Unavailable",
+      "renter_cost_burdened": 0,
+      "owner_cost_burdened": 0,
+      "severe_renter_cost_burdened": 0,
+      "moderate_income_renter_households": 0,
+      "moderate_income_owner_cost_burdened": 0,
+      "existing_rental_gap_lte80": null,
+      "rental_pressure_tier": null,
+      "rental_pressure_raised_by_crowding": false,
+      "overcrowding_rate": null,
+      "ownership_pressure_tier": null,
+      "ownership_fit_tier": null,
+      "affordability_classification": null,
+      "affordability_near_line": null,
+      "caveats": [
+        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
+        "Ownership data unavailable for this geography."
       ]
     },
     "0861315": {
@@ -10886,6 +10886,33 @@
         "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
       ]
     },
+    "0863045": {
+      "geoid": "0863045",
+      "name": "Raymer (New Raymer) (town)",
+      "type": "place",
+      "recommendation": "Insufficient data - verify locally",
+      "recommendation_detail": "This place has 19 renter households and 20 owner households, too few for a stable rate, so that pressure is not measured and rental and ownership need are not compared. The counts are shown as reported.",
+      "data_quality": "Low",
+      "renter_cost_burdened": 14,
+      "owner_cost_burdened": 8,
+      "severe_renter_cost_burdened": 0,
+      "moderate_income_renter_households": 4,
+      "moderate_income_owner_cost_burdened": 4,
+      "existing_rental_gap_lte80": 0,
+      "rental_pressure_tier": "Not measured",
+      "rental_pressure_raised_by_crowding": false,
+      "overcrowding_rate": null,
+      "ownership_pressure_tier": "Not measured",
+      "ownership_fit_tier": "Low",
+      "affordability_classification": "market-attainable",
+      "affordability_near_line": null,
+      "caveats": [
+        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
+        "Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.",
+        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
+        "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
+      ]
+    },
     "08025": {
       "geoid": "08025",
       "name": "Crowley County",
@@ -10936,33 +10963,6 @@
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
         "Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.",
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
-      ]
-    },
-    "0863045": {
-      "geoid": "0863045",
-      "name": "Raymer (New Raymer) (town)",
-      "type": "place",
-      "recommendation": "Insufficient data - verify locally",
-      "recommendation_detail": "This place has 19 renter households and 20 owner households, too few for a stable rate, so that pressure is not measured and rental and ownership need are not compared. The counts are shown as reported.",
-      "data_quality": "Low",
-      "renter_cost_burdened": 14,
-      "owner_cost_burdened": 8,
-      "severe_renter_cost_burdened": 0,
-      "moderate_income_renter_households": 4,
-      "moderate_income_owner_cost_burdened": 4,
-      "existing_rental_gap_lte80": 0,
-      "rental_pressure_tier": "Not measured",
-      "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": null,
-      "ownership_pressure_tier": "Not measured",
-      "ownership_fit_tier": "Low",
-      "affordability_classification": "market-attainable",
-      "affordability_near_line": null,
-      "caveats": [
-        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.",
-        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
-        "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
       ]
     },
     "0806090": {
@@ -11023,6 +11023,33 @@
         "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
       ]
     },
+    "0834740": {
+      "geoid": "0834740",
+      "name": "Haswell (town)",
+      "type": "place",
+      "recommendation": "Insufficient data - verify locally",
+      "recommendation_detail": "This place has 16 renter households and 20 owner households, too few for a stable rate, so that pressure is not measured and rental and ownership need are not compared. The counts are shown as reported.",
+      "data_quality": "Low",
+      "renter_cost_burdened": 8,
+      "owner_cost_burdened": 4,
+      "severe_renter_cost_burdened": 8,
+      "moderate_income_renter_households": 4,
+      "moderate_income_owner_cost_burdened": 0,
+      "existing_rental_gap_lte80": 3,
+      "rental_pressure_tier": "Not measured",
+      "rental_pressure_raised_by_crowding": false,
+      "overcrowding_rate": null,
+      "ownership_pressure_tier": "Not measured",
+      "ownership_fit_tier": "Low",
+      "affordability_classification": "market-attainable",
+      "affordability_near_line": null,
+      "caveats": [
+        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
+        "Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.",
+        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
+        "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
+      ]
+    },
     "0868985": {
       "geoid": "0868985",
       "name": "Segundo (CDP)",
@@ -11046,6 +11073,33 @@
       "caveats": [
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
         "Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.",
+        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
+        "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
+      ]
+    },
+    "0806530": {
+      "geoid": "0806530",
+      "name": "Bethune (town)",
+      "type": "place",
+      "recommendation": "Insufficient data - verify locally",
+      "recommendation_detail": "This place has 32 renter households and 48 owner households, too few for a stable rate, so that pressure is not measured and rental and ownership need are not compared. The counts are shown as reported.",
+      "data_quality": "Low",
+      "renter_cost_burdened": 14,
+      "owner_cost_burdened": 18,
+      "severe_renter_cost_burdened": 10,
+      "moderate_income_renter_households": 8,
+      "moderate_income_owner_cost_burdened": 0,
+      "existing_rental_gap_lte80": 5,
+      "rental_pressure_tier": "Not measured",
+      "rental_pressure_raised_by_crowding": false,
+      "overcrowding_rate": 0,
+      "ownership_pressure_tier": "Not measured",
+      "ownership_fit_tier": "Low",
+      "affordability_classification": null,
+      "affordability_near_line": null,
+      "caveats": [
+        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
+        "Usable home-value input was unavailable or flagged for review; affordability classification omitted.",
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
         "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
       ]
@@ -11092,60 +11146,6 @@
       "rental_pressure_tier": "Not measured",
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": null,
-      "ownership_pressure_tier": "Not measured",
-      "ownership_fit_tier": "Low",
-      "affordability_classification": null,
-      "affordability_near_line": null,
-      "caveats": [
-        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Usable home-value input was unavailable or flagged for review; affordability classification omitted.",
-        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
-        "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
-      ]
-    },
-    "0834740": {
-      "geoid": "0834740",
-      "name": "Haswell (town)",
-      "type": "place",
-      "recommendation": "Insufficient data - verify locally",
-      "recommendation_detail": "This place has 16 renter households and 20 owner households, too few for a stable rate, so that pressure is not measured and rental and ownership need are not compared. The counts are shown as reported.",
-      "data_quality": "Low",
-      "renter_cost_burdened": 8,
-      "owner_cost_burdened": 4,
-      "severe_renter_cost_burdened": 8,
-      "moderate_income_renter_households": 4,
-      "moderate_income_owner_cost_burdened": 0,
-      "existing_rental_gap_lte80": 3,
-      "rental_pressure_tier": "Not measured",
-      "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": null,
-      "ownership_pressure_tier": "Not measured",
-      "ownership_fit_tier": "Low",
-      "affordability_classification": "market-attainable",
-      "affordability_near_line": null,
-      "caveats": [
-        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.",
-        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
-        "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
-      ]
-    },
-    "0806530": {
-      "geoid": "0806530",
-      "name": "Bethune (town)",
-      "type": "place",
-      "recommendation": "Insufficient data - verify locally",
-      "recommendation_detail": "This place has 32 renter households and 48 owner households, too few for a stable rate, so that pressure is not measured and rental and ownership need are not compared. The counts are shown as reported.",
-      "data_quality": "Low",
-      "renter_cost_burdened": 14,
-      "owner_cost_burdened": 18,
-      "severe_renter_cost_burdened": 10,
-      "moderate_income_renter_households": 8,
-      "moderate_income_owner_cost_burdened": 0,
-      "existing_rental_gap_lte80": 5,
-      "rental_pressure_tier": "Not measured",
-      "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": 0,
       "ownership_pressure_tier": "Not measured",
       "ownership_fit_tier": "Low",
       "affordability_classification": null,
@@ -11267,33 +11267,6 @@
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
-    "0809115": {
-      "geoid": "0809115",
-      "name": "Brookside (town)",
-      "type": "place",
-      "recommendation": "Insufficient data - verify locally",
-      "recommendation_detail": "This place has 22 renter households, too few for a stable rate, so that pressure is not measured and rental and ownership need are not compared. The counts are shown as reported.",
-      "data_quality": "Low",
-      "renter_cost_burdened": 18,
-      "owner_cost_burdened": 42,
-      "severe_renter_cost_burdened": 14,
-      "moderate_income_renter_households": 4,
-      "moderate_income_owner_cost_burdened": 12,
-      "existing_rental_gap_lte80": 0,
-      "rental_pressure_tier": "Not measured",
-      "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": 0,
-      "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Low",
-      "affordability_classification": "priced-out",
-      "affordability_near_line": null,
-      "caveats": [
-        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
-        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
-        "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
-      ]
-    },
     "0816465": {
       "geoid": "0816465",
       "name": "Comanche Creek (CDP)",
@@ -11337,32 +11310,6 @@
       "rental_pressure_tier": "Low",
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
-      "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "Moderate",
-      "affordability_classification": "stretch",
-      "affordability_near_line": null,
-      "caveats": [
-        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Modeled home value falls between the 80% and 100% AMI purchase thresholds; verify current listings and carrying costs locally.",
-        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
-      ]
-    },
-    "0885155": {
-      "geoid": "0885155",
-      "name": "Williamsburg (town)",
-      "type": "place",
-      "recommendation": "Verify locally",
-      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
-      "data_quality": "High",
-      "renter_cost_burdened": 18,
-      "owner_cost_burdened": 56,
-      "severe_renter_cost_burdened": 10,
-      "moderate_income_renter_households": 19,
-      "moderate_income_owner_cost_burdened": 16,
-      "existing_rental_gap_lte80": 2,
-      "rental_pressure_tier": "Low",
-      "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": 0.0358,
       "ownership_pressure_tier": "Moderate",
       "ownership_fit_tier": "Moderate",
       "affordability_classification": "stretch",
@@ -11425,20 +11372,20 @@
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
-    "0857300": {
-      "geoid": "0857300",
-      "name": "Paonia (town)",
+    "0809115": {
+      "geoid": "0809115",
+      "name": "Brookside (town)",
       "type": "place",
-      "recommendation": "Verify locally",
-      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
-      "data_quality": "High",
-      "renter_cost_burdened": 101,
-      "owner_cost_burdened": 144,
-      "severe_renter_cost_burdened": 43,
-      "moderate_income_renter_households": 54,
-      "moderate_income_owner_cost_burdened": 38,
+      "recommendation": "Insufficient data - verify locally",
+      "recommendation_detail": "This place has 22 renter households, too few for a stable rate, so that pressure is not measured and rental and ownership need are not compared. The counts are shown as reported.",
+      "data_quality": "Low",
+      "renter_cost_burdened": 18,
+      "owner_cost_burdened": 42,
+      "severe_renter_cost_burdened": 14,
+      "moderate_income_renter_households": 4,
+      "moderate_income_owner_cost_burdened": 12,
       "existing_rental_gap_lte80": 0,
-      "rental_pressure_tier": "Moderate",
+      "rental_pressure_tier": "Not measured",
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Very High",
@@ -11448,6 +11395,33 @@
       "caveats": [
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
         "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
+        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
+        "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
+      ]
+    },
+    "0885155": {
+      "geoid": "0885155",
+      "name": "Williamsburg (town)",
+      "type": "place",
+      "recommendation": "Verify locally",
+      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
+      "data_quality": "High",
+      "renter_cost_burdened": 18,
+      "owner_cost_burdened": 56,
+      "severe_renter_cost_burdened": 10,
+      "moderate_income_renter_households": 19,
+      "moderate_income_owner_cost_burdened": 16,
+      "existing_rental_gap_lte80": 2,
+      "rental_pressure_tier": "Low",
+      "rental_pressure_raised_by_crowding": false,
+      "overcrowding_rate": 0.0358,
+      "ownership_pressure_tier": "Moderate",
+      "ownership_fit_tier": "Moderate",
+      "affordability_classification": "stretch",
+      "affordability_near_line": null,
+      "caveats": [
+        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
+        "Modeled home value falls between the 80% and 100% AMI purchase thresholds; verify current listings and carrying costs locally.",
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
@@ -11507,6 +11481,32 @@
         "Modeled home value falls between the 80% and 100% AMI purchase thresholds; verify current listings and carrying costs locally.",
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
         "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
+      ]
+    },
+    "0857300": {
+      "geoid": "0857300",
+      "name": "Paonia (town)",
+      "type": "place",
+      "recommendation": "Verify locally",
+      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
+      "data_quality": "High",
+      "renter_cost_burdened": 101,
+      "owner_cost_burdened": 144,
+      "severe_renter_cost_burdened": 43,
+      "moderate_income_renter_households": 54,
+      "moderate_income_owner_cost_burdened": 38,
+      "existing_rental_gap_lte80": 0,
+      "rental_pressure_tier": "Moderate",
+      "rental_pressure_raised_by_crowding": false,
+      "overcrowding_rate": 0,
+      "ownership_pressure_tier": "Very High",
+      "ownership_fit_tier": "Low",
+      "affordability_classification": "priced-out",
+      "affordability_near_line": null,
+      "caveats": [
+        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
+        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
+        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
     "0859830": {
@@ -11642,32 +11642,6 @@
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
-    "0802355": {
-      "geoid": "0802355",
-      "name": "Antonito (town)",
-      "type": "place",
-      "recommendation": "Verify locally",
-      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
-      "data_quality": "High",
-      "renter_cost_burdened": 24,
-      "owner_cost_burdened": 71,
-      "severe_renter_cost_burdened": 8,
-      "moderate_income_renter_households": 14,
-      "moderate_income_owner_cost_burdened": 0,
-      "existing_rental_gap_lte80": 6,
-      "rental_pressure_tier": "Low",
-      "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": 0,
-      "ownership_pressure_tier": "High",
-      "ownership_fit_tier": "Low",
-      "affordability_classification": "market-attainable",
-      "affordability_near_line": null,
-      "caveats": [
-        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.",
-        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
-      ]
-    },
     "0878335": {
       "geoid": "0878335",
       "name": "Towner (CDP)",
@@ -11695,6 +11669,32 @@
         "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
       ]
     },
+    "0802355": {
+      "geoid": "0802355",
+      "name": "Antonito (town)",
+      "type": "place",
+      "recommendation": "Verify locally",
+      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
+      "data_quality": "High",
+      "renter_cost_burdened": 24,
+      "owner_cost_burdened": 71,
+      "severe_renter_cost_burdened": 8,
+      "moderate_income_renter_households": 14,
+      "moderate_income_owner_cost_burdened": 0,
+      "existing_rental_gap_lte80": 6,
+      "rental_pressure_tier": "Low",
+      "rental_pressure_raised_by_crowding": false,
+      "overcrowding_rate": 0,
+      "ownership_pressure_tier": "High",
+      "ownership_fit_tier": "Low",
+      "affordability_classification": "market-attainable",
+      "affordability_near_line": null,
+      "caveats": [
+        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
+        "Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.",
+        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
+      ]
+    },
     "0800760": {
       "geoid": "0800760",
       "name": "Aguilar (town)",
@@ -11719,6 +11719,33 @@
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
         "Usable home-value input was unavailable or flagged for review; affordability classification omitted.",
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
+      ]
+    },
+    "0819355": {
+      "geoid": "0819355",
+      "name": "De Beque (town)",
+      "type": "place",
+      "recommendation": "Insufficient data - verify locally",
+      "recommendation_detail": "This place has 42 renter households, too few for a stable rate, so that pressure is not measured and rental and ownership need are not compared. The counts are shown as reported.",
+      "data_quality": "Low",
+      "renter_cost_burdened": 8,
+      "owner_cost_burdened": 42,
+      "severe_renter_cost_burdened": 8,
+      "moderate_income_renter_households": 19,
+      "moderate_income_owner_cost_burdened": 12,
+      "existing_rental_gap_lte80": 0,
+      "rental_pressure_tier": "Not measured",
+      "rental_pressure_raised_by_crowding": false,
+      "overcrowding_rate": 0.0107,
+      "ownership_pressure_tier": "High",
+      "ownership_fit_tier": "Moderate",
+      "affordability_classification": "market-attainable",
+      "affordability_near_line": null,
+      "caveats": [
+        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
+        "Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.",
+        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
+        "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
       ]
     },
     "0851975": {
@@ -11905,29 +11932,29 @@
         "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
       ]
     },
-    "0819355": {
-      "geoid": "0819355",
-      "name": "De Beque (town)",
+    "0839195": {
+      "geoid": "0839195",
+      "name": "Jamestown (town)",
       "type": "place",
       "recommendation": "Insufficient data - verify locally",
-      "recommendation_detail": "This place has 42 renter households, too few for a stable rate, so that pressure is not measured and rental and ownership need are not compared. The counts are shown as reported.",
+      "recommendation_detail": "This place has 27 renter households, too few for a stable rate, so that pressure is not measured and rental and ownership need are not compared. The counts are shown as reported.",
       "data_quality": "Low",
       "renter_cost_burdened": 8,
-      "owner_cost_burdened": 42,
-      "severe_renter_cost_burdened": 8,
+      "owner_cost_burdened": 8,
+      "severe_renter_cost_burdened": 4,
       "moderate_income_renter_households": 19,
-      "moderate_income_owner_cost_burdened": 12,
-      "existing_rental_gap_lte80": 0,
+      "moderate_income_owner_cost_burdened": 0,
+      "existing_rental_gap_lte80": 2,
       "rental_pressure_tier": "Not measured",
       "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": 0.0107,
-      "ownership_pressure_tier": "High",
+      "overcrowding_rate": 0.0797,
+      "ownership_pressure_tier": "Low",
       "ownership_fit_tier": "Moderate",
-      "affordability_classification": "market-attainable",
+      "affordability_classification": "priced-out",
       "affordability_near_line": null,
       "caveats": [
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.",
+        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
         "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
       ]
@@ -12011,59 +12038,6 @@
         "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
       ]
     },
-    "0831550": {
-      "geoid": "0831550",
-      "name": "Granada (town)",
-      "type": "place",
-      "recommendation": "Verify locally",
-      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
-      "data_quality": "High",
-      "renter_cost_burdened": 30,
-      "owner_cost_burdened": 16,
-      "severe_renter_cost_burdened": 14,
-      "moderate_income_renter_households": 25,
-      "moderate_income_owner_cost_burdened": 4,
-      "existing_rental_gap_lte80": 0,
-      "rental_pressure_tier": "High",
-      "rental_pressure_raised_by_crowding": true,
-      "overcrowding_rate": 0.1299,
-      "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "Moderate",
-      "affordability_classification": "market-attainable",
-      "affordability_near_line": null,
-      "caveats": [
-        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.",
-        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
-      ]
-    },
-    "0839195": {
-      "geoid": "0839195",
-      "name": "Jamestown (town)",
-      "type": "place",
-      "recommendation": "Insufficient data - verify locally",
-      "recommendation_detail": "This place has 27 renter households, too few for a stable rate, so that pressure is not measured and rental and ownership need are not compared. The counts are shown as reported.",
-      "data_quality": "Low",
-      "renter_cost_burdened": 8,
-      "owner_cost_burdened": 8,
-      "severe_renter_cost_burdened": 4,
-      "moderate_income_renter_households": 19,
-      "moderate_income_owner_cost_burdened": 0,
-      "existing_rental_gap_lte80": 2,
-      "rental_pressure_tier": "Not measured",
-      "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": 0.0797,
-      "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "Moderate",
-      "affordability_classification": "priced-out",
-      "affordability_near_line": null,
-      "caveats": [
-        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
-        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
-        "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
-      ]
-    },
     "0841010": {
       "geoid": "0841010",
       "name": "Kit Carson (town)",
@@ -12108,6 +12082,32 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0164,
       "ownership_pressure_tier": "High",
+      "ownership_fit_tier": "Moderate",
+      "affordability_classification": "market-attainable",
+      "affordability_near_line": null,
+      "caveats": [
+        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
+        "Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.",
+        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
+      ]
+    },
+    "0831550": {
+      "geoid": "0831550",
+      "name": "Granada (town)",
+      "type": "place",
+      "recommendation": "Verify locally",
+      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
+      "data_quality": "High",
+      "renter_cost_burdened": 30,
+      "owner_cost_burdened": 16,
+      "severe_renter_cost_burdened": 14,
+      "moderate_income_renter_households": 25,
+      "moderate_income_owner_cost_burdened": 4,
+      "existing_rental_gap_lte80": 0,
+      "rental_pressure_tier": "High",
+      "rental_pressure_raised_by_crowding": true,
+      "overcrowding_rate": 0.1299,
+      "ownership_pressure_tier": "Low",
       "ownership_fit_tier": "Moderate",
       "affordability_classification": "market-attainable",
       "affordability_near_line": null,
@@ -12902,6 +12902,33 @@
         "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
       ]
     },
+    "0807795": {
+      "geoid": "0807795",
+      "name": "Boone (town)",
+      "type": "place",
+      "recommendation": "Insufficient data - verify locally",
+      "recommendation_detail": "This place has 18 renter households, too few for a stable rate, so that pressure is not measured and rental and ownership need are not compared. The counts are shown as reported.",
+      "data_quality": "Low",
+      "renter_cost_burdened": 8,
+      "owner_cost_burdened": 8,
+      "severe_renter_cost_burdened": 8,
+      "moderate_income_renter_households": 4,
+      "moderate_income_owner_cost_burdened": 0,
+      "existing_rental_gap_lte80": 0,
+      "rental_pressure_tier": "Not measured",
+      "rental_pressure_raised_by_crowding": false,
+      "overcrowding_rate": 0,
+      "ownership_pressure_tier": "Low",
+      "ownership_fit_tier": "Low",
+      "affordability_classification": "market-attainable",
+      "affordability_near_line": null,
+      "caveats": [
+        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
+        "Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.",
+        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
+        "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
+      ]
+    },
     "0874815": {
       "geoid": "0874815",
       "name": "Sugar City (town)",
@@ -12983,20 +13010,20 @@
         "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
       ]
     },
-    "0807795": {
-      "geoid": "0807795",
-      "name": "Boone (town)",
+    "0821265": {
+      "geoid": "0821265",
+      "name": "Dove Creek (town)",
       "type": "place",
-      "recommendation": "Insufficient data - verify locally",
-      "recommendation_detail": "This place has 18 renter households, too few for a stable rate, so that pressure is not measured and rental and ownership need are not compared. The counts are shown as reported.",
-      "data_quality": "Low",
-      "renter_cost_burdened": 8,
-      "owner_cost_burdened": 8,
-      "severe_renter_cost_burdened": 8,
-      "moderate_income_renter_households": 4,
+      "recommendation": "Verify locally",
+      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
+      "data_quality": "High",
+      "renter_cost_burdened": 35,
+      "owner_cost_burdened": 15,
+      "severe_renter_cost_burdened": 0,
+      "moderate_income_renter_households": 10,
       "moderate_income_owner_cost_burdened": 0,
-      "existing_rental_gap_lte80": 0,
-      "rental_pressure_tier": "Not measured",
+      "existing_rental_gap_lte80": 19,
+      "rental_pressure_tier": "Moderate",
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Low",
@@ -13006,8 +13033,7 @@
       "caveats": [
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
         "Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.",
-        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
-        "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
+        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
     "0862660": {
@@ -13060,32 +13086,6 @@
       "caveats": [
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
         "Modeled home value falls between the 80% and 100% AMI purchase thresholds; verify current listings and carrying costs locally.",
-        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
-      ]
-    },
-    "0821265": {
-      "geoid": "0821265",
-      "name": "Dove Creek (town)",
-      "type": "place",
-      "recommendation": "Verify locally",
-      "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
-      "data_quality": "High",
-      "renter_cost_burdened": 35,
-      "owner_cost_burdened": 15,
-      "severe_renter_cost_burdened": 0,
-      "moderate_income_renter_households": 10,
-      "moderate_income_owner_cost_burdened": 0,
-      "existing_rental_gap_lte80": 19,
-      "rental_pressure_tier": "Moderate",
-      "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": 0,
-      "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "Low",
-      "affordability_classification": "market-attainable",
-      "affordability_near_line": null,
-      "caveats": [
-        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.",
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
@@ -13248,33 +13248,6 @@
         "Ownership data unavailable for this geography."
       ]
     },
-    "0817925": {
-      "geoid": "0817925",
-      "name": "Crawford (town)",
-      "type": "place",
-      "recommendation": "Insufficient data - verify locally",
-      "recommendation_detail": "This place has 43 renter households, too few for a stable rate, so that pressure is not measured and rental and ownership need are not compared. The counts are shown as reported.",
-      "data_quality": "Low",
-      "renter_cost_burdened": 23,
-      "owner_cost_burdened": 80,
-      "severe_renter_cost_burdened": 12,
-      "moderate_income_renter_households": 14,
-      "moderate_income_owner_cost_burdened": 53,
-      "existing_rental_gap_lte80": 0,
-      "rental_pressure_tier": "Not measured",
-      "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": 0,
-      "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Low",
-      "affordability_classification": "market-attainable",
-      "affordability_near_line": null,
-      "caveats": [
-        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.",
-        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
-        "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
-      ]
-    },
     "08055": {
       "geoid": "08055",
       "name": "Huerfano County",
@@ -13324,6 +13297,33 @@
       "caveats": [
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
         "Usable home-value input was unavailable or flagged for review; affordability classification omitted.",
+        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
+        "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
+      ]
+    },
+    "0817925": {
+      "geoid": "0817925",
+      "name": "Crawford (town)",
+      "type": "place",
+      "recommendation": "Insufficient data - verify locally",
+      "recommendation_detail": "This place has 43 renter households, too few for a stable rate, so that pressure is not measured and rental and ownership need are not compared. The counts are shown as reported.",
+      "data_quality": "Low",
+      "renter_cost_burdened": 23,
+      "owner_cost_burdened": 80,
+      "severe_renter_cost_burdened": 12,
+      "moderate_income_renter_households": 14,
+      "moderate_income_owner_cost_burdened": 53,
+      "existing_rental_gap_lte80": 0,
+      "rental_pressure_tier": "Not measured",
+      "rental_pressure_raised_by_crowding": false,
+      "overcrowding_rate": 0,
+      "ownership_pressure_tier": "Very High",
+      "ownership_fit_tier": "Low",
+      "affordability_classification": "market-attainable",
+      "affordability_near_line": null,
+      "caveats": [
+        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
+        "Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.",
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
         "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
       ]
@@ -14319,33 +14319,6 @@
         "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
       ]
     },
-    "0829845": {
-      "geoid": "0829845",
-      "name": "Gerrard (CDP)",
-      "type": "cdp",
-      "recommendation": "Insufficient data - verify locally",
-      "recommendation_detail": "This place has 20 renter households, too few for a stable rate, so that pressure is not measured and rental and ownership need are not compared. The counts are shown as reported.",
-      "data_quality": "Low",
-      "renter_cost_burdened": 0,
-      "owner_cost_burdened": 45,
-      "severe_renter_cost_burdened": 0,
-      "moderate_income_renter_households": 0,
-      "moderate_income_owner_cost_burdened": 25,
-      "existing_rental_gap_lte80": 0,
-      "rental_pressure_tier": "Not measured",
-      "rental_pressure_raised_by_crowding": false,
-      "overcrowding_rate": 0,
-      "ownership_pressure_tier": "Very High",
-      "ownership_fit_tier": "Low",
-      "affordability_classification": null,
-      "affordability_near_line": null,
-      "caveats": [
-        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Usable home-value input was unavailable or flagged for review; affordability classification omitted.",
-        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
-        "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
-      ]
-    },
     "0818420": {
       "geoid": "0818420",
       "name": "Crestone (town)",
@@ -14369,6 +14342,33 @@
       "caveats": [
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
         "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
+        "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
+        "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
+      ]
+    },
+    "0829845": {
+      "geoid": "0829845",
+      "name": "Gerrard (CDP)",
+      "type": "cdp",
+      "recommendation": "Insufficient data - verify locally",
+      "recommendation_detail": "This place has 20 renter households, too few for a stable rate, so that pressure is not measured and rental and ownership need are not compared. The counts are shown as reported.",
+      "data_quality": "Low",
+      "renter_cost_burdened": 0,
+      "owner_cost_burdened": 45,
+      "severe_renter_cost_burdened": 0,
+      "moderate_income_renter_households": 0,
+      "moderate_income_owner_cost_burdened": 25,
+      "existing_rental_gap_lte80": 0,
+      "rental_pressure_tier": "Not measured",
+      "rental_pressure_raised_by_crowding": false,
+      "overcrowding_rate": 0,
+      "ownership_pressure_tier": "Very High",
+      "ownership_fit_tier": "Low",
+      "affordability_classification": null,
+      "affordability_near_line": null,
+      "caveats": [
+        "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
+        "Usable home-value input was unavailable or flagged for review; affordability classification omitted.",
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
         "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
       ]
