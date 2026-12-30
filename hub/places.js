@@ -315,7 +315,7 @@
     return 'Not spare homes. HUD counts ' + num(h.total) + ' rentals priced for ' + h.g.label + ' in ' + (name || 'this place') +
       (who.length ? ': ' + who.join('; ') : '') + (h.vacant ? '; ' + num(h.vacant) + ' vacant for rent' : '; none vacant for rent') + '.';
   }
-  function whoRents(f, d, name) {
+  function whoRents(f, d, name, o) {
     var aa = d && d.aa, rec = aaRec(f, d);
     var byRent = rec && rec.homes_by_rent, t = byRent && byRent['50to80'];
     if (!t || !t.rented_by) return '';
@@ -334,10 +334,14 @@
       esc(num(below)) + ' rented by households at or below 50% AMI, who likely pay more than 30% of income; ' + esc(num(mid)) + ' by households at 50\u201380%; ' + esc(num(above)) + ' by households above 80%' +
       (t.vacant_for_rent ? '; ' + esc(num(t.vacant_for_rent)) + ' vacant for rent' : '') + '. ' +
       (vacAll == null ? '' : vacAll === 0 ? 'No rental stood vacant for rent at any price. ' : esc(num(vacAll)) + ' rentals stood vacant for rent across all prices. ') +
+      // paul 27 Dec 2026 (plan step 2, QA fix): only where buying is out of reach, and only as a likely reason.
+      (o && o.pricedOut && above > 0 ? 'Buying is out of reach here, so some of the ' + esc(num(above)) + ' households above 80% AMI in these rentals might otherwise own; COHO can’t tell who. ' : '') +
       '<span class="note">HUD sizes each income limit to the household, so its groups differ from the bars above. ' + srcLine([['HUD CHAS' + vintage + ', Tables 15C and 14B', SRC.chas]]) + '</span></p>';
   }
 
-  function gapChart(f, at, d) {
+  // o.pricedOut: the page knows buying is out of reach here at 100% AMI (the Housing needs page reads the ownership
+  // screen's class), so the HUD line below can say what that may mean for the higher earners in these rentals.
+  function gapChart(f, at, d, o) {
     d = d || data;
     var cRec = f.rec && d && d.gapCounty && d.gapCounty.counties.filter(function (c) { return c.fips === f.rec.containing_county_fips; })[0];
     var county = cRec && cRec.fips !== f.rec.fips ? { name: cRec.county_name, households: cRec.households_le_ami_pct['30'], homes: cRec.units_priced_affordable_le_ami_pct['30'] } : null;
@@ -379,7 +383,7 @@
           '<div class="gap-bars">' + bar('households', b.households, 'Renter households', b) + bar('homes', b.homes, 'Homes priced for the band', b) + '</div></div>';
       }).join('') + '</div>' +
       (notes.length ? '<details class="gap-notes"><summary>Bands with more homes than renters: who rents them (' + notes.length + ')</summary><ul>' + notes.join('') + '</ul></details>' : '') +
-      '<p class="metric-source">' + srcLine(gapSrcs(f.rec)) + '</p>' + whoRents(f, d, name) + '</figure>';
+      '<p class="metric-source">' + srcLine(gapSrcs(f.rec)) + '</p>' + whoRents(f, d, name, o) + '</figure>';
   }
 
   // Gemini round 10, pick B (paul 11-05): the affordability ladder, a strip under 200 px for the first phone

@@ -2,7 +2,7 @@
   "meta": {
     "title": "Colorado Qualified Opportunity Zones designated for the 2027 round",
     "source": "U.S. Treasury final designations, via the CDFI Fund Opportunity Zones page (spreadsheet sheet final_oz2_designations, Colorado rows)",
-    "source_url": "https://www.cdfifund.gov/media/8018881/download?inline",
+    "source_url": "https://www.cdfifund.gov/system/files/2026-11/final_oz2_designations.xlsx",
     "url": "https://www.cdfifund.gov/opportunity-zones",
     "related_source_urls": [
       "https://home.treasury.gov/news/press-releases/sb0682/",
@@ -13,7 +13,7 @@
     "designated_on": "2026-11-05",
     "effective_date": "2027-01-01",
     "retrieved": "2026-11-10",
-    "last_verified": "2026-11-10",
+    "last_verified": "2026-12-30",
     "review_by": "2027-01-15",
     "tract_count": 91,
     "rural_count": 28,

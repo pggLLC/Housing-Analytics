@@ -129,6 +129,7 @@
       tier_above_program_without_petition: 'AMI tier is above this program\u2019s limit unless the jurisdiction has an approved rural resort petition',
       prop123_petition_unknown: 'Rural resort petition not found for this jurisdiction',
       prop123_petition_other_county: 'That rural resort petition is for a jurisdiction outside the selected county',
+      prop123_petition_ended: 'Rural resort petition: 2024 to 2026 approval ended, renewal pending',
       prop123_rules_missing: 'Prop 123 rent rules unavailable',
       prop123_program_missing: 'Choose a Prop 123 program',
       prop123_no_unit_limits: 'This Prop 123 program restricts no units',
@@ -392,20 +393,48 @@
 
   function _usd(n) { return '$' + n.toLocaleString('en-US'); }
 
+  // Today's date in the visitor's own time zone, as YYYY-MM-DD. Tests pin it by
+  // setting globalThis.COHO_TODAY (a YYYY-MM-DD string) before the page runs.
+  function _localToday() {
+    var pinned = typeof globalThis !== 'undefined' ? globalThis.COHO_TODAY : null;
+    if (typeof pinned === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(pinned)) return pinned;
+    var now = new Date();
+    return now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+  }
+
+  // An approved petition holds only for the commitment cycle it was approved in
+  // (DOLA: valid "for the duration of the current 3-year commitment cycle"), so
+  // an approval with a valid_through date before today no longer applies.
+  function petitionInForce(petition, today) {
+    if (!petition || petition.status !== 'approved') return false;
+    var end = petition.valid_through;
+    if (typeof end !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(end)) return true;
+    return String(today || _localToday()) <= end;
+  }
+  function petitionEnded(petition, today) {
+    return !!petition && petition.status === 'approved' && !petitionInForce(petition, today);
+  }
+  function petitionEndedNote(petition) {
+    var cycle = String(petition && petition.approval_cycle || '').replace('-', ' to ');
+    return (petition && petition.jurisdiction ? petition.jurisdiction + ': ' : '') +
+      (cycle ? cycle + ' approval ended, renewal pending' : 'approval ended, renewal pending');
+  }
+
   // A petition applies only inside the jurisdiction that filed it, so one
   // filed elsewhere in Colorado cannot change the selected county's limits.
-  function _prop123Petition(rules, program, jurisdiction, fips) {
-    if (jurisdiction == null) return { petition: null, unavailableReason: null };
+  function _prop123Petition(rules, program, jurisdiction, fips, today) {
+    if (jurisdiction == null) return { petition: null, unavailableReason: null, ended: null };
     var list = rules.rural_resort_petitions && rules.rural_resort_petitions.petitions || [];
     var petition = list.find(function (x) { return x.jurisdiction === jurisdiction; }) || null;
-    if (!petition) return { petition: null, unavailableReason: 'prop123_petition_unknown' };
+    if (!petition) return { petition: null, unavailableReason: 'prop123_petition_unknown', ended: null };
     if (!Array.isArray(petition.county_fips) || petition.county_fips.indexOf(String(fips)) === -1) {
-      return { petition: null, unavailableReason: 'prop123_petition_other_county' };
+      return { petition: null, unavailableReason: 'prop123_petition_other_county', ended: null };
     }
     var income = program.income_rule || {};
-    var covers = income.rural_resort_petition && petition.status === 'approved' &&
-      (petition.programs || []).some(function (id) { return program.id === id || program.id.indexOf(id + '_') === 0; });
-    return { petition: covers && _allowance(petition.ami_pct_rental) > 0 ? petition : null, unavailableReason: null };
+    var forProgram = (petition.programs || []).some(function (id) { return program.id === id || program.id.indexOf(id + '_') === 0; });
+    var ended = income.rural_resort_petition && forProgram && petitionEnded(petition, today) ? petition : null;
+    var covers = income.rural_resort_petition && forProgram && petitionInForce(petition, today);
+    return { petition: covers && _allowance(petition.ami_pct_rental) > 0 ? petition : null, unavailableReason: null, ended: ended };
   }
 
   // Programs that limit the project average (Equity, Concessionary Debt) set no
@@ -420,8 +449,9 @@
     var out = { applies: false, programName: program && program.name || null, maxAmiPct: null,
       averageAmiPct: null, exceeds: false, unavailableReason: null };
     if (!program || income.type !== 'project_average' || income.max_ami_pct == null) return out;
-    var found = _prop123Petition(rules, program, args.petitionJurisdiction, args.fips);
+    var found = _prop123Petition(rules, program, args.petitionJurisdiction, args.fips, args.today);
     if (found.unavailableReason) { out.unavailableReason = found.unavailableReason; return out; }
+    out.petitionEnded = found.ended ? petitionEndedNote(found.ended) : null;
     out.applies = true;
     out.maxAmiPct = found.petition ? found.petition.ami_pct_rental : income.max_ami_pct;
     var count = 0, weighted = 0;
@@ -466,14 +496,16 @@
     // An approved rural resort petition (C.R.S. 29-32-105.5(3)) replaces the
     // program's AMI limit for that jurisdiction. Petitions name jurisdictions,
     // not counties, so the caller must say which one applies.
-    var found = _prop123Petition(rules, program, args.petitionJurisdiction, args.fips);
+    var found = _prop123Petition(rules, program, args.petitionJurisdiction, args.fips, args.today);
     if (found.unavailableReason) return blocked(found.unavailableReason);
     var petition = found.petition;
     var perUnitMax = petition && income.per_unit_max_ami_pct != null ? petition.ami_pct_rental : income.per_unit_max_ami_pct;
     var averageMax = petition ? petition.ami_pct_rental : income.max_ami_pct;
     if (perUnitMax != null && tier > perUnitMax) {
+      if (found.ended) return blocked('prop123_petition_ended');
       return blocked(income.rural_resort_petition && !petition ? 'tier_above_program_without_petition' : 'tier_above_program');
     }
+    if (found.ended) result.caveats.push(petitionEndedNote(found.ended) + ', so the program\u2019s own limit applies.');
     result.petition = petition ? { jurisdiction: petition.jurisdiction, amiPctRental: petition.ami_pct_rental } : null;
     var published = maxGrossRent(table, args.fips, tier, args.bedrooms, { useHera: false });
     if (published.unavailableReason) return blocked(published.unavailableReason);
@@ -671,6 +703,9 @@
     unavailableMessage: unavailableMessage,
     rentCeiling: rentCeiling,
     prop123ProjectAverage: prop123ProjectAverage,
+    petitionInForce: petitionInForce,
+    petitionEnded: petitionEnded,
+    petitionEndedNote: petitionEndedNote,
     heraStatus: heraStatus,
     maxGrossRent: maxGrossRent,
     incomeLimit: incomeLimit,

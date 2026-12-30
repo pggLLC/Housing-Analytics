@@ -361,6 +361,8 @@
     return head + link + '<div class="sale-layout">' + board + inputs + '</div>' + priceTiles(r, build(s, x, data)) +
       '<section class="tool-section" aria-labelledby="sale-resale-h"><h2 id="sale-resale-h">When the home resells</h2><p>How each resale rule keeps the home affordable for the next buyer, after ' + esc(x['dc-own-resale-years'] || '5') + ' years, in a falling, steady and rising market.</p>' + resaleTable(r) + '</section>' +
       '<p class="note">Calculated by the COHO Deal Engine for homes for sale. Funding programs checked ' + esc(data.programs.meta && data.programs.meta.last_verified || '') + '. Screening only, not underwriting.</p>' +
+      // One pointer to the other market (paul 27 Dec 2026, plan step 2).
+      '<p class="note ro-pointer">A buyer who rents nearby today leaves a rental behind. How many renters here could pay this price: <a href="#/for-sale">Buyer market check →</a></p>' +
       // Step 5 is next on the for-sale path, as on the rental one (Codex P2 on HA #3205).
       T.next('Next', [{ href: '#/recommendation', label: 'Recommendation →' }, { href: '#/for-sale', label: 'Buyer market check', secondary: true }, { href: fullLink(s), label: 'Every for-sale input in the For-sale deal calculator ↗', secondary: true }, { href: '#/deal-calculator', label: 'Back to the deal calculator', secondary: true }]);
   }

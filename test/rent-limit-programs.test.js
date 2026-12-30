@@ -8,6 +8,8 @@ const limits = require('../js/chfa-rent-limits.js');
 const chfa = require('../data/chfa-income-rent-limits-2026.json');
 const home = require('../data/hud-home-rent-limits-co-2026.json');
 const rules = require('../data/policy/prop123-rental-rules.json');
+// Petitions hold for their 2024-2026 cycle; the scans below run as of a day inside it.
+globalThis.COHO_TODAY = '2026-12-30';
 
 const BEDROOMS = [['efficiency', '0', '0br'], ['1BR', '1', '1br'], ['2BR', '2', '2br'], ['3BR', '3', '3br'], ['4BR', '4', '4br']];
 const PERSONS = { efficiency: [1], '1BR': [1, 2], '2BR': [3], '3BR': [4, 5], '4BR': [6] };
@@ -123,6 +125,33 @@ test('approved rural resort petitions set the limit for the programs they cover'
     assert(Array.isArray(x.county_fips) && x.county_fips.every((f) => /^08\d{3}$/.test(f)), `${x.jurisdiction}: county_fips`);
     assert.equal(at('land_banking', x.ami_pct_rental, x.jurisdiction, '08031').unavailableReason, 'prop123_petition_other_county', `${x.jurisdiction} from Denver`);
   }
+});
+
+// DOLA: a petition is valid "for the duration of the current 3-year commitment cycle".
+test('a petition stops applying after its cycle ends, and says so', () => {
+  const x = rules.rural_resort_petitions.petitions.find((y) => y.status === 'approved' && y.programs.includes('land_banking'));
+  assert(x, 'no approved Land Banking petition: the check checked nothing');
+  assert.equal(x.valid_through, '2026-12-31');
+  const at = (today, tier) => limits.rentCeiling({ regime: 'prop123', program: 'land_banking', prop123Rules: rules, chfaTable: chfa,
+    fips: x.county_fips[0], tier, bedrooms: '2BR', petitionJurisdiction: x.jurisdiction, today });
+  assert.equal(at('2026-12-31', x.ami_pct_rental).petition.jurisdiction, x.jurisdiction, 'still in force on its last day');
+  const after = at('2027-01-01', x.ami_pct_rental);
+  assert.equal(after.unavailableReason, 'prop123_petition_ended', 'refused above the program limit once ended');
+  assert.equal(limits.unavailableMessage('prop123_petition_ended'), 'Rural resort petition: 2024 to 2026 approval ended, renewal pending');
+  const base = at('2027-01-01', 60);
+  assert.equal(base.petition, null);
+  assert(base.caveats.some((c) => c.includes(x.jurisdiction + ': 2024 to 2026 approval ended, renewal pending')), 'ended caveat shown');
+  assert.equal(limits.petitionInForce(x, '2027-01-01'), false);
+  assert.equal(limits.petitionEnded(x, '2027-01-01'), true);
+  assert.equal(limits.petitionEnded(x, '2026-12-31'), false);
+  const denied = rules.rural_resort_petitions.petitions.find((y) => y.status === 'denied');
+  assert.equal(limits.petitionEnded(denied, '2027-01-01'), false, 'only approvals end');
+  globalThis.COHO_TODAY = '2027-01-01';
+  try {
+    const pinned = limits.rentCeiling({ regime: 'prop123', program: 'land_banking', prop123Rules: rules, chfaTable: chfa,
+      fips: x.county_fips[0], tier: x.ami_pct_rental, bedrooms: '2BR', petitionJurisdiction: x.jurisdiction });
+    assert.equal(pinned.unavailableReason, 'prop123_petition_ended', 'the default date is today');
+  } finally { globalThis.COHO_TODAY = '2026-12-30'; }
 });
 
 test('every petition names the county it applies in', () => {
