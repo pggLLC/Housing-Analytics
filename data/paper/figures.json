@@ -1,10 +1,10 @@
 {
-  "generated_from_commit": "045fcf4e59",
+  "generated_from_commit": "bc1d588d86",
   "repo": {
     "ref": "origin/main",
     "first_commit": "2026-02-20",
     "last_commit": "2026-12-30",
-    "total_commits": 11453,
+    "total_commits": 11458,
     "partial_month": "2026-12",
     "commits_by_month": [
       {
@@ -59,8 +59,8 @@
       },
       {
         "month": "2026-12",
-        "commits": 1048,
-        "pct_of_peak": 67.1
+        "commits": 1053,
+        "pct_of_peak": 67.4
       }
     ]
   },
@@ -69,7 +69,7 @@
     "html_pages_toplevel": 85,
     "html_pages_total": 580,
     "workflows": 94,
-    "scripts": 455,
+    "scripts": 456,
     "docs": 509,
     "data_files": 2101,
     "geographies": 546,
@@ -78,7 +78,7 @@
     "cdps": 210,
     "place_pages": 484,
     "scheduled_workflows": 78,
-    "test_files": 770,
+    "test_files": 771,
     "absence_test_cases": 303,
     "absence_tests": 120,
     "lihtc_features": 926
@@ -256,11 +256,11 @@
     ]
   },
   "scope": {
-    "hand_written_lines": 495762,
+    "hand_written_lines": 496406,
     "generated_place_page_lines": 291355,
     "top_level_pages": 85,
-    "html_nonblank_lines": 45195,
-    "html_distinct_lines": 14602,
+    "html_nonblank_lines": 45198,
+    "html_distinct_lines": 14605,
     "html_distinct_share": 0.323,
     "substantial_tools": 20,
     "declared_data_sources": 96,
@@ -325,7 +325,7 @@
     }
   },
   "methods": {
-    "extracted_at_commit": "045fcf4e59",
+    "extracted_at_commit": "bc1d588d86",
     "ranking": {
       "source_file": "scripts/hna/build_ranking_index.py",
       "axis_weights": {
@@ -552,9 +552,9 @@
     "anchor_overcount_places": 0,
     "anchor_overcount_share": null,
     "ranked_geographies": 546,
-    "workforce_gap_wins": 242,
+    "workforce_gap_wins": 233,
     "future_units_with_incommuters": 343,
-    "workforce_reading_counties_sum": 183122,
+    "workforce_reading_counties_sum": 182392,
     "replacement_rate_min_pct": 0.02,
     "replacement_rate_max_pct": 0.6,
     "replacement_counties": 64,
@@ -564,11 +564,11 @@
     "incommuter_need_counties": 64,
     "incommuter_need_25_counties": 131590,
     "incommuter_need_50_counties": 263179,
-    "gap30_priced_units_statewide": 89371,
+    "gap30_priced_units_statewide": 82529,
     "gap30_aa_homes_statewide": 47372,
     "gap30_aa_occupied_statewide": 44371,
     "gap30_aa_vacant_statewide": 3001,
-    "gap30_priced_vintage": "2020–2024",
+    "gap30_priced_vintage": "2019–2023",
     "gap30_aa_vintage": "2019–2023",
     "chas_place_table_places": 482,
     "renter_burden_moe_vintage": "2020–2024",
