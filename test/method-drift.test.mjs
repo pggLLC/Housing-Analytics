@@ -44,6 +44,7 @@ test('every rule is well formed', () => {
 test('each retired phrase fires on planted text', () => {
   const planted = {
     'town-split-household-share': 'for example by each town’s share of jobs where COHO splits by households.',
+    'town-split-half-household-half-growth': 'where COHO splits half by its share of households and half by its share of household growth since 2010.',
     'renter-split-recent-movers': 'The renter share of growth comes from recent movers in the county.',
     'growth-migration-presets': 'The scenario presets are scenarios, not forecasts.',
     'flat-start-cost': 'The quick estimate starts at $20,000,000 for any deal.',
