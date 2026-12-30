@@ -137,6 +137,8 @@
   var CALCULATED_FROM = {
     'ami-gap-place-acs': 'Census household incomes and rents against HUD income limits',
     'ami-gap-county-acs': 'Census household incomes and rents against HUD income limits',
+    'ami-gap-place-chas': 'HUD CHAS renter incomes and rents against HUD income limits',
+    'ami-gap-county-chas': 'HUD CHAS renter incomes and rents against HUD income limits',
     'hna-affordable-ownership-need': 'Census and HUD counts combined by COHO',
     'acs-b25075': 'Census home-value counts against what each income can afford'
   };
@@ -948,7 +950,7 @@
         rows: place.bands.map(function (b) { return ['\u2264' + b.band + '% AMI', b.households]; }),
         tiles: tilesFor(place.rec.renter_households_total, first && first.households),
         note: 'Running totals: each level includes the ones below it.',
-        source: Pl.srcLine([['Census ACS 2020\u20132024', 'https://data.census.gov/table/ACSDT5Y2024.B25118'], ['HUD FY2026 income limits', 'https://www.huduser.gov/portal/datasets/il.html']])
+        source: Pl.srcLine(Pl.gapSrcs ? Pl.gapSrcs(place.rec) : [['Census ACS 2020\u20132024', 'https://data.census.gov/table/ACSDT5Y2024.B25118'], ['HUD FY2026 income limits', 'https://www.huduser.gov/portal/datasets/il.html']])
       });
     }
 

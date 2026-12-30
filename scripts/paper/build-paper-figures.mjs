@@ -754,7 +754,10 @@ function lossAccounting() {
   // Read the raw value before converting: Number(null) is 0, which would print as a year.
   const rawYear = priced.ok && priced.data.meta ? priced.data.meta.acs_year : null;
   const acsYear = /^\d{4}$/.test(String(rawYear ?? '')) ? Number(rawYear) : null;
-  out.gap30_priced_vintage = acsYear !== null ? `${acsYear - 4}\u2013${acsYear}`
+  // Since 29 Dec 2026 tiers 30-80 are on HUD CHAS (scripts/hna/apply_chas_renter_demand.py).
+  const pricedOnChas = priced.ok && priced.data.meta && priced.data.meta.demand_source === 'chas_renter_by_hamfi';
+  out.gap30_priced_vintage = pricedOnChas && span(priced.data.meta.chas_vintage) ? span(priced.data.meta.chas_vintage)
+    : acsYear !== null ? `${acsYear - 4}\u2013${acsYear}`
     : absent('methods_data.gap30_priced_vintage', priced.ok ? 'co_ami_gap_by_county.json meta has no acs_year' : priced.reason);
   out.gap30_aa_vintage = (aa.ok && aa.data.meta && span(aa.data.meta.vintage))
     || absent('methods_data.gap30_aa_vintage', aa.ok ? 'chas_affordable_available.json meta has no vintage' : aa.reason);

@@ -225,6 +225,13 @@
   // The live page's three band counts from either file (_gapTrioFromRecord).
   function trio(rec, kind) {
     var out = {};
+    // As on the live page (js/deal-calculator.js _gapTrioFromRecord): the unit-mix prefill stays on the ACS
+    // count the gap file keeps beside its HUD CHAS tiers since 29 Dec 2026, so its ACS/HUD FY label stays true.
+    if (rec.households_le_ami_pct_acs && rec.units_priced_affordable_le_ami_pct_acs) {
+      var ha = rec.households_le_ami_pct_acs, ua = rec.units_priced_affordable_le_ami_pct_acs;
+      ['30', '50', '60'].forEach(function (b) { out[b] = Math.max(0, (Number(ha[b]) || 0) - (Number(ua[b]) || 0)); });
+      return out;
+    }
     if (kind === 'place') {
       var hh = rec.households_le_ami_pct || {}, un = rec.units_priced_affordable_le_ami_pct || {};
       ['30', '50', '60'].forEach(function (b) { out[b] = Math.max(0, (Number(hh[b]) || 0) - (Number(un[b]) || 0)); });
