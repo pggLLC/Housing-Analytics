@@ -1488,9 +1488,9 @@
     },
     {
       "term": "rental help",
-      "full": "Rental help tied to a home (project-based vouchers or a rent contract)",
+      "full": "Rental help tied to a home, not the tenant",
       "definition": "Help that comes with the home, not the tenant: project-based vouchers or a rent contract. The tenant pays about 30% of income and the help pays the rest, so renters with no income can live there. The Market check counts such homes down to $0 income; for a partly assisted project that is this site's assumption until CHFA confirms it.",
-      "short": "Help that comes with the home (project-based vouchers or a rent contract), so renters with very low or no income can live there.",
+      "short": "Help that comes with the home, not the tenant, so renters with very low or no income can live there.",
       "source": {
         "name": "CHFA 2027-28 Qualified Allocation Plan, Appendix A Market Study Guide, 7. Demand Analysis",
         "url": "https://www.chfainfo.com/getContentAsset/fc0028b4-7a54-457d-9a68-050da03ffb89/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-2028-QAP.pdf?language=en-US"
