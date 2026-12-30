@@ -52,7 +52,13 @@ jobs:
           # so the queued PR's own allow lines are honoured there as on its PR.
           pr="${{ github.event.pull_request.number }}"
           ref="${{ github.event.merge_group.head_ref }}"
-          if [ -z "$pr" ] && [[ "$ref" =~ /pr-([0-9]+)-[0-9a-f]+$ ]]; then pr="${BASH_REMATCH[1]}"; fi
+          if [ -z "$pr" ] && [[ "$ref" =~ /pr-([0-9]+)-[0-9a-f]+$ ]]; then
+            pr="${BASH_REMATCH[1]}"
+            # The queue build also holds the PRs queued ahead of this one (their squash
+            # subjects end "(#N)"); their approved lines count too, and nothing older does.
+            ahead=$(git log --format=%s "${{ github.event.merge_group.base_sha }}..HEAD" | sed -nE 's/.*\(#([0-9]+)\)$/\1/p' | sort -u | paste -sd, -)
+            [ -n "$ahead" ] && pr="$pr,$ahead"
+          fi
           echo "pr=$pr" >> "$GITHUB_OUTPUT"
           python3 scripts/audit/nothing-lost/score.py --check-allow scripts/audit/nothing-lost/allow.tsv \
             --methods methods.html --register scripts/audit/nothing-lost/retired-methods.json --pr "$pr"
