@@ -136,7 +136,7 @@ Default AMI splits are adjusted toward local HNA gap data when available, weight
 
 The capital stack is a rough planning-level estimate based on:
 
-- **Hard cost**: $275,000/unit (2026 Colorado average; sourced from `data/policy/lihtc-assumptions.json`)
+- **Hard cost**: the Deal Calculator's starting cost a home (`js/deal-start-cost.js`: the median all-in cost a home of recent Colorado tax credit applications, grown by the BLS multifamily input price index to the credit year), with the soft cost and developer fee below taken back out, and no county factor. When that starting cost is unavailable, the capital stack is left blank rather than guessed. The former flat $275,000 a home and its county factors had no published source and were retired on 29 Dec 2026 (methods.html `#m-retired-concept-cost-2026-12`).
 - **Soft cost**: 22% of hard cost
 - **Developer fee**: 15% of total development cost; 50% deferred
 - **Equity**: Annual LIHTC credit × 10 years × equity price (per current Novogradac 2026-Q2: national 9% = $0.86, 4% = $0.84; Denver MSA 9% = $0.86, rural CO 9% = $0.82, resort CO 9% = $0.87 — see `data/market/novogradac-equity-pricing.json`)
