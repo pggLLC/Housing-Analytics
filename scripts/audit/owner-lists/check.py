@@ -35,7 +35,6 @@ stale-content sweep, step 5.
 import argparse
 import csv
 import datetime as dt
-import glob
 import io
 import json
 import os
@@ -78,9 +77,20 @@ def norm(name):
 # ---- site side -------------------------------------------------------------
 
 def site_path(spec):
-    """The site file, or the newest match when the name carries a date (a glob)."""
-    hits = sorted(glob.glob(os.path.join(ROOT, spec['file'])))
-    return hits[-1] if hits else None
+    """The site file. When the file name comes from a builder setting ({VAR} in the
+    name, with "from_builder"), read that setting from the builder itself, so the
+    check compares the very copy the builder reads, not just the newest one."""
+    name = spec['file']
+    if spec.get('from_builder'):
+        with open(os.path.join(ROOT, spec['from_builder']), encoding='utf-8') as f:
+            src = f.read()
+        for var in re.findall(r'\{([A-Z_]+)\}', name):
+            m = re.search(r'^%s\s*=\s*[\'"]([^\'"]+)[\'"]' % var, src, re.M)
+            if not m:
+                raise ValueError('%s no longer sets %s' % (spec['from_builder'], var))
+            name = name.replace('{%s}' % var, m.group(1))
+    path = os.path.join(ROOT, name)
+    return path if os.path.exists(path) else None
 
 
 def csv_members(text, copy):

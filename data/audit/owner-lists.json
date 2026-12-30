@@ -133,11 +133,12 @@
       "compare": "members",
       "site": [
         {
-          "file": "data/policy/local-commitment/dola-approved-hna-*.csv",
+          "file": "data/policy/local-commitment/dola-approved-hna-{DOLA_COPY}.csv",
+          "from_builder": "scripts/policy/build_local_commitment.py",
           "extract": "csv_rows"
         }
       ],
-      "why": "scripts/policy/build_local_commitment.py reads a saved copy of DOLA's sheet, so the check compares today's sheet with that copy; a difference means the copy needs refreshing and the builder re-running (Codex on HA #3592)."
+      "why": "scripts/policy/build_local_commitment.py reads a saved copy of DOLA's sheet (its DOLA_COPY setting), so the check compares today's sheet with that exact copy; a difference means the copy needs refreshing and the builder re-running (Codex on HA #3592)."
     },
     {
       "id": "qct-2027",

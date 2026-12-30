@@ -36,11 +36,17 @@ test('every registry row names an owner, a way to compare, and site files that e
     if (l.compare === 'rebuild') assert(fs.existsSync(path.join(root, l.rebuild.file)), l.rebuild.file);
     for (const s of l.site || []) {
       if (s.optional) continue;
-      if (s.file.includes('*')) {
-        const dir = path.join(root, path.dirname(s.file));
-        const re = new RegExp('^' + path.basename(s.file).split('*').map((part) => part.replace(/[\\^$.|?+()[\]{}]/g, '\\$&')).join('.*') + '$');
-        assert(fs.readdirSync(dir).some((f) => re.test(f)), l.id + ': nothing matches ' + s.file);
-      } else assert(fs.existsSync(path.join(root, s.file)), l.id + ': ' + s.file);
+      let file = s.file;
+      if (s.from_builder) {
+        const src = fs.readFileSync(path.join(root, s.from_builder), 'utf8');
+        file = file.replace(/\{([A-Z_]+)\}/g, (_, v) => {
+          const m = new RegExp('^' + v + "\\s*=\\s*['\"]([^'\"]+)['\"]", 'm').exec(src);
+          assert(m, s.from_builder + ' sets ' + v);
+          return m[1];
+        });
+      }
+      assert(!file.includes('*'), l.id + ': no globs; name the copy the builder reads (Codex, HA #3592)');
+      assert(fs.existsSync(path.join(root, file)), l.id + ': ' + file);
     }
   }
 });
