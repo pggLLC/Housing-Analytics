@@ -162,7 +162,8 @@
     'Section 515': 'USDA Rural Development Section 515 — low-interest loans for affordable rental housing in rural areas. Often combined with LIHTC equity.',
     'Section 538': 'USDA Rural Development Section 538 — loan guarantee program supporting privately financed rural affordable rental housing.',
     'Section 221(d)(4)': 'FHA mortgage insurance program for new construction or substantial rehabilitation of multifamily rental housing.',
-    'Section 223(f)': 'FHA mortgage insurance program for acquisition or refinance of existing multifamily rental properties.'
+    'Section 223(f)': 'FHA mortgage insurance program for acquisition or refinance of existing multifamily rental properties.',
+    'rental help': 'Help that comes with the home (project-based vouchers or a rent contract), so renters with very low or no income can live there.'
   };
 
   // Aliases — alternate forms map to the same definition.
