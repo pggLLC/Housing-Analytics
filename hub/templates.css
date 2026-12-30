@@ -944,6 +944,10 @@ th[aria-sort="descending"] > button.th-sort::after { content: "\2193"; color: va
 .capture-form label { display: grid; gap: .25rem; font-size: 14px; font-weight: 600; color: var(--ink-soft); }
 .capture-form input, .capture-form select { min-height: 44px; padding: 0 .6rem; font: inherit; font-weight: 400; color: var(--ink); background: var(--card); border: 1px solid var(--line-strong); border-radius: 6px; }
 .capture-form input { width: 7rem; }
+/* Homes with rental help: its own full-width fold under the mix, its boxes in one row like the mix's. */
+.capture-form .mk-help { flex: 1 0 100%; }
+.capture-form .mk-help > summary { font-weight: 600; cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.capture-form .mk-help-row { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; margin: .5rem 0; }
 .cap-row { margin: 1rem 0; }
 .cap-label { margin: 0 0 .35rem; }
 .cap-label strong { font-size: 1.35rem; margin-left: .35rem; }

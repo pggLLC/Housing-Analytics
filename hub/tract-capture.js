@@ -643,9 +643,12 @@
   }
   // The engine's count for some tracts at some levels, for the homes' group, with any in-migration factor on top
   // (value; base is the count before it).
+  // HELP: the AMI levels counted with rental help for one calculation (helpCount), so renters down to $0 income count
+  // there; null everywhere else, so nothing shown as the count without help ever picks it up.
+  var HELP = null;
   function count(b, list, tiers) {
     var E = global.PMAMarketScoring, s = b.ctx.s, tr = list.map(function (g) { return { geoid: g }; });
-    if (!isOlder(b)) return E.chfaQualifiedRenters(DEMAND || s.x.demand, limitsOf(s), tr, tiers, undefined, engineOpts(s.x));
+    if (!isOlder(b)) return E.chfaQualifiedRenters(DEMAND || s.x.demand, limitsOf(s), tr, tiers, undefined, HELP ? Object.assign({}, engineOpts(s.x), { rentalHelp: HELP }) : engineOpts(s.x));
     if (!b.older) return { value: null, reason: b.olderFailed ? 'the older-adult renter file did not load' : 'the older-adult renter counts are still loading' };
     var r = E.chfaQualifiedRenters(b.older, limitsOf(s), tr, tiers, OLDER_BEDS, olderOpts(b)), k = migOf(b);
     return r.value != null && k ? { value: r.value * (1 + k), base: r.value, reason: r.reason } : r;
@@ -778,7 +781,31 @@
       return { tier: t, homes: n, q: q, comparable: comp, capture: q > 0 ? n / q : null, chfa: q > 0 ? (n + comp) / q : null };
     });
     var qAll = qual(b, list, mx.levels);
-    return { rows: rows, homes: mx.homes, q: qAll, comparable: compAll, capture: qAll > 0 ? mx.homes / qAll : null, chfa: qAll > 0 ? (mx.homes + compAll) / qAll : null };
+    var out = { rows: rows, homes: mx.homes, q: qAll, comparable: compAll, capture: qAll > 0 ? mx.homes / qAll : null, chfa: qAll > 0 ? (mx.homes + compAll) / qAll : null };
+    out.help = helpOn(b, list, mx, out);
+    return out;
+  }
+  // Homes with rental help (paul, 30 Dec 2026, "build the rental help plan"; NCHMA Model Content Standards 3.1, III.I:
+  // demand with and without project-based assistance): the levels with assisted homes count renters down to $0 income.
+  // At a level, the assisted homes are rated on that count and the rest keep CHFA's 40% rule; the whole mix is rated on
+  // the renters who qualify for at least one of its homes. COHO's assumption for a partly assisted project; CHFA asks
+  // for the $0 count only for fully subsidized ones. Null without help.
+  function helpOn(b, list, mx, base) {
+    var h = b.ctx && b.ctx.help, levels = mx.levels.filter(function (t) { return h && Math.min(+h[t] || 0, +mx.by[t] || 0) > 0; });
+    if (!levels.length || isOlder(b)) return null;
+    var prev = HELP; HELP = levels;
+    try {
+      var homes = 0, rows = base.rows.map(function (r) {
+        var n = Math.min(Math.round(+h[r.tier]) || 0, r.homes);
+        if (!n) return { tier: r.tier, homes: 0 };
+        homes += n;
+        var q = qual(b, list, [r.tier]);
+        return { tier: r.tier, homes: n, rest: r.homes - n, q: q, capture: q > 0 ? n / q : null, chfa: q > 0 ? (r.homes + r.comparable) / q : null, restCapture: r.q > 0 ? (r.homes - n) / r.q : null };
+      });
+      var qAll = qual(b, list, mx.levels);
+      return { levels: levels, homes: homes, rows: rows, q: qAll, extra: qAll != null && base.q != null ? Math.max(0, qAll - base.q) : null,
+        capture: qAll > 0 ? mx.homes / qAll : null, chfa: qAll > 0 ? (mx.homes + base.comparable) / qAll : null };
+    } finally { HELP = prev; }
   }
   // Both income counts for the mix: HUD's CHAS bands (the tests' count) and the Census's renter incomes, with a range
   // at any level, or in total, where CHFA's rate on the two is more than 10 points apart (INCOME_GAP).
@@ -1752,8 +1779,20 @@
         return meter(r.tier + '% AMI, ' + num(r.homes) + (r.homes === 1 ? ' home' : ' homes'), r.chfa, '(' + num(r.homes) + ' + ' + num(r.comparable) + ' comparable) ÷ ' + num(r.q) + ' who qualify' + (r.range ? ' by HUD’s count (' + num(r.census.q) + ' by the Census’s)' : '') + '.', line, sp(r));
       }).join('') + '</div>' +
       (mx.commuters && mx.commuters.chfa != null ? meter('With in-commuters who could move in, all ' + num(mx.homes) + ' homes', mx.commuters.chfa, '(' + num(mx.homes) + ' + ' + num(mx.comparable) + ' comparable) ÷ (' + num(mx.q) + ' renter households + ' + num(mx.commuters.households) + ' workers’ households): a quarter of the ' + num(mx.commuters.far.far) + ' people who work in these tracts and live ' + farWords(mx.commuters.far).replace(/^from /, '') + ', as households at these pay levels (LEHD LODES 2024)' + (mx.commuters.partial ? ', counted only to ' + mx.commuters.edge + '% AMI, since the pay data cannot split the band above it' : '') + '. Their tenure is not known, and CHFA counts them only where comparable properties show them, so the tests leave them out.', line) : '') +
+      helpMeters(mx, line) +
       (mx.ranged ? '<p class="note">' + esc(mixWhy(mx)) + '</p>' : '') +
       '<h3 class="tc-mix-h">Scenario: all ' + num(ctx.units) + ' homes at ' + ctx.tier + '% AMI</h3><p class="note">The pass or fail tests below still read this scenario, as before: every home at the mix’s top level.</p>';
+  }
+  // The mix with rental help, after the rates without it (which stay first and carry the tests).
+  function helpMeters(mx, line) {
+    var hp = mx && mx.help;
+    if (!hp || hp.chfa == null) return '';
+    return '<h3 class="tc-mix-h">With rental help on ' + num(hp.homes) + (hp.homes === 1 ? ' home' : ' homes') + ' (' + hp.rows.filter(function (r) { return r.homes; }).map(function (r) { return num(r.homes) + ' at ' + r.tier + '%'; }).join(', ') + ' AMI)</h3>' +
+      meter('CHFA rate with rental help, all ' + num(mx.homes) + ' homes', hp.chfa, '(' + num(mx.homes) + ' new homes + ' + num(mx.comparable) + ' comparable) ÷ ' + num(hp.q) + ' renter households who qualify for at least one of the homes: the ' + num(mx.q) + ' counted without help plus ' + num(hp.extra) + ' with incomes too low for the rent who could live in the assisted homes. Without help the rate is ' + p1(mx.chfa) + '.', line) +
+      '<div class="tc-mix-levels">' + hp.rows.filter(function (r) { return r.homes && r.capture != null; }).map(function (r) {
+        return meter(r.tier + '% AMI, the ' + num(r.homes) + ' assisted ' + (r.homes === 1 ? 'home' : 'homes'), r.capture, num(r.homes) + ' ÷ ' + num(r.q) + ' renter households at or under ' + r.tier + '% AMI, down to $0 income' + (r.rest > 0 && r.restCapture != null ? '. The other ' + num(r.rest) + ' at this level keep CHFA’s rule: ' + p1(r.restCapture) + '.' : '.'), line);
+      }).join('') + '</div>' +
+      '<p class="note">Counting renters down to $0 for the assisted homes of a partly assisted project is COHO’s assumption, not a CHFA rule, until CHFA’s staff appraiser confirms it. CHFA asks for the count of households at or under 30% AMI only for fully subsidized projects (2027–28 QAP, Appendix A, 7. Demand Analysis); NCHMA asks for demand with and without such help. The tests below read the rate without help.</p>';
   }
   // The head's figures follow the area that is picked, so what the page shows is what a project or the full Market
   // Analysis gets: the map's tracts once edited, else the picked area (by default the best fit for CHFA).
@@ -2062,6 +2101,7 @@
       oneLevel: { tier: ctx.tier, qualified: m.qualified, capture: m.capture, chfa: m.chfa, comparable: m.comparable },
       allLevels: b.nowAll ? { to: b.nowAll.top, rate: b.nowAll.rate, qualified: b.nowAll.qualified } : null,
       incomeRange: rg ? { chfa: [rg.lo, rg.hi], capture: [rg.capLo, rg.capHi], hudQualified: rg.hud.q, censusQualified: rg.census.q } : null,
+      rentalHelp: mx && mx.help ? { homes: mx.help.homes, levels: mx.help.levels, qualified: mx.help.q, capture: mx.help.capture, chfa: mx.help.chfa, assumption: 'COHO: assisted homes of a partly assisted project count renters down to $0 income, until CHFA confirms' } : null,
       mix: mx ? { homes: mx.homes, qualified: mx.q, censusQualified: mx.census ? mx.census.q : null, capture: mx.capture, chfa: mx.chfa, comparable: mx.comparable, captureRange: mx.capRange || null, chfaRange: mx.range || null,
         levels: mx.rows.map(function (r) { return { tier: r.tier, homes: r.homes, qualified: r.q, capture: r.capture, chfa: r.chfa, censusQualified: r.census ? r.census.q : null, chfaRange: r.range || null }; }),
         tightest: mx.highest ? { tier: mx.highest.tier, chfa: mx.highest.chfa } : null,
