@@ -2,11 +2,11 @@
   "schema": "policy-watch/v1",
   "meta": {
     "title": "Policy watch",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-28",
     "method": "Curated, not a feed. An entry is listed only after someone has read its source. verification.level \"primary\" means checked against the primary document itself; \"reported\" means taken from a named outlet whose page was read, without checking the primary document. Each primary entry carries the exact source wording it rests on in `evidence`. A topic nobody has checked yet is listed in known_gaps rather than filled from search results. `derived` records a figure computed from the evidence (a sum), and `redline` records a struck and inserted amount that the PDF text runs together.",
     "known_gaps": [
       "Local county and city housing questions on the November 3, 2026 ballot: archived on 2026-12-02, each of the eight tracked measures with its county's certified result. Still open: 97 counties and towns whose official notice was unavailable (67) or unreadable (30) before the election; they stay marked that way on Colorado Elections.",
-      "Housing appointments (checked 2026-09-26 against official pages): listed are the DOLA Executive Director, the Division of Housing Director, CHFA's Executive Director and CEO and its Board Chair, the eight State Housing Board members, and OEDIT's Director of Innovative Funding for Housing Programs. Not listed: a director of the Office of Homeless Initiatives (the Division of Housing's page names the office but no director); a named Proposition 123 program lead at DOLA (DOLA's Proposition 123 pages name only a community support team); and a Governor's senior housing policy adviser (the Governor's office site, governorsoffice.colorado.gov, has no staff page, and its Cabinet page and housing announcements name no such adviser).",
+      "Housing appointments (checked 2026-09-26 against official pages; rechecked 2026-12-28, all unchanged, except the OEDIT staff page, which asked for a security check): listed are the DOLA Executive Director, the Division of Housing Director, CHFA's Executive Director and CEO and its Board Chair, the eight State Housing Board members, and OEDIT's Director of Innovative Funding for Housing Programs. Not listed: a director of the Office of Homeless Initiatives (the Division of Housing's page names the office but no director); a named Proposition 123 program lead at DOLA (DOLA's Proposition 123 pages name only a community support team); and a Governor's senior housing policy adviser (the Governor's office site, governorsoffice.colorado.gov, has no staff page, and its Cabinet page and housing announcements name no such adviser).",
       "Candidates' housing positions for the November 3, 2026 statewide races: archived on 2026-12-02. The Secretary of State race was never researched, and stays so in the archive. The governor-elect's housing appointments are a separate follow-up."
     ]
   },
@@ -416,9 +416,9 @@
       "verification": {
         "level": "primary",
         "against": "DOLA's leadership page and C.R.S. 24-1-125(1)",
-        "checked": "2026-09-26"
+        "checked": "2026-12-28"
       },
-      "review_by": "2026-12-26",
+      "review_by": "2027-01-26",
       "evidence": [
         {
           "section": "Leadership",
@@ -465,9 +465,9 @@
       "verification": {
         "level": "primary",
         "against": "DOLA's leadership page and C.R.S. 24-32-704(1)",
-        "checked": "2026-09-26"
+        "checked": "2026-12-28"
       },
-      "review_by": "2026-12-26",
+      "review_by": "2027-01-26",
       "evidence": [
         {
           "section": "Leadership",
@@ -514,9 +514,9 @@
       "verification": {
         "level": "primary",
         "against": "CHFA's executive and senior management page and its leadership page",
-        "checked": "2026-09-26"
+        "checked": "2026-12-28"
       },
-      "review_by": "2026-12-26",
+      "review_by": "2027-03-28",
       "evidence": [
         {
           "section": "Executive and Senior Management",
@@ -563,9 +563,9 @@
       "verification": {
         "level": "primary",
         "against": "CHFA's board of directors page and its leadership page",
-        "checked": "2026-09-26"
+        "checked": "2026-12-28"
       },
-      "review_by": "2026-12-26",
+      "review_by": "2027-03-28",
       "evidence": [
         {
           "section": "Board of Directors",
@@ -675,9 +675,9 @@
       "verification": {
         "level": "primary",
         "against": "The Division of Housing's State Housing Board Members page and C.R.S. 24-32-706",
-        "checked": "2026-09-26"
+        "checked": "2026-12-28"
       },
-      "review_by": "2026-12-26",
+      "review_by": "2027-03-28",
       "evidence": [
         {
           "section": "State Housing Board Members",
@@ -729,9 +729,9 @@
       "verification": {
         "level": "primary",
         "against": "The Division of Housing's State Housing Board Members page and C.R.S. 24-32-706",
-        "checked": "2026-09-26"
+        "checked": "2026-12-28"
       },
-      "review_by": "2026-12-26",
+      "review_by": "2027-03-28",
       "evidence": [
         {
           "section": "State Housing Board Members",
@@ -783,9 +783,9 @@
       "verification": {
         "level": "primary",
         "against": "The Division of Housing's State Housing Board Members page and C.R.S. 24-32-706",
-        "checked": "2026-09-26"
+        "checked": "2026-12-28"
       },
-      "review_by": "2026-12-26",
+      "review_by": "2027-03-28",
       "evidence": [
         {
           "section": "State Housing Board Members",
@@ -837,9 +837,9 @@
       "verification": {
         "level": "primary",
         "against": "The Division of Housing's State Housing Board Members page and C.R.S. 24-32-706",
-        "checked": "2026-09-26"
+        "checked": "2026-12-28"
       },
-      "review_by": "2026-12-26",
+      "review_by": "2027-03-28",
       "evidence": [
         {
           "section": "State Housing Board Members",
@@ -891,9 +891,9 @@
       "verification": {
         "level": "primary",
         "against": "The Division of Housing's State Housing Board Members page and C.R.S. 24-32-706",
-        "checked": "2026-09-26"
+        "checked": "2026-12-28"
       },
-      "review_by": "2026-12-26",
+      "review_by": "2027-03-28",
       "evidence": [
         {
           "section": "State Housing Board Members",
@@ -945,9 +945,9 @@
       "verification": {
         "level": "primary",
         "against": "The Division of Housing's State Housing Board Members page and C.R.S. 24-32-706",
-        "checked": "2026-09-26"
+        "checked": "2026-12-28"
       },
-      "review_by": "2026-12-26",
+      "review_by": "2027-03-28",
       "evidence": [
         {
           "section": "State Housing Board Members",
@@ -999,9 +999,9 @@
       "verification": {
         "level": "primary",
         "against": "The Division of Housing's State Housing Board Members page and C.R.S. 24-32-706",
-        "checked": "2026-09-26"
+        "checked": "2026-12-28"
       },
-      "review_by": "2026-12-26",
+      "review_by": "2027-03-28",
       "evidence": [
         {
           "section": "State Housing Board Members",
@@ -1053,9 +1053,9 @@
       "verification": {
         "level": "primary",
         "against": "The Division of Housing's State Housing Board Members page and C.R.S. 24-32-706",
-        "checked": "2026-09-26"
+        "checked": "2026-12-28"
       },
-      "review_by": "2026-12-26",
+      "review_by": "2027-03-28",
       "evidence": [
         {
           "section": "State Housing Board Members",
