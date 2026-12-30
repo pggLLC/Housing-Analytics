@@ -48,7 +48,7 @@ def rss(url: str, days_ago: float) -> bytes:
 
 
 def run(fga, monkeypatch, body=None):
-    feed = 'https://www.example.org/feed/'
+    feed = 'https://example.org/feed/'
     monkeypatch.setattr(fga, '_open', lambda url: body if body is not None else rss('https://example.com/new', 1))
     monkeypatch.setenv('ALERT_FEEDS', feed)
     return fga.main()
