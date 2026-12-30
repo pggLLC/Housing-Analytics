@@ -1386,7 +1386,7 @@
       var miNote = RURAL_RESORT_ONLY_AMI_BANDS[pct]
         ? 'middle-income, rural resort counties only'
         : Number(pct) === 80
-          ? 'middle-income, or tax credit under the Average Income Test'
+          ? 'middle-income or Average Income Test'
           : 'middle-income';
       return pct + '% AMI <span style="font-size:.8125rem;color:var(--muted);font-weight:400;overflow-wrap:anywhere;">(' + miNote + ')</span>';
     }
