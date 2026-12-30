@@ -643,7 +643,7 @@ function buildSlackPayload(summary, criticalIssues) {
 async function sendEmailReport({ htmlBody, subject, recipientEmail, emailUser, emailPassword }) {
     if (!recipientEmail || !emailUser || !emailPassword) {
         console.warn('[report-generator] Email credentials not set — skipping email send (dry-run).');
-        return;
+        return { sent: false, skipped: true };
     }
     const transporter = nodemailer.createTransport({
         service: 'gmail',
@@ -657,8 +657,13 @@ async function sendEmailReport({ htmlBody, subject, recipientEmail, emailUser, e
             html: htmlBody,
         });
         console.log(`[report-generator] Email report sent to ${recipientEmail}`);
+        return { sent: true };
     } catch (err) {
+        // Returned, not swallowed: from 22 to 30 Dec 2026 every run logged
+        // "Invalid login: 535" here and still finished green, so the owner got
+        // no audit email for eight days and nothing said so.
         console.warn(`[report-generator] Failed to send email: ${err.message}`);
+        return { sent: false, error: err.message };
     }
 }
 

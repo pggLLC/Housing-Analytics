@@ -462,8 +462,10 @@ async function main() {
 
     const subject = buildEmailSubject({ summary, auditHealth, repoHealth, reportDate: new Date() });
 
+    let emailFailure = null;
     if (!SKIP_EMAIL) {
-        await sendEmailReport({ htmlBody, subject, recipientEmail: RECIPIENT_EMAIL, emailUser: EMAIL_USER, emailPassword: EMAIL_PASSWORD });
+        const sent = await sendEmailReport({ htmlBody, subject, recipientEmail: RECIPIENT_EMAIL, emailUser: EMAIL_USER, emailPassword: EMAIL_PASSWORD });
+        if (sent && sent.sent === false && !sent.skipped) emailFailure = sent.error || 'unknown error';
     } else {
         console.log(`[report] Skipping email (credentials not configured). Subject would be: "${subject}"`);
     }
@@ -481,6 +483,13 @@ async function main() {
     // Exit non-zero on a critical finding, or when a critical local check
     // crashed (the audit silently not running). Repo-health API outages are
     // reported as unavailable and never fail the job — see audit-status.js.
+    // An audit nobody receives is an audit that did not happen: fail the job
+    // so the ops digest raises an ACTION email (scripts/ops/ops-digest.mjs).
+    if (emailFailure) {
+        console.log(`::error title=Audit email not sent::${emailFailure}. Make a new Gmail app password and update the EMAIL_USER and EMAIL_PASSWORD secrets.`);
+        process.exitCode = 1;
+    }
+
     if (auditExitCode(summary, auditHealth) !== 0) {
         console.error(
             `[audit] Exiting with code 1 — critical findings: ${summary.critical}, ` +

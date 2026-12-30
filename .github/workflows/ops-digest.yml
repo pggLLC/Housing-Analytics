@@ -1,0 +1,79 @@
+name: Ops digest
+
+# One summary email three times a day instead of one GitHub email per failed
+# run, plus an ACTION email only when the owner must do something. Script and
+# rules: scripts/ops/ops-digest.mjs. Alert state lives in issues labelled
+# ops-alert; the last summary time lives in the closed "[ops-digest] state"
+# issue.
+#
+# GitHub drops or delays many scheduled runs in this repo (the hourly deploy
+# watchdog ran about 4 times a day in late Dec 2026), so the crons below are a
+# fallback. On-time summaries come from a workflow_dispatch at 7:00 am,
+# 12:30 pm and 6:00 pm Mountain, and deploy and audit alerts come from
+# workflow_run, which is not delayed. A summary that went out less than three
+# hours ago is not sent again.
+
+on:
+  schedule:
+    - cron: '2 14 * * *'     # summary, 7:02 am MST
+    - cron: '32 19 * * *'    # summary, 12:32 pm MST
+    - cron: '2 1 * * *'      # summary, 6:02 pm MST
+    - cron: '24,54 * * * *'  # alerts only
+  workflow_run:
+    workflows: ['Deploy to GitHub Pages', 'Daily Audit System']
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'summary (alerts + summary email) or alerts (alerts only)'
+        type: choice
+        options: [summary, alerts]
+        default: summary
+      dry_run:
+        description: 'Print the emails instead of sending them'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+  issues: write
+  pull-requests: read
+
+# One group for every mode: summary and alert runs both open and close
+# ops-alert issues, so two at once could send the same ACTION email twice.
+# GitHub keeps only the newest pending run in a group; a summary replaced that
+# way is sent by the next alert run, which sends any summary that is due.
+concurrency:
+  group: ops-digest
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    # Only main's runs: a workflow_run from a PR branch deploy check is not ours.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.head_branch == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Run ops digest
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          OPS_MODE: ${{ (github.event_name == 'workflow_dispatch' && inputs.mode) || (github.event_name == 'schedule' && github.event.schedule != '24,54 * * * *' && 'summary') || 'alerts' }}
+          OPS_DIGEST_DRY_RUN: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '1' || '0' }}
+          OPS_MENTION: paulglasow
+          RECIPIENT_EMAIL: ${{ secrets.RECIPIENT_EMAIL }}
+          EMAIL_USER: ${{ secrets.EMAIL_USER }}
+          EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
+        run: node scripts/ops/ops-digest.mjs

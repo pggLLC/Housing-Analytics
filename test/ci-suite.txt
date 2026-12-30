@@ -256,6 +256,7 @@ test:messaging-need-not-erased
 test:chfa-award-history-scope
 test:hud-year-copies
 test:allocations-next-year
+test:ops-digest
 test:owner-lists-check
 
 [part-5]

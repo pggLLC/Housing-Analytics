@@ -372,6 +372,7 @@
     "test:car-showingtime": "node test/car-showingtime-fetcher.test.mjs",
     "test:hna-car-loader": "node test/hna-car-loader.test.js",
     "test:nodemailer-v9": "node test/nodemailer-v9-smoke.test.js",
+    "test:ops-digest": "node --test test/ops-digest.test.mjs",
     "test:ranking-fresh": "python3 scripts/check-ranking-index-fresh.py",
     "test:qa-recent": "node test/qa-recent-changes.js",
     "validate:rosters": "node scripts/validate-all-rosters.js",
