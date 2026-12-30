@@ -182,10 +182,14 @@ test('Deploy workflow: deploy.yml exists and is properly configured', () => {
 // commit went to an update PR for review (scripts/push-update-pr.sh sets
 // AUTOMATION_UPDATE_PR; the deploy follows the reviewed merge, #3566).
 function dispatchesOnlyAfterPush(workflow, step) {
-    const pushed = `steps.${step}.outputs.pushed == 'true'`;
-    return workflow.split('\n').some((line) => /^\s*if:/.test(line)
-        && line.includes(pushed)
-        && line.includes("env.AUTOMATION_UPDATE_PR != 'true'"));
+    // Both predicates joined by &&, at the top level, with nothing that could
+    // bypass them: only further && conditions inside the parentheses, and no ||
+    // anywhere on the line (Codex, #3579).
+    const id = step.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const exact = new RegExp(
+        "^\\s*if: \\$\\{\\{ env\\.AUTOMATION_UPDATE_PR != 'true' && \\(steps\\." + id
+        + "\\.outputs\\.pushed == 'true'(?: && [^()|]+)?\\) \\}\\}\\s*$");
+    return workflow.split('\n').some((line) => exact.test(line) && !line.includes('||'));
 }
 
 test('Deploy watchdog: automation commits cannot silently miss Pages deploy', () => {
