@@ -168,14 +168,14 @@
         "read_via": "cloud",
         "arcgis": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/Difficult_Development_Areas_2026/FeatureServer/0",
         "where": "DDA_CODE LIKE 'NCNTY08%' OR (DDA_TYPE = 'SA' AND (ZCTA5 LIKE '80%' OR ZCTA5 LIKE '81%'))",
-        "field": "ZCTA5",
+        "field": "DDA_CODE,ZCTA5",
         "what": "HUD's own layer: non-metro Colorado counties and Colorado ZIP areas."
       },
       "compare": "members",
       "site": [
         {
           "file": "data/dda-colorado-2027.json",
-          "extract": "feature_field:ZCTA5"
+          "extract": "feature_field:DDA_CODE,ZCTA5"
         }
       ]
     },

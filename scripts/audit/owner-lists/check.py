@@ -115,8 +115,9 @@ def site_values(spec, row=None):
     if ex == 'oz_tracts':
         return {str(t['geoid']) for t in data['tracts']}
     if ex.startswith('feature_field:'):
-        field = ex.split(':', 1)[1]
-        return {str(f['properties'][field]) for f in data['features']}
+        # One field, or several joined with commas: "DDA_CODE,ZCTA5" compares the pair.
+        fields = ex.split(':', 1)[1].split(',')
+        return {' | '.join(str(f['properties'][k]) for k in fields) for f in data['features']}
     if ex.startswith('len:'):
         return len(data[ex.split(':', 1)[1]])
     raise ValueError('unknown extract ' + ex)
@@ -148,13 +149,17 @@ def arcgis_query(layer, params):
 
 
 def arcgis_members(copy):
-    field, seen, offset = copy['field'], set(), 0
+    fields = copy['field'].split(',')
+    seen, offset = set(), 0
     while True:
-        out = arcgis_query(copy['arcgis'], {'where': copy['where'], 'outFields': field,
+        out = arcgis_query(copy['arcgis'], {'where': copy['where'], 'outFields': ','.join(fields),
                                             'returnGeometry': 'false', 'resultOffset': offset,
                                             'resultRecordCount': 1000, 'orderByFields': 'OBJECTID'})
         feats = out.get('features', [])
-        seen.update(str(f['attributes'][field]) for f in feats)
+        try:
+            seen.update(' | '.join(str(f['attributes'][k]) for k in fields) for f in feats)
+        except (KeyError, TypeError) as e:
+            raise Unreadable('%s: field missing from the answer (%s)' % (copy['arcgis'], e))
         if not out.get('exceededTransferLimit') or not feats:
             return seen
         offset += len(feats)

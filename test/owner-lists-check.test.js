@@ -69,10 +69,16 @@ test('a missing and an extra id are both named', () => {
   assert(q.differences.some((d) => /1 not on the owner's list/.test(d)), q.differences.join('; '));
 });
 
+test('a DDA missing from a ZIP that two areas share is caught: area code and ZIP compare together (Codex, HA #3592)', () => {
+  const d = res['dda-2027'];
+  assert.strictEqual(d.status, 'mismatch');
+  assert(d.differences.some((x) => /1 not on the owner's list: METRO14500M14500 \| 80516/.test(x)), d.differences.join('; '));
+});
+
 test('a stale browser read, a blocked page and an offline cloud read are unconfirmed, never a match', () => {
   assert.strictEqual(res['thiz-facilities'].status, 'unconfirmed');
   assert(/days old/.test(res['thiz-facilities'].detail));
-  assert.strictEqual(res['dda-2027'].status, 'unconfirmed');
+  assert.strictEqual(res['local-commitment'].status, 'unconfirmed');
   assert.strictEqual(res['prop123-jurisdictions'].status, 'unconfirmed');
   assert(!r.results.some((x) => x.status === 'match' && !x.read_at), 'a match always carries the date read');
 });
