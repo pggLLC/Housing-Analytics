@@ -64,6 +64,19 @@ async function test(name, fn) {
     assert(!p.estimated && /published/.test(p.method), 'Pitkin 140% stays CHFA-published');
   });
 
+  await test('the Prop 123 path marks an estimated tier as an estimate too (Codex, HA #3582)', () => {
+    const rules = require('../data/policy/prop123-rental-rules.json');
+    const args = (fips) => ({ regime: 'prop123', chfaTable: chfa, prop123Rules: rules, program: 'equity', fips, tier: 140, bedrooms: '2BR' });
+    const lake = L.rentCeiling(args('08065'));
+    assert(lake.grossRent > 0, 'Lake 140% has a ceiling');
+    assert.strictEqual(lake.estimated, true, 'Lake 140% under Prop 123 is an estimate');
+    assert(/estimated/.test(lake.method), lake.method);
+    assert(lake.caveats.some((c) => /does not publish/.test(c)), 'caveat says CHFA does not publish it');
+    const pitkin = L.rentCeiling(args('08097'));
+    assert(pitkin.grossRent > 0 && !pitkin.estimated, 'Pitkin 140% is CHFA-published');
+    assert(!/estimated/.test(pitkin.method), pitkin.method);
+  });
+
   await test('assumeRuralResort copies the table and marks the county assumed; the loaded table is untouched', () => {
     const a = L.assumeRuralResort(chfa, '08077');
     assert.notStrictEqual(a, chfa);

@@ -482,8 +482,15 @@
     result.publishedRent = published.grossRent;
     result.ruleRent = rule;
     result.grossRent = Math.min(published.grossRent, rule);
+    if (published.estimated) {
+      // Hinsdale and Lake (state list only) or a county the user treats as rural resort:
+      // CHFA prints no figure for this level, so the "published" rent is an estimate by its method.
+      result.estimated = true;
+      result.method = 'Prop 123: gross rent at 30% of the unit\u2019s income limit (estimated by CHFA\u2019s method; CHFA does not publish this level here)';
+      result.caveats.push('CHFA does not publish this level for this county; the figure is estimated by CHFA\u2019s method (100% AMI limit \u00d7 level).');
+    }
     if (published.grossRent > rule) {
-      result.caveats.push('CHFA publishes ' + _usd(published.grossRent) + ' for this cell; the 30% rule gives ' + _usd(rule) + ', which is the Prop 123 cap.');
+      result.caveats.push('CHFA ' + (published.estimated ? 'method gives ' : 'publishes ') + _usd(published.grossRent) + ' for this cell; the 30% rule gives ' + _usd(rule) + ', which is the Prop 123 cap.');
     } else if (published.grossRent < rule) {
       result.caveats.push('CHFA publishes ' + _usd(published.grossRent) + ' for this cell, below the 30% rule (' + _usd(rule) + '); the published rent is used.');
     }
