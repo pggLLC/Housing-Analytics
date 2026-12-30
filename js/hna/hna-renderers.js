@@ -8364,6 +8364,9 @@
         // COHO's 90% margin on the shown count (combined from HUD's CHAS cell margins; HUD publishes none for the shortfall), for the downloads' likely range (the place page's range reads the same field).
         if (ok(short) && !tiny && t && ok(t.homes_short_nested_moe_90)) vEl.setAttribute('data-moe', String(t.homes_short_nested_moe_90));
         else vEl.removeAttribute('data-moe');
+        // The downloads give this band's reason (too few renters), not "HUD has no count" (Codex P2, #3588).
+        if (tiny) vEl.setAttribute('data-small', '1');
+        else vEl.removeAttribute('data-small');
       }
       if (nEl) {
         nEl.textContent = tiny

@@ -714,7 +714,13 @@ async function exportAll(c) {
         assert(/too small to give a number/.test(note), t + '%: no small-sample note: ' + note);
         assert(row && (row.v === null || !/\d/.test(String(row.v))), t + '%: the workbook shows ' + JSON.stringify(row && row.v));
         assert(!raw || raw.v === null || !/\d/.test(String(raw.v)), t + '%: the workbook raw row shows ' + JSON.stringify(raw && raw.v));
-        assert(csvRow && !/\d/.test(csvRow[1]), t + '%: the CSV shows ' + JSON.stringify(csvRow && csvRow[1]));
+        assert(csvRow && !/^\d/.test(csvRow[1]), t + '%: the CSV shows ' + JSON.stringify(csvRow && csvRow[1]));
+        // The reason is the small sample, not "HUD has no count" (Codex P2, #3588).
+        assert(/too small to give a number/.test(JSON.stringify(csvRow)), t + '%: the CSV gives the wrong reason: ' + JSON.stringify(csvRow));
+        assert(/too small to give a number/.test(JSON.stringify(row)), t + '%: the workbook gives the wrong reason: ' + JSON.stringify(row));
+        assert(!raw || /too small to give a number/.test(JSON.stringify(raw)), t + '%: the workbook raw row gives the wrong reason: ' + JSON.stringify(raw));
+        const why = r.pdf.find((x) => typeof x === 'string' && x.indexOf('Homes short, <=' + t + '% AMI (HUD CHAS') === 0 && x.indexOf(': ') > 0 && /Unavailable|too small|no affordable/.test(x));
+        assert(why && /too small to give a number/.test(why), t + '%: the PDF gives the wrong reason: ' + JSON.stringify(why));
         assert(pi === -1 || !/^\d/.test(r.pdf[pi + 1]), t + '%: the PDF shows ' + JSON.stringify(r.pdf[pi + 1]));
       } else {
         assert(row && row.v === tiers[t].homes_short_nested, t + '%: 50+ renters keeps its number: ' + JSON.stringify(row && row.v));
