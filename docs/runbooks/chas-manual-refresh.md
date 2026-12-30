@@ -51,7 +51,12 @@ The normal blocked-source refresh is the local browser/cache procedure below.
    `data/hna/chas_affordable_available.json`. It stops if the table layout no
    longer adds up. `npm run test:chas-affordable-available` recomputes it. Run it here, before the
    rebuild, manifests and schema validation below, so those checks see its output.
-6. Run `npm run rebuild:derived` after place CHAS. CHAS feeds ranking and
+   Then run `python3 scripts/hna/apply_chas_renter_demand.py`: the AMI gap files
+   (`data/co_ami_gap_by_county.json`, `data/co_ami_gap_by_place.json`) read
+   tiers 30 to 80 from this file on both sides, so without it they, the ranking,
+   digests and growth figures stay on the old CHAS counts. It is local and safe
+   to run twice; `node test/ami-gap-chas-tiers.test.js` checks it.
+6. Run `npm run rebuild:derived` after place CHAS and the AMI gap step above. CHAS feeds ranking and
    jurisdiction digests, which in turn feed brief sections, the home snapshot,
    place pages and paper figures. The chain orders ranking/augmentations,
    scenarios, digests, briefs, snapshot and pages before inventory and manifests.

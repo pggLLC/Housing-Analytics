@@ -21,7 +21,7 @@
   "policy-hub.html"
  ],
  "lab": {
-  "commit": "45209989f228b4477fb976fa72763fa39cf592f4",
+  "commit": "b43843b6f91a83ab81b7b840a188e8cc4e9c4b36",
   "dirty": false
  },
  "files": {
@@ -35,7 +35,7 @@
   "hub/calc-doh.js": "3996438ae487236ea900b47f8dc524b2d3ef9e2aac1376edb863700e4e4c4ffb",
   "hub/calc-grid.js": "bf31308631511075e866d656aad434f819c7472f700ed94445c0adcfa753562f",
   "hub/calc-help.js": "19ab24dc86502262bf79a254e2957d182eef0a76521c648ace10c397dcc94311",
-  "hub/calc-outcome.js": "e2041dc8e970d906fb9e5883923e9571b04941e0864ed51a73c1c798866a53f7",
+  "hub/calc-outcome.js": "4b24bfe5bf5b1b8c7a398ba6444d90d7095736e9e6bffc43c946247ad7595a38",
   "hub/calc-site.js": "0e62a4a5eb841c91f80996cfafbb568a87ad493dd95825228f6861d4bb8c0347",
   "hub/calc-tax.js": "ec771599ccaf5347fa39b12dceac9f924fd1f33de5a8b7d082022a7819ace6e4",
   "hub/calculators.css": "3ab375f3e15d3f6753f39a9c43075b261812737fe15854266291976695f5320b",
@@ -107,7 +107,7 @@
   "hub/palette.css": "cb9ab09ca0d22125688f8ab55e63c04e594ad535adad76880cf0998bbe6924b7",
   "hub/pick-site.js": "3dc4df31ec539ae4c8da5ee5e01cfbc2ca1b06cdea8032228a52e412b7b09189",
   "hub/pipeline.js": "8abda1cdc90fa7a69fe7992c99eec2521c6a1ac1d18613d32aa931b56145a523",
-  "hub/place-brief.js": "5ceb57774aae0452c8bf5f639cb09a06c5206f0fdcab744c9649cd6a7bdcac42",
+  "hub/place-brief.js": "597a1dab51700c79e370b1e270df14dab88c1ba889839e5e3c6ff18d855675f9",
   "hub/place-list.js": "a4410f06be16d7f716696726f8393e9babe3e7973227cfcbd04ea1339c729f95",
   "hub/places-combine.js": "0bfab9a0a0b84ae55e09999955a846372a0f365249ccd8a9c772268dcb9bff98",
   "hub/places-more.js": "01f680792960e4da6817d679e234192757929d915dc46ced71da78f12c0d33d9",

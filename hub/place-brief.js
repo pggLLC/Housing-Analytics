@@ -54,7 +54,8 @@
       c.own = r[12] && r[12].records ? r[12].records[g] || null : null;
       var cs = r[2].counties; cs = Array.isArray(cs) ? cs : Object.keys(cs).map(function (k) { return cs[k]; });
       c.gap = cs.filter(function (x) { return x.fips === g; })[0] || null;
-      c.gapChas = !!(r[2] && r[2].meta && r[2].meta.demand_source === 'chas_renter_by_hamfi');
+      // The record's own basis first, then the file's (an ACS fallback record inside a CHAS file is ACS; Codex on HA #3552).
+      c.gapChas = c.gap && c.gap.demand_source ? c.gap.demand_source === 'chas_renter_by_hamfi' : !!(r[2] && r[2].meta && r[2].meta.demand_source === 'chas_renter_by_hamfi');
       c.ready = true; Shell.render();
     }).catch(function (e) { c.err = String(e && e.message || e); Shell.render(); });
     return c;
