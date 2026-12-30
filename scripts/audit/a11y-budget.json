@@ -15,11 +15,8 @@
     },
     "color-contrast": {
       "hna-what-to-do.html": 18,
-      "lihtc-guide-for-stakeholders.html": 1,
-      "deal-calculator.html": 1
+      "lihtc-guide-for-stakeholders.html": 1
     },
-    "list": {
-      "deal-calculator.html": 1
-    }
+    "list": {}
   }
 }
