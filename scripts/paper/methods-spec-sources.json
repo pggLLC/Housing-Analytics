@@ -335,7 +335,7 @@
         {
           "file": "js/market-analysis-scoring.js",
           "function": "chfaQualifiedRenters",
-          "sha": "efc27b4c3c962c12"
+          "sha": "cba7b8220bc1ff43"
         },
         {
           "file": "hub/tract-capture.js",
@@ -358,7 +358,7 @@
           "sha": "b9e8b6aa3685551e"
         }
       ],
-      "reviewed": "2026-12-29"
+      "reviewed": "2026-12-30"
     },
     {
       "section": "m-need-demand",
@@ -388,6 +388,43 @@
           "file": "scripts/hna/build_place_projections.py",
           "region": "place-share",
           "sha": "12addbbdb4730c66"
+        }
+      ],
+      "reviewed": "2026-12-30"
+    },
+    {
+      "section": "m-rent-own",
+      "title": "How renting and buying affect each other",
+      "sources": [
+        {
+          "file": "hub/templates.js",
+          "function": "rentOwn",
+          "sha": "e4400dbabf3b2e04"
+        },
+        {
+          "file": "hub/templates.js",
+          "function": "rentOwnSharesFrom",
+          "sha": "339adc6c86708b42"
+        },
+        {
+          "file": "hub/market.js",
+          "function": "renterReach",
+          "sha": "6eda1e8aaf72b10e"
+        },
+        {
+          "file": "hub/market.js",
+          "function": "buyingHereLine",
+          "sha": "fe69aea7a9feae00"
+        },
+        {
+          "file": "hub/finder.js",
+          "function": "buyingLine",
+          "sha": "0e0b0fd6bff28eb2"
+        },
+        {
+          "file": "hub/hna.js",
+          "function": "pricedOutHere",
+          "sha": "b835b879eae969ae"
         }
       ],
       "reviewed": "2026-12-30"

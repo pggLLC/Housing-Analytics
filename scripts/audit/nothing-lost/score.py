@@ -64,12 +64,17 @@ def allow_rows(path):
         if not line.strip() or (line.startswith('#') and '\t' not in line): continue
         parts = line.split('\t'); rows.append(dict(zip(COLS, parts), _line=i, _n=len(parts)))
     return rows
+def pr_set(pr):
+    """The PR numbers a run honours: one number, or a comma list (a merge-queue build holds the queued PR
+    and the PRs queued ahead of it, each with its own approved lines). None stays None (local runs: every line)."""
+    if pr is None: return None
+    return {p.strip().lstrip('#') for p in str(pr).split(',') if p.strip().lstrip('#')}
 def load_allow(path, pr=None):
     """The (view, kind, name) losses a PR may have. A line is honoured only in the PR it names: once that PR merges, main
     itself has the change, so an old line would only hide a later, unapproved loss of the same item. pr=None honours
     every line (local runs)."""
     return {(r['view'], r['kind'], r['name']) for r in allow_rows(path)
-            if pr is None or str(r.get('pr', '')).strip().lstrip('#') == str(pr)}
+            if pr is None or str(r.get('pr', '')).strip().lstrip('#') in pr_set(pr)}
 def check_allow(path, methods=None, pr=None, register=None):
     """Problems with allow.tsv that fail the gate: every line needs a code (form, moved or retired), a reference and the
     PR it belongs to. A retirement (only for a method replaced by a better one an analysis proved) must cite a row of
@@ -89,7 +94,7 @@ def check_allow(path, methods=None, pr=None, register=None):
         if r['code'] == 'retired':
             a = r['ref'].strip().lstrip('#')
             if not a.startswith('m-retired-'): errs.append(f"{where}: a retirement must cite its Methods row, e.g. #m-retired-presets-2026-12"); continue
-            mine = pr is not None and r['pr'].strip().lstrip('#') == str(pr)
+            mine = pr is not None and r['pr'].strip().lstrip('#') in pr_set(pr)
             if mine and html_ids is not None and a not in html_ids: errs.append(f"{where}: Methods has no row id=\"{a}\" (section 16, Retired and replaced)")
             if mine and reg_ids is not None and a not in reg_ids: errs.append(f"{where}: {a} is not in the retired-methods register")
     return errs

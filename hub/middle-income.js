@@ -23,7 +23,7 @@
     equity: { t: 'Prop 123 Equity Program Guidelines v5', u: 'https://coloradoaffordablehousingfinancingfund.com/wp-content/uploads/2026/01/Prop123-CO-AHFF-EquityProgramGuidelines-V5.pdf', d: '26 Jan 2026' },
     p123law: { t: 'HB26-1360, reprinting C.R.S. 29-32-104(1)(b)', u: 'https://leg.colorado.gov/laws/session-laws/HB26-1360/192/download', d: 'approved 28 May 2026' },
     debt: { t: 'HB23-1304, C.R.S. 29-32-104(1)(c)(V)(A)', u: 'https://leg.colorado.gov/sites/default/files/documents/2023A/bills/sl/2023a_sl_381.pdf', d: 'approved 5 Jun 2023' },
-    petitions: { t: 'DOLA, rural resort income limit petitions', u: 'https://cdola.colorado.gov/rural-resort-income-limit-petition-process', d: 'read 14 Oct 2026' },
+    petitions: { t: 'DOLA, rural resort income limit petitions', u: 'https://cdola.colorado.gov/rural-resort-income-limit-petition-process', d: 'read 30 Dec 2026' },
     irc: { t: 'IRC §42(g)(1)', u: 'https://www.law.cornell.edu/uscode/text/26/42', d: 'current' },
     iz: { t: 'HB21-1117, local rental inclusionary housing', u: 'https://leg.colorado.gov/bills/hb21-1117', d: '2021' },
     denver: { t: 'Otten Johnson, Denver Expanding Housing Affordability ordinance', u: 'https://www.ottenjohnson.com/news/denver-city-council-passes-expanding-housing-affordability-ordinance-and-related-changes-to-zoning-code/', d: 'passed 6 Jun 2022' }
@@ -75,9 +75,29 @@
       .map(function (p) { var a = p.AMIUnits || {}; return { name: p.PROJECT || p.PROJECT_NAME || '', city: p.PROJ_CTY || p.City || '', year: +(p.YR_ALLOC || p.AwardYear), homes: +(p.N_UNITS || p.TOTAL_UNITS) || 0, at80: +a.ami80 || 0, at100: +a.ami100 || 0, at120: +a.ami120 || 0 }; })
       .sort(function (a, b) { return a.year - b.year || a.name.localeCompare(b.name); });
   }
+  // An approved petition holds only for the commitment cycle it was approved in (DOLA: valid "for the duration
+  // of the current 3-year commitment cycle"); one whose valid_through date is past no longer applies. Uses the
+  // deal calculator's own rule (js/chfa-rent-limits.js) when the page has it; tests pin the date with COHO_TODAY.
+  function petitionToday() {
+    var pinned = global.COHO_TODAY;
+    if (typeof pinned === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(pinned)) return pinned;
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function petitionInForce(x) {
+    var L = global.ChfaRentLimits;
+    if (L && typeof L.petitionInForce === 'function') return L.petitionInForce(x);
+    if (!x || x.status !== 'approved') return false;
+    return !(typeof x.valid_through === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x.valid_through)) || petitionToday() <= x.valid_through;
+  }
+  function petitionEnded(x) { return !!x && x.status === 'approved' && !petitionInForce(x); }
   function approvedPetitions(rules) {
     var list = rules && rules.rural_resort_petitions && rules.rural_resort_petitions.petitions || [];
-    return list.filter(function (p) { return p.status === 'approved'; });
+    return list.filter(petitionInForce);
+  }
+  function endedPetitions(rules) {
+    var list = rules && rules.rural_resort_petitions && rules.rural_resort_petitions.petitions || [];
+    return list.filter(petitionEnded);
   }
 
   function mihtcSection(awards, fetched) {
@@ -107,10 +127,17 @@
   }
   function card(value, text, keys) { return '<div class="mi-card"><p class="mi-val">' + esc(value) + '</p><p>' + esc(text) + '</p>' + src(keys) + '</div>'; }
 
-  function p123Section(pets) {
+  function p123Section(pets, ended) {
+    ended = ended || [];
     var list = pets.length ? '<ul class="mi-pets">' + pets.map(function (p) {
       return '<li><strong>' + esc(p.jurisdiction) + '</strong>: rentals up to ' + p.ami_pct_rental + '% AMI for ' + esc(p.programs.map(function (k) { return k.replace(/_/g, ' '); }).join(', ')) + '</li>';
-    }).join('') + '</ul>' : '<p class="callout">No approved petitions are on file.</p>';
+    }).join('') + '</ul>' : '<p class="callout">' + (ended.length ? 'No petition is approved for the 2027 to 2029 cycle yet.' : 'No approved petitions are on file.') + '</p>';
+    if (ended.length) {
+      list += '<p>Ended, renewal pending:</p><ul class="mi-pets mi-pets-ended">' + ended.map(function (p) {
+        var cycle = String(p.approval_cycle || '').replace('-', ' to ');
+        return '<li><strong>' + esc(p.jurisdiction) + '</strong>: ' + esc(cycle ? cycle + ' approval ended, renewal pending' : 'approval ended, renewal pending') + '</li>';
+      }).join('') + '</ul>';
+    }
     return sec('mi-p123', 'Prop 123 money for middle incomes',
       '<p><strong>Equity.</strong> The state fund buys an equity stake in rental projects whose restricted homes average 90% AMI or less. Each restricted home’s gross rent is at most 30% of its income limit. Homes stay restricted for 30 years.</p>' + src(['p123law', 'equity']) +
       '<p><strong>Concessionary debt.</strong> Low-rate loans for rentals that average 60% AMI or less, held for the longer of the loan term or 30 years. This serves lower incomes than the name suggests.</p>' + src(['debt']) +
@@ -146,7 +173,7 @@
     var crumbs = T.trail('policy', 'Middle-income rental');
     var title = 'Middle-income rental in Colorado';
     if (!s.data) return T.head({ kind: 'brief', crumbs: crumbs, title: title }) + (s.error ? '<p class="callout">' + esc(s.error) + '</p>' : '<p role="status" class="note">Loading…</p>');
-    var awards = mihtcAwards(s.data.chfa), pets = approvedPetitions(s.data.p123);
+    var awards = mihtcAwards(s.data.chfa), pets = approvedPetitions(s.data.p123), ended = endedPetitions(s.data.p123);
     return T.head({
       kind: 'brief', crumbs: crumbs, title: title, strip: bandChart(),
       answer: 'Homes for households at 80% to 120% of area median income have three sources in Colorado: the state’s middle-income credit (MIHTC), Prop 123’s Equity program, and town deed restrictions. Each sets income, rent and years differently.',
@@ -159,10 +186,10 @@
     }) +
       T.onThisPage([{ id: 'mi-who', title: 'Who each serves' }, { id: 'mi-credit', title: 'MIHTC' }, { id: 'mi-p123', title: 'Prop 123' }, { id: 'mi-local', title: 'Deed restrictions' }, { id: 'mi-stack', title: 'Together' }, { id: 'mi-calc', title: 'In the calculator' }], true) +
       sec('mi-who', 'Who each program serves', '<p>The chart at the top of the page shows each program\u2019s income band.</p><details class="kit-fold"><summary>The rule behind each band</summary>' + bandNotes() + '</details>') +
-      mihtcSection(awards, s.data.chfa && s.data.chfa.fetchedAt) + p123Section(pets) + localSection() + stackSection() + calcSection() +
+      mihtcSection(awards, s.data.chfa && s.data.chfa.fetchedAt) + p123Section(pets, ended) + localSection() + stackSection() + calcSection() +
       T.next('Next', [{ href: LIVE + 'deal-calculator.html?kind=mid', label: 'Size the middle-income credit in the Middle-income deal calculator →' }, { href: '#/tax-credit-history', label: 'How tax credit deals have changed', secondary: true }]);
   }
 
   Shell.views['middle-income'] = view;
-  global.LabMiddleIncome = { view: view, FILES: FILES, BANDS: BANDS, SOURCES: S, mihtcAwards: mihtcAwards, approvedPetitions: approvedPetitions };
+  global.LabMiddleIncome = { view: view, FILES: FILES, BANDS: BANDS, SOURCES: S, mihtcAwards: mihtcAwards, approvedPetitions: approvedPetitions, endedPetitions: endedPetitions };
 })(window);

@@ -3,9 +3,9 @@
   "meta": {
     "title": "Tax Credit Legislation Watchlist",
     "as_of": "2026-10-10",
-    "last_updated": "2026-12-21",
+    "last_updated": "2026-12-28",
     "last_verified": "2026-10-10",
-    "review_by": "2026-12-15",
+    "review_by": "2027-01-08",
     "methodology": "Curated federal and state tax-credit policy entries. Legislative status source_url fields point to official federal or state legislative sources; market impact text is directional and should be re-reviewed quarterly."
   },
   "entries": [
@@ -192,7 +192,7 @@
       "related_source_urls": [
         "https://www.govtrack.us/congress/bills/119/hr2725"
       ],
-      "source_note": "Sponsor, introduction date, committee referral, latest action and cosponsor total re-read on 2026-10-11 from the Congress.gov API (api.congress.gov, Library of Congress): introduced 2025-04-08, \"Referred to the House Committee on Ways and Means.\" the same day, no later action, 168 cosponsors. The party split is GovTrack's, which counts Rep. Kevin Kiley as an independent (his current affiliation); the Congress.gov API lists him as a Republican, giving 84 D / 84 R. Provisions read from the GovInfo introduced text (BILLS-119hr2725ih) on 2026-10-11. congress.gov bill pages refuse automated access, so the linked source is the bill page a reader should open.",
+      "source_note": "Sponsor, introduction date, committee referral, latest action and cosponsor total re-read on 2026-10-11 from the Congress.gov API (api.congress.gov, Library of Congress): introduced 2025-04-08, \"Referred to the House Committee on Ways and Means.\" the same day, no later action, 168 cosponsors. The party split is GovTrack's, which counts Rep. Kevin Kiley as an independent (his current affiliation); the Congress.gov API lists him as a Republican, giving 84 D / 84 R. Provisions read from the GovInfo introduced text (BILLS-119hr2725ih) on 2026-10-11. congress.gov bill pages refuse automated access, so the linked source is the bill page a reader should open. Re-checked 2026-12-28 in GovInfo bill status (Congress.gov data): latest action still \"Referred to the House Committee on Ways and Means.\", no later action, 168 cosponsors.",
       "bill": {
         "number": "H.R. 2725",
         "chamber": "House",
@@ -273,8 +273,8 @@
           "status": "pending"
         }
       ],
-      "last_verified": "2026-10-11",
-      "review_by": "2026-12-28",
+      "last_verified": "2026-12-28",
+      "review_by": "2027-02-28",
       "analysis_url": "research-brief.html?id=ahcia-2025-pending-provisions"
     },
     {
@@ -289,7 +289,7 @@
       "related_source_urls": [
         "https://www.govtrack.us/congress/bills/119/s1515"
       ],
-      "source_note": "Sponsor, introduction date, committee referral, latest action and cosponsor total re-read on 2026-10-11 from the Congress.gov API (api.congress.gov, Library of Congress): introduced 2025-04-29, \"Read twice and referred to the Committee on Finance.\" the same day, no later action, 41 cosponsors (21 D / 20 R, matching GovTrack). The GovInfo introduced text (BILLS-119s1515is), compared with H.R. 2725 on 2026-10-11, has the same sections and substantive provisions; the differences are effective-date wording in several sections. congress.gov bill pages refuse automated access, so the linked source is the bill page a reader should open.",
+      "source_note": "Sponsor, introduction date, committee referral, latest action and cosponsor total re-read on 2026-10-11 from the Congress.gov API (api.congress.gov, Library of Congress): introduced 2025-04-29, \"Read twice and referred to the Committee on Finance.\" the same day, no later action, 41 cosponsors (21 D / 20 R, matching GovTrack). The GovInfo introduced text (BILLS-119s1515is), compared with H.R. 2725 on 2026-10-11, has the same sections and substantive provisions; the differences are effective-date wording in several sections. congress.gov bill pages refuse automated access, so the linked source is the bill page a reader should open. Re-checked 2026-12-28 in GovInfo bill status (Congress.gov data): latest action still \"Read twice and referred to the Committee on Finance.\", no later action, 41 cosponsors.",
       "bill": {
         "number": "S. 1515",
         "chamber": "Senate",
@@ -310,8 +310,8 @@
       },
       "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119s1515is/html/BILLS-119s1515is.htm",
       "provisions_same_as": "ahcia-2025-hr2725",
-      "last_verified": "2026-10-11",
-      "review_by": "2026-12-28",
+      "last_verified": "2026-12-28",
+      "review_by": "2027-02-28",
       "analysis_url": "research-brief.html?id=ahcia-2025-pending-provisions"
     },
     {
@@ -546,9 +546,9 @@
         }
       },
       "source_url": "https://leg.colorado.gov/bills/HB26-1065",
-      "source_note": "Colorado General Assembly HB26-1065, Transit and Housing Investment Zones (Transit Investment Area Act); signed and effective 2026-05-27 under the act's safety clause (Section 13 of the enrolled act, confirmed by direct read of the Governor-signed text), credit allocated by CHFA 2027-2033, act repealed 2063-12-31. Pairs a state sales-tax-increment financing tool (OEDIT/Economic Development Commission approves max 3 projects/yr, 6 total, up to $75M diverted/yr) with the housing credit. The enacted text and LLS 26-0227 fiscal note contain no rural credit set-aside, bonus, or enhanced credit (confirmed by full-text search of all 15 fiscal-note pages); statewide geographic equity is instead a criterion for prioritizing otherwise-qualified transit investment projects. Zone eligibility for both the credit and the TIF is gated on OEDIT's Transit and Housing Investment Zone map (due 2026-10-30 per 24-48.5-136), a 2-mile radius around OEDIT-identified transportation facilities. OEDIT published the map on 2026-11-03 (https://experience.arcgis.com/experience/e6147b1935764243814c801b14d6d411); it identifies 10,980 existing and planned facilities, written to data/policy/thiz-zones.geojson. OEDIT's program guidelines are not yet posted. CHFA's adopted 2027-2028 QAP (Board 2026-09-25, Governor 2026-10-23) calls this the Transit Zone (TZ) credit and does not name HB26-1065. It allocates TZ credit under a separate TZ Credit Allocation Plan, in lieu of standard state credit, within the fixed state-credit amounts paired with 9% and Round Two awards (3.L and 3.L.1; amounts in tz_credit_pairing, unchanged from the Third Draft), with no TZ-specific scoring points: the only transit points are the 5-point TOC/TOD half-mile-walk criterion (5.B.2.b). CHFA's Board adopted the separate 2027 TZ Credit Allocation Plan on 2026-11-19 (TZ credit only with a contemporaneous 9% award and standard state credit, or a 4% award with accelerated and standard state credit; maximum award as in QAP 3.L).",
-      "last_verified": "2026-11-29",
-      "review_by": "2026-12-21",
+      "source_note": "Colorado General Assembly HB26-1065, Transit and Housing Investment Zones (Transit Investment Area Act); signed and effective 2026-05-27 under the act's safety clause (Section 13 of the enrolled act, confirmed by direct read of the Governor-signed text), credit allocated by CHFA 2027-2033, act repealed 2063-12-31. Pairs a state sales-tax-increment financing tool (OEDIT/Economic Development Commission approves max 3 projects/yr, 6 total, up to $75M diverted/yr) with the housing credit. The enacted text and LLS 26-0227 fiscal note contain no rural credit set-aside, bonus, or enhanced credit (confirmed by full-text search of all 15 fiscal-note pages); statewide geographic equity is instead a criterion for prioritizing otherwise-qualified transit investment projects. Zone eligibility for both the credit and the TIF is gated on OEDIT's Transit and Housing Investment Zone map (due 2026-10-30 per 24-48.5-136), a 2-mile radius around OEDIT-identified transportation facilities. OEDIT published the map on 2026-11-03 (https://experience.arcgis.com/experience/e6147b1935764243814c801b14d6d411); it identifies 10,980 existing and planned facilities, written to data/policy/thiz-zones.geojson. OEDIT's program guidelines are not yet posted. CHFA's adopted 2027-2028 QAP (Board 2026-09-25, Governor 2026-10-23) calls this the Transit Zone (TZ) credit and does not name HB26-1065. It allocates TZ credit under a separate TZ Credit Allocation Plan, in lieu of standard state credit, within the fixed state-credit amounts paired with 9% and Round Two awards (3.L and 3.L.1; amounts in tz_credit_pairing, unchanged from the Third Draft), with no TZ-specific scoring points: the only transit points are the 5-point TOC/TOD half-mile-walk criterion (5.B.2.b). CHFA's Board adopted the separate 2027 TZ Credit Allocation Plan on 2026-11-19 (TZ credit only with a contemporaneous 9% award and standard state credit, or a 4% award with accelerated and standard state credit; maximum award as in QAP 3.L). Re-checked 2026-12-28: the bill page still shows \"Became Law\" (Governor signed 05/27/2026), and CHFA's state credit page still posts the 2027 TZ Credit Allocation Plan adopted 2026-11-19 (same file). OEDIT's program page asks for a security check before it loads, so OEDIT program guidelines remain unconfirmed.",
+      "last_verified": "2026-12-28",
+      "review_by": "2027-01-28",
       "analysis_url": "research-brief.html?id=hb26-1065-thiz-qap-2026"
     },
     {
@@ -576,15 +576,15 @@
       "status": "rule-pending",
       "effective_date": null,
       "sunset_date": null,
-      "pricing_impact": "Partly open: manufactured and mobile home efficiency rebates (HER) run to summer 2029 or until funds run out; single-family HEAR closed August 1, 2026; multifamily rebates are listed as coming soon. Do not budget a multifamily rebate yet.",
+      "pricing_impact": "Partly open: manufactured and mobile home efficiency rebates (HER) and both multifamily rebates run to summer 2029 or until funds run out; single-family HEAR closed August 1, 2026. Rebates go through registered contractors; confirm with the Energy Office before budgeting one.",
       "source_url": "https://www.energy.gov/cmei/scep/home-energy-rebates-program",
       "related_source_urls": [
         "https://energyoffice.colorado.gov/home-energy-rebates",
         "https://content.govdelivery.com/accounts/USDOESCEP/bulletins/3bf14ad"
       ],
-      "source_note": "The Colorado Energy Office Home Energy Rebates page (\"Last Updated: December 2026\"), read in a browser on 2026-12-05 (it answers a plain fetch from here with 403), says: \"HER Program for Manufactured/Mobile Homes ... Program Status: Open\" and \"Rebates for manufactured/mobile homes through the HER Program are now available through the summer of 2029 or until funds are spent, whichever occurs first. Current Funding Total: $5.2M\"; \"Rebates through the HEAR Program for single-family homes are no longer available. CEO accepted applications for rebates through this program from November 13, 2025 - August 1, 2026. Program Status: Closed\"; and both multifamily programs (HER for buildings 50,000 square feet or larger covered by Building Performance Colorado, and HEAR for smaller buildings) show \"Program Status: Coming Soon\".",
-      "last_verified": "2026-12-05",
-      "review_by": "2027-02-05"
+      "source_note": "The Colorado Energy Office Home Energy Rebates page (\"Last Updated: December 2026\"), read in a browser on 2026-12-28 (it answers a plain fetch from here with 403), says: \"HER Program for Manufactured/Mobile Homes ... Program Status: Open\" and \"Rebates for manufactured/mobile homes through the HER Program are now available through the summer of 2029 or until funds are spent, whichever occurs first. Current Funding Total: $5.2M\"; \"Rebates through the HEAR Program for single-family homes are no longer available. CEO accepted applications for rebates through this program from November 13, 2025 - August 1, 2026. Program Status: Closed\"; \"HER Program for Large Multifamily Buildings ... Program Status: Open ... Rebates through the HER Program for large multifamily buildings are now available through the summer of 2029 or until funds are spent, whichever occurs first. Current Funding Total: $40M\"; and \"HEAR Program for Small Multifamily Buildings ... Program Status: Open ... Rebates through the HEAR Program for small multifamily buildings are now available through the summer of 2029 or until funds are spent, whichever occurs first. Current Funding Total: $14M\". It adds: \"Rebates for multifamily buildings will be available statewide regardless of region.\" On the earlier read, 2026-12-05, both multifamily programs showed \"Program Status: Coming Soon\".",
+      "last_verified": "2026-12-28",
+      "review_by": "2027-01-28"
     },
     {
       "id": "ggrf-solar-for-all-colorado-watch",
@@ -599,9 +599,9 @@
         "https://energyoffice.colorado.gov/cos4a",
         "https://federalfunds.colorado.gov/solar-for-all"
       ],
-      "source_note": "Colorado Energy Office COS4A page re-read 2026-11-10, unchanged: \"The Colorado Solar for All (COS4A) Program is temporarily on hold due to recent developments at the federal level.\" The same page says \"On October 16, 2025, Colorado Attorney General Phil Weiser joined a multistate lawsuit against EPA to recover the funds and force reinstatement of the program.\" EPA's GGRF page (last updated September 9, 2026, re-read 2026-11-10) still says EPA \"will no longer be implementing the $7 billion Solar for All program\". Court rulings as reported by Smart Cities Dive (2026-09-21) and Utility Dive (2026-10-01); whether they cover Colorado's grant was not confirmed.",
-      "last_verified": "2026-11-10",
-      "review_by": "2026-12-15"
+      "source_note": "Colorado Energy Office COS4A page re-read 2026-11-10 and again 2026-12-28 (in a browser), unchanged: \"The Colorado Solar for All (COS4A) Program is temporarily on hold due to recent developments at the federal level.\" The same page says \"On October 16, 2025, Colorado Attorney General Phil Weiser joined a multistate lawsuit against EPA to recover the funds and force reinstatement of the program.\" EPA's GGRF page (last updated September 9, 2026, re-read 2026-11-10 and 2026-12-28) still says EPA \"will no longer be implementing the $7 billion Solar for All program\". Court rulings as reported by Smart Cities Dive (2026-09-21) and Utility Dive (2026-10-01); whether they cover Colorado's grant was not confirmed.",
+      "last_verified": "2026-12-28",
+      "review_by": "2027-01-28"
     }
   ]
 }

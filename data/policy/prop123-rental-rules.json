@@ -112,7 +112,7 @@
     "D5": {
       "title": "DOLA, Rural Resort Income Limit Petition Process",
       "url": "https://cdola.colorado.gov/rural-resort-income-limit-petition-process",
-      "version": "Web page, read 2026-10-14",
+      "version": "Web page, read 2026-12-30",
       "kind": "guidance"
     }
   },
@@ -453,7 +453,7 @@
   },
   "rural_resort_petitions": {
     "source": "D5",
-    "rule": "A rural resort community may petition DOLA to use different AMI percentages for Land Banking, Equity and Concessionary Debt (C.R.S. 29-32-105.5(3)); an approved petition holds for the current three-year cycle.",
+    "rule": "A rural resort community may petition DOLA to use different AMI percentages for Land Banking, Equity and Concessionary Debt (C.R.S. 29-32-105.5(3)); an approved petition holds for the current three-year cycle, so a 2024-2026 approval ends on 2026-12-31 unless DOLA renews it.",
     "note": "AMI percentages are the levels DOLA lists for each petition. Where DOLA lists one percentage without splitting rental and ownership, it is recorded for both. Only approved petitions change a program limit.",
     "petitions": [
       {
@@ -470,7 +470,9 @@
         ],
         "ami_pct_rental": 120,
         "ami_pct_ownership": 120,
-        "status": "in_review"
+        "status": "denied",
+        "approval_cycle": "2024-2026",
+        "valid_through": "2026-12-31"
       },
       {
         "jurisdiction": "Town of Avon",
@@ -485,7 +487,9 @@
         ],
         "ami_pct_rental": 100,
         "ami_pct_ownership": 140,
-        "status": "approved"
+        "status": "approved",
+        "approval_cycle": "2024-2026",
+        "valid_through": "2026-12-31"
       },
       {
         "jurisdiction": "Town of Estes Park",
@@ -498,7 +502,9 @@
         ],
         "ami_pct_rental": 80,
         "ami_pct_ownership": 125,
-        "status": "did_not_meet_statutory_requirements"
+        "status": "did_not_meet_statutory_requirements",
+        "approval_cycle": "2024-2026",
+        "valid_through": "2026-12-31"
       },
       {
         "jurisdiction": "La Plata County (regional)",
@@ -513,7 +519,9 @@
         ],
         "ami_pct_rental": 80,
         "ami_pct_ownership": 120,
-        "status": "denied"
+        "status": "denied",
+        "approval_cycle": "2024-2026",
+        "valid_through": "2026-12-31"
       },
       {
         "jurisdiction": "Pitkin County (regional)",
@@ -528,7 +536,9 @@
         ],
         "ami_pct_rental": 120,
         "ami_pct_ownership": 120,
-        "status": "approved"
+        "status": "approved",
+        "approval_cycle": "2024-2026",
+        "valid_through": "2026-12-31"
       },
       {
         "jurisdiction": "Lake County (regional)",
@@ -543,7 +553,9 @@
         ],
         "ami_pct_rental": 100,
         "ami_pct_ownership": 100,
-        "status": "approved"
+        "status": "approved",
+        "approval_cycle": "2024-2026",
+        "valid_through": "2026-12-31"
       },
       {
         "jurisdiction": "Summit County",
@@ -558,7 +570,9 @@
         ],
         "ami_pct_rental": 100,
         "ami_pct_ownership": 100,
-        "status": "approved"
+        "status": "approved",
+        "approval_cycle": "2024-2026",
+        "valid_through": "2026-12-31"
       },
       {
         "jurisdiction": "Town of Fraser",
@@ -571,7 +585,9 @@
         ],
         "ami_pct_rental": 100,
         "ami_pct_ownership": 100,
-        "status": "withdrawn"
+        "status": "withdrawn",
+        "approval_cycle": "2024-2026",
+        "valid_through": "2026-12-31"
       },
       {
         "jurisdiction": "Town of Vail",
@@ -586,7 +602,9 @@
         ],
         "ami_pct_rental": 160,
         "ami_pct_ownership": 160,
-        "status": "withdrawn"
+        "status": "withdrawn",
+        "approval_cycle": "2024-2026",
+        "valid_through": "2026-12-31"
       },
       {
         "jurisdiction": "Chaffee County",
@@ -599,7 +617,9 @@
         ],
         "ami_pct_rental": 120,
         "ami_pct_ownership": 140,
-        "status": "withdrawn"
+        "status": "withdrawn",
+        "approval_cycle": "2024-2026",
+        "valid_through": "2026-12-31"
       },
       {
         "jurisdiction": "Town of Hayden",
@@ -612,7 +632,9 @@
         ],
         "ami_pct_rental": 122,
         "ami_pct_ownership": 122,
-        "status": "withdrawn"
+        "status": "withdrawn",
+        "approval_cycle": "2024-2026",
+        "valid_through": "2026-12-31"
       },
       {
         "jurisdiction": "Town of Frisco",
@@ -625,7 +647,9 @@
         ],
         "ami_pct_rental": 80,
         "ami_pct_ownership": 80,
-        "status": "approved"
+        "status": "approved",
+        "approval_cycle": "2024-2026",
+        "valid_through": "2026-12-31"
       },
       {
         "jurisdiction": "City of Ouray",
@@ -638,10 +662,14 @@
         ],
         "ami_pct_rental": 120,
         "ami_pct_ownership": 120,
-        "status": "withdrawn"
+        "status": "withdrawn",
+        "approval_cycle": "2024-2026",
+        "valid_through": "2026-12-31"
       }
     ],
-    "county_note": "county_fips lists the county or counties the petitioning jurisdiction lies in. A petition applies only inside its jurisdiction, so a project must be in one of these counties, and inside the named town where the petitioner is a town, for the petition to apply."
+    "county_note": "county_fips lists the county or counties the petitioning jurisdiction lies in. A petition applies only inside its jurisdiction, so a project must be in one of these counties, and inside the named town where the petitioner is a town, for the petition to apply.",
+    "cycle_note": "DOLA, read 2026-12-30: a petition \"is considered valid for all projects within the jurisdiction for the duration of the current 3-year commitment cycle\", and \"The petition is currently being updated. Please check back after the first week of January 2027.\" Every petition listed was received for the 2024-2026 cycle, so valid_through is 2026-12-31. After that date the tools stop applying an approval and show it as ended, renewal pending (paul, 2026-12-30).",
+    "read": "2026-12-30"
   },
   "conflicts": [
     {

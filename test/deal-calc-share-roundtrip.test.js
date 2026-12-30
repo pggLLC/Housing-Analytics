@@ -78,6 +78,7 @@ async function openPage(search, savedSubject) {
   openPages.push(dom);
   const w = dom.window;
   w.fetch = fileFetch;
+  w.COHO_TODAY = '2026-12-30'; // rural resort petitions hold for their 2024-2026 cycle (js/chfa-rent-limits.js)
   w.__DealCalcStartTdc = 20000000; // recorded on the old start (js/deal-calculator.js recordedStartTdc)
   // Every page is a first visit: jsdom shares storage across instances of the
   // same origin, and the recipient of a share link has none of the sender's.
