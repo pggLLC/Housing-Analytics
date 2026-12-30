@@ -3,6 +3,9 @@ name: Site Audit
 on:
   pull_request:
     branches: [ main ]
+  # The merge queue: main plus the queued PR(s). Inert until a merge queue rule is on
+  # (docs/runbooks/update-pr-enforcement-proposal.md).
+  merge_group:
   workflow_dispatch:
 
 # A new push to a PR cancels this check on the PR's older version (paul, 29 Dec
@@ -100,8 +103,13 @@ jobs:
         if: github.event_name == 'pull_request' || github.ref != 'refs/heads/main'
         env:
           BASE_REF: ${{ github.base_ref || 'main' }}
+          QUEUE_BASE: ${{ github.event.merge_group.base_sha }}
         run: |
-          if [ "${{ github.event_name }}" = "pull_request" ]; then
+          if [ -n "$QUEUE_BASE" ]; then
+            # The merge queue: compare with the commit the queued PR lands on.
+            git fetch --no-tags origin "$QUEUE_BASE"
+            base="$QUEUE_BASE"
+          elif [ "${{ github.event_name }}" = "pull_request" ]; then
             git fetch --no-tags --depth=1 origin "$BASE_REF"
             base=FETCH_HEAD
           else

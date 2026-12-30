@@ -152,12 +152,12 @@ function client(token, fetchImpl = globalThis.fetch) {
 const THREADS = `query($owner:String!,$name:String!,$n:Int!,$after:String){repository(owner:$owner,name:$name){pullRequest(number:$n){
   reviewThreads(first:100,after:$after){pageInfo{hasNextPage endCursor} nodes{isResolved comments(first:1){nodes{author{login}}}}}}}}`;
 
-export async function evaluate(gh, repo, number) {
+export async function evaluate(gh, repo, number, opts = {}) {
   const [owner, name] = repo.split('/');
   const pr = await gh.rest(`/repos/${repo}/pulls/${number}`);
   if (pr.state !== 'open') return null;
   try {
-    return await evaluateOpen(gh, repo, number, owner, name, pr);
+    return await evaluateOpen(gh, repo, number, owner, name, pr, opts.base);
   } catch (e) {
     // judgeOne writes a non-success status on this head, so an earlier green
     // status cannot stand when this judgment could not be made.
@@ -166,7 +166,7 @@ export async function evaluate(gh, repo, number) {
   }
 }
 
-async function evaluateOpen(gh, repo, number, owner, name, pr) {
+async function evaluateOpen(gh, repo, number, owner, name, pr, base) {
   // A rename counts on both sides: moving code into docs/ still needs Codex (Codex, #3539).
   const listed = await gh.all(`/repos/${repo}/pulls/${number}/files`);
   if (listed.length >= 3000) throw new Error(`#${number}: GitHub lists at most 3000 changed files; not judged`);
@@ -195,7 +195,7 @@ async function evaluateOpen(gh, repo, number, owner, name, pr) {
   if (isBotUpdate(pr)) {
     let compared;
     try {
-      compared = await gh.rest(`/repos/${repo}/compare/${encodeURIComponent(pr.base.ref)}...${pr.head.sha}`);
+      compared = await gh.rest(`/repos/${repo}/compare/${encodeURIComponent(base || pr.base.ref)}...${pr.head.sha}`);
     } catch (e) {
       return { number, sha: pr.head.sha, state: 'failure', description: 'Could not compare this update with main; rerun codex-clean.' };
     }
@@ -269,6 +269,41 @@ export async function judgeAll(gh, repo, numbers, sweep = false, judge1 = judgeO
   return failed;
 }
 
+/** The PR a merge-queue ref is for: gh-readonly-queue/<base>/pr-<N>-<sha>. */
+export function queuedPr(headRef) {
+  const m = /^(?:refs\/heads\/)?gh-readonly-queue\/.+\/pr-(\d+)-[0-9a-f]{7,40}$/.exec(headRef || '');
+  return m ? Number(m[1]) : null;
+}
+
+/**
+ * Merge queue: judge the queued PR afresh (never copy its earlier status) and, for an
+ * update PR, require it to be built on the exact commit the queue merges onto
+ * (merge_group.base_sha). The verdict goes on the queue commit; anything but a
+ * success, or a failed read, fails it (Codex, #3580).
+ */
+export async function judgeMergeGroup(gh, repo, mg) {
+  const target = mg && typeof mg.head_sha === 'string' && mg.head_sha;
+  if (!target) throw new Error('merge_group event without head_sha');
+  const n = queuedPr(mg.head_ref);
+  const write = (state, description) => (process.env.CODEX_DRY === '1' ? null : writeStatus(gh, repo, n || 0, target, state, description));
+  if (!n || typeof mg.base_sha !== 'string' || !mg.base_sha) {
+    await write('failure', 'Merge queue entry not recognised; not judged.');
+    return { state: 'failure' };
+  }
+  let r;
+  try {
+    r = await evaluate(gh, repo, n, { base: mg.base_sha });
+  } catch (e) {
+    await write('error', `Could not judge #${n} in the queue (a GitHub read failed).`);
+    throw e;
+  }
+  const state = r && r.state === 'success' ? 'success' : 'failure';
+  const description = r ? `#${n}: ${r.description}` : `#${n} is not open.`;
+  console.log(`merge group ${target.slice(0, 7)} (#${n}): ${state} (${description})`);
+  await write(state, description);
+  return { state, description };
+}
+
 async function main() {
   const token = process.env.GITHUB_TOKEN;
   const repo = process.env.GITHUB_REPOSITORY;
@@ -277,6 +312,7 @@ async function main() {
   const name = process.env.GITHUB_EVENT_NAME || '';
   let ev = null;
   try { ev = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8')); } catch { /* manual */ }
+  if (name === 'merge_group') { await judgeMergeGroup(gh, repo, ev && ev.merge_group); return; }
   let numbers = prsForEvent(name, ev, repo);
   const shas = knownShas(name, ev);
   if (process.env.CODEX_PR) numbers = [Number(process.env.CODEX_PR)];

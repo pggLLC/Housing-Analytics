@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 const yaml = createRequire(import.meta.url)('js-yaml');
 import {
-  needsCodex, codexState, namedPrs, judge, prsForEvent, evaluate, judgeAll, judgeOne, behindByOf, isBotUpdate, knownShas, CODEX_LOGIN,
+  needsCodex, codexState, namedPrs, judge, prsForEvent, evaluate, judgeAll, judgeOne, behindByOf, isBotUpdate, knownShas, queuedPr, judgeMergeGroup, CODEX_LOGIN,
 } from '../scripts/audit/codex-clean.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -160,6 +160,42 @@ check(prsForEvent('workflow_run', { workflow_run: { pull_requests: [{ number: 9 
     try { await judgeOne(w.gh, 'o/r', 12, sweep, knownSha); } catch { threw = true; }
     return { threw, writes: w.writes };
   };
+  // Merge queue (Codex, #3580): judged afresh on the queue commit, against the queue's base.
+  {
+    const Q = 'a'.repeat(40);
+    const BASE = 'b'.repeat(40);
+    const mg = { head_sha: Q, base_sha: BASE, head_ref: `refs/heads/gh-readonly-queue/main/pr-12-${SHA}` };
+    check(queuedPr(mg.head_ref) === 12 && queuedPr('gh-readonly-queue/main/pr-7-abcdef1') === 7, 'the queued PR is read from the queue ref');
+    check(queuedPr('automation/update-x') === null && queuedPr('') === null && queuedPr(undefined) === null, 'other refs name no queued PR');
+    const mgRun = async (opts, event = mg) => {
+      const w = world(opts);
+      const seen = [];
+      const rest = w.gh.rest;
+      w.gh.rest = async (q, o) => { seen.push(q); return rest(q, o); };
+      let threw = false;
+      try { await judgeMergeGroup(w.gh, 'o/r', event); } catch { threw = true; }
+      return { threw, writes: w.writes, seen };
+    };
+    const fresh = await mgRun({ compare: { behind_by: 0 } });
+    check(!fresh.threw && fresh.writes.length === 1 && fresh.writes[0].sha === Q && fresh.writes[0].state === 'success',
+      'a fresh, Codex-clean update writes success on the queue commit');
+    check(fresh.seen.some((q) => q === `/repos/o/r/compare/${BASE}...${SHA}`), "it compares against the queue's base, not the branch name");
+    check(!fresh.seen.some((q) => q.includes('/commits/') && q.endsWith('/status')), "it never reads (or copies) the PR head's earlier status");
+    const behind = await mgRun({ compare: { behind_by: 1 } });
+    check(behind.writes.length === 1 && behind.writes[0].sha === Q && behind.writes[0].state === 'failure' && /older main/.test(behind.writes[0].description),
+      "an update behind the queue's base fails the queue commit, though its own head is green");
+    const bad = await mgRun({ compare: { behind_by: -1 } });
+    check(bad.writes[0].state === 'failure', 'a malformed comparison fails the queue commit');
+    const readFail = await mgRun({ fail: 'files' });
+    check(readFail.threw && readFail.writes.length === 1 && readFail.writes[0].sha === Q && readFail.writes[0].state === 'error',
+      'a failed read writes error on the queue commit and fails the run');
+    const pend = await mgRun({ pr: { ...botPr, user: { login: 'paulglasow' }, head: { ...botPr.head, sha: 'c'.repeat(40) } } });
+    check(pend.writes[0].state === 'failure', 'anything short of success (here: Codex has not reviewed this head) fails the queue commit');
+    const unknownRef = await mgRun({}, { head_sha: Q, base_sha: BASE, head_ref: 'refs/heads/main' });
+    check(unknownRef.writes.length === 1 && unknownRef.writes[0].state === 'failure', 'an unrecognised queue ref fails, never passes');
+    const noBase = await mgRun({}, { head_sha: Q, head_ref: mg.head_ref });
+    check(noBase.writes[0].state === 'failure', 'a queue event without base_sha fails');
+  }
   for (const fail of ['files', 'comments', 'threads', 'issues']) {
     const r = await run({ fail });
     check(r.threw && r.writes.length === 1 && r.writes[0].state === 'error' && r.writes[0].sha === SHA,
@@ -234,6 +270,16 @@ check(steps.some((s) => s.uses && s.uses.startsWith('actions/checkout') && /defa
   check(failed.length === 2 && posts.some((u) => u.endsWith('/statuses/sha11')) && posts.some((u) => u.endsWith('/statuses/sha12')),
     'failed PR reads for both PRs of one workflow_run mark both heads');
 }
+
+// Every required check also runs in the merge queue, or a queue rule would wait forever
+// (docs/runbooks/update-pr-enforcement-proposal.md).
+for (const wf of ['ci-checks', 'nothing-lost', 'site-audit', 'codex-clean']) {
+  const text = fs.readFileSync(path.join(ROOT, `.github/workflows/${wf}.yml`), 'utf8');
+  const on = text.split(/\n(?=\S)/).find((part) => /^on:/.test(part)) || '';
+  check(/^\s{2}merge_group:/m.test(on), `${wf}.yml runs on merge_group`);
+}
+check(/github\.event_name == 'merge_group'/.test(fs.readFileSync(path.join(ROOT, '.github/workflows/codex-clean.yml'), 'utf8')),
+  "codex-clean's job runs on merge_group");
 
 const src = fs.readFileSync(path.join(ROOT, 'scripts/audit/codex-clean.mjs'), 'utf8');
 for (const bad of ['/merge', '/dispatches', '/comments`, {', "method: 'PATCH'"]) check(!src.includes(bad), `the script makes no "${bad}" call`);

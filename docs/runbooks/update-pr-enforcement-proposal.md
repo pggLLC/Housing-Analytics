@@ -96,8 +96,10 @@ protection. It also catches a stale derived chain, because `test:ranking-fresh` 
 other freshness gates run on the merged result. It is available because the repository
 is public and owned by an organization ([Managing a merge queue](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue)).
 
-Code first (a reviewed PR, before the setting): add `merge_group:` to `ci-checks.yml`,
-`nothing-lost.yml`, `site-audit.yml` and `codex-clean.yml`. For `codex-clean` on
+Code first, in this PR (#3580), inert until the setting: `merge_group:` is added to `ci-checks.yml`,
+`nothing-lost.yml`, `site-audit.yml` and `codex-clean.yml`, each diffing against
+`merge_group.base_sha`, and nothing-lost reads the queued PR's number from the queue ref so
+its own allow lines count. For `codex-clean` on
 `merge_group`, the job reads the PR number from `merge_group.head_ref`
 (`gh-readonly-queue/main/pr-<N>-<sha>`) and judges that PR afresh; it never copies the PR
 head's earlier status. It writes `codex-clean` on `merge_group.head_sha`: success only when
@@ -108,7 +110,7 @@ failed read, writes failure. A group that holds an update PR behind an earlier P
 group therefore fails, and the update reruns on the new main.
 Without these triggers the queue waits for checks that never come.
 
-paul's steps, after that PR merges (Housing-Analytics > Settings > Rules > Rulesets >
+paul's steps, after this PR merges (Housing-Analytics > Settings > Rules > Rulesets >
 "Required checks" > Edit):
 
 1. Add rule "Require merge queue". Merge method: squash. Build concurrency: 2. Group size:

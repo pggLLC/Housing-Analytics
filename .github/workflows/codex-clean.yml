@@ -18,6 +18,10 @@ on:
   # turns red until its workflow rebuilds it (docs/runbooks/automated-update-prs.md).
   push:
     branches: [ main ]
+  # The merge queue: judge the queued PR afresh against the queue's base, on the
+  # queue commit (docs/runbooks/update-pr-enforcement-proposal.md). Inert until a
+  # merge queue rule is turned on.
+  merge_group:
   workflow_run:
     workflows: [Codex clean trigger]
     types: [completed]
@@ -52,6 +56,7 @@ jobs:
       github.actor != 'dependabot[bot]' && (
       github.event_name == 'workflow_run' ||
       github.event_name == 'push' ||
+      github.event_name == 'merge_group' ||
       github.event_name == 'schedule' ||
       github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' ||
       github.event_name == 'issue_comment' && github.event.issue.pull_request &&
