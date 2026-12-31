@@ -229,14 +229,28 @@
     var own = document.querySelector('.ma-page-head > .page-answer[data-dc-mode="ownership"]');
     if (!m || (own && !own.hidden)) { put(box, 'hidden', true); return; }
     var county = countySel && countySel.selectedIndex >= 0 ? countySel.options[countySel.selectedIndex].text.split(' \u2014 ')[0] : '';
-    var html = m === '$0' ? 'On these answers the sources <em>cover the cost</em>, with no funding gap.'
-      : 'On these answers the deal has a funding gap of <em>' + m + '</em>.';
+    // Built from text nodes, never innerHTML: the figures come from page text (CodeQL js/xss-through-dom on #3614).
+    // Each part is plain text or, in an array, text shown in <em>.
+    var parts = m === '$0' ? ['On these answers the sources ', ['cover the cost'], ', with no funding gap.']
+      : ['On these answers the deal has a funding gap of ', [m], '.'];
     var pending = $('dc-su-gap-committed-row'), committed = $('dc-su-gap-committed');
     var committedText = committed ? committed.textContent.trim() : '';
     if (!/^\$-?[\d,]+$/.test(committedText)) committedText = 'Unavailable';
-    if (pending) html = 'Assuming pending sources are awarded, ' + (m === '$0' ? 'sources <em>cover the cost</em>.' : 'the funding gap is <em>' + m + '</em>.')
-      + ' With committed money only, the gap is <em>' + committedText + '</em>.';
-    if (ans.innerHTML !== html) ans.innerHTML = html;
+    if (pending) parts = (m === '$0' ? ['Assuming pending sources are awarded, sources ', ['cover the cost'], '.']
+      : ['Assuming pending sources are awarded, the funding gap is ', [m], '.'])
+      .concat([' With committed money only, the gap is ', [committedText], '.']);
+    var key = JSON.stringify(parts);
+    var plain = parts.map(function (part) { return typeof part === 'string' ? part : part[0]; }).join('');
+    if (ans.getAttribute('data-answer') !== key || ans.textContent !== plain) {
+      while (ans.firstChild) ans.removeChild(ans.firstChild);
+      parts.forEach(function (part) {
+        if (typeof part === 'string') { ans.appendChild(document.createTextNode(part)); return; }
+        var em = document.createElement('em');
+        em.textContent = part[0];
+        ans.appendChild(em);
+      });
+      ans.setAttribute('data-answer', key);
+    }
     // Name the rent limits the pro forma is using (dc-rent-limit-regime), not always CHFA's (Codex P1 on #3471).
     var reg = $('dc-rent-limit-regime'), rv = reg ? reg.value : 'chfa_lihtc';
     var limits = { chfa_lihtc: 'CHFA rent and income limits', home_high: 'HUD High HOME rents', home_low: 'HUD Low HOME rents',

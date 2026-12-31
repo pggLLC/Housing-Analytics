@@ -426,6 +426,10 @@ async function test(name, fn) {
     assert.notEqual(proposed, committed);
     assert.ok(text(p, 'dcLeadAnswer').includes(proposed) && text(p, 'dcLeadAnswer').includes(committed));
     assert.match(text(p, 'dcLeadAnswer'), /pending sources are awarded/);
+    // Built from text nodes (CodeQL on #3614): only <em> children, each holding one figure as plain text.
+    const ems = [...p.d.getElementById('dcLeadAnswer').children];
+    assert.deepEqual(ems.map((e) => e.tagName), ['EM', 'EM']);
+    assert.deepEqual(ems.map((e) => e.textContent), [proposed, committed]);
     assert.ok(text(p, 'dq-pending-note').includes(committed));
     assert.match(text(p, 'dcq-behind'), /includes pending sources/);
     const status = row.querySelector('.dc-tr-status');
