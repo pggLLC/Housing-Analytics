@@ -153,6 +153,56 @@ export async function contentChangedDate(commits, readText) {
   return newer.date;
 }
 
+// Versions each page may read in the first round of datePages(); every later round doubles it.
+// Most pages settle in the first round (two or three versions).
+export const FIRST_ROUND_VERSIONS = 3;
+const NEEDS_OLDER = Symbol('needs an older version than this round fetched');
+
+// Dates every page in `history` (parseHistory) with contentChangedDate. readText(relPath, sha)
+// returns that version's visibleText, or null when it cannot be read.
+// With a `prefetch(pairs)` (scripts/lib/page-history-fetch.mjs, for a partial clone), dating runs
+// in rounds: each round first hands prefetch the next [sha, relPath] versions every undated page
+// may read (3, then 6, 12, ...), and a page that needs a version older than that waits for the
+// next round. Without one (a full clone), every version is on disk and one round dates them all.
+// Either way contentChangedDate alone decides each date, so both give the same dates.
+export async function datePages(history, readText, prefetch = null) {
+  const dates = new Map();
+  const fetchedTo = new Map();
+  let pending = [...history];
+  let step = prefetch ? FIRST_ROUND_VERSIONS : Infinity;
+  while (pending.length) {
+    if (prefetch) {
+      const pairs = [];
+      for (const [relPath, commits] of pending) {
+        const from = fetchedTo.get(relPath) || 0;
+        const to = Math.min(commits.length, from + step);
+        for (let i = from; i < to; i++) pairs.push([commits[i].sha, relPath]);
+        fetchedTo.set(relPath, to);
+      }
+      await prefetch(pairs);
+    }
+    const next = [];
+    for (const entry of pending) {
+      const [relPath, commits] = entry;
+      const limit = prefetch ? fetchedTo.get(relPath) : commits.length;
+      const position = new Map(commits.map((commit, i) => [commit.sha, i]));
+      try {
+        const date = await contentChangedDate(commits, async (sha) => {
+          if (position.get(sha) >= limit) throw NEEDS_OLDER;
+          return readText(relPath, sha);
+        });
+        if (date) dates.set(relPath, date);
+      } catch (error) {
+        if (error !== NEEDS_OLDER) throw error;
+        next.push(entry);
+      }
+    }
+    pending = next;
+    step *= 2;
+  }
+  return dates;
+}
+
 export function formatLongDate(iso) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
   if (!m) return null;

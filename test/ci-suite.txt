@@ -70,6 +70,7 @@ test:transit-zone-map
 test:assessor-sales-tracts
 test:generated-change-can-wait
 test:run-ci-suite
+test:page-history-fetch
 
 [part-2]
 test:site-health

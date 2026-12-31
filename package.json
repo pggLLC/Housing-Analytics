@@ -131,6 +131,7 @@
     "test:site-search": "node test/site-search.test.mjs",
     "test:sunday-digest": "node test/sunday-digest.test.mjs",
     "test:page-dates": "node test/page-dates.test.mjs",
+    "test:page-history-fetch": "node test/page-history-fetch.test.mjs",
     "test:minify-scripts": "node test/minify-scripts.test.mjs",
     "test:insights-agreement": "node test/insights-agreement.test.mjs",
     "test:policy-review-status": "node test/policy-review-status.test.mjs",
