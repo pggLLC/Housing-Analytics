@@ -100,7 +100,7 @@ Shows median rent + vacancy when both are available.
 
 ### `_renderAchievableCapStatus(capOn, perBrMarket, bindings)`
 
-Q5: After recalculate() runs, surface which 70%-120% AMI rows actually
+Q5: After recalculate() runs, surface which rows at 70% AMI and up actually
 had their rents reduced by the market cap. Empty array → cap not binding.
 
 ### `_wireCountyDetect(countySel)`

@@ -1,6 +1,6 @@
 # Test coverage report
 
-_Auto-generated 2026-12-26 by `scripts/generate-test-coverage.mjs` (weekly via `docs-sync.yml`)._
+_Auto-generated 2026-12-31 by `scripts/generate-test-coverage.mjs` (weekly via `docs-sync.yml`)._
 
 This is an **assertion-count** report, not line-coverage. Pattern-matched counts of `assert()`, `assert.X()`, `expect()`, `self.assert*()`, and bare pytest `assert` statements. Deliberate choice — a c8/nyc lift comes later once the test density justifies the instrumentation cost (see #655).
 
@@ -8,27 +8,27 @@ This is an **assertion-count** report, not line-coverage. Pattern-matched counts
 
 | Runtime | Test files | Assertions |
 |---|---:|---:|
-| JavaScript (`test/`) | 508 | 16321 |
-| Python (`tests/`)   | 82 | 2968 |
-| **Total** | **590** | **19289** |
+| JavaScript (`test/`) | 524 | 16888 |
+| Python (`tests/`)   | 85 | 3028 |
+| **Total** | **609** | **19916** |
 
 ## JavaScript — per file
 
 | File | Target module | Lines | Assertions |
 |---|---|---:|---:|
-| `test/deal-cost-basis.test.js` | `deal-cost-basis` | 889 | 383 |
-| `test/hna-export-matches-screen.test.js` | `hna-export-matches-screen` | 1124 | 232 |
+| `test/deal-cost-basis.test.js` | `deal-cost-basis` | 905 | 392 |
+| `test/hna-export-matches-screen.test.js` | `hna-export-matches-screen` | 1233 | 263 |
 | `test/policy-briefs-curated.test.js` | `policy-briefs-curated` | 1012 | 223 |
 | `test/combined-geo.test.js` | `combined-geo` | 966 | 215 |
 | `test/integration/housing-needs-assessment.test.js` | `housing-needs-assessment` | 666 | 206 |
-| `test/hna-projection-integrity.test.js` | `hna-projection-integrity` | 938 | 176 |
-| `test/jurisdiction-metrics-digest.test.js` | `jurisdiction-metrics-digest` | 848 | 171 |
-| `test/hna-ownership-need.test.js` | `hna-ownership-need` | 728 | 160 |
-| `test/deal-calc-cost-basis-page.test.js` | `deal-calc-cost-basis-page` | 399 | 153 |
+| `test/hna-projection-integrity.test.js` | `hna-projection-integrity` | 1039 | 190 |
+| `test/jurisdiction-metrics-digest.test.js` | `jurisdiction-metrics-digest` | 878 | 179 |
+| `test/deal-calc-cost-basis-page.test.js` | `deal-calc-cost-basis-page` | 422 | 161 |
+| `test/hna-ownership-need.test.js` | `hna-ownership-need` | 731 | 161 |
 | `test/transit-zone.test.js` | `transit-zone` | 662 | 143 |
 | `test/acs-etl.test.js` | `acs-etl` | 536 | 139 |
 | `test/hna-transit-zone.test.js` | `hna-transit-zone` | 664 | 137 |
-| `test/pma-scoring.test.js` | `pma-scoring` | 717 | 135 |
+| `test/pma-scoring.test.js` | `pma-scoring` | 718 | 135 |
 | `test/daily-audit-repo-health.test.js` | `daily-audit-repo-health` | 618 | 129 |
 | `test/deal-calc-report-meta.test.js` | `deal-calc-report-meta` | 296 | 124 |
 | `test/deal-doh-schedules.test.js` | `deal-doh-schedules` | 413 | 124 |
@@ -37,22 +37,24 @@ This is an **assertion-count** report, not line-coverage. Pattern-matched counts
 | `test/pma-transit-stops.test.js` | `pma-transit-stops` | 524 | 122 |
 | `test/rent-schedule.test.js` | `rent-schedule` | 422 | 122 |
 | `test/transit-zone-funding-line.test.js` | `transit-zone-funding-line` | 453 | 121 |
+| `test/pma-chfa-qualified-renters.test.js` | `pma-chfa-qualified-renters` | 400 | 114 |
+| `test/deal-lender-schedules.test.js` | `deal-lender-schedules` | 363 | 105 |
 | `test/compliance-checklist.test.js` | `compliance-checklist` | 551 | 104 |
-| `test/ownership-finance.test.js` | `ownership-finance` | 481 | 102 |
+| `test/ownership-finance.test.js` | `ownership-finance` | 482 | 103 |
 | `test/ownership-resale.test.js` | `ownership-resale` | 323 | 102 |
-| `test/pma-chfa-qualified-renters.test.js` | `pma-chfa-qualified-renters` | 359 | 101 |
 | `test/daily-audit-operations.test.js` | `daily-audit-operations` | 415 | 99 |
-| `test/deal-lender-schedules.test.js` | `deal-lender-schedules` | 342 | 99 |
-| `test/deal-calc-schedule.test.js` | `deal-calc-schedule` | 374 | 94 |
+| `test/deal-calc-schedule.test.js` | `deal-calc-schedule` | 375 | 94 |
 | `test/deal-calc-provenance.test.js` | `deal-calc-provenance` | 256 | 92 |
 | `test/deal-calc-for-sale-feasibility.test.js` | `deal-calc-for-sale-feasibility` | 344 | 91 |
 | `test/site-transit-evidence.test.js` | `site-transit-evidence` | 265 | 90 |
 | `test/deal-calc-manual-market-rent.test.js` | `deal-calc-manual-market-rent` | 268 | 89 |
 | `test/polymarket-resolved.test.js` | `polymarket-resolved` | 464 | 88 |
 | `test/prop123-historical.test.js` | `prop123-historical` | 288 | 88 |
+| `test/deal-calc-doh-schedules-page.test.js` | `deal-calc-doh-schedules-page` | 207 | 87 |
 | `test/hna-need-reconciliation.test.js` | `hna-need-reconciliation` | 452 | 87 |
 | `test/hna-ownership-strategy.test.js` | `hna-ownership-strategy` | 199 | 86 |
 | `test/deal-calc-credit-stack-page.test.js` | `deal-calc-credit-stack-page` | 213 | 84 |
+| `test/deal-calc-partnership-terms.test.js` | `deal-calc-partnership-terms` | 211 | 84 |
 | `test/integration/economic-indicators.test.js` | `economic-indicators` | 225 | 83 |
 | `test/integration/projections.test.js` | `projections` | 363 | 82 |
 | `test/table-sort.test.js` | `table-sort` | 282 | 82 |
@@ -61,21 +63,19 @@ This is an **assertion-count** report, not line-coverage. Pattern-matched counts
 | `test/homepage-claims.test.js` | `homepage-claims` | 323 | 80 |
 | `test/unit/pma-opportunities.test.js` | `pma-opportunities` | 344 | 80 |
 | `test/chfa-pma-checklist.test.js` | `chfa-pma-checklist` | 421 | 78 |
+| `test/hna-prop123-relationship.test.js` | `hna-prop123-relationship` | 262 | 78 |
 | `test/policy-timeline-series.test.js` | `policy-timeline-series` | 397 | 78 |
 | `test/inventory-mtime-sync.test.js` | `inventory-mtime-sync` | 566 | 76 |
 | `test/land-comps.test.js` | `land-comps` | 132 | 76 |
-| `test/deal-calc-doh-schedules-page.test.js` | `deal-calc-doh-schedules-page` | 178 | 75 |
-| `test/deal-calc-partnership-terms.test.js` | `deal-calc-partnership-terms` | 197 | 74 |
-| `test/deal-calc-share-roundtrip.test.js` | `deal-calc-share-roundtrip` | 426 | 74 |
+| `test/deal-calc-share-roundtrip.test.js` | `deal-calc-share-roundtrip` | 428 | 74 |
 | `test/guided-path-product-routes.test.js` | `guided-path-product-routes` | 341 | 74 |
 | `test/table-export.test.js` | `table-export` | 452 | 74 |
+| `test/figure-explanations.test.js` | `figure-explanations` | 308 | 73 |
 | `test/nhpd-coverage.test.js` | `nhpd-coverage` | 278 | 73 |
 | `test/deal-calc-permanent-financing-page.test.js` | `deal-calc-permanent-financing-page` | 191 | 72 |
-| `test/figure-explanations.test.js` | `figure-explanations` | 301 | 72 |
-| `test/hna-prop123-relationship.test.js` | `hna-prop123-relationship` | 246 | 72 |
+| `test/rent-ceiling-regime.test.js` | `rent-ceiling-regime` | 287 | 70 |
 | `test/preservation.test.js` | `preservation` | 339 | 69 |
 | `test/qap-tod-points.test.js` | `qap-tod-points` | 290 | 69 |
-| `test/rent-ceiling-regime.test.js` | `rent-ceiling-regime` | 283 | 69 |
 | `test/site-qct-dda-evidence.test.js` | `site-qct-dda-evidence` | 355 | 69 |
 | `test/loan-obligations.test.js` | `loan-obligations` | 127 | 67 |
 | `test/lihtc-deal-predictor.test.js` | `lihtc-deal-predictor` | 369 | 64 |
@@ -84,22 +84,26 @@ This is an **assertion-count** report, not line-coverage. Pattern-matched counts
 | `test/pma-suppressed-acs-not-zero.test.js` | `pma-suppressed-acs-not-zero` | 334 | 62 |
 | `test/deal-operating-budget.test.js` | `deal-operating-budget` | 202 | 61 |
 | `test/prop123.test.js` | `prop123` | 294 | 61 |
+| `test/deal-calc-rent-programs.test.js` | `deal-calc-rent-programs` | 280 | 60 |
+| `test/gap-fillers.test.js` | `gap-fillers` | 169 | 60 |
 | `test/chfa-rent-limits.test.js` | `chfa-rent-limits` | 193 | 59 |
 | `test/travel-time-matrix.test.js` | `travel-time-matrix` | 109 | 59 |
 | `test/daily-audit-signal.test.js` | `daily-audit-signal` | 379 | 58 |
 | `test/deal-calc-unit-size-derivation.test.js` | `deal-calc-unit-size-derivation` | 140 | 57 |
 | `test/deal-permanent-financing.test.js` | `deal-permanent-financing` | 200 | 57 |
 | `test/hamilton-perry-option.test.js` | `hamilton-perry-option` | 293 | 57 |
-| `test/ami-gap-contract.test.js` | `ami-gap-contract` | 252 | 56 |
+| `test/ami-gap-contract.test.js` | `ami-gap-contract` | 254 | 56 |
 | `test/colorado-guide-detail.test.js` | `colorado-guide-detail` | 168 | 56 |
 | `test/daily-audit-pr-progress.test.js` | `daily-audit-pr-progress` | 259 | 56 |
 | `test/historical-trends-real-data.test.js` | `historical-trends-real-data` | 280 | 56 |
+| `test/mortgage-rate-one-source.test.js` | `mortgage-rate-one-source` | 239 | 56 |
 | `test/pma-transit.test.js` | `pma-transit` | 366 | 56 |
 | `test/unit/pma-employment-centers.test.js` | `pma-employment-centers` | 331 | 56 |
 | `test/unit/scenario-storage.test.js` | `scenario-storage` | 298 | 56 |
+| `test/deal-start-cost.test.js` | `deal-start-cost` | 212 | 55 |
+| `test/rent-limit-programs.test.js` | `rent-limit-programs` | 213 | 55 |
 | `test/tax-credit-equity-markets.test.js` | `tax-credit-equity-markets` | 220 | 55 |
 | `test/acs-integration.test.js` | `acs-integration` | 421 | 54 |
-| `test/mortgage-rate-one-source.test.js` | `mortgage-rate-one-source` | 236 | 54 |
 | `test/past-migration-option.test.js` | `past-migration-option` | 320 | 54 |
 | `test/deal-review-checks.test.js` | `deal-review-checks` | 119 | 53 |
 | `test/funding-context-card.test.js` | `funding-context-card` | 226 | 53 |
@@ -117,6 +121,7 @@ This is an **assertion-count** report, not line-coverage. Pattern-matched counts
 | `test/chfa-dda-qct-absence.test.js` | `chfa-dda-qct-absence` | 282 | 50 |
 | `test/deal-credit-stack.test.js` | `deal-credit-stack` | 143 | 50 |
 | `test/deal-engine.test.js` | `deal-engine` | 124 | 50 |
+| `test/gap-fillers-award.test.js` | `gap-fillers-award` | 198 | 50 |
 | `test/phase3-comparison-ideas.test.js` | `phase3-comparison-ideas` | 206 | 50 |
 | `test/homepage-snapshot.test.js` | `homepage-snapshot` | 276 | 49 |
 | `test/ownership-rental-separation.test.js` | `ownership-rental-separation` | 305 | 49 |
@@ -128,13 +133,15 @@ This is an **assertion-count** report, not line-coverage. Pattern-matched counts
 | `test/funding-eligibility-claims.test.js` | `funding-eligibility-claims` | 235 | 46 |
 | `test/home-answer-card.test.js` | `home-answer-card` | 238 | 46 |
 | `test/homepage-job-routing.test.js` | `homepage-job-routing` | 267 | 46 |
+| `test/rural-resort-classification.test.js` | `rural-resort-classification` | 149 | 46 |
 | `test/chfa-qap-calendar.test.js` | `chfa-qap-calendar` | 259 | 45 |
+| `test/deal-calc-ami-bands.test.js` | `deal-calc-ami-bands` | 279 | 45 |
 | `test/deal-mihtc.test.js` | `deal-mihtc` | 141 | 45 |
 | `test/place-deals-limits.test.js` | `place-deals-limits` | 183 | 45 |
 | `test/pma-affordable-supply-units.test.js` | `pma-affordable-supply-units` | 143 | 45 |
+| `test/deal-calc-mihtc-page.test.js` | `deal-calc-mihtc-page` | 145 | 44 |
 | `test/pages-deploy-watchdog.test.js` | `pages-deploy-watchdog` | 222 | 44 |
 | `test/homeownership-programs.test.js` | `homeownership-programs` | 168 | 43 |
-| `test/rent-limit-programs.test.js` | `rent-limit-programs` | 184 | 43 |
 | `test/colorado-equity-pricing-factors.test.js` | `colorado-equity-pricing-factors` | 147 | 42 |
 | `test/ownership-funding-schema.test.js` | `ownership-funding-schema` | 86 | 42 |
 | `test/hna-phase2-stubs-wired.test.js` | `hna-phase2-stubs-wired` | 170 | 41 |
@@ -152,11 +159,12 @@ This is an **assertion-count** report, not line-coverage. Pattern-matched counts
 | `test/public-facing-numbers.test.js` | `public-facing-numbers` | 213 | 39 |
 | `test/scenario-builder-loaded-geography.test.js` | `scenario-builder-loaded-geography` | 195 | 39 |
 | `test/jurisdiction-select-search.test.js` | `jurisdiction-select-search` | 204 | 38 |
+| `test/owner-lists-check.test.js` | `owner-lists-check` | 147 | 38 |
 | `test/pma-competitive-set.test.js` | `pma-competitive-set` | 346 | 38 |
 | `test/tract-market-reasons.test.js` | `tract-market-reasons` | 90 | 38 |
 | `test/deal-calc-equity-pricing.test.js` | `deal-calc-equity-pricing` | 131 | 37 |
-| `test/deal-calc-rent-programs.test.js` | `deal-calc-rent-programs` | 188 | 37 |
 | `test/hna-like-for-like-comparisons.test.js` | `hna-like-for-like-comparisons` | 234 | 37 |
+| `test/bot-pr-dispatches-ci-checks.test.js` | `bot-pr-dispatches-ci-checks` | 435 | 36 |
 | `test/glossary-list.test.js` | `glossary-list` | 196 | 36 |
 | `test/hna-geography-provenance.test.js` | `hna-geography-provenance` | 134 | 36 |
 | `test/hna-surplus-semantics.test.js` | `hna-surplus-semantics` | 289 | 36 |
@@ -167,8 +175,9 @@ This is an **assertion-count** report, not line-coverage. Pattern-matched counts
 | `test/place-pages.test.js` | `place-pages` | 185 | 35 |
 | `test/co-lihtc-map.test.js` | `co-lihtc-map` | 186 | 34 |
 | `test/fee-reductions-surfaces.test.js` | `fee-reductions-surfaces` | 204 | 34 |
+| `test/gap-fillers-downloads.test.js` | `gap-fillers-downloads` | 127 | 34 |
 | `test/hmda-lookup.test.js` | `hmda-lookup` | 173 | 34 |
-| `test/scenario-baseline-reproduces-sdo.test.js` | `scenario-baseline-reproduces-sdo` | 229 | 34 |
+| `test/scenario-baseline-reproduces-sdo.test.js` | `scenario-baseline-reproduces-sdo` | 231 | 34 |
 | `test/daily-audit-check-noise.test.js` | `daily-audit-check-noise` | 237 | 33 |
 | `test/dc-peer-deals.test.js` | `dc-peer-deals` | 202 | 33 |
 | `test/hna-county-comparison.test.js` | `hna-county-comparison` | 198 | 33 |
@@ -194,30 +203,29 @@ This is an **assertion-count** report, not line-coverage. Pattern-matched counts
 | `test/unit/cohort-component-model.test.js` | `cohort-component-model` | 214 | 30 |
 | `test/workflow-next-action-prerequisites.test.js` | `workflow-next-action-prerequisites` | 156 | 30 |
 | `test/dc-rent-achievability.test.js` | `dc-rent-achievability` | 146 | 29 |
-| `test/deal-calc-ami-bands.test.js` | `deal-calc-ami-bands` | 233 | 29 |
-| `test/deal-calc-minimum-set-aside.test.js` | `deal-calc-minimum-set-aside` | 148 | 29 |
+| `test/deal-calc-minimum-set-aside.test.js` | `deal-calc-minimum-set-aside` | 149 | 29 |
 | `test/hna-saved-scenario-matches-builder.test.js` | `hna-saved-scenario-matches-builder` | 273 | 29 |
 | `test/integration/analytics.test.js` | `analytics` | 109 | 29 |
-| `test/inventory-sync-push.test.js` | `inventory-sync-push` | 353 | 29 |
+| `test/inventory-sync-push.test.js` | `inventory-sync-push` | 354 | 29 |
 | `test/pma-barrier-data.test.js` | `pma-barrier-data` | 132 | 29 |
-| `test/public-land-contract.test.js` | `public-land-contract` | 166 | 29 |
+| `test/public-land-contract.test.js` | `public-land-contract` | 168 | 29 |
 | `test/unit/pma-infrastructure.test.js` | `pma-infrastructure` | 122 | 29 |
-| `test/bot-pr-dispatches-ci-checks.test.js` | `bot-pr-dispatches-ci-checks` | 405 | 28 |
 | `test/data-freshness-v2.test.js` | `data-freshness-v2` | 114 | 28 |
 | `test/deal-ha-partner.test.js` | `deal-ha-partner` | 101 | 28 |
 | `test/forecast-error-band.test.js` | `forecast-error-band` | 187 | 28 |
 | `test/hna-dp04-codes.test.js` | `hna-dp04-codes` | 147 | 28 |
 | `test/hna-qct-dda-unavailable.test.js` | `hna-qct-dda-unavailable` | 207 | 28 |
 | `test/hud-s8-contracts.test.js` | `hud-s8-contracts` | 94 | 28 |
-| `test/insights-workflow-links.test.js` | `insights-workflow-links` | 166 | 28 |
+| `test/insights-workflow-links.test.js` | `insights-workflow-links` | 167 | 28 |
 | `test/property-websites.test.js` | `property-websites` | 96 | 28 |
 | `test/shared-money-format.test.js` | `shared-money-format` | 128 | 28 |
 | `test/console-audit-exercises-controls.test.js` | `console-audit-exercises-controls` | 195 | 27 |
 | `test/equity-pricing-drivers.test.js` | `equity-pricing-drivers` | 225 | 27 |
-| `test/growth-figure-agrees.test.js` | `growth-figure-agrees` | 291 | 27 |
+| `test/growth-figure-agrees.test.js` | `growth-figure-agrees` | 297 | 27 |
 | `test/hmda-trend-and-chas-badge.test.js` | `hmda-trend-and-chas-badge` | 113 | 27 |
 | `test/housekeeping-neutral-defaults.test.js` | `housekeeping-neutral-defaults` | 141 | 27 |
 | `test/lihtc-guide-accuracy.test.js` | `lihtc-guide-accuracy` | 98 | 27 |
+| `test/pma-mihtc-qualified-renters.test.js` | `pma-mihtc-qualified-renters` | 141 | 27 |
 | `test/pma-narrative-claims.test.js` | `pma-narrative-claims` | 101 | 27 |
 | `test/predictor-policy.test.js` | `predictor-policy` | 70 | 27 |
 | `test/soft-funding-availability.test.js` | `soft-funding-availability` | 94 | 27 |
@@ -226,12 +234,12 @@ This is an **assertion-count** report, not line-coverage. Pattern-matched counts
 | `test/chas-tier-shares.test.js` | `chas-tier-shares` | 147 | 26 |
 | `test/chfa-portfolio-filters.test.js` | `chfa-portfolio-filters` | 134 | 26 |
 | `test/co-developer-funding-guide.test.js` | `co-developer-funding-guide` | 250 | 26 |
-| `test/data-commits-queue.test.js` | `data-commits-queue` | 254 | 26 |
+| `test/data-commits-queue.test.js` | `data-commits-queue` | 256 | 26 |
 | `test/deal-workbook-checks.test.js` | `deal-workbook-checks` | 83 | 26 |
 | `test/econ-dash-yoy-change.test.js` | `econ-dash-yoy-change` | 96 | 26 |
 | `test/energy-retrofit-funding.test.js` | `energy-retrofit-funding` | 128 | 26 |
 | `test/finder-and-narrative-agree.test.js` | `finder-and-narrative-agree` | 177 | 26 |
-| `test/funding-rounds-clock.test.js` | `funding-rounds-clock` | 150 | 26 |
+| `test/funding-rounds-clock.test.js` | `funding-rounds-clock` | 159 | 26 |
 | `test/hna-build-rebase-recovery.test.js` | `hna-build-rebase-recovery` | 149 | 26 |
 | `test/hna-household-type-missing.test.js` | `hna-household-type-missing` | 147 | 26 |
 | `test/next-step-link.test.js` | `next-step-link` | 153 | 26 |
@@ -266,24 +274,24 @@ This is an **assertion-count** report, not line-coverage. Pattern-matched counts
 | `test/place-chas-coverage-panel.test.js` | `place-chas-coverage-panel` | 110 | 23 |
 | `test/scenario-presets-shared.test.js` | `scenario-presets-shared` | 140 | 23 |
 | `test/chfa-older-renter-demand.test.js` | `chfa-older-renter-demand` | 59 | 22 |
-| `test/data-source-inventory-drift.test.js` | `data-source-inventory-drift` | 190 | 22 |
+| `test/data-source-inventory-drift.test.js` | `data-source-inventory-drift` | 191 | 22 |
 | `test/deal-calc-cost-limit-plan.test.js` | `deal-calc-cost-limit-plan` | 67 | 22 |
 | `test/glossary-reaches-rendered-content.test.js` | `glossary-reaches-rendered-content` | 147 | 22 |
 | `test/loan-obligations-page.test.js` | `loan-obligations-page` | 89 | 22 |
 | `test/near-the-line.test.js` | `near-the-line` | 97 | 22 |
-| `test/predictor-policy-browser.test.js` | `predictor-policy-browser` | 120 | 22 |
+| `test/predictor-policy-browser.test.js` | `predictor-policy-browser` | 121 | 22 |
 | `test/site-review-build-pause-regressions.test.js` | `site-review-build-pause-regressions` | 228 | 22 |
 | `test/caching.test.js` | `caching` | 221 | 21 |
-| `test/deal-calc-mihtc-page.test.js` | `deal-calc-mihtc-page` | 73 | 21 |
 | `test/deal-engine-signed-rent-growth.test.js` | `deal-engine-signed-rent-growth` | 73 | 21 |
 | `test/deal-gap-handoff.test.js` | `deal-gap-handoff` | 108 | 21 |
 | `test/financial-copy-agreement.test.js` | `financial-copy-agreement` | 183 | 21 |
 | `test/hna-assumption-defaults.test.js` | `hna-assumption-defaults` | 204 | 21 |
 | `test/hna-reading-path.test.js` | `hna-reading-path` | 117 | 21 |
+| `test/lihtc-deal-predictor-backtest.test.js` | `lihtc-deal-predictor-backtest` | 147 | 21 |
 | `test/lihtc-practice-claims.test.js` | `lihtc-practice-claims` | 92 | 21 |
 | `test/ranking-index-augmentation-present.test.js` | `ranking-index-augmentation-present` | 193 | 21 |
 | `test/buyer-assistance-programs.test.js` | `buyer-assistance-programs` | 47 | 20 |
-| `test/cross-county-disclosure.test.js` | `cross-county-disclosure` | 135 | 20 |
+| `test/cross-county-disclosure.test.js` | `cross-county-disclosure` | 139 | 20 |
 | `test/data-trust-center.test.js` | `data-trust-center` | 114 | 20 |
 | `test/hna-age-and-growth-labels.test.js` | `hna-age-and-growth-labels` | 168 | 20 |
 | `test/hna-cdp-deep-link.test.js` | `hna-cdp-deep-link` | 157 | 20 |
@@ -311,6 +319,7 @@ This is an **assertion-count** report, not line-coverage. Pattern-matched counts
 | `test/deal-calc-workflow-prefill.test.js` | `deal-calc-workflow-prefill` | 145 | 18 |
 | `test/deal-calculator-rent-link.test.js` | `deal-calculator-rent-link` | 100 | 18 |
 | `test/fetch-error-surface.test.js` | `fetch-error-surface` | 121 | 18 |
+| `test/hna-orphan-charts-wired.test.js` | `hna-orphan-charts-wired` | 134 | 18 |
 | `test/pipeline-financing-tracks.test.js` | `pipeline-financing-tracks` | 67 | 18 |
 | `test/place-chas-tenure-anchor.test.js` | `place-chas-tenure-anchor` | 97 | 18 |
 | `test/semantic-label-guard.test.js` | `semantic-label-guard` | 106 | 18 |
@@ -320,7 +329,6 @@ This is an **assertion-count** report, not line-coverage. Pattern-matched counts
 | `test/hna-deep-dive-batch1.test.js` | `hna-deep-dive-batch1` | 123 | 17 |
 | `test/hna-export-binding-browser.test.js` | `hna-export-binding-browser` | 232 | 17 |
 | `test/hna-household-demand-place-scaling.test.js` | `hna-household-demand-place-scaling` | 150 | 17 |
-| `test/hna-orphan-charts-wired.test.js` | `hna-orphan-charts-wired` | 132 | 17 |
 | `test/hna-profile-fetch-batches.test.js` | `hna-profile-fetch-batches` | 132 | 17 |
 | `test/hna-scorecard-small-place.test.js` | `hna-scorecard-small-place` | 98 | 17 |
 | `test/hud-home-rent-limits.test.js` | `hud-home-rent-limits` | 85 | 17 |
@@ -335,17 +343,16 @@ This is an **assertion-count** report, not line-coverage. Pattern-matched counts
 | `test/hna-car-loader.test.js` | `hna-car-loader` | 162 | 16 |
 | `test/hna-strip-digest-evidence.test.js` | `hna-strip-digest-evidence` | 89 | 16 |
 | `test/housing-type-need-middle-income.test.js` | `housing-type-need-middle-income` | 126 | 16 |
-| `test/lihtc-deal-predictor-backtest.test.js` | `lihtc-deal-predictor-backtest` | 126 | 16 |
 | `test/orphan-nav-cleanup.test.js` | `orphan-nav-cleanup` | 78 | 16 |
 | `test/ownership-answer-leads.test.js` | `ownership-answer-leads` | 131 | 16 |
 | `test/place-lehd-apportionment.test.js` | `place-lehd-apportionment` | 98 | 16 |
 | `test/pro-forma.test.js` | `pro-forma` | 46 | 16 |
 | `test/sdo-household-check.test.js` | `sdo-household-check` | 83 | 16 |
 | `test/ui-audit-clean.test.js` | `ui-audit-clean` | 66 | 16 |
-| `test/workflow-push-dispatches-deploy.test.js` | `workflow-push-dispatches-deploy` | 163 | 16 |
+| `test/workflow-push-dispatches-deploy.test.js` | `workflow-push-dispatches-deploy` | 164 | 16 |
 | `test/xss-projection-surfaces.test.js` | `xss-projection-surfaces` | 140 | 16 |
 | `test/a11y-contrast-labels.test.js` | `a11y-contrast-labels` | 45 | 15 |
-| `test/ami-gap-evidence-language.test.js` | `ami-gap-evidence-language` | 117 | 15 |
+| `test/ami-gap-evidence-language.test.js` | `ami-gap-evidence-language` | 118 | 15 |
 | `test/basemap-honours-tilelayer-contract.test.js` | `basemap-honours-tilelayer-contract` | 134 | 15 |
 | `test/deal-perm-tax-exempt.test.js` | `deal-perm-tax-exempt` | 56 | 15 |
 | `test/hna-jurisdiction-normalization.test.js` | `hna-jurisdiction-normalization` | 162 | 15 |
@@ -354,6 +361,7 @@ This is an **assertion-count** report, not line-coverage. Pattern-matched counts
 | `test/rent-burden-proxy-movement.test.js` | `rent-burden-proxy-movement` | 124 | 15 |
 | `test/source-url-sweep-retry.test.js` | `source-url-sweep-retry` | 124 | 15 |
 | `test/augment-local-resources-nondestructive.test.js` | `augment-local-resources-nondestructive` | 172 | 14 |
+| `test/deal-p123-gap-limits.test.js` | `deal-p123-gap-limits` | 51 | 14 |
 | `test/deal-tracker-wording.test.js` | `deal-tracker-wording` | 155 | 14 |
 | `test/hna-live-region-and-load-order.test.js` | `hna-live-region-and-load-order` | 69 | 14 |
 | `test/parcel-source-honesty.test.js` | `parcel-source-honesty` | 114 | 14 |
@@ -366,6 +374,7 @@ This is an **assertion-count** report, not line-coverage. Pattern-matched counts
 | `test/acs-tract-year-built.test.js` | `acs-tract-year-built` | 49 | 13 |
 | `test/branded-404.test.js` | `branded-404` | 68 | 13 |
 | `test/deal-gap-committed.test.js` | `deal-gap-committed` | 74 | 13 |
+| `test/deal-tornado-gap-credit.test.js` | `deal-tornado-gap-credit` | 51 | 13 |
 | `test/discover-local-resources-cdp.test.js` | `discover-local-resources-cdp` | 132 | 13 |
 | `test/housing-outcome-score-site-only-label.test.js` | `housing-outcome-score-site-only-label` | 39 | 13 |
 | `test/qct-dda-embedded-agreement.test.js` | `qct-dda-embedded-agreement` | 185 | 13 |
@@ -419,6 +428,7 @@ This is an **assertion-count** report, not line-coverage. Pattern-matched counts
 | `test/qct-dda-same-origin.test.js` | `qct-dda-same-origin` | 73 | 8 |
 | `test/region-membership.test.js` | `region-membership` | 80 | 8 |
 | `test/ami-mix-income-average.test.js` | `ami-mix-income-average` | 50 | 7 |
+| `test/bot-push-key.test.js` | `bot-push-key` | 138 | 7 |
 | `test/county-trends-acs-agreement.test.js` | `county-trends-acs-agreement` | 83 | 7 |
 | `test/hna-rent-burden-bins.test.js` | `hna-rent-burden-bins` | 92 | 7 |
 | `test/hna-takeaways-chas-disclosure.test.js` | `hna-takeaways-chas-disclosure` | 28 | 7 |
@@ -435,7 +445,9 @@ This is an **assertion-count** report, not line-coverage. Pattern-matched counts
 | `test/metric-trust-map-metadata.test.js` | `metric-trust-map-metadata` | 41 | 6 |
 | `test/navigation-pill-label.test.js` | `navigation-pill-label` | 61 | 6 |
 | `test/recommendation-burden-vintages.test.js` | `recommendation-burden-vintages` | 36 | 6 |
+| `test/tornado-sensitivity-equity.test.js` | `tornado-sensitivity-equity` | 25 | 6 |
 | `test/chart-id-coherence.test.js` | `chart-id-coherence` | 132 | 5 |
+| `test/county-demographics-no-downgrade.test.js` | `county-demographics-no-downgrade` | 25 | 5 |
 | `test/deep-dive-label-accuracy.test.js` | `deep-dive-label-accuracy` | 66 | 5 |
 | `test/design-brief-seniors.test.js` | `design-brief-seniors` | 27 | 5 |
 | `test/econ-dash-series-labels.test.js` | `econ-dash-series-labels` | 35 | 5 |
@@ -473,13 +485,15 @@ This is an **assertion-count** report, not line-coverage. Pattern-matched counts
 | `test/hna-scorecard-missing-band.test.js` | `hna-scorecard-missing-band` | 32 | 2 |
 | `test/navigation-paths.test.js` | `navigation-paths` | 19 | 2 |
 | `test/acs-rent-by-bedrooms.test.js` | `acs-rent-by-bedrooms` | 136 | 1 |
+| `test/equity-forecast-pace.test.js` | `equity-forecast-pace` | 55 | 1 |
 | `test/flood-zones-coverage.test.js` | `flood-zones-coverage` | 113 | 1 |
 | `test/hna-gap-summary-sources.test.js` | `hna-gap-summary-sources` | 94 | 1 |
 | `test/survey-rent-basis.test.js` | `survey-rent-basis` | 57 | 1 |
 | `test/walk-bike-access.test.js` | `walk-bike-access` | 134 | 1 |
 | `test/acs-tract-renter-income.test.js` | `acs-tract-renter-income` | 58 | 0 |
 | `test/acs-vintage-label-integrity.test.js` | `acs-vintage-label-integrity` | 88 | 0 |
-| `test/affordability-defaults-inventory.test.js` | `affordability-defaults-inventory` | 161 | 0 |
+| `test/affordability-defaults-inventory.test.js` | `affordability-defaults-inventory` | 164 | 0 |
+| `test/ami-gap-chas-tiers.test.js` | `ami-gap-chas-tiers` | 99 | 0 |
 | `test/calc-page-names.test.js` | `calc-page-names` | 108 | 0 |
 | `test/chas-range-label.test.js` | `chas-range-label` | 33 | 0 |
 | `test/ci-verifies-bot-commits.test.js` | `ci-verifies-bot-commits` | 131 | 0 |
@@ -493,17 +507,19 @@ This is an **assertion-count** report, not line-coverage. Pattern-matched counts
 | `test/hud-egis.test.js` | `hud-egis` | 510 | 0 |
 | `test/land-value-ask.test.js` | `land-value-ask` | 40 | 0 |
 | `test/map-container-resize.test.js` | `map-container-resize` | 75 | 0 |
-| `test/map-reset.test.js` | `map-reset` | 25 | 0 |
+| `test/map-reset.test.js` | `map-reset` | 39 | 0 |
 | `test/news-local-line-matches-old-page.test.js` | `news-local-line-matches-old-page` | 66 | 0 |
 | `test/notify-cancelled-outcome.test.js` | `notify-cancelled-outcome` | 79 | 0 |
 | `test/one-step-bar.test.js` | `one-step-bar` | 101 | 0 |
+| `test/owner-costs.test.js` | `owner-costs` | 87 | 0 |
 | `test/page-consistency.test.js` | `page-consistency` | 110 | 0 |
 | `test/paper-figures-fresh.test.js` | `paper-figures-fresh` | 458 | 0 |
 | `test/place-chas-method-honesty.test.js` | `place-chas-method-honesty` | 191 | 0 |
 | `test/place-profile-no-gold.test.js` | `place-profile-no-gold` | 81 | 0 |
 | `test/planned-tax-credit-homes.test.js` | `planned-tax-credit-homes` | 119 | 0 |
 | `test/pma-flood-absence.test.js` | `pma-flood-absence` | 95 | 0 |
-| `test/prop123-legal-claims.test.js` | `prop123-legal-claims` | 167 | 0 |
+| `test/prop123-legal-claims.test.js` | `prop123-legal-claims` | 163 | 0 |
+| `test/prop123-next-cycle-only.test.js` | `prop123-next-cycle-only` | 64 | 0 |
 | `test/public-config-no-secrets.test.js` | `public-config-no-secrets` | 102 | 0 |
 | `test/ranking-index-no-coerced-zeros.test.js` | `ranking-index-no-coerced-zeros` | 231 | 0 |
 | `test/rendered-absence-not-zero.test.js` | `rendered-absence-not-zero` | 91 | 0 |
@@ -516,7 +532,7 @@ This is an **assertion-count** report, not line-coverage. Pattern-matched counts
 | `test/smoke-market-analysis.test.js` | `smoke-market-analysis` | 869 | 0 |
 | `test/step-count.test.js` | `step-count` | 146 | 0 |
 | `test/test-reachability.test.js` | `test-reachability` | 171 | 0 |
-| `test/tool-real-inputs.test.js` | `tool-real-inputs` | 226 | 0 |
+| `test/tool-real-inputs.test.js` | `tool-real-inputs` | 227 | 0 |
 | `test/tract-geometry-integrity.test.js` | `tract-geometry-integrity` | 380 | 0 |
 | `test/tract-outdoors.test.js` | `tract-outdoors` | 55 | 0 |
 | `test/tract-point-placement.test.js` | `tract-point-placement` | 58 | 0 |
@@ -529,7 +545,7 @@ This is an **assertion-count** report, not line-coverage. Pattern-matched counts
 
 | File | Target module | Lines | Assertions |
 |---|---|---:|---:|
-| `tests/test_funding_watch.py` | `funding_watch.py` | 1371 | 270 |
+| `tests/test_funding_watch.py` | `funding_watch.py` | 1389 | 274 |
 | `tests/test_development_activity.py` | `development_activity.py` | 839 | 176 |
 | `tests/test_market_direction.py` | `market_direction.py` | 461 | 111 |
 | `tests/test_build_place_decade_trends.py` | `build_place_decade_trends.py` | 538 | 107 |
@@ -538,7 +554,7 @@ This is an **assertion-count** report, not line-coverage. Pattern-matched counts
 | `tests/test_chfa_qap_watch.py` | `chfa_qap_watch.py` | 449 | 86 |
 | `tests/test_housing_events.py` | `housing_events.py` | 363 | 73 |
 | `tests/test_news_stories.py` | `news_stories.py` | 500 | 73 |
-| `tests/test_stage2_temporal.py` | `stage2_temporal.py` | 836 | 72 |
+| `tests/test_stage2_temporal.py` | `stage2_temporal.py` | 839 | 72 |
 | `tests/test_sentinel_normalization.py` | `sentinel_normalization.py` | 305 | 67 |
 | `tests/test_local_incentives.py` | `local_incentives.py` | 287 | 65 |
 | `tests/test_stage3_accessibility.py` | `stage3_accessibility.py` | 536 | 61 |
@@ -551,8 +567,8 @@ This is an **assertion-count** report, not line-coverage. Pattern-matched counts
 | `tests/test_market_construction.py` | `market_construction.py` | 250 | 51 |
 | `tests/test_acs_reliability.py` | `acs_reliability.py` | 388 | 50 |
 | `tests/test_projection_household_series.py` | `projection_household_series.py` | 266 | 50 |
+| `tests/test_hna_ranking_integrity.py` | `hna_ranking_integrity.py` | 539 | 48 |
 | `tests/test_outlets.py` | `outlets.py` | 192 | 48 |
-| `tests/test_hna_ranking_integrity.py` | `hna_ranking_integrity.py` | 522 | 47 |
 | `tests/test_fetch_regrid_pipeline_parcels.py` | `fetch_regrid_pipeline_parcels.py` | 211 | 44 |
 | `tests/test_transit_stop_selection.py` | `transit_stop_selection.py` | 319 | 42 |
 | `tests/test_co_construction_labor_cost.py` | `co_construction_labor_cost.py` | 232 | 41 |
@@ -567,6 +583,7 @@ This is an **assertion-count** report, not line-coverage. Pattern-matched counts
 | `tests/test_local_support.py` | `local_support.py` | 117 | 30 |
 | `tests/test_upstream_schema_check.py` | `upstream_schema_check.py` | 255 | 29 |
 | `tests/test_gtfs_transit_carry_forward.py` | `gtfs_transit_carry_forward.py` | 236 | 27 |
+| `tests/test_alerts_archive_months.py` | `alerts_archive_months.py` | 188 | 24 |
 | `tests/test_hna_acs_5year_only.py` | `hna_acs_5year_only.py` | 154 | 24 |
 | `tests/test_neighborhood_access_builder.py` | `neighborhood_access_builder.py` | 142 | 23 |
 | `tests/test_policy_watch.py` | `policy_watch.py` | 148 | 23 |
@@ -583,7 +600,9 @@ This is an **assertion-count** report, not line-coverage. Pattern-matched counts
 | `tests/test_fetch_flood_zones.py` | `fetch_flood_zones.py` | 99 | 17 |
 | `tests/test_osm_landuse_thinning.py` | `osm_landuse_thinning.py` | 100 | 17 |
 | `tests/test_place_chas.py` | `place_chas.py` | 236 | 17 |
+| `tests/test_alerts_archive_size.py` | `alerts_archive_size.py` | 74 | 16 |
 | `tests/test_lodes_and_health_centers.py` | `lodes_and_health_centers.py` | 76 | 16 |
+| `tests/test_alerts_fetch_retry.py` | `alerts_fetch_retry.py` | 123 | 15 |
 | `tests/test_deal_summaries.py` | `deal_summaries.py` | 76 | 15 |
 | `tests/test_chas_tract_data.py` | `chas_tract_data.py` | 178 | 14 |
 | `tests/test_chfa_qap_trust_label.py` | `chfa_qap_trust_label.py` | 161 | 14 |
