@@ -32,6 +32,11 @@ async function pdfText(p) {
   assert(mock.saved, 'report PDF saved');
   return mock.text.join('\n');
 }
+// The page starts the first mortgage rate from the latest FRED 10-year Treasury plus the spread, so the example deal's gap
+// moved with each data update (#3584: 5.07% left no gap once the state credit was awarded). Pin the rate the test was
+// written against so its checks test the gap fillers, not the day's Treasury.
+const PINNED_RATE = '7.22';
+function pinRate(page) { setField(page, 'dc-rate', PINNED_RATE); }
 async function pressEnter(p) {
   const btn = p.d.getElementById('dc-fill-enter');
   assert(btn && !btn.hidden, 'button shown');
@@ -44,6 +49,8 @@ async function pressEnter(p) {
   const p = await openPage('', null);
   setField(p, 'dc-county-select', '08101');
   await sleep(2500);
+  pinRate(p);
+  await sleep(1500);
   const before = p.w.__DealCalc.getResult();
   const offer = p.w.__DealCalc.getGapFillers ? p.w.__DealCalc.getGapFillers() : null;
   await check('the example deal has a gap and the box offers the state credit', () => {
@@ -105,8 +112,14 @@ async function pressEnter(p) {
     assert(ticked.fundingGap < afterTap.fundingGap - 1000, 'gap ' + afterTap.fundingGap + ' -> ' + ticked.fundingGap);
     assert(Math.abs(Math.max(ticked.fundingGap, 0) - ifAwarded) <= 1, 'gap now = the if-awarded figure ' + ifAwarded + ' vs ' + ticked.fundingGap);
     const g = p.w.__DealCalc.getGapFillers();
-    const st = g.rows.find(r => r.key === 'state');
-    assert(st.fit === 'have' && !/not yet awarded/.test(st.text), 'reads entered: ' + st.text);
+    if (Math.max(ticked.fundingGap, 0) === 0) {
+      // Nothing is left to fill: the calculator hides the gap fillers on purpose (renderGapFillers needs a gap).
+      assert.equal(g, null, 'no gap fillers with no gap');
+      assert.equal(p.d.getElementById('dc-fill-panel').hidden, true, 'the panel is hidden');
+    } else {
+      const st = g && g.rows.find(r => r.key === 'state');
+      assert(st && st.fit === 'have' && !/not yet awarded/.test(st.text), 'reads entered: ' + (st && st.text));
+    }
   });
   close(p);
 
@@ -114,6 +127,8 @@ async function pressEnter(p) {
   const q = await openPage('', null);
   setField(q, 'dc-county-select', '08101');
   await sleep(2500);
+  pinRate(q);
+  await sleep(1500);
   setField(q, 'dc-state-price', '0.81');
   await sleep(1500);
   await pressEnter(q);
@@ -132,6 +147,8 @@ async function pressEnter(p) {
     const d = await openPage('', null);
     setField(d, 'dc-county-select', '08101');
     await sleep(2500);
+    pinRate(d);
+    await sleep(1500);
     if (extra) { d.w.DealCalcAddTranche(Object.assign({}, extra)); d.d.getElementById('dc-state-price').dispatchEvent(new d.w.Event('input', { bubbles: true })); await sleep(1500); }
     await pressEnter(d);
     await check('after the tap, ' + name + ': the PDF summary and the CSV show "Gap if these come through"', async () => {
@@ -173,6 +190,8 @@ async function pressEnter(p) {
   const n = await openPage('', null);
   setField(n, 'dc-county-select', '08101');
   await sleep(2500);
+  pinRate(n);
+  await sleep(1500);
   const g0 = n.w.__DealCalc.getResult().fundingGap;
   // An invented local grant that leaves $1,000,000 of gap, less than the pilot award.
   n.w.DealCalcAddTranche({ program: 'other', amount: Math.round(g0 - 1000000), mode: 'grant', rate: 0, term: 0, maturity: 0, ioYears: 0,

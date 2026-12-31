@@ -51,6 +51,12 @@
       "url": "https://www.chfainfo.com/getContentAsset/c6cee66f-3aee-4757-9da2-be778f946f76/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-MIHTC-AllocationPlan.pdf?language=en-US",
       "version": "Adopted by the CHFA Board 2026-11-19; text read 2026-12-06",
       "kind": "state allocation plan"
+    },
+    "S7": {
+      "title": "CHFA State Housing Tax Credit Overview: Credit Types",
+      "url": "https://www.chfainfo.com/getattachment/4497af3a-7e4c-4edd-aede-f7db87d51ab7/StateHousingTaxCreditOverviewFlyer-CreditTypes.pdf",
+      "version": "CHFA flyer, PDF dated 2026-10-09 ($10M to award in 2027); text read 2026-12-31",
+      "kind": "allocating agency program summary"
     }
   },
   "rules": {
@@ -601,6 +607,13 @@
       "min_annual": 1000000,
       "max_annual": 5000000,
       "applies": "Annual MIHTC below $1,000,000 cannot be requested; annual MIHTC is held to $5,000,000 per project or applicant."
+    },
+    "mihtc_standalone": {
+      "status": "adopted",
+      "source": "S7",
+      "location": "Middle-income Housing Tax Credit (MIHTC), page 1",
+      "quote": "Standalone credit, cannot be paired with other federal or state Housing Tax Credits",
+      "applies": "A deal with federal housing credit homes or the state housing credit counts no MIHTC equity; the MIHTC entries are kept and shown as not counted."
     }
   },
   "drafts": {},

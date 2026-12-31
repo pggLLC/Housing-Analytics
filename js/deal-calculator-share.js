@@ -813,6 +813,7 @@
     // The middle-income credit's limits, beside its equity row (Codex audit #3273).
     var mi = snapshot.reportMeta && snapshot.reportMeta.mihtc;
     if (snapshot.dealMode === 'rental' && mi) {
+      if (mi.counted === false) rows.push(['mihtc_counted', 'no', 'Not counted in the sources', mi.notCountedReason || '']);
       rows.push(['mihtc_conditional', mi.conditional ? 'yes' : 'no', mi.conditional ? 'Could not be requested as it stands' : 'Screening estimate', '']);
       mi.limits.forEach(function (line, i) { rows.push(['mihtc_limit_' + (i + 1), '', line, '']); });
     }
