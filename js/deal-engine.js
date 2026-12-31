@@ -1700,7 +1700,9 @@
     if (mihtc.entered && standalone.applied) {
       var pairedWith = [];
       if (chfaRegime && lihtcUnits > 0) pairedWith.push('the federal housing credit (' + lihtcUnits + ' homes)');
-      if (stateCreditApplies) pairedWith.push('the state housing credit');
+      // A state credit typed as $0 adds no credit, so it is not a pairing; a positive or unreadable amount is (Codex, #3617).
+      var stateZero = [stateCredit.annual, stateCredit.standardAnnual].every(function (v) { return v === null || v === 0; });
+      if (stateCreditApplies && !stateZero) pairedWith.push('the state housing credit');
       if (pairedWith.length) {
         mihtc.compatible = false;
         mihtc.notCountedReason = 'Not counted: MIHTC is a standalone credit and cannot be paired with other federal or state housing tax credits (' +

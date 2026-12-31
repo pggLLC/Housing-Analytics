@@ -149,6 +149,17 @@ t('the state credit also blocks MIHTC', () => {
   assert.strictEqual(r.creditStack.mihtc, 0);
 });
 
+t('a state credit typed as $0 adds no credit, so standalone MIHTC still counts (Codex, #3617)', () => {
+  // A 4% bond deal on the fall state credit path, the case Codex traced.
+  const four = (extra) => { const i = inputsFor('A'); i.creditRate = 0.04; Object.assign(i.fields, STANDALONE, { 'dc-state-path': 'bond_fall', 'dc-state-price': '0.85' }, extra || {}); return computeDeal(i); };
+  const blank = four(), zero = four({ 'dc-state-annual': '0' });
+  if (!(blank.creditStack.mihtc > 0)) throw new Error('non-vacuous: MIHTC counts with the state credit blank (' + blank.creditStack.mihtc + ')');
+  if (!(zero.costBasis.stateCredit && zero.costBasis.stateCredit.entered)) throw new Error('non-vacuous: the $0 state credit reads as entered');
+  assert.strictEqual(zero.costBasis.mihtc.compatible, true);
+  near(zero.creditStack.mihtc, blank.creditStack.mihtc, 'MIHTC equity is the same as with the state credit blank');
+  near(zero.gapBeforeDeferred, blank.gapBeforeDeferred, 'and so is the gap');
+});
+
 t('standalone MIHTC still counts, and the gap falls by its equity', () => {
   const r = deal(STANDALONE), none = deal(STANDALONE, { 'dc-mihtc-units': '' });
   assert.strictEqual(r.costBasis.mihtc.compatible, true); assert.strictEqual(r.costBasis.mihtc.notCountedReason, null);
