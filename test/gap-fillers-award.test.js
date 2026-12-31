@@ -135,20 +135,35 @@ async function pressEnter(p) {
     if (extra) { d.w.DealCalcAddTranche(Object.assign({}, extra)); d.d.getElementById('dc-state-price').dispatchEvent(new d.w.Event('input', { bubbles: true })); await sleep(1500); }
     await pressEnter(d);
     await check('after the tap, ' + name + ': the PDF summary and the CSV show "Gap if these come through"', async () => {
+      // Every expectation comes from the page and the snapshot (AGENTS.md: guards assert agreement, not wording).
       const shown = d.d.getElementById('dc-su-gap-ifawarded').textContent.trim();
       assert(/^\$[0-9,]+$/.test(shown), 'page row ' + shown);
+      const rowEl = d.d.getElementById('dc-su-gap-ifawarded-row');
+      const pageLabel = rowEl.querySelector('td').childNodes[0].textContent.trim();
+      const pageNote = d.d.getElementById('dc-su-gap-ifawarded-note').textContent;
       const snap = d.w.__DealCalcShare.buildSnapshot(), ss = snap.suggestedSources;
       assert.equal(ss.statePending, true);
-      assert.equal(JSON.stringify(ss.ifAwardedNames), JSON.stringify(['CHFA\u2019s state credit (entered, not yet awarded)']));
-      const text = await pdfText(d), flat = text.replace(/\s+/g, ' ');
-      const glance = flat.slice(flat.indexOf('The deal at a glance'), flat.indexOf('The deal at a glance') + 2500);
-      assert(glance.includes('Gap if these come through (not counted)'), 'summary row');
+      const names = Array.from(ss.ifAwardedNames || []);
+      assert(names.length >= 1, 'the export names what the figure counts');
+      names.forEach(n => assert(pageNote.includes(n), 'the page row names ' + n));
+      const stateName = names.find(n => /state credit/i.test(n));
+      assert(stateName, 'the pending state credit is one of them: ' + names.join(' / '));
+      const pendingWords = (stateName.match(/\(([^)]+)\)/) || [])[1].split(/,\s*/).pop(); // the page's own words for "pending"
+      const lines = await pdfText(d), flat = lines.replace(/\s+/g, ' ');
+      const at = flat.indexOf('The deal at a glance'), glance = flat.slice(at, at + 2500);
+      assert(at >= 0, 'summary section');
+      const labelLine = lines.split('\n').find(l => l.trim().startsWith(pageLabel)) || '';
+      assert(labelLine, 'summary row with the page label ' + pageLabel);
+      assert(/not counted/i.test(labelLine), 'the summary row says not counted: ' + labelLine);
       assert(glance.includes(shown), 'summary figure ' + shown + ' as on the page');
-      assert(/Not counted in these figures until awarded: CHFA.s state credit \(entered, not yet awarded\)/.test(glance), 'summary line names it');
-      assert(/Gap if these come through \(the sources that fit, and any entered but not yet awarded\)/.test(flat), 'appendix label');
+      names.forEach(n => assert(glance.includes(n.replace(/\u2019/g, "'")) || glance.includes(n), 'the summary names ' + n));
+      const appendix = lines.split('\n').filter(l => l.startsWith(pageLabel + ' (')).sort((x, y) => y.length - x.length)[0] || ''; // the appendix sentence, not the summary label
+      assert(appendix.includes(pendingWords) && /not counted|none of them is counted/i.test(appendix), 'appendix line counts the pending state credit and says not counted: ' + appendix);
       const csv = d.w.__DealCalcShare.buildCsv(snap);
       const row = csv.split('\r\n').find(l => /^"suggested\.gapWithFits"/.test(l)) || '';
-      assert(Number.isFinite(Number(row.split('","')[1])) && row.includes('"Gap if these come through (the sources that fit, and any entered but not yet awarded); not counted in the funding gap"'), 'CSV label: ' + row);
+      const cells = row.split('","');
+      assert(Number.isFinite(Number(cells[1])) && Math.abs(Math.max(Number(cells[1]), 0) - Number(shown.replace(/[^0-9]/g, ''))) <= 1, 'CSV figure as on the page: ' + row);
+      assert(cells[2].startsWith(pageLabel) && cells[2].includes(pendingWords) && /not counted/i.test(cells[2]), 'CSV label: ' + row);
       if (extra) assert(/200,000/.test(glance) || /200,000/.test(flat), 'the pending ' + extra.mode + ' is in the report');
     });
     close(d);
