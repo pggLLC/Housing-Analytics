@@ -5400,6 +5400,10 @@
       note: 'Suggested sources, not counted in this deal: each is awarded in competition, and only what you enter counts.',
       gapNow: gap,
       gapWithFits: (add.length || statePending) && after != null && isFinite(after) ? after : null,
+      // What "Gap if these come through" counts, as the page names it, and whether a state credit entered but not
+      // yet awarded is one of them (paul's card, 31 Dec 2026: the PDF summary shows what the page shows).
+      ifAwardedNames: ifNames.slice(),
+      statePending: statePending,
       stateCreditPrice: add.some(function (x) { return x.k === 'state'; }) ? (Number(fields['dc-state-price']) > 0 ? Number(fields['dc-state-price']) : GAP_STATE_PRICE) : null,
       rules: srcEl ? srcEl.textContent : '',
       rows: plan.rows.map(function (x) {

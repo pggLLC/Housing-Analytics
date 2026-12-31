@@ -8,10 +8,12 @@
 //   - "Gap if these come through" still counts it, named "entered, not yet awarded", and the box does not offer it again;
 //   - the pilot award enters as a Pending gap funding row, as before;
 //   - ticking "CHFA has awarded" by hand then counts it: the funding gap drops to the if-awarded figure;
-//   - a state credit the pilot award leaves no need for is not offered, and the tap leaves it out.
+//   - a state credit the pilot award leaves no need for is not offered, and the tap leaves it out;
+//   - after the tap the PDF summary and the CSV show "Gap if these come through", alone and with a pending grant or loan.
 // Uses a neutral invented deal in Pueblo County (08101), never a real project's figures.
 const assert = require('node:assert/strict');
 const { openPage, setField, sleep, close } = require('./helpers/deal-calculator-page.cjs');
+const { createJsPdfMock } = require('./helpers/jspdf-mock.cjs');
 
 let pass = 0, fail = 0;
 async function check(name, fn) {
@@ -20,6 +22,16 @@ async function check(name, fn) {
 }
 const money = s => Number(String(s).replace(/[^0-9.-]/g, ''));
 
+async function pdfText(p) {
+  const mock = createJsPdfMock({ wrapText: false });
+  p.w.html2canvas = async () => ({ width: 600, height: 1600, toDataURL: () => 'fixture image' });
+  p.w.jspdf = { jsPDF: mock.jsPDF };
+  p.w.print = () => {};
+  await p.w.__DealCalcShare.exportPdf();
+  mock.assertSupported();
+  assert(mock.saved, 'report PDF saved');
+  return mock.text.join('\n');
+}
 async function pressEnter(p) {
   const btn = p.d.getElementById('dc-fill-enter');
   assert(btn && !btn.hidden, 'button shown');
@@ -111,7 +123,53 @@ async function pressEnter(p) {
   });
   close(q);
 
-  // 4. When the pilot award alone covers what is left, the state credit is not offered and the tap leaves it out.
+  // 4. The downloads after the tap show what the page shows (paul's card, 31 Dec 2026): the deal report's summary has
+  //    "Gap if these come through (not counted)" beside the funding gap and names the state credit entered, not yet
+  //    awarded; the CSV and the appendix say the figure counts it. With a pending grant or loan as well.
+  const PENDING = { program: 'other', amount: 200000, rate: 0, term: 0, maturity: 0, ioYears: 0, loanType: 'amortizing', cashflowPayPct: 100, priority: 7, fundSource: 'nonfederal', status: 'pending' };
+  for (const extra of [null, Object.assign({}, PENDING, { mode: 'grant' }), Object.assign({}, PENDING, { mode: 'loan', rate: 3, term: 30, maturity: 30 })]) {
+    const name = extra ? 'with a pending $200,000 ' + extra.mode : 'state credit only';
+    const d = await openPage('', null);
+    setField(d, 'dc-county-select', '08101');
+    await sleep(2500);
+    if (extra) { d.w.DealCalcAddTranche(Object.assign({}, extra)); d.d.getElementById('dc-state-price').dispatchEvent(new d.w.Event('input', { bubbles: true })); await sleep(1500); }
+    await pressEnter(d);
+    await check('after the tap, ' + name + ': the PDF summary and the CSV show "Gap if these come through"', async () => {
+      // Every expectation comes from the page and the snapshot (AGENTS.md: guards assert agreement, not wording).
+      const shown = d.d.getElementById('dc-su-gap-ifawarded').textContent.trim();
+      assert(/^\$[0-9,]+$/.test(shown), 'page row ' + shown);
+      const rowEl = d.d.getElementById('dc-su-gap-ifawarded-row');
+      const pageLabel = rowEl.querySelector('td').childNodes[0].textContent.trim();
+      const pageNote = d.d.getElementById('dc-su-gap-ifawarded-note').textContent;
+      const snap = d.w.__DealCalcShare.buildSnapshot(), ss = snap.suggestedSources;
+      assert.equal(ss.statePending, true);
+      const names = Array.from(ss.ifAwardedNames || []);
+      assert(names.length >= 1, 'the export names what the figure counts');
+      names.forEach(n => assert(pageNote.includes(n), 'the page row names ' + n));
+      const stateName = names.find(n => /state credit/i.test(n));
+      assert(stateName, 'the pending state credit is one of them: ' + names.join(' / '));
+      const pendingWords = (stateName.match(/\(([^)]+)\)/) || [])[1].split(/,\s*/).pop(); // the page's own words for "pending"
+      const lines = await pdfText(d), flat = lines.replace(/\s+/g, ' ');
+      const at = flat.indexOf('The deal at a glance'), glance = flat.slice(at, at + 2500);
+      assert(at >= 0, 'summary section');
+      const labelLine = lines.split('\n').find(l => l.trim().startsWith(pageLabel)) || '';
+      assert(labelLine, 'summary row with the page label ' + pageLabel);
+      assert(/not counted/i.test(labelLine), 'the summary row says not counted: ' + labelLine);
+      assert(glance.includes(shown), 'summary figure ' + shown + ' as on the page');
+      names.forEach(n => assert(glance.includes(n.replace(/\u2019/g, "'")) || glance.includes(n), 'the summary names ' + n));
+      const appendix = lines.split('\n').filter(l => l.startsWith(pageLabel + ' (')).sort((x, y) => y.length - x.length)[0] || ''; // the appendix sentence, not the summary label
+      assert(appendix.includes(pendingWords) && /not counted|none of them is counted/i.test(appendix), 'appendix line counts the pending state credit and says not counted: ' + appendix);
+      const csv = d.w.__DealCalcShare.buildCsv(snap);
+      const row = csv.split('\r\n').find(l => /^"suggested\.gapWithFits"/.test(l)) || '';
+      const cells = row.split('","');
+      assert(Number.isFinite(Number(cells[1])) && Math.abs(Math.max(Number(cells[1]), 0) - Number(shown.replace(/[^0-9]/g, ''))) <= 1, 'CSV figure as on the page: ' + row);
+      assert(cells[2].startsWith(pageLabel) && cells[2].includes(pendingWords) && /not counted/i.test(cells[2]), 'CSV label: ' + row);
+      if (extra) assert(/200,000/.test(glance) || /200,000/.test(flat), 'the pending ' + extra.mode + ' is in the report');
+    });
+    close(d);
+  }
+
+  // 5. When the pilot award alone covers what is left, the state credit is not offered and the tap leaves it out.
   const n = await openPage('', null);
   setField(n, 'dc-county-select', '08101');
   await sleep(2500);
