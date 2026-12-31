@@ -305,7 +305,9 @@
       risk:                   risk,
       captureRate:            captureRate === null ? null : Math.round(captureRate * 100) / 100,
       basis:                  'observed-records-only',
-      unavailableReason:      risk === null ? coverage.unavailableReason : null,
+      // M1 (#2167): no competing property found is unknown, not the lowest risk.
+      unavailableReason:      risk === null ? (coverage.complete && totalCompetitive === 0
+        ? 'No competing income-restricted property was found in this area, so absorption risk is unknown, not low.' : coverage.unavailableReason) : null,
       totalCompetitiveUnits:  totalCompetitive,
       proposedUnits:          proposedUnits,
       competitivePropertyCount: competitiveSet.length

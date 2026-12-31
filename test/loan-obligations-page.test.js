@@ -38,7 +38,7 @@ async function run() {
       });
       let v=await inspect();
       assert.equal(v.r.mortgage,4000000);
-      assert.equal(v.senior,v.r.baseDSCR.toFixed(2)+'x'); assert.equal(v.all,v.r.allMustPayDSCR.toFixed(2)+'x');
+      assert.equal(v.senior,v.r.baseDSCR.toFixed(3)+'x'); assert.equal(v.all,v.r.allMustPayDSCR.toFixed(3)+'x');
       assert.equal(Number(v.r.allMustPayDSCR.toFixed(3)),fixture.enteredSenior.expected.all);
       assert.deepEqual(v.snapshot.loanObligations,v.r.obligations);
       assert.deepEqual(v.snapshot.debtCoverage,v.r.coverage);

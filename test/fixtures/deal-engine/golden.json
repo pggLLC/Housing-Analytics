@@ -22,19 +22,19 @@
         "dc-r-taxsave": "—",
         "dc-r-noi-stab": "$672,360",
         "dc-r-ads": "$560,300",
-        "dc-r-dscr-base": "1.20x",
+        "dc-r-dscr-base": "1.200x",
         "dc-r-stress-rent10-noi": "$565,224",
-        "dc-r-stress-rent10-dscr": "1.01x",
-        "dc-r-stress-rent10-margin": "-0.19",
+        "dc-r-stress-rent10-dscr": "1.009x",
+        "dc-r-stress-rent10-margin": "-0.191",
         "dc-r-stress-vac5-noi": "$614,760",
-        "dc-r-stress-vac5-dscr": "1.10x",
-        "dc-r-stress-vac5-margin": "-0.10",
+        "dc-r-stress-vac5-dscr": "1.097x",
+        "dc-r-stress-vac5-margin": "-0.103",
         "dc-r-stress-opex10-noi": "$639,960",
-        "dc-r-stress-opex10-dscr": "1.14x",
-        "dc-r-stress-opex10-margin": "-0.06",
+        "dc-r-stress-opex10-dscr": "1.142x",
+        "dc-r-stress-opex10-margin": "-0.058",
         "dc-r-stress-combined-noi": "$569,760",
-        "dc-r-stress-combined-dscr": "1.02x",
-        "dc-r-stress-combined-margin": "-0.18",
+        "dc-r-stress-combined-dscr": "1.017x",
+        "dc-r-stress-combined-margin": "-0.183",
         "dc-su-table": "Item\n              Amount\n              % of TDC\n            \n          \n          \n            \n              SOURCES\n            \n            \n              LIHTC Equity\n              $11,808,000\n              59.0%\n            \n            \n              Supportable First Mortgage\n              $7,728,434\n              38.6%\n            \n            \n              \n                Deferred Developer Fee\n                \n                  Soft source — developer obligation paid from future cash flow, not cash at closing\n                \n              \n              $463,566\n              2.3%\n            \n            \n              \n                Soft-funding stack (0 tranches)\n                Add tranches to model CHFA / Prop 123 / local PHA stack.\n              \n              $0\n              —\n            \n            \n            \n              Gap / Subordinate Debt / Grants NeededℹFunding gapWhat: The development cost still to fund in this screening scenario; a negative gap means modeled sources exceed costs.How: Subtract tax-credit equity, the first mortgage, grants, soft-loan principal and deferred developer fee from total development cost.With your numbers: Unavailable because Select a county to load AMI rent limits.What to do next: Use the remaining gap to size a financing conversation, then verify costs, terms and source availability.Inputs for this result: Scenario entries (no independent source date supplied) · county not selected · CHFA 2090 · effective 2090-01-01Source: Current calculator entries and modeled financing sources, for the selected county; dated rent-limit and allowance records are identified below when available.\n              $0\n              —\n            \n            \n              USES\n            \n            \n              Total Development Cost (TDC)\n              $20,000,000\n              100%",
         "dc-su-equity": "$11,808,000",
         "dc-su-equity-pct": "59.0%",
@@ -64,23 +64,23 @@
         "stressTable": [
           [
             "$565,224",
-            "1.01x",
-            "-0.19"
+            "1.009x",
+            "-0.191"
           ],
           [
             "$614,760",
-            "1.10x",
-            "-0.10"
+            "1.097x",
+            "-0.103"
           ],
           [
             "$639,960",
-            "1.14x",
-            "-0.06"
+            "1.142x",
+            "-0.058"
           ],
           [
             "$569,760",
-            "1.02x",
-            "-0.18"
+            "1.017x",
+            "-0.183"
           ]
         ]
       },
@@ -347,19 +347,19 @@
         "dc-r-taxsave": "—",
         "dc-r-noi-stab": "$672,360",
         "dc-r-ads": "$560,300",
-        "dc-r-dscr-base": "1.20x",
+        "dc-r-dscr-base": "1.200x",
         "dc-r-stress-rent10-noi": "$565,224",
-        "dc-r-stress-rent10-dscr": "1.01x",
-        "dc-r-stress-rent10-margin": "-0.19",
+        "dc-r-stress-rent10-dscr": "1.009x",
+        "dc-r-stress-rent10-margin": "-0.191",
         "dc-r-stress-vac5-noi": "$614,760",
-        "dc-r-stress-vac5-dscr": "1.10x",
-        "dc-r-stress-vac5-margin": "-0.10",
+        "dc-r-stress-vac5-dscr": "1.097x",
+        "dc-r-stress-vac5-margin": "-0.103",
         "dc-r-stress-opex10-noi": "$639,960",
-        "dc-r-stress-opex10-dscr": "1.14x",
-        "dc-r-stress-opex10-margin": "-0.06",
+        "dc-r-stress-opex10-dscr": "1.142x",
+        "dc-r-stress-opex10-margin": "-0.058",
         "dc-r-stress-combined-noi": "$569,760",
-        "dc-r-stress-combined-dscr": "1.02x",
-        "dc-r-stress-combined-margin": "-0.18",
+        "dc-r-stress-combined-dscr": "1.017x",
+        "dc-r-stress-combined-margin": "-0.183",
         "dc-su-table": "Item\n              Amount\n              % of TDC\n            \n          \n          \n            \n              SOURCES\n            \n            \n              LIHTC Equity\n              $11,808,000\n              59.0%\n            \n            \n              Supportable First Mortgage\n              $7,728,434\n              38.6%\n            \n            \n              \n                Deferred Developer Fee\n                \n                  Soft source — developer obligation paid from future cash flow, not cash at closing\n                \n              \n              $0\n              —\n            \n            \n              \n                Soft-funding stack (1 tranches)\n                $1,000,000 loans @ $50,592/yr debt service\n              \n              $1,000,000\n              5.0%\n            \n              ↳ CHFA HTF — 3% · 30y  $1,000,000 ($50,592/yr)  5.0%\n            \n              Gap / Subordinate Debt / Grants NeededℹFunding gapWhat: The development cost still to fund in this screening scenario; a negative gap means modeled sources exceed costs.How: Subtract tax-credit equity, the first mortgage, grants, soft-loan principal and deferred developer fee from total development cost.With your numbers: Unavailable because Select a county to load AMI rent limits.What to do next: Use the remaining gap to size a financing conversation, then verify costs, terms and source availability.Inputs for this result: Scenario entries (no independent source date supplied) · county not selected · CHFA 2090 · effective 2090-01-01Source: Current calculator entries and modeled financing sources, for the selected county; dated rent-limit and allowance records are identified below when available.\n              $-536,434\n              -2.7%\n            \n            \n              USES\n            \n            \n              Total Development Cost (TDC)\n              $20,000,000\n              100%",
         "dc-su-equity": "$11,808,000",
         "dc-su-equity-pct": "59.0%",
@@ -389,23 +389,23 @@
         "stressTable": [
           [
             "$565,224",
-            "1.01x",
-            "-0.19"
+            "1.009x",
+            "-0.191"
           ],
           [
             "$614,760",
-            "1.10x",
-            "-0.10"
+            "1.097x",
+            "-0.103"
           ],
           [
             "$639,960",
-            "1.14x",
-            "-0.06"
+            "1.142x",
+            "-0.058"
           ],
           [
             "$569,760",
-            "1.02x",
-            "-0.18"
+            "1.017x",
+            "-0.183"
           ]
         ]
       },

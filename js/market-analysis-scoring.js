@@ -59,17 +59,32 @@
 
   function scoreCaptureRisk(acs, existingUnits, proposedUnits, chasEligible) {
     acs = acs || {};
-    existingUnits = existingUnits || 0;
     proposedUnits = proposedUnits || 0;
+    // M1 (#2167, release register 31 Dec 2026): an unknown is not low risk. Existing units that were never counted
+    // (no competitive set) are not 0, and with no renter count there is no rate: before, both read as the
+    // best score (existingUnits || 0, and a denominator of 1).
+    var existingKnown = typeof existingUnits === 'number' && isFinite(existingUnits) && existingUnits >= 0;
 
-    var qualRenters;
+    var qualRenters = null;
     var denominatorSource;
     if (chasEligible && chasEligible.value && chasEligible.value > 0) {
       qualRenters = chasEligible.value;
       denominatorSource = chasEligible.source === 'chfa_qualified' ? 'chfa_qualified' : 'chas_lihtc_eligible';
+    } else if (acs.renter_hh > 0) {
+      qualRenters = acs.renter_hh;
+      denominatorSource = 'acs_total_renter_hh';
     } else {
-      qualRenters = acs.renter_hh || 1;
-      denominatorSource = acs.renter_hh ? 'acs_total_renter_hh' : 'fallback_1';
+      denominatorSource = 'unavailable';
+    }
+    var breakdown = chasEligible && chasEligible.tier_breakdown || null;
+    if (qualRenters === null || !existingKnown) {
+      return {
+        score: null, capture: null, qualRenters: qualRenters, denominatorSource: denominatorSource,
+        chasBreakdown: breakdown, unavailable: true,
+        unavailableReason: qualRenters === null
+          ? 'No count of renter households for this market area loaded, so the capture rate is unknown, not low.'
+          : 'The existing income-restricted units in this market area were not counted, so the capture rate is unknown, not low.'
+      };
     }
 
     var capture = (existingUnits + proposedUnits) / qualRenters;
@@ -80,7 +95,7 @@
       capture: capture,
       qualRenters: qualRenters,
       denominatorSource: denominatorSource,
-      chasBreakdown: chasEligible && chasEligible.tier_breakdown || null
+      chasBreakdown: breakdown
     };
   }
 
