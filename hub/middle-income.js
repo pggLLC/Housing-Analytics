@@ -157,7 +157,7 @@
       // paul 31 Dec 2026, "fix the middle-income wording": CHFA's 2027 plan p. 20 (2026 plan p. 21) is about MIHTC homes
       // beside market-rate homes, and CHFA's 2027 overview calls MIHTC standalone. The line before said one project could
       // hold federal tax credit homes and MIHTC homes.
-      '<li><strong>Mixed-income buildings.</strong> MIHTC homes can share a building with market-rate homes. CHFA requires them to be spread evenly through each building and, where it can be done, each floor and every bedroom size, with the same finishes as the market-rate homes.' + src([['draft27', 'p. 20']]) + '</li>' +
+      '<li><strong>Mixed-income buildings.</strong> MIHTC homes can share a building with market-rate homes. CHFA requires them to be spread evenly through each building and, where it can be done, each floor and every bedroom size. They must match the market-rate homes in amenities and floor area, such as covered parking, washers and dryers, balconies and views.' + src([['draft27', 'p. 20']]) + '</li>' +
       '<li><strong>Not with other housing credits.</strong> CHFA calls MIHTC a standalone credit: it cannot be paired with federal or state housing tax credits. CHFA does not say whether a separate building or phase on the same site may use them, so ask CHFA before planning one.' + src(['overview27']) + '</li>' +
       '<li><strong>The lower rent wins.</strong> When a home carries two restrictions, such as a tax credit and a town deed restriction, the lower income and rent limit applies.</li>' +
       '<li><strong>Prop 123 on top.</strong> Prop 123 Equity or a gap loan can sit in the same deal. Its averaging counts the restricted homes it funds.' + src(['equity']) + '</li>' +
