@@ -4,7 +4,8 @@ import { cp, mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promi
 import path from 'node:path';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
-import { contentChangedDate, isArticle, isScriptDrawn, isStampable, parseHistory, stampPage, visibleText } from './lib/page-dates.mjs';
+import { datePages, isArticle, isScriptDrawn, isStampable, parseHistory, stampPage, visibleText } from './lib/page-dates.mjs';
+import { pageHistoryPrefetcher } from './lib/page-history-fetch.mjs';
 import { isSensitive } from './lib/public-sensitive-patterns.mjs';
 import { minifyDistScripts } from './lib/minify-scripts.mjs';
 import { SHORT_ALIASES, SHORT_PAGES, shortPage } from './lib/member-short-pages.mjs';
@@ -353,7 +354,10 @@ function xmlEscape(value) {
 // Reads blobs through one long-lived `git cat-file --batch`, so dating ~540
 // pages costs one process rather than thousands.
 function blobReader() {
-  const proc = spawn('git', ['cat-file', '--batch'], { cwd: ROOT, stdio: ['pipe', 'pipe', 'ignore'] });
+  const proc = spawn('git', ['cat-file', '--batch'], { cwd: ROOT, stdio: ['pipe', 'pipe', 'pipe'] });
+  // Keep the end of git's own error output for the failure message below.
+  let stderrTail = '';
+  proc.stderr.on('data', (chunk) => { stderrTail = (stderrTail + chunk).slice(-2000); });
   let buffer = Buffer.alloc(0);
   const waiting = [];
   proc.stdout.on('data', (chunk) => {
@@ -380,12 +384,14 @@ function blobReader() {
   let failure = null;
   const fail = (why) => {
     if (failure) return;
-    failure = new Error(`git cat-file stopped before reading every page's history (${why}); rerun the build.`);
+    const said = stderrTail.trim().split('\n').filter((line) => !/uses promisor remotes/.test(line)).slice(-3).join(' / ');
+    failure = new Error(`git cat-file stopped before reading every page's history (${why}${said ? `: ${said}` : ''}); rerun the build.`);
     while (waiting.length) waiting.shift()(failure);
   };
   proc.on('error', (error) => fail(error.message));
   proc.stdin.on('error', (error) => fail(error.message));
-  proc.on('exit', (code, signal) => { if (waiting.length) fail(signal ? `signal ${signal}` : `exit code ${code}`); else failure = failure || new Error('git cat-file already closed'); });
+  // 'close' rather than 'exit': it comes after stderr is fully read, so the message has git's words.
+  proc.on('close', (code, signal) => { if (waiting.length) fail(signal ? `signal ${signal}` : `exit code ${code}`); else failure = failure || new Error('git cat-file already closed'); });
   return {
     read(spec) {
       if (failure) return Promise.reject(failure);
@@ -419,20 +425,23 @@ function loadPageDates() {
       ['log', '--format=@%H %cs', '--name-only', '--', '*.html'],
       { cwd: ROOT, maxBuffer: 256 * 1024 * 1024 });
     const history = parseHistory(stdout);
+    // A partial clone (deploy.yml) downloads the old versions in batched rounds before reading
+    // them (scripts/lib/page-history-fetch.mjs); a full clone has them all and fetches nothing.
+    const prefetch = await pageHistoryPrefetcher(ROOT);
     const reader = blobReader();
-    const dates = new Map();
     try {
-      for (const [relPath, commits] of history) {
-        const date = await contentChangedDate(commits, async (sha) => {
-          const body = await reader.read(`${sha}:${relPath}`);
-          return body === null ? null : visibleText(body);
-        });
-        if (date) dates.set(relPath, date);
+      const dates = await datePages(history, async (relPath, sha) => {
+        const body = await reader.read(`${sha}:${relPath}`);
+        return body === null ? null : visibleText(body);
+      }, prefetch);
+      if (prefetch) {
+        const { rounds, requests, blobs } = prefetch.stats;
+        console.log(`Page dates: downloaded ${blobs} old page versions in ${requests} request(s) over ${rounds} round(s).`);
       }
+      return dates;
     } finally {
       reader.close();
     }
-    return dates;
   })();
   return pageDatesPromise;
 }
