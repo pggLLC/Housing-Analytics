@@ -1706,7 +1706,8 @@
         mihtc.notCountedReason = 'Not counted: MIHTC is a standalone credit and cannot be paired with other federal or state housing tax credits (' +
           standalone.citation + '). This deal also has ' + pairedWith.join(' and ') + '. Your MIHTC entries are kept; remove the other credit, or the MIHTC homes, to count it.';
         mihtc.conditional = true;
-        mihtc.limits = [mihtc.notCountedReason].concat(mihtc.limits || []);
+        // The pay-in caveat says the equity "counts in full as a source"; here it counts as none (Codex, #3617).
+        mihtc.limits = [mihtc.notCountedReason].concat((mihtc.limits || []).filter(function (l) { return !/^When the MIHTC equity is paid in/.test(l); }));
       }
     }
     var mihtcCounted = mihtc.entered && mihtc.compatible;

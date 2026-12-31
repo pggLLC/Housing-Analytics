@@ -126,6 +126,7 @@ t('beside federal credit homes, MIHTC is not counted: the gap is the gap without
   assert.match(m.notCountedReason, /^Not counted: MIHTC is a standalone credit/);
   assert.match(m.notCountedReason, /federal housing credit \(40 homes\)/);
   assert.ok(m.limits[0] === m.notCountedReason && m.conditional, 'every export view leads with why');
+  assert.ok(!m.limits.some(function (l) { return /counts in full as a source/.test(l); }), 'no view says the excluded equity counts in full');
   assert.strictEqual(mixed.creditStack.mihtc, 0, 'no MIHTC equity in the sources');
   near(mixed.creditStack.federal, none.creditStack.federal, 'federal equity unchanged');
   near(mixed.gap, none.gap, 'the gap is the gap without MIHTC');
@@ -150,6 +151,7 @@ t('the state credit also blocks MIHTC', () => {
 t('standalone MIHTC still counts, and the gap falls by its equity', () => {
   const r = deal(STANDALONE), none = deal(STANDALONE, { 'dc-mihtc-units': '' });
   assert.strictEqual(r.costBasis.mihtc.compatible, true); assert.strictEqual(r.costBasis.mihtc.notCountedReason, null);
+  assert.ok(r.costBasis.mihtc.limits.some(function (l) { return /counts in full as a source/.test(l); }), 'counted MIHTC keeps its pay-in caveat');
   assert.ok(r.creditStack.mihtc > 0);
   near(none.gapBeforeDeferred - r.gapBeforeDeferred, r.creditStack.mihtc, 'the gap falls by exactly MIHTC equity');
   assert.ok(!require('../js/deal-engine.js').dealChecks(r).items.some((x) => x.id === 'mihtc_standalone'));
