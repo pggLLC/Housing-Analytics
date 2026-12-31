@@ -98,6 +98,10 @@ const money = (n) => '$' + Math.round(n).toLocaleString('en-US');
       if (midName) assert.equal(n.h, midName, 'the two ways in name the page differently');
       midName = n.h;
       assert.equal(p.d.getElementById('dc-mihtc-wrap').open, true);
+      // paul 31 Dec 2026, "fix the middle-income wording": CHFA's 2027 overview calls MIHTC standalone; the section says so and links it.
+      const wrap = p.d.getElementById('dc-mihtc-wrap');
+      assert.match(wrap.textContent, /standalone credit that cannot be paired with federal or state housing tax credits/);
+      assert.ok(wrap.querySelector('a[href*="StateHousingTaxCreditOverviewFlyer"]'), 'the MIHTC section does not link CHFA\'s 2027 overview');
       assert.deepEqual(p.errors, []);
       close(p);
     });

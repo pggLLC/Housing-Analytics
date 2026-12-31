@@ -17,6 +17,7 @@
     law: { t: 'HB24-1316, Middle-Income Housing Tax Credit', u: 'https://leg.colorado.gov/bills/HB24-1316', d: 'signed 30 May 2024' },
     plan26: { t: 'CHFA 2026 MIHTC Allocation Plan (amended)', u: 'https://www.chfainfo.com/getattachment/72c474a6-bbe5-40d2-a889-784447fe09b5/2026-MIHTC-AllocationPlan-Amended.pdf', d: 'adopted 12 Mar 2026' },
     draft27: { t: 'CHFA 2027 MIHTC Allocation Plan', u: 'https://www.chfainfo.com/getContentAsset/c6cee66f-3aee-4757-9da2-be778f946f76/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-MIHTC-AllocationPlan.pdf?language=en-US', d: 'adopted 19 Nov 2026' },
+    overview27: { t: 'CHFA 2027 overview of state housing tax credits', u: 'https://www.chfainfo.com/getattachment/4497af3a-7e4c-4edd-aede-f7db87d51ab7/StateHousingTaxCreditOverviewFlyer-CreditTypes.pdf', d: 'read 31 Dec 2026' },
     award26: { t: 'CHFA 2026 MIHTC Award Report', u: 'https://www.chfainfo.com/getattachment/743ba3e4-5c64-4b1a-84d5-85d209bd1990/2026-MIHTC-Award-Report.pdf', d: 'as of 24 Jul 2026' },
     mihtc: { t: 'CHFA MIHTC page', u: 'https://www.chfainfo.com/rental-housing/housing-credit/middle-income-housing-tax-credit-mihtc', d: 'read 3 Nov 2026' },
     chfaLimits: { t: 'CHFA 2026 income and rent limits', u: 'https://www.chfainfo.com/getattachment/620a2abf-e2d3-44a6-868b-4318906acc3e/2026-Rent-and-income-limits.pdf', d: 'effective 1 May 2026' },
@@ -153,7 +154,11 @@
   function stackSection() {
     return sec('mi-stack', 'Putting them together',
       '<ul class="mi-list">' +
-      '<li><strong>Mixed-income buildings.</strong> A project can hold federal tax credit homes and MIHTC homes. The MIHTC homes must be spread evenly through each building. Each home answers to its own program’s rules.' + src([['plan26', 'p. 21']]) + '</li>' +
+      // paul 31 Dec 2026, "fix the middle-income wording": CHFA's 2027 plan p. 20 (2026 plan p. 21) is about MIHTC homes
+      // beside market-rate homes, and CHFA's 2027 overview calls MIHTC standalone. The line before said one project could
+      // hold federal tax credit homes and MIHTC homes.
+      '<li><strong>Mixed-income buildings.</strong> MIHTC homes can share a building with market-rate homes. CHFA requires them to be spread evenly through each building and, where it can be done, each floor and every bedroom size. They must match the market-rate homes in amenities and floor area, such as covered parking, washers and dryers, balconies and views.' + src([['draft27', 'p. 20']]) + '</li>' +
+      '<li><strong>Not with other housing credits.</strong> CHFA calls MIHTC a standalone credit: it cannot be paired with federal or state housing tax credits. CHFA does not say whether a separate building or phase on the same site may use them, so ask CHFA before planning one.' + src(['overview27']) + '</li>' +
       '<li><strong>The lower rent wins.</strong> When a home carries two restrictions, such as a tax credit and a town deed restriction, the lower income and rent limit applies.</li>' +
       '<li><strong>Prop 123 on top.</strong> Prop 123 Equity or a gap loan can sit in the same deal. Its averaging counts the restricted homes it funds.' + src(['equity']) + '</li>' +
       '</ul>');
