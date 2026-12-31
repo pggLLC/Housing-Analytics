@@ -733,8 +733,10 @@
   var TEN_PART_LABELS = [['growth', 'For growth'], ['shortToday', 'To ease crowding and low vacancy today (DOLA\u2019s method)'],
     ['wearOut', 'To replace homes that wear out'], ['rentLimits', 'Tax credit rentals whose rent limits may end']];
   function _tenShown(geoid) {
-    var all = typeof window !== 'undefined' ? window.LabHnaTen : null, x = all && geoid ? all[String(geoid)] : null;
-    return x && typeof x.total === 'number' ? x : null;
+    // The place page builds its downloads in a hidden same-site frame, so the card's count sits on the parent page.
+    var pick = function (w) { try { var a = w && w.LabHnaTen, x = a && geoid ? a[String(geoid)] : null; return x && typeof x.total === 'number' ? x : null; } catch (e) { return null; } };
+    if (typeof window === 'undefined') return null;
+    return pick(window) || (window.parent && window.parent !== window ? pick(window.parent) : null);
   }
   function _tenRounding(x) {
     return x.rounded ? 'Rounded as on the page, to ' + (x.rounded === 5 ? 'fives (a town under 200 homes)' : 'tens') + ', with the parts adding to the total.' : 'As on the page.';

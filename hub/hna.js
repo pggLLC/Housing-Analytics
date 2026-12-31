@@ -238,7 +238,7 @@
     if (!c || !c.digest) return;
     var kind = b.getAttribute('data-hna-dl'), name = 'coho-hna-' + g + '-' + kind, body, type;
     if (kind === 'json') {
-      body = JSON.stringify({ geoid: g, pinnedCommit: global.LAB_PIN || null, digest: c.digest, summary: c.summary, unavailableReasons: missingReasons(c.digest), hudAffordableAvailable: hudFor(g), shownShortfall: shownShortfall(c.digest, g) }, null, 1); type = 'application/json'; name += '.json';
+      body = JSON.stringify({ geoid: g, pinnedCommit: global.LAB_PIN || null, tenYearCount: (global.LabHnaTen && global.LabHnaTen[g]) || null, digest: c.digest, summary: c.summary, unavailableReasons: missingReasons(c.digest), hudAffordableAvailable: hudFor(g), shownShortfall: shownShortfall(c.digest, g) }, null, 1); type = 'application/json'; name += '.json';
     } else {
       body = '﻿' + csvOf(c.digest, g); type = 'text/csv'; name += '.csv';
       if (global.LabTpl) body = global.LabTpl.brandCsv(body);
@@ -330,6 +330,20 @@
       [['hud_homes_short_lte' + k, x.homes_short, 'Raw: HUD\u2019s count at this band alone. The page shows hud_homes_short_shown_never_falls_lte' + k + '.'], ['hud_homes_short_shown_never_falls_lte' + k, shown, SHOWN_DEFINITION.hud], ['hud_renter_households_lte' + k, x.renter_households, ''], ['hud_affordable_available_homes_lte' + k, x.affordable_available_homes, '']].forEach(function (r) {
         rows.push([geoid, r[0], r[1] == null ? '' : r[1], 'HUD CHAS, affordable and available (calculated by COHO from HUD counts)', 'hud-chas-affordable-available', h.vintage, String(geoid).length === 5 ? 'county' : 'place', r[1] == null ? 'not published' : '', r[1] == null ? 'HUD publishes no count for this place.' : '', r[2]]);
       });
+    });
+    // COHO's 10-year count exactly as the place card shows it (paul 31 Dec 2026, "build the export fixes").
+    var ten = global.LabHnaTen && global.LabHnaTen[String(geoid)], tw = ten ? ten.from + ' to ' + ten.to : '2026 to 2036';
+    var tenSrc = 'COHO 10-year count: State Demography Office forecast, 2025; Census ACS 2020\u20132024; COHO estimate', tenRound = ten && ten.rounded ? 'Rounded as on the page, to ' + (ten.rounded === 5 ? 'fives (a town under 200 homes)' : 'tens') + ', with the parts adding to the total.' : 'As on the page.';
+    if (!ten) rows.push([geoid, 'ten_year_need_total', '', tenSrc, 'coho-ten-year', tw, String(geoid).length === 5 ? 'county' : 'place', 'not published', 'The page had not drawn its 10-year count when the file was made. Open the Overview and download again.', 'Homes needed, ' + tw]);
+    else [['ten_year_need_total', ten.total, 'Homes needed, ' + tw + ': the four parts below. ' + tenRound],
+      ['ten_year_need_growth', ten.parts.growth, 'For growth' + (ten.decline ? ' (none: the forecast has fewer households in ' + ten.to + ' than today)' : '')],
+      ['ten_year_need_short_today', ten.parts.shortToday, 'To ease crowding and low vacancy today (DOLA\u2019s method)'],
+      ['ten_year_need_wear_out', ten.parts.wearOut, 'To replace homes that wear out'],
+      ['ten_year_need_rent_limits', ten.parts.rentLimits, 'Tax credit rentals whose rent limits may end'],
+      ['ten_year_need_rentals', ten.renter, 'Of the total: rentals'],
+      ['ten_year_need_owner_homes', ten.owner, 'Of the total: owner homes']].forEach(function (r) {
+      if (r[1] == null) return;
+      rows.push([geoid, r[0], r[1], tenSrc, 'coho-ten-year', tw, String(geoid).length === 5 ? 'county' : 'place', '', '', r[2]]);
     });
     return rows.map(function (r) { return r.map(q).join(','); }).join('\n') + '\n';
   }
