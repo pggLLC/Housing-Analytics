@@ -599,7 +599,7 @@
     function add(key, v, style, reason, none) {
       var ok = !reason && typeof v === 'number' && isFinite(v);
       reason = ok ? '' : (reason || none || 'Not computed for this deal.');
-      rows.push(['lender.' + key, ok ? v : '', ok ? (style === 'ratio' ? v.toFixed(2) + 'x' : style === 'month' ? 'Month ' + v : style === 'year' ? 'Year ' + v : money(v)) : 'Unavailable — ' + reason, reason]);
+      rows.push(['lender.' + key, ok ? v : '', ok ? (style === 'ratio' ? v.toFixed(3) + 'x' : style === 'month' ? 'Month ' + v : style === 'year' ? 'Year ' + v : money(v)) : 'Unavailable — ' + reason, reason]);
     }
     if (!ls || !ls.schedules) { add('schedules', null, null, ls && ls.unavailableReason); return rows; }
     var s = ls.schedules, d = s.draw || {}, cv = s.conversion || {}, b = s.budget || {}, st = s.stress || {}, rs = s.reserves || {}, ex = s.exit || {};

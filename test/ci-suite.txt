@@ -391,6 +391,7 @@ test:chart-axes-legend-shapes
 [part-7]
 test:deal-math-truth
 test:deal-mihtc
+test:deal-release-quick-wins
 test:deal-slider-extremes
 test:coho-reminders
 test:entitled-land-findings

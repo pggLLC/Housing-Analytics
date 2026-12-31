@@ -121,7 +121,7 @@ async function run() {
     ok(m.pdf, 'the report was made');
     // The PDF's lender tables agree with the engine's records, row for row (not pinned to heading words).
     for (const c of r.schedules.conversion.cases) ok(pdf.includes(norm(c.label)) && pdf.includes(money(c.permanent)), 'PDF: conversion case "' + c.label + '" with its permanent loan ' + money(c.permanent));
-    for (const c of r.schedules.stress.cases) ok(pdf.includes(norm(c.label)) && pdf.includes(c.lowestDscr.toFixed(2) + 'x'), 'PDF: 15-year stress case "' + c.label + '" with its lowest coverage');
+    for (const c of r.schedules.stress.cases) ok(pdf.includes(norm(c.label)) && pdf.includes(c.lowestDscr.toFixed(3) + 'x'), 'PDF: 15-year stress case "' + c.label + '" with its lowest coverage');
     for (const c of r.schedules.exit.capRange) ok(c.value == null || pdf.includes(money(c.value)), 'PDF: value at the ' + (c.cap * 100).toFixed(2) + '% cap');
     for (const key of ['stressRent10Noi', 'stressRent10Dscr', 'stressCombinedDscr', 'developerFeeAtClosing', 'sponsorReturn', 'returnOnDeferredFee']) {
       ok(pdf.includes(norm(out[key].display)), 'PDF: ' + key + ' ' + out[key].display);

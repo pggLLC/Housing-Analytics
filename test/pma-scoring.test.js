@@ -34,10 +34,11 @@ function assertClose(actual, expected, tolerance, message) {
 }
 
 test('PROV-1 does not modify PMA scoring constants/helper', () => {
-  // Re-pinned for #3577 (rental help option); a scoring change must update this pin on purpose.
+  // Re-pinned for the M1 release fix (31 Dec 2026: unknown existing units or renter count is unavailable, not
+  // the best score); a scoring change must update this pin on purpose.
   const scoringPath = path.resolve(__dirname, '..', 'js', 'market-analysis-scoring.js');
   const hash = crypto.createHash('sha256').update(fs.readFileSync(scoringPath)).digest('hex');
-  assert(hash === '61cb84373ec30eeb0e3a4aba3e78736520d0d042214d7bb1bcd820d5fa01e86e',
+  assert(hash === '26bd9fa40f01415944abc5edeb3e0080fef48d05b8db8a53500b44c2b679edc2',
     'js/market-analysis-scoring.js remains byte-identical for provenance-only work');
 });
 
@@ -305,11 +306,25 @@ test('buffer-scaled CHAS denominator lowers or preserves capture score versus ol
     `smaller denominator lowers or preserves capture score (${fixed.score} <= ${old.score})`);
 });
 
-test('scoreCaptureRisk falls back to denominator 1 when ACS renter households are missing', () => {
+test('M1: with no renter count there is no capture rate; it is unavailable, never a denominator of 1', () => {
   const result = Scoring.scoreCaptureRisk({}, 0, 0, null);
-  assert(result.denominatorSource === 'fallback_1', 'fallback denominator source is reported');
-  assert(result.qualRenters === 1, 'fallback denominator is 1');
-  assert(result.score === 100, 'zero units over fallback denominator gives max headroom');
+  assert(result.score === null && result.capture === null, 'no score and no capture without a denominator');
+  assert(result.unavailable === true && /unknown, not low/.test(result.unavailableReason), 'says why');
+  assert(result.qualRenters === null && result.denominatorSource === 'unavailable', 'no placeholder denominator');
+  // Sabotage the other way: the same call with a renter count scores.
+  const counted = Scoring.scoreCaptureRisk({ renter_hh: 1000 }, 0, 0, null);
+  assert(counted.score === 100 && counted.capture === 0, 'a known count with no units still scores 100');
+});
+
+test('M1: existing units that were never counted are unknown, not 0 (empty competitive set)', () => {
+  [undefined, null, NaN, 'n/a', -5].forEach((ex) => {
+    const r = Scoring.scoreCaptureRisk({ renter_hh: 8000 }, ex, 40, null);
+    assert(r.score === null && r.unavailable === true, String(ex) + ' existing units gave a score of ' + r.score);
+    assert(/not counted/.test(r.unavailableReason), 'says the existing units were not counted');
+  });
+  // A counted zero is a finding: it still scores, at (0 + 40) / 8,000.
+  const zero = Scoring.scoreCaptureRisk({ renter_hh: 8000 }, 0, 40, null);
+  assert(zero.score !== null && Math.abs(zero.capture - 0.005) < 1e-12, 'a counted 0 still scores');
 });
 
 test('scoreRentPressure requires county AMI instead of statewide fallback', () => {

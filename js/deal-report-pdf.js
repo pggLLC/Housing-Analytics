@@ -245,7 +245,9 @@
   }
   function count(v) { return num(v) ? Math.round(v).toLocaleString('en-US') : 'not available'; }
   function pct(v, d) { return num(v) ? (v * 100).toFixed(d == null ? 1 : d).replace(/\.0+$/, '') + '%' : 'not available'; }
-  function times(v) { return num(v) ? v.toFixed(2) + 'x' : 'not available'; }
+  // X1 (#2169): measured coverage to three decimals; a required coverage typed by the user keeps its own two.
+  function times(v) { return num(v) ? v.toFixed(3) + 'x' : 'not available'; }
+  function times2(v) { return num(v) ? v.toFixed(2) + 'x' : 'not available'; }
   // The text the page shows for an output (its own rounding), else "not available" with the page's reason.
   function shown(outputs, key) {
     var o = outputs && outputs[key];
@@ -515,7 +517,7 @@
       ['Credit pricing', num(r.equityPrice) ? '$' + r.equityPrice.toFixed(2) + ' per credit' : 'not available'],
       ['Mortgage rate', num(r.interestRate) ? r.interestRate.toFixed(2) + '%' : 'not available'],
       ['Mortgage term', num(r.term) ? r.term + ' years' : 'not available'],
-      ['Debt coverage the lender requires', num(r.dcr) ? times(r.dcr) : 'not available'],
+      ['Debt coverage the lender requires', num(r.dcr) ? times2(r.dcr) : 'not available'],
       ['Developer fee', num(r.devfeePct) ? pct(r.devfeePct) + ' of cost (' + shown(o, 'developerFee') + ')' : shown(o, 'developerFee')],
       ['Vacancy', pct(r.vacancyRate)],
       ['Rent growth a year', r.exit ? pct(r.exit.rentGrowth) : 'not available'],

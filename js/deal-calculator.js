@@ -5171,8 +5171,9 @@
       if (typeof value !== 'number' || !isFinite(value)) {
         value = null; reason = reason || 'The deal calculation is unavailable.';
       }
-      var display = value == null ? 'Unavailable — ' + reason : style === 'ratio' ? value.toFixed(2) + 'x'
-        : style === 'margin' ? (value >= 0 ? '+' : '') + value.toFixed(2)
+      // X1 (#2169): coverage shows three decimals; the value itself is kept unrounded.
+      var display = value == null ? 'Unavailable — ' + reason : style === 'ratio' ? value.toFixed(3) + 'x'
+        : style === 'margin' ? (value >= 0 ? '+' : '') + value.toFixed(3)
         : style === 'percent4' ? (value * 100).toFixed(4) + '%'
         : style === 'percent1' ? (value * 100).toFixed(1) + '%' : '$' + Math.round(value).toLocaleString('en-US');
       if (value != null && key === 'stabilizedNoi' && !result.dscrAutoMode && value > 0) display += ' (manual)';
@@ -5642,7 +5643,7 @@
       + line('debt_service', 'Total debt service', col('debtService'))
       + line('bridge', 'Bridge loan debt service', col('bridge'))
       + line('cf_available', 'Cash flow available', col('cashFlowAvailable'), { strong: true })
-      + line('dcr', 'Debt coverage ratio', col('dcr', function (v) { return v === null || v === undefined ? '—' : v.toFixed(2); }))
+      + line('dcr', 'Debt coverage ratio', col('dcr', function (v) { return v === null || v === undefined ? '—' : v.toFixed(3); }))
       // Must-pay debt service NOI could not cover is added to the loan
       // balance, not paid from cash, so it comes back here.
       + (f.rows.some(function (x) { return x.mustPayUnpaid > 0; }) ? line('unpaid_ds', 'Debt service left unpaid (added to the loan balance)', col('mustPayUnpaid')) : '')
@@ -5764,7 +5765,7 @@
     if (tgEl) {
       var tgText = !tg || !tg.entered ? '' : tg.reason ? tg.reason
         : tg.below ? 'The target is ' + fmt(tg.difference) + ' a unit a year below the expenses used (' + fmt(tg.used) + '). The calculator keeps the expenses'
-          + (tg.coverageAtTarget != null ? ': year-1 coverage is ' + tg.coverageUsed.toFixed(2) + 'x on them, and would read ' + tg.coverageAtTarget.toFixed(2) + 'x at the target.' : '.')
+          + (tg.coverageAtTarget != null ? ': year-1 coverage is ' + tg.coverageUsed.toFixed(3) + 'x on them, and would read ' + tg.coverageAtTarget.toFixed(3) + 'x at the target.' : '.')
         : 'The target is at or above the expenses used (' + fmt(tg.used) + ' a unit a year).';
       tgEl.textContent = tgText;
       tgEl.style.color = tg && tg.below ? 'var(--warn,#b45309)' : '';
@@ -5981,7 +5982,7 @@
     row('Lowest coverage, years 1-' + (uw.minimum.status.rule ? uw.minimum.status.rule.forecast_years : 15),
       uw.minimum.lowest == null ? uw.minimum.reason : uw.minimum.lowest.toFixed(2) + 'x · ' + (uw.minimum.passes ? 'meets' : 'below') + ' the 1.15x minimum',
       uw.minimum.status.citation || null);
-    row('Coverage in year 1', uw.high.firstYear == null ? uw.high.reason : uw.high.firstYear.toFixed(2) + 'x' + (uw.high.exceeds ? ' · above 1.30x and rising, CHFA may award less credit' : (uw.high.reason ? ' · ' + uw.high.reason : '')),
+    row('Coverage in year 1', uw.high.firstYear == null ? uw.high.reason : uw.high.firstYear.toFixed(3) + 'x' + (uw.high.exceeds ? ' · above 1.30x and rising, CHFA may award less credit' : (uw.high.reason ? ' · ' + uw.high.reason : '')),
       uw.high.status.citation || null);
 
     heading('Budget checks');
@@ -6274,16 +6275,23 @@
       } else if (autoBalance) {
         var repayCap = result.deferredRepayCap;
         var repayNote = repayCap && repayCap.on && repayCap.reason ? ' 15-year limit: ' + repayCap.reason : '';
+        // W1 (#2165, release register 31 Dec 2026): a deferred fee that cash flow does not repay within CHFA's
+        // 15-year review is not money that closes the gap, so the note never calls such a deal balanced.
+        var dfrNote = result.costBasis && result.costBasis.deferredFee;
+        var notRepaid = !!(dfrNote && dfrNote.passes === false && dfrNote.owed > 0.5);
+        var unpaidNote = notRepaid ? ' Cash flow leaves ' + fmt(dfrNote.owed) + ' of the deferred fee unpaid after year ' + dfrNote.years +
+          ', so it is not repaid within CHFA\'s 15-year review (' + (dfrNote.citation || 'QAP 2.B') + ').' : '';
         if (deferredDevFee >= deferredCap - 1 && gapBeforeDeferred > deferredCap) {
           autoNote.textContent = (repayCap && repayCap.binds
             ? 'Hit cap: deferring max ' + fmt(deferredCap) + ', what cash flow repays in years 1 to ' + repayCap.years +
               ' (the ' + (deferredPctSlider * 100).toFixed(0) + '% slider allows ' + fmt(repayCap.bySlider) + '; QAP 2.B).'
             : 'Hit cap: deferring max ' + fmt(deferredCap) + ' (' + (deferredPctSlider * 100).toFixed(0) + '% of dev fee).') +
-            ' Remaining ' + fmt(gap) + ' still needs subordinate debt or additional grants.' + repayNote;
+            (gap > 0.5 ? ' Remaining ' + fmt(gap) + ' still needs subordinate debt or additional grants.' : '') + unpaidNote + repayNote;
           autoNote.hidden = false;
         } else if (deferredDevFee > 1) {
-          autoNote.textContent = 'Auto-balanced to ' + fmt(deferredDevFee) +
-            ' — exactly fills the gap (cap was ' + fmt(deferredCap) + ').' + repayNote;
+          autoNote.textContent = (notRepaid
+            ? 'Deferring ' + fmt(deferredDevFee) + ' fills the gap on paper (cap was ' + fmt(deferredCap) + '), but the deal is not closed.' + unpaidNote
+            : 'Auto-balanced to ' + fmt(deferredDevFee) + ' — exactly fills the gap (cap was ' + fmt(deferredCap) + ').') + repayNote;
           autoNote.hidden = false;
         } else {
           autoNote.textContent = 'Deal is balanced without deferring fee — no auto-deferral needed.' + repayNote;
@@ -6406,7 +6414,7 @@
       var el = document.getElementById(id);
       if (!el) return;
       if (v == null || !isFinite(v)) { el.textContent = '—'; el.style.color = 'var(--muted)'; return; }
-      el.textContent = v.toFixed(2) + 'x';
+      el.textContent = v.toFixed(3) + 'x';
       el.style.color = _dscrColor(v);
     }
     function _setMargin(id, delta) {
@@ -6414,7 +6422,7 @@
       if (!el) return;
       if (delta == null || !isFinite(delta)) { el.textContent = '—'; return; }
       var sign = delta >= 0 ? '+' : '';
-      el.textContent = sign + delta.toFixed(2);
+      el.textContent = sign + delta.toFixed(3);
       el.style.color = delta >= 0 ? 'var(--good, #047857)' : 'var(--warn, #d97706)';
     }
 
@@ -8684,7 +8692,7 @@
               : cutView.deepUnits + ' units at 30–50% AMI bring ' + _fmtMoney(cutView.deepRents) + ' a year. '
                 + (cutView.pct > 0 ? 'A ' + cutView.pct.toFixed(0) + '% cut lowers NOI by ' + _fmtMoney(cutView.noiLoss)
                   + ' to ' + _fmtMoney(cutView.noi)
-                  + (typeof cutView.coverage === 'number' ? '; first-mortgage coverage ' + cutView.baseCoverage.toFixed(2) + 'x → ' + cutView.coverage.toFixed(2) + 'x.' : '.')
+                  + (typeof cutView.coverage === 'number' ? '; first-mortgage coverage ' + cutView.baseCoverage.toFixed(3) + 'x → ' + cutView.coverage.toFixed(3) + 'x.' : '.')
                   : 'Move the slider to cut them.');
           }
         }
@@ -8693,7 +8701,7 @@
           if (cutView && typeof cutView.coverage === 'number') {
             delete floorEl.dataset.unavailableReason;
             var after = cutView.pct > 0 ? ' after the rent cut' : '';
-            floorEl.textContent = 'Coverage ' + cutView.coverage.toFixed(2) + 'x' + after + ' '
+            floorEl.textContent = 'Coverage ' + cutView.coverage.toFixed(3) + 'x' + after + ' '
               + (cutView.meetsFloor ? 'meets' : 'falls short of') + ' a ' + cutView.floor.toFixed(2) + 'x floor. '
               + 'At that floor NOI carries ' + _fmtMoney(cutView.supportedDebtService) + ' a year of first-mortgage payments'
               + (typeof cutView.supportedLoan === 'number' && typeof cutView.loanRoom === 'number'
@@ -8705,7 +8713,7 @@
             var base = result && result.baseDSCR;
             if (typeof base === 'number' && isFinite(base)) {
               delete floorEl.dataset.unavailableReason;
-              floorEl.textContent = 'Base coverage ' + base.toFixed(2) + 'x '
+              floorEl.textContent = 'Base coverage ' + base.toFixed(3) + 'x '
                 + (base >= floor ? 'meets' : 'falls short of') + ' a ' + floor.toFixed(2) + 'x floor (loan not resized).';
             } else {
               var dscrReason = (result && result.unavailable && result.unavailable.baseDSCR) || 'Enter NOI and mortgage terms to see coverage.';
@@ -9098,8 +9106,8 @@
         validate: function () {
           var d = parseFloat((document.getElementById('dc-dcr') || {}).value);
           if (!isFinite(d) || d === 0) return null;
-          if (d < 1.10) return { level: 'bad', text: '⚠ DSCR ' + d.toFixed(2) + ' is below CHFA minimum (1.15). Lender will not size at this coverage.' };
-          if (d > 1.40) return { level: 'warn', text: '⚠ DSCR ' + d.toFixed(2) + ' over-constrains mortgage. Most LIHTC sizes at 1.15-1.25.' };
+          if (d < 1.10) return { level: 'bad', text: '⚠ DSCR ' + d.toFixed(3) + ' is below CHFA minimum (1.15). Lender will not size at this coverage.' };
+          if (d > 1.40) return { level: 'warn', text: '⚠ DSCR ' + d.toFixed(3) + ' over-constrains mortgage. Most LIHTC sizes at 1.15-1.25.' };
           return null;
         }
       },

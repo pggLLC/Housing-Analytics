@@ -140,6 +140,7 @@
     "test:deal-cost-basis": "node test/deal-cost-basis.test.js",
     "test:deal-start-cost": "node test/deal-start-cost.test.js",
     "test:deal-mihtc": "node test/deal-mihtc.test.js && node test/deal-calc-mihtc-page.test.js",
+    "test:deal-release-quick-wins": "node test/deal-reserves-never-source.test.js && node test/deal-calc-release-quick-wins-page.test.js",
     "test:deal-review-checks": "node test/deal-review-checks.test.js",
     "test:deal-operating-budget": "node test/deal-operating-budget.test.js",
     "test:deal-lender-schedules": "node test/deal-lender-schedules.test.js",
