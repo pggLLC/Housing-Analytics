@@ -292,9 +292,9 @@ async function exportAll(c) {
       }
     });
 
-    await test(`${label}: the Census homes short in the PDF, CSV and workbook follow the page's never-falls rule`, async () => {
+    await test(`${label}: the HUD CHAS price-only homes short in the PDF, CSV and workbook follow the page's never-falls rule`, async () => {
       const r = await exportAll(c);
-      const pairs = ['30', '50', '60', '80'].map((t) => ['Homes short, ≤' + t + '% AMI (Census): ' + CENSUS_SHORT_NOTE, shownShort(c.geoid, t)]);
+      const pairs = ['30', '50', '60', '80'].map((t) => ['Homes short, ≤' + t + '% AMI (HUD CHAS, price only): ' + CENSUS_SHORT_NOTE.replace('Census;', 'HUD CHAS;'), shownShort(c.geoid, t)]);
       for (let i = 1; i < pairs.length; i++) {
         if (pairs[i][1] != null && pairs[i - 1][1] != null) assert(pairs[i][1] >= pairs[i - 1][1], 'the expected values fall: ' + JSON.stringify(pairs));
       }
@@ -314,11 +314,11 @@ async function exportAll(c) {
       }
     });
 
-    await test(`${label}: the raw Census difference stays in the workbook and CSV, labelled raw, and a 0 stays 0; the PDF leaves it out`, async () => {
+    await test(`${label}: the nonnegative band-alone shortfall stays in the workbook and CSV, labelled raw, and a 0 stays 0; the PDF leaves it out`, async () => {
       const r = await exportAll(c);
       const m = rankOf(c.geoid).metrics;
-      const pairs = ['30', '50', '60', '80'].map((t) => ['Census difference, ≤' + t + '% AMI: ' + CENSUS_RAW_NOTE, m['ami_gap_' + t + 'pct']]);
-      assert(!r.pdf.some((x) => typeof x === 'string' && x.startsWith('Census difference, ')), 'the PDF prints a raw Census difference as a row');
+      const pairs = ['30', '50', '60', '80'].map((t) => ['HUD CHAS shortfall at this band alone, ≤' + t + '% AMI: ' + CENSUS_RAW_NOTE.replace('raw Census difference', 'raw HUD CHAS nonnegative shortfall'), m['ami_gap_' + t + 'pct']]);
+      assert(!r.pdf.some((x) => typeof x === 'string' && x.startsWith('HUD CHAS shortfall at this band alone, ')), 'the PDF prints a raw Census difference as a row');
       for (const [lab, want] of pairs) {
         const row = summaryRow(lab);
         assert(row, `the workbook has no "${lab}" row`);
@@ -507,14 +507,15 @@ async function exportAll(c) {
     const r = await exportAll(CASES[1]);
     const code = r.data.amiGap.source;
     assert.strictEqual(code, rankOf('0828745').metrics._ami_gap_source, 'the JSON no longer carries the ranking index\'s code');
-    const words = r.data.amiGap.sourceLabel;
+    const words = r.data.amiGap.priceOnly.description;
     // The words are the exporter's one definition of this code, and are words, not the code.
-    assert.strictEqual(words, window.__HNA_exportWords.amiGapSource[code], 'no definition, or a second one, for ' + code);
+    assert.strictEqual(r.data.amiGap.priceOnly.id, 'hud-chas-price-only');
+    assert.notStrictEqual(words, window.__HNA_exportWords.amiGapSource[code], 'the legacy geography code must not override the current dataset');
     assert(words && words !== code && /\s/.test(words), 'the reader gets the code, not words: ' + words);
     const head = summaryRow('AMI gap & affordability');
     // With HUD's rows in the section, the line names HUD CHAS for them and the Census words for the rest (Codex rehearsal, 4 Dec 2026).
     const hudVintage = r.data.amiGap.hudVintage;
-    assert.strictEqual(head.n, 'Source: HUD rows: HUD CHAS' + (hudVintage ? ' ' + hudVintage : '') + ', affordable and available. Census rows: ' + words, 'workbook: ' + head.n);
+    assert.strictEqual(head.n, 'Source: Affordable-and-available rows: HUD CHAS' + (hudVintage ? ' ' + hudVintage : '') + '. Price-only rows: ' + words, 'workbook: ' + head.n);
     const codeRe = new RegExp('\\b' + code + '\\b');
     assert(!sheets.Summary.rows.some((x) => [x.k, x.v, x.n].some((c) => codeRe.test(String(c)))), 'the workbook Summary still shows the code');
     assert(!r.pdf.some((s) => codeRe.test(String(s))), 'the PDF still shows the code');
@@ -770,8 +771,8 @@ async function exportAll(c) {
       else if (rangeTxt) assert(sure && sure[1].startsWith('Likely ' + rangeTxt.slice(9, -1).replace('-', '\u2013')), `HUD ${t}%: CSV lacks the likely range: ${sure && sure[1]}`);
     }
     const first = r.csvRows.findIndex((x) => typeof x[0] === 'string' && x[0].startsWith('Homes short, ≤30% AMI (HUD CHAS'));
-    const census = r.csvRows.findIndex((x) => typeof x[0] === 'string' && x[0].startsWith('Homes short, ≤30% AMI (Census)'));
-    assert(first !== -1 && census !== -1 && first < census, 'HUD rows come before the Census rows');
+    const census = r.csvRows.findIndex((x) => typeof x[0] === 'string' && x[0].startsWith('Homes short, ≤30% AMI (HUD CHAS, price only)'));
+    assert(first !== -1 && census !== -1 && first < census, 'Affordable-and-available rows come before price-only rows');
     const pdfText = r.pdf.join(' ');
     assert(!/METHODOLOGY-GAPS/.test(pdfText), 'the PDF still names an internal docs file');
   });
@@ -872,12 +873,25 @@ async function exportAll(c) {
     }
   });
 
-  await test('the CHAS disclosure agrees with how the place figures were made: shared out from tracts is an estimate, a county is measured (round-three review)', async () => {
+  await test('price-only source follows record-level dataset metadata, never an inherited geography code', async () => {
+    const basis = window.__HNA_priceOnlyBasis;
+    const chas = basis({ rec: { demand_source: 'chas_renter_by_hamfi' }, meta: { chas_vintage: '2019-2023' } }, 'place_acs_direct');
+    assert.equal(chas.id, 'hud-chas-price-only'); assert.equal(chas.vintage, '2019-2023'); assert.equal(chas.label, 'HUD CHAS');
+    const acs = basis({ rec: { demand_source: 'acs_renter' }, meta: { acs_year: 2024 } }, 'place_acs_direct');
+    assert.equal(acs.id, 'census-acs-price-only'); assert.equal(acs.label, 'Census ACS');
+    assert.equal(basis(null, 'place_acs_direct').id, 'unverified-price-only');
+    const rows = window.__HNA_amiGapRows({ amiGap: { priceOnly: chas, source: 'place_acs_direct', neverFalls: true,
+      gap30pctUnits: 0, gap50pctUnits: null, gap60pctUnits: 10, gap80pctUnits: 10, raw: { 30: 0, 50: null, 60: 10, 80: 2 } } });
+    const zero = rows.find(r => r.key === 'gap30pctUnits'), absent = rows.find(r => r.key === 'gap50pctUnits');
+    assert.equal(zero.value, 0); assert.equal(absent.value, null);
+    assert.match(zero.label, /HUD CHAS, price only/); assert.ok(!/Census/.test(zero.label));
+  });
+
+  await test('the CHAS disclosure reads the selected record: direct HUD place and county figures are measured', async () => {
     // What it must agree with: data/hna/place-chas.json records, per place, how its CHAS figures were built.
     const placeChas = readJson('data/hna/place-chas.json');
     const rec = placeChas.places['0828745'];
-    assert(rec && /apportion/i.test(rec.source + ' ' + placeChas.meta.method),
-      'fixture changed: Fruita\'s place CHAS is no longer recorded as apportioned from tracts (' + JSON.stringify(rec && rec.source) + ')');
+    assert(rec && rec.source === 'hud-place-file', 'the direct-place control must identify its own source, not the file-wide fallback method');
     const disclosures = async (geoid) => {
       const r = await exportAll(CASES.find((c) => c.geoid === geoid));
       const csv = r.csvRows.filter((x) => x[0] === 'CHAS Data Source').map((x) => x[1]);
@@ -888,8 +902,8 @@ async function exportAll(c) {
       return csv.concat(pdf);
     };
     for (const text of await disclosures('0828745')) {
-      assert(!/\bmeasured\b/i.test(text), 'apportioned place CHAS is called measured: ' + text);
-      assert(/\bestimate/i.test(text), 'apportioned place CHAS is not disclosed as an estimate: ' + text);
+      assert(/\bmeasured\b/i.test(text), 'direct HUD place CHAS is not called measured: ' + text);
+      assert(!/tract|apportion|estimate/i.test(text), 'direct-place source is called a tract estimate: ' + text);
     }
     // A county's CHAS is HUD's own published record, so the same wording there would be the opposite error.
     for (const text of await disclosures('08077')) {
@@ -1063,7 +1077,7 @@ async function exportAll(c) {
       assert(capturedBlob, 'no CSV was written');
       const csv = await capturedBlob.text();
       const rows = csv.split('\r\n').map((line) => (line.match(/"((?:[^"]|"")*)"/g) || []).map((f) => f.slice(1, -1).replace(/""/g, '"')));
-      const r50 = rows.find((x) => x[0] === 'Homes short, ≤50% AMI (Census): ' + CENSUS_SHORT_NOTE);
+      const r50 = rows.find((x) => x[0] === 'Homes short, ≤50% AMI (HUD CHAS, price only): ' + CENSUS_SHORT_NOTE.replace('Census;', 'HUD CHAS;'));
       assert(r50 && r50[1] === '300', '≤50% in a CSV made before the gap file loaded: ' + JSON.stringify(r50 && r50[1]));
     } finally {
       delete FETCH_DELAYS['data/co_ami_gap_by_place.json'];

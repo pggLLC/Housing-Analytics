@@ -202,6 +202,19 @@
       put(dst, 'textContent', text || '—');
       dst.classList.toggle('dq-unavailable', /^Unavailable\b/.test(text));
     });
+    var pending = $('dc-su-gap-committed-row'), committed = $('dc-su-gap-committed');
+    var pendingNote = $('dq-pending-note');
+    if (!pendingNote) {
+      var outputs = document.querySelector('#dcQuick .dq-out');
+      if (outputs) {
+        pendingNote = document.createElement('p'); pendingNote.id = 'dq-pending-note';
+        pendingNote.setAttribute('role', 'status'); outputs.insertAdjacentElement('afterend', pendingNote);
+      }
+    }
+    if (pendingNote) {
+      put(pendingNote, 'hidden', noCounty || !pending);
+      put(pendingNote, 'textContent', pending ? 'The funding gap shown assumes pending sources are awarded. Gap with committed money only: ' + (committed ? committed.textContent.trim() : 'Unavailable') + '.' : '');
+    }
     leadSync(noCounty, countySel);
   }
 
@@ -218,6 +231,11 @@
     var county = countySel && countySel.selectedIndex >= 0 ? countySel.options[countySel.selectedIndex].text.split(' \u2014 ')[0] : '';
     var html = m === '$0' ? 'On these answers the sources <em>cover the cost</em>, with no funding gap.'
       : 'On these answers the deal has a funding gap of <em>' + m + '</em>.';
+    var pending = $('dc-su-gap-committed-row'), committed = $('dc-su-gap-committed');
+    var committedText = committed ? committed.textContent.trim() : '';
+    if (!/^\$-?[\d,]+$/.test(committedText)) committedText = 'Unavailable';
+    if (pending) html = 'Assuming pending sources are awarded, ' + (m === '$0' ? 'sources <em>cover the cost</em>.' : 'the funding gap is <em>' + m + '</em>.')
+      + ' With committed money only, the gap is <em>' + committedText + '</em>.';
     if (ans.innerHTML !== html) ans.innerHTML = html;
     // Name the rent limits the pro forma is using (dc-rent-limit-regime), not always CHFA's (Codex P1 on #3471).
     var reg = $('dc-rent-limit-regime'), rv = reg ? reg.value : 'chfa_lihtc';

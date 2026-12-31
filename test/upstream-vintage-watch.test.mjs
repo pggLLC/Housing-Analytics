@@ -1,7 +1,23 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
-import { watchHudChas, watchHudFmr, buildWatchPayload } from '../scripts/audit/upstream-vintage-watch.mjs';
+import { watchHudChas, watchHudFmr, watchAcs5Year, buildWatchPayload } from '../scripts/audit/upstream-vintage-watch.mjs';
+
+test('the announced ACS delay does not manufacture a December release', async () => {
+  for (const day of ['2026-12-31', '2027-01-20']) {
+    const r = await watchAcs5Year(new Date(day + 'T12:00:00Z'));
+    assert.equal(r.latest_vintage, '2024');
+    assert.equal(r.status, 'scheduled');
+    assert.equal(r.announced_release_date, '2027-01-21');
+  }
+  for (const day of ['2027-01-21', '2027-12-31']) {
+    const r = await watchAcs5Year(new Date(day + 'T12:00:00Z'));
+    assert.equal(r.latest_vintage, null, 'passing a date does not establish publication');
+    assert.equal(r.is_outdated, null);
+    assert.equal(r.status, 'unverifiable');
+    assert.equal(buildWatchPayload([r]).summary.errors, 1);
+  }
+});
 
 const current = fs.readFileSync(new URL('../scripts/fetch_chas.py', import.meta.url), 'utf8')
   .match(/^VINTAGE\s*=\s*['"]([\d-]+)['"]/m)[1];

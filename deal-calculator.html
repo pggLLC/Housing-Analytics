@@ -1174,8 +1174,10 @@
       return v && v !== '$0' && v !== '—' ? '<li>' + esc(s[0]) + ': <strong>' + esc(v) + '</strong></li>' : '';
     });
     var soft = txt('dc-su-impact-label'), softAmt = txt('dc-su-impact-ds');
+    var pending = document.getElementById('dc-su-gap-committed-row');
     lines.push(/\(0 /.test(soft) || !softAmt || softAmt === '$0' ? '<li>Soft loans and grants: <strong>none entered</strong> (add them in the full calculator)</li>'
-      : '<li>Soft loans and grants: <strong>' + esc(softAmt) + '</strong></li>');
+      : '<li>Soft loans and grants: <strong>' + esc(softAmt) + '</strong>' + (pending ? ' (includes pending sources)' : '') + '</li>');
+    if (pending) lines.push('<li>Gap with committed money only: <strong>' + esc(txt('dc-su-gap-committed')) + '</strong>. The proposed-stack gap assumes pending sources are awarded.</li>');
     var pct = txt('dc-su-gap-pct');
     if (/\$/.test(gap)) lines.push('<li>Gap left to fill: <strong>' + esc(gap) + '</strong>' + (/%/.test(pct) ? ' (' + esc(pct) + ' of the cost)' : '') + '</li>');
     behind.querySelector('#dcq-sources').innerHTML = lines.join('');
