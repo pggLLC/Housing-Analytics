@@ -52,6 +52,11 @@ elif args[:2]==['pr','create']:
 elif args[:2]==['pr','comment']:
     with open(os.environ['CALLS'] + '.comments', 'a') as f:
         f.write(json.dumps([args[2], open(args[args.index('--body-file')+1]).read()])+'\\n')
+elif args[0]=='api' and '/comments' in ' '.join(args):
+    sha = subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
+    try: asked = [l for l in open(os.environ['CALLS'] + '.comments') if 'candidate ' + sha + ',' in l]
+    except FileNotFoundError: asked = []
+    for i, _ in enumerate(asked): print(i + 1)
 elif args[0]=='api': print(subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip())
 if os.environ.get('REFUSE') and args[:2]==['workflow','run']: sys.exit(1)
 ''')
@@ -90,6 +95,10 @@ if os.environ.get('REFUSE') and args[:2]==['workflow','run']: sys.exit(1)
             self.assertIn('against the source it names', ask)
             self.assertIn('- source.txt', ask)
             self.assertIn(run('git','rev-parse','HEAD').stdout.strip(), ask)
+            # A retry of the same candidate does not ask twice (Codex, #3604).
+            publish()
+            asks=[json.loads(x) for x in (tmp/'calls.comments').read_text().splitlines()]
+            self.assertEqual(len(asks), 1, 'a retry of the same candidate does not ask again')
             # An explicitly selected branch stays on that branch in Actions.
             before_calls = calls.read_text()
             run('git', 'checkout', '-b', 'selected-update')

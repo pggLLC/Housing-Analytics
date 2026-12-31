@@ -129,7 +129,16 @@ fi
 case "$number" in
   ''|*[!0-9]*) echo "::warning::No PR number for $branch; Codex was not asked." ;;
   *)
-    files=$(git diff --name-only "origin/$base...HEAD" | head -40 | sed 's/^/- /')
+    # A retry of the same candidate asks once: skip when an ask already names this commit.
+    # A failed lookup counts as not asked, so a missed ask is retried (Codex, #3604).
+    asked=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$number/comments?per_page=100" \
+      --jq ".[] | select(.body | contains(\"candidate ${sha},\")) | .id" 2>/dev/null || true)
+    if [ -n "$asked" ]; then
+      echo "Codex was already asked to review $sha on #$number."
+    else
+    # awk reads all of git's output, so a long list cannot kill git with SIGPIPE under
+    # pipefail and stop the check dispatch below (Codex, #3604).
+    files=$(git diff --name-only "origin/$base...HEAD" | awk 'NR <= 40 { print "- " $0 } END { if (NR > 40) print "- ... and " NR - 40 " more" }')
     {
       echo '@codex review'
       echo
@@ -141,6 +150,7 @@ case "$number" in
     } > "$body"
     gh pr comment "$number" --repo "$GITHUB_REPOSITORY" --body-file "$body" \
       || echo "::warning::Could not ask Codex to review #$number; the Daily PR check asks instead."
+    fi
     ;;
 esac
 if [ -n "${GITHUB_OUTPUT:-}" ]; then
