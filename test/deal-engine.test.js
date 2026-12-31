@@ -29,14 +29,14 @@ for (const scenario of ['A', 'B']) {
   assert.equal((result.mc * 100).toFixed(4) + '%', figures['dc-r-mc']);
   assert.equal((result.capRate * 100).toFixed(2) + '%', figures['dc-r-cap-rate']);
   assert.equal((result.breakEvenOcc * 100).toFixed(1) + '%', figures['dc-r-beo']);
-  assert.equal(result.baseDSCR.toFixed(2) + 'x', figures['dc-r-dscr-base']);
+  assert.equal(result.baseDSCR.toFixed(3) + 'x', figures['dc-r-dscr-base']);
   assert.equal(result.exit.irr == null ? '—' : (result.exit.irr * 100).toFixed(1) + '%', figures['dc-exit-irr']);
   assert.equal(result.exit.dfYr ? 'Year ' + result.exit.dfYr : (result.deferredDevFee > 0 ? '> ' + result.exit.holdYears + 'y' : 'n/a'), figures['dc-exit-defyr']);
   for (const key of ['rent10', 'vac5', 'opex10', 'combined']) {
     assert.equal(money(result.stress[key].noi), figures[`dc-r-stress-${key}-noi`]);
-    assert.equal(result.stress[key].dscr.toFixed(2) + 'x', figures[`dc-r-stress-${key}-dscr`]); checked += 2;
+    assert.equal(result.stress[key].dscr.toFixed(3) + 'x', figures[`dc-r-stress-${key}-dscr`]); checked += 2;
     const margin = result.stress[key].margin;
-    assert.equal((margin >= 0 ? '+' : '') + margin.toFixed(2), figures[`dc-r-stress-${key}-margin`]);
+    assert.equal((margin >= 0 ? '+' : '') + margin.toFixed(3), figures[`dc-r-stress-${key}-margin`]);
   }
   assert.deepEqual(input, before, 'pure calculation leaves caller inputs unchanged');
   result.pricedRows[0].units = 999;
