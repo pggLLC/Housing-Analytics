@@ -817,6 +817,30 @@ async function exportAll(c) {
     assert(!/more homes from 2026 to 2036\./.test(town), 'a town PDF carries the county lead');
   });
 
+  await test('the PDF, workbook and CSV print the 10-year count the place card shows; without the card they say so (paul 31 Dec 2026, "build the export fixes")', async () => {
+    // hub/hna.js tenYearCard hands its figures as shown to window.LabHnaTen; the downloads print those, never a count of
+    // their own, so a file cannot differ from the card. An invented card state, so the test reads no rounding rule.
+    const fr = CASES.find((c) => c.geoid === '0828745');
+    window.LabHnaTen = { '0828745': { from: 2026, to: 2036, total: 1070, renter: 530, owner: 540, parts: { growth: 890, shortToday: 90, wearOut: 90, rentLimits: 0 }, decline: false, missing: [], rounded: 10 } };
+    try {
+      const r = await exportAll(fr), pdf = r.pdf.map(String).join(' ').replace(/\s+/g, ' ');
+      assert(pdf.indexOf('Fruita (city) needs about 1,070 more homes from 2026 to 2036.') !== -1 || pdf.indexOf('needs about 1,070 more homes from 2026 to 2036.') !== -1, 'the town PDF does not lead with the card\'s 1,070');
+      assert(pdf.indexOf('890 for new households, 90 to ease crowding and low vacancy today and 90 to replace homes that wear out. About 530 are rentals and 540 owner homes.') !== -1, 'the town PDF lead does not give the card\'s parts and split');
+      const rows = (sheets.Summary || {}).rows || [];
+      const at = (k) => rows.find((x) => x.k === k);
+      assert(rows.some((x) => x.k === 'Homes needed, 2026 to 2036 (COHO\u2019s 10-year count)'), 'the workbook has no 10-year section');
+      assert(at('Total, 2026 to 2036') && at('Total, 2026 to 2036').v === 1070 && at('For growth').v === 890 && at('Of the total: rentals').v === 530 && at('Of the total: owner homes').v === 540, 'the workbook 10-year rows differ from the card');
+      const c = (k) => r.csvRows.find((x) => x[0] === k);
+      assert(r.csvRows.some((x) => x[0] === 'SECTION' && x[1] === 'Homes needed, 2026 to 2036 (COHO\u2019s 10-year count)') && c('Total, 2026 to 2036')[1] === '1,070' && c('Of the total: rentals')[1] === '530', 'the CSV 10-year rows differ from the card');
+    } finally { delete window.LabHnaTen; }
+    const none = await exportAll(fr), noRows = (sheets.Summary || {}).rows || [];
+    const tot = noRows.find((x) => x.k === 'Total, 2026 to 2036');
+    assert(tot && /Unavailable/i.test(String(tot.v)), 'without the card the workbook should say the count is not in the file, not show a figure');
+    assert(!/more homes from 2026 to 2036\./.test(none.pdf.map(String).join(' ')), 'without the card the town PDF should not print a 10-year lead');
+    // The accessible-homes row names its base: Table 2's growth, not the 10-year count.
+    assert(!/share of the 10-year need/.test(none.pdf.map(String).join(' ')), 'the accessible row still calls Table 2\'s share "the 10-year need"');
+  });
+
   await test('HUD counts survive a browser that groups digits without commas (Codex P2, PR 2769)', async () => {
     // Still on Fruita from the test above. A German or French browser prints
     // 119735 as "119.735" or "119 735"; the export must not read the text.
@@ -1096,7 +1120,7 @@ async function exportAll(c) {
       const r = await exportAll(CASES[1]);
       const pdfText = r.pdf.join(' ');
       for (const want of ['Table 1', 'Table 2 · Next 10 years, 2024-2034', 'Table 3', 'Table 4', 'About 126 homes', 'Total 30', 'Jobs paying $15,000 a year or less', '812',
-        'SB24-174 check', 'Not built yet', 'Rental vacancy now, without seasonal homes (target 5%)', '2.1%', 'Unavailable: not published for this place', 'Commitment Met', 'About 9 (11.2% of people in households have a disability)']) {
+        'SB24-174 check', 'Not built yet', 'Rental vacancy now, without seasonal homes (target 5%)', '2.1%', 'Unavailable: not published for this place', 'Commitment Met', 's growth, 2024', 'About 9 of the 84 new homes (11.2% of people in households have a disability)']) {
         assert(pdfText.includes(want), 'the summary PDF lacks ' + want);
       }
       const ks = sheets['SB24-174 basics'].rows.map((x) => (x.k || '') + ' ' + (x.v || '')).join(' | ');
