@@ -787,10 +787,21 @@ async function exportAll(c) {
     const pf = readJson('data/hna/permits.json'), permits = { years: pf.years, units: pf.counties['08077'].units_total };
     // Permits count at the resident share of new homes, and the 2025→2026 seam step is skipped (lab #603).
     const sc = readJson('data/hna/sdo-household-check.json').counties['08077'];
-    const check = { residentShare: sc.new_homes ? sc.new_homes.resident_share : null, lastEstimate: sc.households.last_estimate_year };
+    // The carry's check (observed growth, CHFA's survey vacancy), movers' rates and price class are read the way the
+    // place page reads them (hub/place-brief.js), so the PDF and the summary give one count (Codex P1, HA #3582).
+    const hh = {}; sc.households.years.forEach((y, n) => { if (y <= sc.households.last_estimate_year) hh[y] = sc.households.values[n]; });
+    const check = D.carryCheck(sc, hh, readJson('data/market/chfa_apartment_survey_co.json'), '08077', null);
+    const mv = readJson('data/hna/recent-mover-tenure.json').counties['08077'], own = readJson('data/hna/ownership-need.json').records['08077'];
     const T = D.tenYear({ series: hn.tenure_split.incremental_units_needed_tenure_adjusted, baseYear: proj.baseYear, replacement: hn.replacement.cumulative_units,
       ownerShare: hn.tenure_split.owner_share, profile: readJson('data/hna/summary/08077.json').acsProfile, vac: vs, chas: ch,
-      credits: D.rentLimitsEnding(readJson('data/hna/lihtc/08077.json').features, null, 2026, 2036), permits, check, from: 2026, to: 2036 });
+      credits: D.rentLimitsEnding(readJson('data/hna/lihtc/08077.json').features, null, 2026, 2036), permits, check, from: 2026, to: 2036,
+      movers: mv ? mv.owner_share_used : null, pricedOut: !!own && own.affordability_classification === 'priced-out' });
+    // The old inputs gave a different count here, so this test would catch the PDF falling back to them.
+    const T0 = D.tenYear({ series: hn.tenure_split.incremental_units_needed_tenure_adjusted, baseYear: proj.baseYear, replacement: hn.replacement.cumulative_units,
+      ownerShare: hn.tenure_split.owner_share, profile: readJson('data/hna/summary/08077.json').acsProfile, vac: vs, chas: ch,
+      credits: D.rentLimitsEnding(readJson('data/hna/lihtc/08077.json').features, null, 2026, 2036), permits,
+      check: { residentShare: sc.new_homes ? sc.new_homes.resident_share : null, lastEstimate: sc.households.last_estimate_year }, from: 2026, to: 2036 });
+    assert(T.renter !== T0.renter, 'Mesa\'s rentals are the same with the page\'s inputs and the old ones, so this test cannot tell them apart');
     assert(T && T.parts.shortToday && T.parts.shortToday.carried && T.parts.shortToday.carried.seam && T.parts.shortToday.carried.seam.year === 2026 && T.parts.rentLimits && !T.missing.length, 'Mesa\'s 10-year count is incomplete on the committed files');
     const about = (n) => Number(Math.round(n / (Math.abs(n) >= 1000 ? 100 : 10)) * (Math.abs(n) >= 1000 ? 100 : 10)).toLocaleString('en-US');
     const cty = readJson('data/co_ami_gap_by_county.json').counties.find((x) => x.fips === '08077');
@@ -800,6 +811,7 @@ async function exportAll(c) {
     const i = mesa.indexOf(head), j = mesa.indexOf('at least ' + Number(short30).toLocaleString('en-US') + ' would be short'), k = mesa.indexOf('1. Demographic snapshot');
     assert(i !== -1, 'the Mesa PDF has no ten-year headline: wanted "' + head + '"');
     assert(mesa.indexOf(T.parts.shortToday.total.toLocaleString('en-US') + ' to ease crowding and low vacancy today') > i, 'the Mesa PDF lead does not carry today\'s shortage');
+    assert(mesa.indexOf('About ' + about(T.renter) + ' are rentals and ' + about(T.owner) + ' owner homes.') > i, 'the Mesa PDF lead does not split rentals and owner homes the way the page does: wanted about ' + about(T.renter) + ' rentals');
     assert(j > i && j < k, 'the Mesa PDF does not give the 30% AMI matched minimum (' + short30 + ') before its first section');
     const town = (await exportAll(CASES.find((c) => c.geoid === '0828745'))).pdf.map(String).join(' ');
     assert(!/more homes from 2026 to 2036\./.test(town), 'a town PDF carries the county lead');
