@@ -6031,7 +6031,8 @@
         mi.annual === null ? null : (mi.setBy === 'cap' ? 'Set by CHFA’s maximum. ' : 'Set by test ' + (mi.setBy === 'basis' ? '1 (basis)' : '2 (gap)') + '. ') + mi.notes.join(' '));
       if (mi.equity !== null) row(mi.compatible === false ? 'MIHTC equity if it stood alone (not counted)' : 'MIHTC equity', fmt(mi.equity), fmt(mi.annual * mi.years) + ' of credit over ' + mi.years + ' years at ' + mi.price + ' per $1' + (mi.fees ? ', less ' + fmt(mi.fees) + ' investor fees.' : '.'));
       // The same limits the PDF, JSON and CSV carry (cbr.mihtc.limits; Codex audit #3273).
-      row('MIHTC equity pay-in', 'Not modeled', mi.limits[mi.limits.length - 1]);
+      var payIn = mi.limits.filter(function (l) { return /^When the MIHTC equity is paid in/.test(l); })[0];
+      if (payIn) row('MIHTC equity pay-in', 'Not modeled', payIn);
       if (mi.conditional && mi.equity !== null) row('Can this amount be requested?', 'Not as it stands', mi.belowMinimum ? 'It is under CHFA’s minimum annual request.' : 'A rate above CHFA’s standard rate needs CHFA’s agreement.');
     }
 

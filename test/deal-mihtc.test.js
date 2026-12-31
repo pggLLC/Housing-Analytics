@@ -125,7 +125,8 @@ t('beside federal credit homes, MIHTC is not counted: the gap is the gap without
   assert.strictEqual(m.compatible, false);
   assert.match(m.notCountedReason, /^Not counted: MIHTC is a standalone credit/);
   assert.match(m.notCountedReason, /federal housing credit \(40 homes\)/);
-  assert.ok(m.limits[0] === m.notCountedReason && m.conditional, 'every export view leads with why');
+  assert.ok(m.limits[0] === m.notCountedReason, 'every export view leads with why');
+  assert.strictEqual(m.conditional, !!(m.belowMinimum || m.rateRaised), 'conditional stays CHFA\'s minimum or rate test, so no rate-approval line appears');
   assert.ok(!m.limits.some(function (l) { return /counts in full as a source/.test(l); }), 'no view says the excluded equity counts in full');
   assert.strictEqual(mixed.creditStack.mihtc, 0, 'no MIHTC equity in the sources');
   near(mixed.creditStack.federal, none.creditStack.federal, 'federal equity unchanged');

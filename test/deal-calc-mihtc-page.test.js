@@ -88,6 +88,10 @@ const money = (n) => '$' + Math.round(n).toLocaleString('en-US');
     const detail = p.d.getElementById('dc-cb-detail').textContent;
     assert(detail.includes('Counted in the sources?') && detail.includes('standalone credit'), 'the breakdown says why');
     assert(detail.includes('MIHTC equity if it stood alone (not counted)'));
+    // Not being counted is not CHFA's minimum or rate test: no rate-approval line, and no pay-in line that says it counts.
+    assert(!detail.includes('A rate above CHFA'), 'no rate-approval advice for a credit that cannot be paired');
+    assert(!detail.includes('counts in full as a source'));
+    assert.equal(m.conditional, !!(m.belowMinimum || m.rateRaised));
     const snap = p.w.__DealCalcShare.buildSnapshot();
     assert.equal(snap.outputs.mihtcEquity.value, 0, 'the export counts none');
     assert.equal(snap.reportMeta.mihtc.counted, false);
