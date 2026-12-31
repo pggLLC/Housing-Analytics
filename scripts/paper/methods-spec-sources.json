@@ -377,7 +377,7 @@
         {
           "file": "hub/hna-dola.js",
           "function": "carryShort",
-          "sha": "d96d3d1bca029f5b"
+          "sha": "3dcdbc32cfc28fc9"
         },
         {
           "file": "hub/hna-dola.js",
@@ -400,7 +400,7 @@
           "sha": "12addbbdb4730c66"
         }
       ],
-      "reviewed": "2026-12-30"
+      "reviewed": "2026-12-31"
     },
     {
       "section": "m-rent-own",

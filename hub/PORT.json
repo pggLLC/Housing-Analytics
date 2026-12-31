@@ -21,7 +21,7 @@
   "policy-hub.html"
  ],
  "lab": {
-  "commit": "966dd2928e42649bee77f9eadcc4f54c39ff0b64",
+  "commit": "3f2a5b7bdebf5ecee5d08dfeabe797a3d8d8ee24",
   "dirty": false
  },
  "files": {
@@ -76,8 +76,8 @@
   "hub/geocode.js": "1430df14fecc8911dde2b493c3990942b4aa58b80ff293e7303b2e0d2f26f96f",
   "hub/guide-extract.js": "a64f2404ac5c5809e7ac115981e3da792ae00d310798992c25c50f2608589dea",
   "hub/guide.js": "0f9447374ebc870f31a690a36cfdf09eb10f9704adf09c13d4acb6279edefc94",
-  "hub/hna-dola.js": "372194cc48d6549fd8d990eeba6ab2dd93e5b075c203a496069e538331d9a408",
-  "hub/hna.js": "4aac57f9d57c13adf88e9ed6712f8fb37bb337b78b5bb6cad4b4fa8cfa6b5bb2",
+  "hub/hna-dola.js": "cf27b506099f8e2e9dd29220699e1b7511f32d3ed1b09155a0003778c2623fba",
+  "hub/hna.js": "65d5e9a432402f11c20c709c5a4fe1730428da9e977fde6d8887e90b98bbb5c1",
   "hub/home.css": "784850b3133605e29fde265ce7b1ac907d236c0bc6ac512b0cf72b2ea1f31a82",
   "hub/home.js": "8d37d39aadf2fd6fee01a3fac4fa7b0e2b51e33ef0daa9d5b687432ae7df2b46",
   "hub/homes.js": "8b1f5bc66b21604d783128ace7d9f3301aaa4ec562ded06760c7ac1181590e1a",
@@ -107,12 +107,12 @@
   "hub/palette.css": "cb9ab09ca0d22125688f8ab55e63c04e594ad535adad76880cf0998bbe6924b7",
   "hub/pick-site.js": "3dc4df31ec539ae4c8da5ee5e01cfbc2ca1b06cdea8032228a52e412b7b09189",
   "hub/pipeline.js": "8abda1cdc90fa7a69fe7992c99eec2521c6a1ac1d18613d32aa931b56145a523",
-  "hub/place-brief.js": "1097f2e4d8dfa9e9b524f4a7eb2ab9f1c2ca435ee85c246ae69d8ce56d559d55",
+  "hub/place-brief.js": "0cafd5ad0d230038f634087f393147fee47c30b4521de504f9fa45575b5b4686",
   "hub/place-list.js": "a4410f06be16d7f716696726f8393e9babe3e7973227cfcbd04ea1339c729f95",
   "hub/places-combine.js": "0bfab9a0a0b84ae55e09999955a846372a0f365249ccd8a9c772268dcb9bff98",
   "hub/places-more.js": "01f680792960e4da6817d679e234192757929d915dc46ced71da78f12c0d33d9",
   "hub/places-state.js": "5c37ddc6bfc606528a8c3b58c7ec8146a584951145091b40633d35b6d1d3eede",
-  "hub/places.js": "beb276e8cb29fd2d5470e0fa93afbc1c62259a22d7a06b0bbde522e7e5b895ca",
+  "hub/places.js": "c8e1a865142a48c91e14366986071c9b62642e3d79e76c2d9bddc3ccccf4b1ab",
   "hub/policy-more.js": "97ba0005d58d61c29ff3fec08abb35bf3b5310ebb1a6fb252fd083ca6906fd22",
   "hub/policy.js": "87f25192e5ae29cb4a1dfa11353687c99ce1c8ab1a49e1411f140896b0c3ab39",
   "hub/profile.css": "9e85e344dcec384c243ec26a9ccea6ae128893c8f30c102434676ddea9f2a883",

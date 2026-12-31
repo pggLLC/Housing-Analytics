@@ -327,8 +327,10 @@
       : (cu.parts && n(cu.parts.rentVacNow) != null ? { pct: cu.parts.rentVacNow * 100, source: 'acs' } : null);
     var floor = null;
     if (rv && rv.pct < RENT_VAC * 100) {
-      floor = { pct: rv.pct, source: rv.source, area: rv.area || null, quarter: rv.quarter || null, renter: Math.round(cu.renter), applied: total < Math.round(cu.renter) };
-      if (floor.applied) { total = Math.round(cu.renter); renter = total; owner = 0; }
+      // The renter part itself is floored, and the owner part is left as carried (Codex on HA #3582: flooring the total
+      // let the rental part fall below the survey's while owner homes filled the total, Mesa 411 rentals against 485).
+      floor = { pct: rv.pct, source: rv.source, area: rv.area || null, quarter: rv.quarter || null, renter: Math.round(cu.renter), applied: renter < Math.round(cu.renter) };
+      if (floor.applied) { renter = Math.round(cu.renter); total = owner + renter; }
     }
     return { total: total, owner: owner, renter: renter, surveyYear: sy, to: from, grew: Math.round(grew), forecastGrew: Math.round(forecastGrew), fell: fell, built: Math.round(built), permitted: gross,
       residentShare: share, seam: seam, lost: lost == null ? null : Math.round(lost), net: Math.round(net), observed: observed, floor: floor, forecastOnly: forecastOnly };
@@ -973,7 +975,33 @@
     return e == null ? null : { pct: e, yearsOut: yearsOut, share: fe.percentile != null ? fe.percentile : 2 / 3 };
   }
 
-  var api = { forecastPath: forecastPath, forecastMiss: forecastMiss, studiesFor: studiesFor, studiesHtml: studiesHtml, underWay: underWay, AS_OF: AS_OF, statusText: statusText, TIERS: TIERS, REGIONAL: REGIONAL, status: status, catchUp: catchUp, keepUp: keepUp, tenYear: tenYear, strainLift: strainLift, GROWTH_RANGE: GROWTH_RANGE, moverSplit: moverSplit, paceCheck: paceCheck, carryShort: carryShort, carryCheck: carryCheck, jobsBeside: jobsBeside, JOLTS_CO: JOLTS_CO, rentLimitsEnding: rentLimitsEnding, accessible: accessible, checklist: checklist, chapter: chapter, roundTo: roundTo, DISP: DISP, displacement: displacement, displacementCategory: displacementCategory, KIT_PARTS: KIT_PARTS, kitBody: kitBody, kitProblem: kitProblem };
+  // Low count checks (paul 30 Dec 2026, "use the low count labels"; COHO low count check, 30 Dec 2026): lines beside the
+  // 10-year count where it may read rough or low. They never change the count. o: { isCounty, households (ACS
+  // 2020-2024), total, shortToday, jobs (LODES jobs located here), seasonal (share of homes held for seasonal use, ACS
+  // B25004), incommuters25 (workforce-need move_closer_25), chfa { area, avg, from, to } (CHFA survey vacancy, average of
+  // its quarters), zori { yoy, month } }. Rules, tested on all 279 places with a count:
+  // - small: a town under 1,000 households (the 26 Dec backtest found small towns' counts rough).
+  // - old: today's shortage at or below 2% of households while CHFA's area vacancy averaged under 4%, or asking rents
+  //   rose 4% or more in a year: the shortage starts from DOLA's 2024 survey and may not show the market since.
+  // - left: at least 2 jobs per household (about the 90th percentile of towns) with 30% or more seasonal homes or
+  //   in-commuter homes (quarter what-if) above the count; or both of those two. Resort when the seasonal share is met.
+  var LOW = { smallHouseholds: 1000, oldShare: 0.02, oldVacancy: 4, oldRent: 4, jobsPerHousehold: 2, minJobs: 500, seasonal: 0.3 };
+  function lowCountChecks(o) {
+    var out = [];
+    if (!o || n(o.total) == null) return out;
+    var hh = n(o.households), st = n(o.shortToday), total = n(o.total);
+    if (!o.isCounty && hh > 0 && hh < LOW.smallHouseholds) out.push({ kind: 'small', households: hh });
+    var vac = o.chfa && n(o.chfa.avg) != null && o.chfa.avg < LOW.oldVacancy ? o.chfa : null;
+    var rent = o.zori && n(o.zori.yoy) != null && o.zori.yoy >= LOW.oldRent ? o.zori : null;
+    if (st != null && hh > 0 && st <= LOW.oldShare * hh && (vac || rent)) out.push({ kind: 'old', shortToday: st, share: st / hh, chfa: vac, zori: rent });
+    var jobs = n(o.jobs), jph = jobs > 0 && hh > 0 ? jobs / hh : null;
+    var seas = n(o.seasonal) != null && o.seasonal >= LOW.seasonal, inc = n(o.incommuters25) != null && o.incommuters25 >= total;
+    if ((jph != null && jph >= LOW.jobsPerHousehold && jobs >= LOW.minJobs && (seas || inc)) || (seas && inc))
+      out.push({ kind: 'left', resort: seas, jobs: jobs, households: hh, perHousehold: jph, seasonal: seas ? o.seasonal : null, incommuters25: inc ? o.incommuters25 : null });
+    return out;
+  }
+
+  var api = { lowCountChecks: lowCountChecks, LOW: LOW, forecastPath: forecastPath, forecastMiss: forecastMiss, studiesFor: studiesFor, studiesHtml: studiesHtml, underWay: underWay, AS_OF: AS_OF, statusText: statusText, TIERS: TIERS, REGIONAL: REGIONAL, status: status, catchUp: catchUp, keepUp: keepUp, tenYear: tenYear, strainLift: strainLift, GROWTH_RANGE: GROWTH_RANGE, moverSplit: moverSplit, paceCheck: paceCheck, carryShort: carryShort, carryCheck: carryCheck, jobsBeside: jobsBeside, JOLTS_CO: JOLTS_CO, rentLimitsEnding: rentLimitsEnding, accessible: accessible, checklist: checklist, chapter: chapter, roundTo: roundTo, DISP: DISP, displacement: displacement, displacementCategory: displacementCategory, KIT_PARTS: KIT_PARTS, kitBody: kitBody, kitProblem: kitProblem };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   global.LabHnaDola = api;
 })(typeof window !== 'undefined' ? window : this);

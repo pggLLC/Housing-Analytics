@@ -343,6 +343,8 @@
     placeCounty: 'data/hna/derived/place_county_lookup.json', reuse: 'data/market/co-adaptive-reuse-references.json', direction: 'data/market/market-direction.json', permits: 'data/hna/permits.json', forecastError: 'data/hna/forecast-error.json',
     // SDO's own household counts with the year its forecast starts, and where new homes went (paul 18 Dec 2026).
     sdoCheck: 'data/hna/sdo-household-check.json',
+    // The low count checks' market files (paul 30 Dec 2026): CHFA's apartment survey and Zillow's asking rents.
+    chfaSurvey: 'data/market/chfa_apartment_survey_co.json', zori: 'data/market/zori_rents_co.json',
     projection: function (fips) { return 'data/hna/projections/' + fips + '.json'; },
     // CHFA's tax credit list for one county (Housing-Analytics derives it from data/chfa-lihtc.json): the 10-year count's rent limits.
     lihtcCounty: function (fips) { return 'data/hna/lihtc/' + fips + '.json'; },
@@ -694,6 +696,22 @@
       t.path = scr ? D.forecastPath(scr, TEN_FROM, TEN_TO) : null;
       t.miss = extraFailed(EXTRA.forecastError) || !pj.population_dola ? null : D.forecastMiss(fe, pj.population_dola[0], TEN_TO - TEN_FROM);
       t.countyWord = isCounty ? '' : ' (' + countyName + ', the county)';
+      // Low count checks (paul 30 Dec 2026, "use the low count labels"): lines beside the count, never in it. The
+      // market files are not waited for; a check whose file has not loaded is left out until it has.
+      var cs = extraFile(EXTRA.chfaSurvey), zf = extraFile(EXTRA.zori), sf2 = extraFile(EXTRA.second);
+      var area = null;
+      if (cs && cs.areas) {
+        var inCounty = cs.areas.filter(function (x) { return (x.counties || []).indexOf(o.countyFips) !== -1 && (x.vacancy_history || []).length; });
+        area = inCounty.filter(function (x) { return !isCounty && String(x.name).toLowerCase() === placeShort.toLowerCase(); })[0] || inCounty[0] || null;
+      }
+      var vh = area ? area.vacancy_history.filter(function (q) { return typeof q.vacancy_pct === 'number'; }) : [];
+      var chfa = vh.length ? { area: area.name, avg: Math.round(vh.reduce(function (s, q) { return s + q.vacancy_pct; }, 0) / vh.length * 10) / 10, from: vh[0].quarter, to: vh[vh.length - 1].quarter, quarters: vh.length } : null;
+      var zrec = zf && zf.cities && !isCounty ? zf.cities[placeShort.toLowerCase()] : zf && zf.counties && isCounty ? zf.counties[geoid] : null;
+      var zori = zrec && typeof zrec.yoy_change_pct === 'number' ? { yoy: zrec.yoy_change_pct, month: String(zrec.vintage_month || (zf.meta || {}).vintage_month || '').slice(0, 7), where: isCounty ? (entry.label || countyName) : placeShort } : null;
+      var sg = sf2 && sf2.geographies ? sf2.geographies[geoid] : null, sh0 = sg && sg.seasonal_homes;
+      var hhNow = isCounty ? (scr && scr.households ? scr.households.values[scr.households.years.indexOf(scr.households.last_estimate_year)] : null) : ((rec || {}).household_inputs || {}).place_households;
+      t.low = D.lowCountChecks ? D.lowCountChecks({ isCounty: isCounty, households: hhNow, total: t.total, shortToday: t.parts.shortToday ? t.parts.shortToday.total : null,
+        jobs: wrec ? wrec.jobs_here : null, seasonal: sh0 ? sh0.share_of_housing_units : null, incommuters25: t.incommuters ? t.incommuters.homes : null, chfa: chfa, zori: zori }) : [];
       // A town under 200 homes rounds its 10-year figures to fives, not tens (paul 30 Dec 2026, card "Build both").
       t.unit = !isCounty && t.total < 200 ? 5 : 10;
       return t;
@@ -895,6 +913,29 @@
     }
     var BESIDE_SRC = [['LEHD LODES 2024, jobs by worker age', 'https://lehd.ces.census.gov/data/#lodes'], ['BLS Job Openings and Labor Turnover Survey, Colorado', 'https://www.bls.gov/jlt/']];
     var TEN_PART = { growth: 'growth', shortToday: 'today\u2019s shortage', wearOut: 'homes that wear out', rentLimits: 'tax credit rent limits that may end' };
+    // The low count check's lines on the card's face (paul 30 Dec 2026, "use the low count labels"): what may make
+    // this count rough or low, with the newer evidence and its dates. Each is a label; none changes the count.
+    var QMONTH = function (q) { var m = /^(\d{4})-Q(\d)$/.exec(q || ''); return m ? 'Q' + m[2] + ' ' + m[1] : q; };
+    function lowLines(t) {
+      var r = function (x) { return isCounty ? num(Math.round(x)) : num(round10(x)); };
+      return (t.low || []).map(function (c) {
+        var txt = '';
+        if (c.kind === 'small') txt = 'Small sample: ' + placeShort + ' has about ' + r(c.households) + ' households (Census ACS 2020\u20132024), so read this count as rough.';
+        if (c.kind === 'old') {
+          var ev = [];
+          if (c.chfa) ev.push('apartment vacancy in CHFA\u2019s ' + c.chfa.area + (/ area$/i.test(c.chfa.area) ? '' : ' area') + ' averaged ' + c.chfa.avg.toFixed(1) + '% from ' + QMONTH(c.chfa.from) + ' to ' + QMONTH(c.chfa.to) + ' (CHFA apartment survey)');
+          if (c.zori) ev.push('asking rents in ' + c.zori.where + ' rose ' + c.zori.yoy.toFixed(1) + '% in the year to ' + monthName(c.zori.month) + ' (Zillow)');
+          txt = 'May read low: today\u2019s shortage starts from DOLA\u2019s 2024 survey and comes to ' + (c.shortToday > 0 ? 'about ' + r(c.shortToday) : 'none') + ' here, but the market has stayed tight since: ' + ev.join('; ') + '.';
+        }
+        if (c.kind === 'left') {
+          var jobs = c.perHousehold != null ? 'about ' + r(c.jobs) + ' jobs are located here for ' + r(c.households) + ' households (Census LODES 2024, ACS 2020\u20132024)' : '';
+          var bits = [jobs, c.seasonal != null ? Math.round(c.seasonal * 100) + '% of homes are held for seasonal or occasional use (Census ACS)' : ''].filter(Boolean);
+          txt = (c.resort ? 'May read low for a resort town: ' : 'Many workers commute in: ') + bits.join(', and ') + '. The count assumes today\u2019s commuting goes on; local studies that house commuters and fill open jobs here count more.';
+        }
+        var k = txt.indexOf(': ');
+        return txt ? '<p class="metric-detail ten-check" data-check="' + esc(c.kind) + '"><strong>' + esc(txt.slice(0, k + 1)) + '</strong>' + esc(txt.slice(k + 1)) + '</p>' : '';
+      }).join('');
+    }
     function tenYearCard() {
       var t = tenYearRun();
       if (!t) return '';
@@ -927,6 +968,7 @@
         (rng ? ' If growth lands as past forecasts have, the total would be about ' + rng.replace(/^.*the total would be about /, '') : '') +
         (hi != null && hi > total ? ' High end, not the count: about ' + num(hi) + ' at ' + placeShort + '\u2019s own pace since ' + p10.from + '.' : '');
       var commute = wi ? commuteLead(t) || wi.split(/(?<=\.) /)[0] : '';
+      var checks = lowLines(t);
       notes.push(['What it counts', 'Includes growth, today\u2019s shortage, homes that wear out and rent limits that may end; leaves out workers who commute in, and renters already here who pay more than they can afford (the price gap counts them).' +
         (g.decline ? ' Growth adds none: the State Demography Office\u2019s forecast has about ' + needNum(g.decline) + ' fewer homes\u2019 worth of households by ' + TEN_TO + '.' : '') +
         (P.rentLimits && !(P.rentLimits.total > 0) ? ' No tax credit rent limits reach 30 years.' : '')]);
@@ -945,7 +987,7 @@
         [[dolaName(), LINKS.dola], [acs + ', DP04 and B25004', acsUrl('DP04')], ['DOLA Housing Needs Assessment Guide, pp. 42\u201346', DOLA_GUIDE], ['CHFA tax credit properties', 'https://www.chfainfo.com/rental-housing/housing-credit'], ['Census Building Permits Survey', 'https://www.census.gov/construction/bps/']].concat(t.beside && (t.beside.older != null || t.beside.rate != null) ? BESIDE_SRC : []), null,
         { level: 'estimate', metric: 'Homes needed, ' + TEN_FROM + ' to ' + TEN_TO, from: 'COHO\u2019s 10-year count: growth, today\u2019s shortage, homes that wear out and rent limits that may end' })
         .replace('<div class="metric">', '<div class="metric ten-year">')
-        .replace('<p class="metric-source">', list + (commute ? '<p class="metric-detail">' + esc(commute) + '</p>' : '') + fold + '<p class="metric-source">');
+        .replace('<p class="metric-source">', list + (commute ? '<p class="metric-detail">' + esc(commute) + '</p>' : '') + checks + fold + '<p class="metric-source">');
     }
     // The 20-year need as one bar (Gemini round 16, page 03; paul 11-06 "fix the gaps"). The solid parts are the
     // figure used, resident growth plus in-commuters who would move closer, as the live HNA adds them. Today's
