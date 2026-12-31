@@ -298,7 +298,10 @@ def line_diff(old: list, new: list) -> dict:
 
 
 # A 200 that is really a bot wall. Matched on the page title only.
-CHALLENGE_TITLE_RE = re.compile(r'just a moment|attention required|access denied|are you a robot|captcha|request rejected', re.I)
+# eCFR and the Federal Register answer automated reads with a "Request Access" page that
+# has text and links of its own, so the nothing-to-watch test below does not catch it
+# (Codex, #3587: it replaced the HUD PBV and HOME rule snapshots on 30 Dec 2026).
+CHALLENGE_TITLE_RE = re.compile(r'just a moment|attention required|access denied|are you a robot|captcha|request rejected|request access', re.I)
 
 # Which site pages show a program from each catalog, for the issue text.
 SHOWN_ON = {
