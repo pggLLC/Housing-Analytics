@@ -1055,8 +1055,8 @@ async function exportAll(c) {
       if (row.v === 'Unavailable') continue;
       assert(/HUD CHAS/.test(row.n) && !/band households|priced-affordable/.test(row.n), `HUD ${t}%: note ${JSON.stringify(row.n)}`);
     }
-    const census = sheets.Summary.rows.find((x) => typeof x.k === 'string' && x.k.startsWith('Homes short, ≤50% AMI (Census)'));
-    assert(census && /band households/.test(census.n || ''), 'the Census row lost its method note');
+    const census = sheets.Summary.rows.find((x) => typeof x.k === 'string' && x.k.startsWith('Homes short, ≤50% AMI (' + d.amiGap.priceOnly.label + ', price only)'));
+    assert(census && /band households/.test(census.n || ''), 'the price-only row lost its method note');
   });
 
   await test('a CSV clicked before the gap file arrives waits for it, so the 40% band still counts (Codex P2 on #3026)', async () => {
