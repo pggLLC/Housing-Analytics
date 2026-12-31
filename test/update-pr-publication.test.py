@@ -49,6 +49,9 @@ elif args[:2]==['pr','create']:
     prs[args[args.index('--head')+1]] = 1
     with open(state, 'w') as f: json.dump(prs, f)
     print('https://fixture.localhost/pr/1')
+elif args[:2]==['pr','comment']:
+    with open(os.environ['CALLS'] + '.comments', 'a') as f:
+        f.write(json.dumps([args[2], open(args[args.index('--body-file')+1]).read()])+'\\n')
 elif args[0]=='api': print(subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip())
 if os.environ.get('REFUSE') and args[:2]==['workflow','run']: sys.exit(1)
 ''')
@@ -78,6 +81,15 @@ if os.environ.get('REFUSE') and args[:2]==['workflow','run']: sys.exit(1)
             self.assertEqual(sum(x[:2]==['pr','create'] for x in seen),1)
             self.assertEqual(sum(x[:2]==['workflow','run'] for x in seen),4)
             self.assertIn('AUTOMATION_UPDATE_PR=true',(tmp/'env').read_text())
+            # The new candidate asks Codex for a review on the PR it opened, naming what
+            # to check against which source and the files that changed (paul, 31 Dec).
+            asks=[json.loads(x) for x in (tmp/'calls.comments').read_text().splitlines()]
+            self.assertEqual([n for n,_ in asks],['1'], 'one ask, on the PR just opened')
+            ask=asks[0][1]
+            self.assertTrue(ask.startswith('@codex review'), ask)
+            self.assertIn('against the source it names', ask)
+            self.assertIn('- source.txt', ask)
+            self.assertIn(run('git','rev-parse','HEAD').stdout.strip(), ask)
             # An explicitly selected branch stays on that branch in Actions.
             before_calls = calls.read_text()
             run('git', 'checkout', '-b', 'selected-update')

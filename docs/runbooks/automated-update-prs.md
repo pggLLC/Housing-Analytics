@@ -24,8 +24,12 @@ publication follows the reviewed merge to main. Existing documentation and marke
 PR workflows retain their branch processes. Cleanup and the manual ruleset probe
 retain their separate purposes.
 
-Review each generated PR, check its exact candidate SHA and required checks, then
-merge through the owner review process. This migration changes no repository
+Each new candidate also posts an `@codex review` comment on its PR, naming what to
+check against which source and listing the changed files. The ask is sent as the
+update app when it is configured. If it fails, the job only warns, and the Daily PR
+check posts the ask instead. Since paul's "yes to data updates" (31 Dec 2026), an
+update PR merges through the merge queue once Codex is clean on its current head
+and every required check passes, and it is listed in the daily summary. This migration changes no repository
 rulesets, environment restrictions, deploy-key secrets or bypass actors. Keep the
 existing bypass until this PR has been reviewed and a real scheduled update PR
 has passed its required checks and been merged by the owner.

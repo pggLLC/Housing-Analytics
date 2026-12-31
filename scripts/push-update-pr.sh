@@ -110,7 +110,7 @@ on_main=$(git rev-parse --short "origin/$base")
 cat > "$body" <<EOF
 Generated update from workflow run ${GITHUB_RUN_ID} (attempt ${GITHUB_RUN_ATTEMPT:-1}), built on main at ${on_main}.
 
-Each run of this job replaces this candidate with one rebuilt from the current main. codex-clean fails while the candidate is built on an older main: rerun the workflow to rebuild it. Required checks run on the candidate branch. Merge requires owner review.
+Each run of this job replaces this candidate with one rebuilt from the current main. codex-clean fails while the candidate is built on an older main: rerun the workflow to rebuild it. Required checks run on the candidate branch. It merges once Codex is clean on this commit and every required check passes.
 
 Candidate branch: $branch
 Candidate commit: $sha
@@ -118,10 +118,31 @@ EOF
 title=$(git log -1 --format=%s)
 number=$(gh pr list --repo "$GITHUB_REPOSITORY" --base "$base" --head "$branch" --state open --json number --jq '.[0].number // empty')
 if [ -z "$number" ]; then
-  gh pr create --repo "$GITHUB_REPOSITORY" --base "$base" --head "$branch" --title "$title" --body-file "$body"
+  url=$(gh pr create --repo "$GITHUB_REPOSITORY" --base "$base" --head "$branch" --title "$title" --body-file "$body")
+  number=${url##*/}
 else
   gh pr edit "$number" --repo "$GITHUB_REPOSITORY" --title "$title" --body-file "$body"
 fi
+# Each new candidate asks Codex to review it (paul, 31 Dec 2026: data updates merge
+# once Codex is clean and every check passes). The ask names what to check against
+# which source. A failed ask only warns: the Daily PR check asks instead.
+case "$number" in
+  ''|*[!0-9]*) echo "::warning::No PR number for $branch; Codex was not asked." ;;
+  *)
+    files=$(git diff --name-only "origin/$base...HEAD" | head -40 | sed 's/^/- /')
+    {
+      echo '@codex review'
+      echo
+      echo "Automated data update: ${title} (workflow run ${GITHUB_RUN_ID}, candidate ${sha}, built on main at ${on_main})."
+      echo 'Please check each changed file against the source it names (its source, URL and vintage fields, and its entry in js/data-source-inventory.js): values match the source as of its stated date, the vintage is the newest the source publishes and has not gone backwards, and no place, series, field or entry from the previous file is silently dropped or renamed.'
+      echo
+      echo 'Changed files:'
+      echo "$files"
+    } > "$body"
+    gh pr comment "$number" --repo "$GITHUB_REPOSITORY" --body-file "$body" \
+      || echo "::warning::Could not ask Codex to review #$number; the Daily PR check asks instead."
+    ;;
+esac
 if [ -n "${GITHUB_OUTPUT:-}" ]; then
   printf 'update_branch=%s\nupdate_sha=%s\n' "$branch" "$sha" >> "$GITHUB_OUTPUT"
 fi
