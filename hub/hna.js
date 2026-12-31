@@ -948,9 +948,23 @@
       var tens = function (xs) { return D.roundTo(xs.map(function (x) { return x / unit; })).map(function (x) { return x * unit; }); };
       var vals = keys.map(function (k) { return P[k].total; }), shown = {}, r = isCounty ? vals : tens(vals);
       keys.forEach(function (k, i) { shown[k] = r[i]; });
-      var total = r.reduce(function (a, x) { return a + x; }, 0), split = isCounty ? [t.renter, t.owner] : tens([t.renter, t.owner]);
+      // The rent/own split is rounded to add to the shown total, not on its own (export check of 31 Dec 2026, paul
+      // "build the export fixes": Longmont showed 4,380 + 3,280 = 7,660 under a total of 7,650).
+      var fit = function (xs, want) {
+        var f = xs.map(function (x) { return Math.floor(x / unit) * unit; }), left = Math.round((want - f.reduce(function (a, x) { return a + x; }, 0)) / unit);
+        xs.map(function (x, i) { return [x - f[i], i]; }).sort(function (a, b) { return b[0] - a[0]; })
+          .forEach(function (q, j) { if (j < left) f[q[1]] += unit; else if (left < 0 && j >= xs.length + left) f[q[1]] = Math.max(0, f[q[1]] - unit); });
+        return f;
+      };
+      var total = r.reduce(function (a, x) { return a + x; }, 0), split = isCounty ? [t.renter, t.owner] : fit([t.renter, t.owner], total);
       TEN_LEAD[geoid] = total;
       TEN_SPLIT[geoid] = split;
+      // The figures as shown, for the downloads (js/hna/hna-export.js): the PDF and workbook read the count the card shows
+      // rather than build it again (export check of 31 Dec 2026, paul "build the export fixes").
+      var shownParts = {}; keys.forEach(function (k) { shownParts[k] = P[k] && k === 'growth' && P.growth.decline ? 0 : shown[k]; });
+      global.LabHnaTen = global.LabHnaTen || {};
+      global.LabHnaTen[geoid] = { from: t.from, to: t.to, total: total, renter: split[0], owner: split[1], parts: shownParts, decline: !!P.growth.decline,
+        missing: t.missing.slice(), rounded: isCounty ? null : unit };
       // paul 28 Dec 2026 (card, "Fold under the card"): the card shows the total, its four parts as a short list, the
       // rent/own split, the range and the commuter line; every other sentence moves, unchanged, into one fold under it.
       var rows = [], notes = [];

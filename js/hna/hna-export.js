@@ -726,6 +726,33 @@
   }
 
   /** Executive-snapshot rows, labelled as the page's stat cards are. */
+  /* COHO's 10-year count as the place page's card shows it (hub/hna.js tenYearCard sets window.LabHnaTen[geoid]):
+     the downloads print the page's own figures rather than build the count again, so a PDF, workbook or CSV can never
+     differ from the card (export check of 31 Dec 2026, paul "build the export fixes"). Null when the card has not been
+     drawn on this page; the rows then say so rather than show a different figure. */
+  var TEN_PART_LABELS = [['growth', 'For growth'], ['shortToday', 'To ease crowding and low vacancy today (DOLA\u2019s method)'],
+    ['wearOut', 'To replace homes that wear out'], ['rentLimits', 'Tax credit rentals whose rent limits may end']];
+  function _tenShown(geoid) {
+    var all = typeof window !== 'undefined' ? window.LabHnaTen : null, x = all && geoid ? all[String(geoid)] : null;
+    return x && typeof x.total === 'number' ? x : null;
+  }
+  function _tenRounding(x) {
+    return x.rounded ? 'Rounded as on the page, to ' + (x.rounded === 5 ? 'fives (a town under 200 homes)' : 'tens') + ', with the parts adding to the total.' : 'As on the page.';
+  }
+  function _tenRows(geoid) {
+    var x = _tenShown(geoid), from = x ? x.from : 2026, to = x ? x.to : 2036, head = 'Homes needed, ' + from + ' to ' + to + ' (COHO\u2019s 10-year count)';
+    if (!x) return { head: head, rows: [{ label: 'Total, ' + from + ' to ' + to, value: null, note: 'Not in this file: the place page had not drawn its 10-year count when the file was made. Open the place page\u2019s Overview and download again.' }] };
+    var rows = [{ label: 'Total, ' + from + ' to ' + to, value: x.total, note: 'Growth, today\u2019s shortage, homes that wear out and tax credit rent limits that may end (State Demography Office forecast, 2025; Census ACS 2020\u20132024; COHO estimate). ' + _tenRounding(x) }];
+    TEN_PART_LABELS.forEach(function (p) {
+      if (x.parts[p[0]] == null) return;
+      rows.push({ label: p[1], value: x.parts[p[0]], note: p[0] === 'growth' && x.decline ? 'None: the forecast has fewer households in ' + to + ' than today.' : '' });
+    });
+    rows.push({ label: 'Of the total: rentals', value: x.renter, note: '' });
+    rows.push({ label: 'Of the total: owner homes', value: x.owner, note: '' });
+    if (x.missing && x.missing.length) rows.push({ label: 'Not counted', value: null, note: 'Its file did not load on the page: ' + x.missing.join(', ') + '.' });
+    return { head: head, rows: rows };
+  }
+
   function _snapshotRows(d) {
     var s = (d && d.snapshot) || {};
     var hs = (d && d.housingStock) || {};
@@ -1690,6 +1717,7 @@
       ['Region',                        d.geography.region || ''],
       ['', ''],
 
+
       // \u2500\u2500 Data vintages \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
       ['SECTION', 'Data Vintages'],
       ['ACS',                           v.acs || ''],
@@ -1791,6 +1819,16 @@
       ['Has Incomplete Data',                    String(dq.hasIncompleteData)],
       ['Null Critical Metrics (count)',          String(dq.nullCriticalMetrics)],
     ]);
+    // COHO's 10-year count as the page's card shows it, after the geography (paul 31 Dec 2026, "build the export fixes").
+    (function () {
+      var ten = _tenRows(d.geography && d.geography.geoid), at = 0;
+      rows.forEach(function (r, i) { if (!at && r[0] === 'Region') at = i + 2; });
+      if (!at) at = rows.length;
+      var add = [['SECTION', ten.head]].concat(ten.rows.map(function (r) {
+        return [r.label, r.value == null ? UNAVAILABLE + (r.note ? ': ' + r.note : '') : fmtNum(r.value)];
+      }), [['', '']]);
+      Array.prototype.splice.apply(rows, [at, 0].concat(add));
+    })();
 
     function finish(meta) {
       var all = meta ? rows.concat([['', '']], meta.fieldRows) : rows;
@@ -2112,6 +2150,21 @@
      2026 to 2036 and the matched minimum short at 30% AMI. The PDF opened with the 20-year figure and the Census
      and HUD counts instead, so the two led with different numbers. These are the same two sentences, built the
      same way from the same files. No figure is new: the 20-year figure and both counts stay in their sections. */
+  // The town's lead sentence, from the figures its card shows (window.LabHnaTen); null when the card is not drawn.
+  function _placeTenLead(geoid, label) {
+    var x = /^\d{7}$/.test(String(geoid || '')) ? _tenShown(geoid) : null;
+    if (!x) return null;
+    var num = function (n) { return Math.round(n).toLocaleString('en-US'); }, short = String(label || geoid), bits = [];
+    if (!x.decline && x.parts.growth != null) bits.push(num(x.parts.growth) + ' for new households');
+    if (x.parts.shortToday != null) bits.push(num(x.parts.shortToday) + ' to ease crowding and low vacancy today');
+    if (x.parts.wearOut != null) bits.push(num(x.parts.wearOut) + ' to replace homes that wear out');
+    if (x.parts.rentLimits) bits.push(num(x.parts.rentLimits) + ' tax credit rentals whose rent limits may end');
+    var parts = bits.length > 1 ? bits.slice(0, -1).join(', ') + ' and ' + bits[bits.length - 1] : bits.join('');
+    var src = ' (State Demography Office forecast, 2025; Census ACS 2020\u20132024; COHO estimate; ' + _tenRounding(x).replace(/\.$/, '').replace(/^R/, 'r') + '.)';
+    return x.decline
+      ? { kind: '', head: short + '\u2019s forecast has fewer households in ' + x.to + ' than today, so growth adds no homes.', body: 'About ' + num(x.total) + ' are still needed from ' + x.from + ' to ' + x.to + ': ' + parts + '.' + src }
+      : { kind: '', head: short + ' needs about ' + num(x.total) + ' more homes from ' + x.from + ' to ' + x.to + '.', body: parts + '. About ' + num(x.renter) + ' are rentals and ' + num(x.owner) + ' owner homes.' + src };
+  }
   async function _countyLead(geoid, label) {
     var g = String(geoid || '');
     if (!/^\d{5}$/.test(g)) return [];
@@ -2254,7 +2307,9 @@
     out.push({ title: 'Table 3 · Total, existing plus next 10 years', note: cu && ku ? 'A local assessment shows its own study area (DOLA guide p. 49).' : thin,
       rows: cu && ku ? cu.rows.map(function (r, i) { return { label: r.label, value: _fmtN(r.total + ku.rows[i].total) }; }).concat([{ label: 'All homes', value: _fmtN(cu.total + ku.total) }]) : [] });
     out.push({ title: 'Table 4 · Supportive, accessible and visitable homes', note: 'Supportive homes need the government\u2019s own count (HUD\u2019s Point-in-Time count is by Continuum of Care); DOLA counts them on top of Table 3.',
-      rows: [{ label: 'Accessible and visitable (share of the 10-year need)', value: ac ? (ku && ku.parts && ku.parts.decline ? 'None needed for growth' : 'About ' + _fmtN(ac.units) + ' (' + (ac.share * 100).toFixed(1) + '% of ' + ac.base + ' have a disability)') : UNAVAILABLE },
+      // The base is Table 2's growth (DOLA's way, b.years), named as the page names it, not COHO's 2026-2036 count
+      // (export check of 31 Dec 2026, paul "build the export fixes").
+      rows: [{ label: 'Accessible and visitable (share of Table 2\u2019s growth, ' + b.years + ')', value: ac ? (ku && ku.parts && ku.parts.decline ? 'None needed for growth' : 'About ' + _fmtN(ac.units) + ' of the ' + _fmtN(ku.total) + ' new homes (' + (ac.share * 100).toFixed(1) + '% of ' + ac.base + ' have a disability)') : UNAVAILABLE },
         { label: 'Supportive', value: 'Government input needed' }] });
     var pay = b.pay;
     // A town where LEHD counts no jobs has no share of local jobs to give: 0 of 0 is not 0% (Haswell, 8 Dec 2026).
@@ -2667,6 +2722,8 @@
       y += 14;
       let lead = [];
       try { lead = await _countyLead(data.geography.geoid, data.geography.label); } catch (_) { lead = []; }
+      // A town's PDF leads with the count its page's card shows, as a county's does (paul 31 Dec 2026, "build the export fixes").
+      if (!lead.length) { var tl = _placeTenLead(data.geography.geoid, data.geography.label); if (tl) lead = [tl]; }
       if (lead.length) drawSummaryParagraphs(lead);
       if (data.narrativeParts && data.narrativeParts.length) {
         // The page's note points to the homes-needed estimate "elsewhere in this report"; the summary does not carry it.
@@ -3113,6 +3170,12 @@
       var hvRowsX = _homeValueReadings(d);
       hvRowsX.forEach(function (r) { summary.addRow({ k: r.label, v: r.display, n: r.sub }); });
       if (hvRowsX.length) summary.addRow({ k: 'Home value: why the readings differ', n: _homeValueReadingsNote(hvRowsX) });
+
+      // COHO's 10-year count, as the page's card shows it (paul 31 Dec 2026, "build the export fixes").
+      var tenX = _tenRows(d.geography && d.geography.geoid);
+      summary.addRow({});
+      _sectionRow(summary.addRow({ k: tenX.head }));
+      tenX.rows.forEach(function (r) { summary.addRow({ k: r.label, v: r.value == null ? UNAVAILABLE : r.value, n: r.note }); });
 
       // AMI gap: numbers as numbers (a real 0 stays 0), same labels as the PDF.
       summary.addRow({});
