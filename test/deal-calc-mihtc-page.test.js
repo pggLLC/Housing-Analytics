@@ -10,13 +10,19 @@ async function test(name, fn) {
   try { await fn(); passed++; console.log('  PASS ' + name); }
   catch (err) { failed++; console.error('  FAIL ' + name + '\n' + (err && err.stack || err)); }
 }
-async function deal() {
+async function deal(standalone) {
   const p = await openPage('');
   setField(p, 'dc-county-select', '08001');
   await new Promise((r) => setTimeout(r, 600));
   // 100 homes, 60 federal tax credit homes, floor space at the same share; a federal request under capacity leaves a gap.
   setField(p, 'dc-units', 100); setField(p, 'dc-res-sf', 90000); setField(p, 'dc-restricted-sf', 54000);
   setField(p, 'dc-credit-requested', 300000);
+  // Standalone (CHFA: MIHTC cannot be paired with federal or state housing tax credits): no federal tax credit homes,
+  // all 100 at 120% of area income.
+  if (standalone) {
+    ['20', '30', '40', '50', '60', '70', '80', '100', '110'].forEach((t) => setField(p, 'dc-units-' + t, 0));
+    setField(p, 'dc-units-120', 100); setField(p, 'dc-restricted-sf', 90000); setField(p, 'dc-credit-requested', '');
+  }
   p.w.__DealCalc.recalculate();
   return p;
 }
@@ -34,8 +40,8 @@ const money = (n) => '$' + Math.round(n).toLocaleString('en-US');
     close(p);
   });
 
-  await test('20 MIHTC homes: sized by the smaller test, its own source, the gap falls by its equity', async () => {
-    const p = await deal();
+  await test('20 MIHTC homes in a standalone deal: sized by the smaller test, its own source, the gap falls by its equity', async () => {
+    const p = await deal(true);
     const before = p.w.__DealCalc.getResult();
     assert(Number.isFinite(before.gap) && before.gap > 1e6, 'non-vacuous: a gap is left for MIHTC');
     setField(p, 'dc-mihtc-units', 20); setField(p, 'dc-mihtc-price', 0.8);
@@ -58,12 +64,35 @@ const money = (n) => '$' + Math.round(n).toLocaleString('en-US');
   });
 
   await test('no price: the tests show, no equity, and the gap is unknown with the reason', async () => {
-    const p = await deal();
+    const p = await deal(true);
     setField(p, 'dc-mihtc-units', 20);
     const r = p.w.__DealCalc.getResult(), m = r.costBasis.mihtc;
     assert(m.methodOne > 0); assert.equal(m.equity, null);
     assert.match(m.reason, /No public, dated Colorado price/);
     assert.equal(r.gap, null);
+    close(p);
+  });
+
+  // Release register, 31 Dec 2026: beside federal tax credit homes MIHTC was added to the sources. CHFA calls it a
+  // standalone credit; the page now keeps the entries, counts no MIHTC equity, and says why on screen and in the export.
+  await test('beside federal tax credit homes: MIHTC is shown, not counted, and the gap is the gap without it', async () => {
+    const p = await deal();
+    const before = p.w.__DealCalc.getResult();
+    setField(p, 'dc-mihtc-units', 20); setField(p, 'dc-mihtc-price', 0.8);
+    const r = p.w.__DealCalc.getResult(), m = r.costBasis.mihtc;
+    assert(m.entered && m.equity > 0, 'non-vacuous: MIHTC is sized');
+    assert.equal(m.compatible, false);
+    assert.equal(r.creditStack.mihtc, 0);
+    assert(Math.abs(r.gap - before.gap) < 1, 'the gap is unchanged: ' + r.gap + ' vs ' + before.gap);
+    assert.equal(p.d.getElementById('dc-mihtc-units').value, '20', 'the entry is kept');
+    const detail = p.d.getElementById('dc-cb-detail').textContent;
+    assert(detail.includes('Counted in the sources?') && detail.includes('standalone credit'), 'the breakdown says why');
+    assert(detail.includes('MIHTC equity if it stood alone (not counted)'));
+    const snap = p.w.__DealCalcShare.buildSnapshot();
+    assert.equal(snap.outputs.mihtcEquity.value, 0, 'the export counts none');
+    assert.equal(snap.reportMeta.mihtc.counted, false);
+    assert.match(snap.reportMeta.mihtc.notCountedReason, /standalone credit/);
+    assert.deepEqual(p.errors, []);
     close(p);
   });
 

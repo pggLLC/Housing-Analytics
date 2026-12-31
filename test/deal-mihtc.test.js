@@ -89,23 +89,85 @@ t('without the rules file nothing is applied', () => {
 
 // Codex P2 on #3237: MIHTC is sized after any added credit, so Method Two counts that credit's equity (and anything it
 // replaces) at its final amount, and MIHTC never fills a gap the added credit already closed. Invented scenario A
-// figures: 40 federal credit homes and 20 MIHTC homes of 60.
+// figures, standalone: all 60 homes carry MIHTC and none the federal credit (CHFA: MIHTC is standalone).
+const { computeDeal } = require('../js/deal-engine.js');
+const { inputsFor } = require('./helpers/deal-engine-inputs.cjs');
+const STANDALONE = { 'dc-units-30': '0', 'dc-units-40': '0', 'dc-units-50': '0', 'dc-units-60': '0', 'dc-units-120': '60',
+  'dc-mihtc-units': '60', 'dc-mihtc-price': '0.8', 'dc-res-sf': '54000', 'dc-restricted-sf': '54000' };
+// The register's invented mixed case: 40 federal credit homes and 20 MIHTC homes of 60.
+const MIXED = { 'dc-units-30': '10', 'dc-units-40': '10', 'dc-units-50': '10', 'dc-units-60': '10', 'dc-units-120': '20',
+  'dc-mihtc-units': '20', 'dc-mihtc-price': '0.8', 'dc-res-sf': '54000', 'dc-restricted-sf': '36000' };
+const deal = (...parts) => { const i = inputsFor('A'); Object.assign(i.fields, ...parts); return computeDeal(i); };
+
 t('Method Two counts an added credit, sized after it', () => {
-  const { computeDeal } = require('../js/deal-engine.js');
-  const { inputsFor } = require('./helpers/deal-engine-inputs.cjs');
-  const run = (extra) => {
-    const i = inputsFor('A');
-    Object.assign(i.fields, { 'dc-units-30': '10', 'dc-units-40': '10', 'dc-units-50': '10', 'dc-units-60': '10', 'dc-units-120': '20',
-      'dc-mihtc-units': '20', 'dc-mihtc-price': '0.8', 'dc-res-sf': '54000', 'dc-restricted-sf': '36000' }, extra || {});
-    return computeDeal(i);
-  };
   const added = (annual) => ({ 'dc-add-kind': 'other', 'dc-add-annual': String(annual), 'dc-add-years': '10', 'dc-add-price': '0.85',
     'dc-add-fees': '0', 'dc-add-mode': 'supplement', 'dc-add-evidence': 'yes' });
-  const base = run(), some = run(added(300000)), lots = run(added(2000000));
+  const base = deal(STANDALONE), some = deal(STANDALONE, added(300000)), lots = deal(STANDALONE, added(3000000));
+  assert.ok(base.creditStack.mihtc > 0, 'non-vacuous: the standalone deal counts MIHTC equity');
   assert.ok(some.creditStack.counted && some.creditStack.added > 0, 'the added credit is counted');
   near(base.costBasis.mihtc.methodTwo - some.costBasis.mihtc.methodTwo, some.creditStack.added / 0.8 / 5, 'Method Two falls by the added equity');
   assert.ok(lots.creditStack.counted && lots.costBasis.mihtc.methodTwo === 0, 'an added credit that closes the gap leaves Method Two at 0');
   assert.strictEqual(lots.creditStack.mihtc, 0, 'so MIHTC adds no equity');
+});
+
+// CHFA, State Housing Tax Credit Overview, Credit Types (Oct 2026): MIHTC is a "Standalone credit, cannot be paired with
+// other federal or state Housing Tax Credits". Release register, 31 Dec 2026: the gap fell by MIHTC equity with no gate.
+t('the rule is in the rules file, adopted and quoted from CHFA', () => {
+  const r = rules.rules.mihtc_standalone;
+  assert.strictEqual(r.status, 'adopted'); assert.strictEqual(rules.sources[r.source].title, 'CHFA State Housing Tax Credit Overview: Credit Types');
+  assert.strictEqual(r.quote, 'Standalone credit, cannot be paired with other federal or state Housing Tax Credits');
+});
+
+t('beside federal credit homes, MIHTC is not counted: the gap is the gap without it, and the entries are kept', () => {
+  const mixed = deal(MIXED), none = deal(MIXED, { 'dc-mihtc-units': '' });
+  const m = mixed.costBasis.mihtc;
+  assert.ok(m.entered && m.equity > 0, 'non-vacuous: MIHTC is still sized and shown');
+  assert.strictEqual(m.compatible, false);
+  assert.match(m.notCountedReason, /^Not counted: MIHTC is a standalone credit/);
+  assert.match(m.notCountedReason, /federal housing credit \(40 homes\)/);
+  assert.ok(m.limits[0] === m.notCountedReason && m.conditional, 'every export view leads with why');
+  assert.strictEqual(mixed.creditStack.mihtc, 0, 'no MIHTC equity in the sources');
+  near(mixed.creditStack.federal, none.creditStack.federal, 'federal equity unchanged');
+  near(mixed.gap, none.gap, 'the gap is the gap without MIHTC');
+  near(mixed.gapBeforeDeferred, none.gapBeforeDeferred, 'before the deferred fee too');
+  near(mixed.creditStack.investorFees, none.creditStack.investorFees, 'MIHTC investor fees are not taken either');
+  assert.ok(mixed.gapCommitted && (mixed.gapCommitted.gap === null ? none.gapCommitted.gap === null : Math.abs(mixed.gapCommitted.gap - none.gapCommitted.gap) < 0.01),
+    'the committed-only gap matches too');
+  const chk = require('../js/deal-engine.js').dealChecks(mixed);
+  const item = chk.items.find((x) => x.id === 'mihtc_standalone');
+  assert.ok(item && item.status === 'fail' && /CHFA State Housing Tax Credit Overview/.test(item.citation || ''), 'a failing deal check names the conflict');
+  assert.ok(!require('../js/deal-engine.js').dealChecks(none).items.some((x) => x.id === 'mihtc_standalone'), 'no check without MIHTC');
+});
+
+t('the state credit also blocks MIHTC', () => {
+  const r = deal(STANDALONE, { 'dc-state-annual': '500000', 'dc-state-price': '0.85' });
+  if (!(r.costBasis.stateCredit && r.costBasis.stateCredit.entered)) throw new Error('non-vacuous: the state credit is entered (' + JSON.stringify(r.costBasis.stateCredit && r.costBasis.stateCredit.reason) + ')');
+  assert.strictEqual(r.costBasis.mihtc.compatible, false);
+  assert.match(r.costBasis.mihtc.notCountedReason, /state housing credit/);
+  assert.strictEqual(r.creditStack.mihtc, 0);
+});
+
+t('standalone MIHTC still counts, and the gap falls by its equity', () => {
+  const r = deal(STANDALONE), none = deal(STANDALONE, { 'dc-mihtc-units': '' });
+  assert.strictEqual(r.costBasis.mihtc.compatible, true); assert.strictEqual(r.costBasis.mihtc.notCountedReason, null);
+  assert.ok(r.creditStack.mihtc > 0);
+  near(none.gapBeforeDeferred - r.gapBeforeDeferred, r.creditStack.mihtc, 'the gap falls by exactly MIHTC equity');
+  assert.ok(!require('../js/deal-engine.js').dealChecks(r).items.some((x) => x.id === 'mihtc_standalone'));
+});
+
+t('without the standalone rule in the rules file, nothing is gated (a rule is applied only when sourced)', () => {
+  const i = inputsFor('A'); Object.assign(i.fields, MIXED);
+  i.costRules = JSON.parse(JSON.stringify(i.costRules)); delete i.costRules.rules.mihtc_standalone;
+  const r = computeDeal(i);
+  assert.strictEqual(r.costBasis.mihtc.compatible, true);
+  assert.ok(r.costBasis.rules.some((x) => x.key === 'mihtc_standalone' && !x.applied), 'the rules list says it is not applied');
+});
+
+t('grants and loans are unchanged by the gate', () => {
+  const a = deal(MIXED), b = deal(MIXED, { 'dc-mihtc-units': '' });
+  near(a.impactGrant || 0, b.impactGrant || 0, 'grant');
+  near(a.totalLoanPrincipal || 0, b.totalLoanPrincipal || 0, 'loans');
+  near(a.mortgage || 0, b.mortgage || 0, 'first mortgage');
 });
 
 t('every view carries the limits: below the $1M minimum, the amount is conditional (#3273)', () => {

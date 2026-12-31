@@ -1691,10 +1691,30 @@
       gapReason: !Number.isFinite(otherSources) ? 'MIHTC Method Two needs every other source, and the first mortgage is not available yet.' : basisUnknownReason || null,
       rate: fields['dc-mihtc-rate'] === undefined || String(fields['dc-mihtc-rate']).trim() === '' ? null : parseFloat(fields['dc-mihtc-rate']) / 100,
       price: fields['dc-mihtc-price'], fees: fields['dc-mihtc-fees'], newConstruction: !(costSummary.acquisitionEligible > 0), rules: costRules });
-    var mihtcEquity = !mihtc.entered ? 0 : mihtc.equity === null ? NaN : mihtc.equity;
-    if (mihtc.entered && mihtc.equity === null && !basisUnknownReason) basisUnknownReason = mihtc.reason;
+    // methods-spec:begin mihtc-standalone
+    // CHFA: MIHTC is a "Standalone credit, cannot be paired with other federal or state Housing Tax Credits" (State
+    // Housing Tax Credit Overview, Credit Types, October 2026; rule mihtc_standalone). With federal credit homes or the
+    // state credit in the deal, its equity is not counted; what was typed and its sizing are kept and shown, with why.
+    mihtc.compatible = true; mihtc.notCountedReason = null;
+    var standalone = cbm.ruleStatus ? cbm.ruleStatus(costRules, 'mihtc_standalone') : { applied: false };
+    if (mihtc.entered && standalone.applied) {
+      var pairedWith = [];
+      if (chfaRegime && lihtcUnits > 0) pairedWith.push('the federal housing credit (' + lihtcUnits + ' homes)');
+      if (stateCreditApplies) pairedWith.push('the state housing credit');
+      if (pairedWith.length) {
+        mihtc.compatible = false;
+        mihtc.notCountedReason = 'Not counted: MIHTC is a standalone credit and cannot be paired with other federal or state housing tax credits (' +
+          standalone.citation + '). This deal also has ' + pairedWith.join(' and ') + '. Your MIHTC entries are kept; remove the other credit, or the MIHTC homes, to count it.';
+        mihtc.conditional = true;
+        mihtc.limits = [mihtc.notCountedReason].concat(mihtc.limits || []);
+      }
+    }
+    var mihtcCounted = mihtc.entered && mihtc.compatible;
+    var mihtcEquity = !mihtcCounted ? 0 : mihtc.equity === null ? NaN : mihtc.equity;
+    if (mihtcCounted && mihtc.equity === null && !basisUnknownReason) basisUnknownReason = mihtc.reason;
+    // methods-spec:end mihtc-standalone
     creditStack.mihtc = mihtcEquity;
-    if (mihtc.entered) {
+    if (mihtcCounted) {
       gapBeforeDeferred = gapBeforeDeferred - mihtcEquity;
       if (Math.abs(gapBeforeDeferred) < 0.005) gapBeforeDeferred = 0;
     }
@@ -1703,7 +1723,7 @@
     var stateFees = stateCreditApplies && stateCredit.equity !== null ? stateCredit.fees || 0 : 0;
     var stateShare = creditStack.counted && displacedChoice === 'state' && addedCredit.mode === 'substitute' && stateCredit.allowedAnnual > 0
       ? 1 - parseFloat(fields['dc-add-displaced-annual']) / stateCredit.allowedAnnual : 1;
-    creditStack.investorFees = stateFees * stateShare + (creditStack.counted ? addedCredit.fees : 0) + (mihtc.entered && mihtc.equity !== null ? mihtc.fees : 0);
+    creditStack.investorFees = stateFees * stateShare + (creditStack.counted ? addedCredit.fees : 0) + (mihtcCounted && mihtc.equity !== null ? mihtc.fees : 0);
     if (autoBalance) {
       // Defer the smaller of (gap, cap) — never more than needed, never above cap.
       deferredDevFee = Math.max(0, Math.min(deferredCap, gapBeforeDeferred));
@@ -2048,7 +2068,7 @@
         'credit_cap_state_with_4pct', 'acquisition_credit_rate', 'credit_reservation_methods', 'min_debt_coverage', 'high_coverage_credit_reduction',
         'bond_aggregate_basis_test', 'operating_reserve_minimum', 'deferred_fee_repayment_review',
         'pro_forma_vacancy', 'pupa_minimum', 'replacement_reserve_minimum', 'pro_forma_rent_growth', 'pro_forma_expense_growth',
-        'mihtc_applicable_fraction', 'mihtc_income_range', 'mihtc_credit_rate', 'mihtc_three_methods', 'mihtc_request_limits'];
+        'mihtc_applicable_fraction', 'mihtc_income_range', 'mihtc_credit_rate', 'mihtc_three_methods', 'mihtc_request_limits', 'mihtc_standalone'];
     var federalEquity = basis.creditForEquity === null ? null : creditStack.federal;
     result.costBasis = {
       summary: costSummary, grants: grantTreatment, basis: basis, contractorFee: contractorFee,
@@ -2288,6 +2308,11 @@
     var trimmedToNeed = !!(cb && cb.basis && cb.basis.gapMethod && cb.basis.gapMethod.binding);
     if (surplus !== null && surplus > 0.5 && !trimmedToNeed) {
       add('sources_over_cost', 'Sources no more than the cost', 'look', 'Sources exceed the cost by ' + money(surplus) + '. CHFA sizes the credit to the need (Method Two), so an award or a loan this size would be cut; check the cost, the award and the rents.', 'QAP 3.M.1');
+    }
+    // MIHTC is standalone (CHFA, rule mihtc_standalone): entered beside federal or state housing credit, it is not counted.
+    if (cb && cb.mihtc && cb.mihtc.entered && cb.mihtc.compatible === false) {
+      add('mihtc_standalone', 'Middle-income credit not paired with another housing tax credit', 'fail', cb.mihtc.notCountedReason,
+        cb.rules && (cb.rules.filter(function (r) { return r.key === 'mihtc_standalone'; })[0] || {}).citation || null);
     }
     var capB = cb && cb.basis && cb.basis.cap;
     if (result.creditType !== '4' && capB && capB.applied && Number.isFinite(capB.amount) && cb.basis.creditForEquityBasis === 'awarded'

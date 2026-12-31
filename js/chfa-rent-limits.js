@@ -130,6 +130,7 @@
       prop123_petition_unknown: 'Rural resort petition not found for this jurisdiction',
       prop123_petition_other_county: 'That rural resort petition is for a jurisdiction outside the selected county',
       prop123_petition_ended: 'Rural resort petition: 2024 to 2026 approval ended, renewal pending',
+      prop123_petition_date_unconfirmed: 'Rural resort petition: approval end date to confirm, so the program\u2019s own limit applies',
       prop123_rules_missing: 'Prop 123 rent rules unavailable',
       prop123_program_missing: 'Choose a Prop 123 program',
       prop123_no_unit_limits: 'This Prop 123 program restricts no units',
@@ -405,16 +406,27 @@
   // An approved petition holds only for the commitment cycle it was approved in
   // (DOLA: valid "for the duration of the current 3-year commitment cycle"), so
   // an approval with a valid_through date before today no longer applies.
+  // A missing, malformed or impossible end date (such as 2027-02-30) is not read as open-ended: the approval is not
+  // shown as in force until the date is confirmed (release register, 31 Dec 2026).
+  function _realDate(s) {
+    if (typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+    var d = new Date(s + 'T00:00:00Z');
+    return !isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s;
+  }
+  function petitionDateUnconfirmed(petition) {
+    return !!petition && petition.status === 'approved' && !_realDate(petition.valid_through);
+  }
   function petitionInForce(petition, today) {
-    if (!petition || petition.status !== 'approved') return false;
-    var end = petition.valid_through;
-    if (typeof end !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(end)) return true;
-    return String(today || _localToday()) <= end;
+    if (!petition || petition.status !== 'approved' || !_realDate(petition.valid_through)) return false;
+    return String(today || _localToday()) <= petition.valid_through;
   }
   function petitionEnded(petition, today) {
-    return !!petition && petition.status === 'approved' && !petitionInForce(petition, today);
+    return !!petition && petition.status === 'approved' && _realDate(petition.valid_through) && !petitionInForce(petition, today);
   }
   function petitionEndedNote(petition) {
+    if (petitionDateUnconfirmed(petition)) {
+      return (petition.jurisdiction ? petition.jurisdiction + ': ' : '') + 'approval end date to confirm';
+    }
     var cycle = String(petition && petition.approval_cycle || '').replace('-', ' to ');
     return (petition && petition.jurisdiction ? petition.jurisdiction + ': ' : '') +
       (cycle ? cycle + ' approval ended, renewal pending' : 'approval ended, renewal pending');
@@ -432,7 +444,7 @@
     }
     var income = program.income_rule || {};
     var forProgram = (petition.programs || []).some(function (id) { return program.id === id || program.id.indexOf(id + '_') === 0; });
-    var ended = income.rural_resort_petition && forProgram && petitionEnded(petition, today) ? petition : null;
+    var ended = income.rural_resort_petition && forProgram && (petitionEnded(petition, today) || petitionDateUnconfirmed(petition)) ? petition : null;
     var covers = income.rural_resort_petition && forProgram && petitionInForce(petition, today);
     return { petition: covers && _allowance(petition.ami_pct_rental) > 0 ? petition : null, unavailableReason: null, ended: ended };
   }
@@ -502,7 +514,7 @@
     var perUnitMax = petition && income.per_unit_max_ami_pct != null ? petition.ami_pct_rental : income.per_unit_max_ami_pct;
     var averageMax = petition ? petition.ami_pct_rental : income.max_ami_pct;
     if (perUnitMax != null && tier > perUnitMax) {
-      if (found.ended) return blocked('prop123_petition_ended');
+      if (found.ended) return blocked(petitionDateUnconfirmed(found.ended) ? 'prop123_petition_date_unconfirmed' : 'prop123_petition_ended');
       return blocked(income.rural_resort_petition && !petition ? 'tier_above_program_without_petition' : 'tier_above_program');
     }
     if (found.ended) result.caveats.push(petitionEndedNote(found.ended) + ', so the program\u2019s own limit applies.');
@@ -705,6 +717,7 @@
     prop123ProjectAverage: prop123ProjectAverage,
     petitionInForce: petitionInForce,
     petitionEnded: petitionEnded,
+    petitionDateUnconfirmed: petitionDateUnconfirmed,
     petitionEndedNote: petitionEndedNote,
     heraStatus: heraStatus,
     maxGrossRent: maxGrossRent,

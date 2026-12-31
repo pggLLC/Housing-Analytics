@@ -1863,8 +1863,9 @@
     var limits = window.ChfaRentLimits || {};
     var inForce = typeof limits.petitionInForce === 'function' ? limits.petitionInForce : function (x) { return x.status === 'approved'; };
     var ended = typeof limits.petitionEnded === 'function' ? limits.petitionEnded : function () { return false; };
+    var unconfirmed = typeof limits.petitionDateUnconfirmed === 'function' ? limits.petitionDateUnconfirmed : function () { return false; };
     list.filter(function (x) {
-      return (inForce(x) || ended(x)) && Array.isArray(x.county_fips) && x.county_fips.indexOf(_countyFips) !== -1;
+      return (inForce(x) || ended(x) || unconfirmed(x)) && Array.isArray(x.county_fips) && x.county_fips.indexOf(_countyFips) !== -1;
     }).forEach(function (x) {
       var opt = document.createElement('option');
       opt.value = x.jurisdiction;
@@ -3070,7 +3071,7 @@
         <p style="font-size:var(--tiny);color:var(--muted);margin:.35rem 0 0;line-height:1.45;">Equity uses the award when you enter one, otherwise the request (up to capacity), otherwise the capacity.</p>
         <details id="dc-mihtc-wrap" style="margin-top:var(--sp2);">
           <summary style="cursor:pointer;min-height:44px;font-weight:600;font-size:var(--small);">Middle-income credit (MIHTC): rentals for 80% to 120% of area income</summary>
-          <p style="font-size:var(--tiny);color:var(--muted);margin:.35rem 0;line-height:1.45;">Colorado's Middle Income Housing Tax Credit pays for rental homes for households earning 80% to 120% of the area's middle income (up to 140% in rural resort counties). Enter how many homes carry it, and the calculator sizes it the way CHFA's adopted 2027 plan does: the smaller of 30% of the eligible costs for those homes, spread over five years, and the gap left after every other source. For example, 40 of 100 homes on $30,000,000 of eligible costs gives up to $720,000 a year. A home carries one credit, so MIHTC homes are not also federal tax credit homes. CHFA also calls MIHTC a standalone credit that cannot be paired with federal or state housing tax credits (<a href="https://www.chfainfo.com/getattachment/4497af3a-7e4c-4edd-aede-f7db87d51ab7/StateHousingTaxCreditOverviewFlyer-CreditTypes.pdf" target="_blank" rel="noopener">CHFA 2027 overview</a>), so for an MIHTC project leave the federal tax credit rows empty. CHFA has not said whether a separate building or phase on the same site may use them; ask CHFA first.</p>
+          <p style="font-size:var(--tiny);color:var(--muted);margin:.35rem 0;line-height:1.45;">Colorado's Middle Income Housing Tax Credit pays for rental homes for households earning 80% to 120% of the area's middle income (up to 140% in rural resort counties). Enter how many homes carry it, and the calculator sizes it the way CHFA's adopted 2027 plan does: the smaller of 30% of the eligible costs for those homes, spread over five years, and the gap left after every other source. For example, 40 of 100 homes on $30,000,000 of eligible costs gives up to $720,000 a year. A home carries one credit, so MIHTC homes are not also federal tax credit homes. CHFA also calls MIHTC a standalone credit that cannot be paired with federal or state housing tax credits (<a href="https://www.chfainfo.com/getattachment/4497af3a-7e4c-4edd-aede-f7db87d51ab7/StateHousingTaxCreditOverviewFlyer-CreditTypes.pdf" target="_blank" rel="noopener">CHFA 2027 overview</a>), so for an MIHTC project leave the federal tax credit rows empty. With federal tax credit homes or the state credit in the deal, the calculator keeps your MIHTC entries but counts no MIHTC equity, and says why. CHFA has not said whether a separate building or phase on the same site may use them; ask CHFA first.</p>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:var(--sp2);">
             <label style="display:block;font-size:var(--small);color:var(--muted);">Homes with the middle-income credit
               <input id="dc-mihtc-units" type="number" min="0" step="1" placeholder="none" style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);min-height:44px;"></label>
@@ -6017,6 +6018,7 @@
     var mi = cbr.mihtc;
     if (mi && mi.entered) {
       heading('Middle-income credit (MIHTC)');
+      if (mi.compatible === false) row('Counted in the sources?', 'No', mi.notCountedReason);
       if (mi.applicableFraction !== null) row('MIHTC homes’ share of all homes', pct(mi.applicableFraction), mi.mihtcUnits + ' of ' + mi.units + ' homes (' + mi.citations.fraction + ').');
       if (mi.incomeRange) row('Who the homes serve', mi.incomeRange.min + '% to ' + mi.incomeRange.max + '% of area income (' + mi.incomeRange.maxRuralResort + '% in rural resort counties)',
         'Gross rent, utilities included, is capped by law at 30% of the income limit at the AMI level the owner elects, counted at 1 person for a studio and 1.5 people a bedroom otherwise (HB24-1316, C.R.S. 39-22-5402(14)): CHFA’s published rent for that level. The market study assumes a tenant pays up to 40% of income (' + mi.incomeRange.citation + ').');
@@ -6027,7 +6029,7 @@
       row('Test 3, CHFA cost limits', 'Not run', mi.methodThree.reason);
       row('Annual MIHTC', mi.annual === null ? (mi.reason || 'Not available') : fmt(mi.annual) + ' a year',
         mi.annual === null ? null : (mi.setBy === 'cap' ? 'Set by CHFA’s maximum. ' : 'Set by test ' + (mi.setBy === 'basis' ? '1 (basis)' : '2 (gap)') + '. ') + mi.notes.join(' '));
-      if (mi.equity !== null) row('MIHTC equity', fmt(mi.equity), fmt(mi.annual * mi.years) + ' of credit over ' + mi.years + ' years at ' + mi.price + ' per $1' + (mi.fees ? ', less ' + fmt(mi.fees) + ' investor fees.' : '.'));
+      if (mi.equity !== null) row(mi.compatible === false ? 'MIHTC equity if it stood alone (not counted)' : 'MIHTC equity', fmt(mi.equity), fmt(mi.annual * mi.years) + ' of credit over ' + mi.years + ' years at ' + mi.price + ' per $1' + (mi.fees ? ', less ' + fmt(mi.fees) + ' investor fees.' : '.'));
       // The same limits the PDF, JSON and CSV carry (cbr.mihtc.limits; Codex audit #3273).
       row('MIHTC equity pay-in', 'Not modeled', mi.limits[mi.limits.length - 1]);
       if (mi.conditional && mi.equity !== null) row('Can this amount be requested?', 'Not as it stands', mi.belowMinimum ? 'It is under CHFA’s minimum annual request.' : 'A rate above CHFA’s standard rate needs CHFA’s agreement.');
