@@ -154,6 +154,23 @@ def test_a_bot_challenge_page_counts_as_a_failure():
     assert next(p for p in r["pages"] if p["id"] == "dlg-eiaf")["ok"] is False
 
 
+def test_an_ecfr_request_access_page_keeps_the_last_good_snapshot():
+    # eCFR's block page has its own text and links, so it is not an empty page (Codex, #3587).
+    base = run(site())
+    good = next(p for p in base["pages"] if p["id"] == "dlg-eiaf")
+    blocked = ('<title>Federal Register :: Request Access</title>'
+               '<h1>Request Access</h1><p>Due to aggressive automated scraping, programmatic access '
+               'requires a request. Round 2 opens March 2027.</p>'
+               '<a href="/reader-aids/using-federalregister-gov">Reader aids</a>'
+               '<a href="/developers/documentation/api/v1">API documentation (PDF)</a>')
+    r = run(site(eiaf=blocked), previous=base, now="2026-10-16T05:34:00Z")
+    p = next(p for p in r["pages"] if p["id"] == "dlg-eiaf")
+    assert p["ok"] is False and "Request Access" in p["error"], p
+    assert p["title"] == good["title"] and p["key_lines"] == good["key_lines"], "the last good snapshot is kept"
+    assert p.get("documents") == good.get("documents")
+    assert r["changes"]["changed_pages"] == [], "a block page is not a change to the rules"
+
+
 def test_documents_are_removed_only_from_a_page_that_loaded():
     base = run(site(eiaf=OPEN))
     blocked = run(site(blocked=(EIAF,)), previous=base, now="2026-10-16T05:34:00Z")
