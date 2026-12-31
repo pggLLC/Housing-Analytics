@@ -36,6 +36,9 @@
   var _amiLimits = null;       // legacy flat: { 30: $$, 40: $$, ... } (= 2BR ceiling per tier)
   var _amiLimitsByBr = null;   // P7: { 30: { studio, 1br, 2br, 3br, 4br }, ... }
   var _chfaRentTable = null;
+  // CHFA's table as loaded; _chfaRentTable is this, or a copy with the county treated as rural resort when the
+  // "Treat as rural resort" box is ticked (ChfaRentLimits.assumeRuralResort; paul, 30 Dec 2026).
+  var _chfaRawTable = null;
   var _homeRentTable = null;    // data/hud-home-rent-limits-co-2026.json
   var _prop123Rules = null;     // data/policy/prop123-rental-rules.json
   var _costRules = null;        // data/policy/lihtc-underwriting-rules.json (#2160)
@@ -62,7 +65,8 @@
   var _pabMeta = null;      // F25: PAB allocations metadata
   var DEAL_AMI_BANDS = [20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140];
   // Middle-income credit (MIHTC) levels, as CHFA's 2027 MIHTC plan lists them in its market study tables (pp. 38-39):
-  // 80% to 120% of AMI, and 130% and 140% only in the 12 rural resort counties (C.R.S. 39-22-5402(9)).
+  // 80% to 120% of AMI, and 130% and 140% only in rural resort counties (C.R.S. 39-22-5402(9)): CHFA's 12 and the 2 more on the state Division of Housing's list
+  // (data/policy/rural-resort-classification.json), or where the user ticks "Treat this county as rural resort".
   var MIDDLE_INCOME_AMI_BANDS = { 80: true, 90: true, 100: true, 110: true, 120: true, 130: true, 140: true };
   var RURAL_RESORT_ONLY_AMI_BANDS = { 130: true, 140: true };
   var DEFAULT_MINIMUM_SET_ASIDE_ELECTION = '40-60';
@@ -1404,6 +1408,7 @@
     return !!(row && row.rural_resort);
   }
   function syncRuralResortRows() {
+    syncRuralResortAssumption();
     var resort = countyIsRuralResort();
     Object.keys(RURAL_RESORT_ONLY_AMI_BANDS).forEach(function (pct) {
       var wrap = document.getElementById('dc-ami-row-' + pct);
@@ -2279,16 +2284,60 @@
   function getRentLimitsMetadata() {
     var result = rentCeilingFor(60, '2br');
     return { regime: result.regime, method: result.method || null, source: result.source || null,
-      tableYear: result.tableYear == null ? null : result.tableYear, effectiveDate: result.effectiveDate || null };
+      tableYear: result.tableYear == null ? null : result.tableYear, effectiveDate: result.effectiveDate || null,
+      ruralResort: ruralResortStatus() };
+  }
+
+  // Whether the county is rural resort, and on whose word: CHFA's 2026 table ('chfa'), the state Division of
+  // Housing's list ('state', C.R.S. 39-22-5402(9)(c); 130-160% limits estimated), or the user's own tick ('assumed',
+  // limits estimated). Downloads and shared links carry it.
+  function ruralResortStatus() {
+    var row = countyRow(_chfaRentTable);
+    if (!row || !row.rural_resort) return { county: _countyFips, ruralResort: false, basis: null };
+    return { county: _countyFips, ruralResort: true, basis: row.rural_resort_basis || 'chfa',
+      estimated: (row.rural_resort_basis || 'chfa') !== 'chfa' };
+  }
+  function countyRow(table) {
+    var counties = table && Array.isArray(table.counties) ? table.counties : [];
+    return counties.filter(function (c) { return c.fips === _countyFips; })[0] || null;
+  }
+  function assumeRuralResortOn() {
+    var box = document.getElementById('dc-rural-resort-assume');
+    return !!(box && box.checked);
+  }
+  function deriveChfaRentTable() {
+    var L = window.ChfaRentLimits;
+    _chfaRentTable = _chfaRawTable && assumeRuralResortOn() && _countyFips && L && L.assumeRuralResort
+      ? L.assumeRuralResort(_chfaRawTable, _countyFips) : _chfaRawTable;
+  }
+  // The box, and the line that says whose list the county is on. Shown only where it can change something: a county
+  // CHFA and the state both leave off. Larimer also gets the Estes Park note (the state lists the town, the law names
+  // counties; asked of CHFA 30 Dec 2026).
+  function syncRuralResortAssumption() {
+    var wrap = document.getElementById('dc-rr-assume-wrap');
+    var note = document.getElementById('dc-rr-note');
+    if (!wrap || !note) return;
+    var raw = countyRow(_chfaRawTable), st = ruralResortStatus();
+    var name = raw ? raw.county_name + ' County' : 'This county';
+    wrap.hidden = !_countyFips || !raw || !!raw.rural_resort;
+    // Ticked, the note below says it all; the help would repeat it.
+    var help = document.getElementById('dc-rr-assume-help');
+    if (help) help.style.display = st.basis === 'assumed' ? 'none' : 'block';
+    var text = '';
+    if (st.basis === 'state') text = name + ' is rural resort on the state Division of Housing\u2019s list but not in CHFA\u2019s 2026 table, so its 130% and 140% AMI limits are estimates by CHFA\u2019s method (the 100% AMI limit times the level).';
+    else if (st.basis === 'assumed') text = 'Your assumption: ' + name + ' is treated as rural resort, so the 130% and 140% AMI rows use estimated limits. Only the state Division of Housing classifies a county; the credit follows its list.';
+    if (_countyFips === '08069') text = (text ? text + ' ' : '') + 'The state lists the Town of Estes Park as rural resort inside Larimer County. The law\u2019s 140% reach names counties, so whether it applies in Estes Park is a question for CHFA.';
+    note.textContent = text;
+    note.hidden = !text;
   }
 
   function setChfaRentTable(table) {
-    _chfaRentTable = table;
+    _chfaRawTable = table;
     updateAmiLimitsFromFmr(_countyFips);
   }
 
   function rentLimitText(result) {
-    return result.grossRent != null ? '$' + Math.round(result.grossRent).toLocaleString('en-US') + '/mo' :
+    return result.grossRent != null ? '$' + Math.round(result.grossRent).toLocaleString('en-US') + '/mo' + (result.estimated ? ' (estimate)' : '') :
       (window.ChfaRentLimits ? window.ChfaRentLimits.unavailableMessage(result.unavailableReason) : 'Rent limits unavailable');
   }
 
@@ -2365,6 +2414,7 @@
       window.InputProvenance.invalidateGeography(document.getElementById('dealCalcMount') || document, fips || null);
     }
     _countyFips = fips || null;
+    deriveChfaRentTable();
     // The cost builder's permit-based cost follows the county (an entry you typed stays).
     var costBuilderOpen = document.getElementById('dc-cost-builder');
     if (costBuilderOpen && costBuilderOpen.open) prefillCostBuilder();
@@ -2660,25 +2710,30 @@
                Default 2BR for every tier (matches the old single-rent
                behavior). For mixed deals (typical: 30% at 1BR, 60% at
                2BR, 80% at 3BR), change the dropdown per tier. -->
-          <p id="dc-ami-rows-key" style="font-size:var(--tiny);color:var(--muted);margin:0 0 .4rem;">Middle-income rows carry Colorado's middle-income credit (MIHTC) and Prop 123; they are not LIHTC-credit-eligible, so they earn no federal credit. To count 70% and 80% homes as federal tax credit homes, choose the Average Income Test in the federal minimum set-aside election.</p>
-          <div style="display:grid;grid-template-columns:minmax(0,1fr) 70px 100px;gap:0.25rem 0.5rem;font-size:var(--tiny);color:var(--muted);margin-bottom:.2rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;">
-            <span>AMI tier</span><span style="text-align:center;">Units</span><span>Bedrooms</span>
+          <p id="dc-ami-rows-key" style="font-size:var(--tiny);color:var(--muted);margin:0 0 .4rem;">Middle-income rows carry Colorado's middle-income credit (MIHTC) and Prop 123; they are not LIHTC-credit-eligible, so they earn no federal credit. To count 70% and 80% homes as federal tax credit homes, choose the Average Income Test in the federal minimum set-aside election. Each row starts with 2BR homes as an assumption, and the counts are a worked example: change them for your deal.</p>
+          <div id="dc-rr-assume-wrap" hidden style="font-size:var(--tiny);margin:0 0 .4rem;">
+            <label style="display:inline-flex;gap:.4rem;align-items:flex-start;min-height:44px;"><input id="dc-rural-resort-assume" type="checkbox" aria-describedby="dc-rr-assume-help"><span>Treat this county as rural resort (your assumption)</span></label>
+            <span id="dc-rr-assume-help" style="display:block;color:var(--muted);">Opens the 130% and 140% AMI rows with estimated limits. Only the state Division of Housing classifies a county (<a href="https://cdola.colorado.gov/colorado-community-classification" target="_blank" rel="noopener">see the list</a>); the middle-income credit follows that list, not this box.</span>
           </div>
-          <div id="dc-ami-rows" style="display:grid;grid-template-columns:minmax(0,1fr) 70px 100px;gap:0.4rem 0.5rem;align-items:center;">
+          <p id="dc-rr-note" hidden style="font-size:var(--tiny);color:var(--muted);margin:0 0 .4rem;"></p>
+          <div class="dc-ami-head" style="display:grid;gap:0.25rem 0.5rem;font-size:var(--tiny);color:var(--muted);margin-bottom:.2rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;">
+            <span>AMI tier</span><span style="text-align:center;">Units</span><span>Bedrooms</span><span aria-hidden="true"></span>
+          </div>
+          <div id="dc-ami-rows" class="dc-ami-grid" style="display:grid;gap:0.25rem 0.5rem;align-items:center;">
             ${DEAL_AMI_BANDS.map(pct => {
               var lihtcEligible = isLihtcCreditEligiblePct(pct, DEFAULT_MINIMUM_SET_ASIDE_ELECTION);
               var defaultUnits = pct === 20 ? 0 : (lihtcEligible ? 15 : 0);
               var tierLabel = amiBandLabelHtml(pct, DEFAULT_MINIMUM_SET_ASIDE_ELECTION);
               var brOptions = [
                 ['studio', 'Studio'], ['1br', '1BR'],
-                ['2br', '2BR (default)'], ['3br', '3BR'], ['4br', '4BR']
+                ['2br', '2BR'], ['3br', '3BR'], ['4br', '4BR']
               ].map(function (b) {
                 var sel = b[0] === '2br' ? ' selected' : '';
                 return '<option value="' + b[0] + '"' + sel + '>' + b[1] + '</option>';
               }).join('');
               var resortOnly = !!RURAL_RESORT_ONLY_AMI_BANDS[pct];
-              return (resortOnly ? '<div id="dc-ami-row-' + pct + '" data-rural-resort-only style="display:none;grid-column:1 / -1;"><div style="display:grid;grid-template-columns:minmax(0,1fr) 70px 100px;gap:0.4rem 0.5rem;align-items:center;">' : '') + `
-              <label style="display:flex;flex-wrap:wrap;align-items:center;gap:0.4rem;min-height:44px;font-size:var(--small);white-space:normal;min-width:0;">
+              return (resortOnly ? '<div id="dc-ami-row-' + pct + '" data-rural-resort-only style="display:none;grid-column:1 / -1;"><div class="dc-ami-grid" style="display:grid;gap:0.25rem 0.5rem;align-items:center;">' : '') + `
+              <label class="dc-ami-tier" style="display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-start;text-align:left;gap:0.4rem;min-height:44px;font-size:var(--small);white-space:normal;min-width:0;">
                 <input id="dc-chk-${pct}" type="checkbox" ${lihtcEligible ? 'checked' : ''} style="width:16px;height:16px;">
                 <span id="dc-ami-label-${pct}">${tierLabel}</span>
               </label>
@@ -2690,7 +2745,7 @@
                 style="padding:0.35rem 0.4rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);color:var(--text);font-size:var(--small);">
                 ${brOptions}
               </select>
-              <details id="dc-mix-${pct}" class="dc-mix" style="grid-column:1 / -1;margin:0 0 .2rem;">
+              <details id="dc-mix-${pct}" class="dc-mix">
                 <summary style="cursor:pointer;min-height:44px;display:flex;flex-wrap:wrap;align-items:center;gap:0 .4rem;font-size:var(--small);color:var(--link, var(--accent));">Mix sizes<span id="dc-mix-sum-${pct}" style="color:var(--muted);font-size:var(--tiny);"></span></summary>
               <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(60px,1fr));gap:0.35rem;padding:0.2rem 0 0.35rem;">
                 ${SPLIT_BR_TYPES.map(function (br) {
@@ -2707,7 +2762,7 @@
           <div style="font-size:var(--tiny);color:var(--muted);margin:.4rem 0;line-height:1.45;">
             Credit-eligible tiers depend on the elected minimum set-aside; 90% AMI and up
             never generate federal LIHTC equity in this screening model.
-            80%&ndash;120% AMI are middle-income bands (130% and 140% show only in the 12 rural resort counties):
+            80%&ndash;120% AMI are middle-income bands (130% and 140% show only in the 14 rural resort counties on the state&rsquo;s list):
             count the homes that carry Colorado's Middle Income Housing Tax Credit (MIHTC) under
             "Middle-income credit (MIHTC)" below, which sizes it. An 80% home is one or the other,
             a federal average-income home or a middle-income home, never both. Mixed-income deals use IRC §42(c)(1)(B)
@@ -4461,7 +4516,7 @@
     if (taxExemptSel) taxExemptSel.addEventListener('change', recalculate);
     var saleTargetSel = document.getElementById('dc-sale-target-ami');
     if (saleTargetSel) saleTargetSel.addEventListener('change', recalculate);
-    ['dc-rent-limit-regime', 'dc-prop123-program', 'dc-prop123-petition'].forEach(function (id) {
+    ['dc-rent-limit-regime', 'dc-prop123-program', 'dc-prop123-petition', 'dc-rural-resort-assume'].forEach(function (id) {
       var el = document.getElementById(id);
       if (!el) return;
       ['input', 'change'].forEach(function (event) {
@@ -6470,7 +6525,9 @@
                      : 'var(--bad, #dc2626)';
         return '<tr>' +
           '<td style="padding:0.3rem 0.25rem;">' + t.pct + '% AMI</td>' +
-          '<td style="text-align:right;font-weight:700;padding:0.3rem 0.25rem;">' + fmt(t.ceiling) + '/mo</td>' +
+          '<td style="text-align:right;font-weight:700;padding:0.3rem 0.25rem;">' + fmt(t.ceiling) + '/mo' +
+            // A 130-160% limit CHFA does not print here (Hinsdale, Lake, or the user's rural resort box) is an estimate.
+            (rentCeilingFor(t.pct, '2br').estimated ? ' <span style="font-weight:400;color:var(--muted);">(estimate)</span>' : '') + '</td>' +
           '<td style="text-align:right;padding:0.3rem 0.25rem;">' + fmt(t.fmr2br) + '/mo</td>' +
           '<td style="text-align:right;font-weight:600;padding:0.3rem 0.25rem;color:' + gapColor + ';">' + gapSign + fmt(t.gap) + '</td>' +
           '<td style="padding:0.3rem 0.25rem;color:' + statusColor[t.status] + ';font-weight:600;">' + statusLabel[t.status] + '</td>' +

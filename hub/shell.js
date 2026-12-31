@@ -553,7 +553,8 @@
     var suffix = global.LAB_TITLE || 'COHO lab preview';
     document.title = (route.view === 'home' ? suffix : h1.textContent + ' · ' + suffix);
     announce.textContent = h1.textContent;
-    closeMenu();
+    // A re-render for data that arrived (same address) leaves the menu as the reader has it; only a move closes it.
+    if (!render.started || render.last !== location.hash) closeMenu();
     // Keep focus in the search box while typing; otherwise move focus to the new view.
     var input = main.querySelector('input[name="q"]');
     if (input && route.params.get('q') != null) { input.focus(); input.setSelectionRange(input.value.length, input.value.length); }

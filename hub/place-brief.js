@@ -35,7 +35,8 @@
     Promise.all([hna, getJson('data/hna/projections/' + g + '.json'), getJson('data/co_ami_gap_by_county.json'),
       opt('data/hna/vacancy-status.json'), opt('data/hna/chas_affordability_gap.json'), opt('data/hna/lihtc/' + g + '.json'),
       opt('data/hna/workforce-need.json'), opt('data/market/co-construction-labor-cost.json'), opt('data/hna/permits.json'),
-      opt('data/hna/sdo-household-check.json'), opt('data/hna/forecast-error.json'), opt('data/hna/recent-mover-tenure.json'), opt('data/hna/ownership-need.json')]).then(function (r) {
+      opt('data/hna/sdo-household-check.json'), opt('data/hna/forecast-error.json'), opt('data/hna/recent-mover-tenure.json'), opt('data/hna/ownership-need.json'),
+      opt('data/market/chfa_apartment_survey_co.json'), opt('data/market/zori_rents_co.json'), opt('data/hna/second-homes-str.json')]).then(function (r) {
       c.digest = r[0][0]; c.summary = r[0][1]; c.proj = r[1];
       c.vac = r[3] && r[3].geographies ? r[3].geographies[g] || null : null;
       c.chas = r[4] && r[4].counties ? r[4].counties[g] || null : null;
@@ -52,6 +53,17 @@
       c.movers = r[11] && r[11].counties && r[11].counties[g] ? r[11].counties[g].owner_share_used : null;
       // The ownership screen's price class: "priced-out" moves owner growth at or below 80% AMI to rentals (tenYear).
       c.own = r[12] && r[12].records ? r[12].records[g] || null : null;
+      // CHFA's apartment survey: the rental vacancy the carry reads (paul 30 Dec 2026, card "Build both").
+      c.chfa = r[13] || null;
+      // The low count checks' files (paul 30 Dec 2026, "use the low count labels"): CHFA's survey area vacancy over its
+      // quarters, Zillow's county asking rents and the county's seasonal homes. Each is optional.
+      var area = r[13] && r[13].areas ? r[13].areas.filter(function (x) { return (x.counties || []).indexOf(g) !== -1 && (x.vacancy_history || []).length; })[0] : null;
+      var vh = area ? area.vacancy_history.filter(function (q) { return typeof q.vacancy_pct === 'number'; }) : [];
+      c.lowChfa = vh.length ? { area: area.name, avg: Math.round(vh.reduce(function (t, q) { return t + q.vacancy_pct; }, 0) / vh.length * 10) / 10, from: vh[0].quarter, to: vh[vh.length - 1].quarter } : null;
+      var zc = r[14] && r[14].counties ? r[14].counties[g] : null;
+      c.zori = zc && typeof zc.yoy_change_pct === 'number' ? { yoy: zc.yoy_change_pct, month: String(zc.vintage_month || '').slice(0, 7) } : null;
+      var sg = r[15] && r[15].geographies ? r[15].geographies[g] : null;
+      c.seasonal = sg && sg.seasonal_homes ? sg.seasonal_homes.share_of_housing_units : null;
       var cs = r[2].counties; cs = Array.isArray(cs) ? cs : Object.keys(cs).map(function (k) { return cs[k]; });
       c.gap = cs.filter(function (x) { return x.fips === g; })[0] || null;
       // The record's own basis first, then the file's (an ACS fallback record inside a CHAS file is ACS; Codex on HA #3552).
@@ -63,6 +75,11 @@
 
   // Sources, named by the digest's own as_of where it has one.
   var ACS_URL = 'https://data.census.gov/table/ACSDP5Y2024.DP04';
+  // SDO's county household estimates by year, up to its last estimate year (as the county page reads them).
+  function sdoCounts(scr) {
+    var hs = scr && scr.households; if (!hs || !hs.years) return null;
+    var o = {}; hs.years.forEach(function (y, i) { if (y <= hs.last_estimate_year) o[y] = hs.values[i]; }); return o;
+  }
   function src(metric, fallback, url) {
     var label = (metric && metric.as_of) || fallback;
     label = String(label).replace(/^ACS (\d{4})-(\d{4}) 5-year$/, 'Census ACS $1–$2').replace(/^HUD CHAS (\d{4})-(\d{4})$/, 'HUD CHAS $1–$2');
@@ -145,7 +162,7 @@
     var T = D && D.tenYear && grow10 != null ? D.tenYear({ series: ts.incremental_units_needed_tenure_adjusted, baseYear: c.proj.baseYear,
       replacement: (hn.replacement || {}).cumulative_units, ownerShare: ts.owner_share, profile: a, vac: c.vac, chas: c.chas,
       credits: c.credits ? D.rentLimitsEnding(c.credits, null, 2026, 2036) : null, permits: c.permits,
-      check: c.sdo ? { residentShare: c.sdo.new_homes ? c.sdo.new_homes.resident_share : null, lastEstimate: c.sdo.households ? c.sdo.households.last_estimate_year : null } : null, from: 2026, to: 2036,
+      check: c.sdo && D.carryCheck ? D.carryCheck(c.sdo, sdoCounts(c.sdo), c.chfa, g, null) : null, from: 2026, to: 2036,
       movers: c.movers, pricedOut: !!c.own && c.own.affordability_classification === 'priced-out' }) : null;
     if (T && !T.parts.growth) T = null;
     var path = T && D.forecastPath && c.sdo ? D.forecastPath(c.sdo, 2026, 2036) : null;
@@ -176,6 +193,24 @@
       return '<p><strong>Beside this count, not in it: workers who commute in.</strong> About ' + about(wfInc.homes) + ' homes if a quarter of in-commuter households at or below 120% AMI moved closer (' + about(wfInc.people) + ' people commute in; their jobs are counted as households)' +
         (times != null && times >= 1.5 ? ', ' + (times >= 10 ? 'more than 10' : Math.round(times)) + ' times today’s shortage' : '') + ' (<a href="' + LODES_URL + '">Census LEHD LODES, 2024</a>). They are in the 20-year figure.</p>';
     };
+    // The low count check's lines (paul 30 Dec 2026, "use the low count labels"), as the place page's 10-year card shows
+    // them: labels beside the count, never in it.
+    var lowLine = function () {
+      if (!T || !D.lowCountChecks) return '';
+      var hhNow = c.sdo && c.sdo.households ? c.sdo.households.values[c.sdo.households.years.indexOf(c.sdo.households.last_estimate_year)] : null;
+      var q = function (x) { var m = /^(\d{4})-Q(\d)$/.exec(x || ''); return m ? 'Q' + m[2] + ' ' + m[1] : x; };
+      return D.lowCountChecks({ isCounty: true, households: hhNow, total: T.total, shortToday: T.parts.shortToday ? T.parts.shortToday.total : null,
+        jobs: c.wf ? c.wf.jobs_here : null, seasonal: c.seasonal, incommuters25: wfInc ? wfInc.homes : null, chfa: c.lowChfa, zori: c.zori }).map(function (k) {
+        if (k.kind === 'old') return '<p class="ten-check" data-check="old"><strong>May read low.</strong> Today’s shortage starts from DOLA’s 2024 survey and comes to ' + (k.shortToday > 0 ? 'about ' + about(k.shortToday) : 'none') + ' here, but the market has stayed tight since: ' +
+          [k.chfa ? 'apartment vacancy in CHFA’s ' + esc(k.chfa.area) + (/ area$/i.test(k.chfa.area) ? '' : ' area') + ' averaged ' + k.chfa.avg.toFixed(1) + '% from ' + q(k.chfa.from) + ' to ' + q(k.chfa.to) + ' (<a href="' + CHFA_SURVEY_URL + '">CHFA apartment survey</a>)' : '',
+            k.zori ? 'asking rents rose ' + k.zori.yoy.toFixed(1) + '% in the year to ' + monthName(k.zori.month) + ' (<a href="' + ZORI_URL + '">Zillow</a>)' : ''].filter(Boolean).join('; ') + '.</p>';
+        if (k.kind === 'left') return '<p class="ten-check" data-check="left"><strong>' + (k.resort ? 'May read low for a resort county.' : 'Many workers commute in.') + '</strong> ' +
+          [k.perHousehold != null ? 'About ' + about(k.jobs) + ' jobs are located here for ' + about(k.households) + ' households (<a href="' + LODES_URL + '">Census LODES 2024</a>)' : '', k.seasonal != null ? Math.round(k.seasonal * 100) + '% of homes are held for seasonal or occasional use (Census ACS)' : ''].filter(Boolean).join(', and ') +
+          '. The count assumes today’s commuting goes on; local studies that house commuters and fill open jobs here count more.</p>';
+        return '';
+      }).join('');
+    };
+    var CHFA_SURVEY_URL = 'https://www.chfainfo.com/rental-housing/market-research', ZORI_URL = 'https://www.zillow.com/research/data/';
     var wfWhere = c.wf && c.wf.incommuter_households_by_ami && c.wf.incommuter_households_by_ami.outside_county ? c.wf.incommuter_households_by_ami : null;
     var wfInc = c.wf && c.wf.present_incommuter_need && typeof c.wf.present_incommuter_need.move_closer_25 === 'number' ? { homes: c.wf.present_incommuter_need.move_closer_25, people: c.wf.incommuters } : null;
     S.dola = '<a href="' + DOLA_GUIDE + '">DOLA Housing Needs Assessment Guide, pp. 42–46</a>';
@@ -278,7 +313,11 @@
               ? ', less ' + num(cr.built) + ' of the ' + num(cr.permitted) + ' homes permitted in ' + cr.surveyYear + '–' + (cr.to - 1) + ' (<a href="https://www.census.gov/construction/bps/">Census Building Permits Survey</a>): only ' + Math.round(cr.residentShare * 100) + '% of the homes added here from 2014 to 2024 went to people who live here, and the rest became second, seasonal or other empty homes (' + SDO_HH + ')'
               : ', less ' + num(cr.permitted) + ' permitted in ' + cr.surveyYear + '–' + (cr.to - 1) + ' (<a href="https://www.census.gov/construction/bps/">Census Building Permits Survey</a>)') + (cr.lost ? ', and ' + num(cr.lost) + ' homes lost to age in those years are added back' : '') + '.' +
             (cr.seam && Math.abs(cr.seam.step - cr.seam.used) >= 5 ? ' The forecast moves ' + (cr.seam.step < 0 ? 'down ' : 'up ') + num(Math.abs(cr.seam.step)) + ' homes in ' + cr.seam.year + ', the year it takes over from SDO’s counts; that step is a join between two files, so the carry uses the forecast’s next year (' + (cr.seam.used < 0 ? 'down ' : 'up ') + num(Math.abs(cr.seam.used)) + ') instead.' : '')
-            : ' It stands for the survey years: no permit count here carries it to 2026.'));
+            : ' It stands for the survey years: no permit count here carries it to 2026.') +
+          // paul 30 Dec 2026, card "Build both": SDO's own count where it grew faster, and the renter floor while vacancy is low.
+          (cr && cr.observed && cr.observed.used ? ' For ' + cr.observed.from + '–' + cr.observed.to + ' the carry uses the State Demography Office’s own count, ' + num(cr.observed.gain) + ' more households, as it is more than the forecast for those years (' + SDO_HH + ').' : '') +
+          (cr && cr.floor && cr.floor.applied ? ' Rental vacancy is ' + cr.floor.pct.toFixed(1) + '%' + (cr.floor.source === 'chfa' ? ' (CHFA apartment survey, ' + esc(cr.floor.area) + (cr.floor.quarter ? ', ' + cr.floor.quarter : '') + ')' : ' (' + S.acs + ')') + ', under the 5% a healthy market needs, so the count keeps the survey’s ' + num(cr.floor.renter) + ' rentals short.' : '') +
+          (cr && cr.total !== cr.forecastOnly && ((cr.observed && cr.observed.used) || (cr.floor && cr.floor.applied)) ? ' By the forecast and permits alone (the count until 30 Dec 2026) it would be ' + num(cr.forecastOnly) + '.' : ''));
       }
       if (P.wearOut) li.push(num(P.wearOut.total) + ' to replace homes that wear out or are torn down.');
       if (P.rentLimits) li.push(P.rentLimits.total > 0
@@ -291,7 +330,7 @@
     out += '<h2>Homes needed, 2026 to 2036</h2>' +
       (T ? (tenDecline
         ? '<p><strong>The State Demography Office’s forecast has ' + hhTxt + 'fewer households in ' + esc(short) + ' in 2036 than at its 2026 start.</strong> Growth adds no homes, and a falling forecast does not ease today’s shortage. About ' + about(T.total) + ' homes are still needed, about ' + about(T.renter) + ' of them rentals.' + forecastLine() + '</p>'
-        : '<p><strong>About ' + about(T.total) + ' more homes</strong>, about ' + about(T.renter) + ' rentals and ' + about(T.owner) + ' owner homes.' + (grow20 > 0 ? ' Over 20 years, 2024 to 2044, the figure is about ' + about(grow20) + ', counting resident growth and workers who commute in and might move closer.' : '') + forecastLine() + '</p>') + incLine() + tenList()
+        : '<p><strong>About ' + about(T.total) + ' more homes</strong>, about ' + about(T.renter) + ' rentals and ' + about(T.owner) + ' owner homes.' + (grow20 > 0 ? ' Over 20 years, 2024 to 2044, the figure is about ' + about(grow20) + ', counting resident growth and workers who commute in and might move closer.' : '') + forecastLine() + '</p>') + incLine() + lowLine() + tenList()
       : grow10 == null ? '<p>The forecast file has no 2026 to 2036 figure for ' + esc(short) + '.</p>'
       : decline ? '<p><strong>' + esc(short) + '’s forecast has ' + (fin(hh26) && fin(hh36) ? num(Math.abs(hh36 - hh26)) + ' ' : '') + 'fewer households in 2036 than at its 2026 start.</strong> Growth adds no homes' + (lost10 != null ? '; about ' + about(lost10) + ' still need replacing as they wear out.' : '.' + noRep) + '</p>'
         : '<p><strong>About ' + about(need10) + ' more homes</strong>' + (grow20 > 0 ? '. Over 20 years, 2024 to 2044, the figure is about ' + about(grow20) + ', counting workers who commute in and might move closer.' : '.') + '</p>' +

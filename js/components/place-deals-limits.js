@@ -252,11 +252,17 @@
       return isNaN(d) ? s : d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
     };
     var notes = [];
-    if (row.rural_resort) notes.push(esc(row.county_name) + ' is one of the rural resort counties where CHFA also prints tiers above 120% AMI, so the table runs to ' +
+    // Rural resort on the state Division of Housing's list but not in CHFA's table (Lake): CHFA prints no tier above
+    // 120% here, so those rows are estimates by CHFA's method (js/chfa-rent-limits.js estimateTier; paul, 30 Dec 2026).
+    var stateOnly = row.rural_resort && row.rural_resort_basis === 'state';
+    if (row.rural_resort) notes.push(stateOnly
+      ? esc(row.county_name) + ' is rural resort on the state Division of Housing\'s list, not in CHFA\'s table, so the rows above 120% AMI, to ' +
+        Math.max.apply(null, Object.keys(row.regular_tiers).map(Number)) + '%, are estimates by CHFA\'s method (the 100% AMI limit times the level), not figures CHFA prints.'
+      : esc(row.county_name) + ' is one of the rural resort counties where CHFA also prints tiers above 120% AMI, so the table runs to ' +
       Math.max.apply(null, Object.keys(row.regular_tiers).map(Number)) + '%.');
     if (row.hera_special) notes.push('This county also has HERA Special limits, which apply only to tax credit projects placed in service by December 31, 2008. They are in CHFA\'s PDF and are not shown here.');
     return '<p class="pdl-note">Limits for ' + esc(row.county_name) + ' County' + (ctx.place && !multi ? ', which ' + esc(ctx.place) + ' uses' : '') +
-      '. Effective ' + esc(date(m.effective_date)) + '; projects must use them by ' + esc(date(m.implementation_cutoff)) + '. Figures as CHFA prints them.</p>' +
+      '. Effective ' + esc(date(m.effective_date)) + '; projects must use them by ' + esc(date(m.implementation_cutoff)) + '. ' + (stateOnly ? 'Figures as CHFA prints them up to 120% AMI.' : 'Figures as CHFA prints them.') + '</p>' +
       '<h3 style="margin:.6rem 0 .2rem;font-size:1rem">Maximum monthly rent</h3>' + rents +
       '<details class="pdl-fold"><summary>Income limits by household size</summary>' + incomes + '</details>' +
       (notes.length ? '<p class="pdl-note">' + notes.join(' ') + '</p>' : '') +

@@ -56,11 +56,21 @@ const before = gitData(); // earlier CI steps may already have changed data/ (ma
 const r = run();
 const res = byId(r);
 
-test('a county on the owner\'s list and not the site\'s is a mismatch, named', () => {
+test('the rural resort counties now match DOLA\'s list: Hinsdale and Lake are read from the state list (HA #3582)', () => {
   const rr = res['rural-resort-counties'];
+  assert.strictEqual(rr.status, 'match', (rr.differences || []).join('; '));
+});
+
+test('a county on the owner\'s list and not the site\'s is a mismatch, named', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'owner-lists-'));
+  const snap = JSON.parse(fs.readFileSync(path.join(root, 'test/fixtures/owner-lists/rural-resort-counties.json'), 'utf8'));
+  snap.members.push('Clear Creek County');
+  fs.writeFileSync(path.join(dir, 'rural-resort-counties.json'), JSON.stringify(snap));
+  const rr = byId(run(['--only', 'rural-resort-counties'], dir))['rural-resort-counties'];
+  fs.rmSync(dir, { recursive: true });
   assert.strictEqual(rr.status, 'mismatch');
   const chfa = rr.differences.find((d) => d.startsWith('data/chfa-income-rent-limits-2026.json'));
-  if (chfa) assert(/hinsdale/.test(chfa) && /lake/.test(chfa), chfa);
+  assert(chfa && /clear creek/.test(chfa), rr.differences.join('; '));
 });
 
 test('a status that differs is a mismatch; matching statuses are not reported', () => {

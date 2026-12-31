@@ -270,6 +270,15 @@
   // - check.lastEstimate: SDO's last estimate year (2025). In some counties the first forecast year jumps away from it
   //   (Las Animas +271 households in one year, then falling). The step across that seam is a splice between two files,
   //   not growth, so the carry takes the forecast's next step in its place.
+  //
+  // Two more (low-count check, paul 30 Dec 2026, card "Build both"):
+  // - check.observed: SDO's own household count for this place in the estimate years ({ from: survey year, to: last
+  //   estimate year, gain }). Where it shows more growth than the forecast for those years, the carry uses it: the
+  //   forecast's growth is the larger of the two, so a town growing faster than its forecast is not carried to zero
+  //   (Fruita 2024-2025: 95 households counted). The forecast's step after the last estimate is kept.
+  // - check.rentVacancy: rental vacancy now, in percent, with its source (CHFA's statewide apartment survey for the
+  //   county's area, else the Census survey's own rate, cu.parts.rentVacNow). While it is under the 5% target, permits
+  //   have not yet eased the rental part, so the carry never falls below the survey's renter shortage.
   function carryShort(cu, ku, series, base, from, surveyYear, permits, replacement, check) {
     var sy = n(surveyYear) != null ? surveyYear : 2024;
     if (!cu || !ku || !series || base == null || !permits || !permits.years || !permits.units || sy >= from || sy < base) return null;
@@ -296,14 +305,50 @@
     var ra = replacement ? n(replacement[sy - base]) : null, rb = replacement ? n(replacement[from - base]) : null;
     var lost = ra != null && rb != null ? Math.max(0, rb - ra) : null, added = built - (lost || 0);
     // A falling forecast frees no homes for today's shortage (the same rule as keep-up), so a fall counts as zero.
-    var fell = b - a < 0 ? Math.round(a - b) : 0, grew = Math.max(0, b - a), net = grew - added, total = Math.max(0, Math.round(cu.total + net)), owner, renter;
+    var fell = b - a < 0 ? Math.round(a - b) : 0, grew = Math.max(0, b - a), forecastGrew = grew, observed = null;
+    var ob = check.observed;
+    if (ob && n(ob.gain) != null && ob.from === sy && n(ob.to) != null && ob.to >= sy && ob.to < from) {
+      var sl = n(series[ob.to - base]);
+      if (sl != null) {
+        var withObs = ob.gain + (b - sl);
+        observed = { from: ob.from, to: ob.to, gain: Math.round(ob.gain), grew: Math.round(withObs), used: withObs > grew };
+        if (withObs > grew) grew = withObs;
+      }
+    }
+    var net = grew - added, total = Math.max(0, Math.round(cu.total + net)), owner, renter;
+    // The count until 30 Dec 2026 (the forecast's growth and permits alone, no floor), kept beside it: nothing lost.
+    var forecastOnly = Math.max(0, Math.round(cu.total + forecastGrew - added));
     if (net >= 0) {
       var os = ku.total > 0 ? ku.owner / ku.total : (cu.total > 0 ? cu.owner / cu.total : 0);
       owner = Math.round(cu.owner + net * os);
     } else owner = cu.total > 0 ? Math.round(total * cu.owner / cu.total) : 0;
     owner = Math.min(total, Math.max(0, owner)); renter = total - owner;
-    return { total: total, owner: owner, renter: renter, surveyYear: sy, to: from, grew: Math.round(grew), fell: fell, built: Math.round(built), permitted: gross,
-      residentShare: share, seam: seam, lost: lost == null ? null : Math.round(lost), net: Math.round(net) };
+    var rv = check.rentVacancy && n(check.rentVacancy.pct) != null ? { pct: check.rentVacancy.pct, source: check.rentVacancy.source || null, area: check.rentVacancy.area || null, quarter: check.rentVacancy.quarter || null }
+      : (cu.parts && n(cu.parts.rentVacNow) != null ? { pct: cu.parts.rentVacNow * 100, source: 'acs' } : null);
+    var floor = null;
+    if (rv && rv.pct < RENT_VAC * 100) {
+      // The renter part itself is floored, and the owner part is left as carried (Codex on HA #3582: flooring the total
+      // let the rental part fall below the survey's while owner homes filled the total, Mesa 411 rentals against 485).
+      floor = { pct: rv.pct, source: rv.source, area: rv.area || null, quarter: rv.quarter || null, renter: Math.round(cu.renter), applied: renter < Math.round(cu.renter) };
+      if (floor.applied) { renter = Math.round(cu.renter); total = owner + renter; }
+    }
+    return { total: total, owner: owner, renter: renter, surveyYear: sy, to: from, grew: Math.round(grew), forecastGrew: Math.round(forecastGrew), fell: fell, built: Math.round(built), permitted: gross,
+      residentShare: share, seam: seam, lost: lost == null ? null : Math.round(lost), net: Math.round(net), observed: observed, floor: floor, forecastOnly: forecastOnly };
+  }
+
+  // The carry's check for a place, shared by the place page and the county summary so the two never differ.
+  // scr = the county's record in data/hna/sdo-household-check.json; hh = SDO's households here by year ({ 'YYYY': n }:
+  // the county's estimates, or a town's own from data/hna/sdo-muni-households.json); chfa = CHFA's statewide apartment
+  // survey (data/market/chfa_apartment_survey_co.json); countyFips names the area; surveyYear defaults to 2024.
+  function carryCheck(scr, hh, chfa, countyFips, surveyYear) {
+    if (!scr) return null;
+    var c = { residentShare: scr.new_homes ? scr.new_homes.resident_share : null, lastEstimate: scr.households ? scr.households.last_estimate_year : null };
+    var sy = n(surveyYear) != null ? surveyYear : 2024, le = n(c.lastEstimate) != null ? c.lastEstimate : 2025;
+    var a = hh ? n(hh[sy]) : null, b = hh ? n(hh[le]) : null;
+    if (a != null && b != null && le > sy) c.observed = { from: sy, to: le, gain: b - a };
+    var area = chfa && chfa.areas ? chfa.areas.filter(function (x) { return (x.counties || []).indexOf(countyFips) !== -1 && n(x.vacancy_pct) != null; })[0] : null;
+    if (area) c.rentVacancy = { pct: area.vacancy_pct, source: 'chfa', area: area.name, quarter: (chfa.meta || {}).quarter || null };
+    return c;
   }
 
   // DOLA asks that a study's own forecast be set beside the State Demography Office's, and any gap explained ("comparisons
@@ -930,7 +975,33 @@
     return e == null ? null : { pct: e, yearsOut: yearsOut, share: fe.percentile != null ? fe.percentile : 2 / 3 };
   }
 
-  var api = { forecastPath: forecastPath, forecastMiss: forecastMiss, studiesFor: studiesFor, studiesHtml: studiesHtml, underWay: underWay, AS_OF: AS_OF, statusText: statusText, TIERS: TIERS, REGIONAL: REGIONAL, status: status, catchUp: catchUp, keepUp: keepUp, tenYear: tenYear, strainLift: strainLift, GROWTH_RANGE: GROWTH_RANGE, moverSplit: moverSplit, paceCheck: paceCheck, carryShort: carryShort, jobsBeside: jobsBeside, JOLTS_CO: JOLTS_CO, rentLimitsEnding: rentLimitsEnding, accessible: accessible, checklist: checklist, chapter: chapter, roundTo: roundTo, DISP: DISP, displacement: displacement, displacementCategory: displacementCategory, KIT_PARTS: KIT_PARTS, kitBody: kitBody, kitProblem: kitProblem };
+  // Low count checks (paul 30 Dec 2026, "use the low count labels"; COHO low count check, 30 Dec 2026): lines beside the
+  // 10-year count where it may read rough or low. They never change the count. o: { isCounty, households (ACS
+  // 2020-2024), total, shortToday, jobs (LODES jobs located here), seasonal (share of homes held for seasonal use, ACS
+  // B25004), incommuters25 (workforce-need move_closer_25), chfa { area, avg, from, to } (CHFA survey vacancy, average of
+  // its quarters), zori { yoy, month } }. Rules, tested on all 279 places with a count:
+  // - small: a town under 1,000 households (the 26 Dec backtest found small towns' counts rough).
+  // - old: today's shortage at or below 2% of households while CHFA's area vacancy averaged under 4%, or asking rents
+  //   rose 4% or more in a year: the shortage starts from DOLA's 2024 survey and may not show the market since.
+  // - left: at least 2 jobs per household (about the 90th percentile of towns) with 30% or more seasonal homes or
+  //   in-commuter homes (quarter what-if) above the count; or both of those two. Resort when the seasonal share is met.
+  var LOW = { smallHouseholds: 1000, oldShare: 0.02, oldVacancy: 4, oldRent: 4, jobsPerHousehold: 2, minJobs: 500, seasonal: 0.3 };
+  function lowCountChecks(o) {
+    var out = [];
+    if (!o || n(o.total) == null) return out;
+    var hh = n(o.households), st = n(o.shortToday), total = n(o.total);
+    if (!o.isCounty && hh > 0 && hh < LOW.smallHouseholds) out.push({ kind: 'small', households: hh });
+    var vac = o.chfa && n(o.chfa.avg) != null && o.chfa.avg < LOW.oldVacancy ? o.chfa : null;
+    var rent = o.zori && n(o.zori.yoy) != null && o.zori.yoy >= LOW.oldRent ? o.zori : null;
+    if (st != null && hh > 0 && st <= LOW.oldShare * hh && (vac || rent)) out.push({ kind: 'old', shortToday: st, share: st / hh, chfa: vac, zori: rent });
+    var jobs = n(o.jobs), jph = jobs > 0 && hh > 0 ? jobs / hh : null;
+    var seas = n(o.seasonal) != null && o.seasonal >= LOW.seasonal, inc = n(o.incommuters25) != null && o.incommuters25 >= total;
+    if ((jph != null && jph >= LOW.jobsPerHousehold && jobs >= LOW.minJobs && (seas || inc)) || (seas && inc))
+      out.push({ kind: 'left', resort: seas, jobs: jobs, households: hh, perHousehold: jph, seasonal: seas ? o.seasonal : null, incommuters25: inc ? o.incommuters25 : null });
+    return out;
+  }
+
+  var api = { lowCountChecks: lowCountChecks, LOW: LOW, forecastPath: forecastPath, forecastMiss: forecastMiss, studiesFor: studiesFor, studiesHtml: studiesHtml, underWay: underWay, AS_OF: AS_OF, statusText: statusText, TIERS: TIERS, REGIONAL: REGIONAL, status: status, catchUp: catchUp, keepUp: keepUp, tenYear: tenYear, strainLift: strainLift, GROWTH_RANGE: GROWTH_RANGE, moverSplit: moverSplit, paceCheck: paceCheck, carryShort: carryShort, carryCheck: carryCheck, jobsBeside: jobsBeside, JOLTS_CO: JOLTS_CO, rentLimitsEnding: rentLimitsEnding, accessible: accessible, checklist: checklist, chapter: chapter, roundTo: roundTo, DISP: DISP, displacement: displacement, displacementCategory: displacementCategory, KIT_PARTS: KIT_PARTS, kitBody: kitBody, kitProblem: kitProblem };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   global.LabHnaDola = api;
 })(typeof window !== 'undefined' ? window : this);

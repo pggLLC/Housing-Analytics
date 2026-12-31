@@ -1,0 +1,82 @@
+{
+  "meta": {
+    "title": "Colorado rural resort classification (Division of Housing)",
+    "publisher": "Colorado Department of Local Affairs, Division of Housing",
+    "source": "Colorado Community Classification",
+    "source_url": "https://cdola.colorado.gov/colorado-community-classification",
+    "reclassification_url": "https://cdola.colorado.gov/rural-resort-reclassification-petition-process",
+    "checked": "2026-12-30",
+    "law": "C.R.S. 39-22-5402(9)(a) and (9)(c) (HB24-1316, middle-income housing tax credit), signed act pp. 2-3",
+    "law_url": "https://content.leg.colorado.gov/sites/default/files/2024a_1316_signed.pdf",
+    "law_quote": "\"rural resort county\" means any county classified as a rural resort county by the division of housing in the department of local affairs as specified in the final report of the Colorado strategic housing working group, dated July 6, 2021, including updates and modifications to the initial classification of a county.",
+    "note": "The Division of Housing classifies each of Colorado's 64 counties as urban, rural or rural resort, and a county or town may petition it to change. CHFA's 2026 income and rent table marks 12 rural resort counties; the state's list adds Hinsdale and Lake counties. CHFA prints the 130% to 160% AMI tiers only for its 12, so for a county on the state's list and not CHFA's, the site estimates those tiers by CHFA's own method (see estimate_method) and marks them estimated.",
+    "estimate_method": "Income limit at a level = the county's 100% AMI income limit for that household size times the level (130% = 1.3 x the 100% limit). Maximum gross rent = 30% of the income limit for 1 person (studio) or 1.5 people a bedroom, divided by 12, rounded down to the dollar. This reproduces every 130% to 160% figure CHFA printed for its 12 rural resort counties in 2026 (624 of 624 income limits and rents).",
+    "checked_how": "Live page read 30 Dec 2026 12:17 UTC in a browser: 14 counties under \"Rural Resort\" (Hinsdale and Lake among them) and the Town of Estes Park under \"Rural Resort Municipalities\". An older stored copy of the page listed Hinsdale under Rural."
+  },
+  "counties": [
+    {
+      "fips": "08007",
+      "name": "Archuleta"
+    },
+    {
+      "fips": "08015",
+      "name": "Chaffee"
+    },
+    {
+      "fips": "08037",
+      "name": "Eagle"
+    },
+    {
+      "fips": "08049",
+      "name": "Grand"
+    },
+    {
+      "fips": "08051",
+      "name": "Gunnison"
+    },
+    {
+      "fips": "08053",
+      "name": "Hinsdale"
+    },
+    {
+      "fips": "08065",
+      "name": "Lake"
+    },
+    {
+      "fips": "08067",
+      "name": "La Plata"
+    },
+    {
+      "fips": "08091",
+      "name": "Ouray"
+    },
+    {
+      "fips": "08097",
+      "name": "Pitkin"
+    },
+    {
+      "fips": "08107",
+      "name": "Routt"
+    },
+    {
+      "fips": "08111",
+      "name": "San Juan"
+    },
+    {
+      "fips": "08113",
+      "name": "San Miguel"
+    },
+    {
+      "fips": "08117",
+      "name": "Summit"
+    }
+  ],
+  "municipalities": [
+    {
+      "name": "Town of Estes Park",
+      "county_fips": "08069",
+      "county_classification": "urban",
+      "note": "Rural resort on the state's list inside urban Larimer County. The middle-income credit's 140% reach names counties, so the site does not treat Estes Park as rural resort for it; asked of CHFA 30 Dec 2026."
+    }
+  ]
+}

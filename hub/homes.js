@@ -125,7 +125,7 @@
             input('utility_allowance', r.utility_allowance, 'Utility allowance per month', 'number', ' min="0" step="1" inputmode="decimal"') +
             input('fees', r.fees, 'Required monthly fees (blank if none)', 'number', ' min="0" step="1" inputmode="decimal"')) +
         '</div><dl class="row-result">' +
-        (market ? '' : '<div><dt>CHFA ceiling (gross)</dt><dd>' + money(res.limit && res.limit.grossRent) + '</dd></div>' +
+        (market ? '' : '<div><dt>CHFA ceiling (gross)</dt><dd>' + money(res.limit && res.limit.grossRent) + (res.limit && res.limit.estimated ? ' (estimate)' : '') + '</dd></div>' +
           '<div><dt>Highest allowed rent to owner</dt><dd>' + (res.maxNetRent != null ? money(res.maxNetRent) : '—') + '</dd></div>') +
         '<div><dt>Rent to owner</dt><dd>' + money(res.contractRent) + '</dd></div></dl>' +
         (market ? '' : ceilingBar(res, r)) +
@@ -231,7 +231,7 @@
   function scheduleRows(att) {
     return '<div class="table-scroll" role="region" aria-label="Schedule rows" tabindex="0"><table><thead><tr><th scope="col">Size</th><th scope="col">For</th><th scope="col" class="num">Homes</th><th scope="col" class="num">CHFA ceiling</th><th scope="col" class="num">Allowance</th><th scope="col" class="num">Fees</th><th scope="col" class="num">Rent to owner</th></tr></thead><tbody>' +
       att.snapshot.result.rows.map(function (r) {
-        return '<tr><td>' + esc(BR_LABEL[r.bedrooms]) + '</td><td>' + esc(r.isMarket ? 'Market' : r.amiTier + '% AMI') + '</td><td class="num">' + r.count + '</td><td class="num">' + money(r.limit && r.limit.grossRent) + '</td><td class="num">' + money(r.utilityAllowance) + '</td><td class="num">' + money(r.fees) + '</td><td class="num">' + money(r.contractRent) + (r.rowReason ? ' <span class="note">(' + esc(reasonText(r.rowReason)) + ')</span>' : '') + '</td></tr>';
+        return '<tr><td>' + esc(BR_LABEL[r.bedrooms]) + '</td><td>' + esc(r.isMarket ? 'Market' : r.amiTier + '% AMI') + '</td><td class="num">' + r.count + '</td><td class="num">' + money(r.limit && r.limit.grossRent) + (r.limit && r.limit.estimated ? ' (estimate)' : '') + '</td><td class="num">' + money(r.utilityAllowance) + '</td><td class="num">' + money(r.fees) + '</td><td class="num">' + money(r.contractRent) + (r.rowReason ? ' <span class="note">(' + esc(reasonText(r.rowReason)) + ')</span>' : '') + '</td></tr>';
       }).join('') + '</tbody></table></div>';
   }
 

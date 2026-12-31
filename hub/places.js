@@ -405,6 +405,8 @@
     if (!(short > 0) || m == null || !(m < short) || !(nc > 0)) return '';
     return '. Counting the ' + num(nc) + ' ' + (f.noCashWords || 'homes rented for no cash rent') + ', ' + (m === 0 ? 'the count finds no minimum shortfall, which does not mean no need' : 'at least ' + num(m) + ' short');
   }
+  // HUD's smallest sample worth a number: data/hna/jurisdiction-metrics-digest meta min_renters (HA #3574).
+  var MIN_RENTERS = 50;
   function ladder(f, hud, want) {
     var steps = (f.bands || []).filter(function (b) { return ['30', '50', '80', '100'].indexOf(String(b.band)) > -1 && b.households > 0 && b.homes != null; });
     if (steps.length < 2) return '';
@@ -420,7 +422,8 @@
     var worst = hudRows.reduce(function (a, r) { return r.short > 0 && (!a || r.short >= a.short) ? r : a; }, null);
     var first = steps[0], short = first.households - first.homes;
     var priced = per(first) + ' homes for every 100 renter households at or below 30% AMI' + (short > 0 ? ', ' + num(short) + ' short' : '');
-    var finding = worst ? name + ': about ' + num(worst.short) + ' rental homes short for renters up to ' + worst.band + '% AMI, counting only homes these renters can get (HUD). On price alone, ' + priced + '.'
+    var finding = worst && worst.x.renter_households < MIN_RENTERS ? name + ': HUD\u2019s sample here is too small to give a number for renters up to ' + worst.band + '% AMI. On price alone, ' + priced + '.'
+      : worst ? name + ': about ' + num(worst.short) + ' rental homes short for renters up to ' + worst.band + '% AMI, counting only homes these renters can get (HUD). On price alone, ' + priced + '.'
       : hudRows.length ? name + ': ' + priced + ' on price; HUD finds no shortfall of homes these renters can get, up to ' + hudRows[hudRows.length - 1].band + '% AMI.'
       : name + ': ' + priced + (short > 0 ? ' on price alone' : '') + matchedNote(f, first, short);
     var hv = hud && hud.vintage ? hud.vintage : '';
@@ -528,8 +531,12 @@
     var r10 = function (v) { return Math.round(v / 10) * 10; };
     var lo = st.moe != null ? Math.max(0, r10(st.short - st.moe)) : null, hi = st.moe != null ? r10(st.short + st.moe) : null;
     var small = st.short > 0 && lo === 0;
+    // Low count check (paul 30 Dec 2026, "use the low count labels"; HA #3574's digest rule): under 50 renter households
+    // in the band, HUD's sample gives no number worth reading, so none is shown, only what the sample is.
+    var tiny = st.hh < MIN_RENTERS;
     var homes = num(st.short) + ' rental home' + (st.short === 1 ? '' : 's');
-    var head = st.short <= 0 ? name + ': HUD counts no shortfall of rental homes its renters ' + upto(st.band) + ' (AMI) can afford and get.'
+    var head = tiny ? name + ': HUD\u2019s sample here is too small to give a number for renters ' + upto(st.band) + ' (fewer than ' + MIN_RENTERS + ' renter households).'
+      : st.short <= 0 ? name + ': HUD counts no shortfall of rental homes its renters ' + upto(st.band) + ' (AMI) can afford and get.'
       : small ? name + ' may be short about ' + homes + ' its ' + who + ' can afford and get, but HUD\u2019s sample here is small.'
       : name + ' is short about ' + homes + ' its ' + who + ' can afford and get.';
     // HUD's own cost burden for the same renters (Table 7, the place file the Afford tab's burden chart reads), only
@@ -539,14 +546,21 @@
     var bTot = bsum('total'), b30 = bsum('cost_burdened_30pct'), b50 = bsum('cost_burdened_50pct');
     var burden = isFinite(bTot) && isFinite(b30) && isFinite(b50) && Math.round(bTot) === st.hh && st.hh > 0
       ? ' ' + num(Math.round(b30)) + ' of the ' + num(st.hh) + ' pay more than 30% of income for housing; ' + num(Math.round(b50)) + ' pay more than half.' : '';
-    var story = num(st.priced) + ' rental' + (st.priced === 1 ? ' is' : 's are') + ' priced for its ' + num(st.hh) + ' renter households ' + upto(st.band) + '.' +
+    var story = tiny ? 'With so few renters in HUD\u2019s sample, its counts here move by more than any shortfall. The 10-year count of homes needed, above, does not rest on this sample.' : num(st.priced) + ' rental' + (st.priced === 1 ? ' is' : 's are') + ' priced for its ' + num(st.hh) + ' renter households ' + upto(st.band) + '.' +
       (st.others > 0 ? ' Higher earners rent ' + num(st.others) + ' of them, leaving ' + num(st.get) + '.' : ' Higher earners rent none of them.') +
       (st.short > 0 ? (st.above >= st.short / 2 ? ' Renters without one still live here, mostly in homes priced above what they can afford.'
         : ' Renters without one still live here, in homes priced above what they can afford or in homes HUD does not price (no full kitchen or plumbing).') : '') +
       burden;
     // COHO works the range out; HUD publishes no margin for the shortfall (QA 6 Dec 2026, F3), so it is labelled COHO's.
-    var range = st.short > 0 && st.moe != null ? '<p class="lw-moe">' + esc((small ? 'HUD\u2019s sample is small here. ' : '') +
-      'COHO estimate from HUD CHAS data: likely ' + (small ? 'anywhere from ' : '') + num(lo) + ' to ' + num(hi) + ' homes short (approximate 90% range).') + '</p>' : '';
+    // paul 30 Dec 2026 (card, "Margin line where range hits 0"): a low end of 0 came from cutting the margin at zero,
+    // not from evidence, so where the range reaches 0 the line gives the margin instead of a range.
+    // Where the low end rounds to 0 but the margin is narrower than the count, the range is kept, its low end "under 10".
+    var wide = small && st.moe >= st.short;
+    var range = !tiny && st.short > 0 && st.moe != null ? '<p class="lw-moe">' + esc(small && !wide
+      ? 'COHO estimate from HUD CHAS data: likely under 10 to ' + num(hi) + ' homes short (approximate 90% range).'
+      : wide
+      ? 'HUD\u2019s sample here is small: COHO\u2019s margin on this count, about \u00b1' + num(Math.max(10, r10(st.moe))) + ' homes (approximate 90%, from HUD CHAS margins), is wider than the count, so the true number could be well above or below it.'
+      : 'COHO estimate from HUD CHAS data: likely ' + num(lo) + ' to ' + num(hi) + ' homes short (approximate 90% range).') + '</p>' : '';
     // paul, 4 Dec 2026 ("show it, don't write it"; visual redesign, Home and place page first): the two bars share one
     // scale and both start with the homes left for this band, so the green parts line up and the rest of the renter bar
     // is what is left over: the shortfall where the story band's count holds on its face (renters = left + short).
@@ -598,7 +612,7 @@
     // Census line is the same price-only count the Recommendation strip draws, so the two pages now agree on their face.
     var cb = (bands || []).filter(function (b) { return String(b.band) === String(st.band); })[0];
     var pair = null;
-    if (cb && cb.households > 0 && cb.homes != null && st.census != null) {
+    if (!tiny && cb && cb.households > 0 && cb.homes != null && st.census != null) {
       var hp = Math.round(st.get / st.hh * 100), cp = Math.round(cb.homes / cb.households * 100);
       var lo2 = Math.min(st.short, st.census), hi2 = Math.max(st.short, st.census);
       var vint = String(hud.vintage || '2019-2023').replace('-', '\u2013');
@@ -614,11 +628,11 @@
       var title = hi2 === lo2 ? name + ': ' + (lo2 > 0 ? 'about ' + num(lo2) + ' homes short' : 'no shortfall') + ' for renters up to ' + st.band + '% AMI, by both counts'
         : name + ': ' + num(lo2) + ' to ' + num(hi2) + ' homes short for renters up to ' + st.band + '% AMI, depending on how they are counted';
       pair = { title: title, html: '<div class="lw-pair"><p class="lw-pair-h"><strong>Two counts for renters up to ' + esc(st.band) + '% AMI</strong></p><ul class="lw-pairs">' +
-        line('hud', 'Homes these renters can get', 'HUD CHAS ' + vint + ', income limit sized to the household', hp, st.short, st.short > 0 && lo != null ? ' (' + num(lo) + ' to ' + num(hi) + ')' : '') +
+        line('hud', 'Homes these renters can get', 'HUD CHAS ' + vint + ', income limit sized to the household', hp, st.short, st.short > 0 && lo != null ? (small && !wide ? ' (under 10 to ' + num(hi) + ')' : small ? ' (margin \u00b1' + num(Math.max(10, r10(st.moe))) + ')' : ' (' + num(lo) + ' to ' + num(hi) + ')') : '') +
         line('cen', 'Homes priced for them, whoever rents', gapChas(wr) ? 'HUD CHAS ' + vint + ', price alone' : 'Census ACS 2020\u20132024, one four-person income limit', cp, st.census, (st.census > 0 && st.census > cb.households - cb.homes ? ', counting the gap at lower incomes' : '') + (st.census > 0 ? ' (no margin published)' : '')) +
         '</ul><p class="note lw-pair-why">' + esc(why) + '</p></div>' };
     }
-    return { st: st, head: head, story: story, pair: pair, body: bars + '<p class="lw-story">' + esc(story) + '</p>' + notCount + range + (pair ? pair.html : '') + how + more }; // picture first, then the words (4 Dec 2026)
+    return { st: st, tiny: tiny, head: head, story: story, pair: pair, body: (tiny ? '' : bars) + '<p class="lw-story">' + esc(story) + '</p>' + (tiny ? '' : notCount) + range + (pair ? pair.html : '') + how + more }; // picture first, then the words (4 Dec 2026)
   }
 
   // The one shortfall lead every page uses (figure check 21 Dec 2026, fix 1): HUD's count and the Census price-only

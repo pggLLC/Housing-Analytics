@@ -1194,3 +1194,32 @@ mark {
 .hna-dev-context > summary { min-height: 44px; padding: .5rem .85rem; font-weight: 600; }
 .hna-dev-context > p { margin: .6rem .85rem 0; }
 .hna-dev-context > p:last-child { margin-bottom: .75rem; }
+
+/* Deal calculator income-level rows: one line a row, like the hub's unit grid (paul 30 Dec 2026: "so wide!"). */
+.dc-ami-head, .dc-ami-grid { grid-template-columns: minmax(0, 1fr) 114px 128px 6.5rem; }
+.dc-ami-grid > .dc-mix { grid-column: 4; margin: 0; border: 0; border-radius: 0; background: none; overflow: visible; }
+.dc-ami-grid > .dc-mix > summary { padding: 0; min-height: 44px; background: none; justify-content: flex-start; gap: 0 .3rem; flex-wrap: wrap; font-weight: 400; font-size: var(--small); color: var(--link, var(--accent)) !important; border: 0; }
+.dc-ami-grid > .dc-mix[open] { grid-column: 1 / -1; padding-bottom: .35rem; }
+.dc-ami-grid > .dc-mix[open] > summary { background: none; border: 0; }
+.dc-ami-grid > .dc-ami-tier { flex-wrap: nowrap; align-items: center; }
+#dc-rr-assume-help a { display: inline; min-height: 0; padding: 0; }
+/* Wide screens: each row field's provenance button sits before the field as a 44px target drawn as a small circled i
+   (its definition and source panel still open from it). Phones keep the tag under the field. */
+@media (min-width: 601px) {
+  .dc-ami-grid > .input-prov-field { display: flex; align-items: center; gap: 0; }
+  .dc-ami-grid > .input-prov-field > input, .dc-ami-grid > .input-prov-field > select { order: 2; flex: 1 1 auto; min-width: 0; }
+  body.tool-page main .dc-ami-grid > .input-prov-field > .input-prov--illustrative,
+  body.tool-page main .dc-ami-grid > .input-prov-field > .input-prov--assumption { order: 1; position: relative !important; flex: 0 0 44px; width: 44px; height: 44px; min-height: 44px !important; padding: 0 !important; margin: 0 !important; border: 0 !important; background: none !important; color: transparent !important; font-size: 0 !important; display: block !important; }
+  body.tool-page main .dc-ami-grid > .input-prov-field > .input-prov--illustrative::before,
+  body.tool-page main .dc-ami-grid > .input-prov-field > .input-prov--assumption::before { inset: 0; }
+  body.tool-page main .dc-ami-grid > .input-prov-field > .input-prov--illustrative::after,
+  body.tool-page main .dc-ami-grid > .input-prov-field > .input-prov--assumption::after { content: "i"; position: absolute; top: 10px; left: 10px; width: 22px; height: 22px; border: 1px solid var(--border); border-radius: 50%; background: var(--card); display: flex; align-items: center; justify-content: center; font: italic 700 12px/1 Georgia, serif; color: var(--muted); }
+  .dc-ami-grid > .input-prov-field > .input-prov-detail, .dc-ami-grid > .input-prov-field > [id$="-prov-detail"] { order: 3; }
+}
+@media (max-width: 600px) {
+  .dc-ami-head, .dc-ami-grid { grid-template-columns: minmax(0, 1fr) 60px 76px; gap: .2rem .35rem; }
+  .dc-ami-head > span:last-child { display: none; }
+  .dc-ami-grid > .dc-mix { grid-column: 1 / -1; }
+  .dc-ami-grid > .dc-mix > summary { min-height: 32px; justify-content: flex-end; }
+  .dc-ami-grid > .dc-mix[open] > summary { justify-content: flex-start; }
+}

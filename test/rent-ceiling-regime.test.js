@@ -254,7 +254,10 @@ async function test(name, fn) {
         assert(caption.includes(expected.source));
         if (expected.tableYear != null) assert(caption.includes(String(expected.tableYear)));
         const snap = w.__DealCalcShare.buildSnapshot();
-        assert.deepEqual(plain(snap.rentLimits), meta);
+        const { ruralResort, ...rentMeta } = plain(snap.rentLimits);
+        assert.deepEqual(rentMeta, meta);
+        // The download says whose word the county's rural resort status rests on (paul, 30 Dec 2026): Denver is not one.
+        assert.deepEqual(ruralResort, { county: '08031', ruralResort: false, basis: null });
         assert.equal(snap.inputs['rent-limit-regime'], regime);
         assert.equal(new URL(asQuery(snap.url)).searchParams.get('rent-limit-regime'), regime);
 
@@ -263,7 +266,7 @@ async function test(name, fn) {
         w.jspdf = { jsPDF: pdf.jsPDF };
         await w.__DealCalcShare.exportPdf(); pdf.assertSupported();
         assert(pdf.saved, 'PDF generated');
-        assert.deepEqual(JSON.parse(pdf.properties.subject).rentLimits, meta);
+        assert.deepEqual(JSON.parse(pdf.properties.subject).rentLimits, { ...meta, ruralResort: { county: '08031', ruralResort: false, basis: null } });
       }
     } finally { w.close(); }
   });

@@ -2131,7 +2131,8 @@
       });
     };
     var got = await Promise.all([get('data/hna/projections/' + g + '.json'), get('data/hna/summary/' + g + '.json'), _loadGapFiles(),
-      get('data/hna/vacancy-status.json'), get('data/hna/chas_affordability_gap.json'), get('data/hna/lihtc/' + g + '.json'), dola(), get('data/hna/permits.json'), get('data/hna/sdo-household-check.json')]);
+      get('data/hna/vacancy-status.json'), get('data/hna/chas_affordability_gap.json'), get('data/hna/lihtc/' + g + '.json'), dola(), get('data/hna/permits.json'), get('data/hna/sdo-household-check.json'),
+      get('data/market/chfa_apartment_survey_co.json'), get('data/hna/recent-mover-tenure.json'), get('data/hna/ownership-need.json')]);
     var proj = got[0], summ = got[1], gr = _gapRecordFor(g, got[2] || undefined);
     var fin = function (x) { return typeof x === 'number' && isFinite(x); };
     var num = function (n) { return fin(n) ? Math.round(n).toLocaleString('en-US') : '—'; };
@@ -2156,11 +2157,20 @@
       var pf = got[7], permits = pf && pf.years && pf.counties && pf.counties[g] ? { years: pf.years, units: pf.counties[g].units_total } : null;
       // Permits count at the resident share of new homes, and the 2025→2026 seam step is skipped, as on the page.
       var sc = got[8] && got[8].counties ? got[8].counties[g] || null : null;
-      var check = sc ? { residentShare: sc.new_homes ? sc.new_homes.resident_share : null, lastEstimate: sc.households ? sc.households.last_estimate_year : null } : null;
+      // The carry's check, movers' rates and price class come from the same files and functions as the page
+      // (hub/place-brief.js: D.carryCheck, recent-mover-tenure.json, ownership-need.json), so the PDF and the
+      // summary give one count (Codex, HA #3582).
+      var hs = sc && sc.households, hh = null;
+      if (hs && hs.years) { hh = {}; hs.years.forEach(function (y, i) { if (y <= hs.last_estimate_year) hh[y] = hs.values[i]; }); }
+      var check = sc ? (D.carryCheck ? D.carryCheck(sc, hh, got[9] || null, g, null)
+        : { residentShare: sc.new_homes ? sc.new_homes.resident_share : null, lastEstimate: sc.households ? sc.households.last_estimate_year : null }) : null;
+      var mv = got[10] && got[10].counties && got[10].counties[g] ? got[10].counties[g].owner_share_used : null;
+      var own = got[11] && got[11].records ? got[11].records[g] || null : null;
       T = D.tenYear({ series: ts.incremental_units_needed_tenure_adjusted, baseYear: proj && proj.baseYear, replacement: (hn.replacement || {}).cumulative_units,
         ownerShare: ts.owner_share, profile: acs, vac: vacF && vacF.geographies ? vacF.geographies[g] || null : null,
         chas: chasF && chasF.counties ? chasF.counties[g] || null : null,
-        credits: lih && lih.features ? D.rentLimitsEnding(lih.features, null, 2026, 2036) : null, permits: permits, check: check, from: 2026, to: 2036 });
+        credits: lih && lih.features ? D.rentLimitsEnding(lih.features, null, 2026, 2036) : null, permits: permits, check: check, from: 2026, to: 2036,
+        movers: mv, pricedOut: !!own && own.affordability_classification === 'priced-out' });
       if (T && !T.parts.growth) T = null;
     }
     if (T) {

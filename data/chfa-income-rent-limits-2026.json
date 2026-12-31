@@ -60,7 +60,19 @@
     "hera_special_note": "HERA Special limits apply only to Housing Tax Credit projects placed in service on or before 12.31.2008. The same county can have BOTH HERA and non-HERA limits; consumers should pick the set that matches the project's PIS date.",
     "rural_resort_note": "Prop 123 (CO 2022) extends income/rent eligibility up to 160% AMI in 12 rural-resort counties: Archuleta, Chaffee, Eagle, Grand, Gunnison, La Plata, Ouray, Pitkin, Routt, San Juan, San Miguel, Summit. CHFA publishes the additional 130-160% tiers for these counties only.",
     "generated_at": "2026-06-14T04:09:55Z",
-    "generator": "scripts/fetch_chfa_limits.py"
+    "generator": "scripts/fetch_chfa_limits.py",
+    "rural_resort_classification": {
+      "source": "Colorado Community Classification, Colorado Department of Local Affairs, Division of Housing",
+      "source_url": "https://cdola.colorado.gov/colorado-community-classification",
+      "checked": "2026-12-30",
+      "file": "data/policy/rural-resort-classification.json",
+      "added_by_state_list": [
+        "Hinsdale",
+        "Lake"
+      ],
+      "estimate_method": "Income limit at a level = the county's 100% AMI income limit for that household size times the level (130% = 1.3 x the 100% limit). Maximum gross rent = 30% of the income limit for 1 person (studio) or 1.5 people a bedroom, divided by 12, rounded down to the dollar. This reproduces every 130% to 160% figure CHFA printed for its 12 rural resort counties in 2026 (624 of 624 income limits and rents)."
+    },
+    "rural_resort_state_note": "CHFA's 12 carry rural_resort_basis \"chfa\". The Division of Housing's list also classifies Hinsdale and Lake as rural resort (rural_resort_basis \"state\"); their 130-160% tiers are estimated by CHFA's method and carry \"estimated\": true."
   },
   "county_count": 64,
   "counties": [
@@ -1460,7 +1472,8 @@
             "8p": 40410
           }
         }
-      }
+      },
+      "rural_resort_basis": "chfa"
     },
     {
       "fips": "08009",
@@ -3369,7 +3382,8 @@
             "8p": 46500
           }
         }
-      }
+      },
+      "rural_resort_basis": "chfa"
     },
     {
       "fips": "08017",
@@ -7255,7 +7269,8 @@
           }
         }
       },
-      "hera_tiers": {}
+      "hera_tiers": {},
+      "rural_resort_basis": "chfa"
     },
     {
       "fips": "08039",
@@ -9070,7 +9085,8 @@
           }
         }
       },
-      "hera_tiers": {}
+      "hera_tiers": {},
+      "rural_resort_basis": "chfa"
     },
     {
       "fips": "08051",
@@ -9419,13 +9435,14 @@
           }
         }
       },
-      "hera_tiers": {}
+      "hera_tiers": {},
+      "rural_resort_basis": "chfa"
     },
     {
       "fips": "08053",
       "county_name": "Hinsdale",
       "hera_special": false,
-      "rural_resort": false,
+      "rural_resort": true,
       "regular_tiers": {
         "120": {
           "tier": 120,
@@ -9686,9 +9703,94 @@
             "7p": 24160,
             "8p": 25720
           }
+        },
+        "130": {
+          "tier": 130,
+          "max_rents": {
+            "0br": 2216,
+            "1br": 2375,
+            "2br": 2850,
+            "3br": 3292,
+            "4br": 3672
+          },
+          "income_limits": {
+            "1p": 88660,
+            "2p": 101400,
+            "3p": 114010,
+            "4p": 126620,
+            "5p": 136760,
+            "6p": 146900,
+            "7p": 157040,
+            "8p": 167180
+          },
+          "estimated": true
+        },
+        "140": {
+          "tier": 140,
+          "max_rents": {
+            "0br": 2387,
+            "1br": 2558,
+            "2br": 3069,
+            "3br": 3545,
+            "4br": 3955
+          },
+          "income_limits": {
+            "1p": 95480,
+            "2p": 109200,
+            "3p": 122780,
+            "4p": 136360,
+            "5p": 147280,
+            "6p": 158200,
+            "7p": 169120,
+            "8p": 180040
+          },
+          "estimated": true
+        },
+        "150": {
+          "tier": 150,
+          "max_rents": {
+            "0br": 2557,
+            "1br": 2741,
+            "2br": 3288,
+            "3br": 3798,
+            "4br": 4237
+          },
+          "income_limits": {
+            "1p": 102300,
+            "2p": 117000,
+            "3p": 131550,
+            "4p": 146100,
+            "5p": 157800,
+            "6p": 169500,
+            "7p": 181200,
+            "8p": 192900
+          },
+          "estimated": true
+        },
+        "160": {
+          "tier": 160,
+          "max_rents": {
+            "0br": 2728,
+            "1br": 2924,
+            "2br": 3508,
+            "3br": 4052,
+            "4br": 4520
+          },
+          "income_limits": {
+            "1p": 109120,
+            "2p": 124800,
+            "3p": 140320,
+            "4p": 155840,
+            "5p": 168320,
+            "6p": 180800,
+            "7p": 193280,
+            "8p": 205760
+          },
+          "estimated": true
         }
       },
-      "hera_tiers": {}
+      "hera_tiers": {},
+      "rural_resort_basis": "state"
     },
     {
       "fips": "08055",
@@ -11523,7 +11625,7 @@
       "fips": "08065",
       "county_name": "Lake",
       "hera_special": false,
-      "rural_resort": false,
+      "rural_resort": true,
       "regular_tiers": {
         "120": {
           "tier": 120,
@@ -11784,9 +11886,94 @@
             "7p": 28480,
             "8p": 30320
           }
+        },
+        "130": {
+          "tier": 130,
+          "max_rents": {
+            "0br": 2613,
+            "1br": 2799,
+            "2br": 3360,
+            "3br": 3883,
+            "4br": 4332
+          },
+          "income_limits": {
+            "1p": 104520,
+            "2p": 119470,
+            "3p": 134420,
+            "4p": 149370,
+            "5p": 161330,
+            "6p": 173290,
+            "7p": 185120,
+            "8p": 197080
+          },
+          "estimated": true
+        },
+        "140": {
+          "tier": 140,
+          "max_rents": {
+            "0br": 2814,
+            "1br": 3015,
+            "2br": 3619,
+            "3br": 4182,
+            "4br": 4665
+          },
+          "income_limits": {
+            "1p": 112560,
+            "2p": 128660,
+            "3p": 144760,
+            "4p": 160860,
+            "5p": 173740,
+            "6p": 186620,
+            "7p": 199360,
+            "8p": 212240
+          },
+          "estimated": true
+        },
+        "150": {
+          "tier": 150,
+          "max_rents": {
+            "0br": 3015,
+            "1br": 3230,
+            "2br": 3877,
+            "3br": 4481,
+            "4br": 4998
+          },
+          "income_limits": {
+            "1p": 120600,
+            "2p": 137850,
+            "3p": 155100,
+            "4p": 172350,
+            "5p": 186150,
+            "6p": 199950,
+            "7p": 213600,
+            "8p": 227400
+          },
+          "estimated": true
+        },
+        "160": {
+          "tier": 160,
+          "max_rents": {
+            "0br": 3216,
+            "1br": 3446,
+            "2br": 4136,
+            "3br": 4780,
+            "4br": 5332
+          },
+          "income_limits": {
+            "1p": 128640,
+            "2p": 147040,
+            "3p": 165440,
+            "4p": 183840,
+            "5p": 198560,
+            "6p": 213280,
+            "7p": 227840,
+            "8p": 242560
+          },
+          "estimated": true
         }
       },
-      "hera_tiers": {}
+      "hera_tiers": {},
+      "rural_resort_basis": "state"
     },
     {
       "fips": "08067",
@@ -12135,7 +12322,8 @@
           }
         }
       },
-      "hera_tiers": {}
+      "hera_tiers": {},
+      "rural_resort_basis": "chfa"
     },
     {
       "fips": "08069",
@@ -16532,7 +16720,8 @@
           }
         }
       },
-      "hera_tiers": {}
+      "hera_tiers": {},
+      "rural_resort_basis": "chfa"
     },
     {
       "fips": "08093",
@@ -17661,7 +17850,8 @@
             "8p": 59850
           }
         }
-      }
+      },
+      "rural_resort_basis": "chfa"
     },
     {
       "fips": "08099",
@@ -19449,7 +19639,8 @@
           }
         }
       },
-      "hera_tiers": {}
+      "hera_tiers": {},
+      "rural_resort_basis": "chfa"
     },
     {
       "fips": "08109",
@@ -20309,7 +20500,8 @@
             "8p": 40410
           }
         }
-      }
+      },
+      "rural_resort_basis": "chfa"
     },
     {
       "fips": "08113",
@@ -20658,7 +20850,8 @@
           }
         }
       },
-      "hera_tiers": {}
+      "hera_tiers": {},
+      "rural_resort_basis": "chfa"
     },
     {
       "fips": "08115",
@@ -21397,7 +21590,8 @@
           }
         }
       },
-      "hera_tiers": {}
+      "hera_tiers": {},
+      "rural_resort_basis": "chfa"
     },
     {
       "fips": "08119",

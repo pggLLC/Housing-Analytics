@@ -62,6 +62,80 @@ OUT_FILE = ROOT / "data" / f"chfa-income-rent-limits-{YEAR}.json"
 PDF_LOCAL = ROOT / f".cache/chfa-{YEAR}.pdf"
 
 
+CLASSIFICATION_FILE = ROOT / "data" / "policy" / "rural-resort-classification.json"
+ESTIMATED_TIERS = [130, 140, 150, 160]
+# Imputed household size by bedrooms: 1 person for a studio, 1.5 a bedroom (CHFA's own rule).
+BR_PERSONS = {"0br": 1, "1br": 1.5, "2br": 3, "3br": 4.5, "4br": 6}
+
+
+def estimate_tier(tiers: dict, level: int):
+    """A 130-160% AMI tier by CHFA's method, from the county's 100% AMI row.
+
+    Income limit = the 100% limit for that household size times the level; maximum gross rent = 30% of
+    the income at 1 person (studio) or 1.5 people a bedroom, over 12, rounded down. Reproduces every
+    130-160% figure CHFA printed for its 12 rural resort counties in 2026.
+    """
+    base = (tiers.get("100") or {}).get("income_limits")
+    if not base:
+        return None
+    inc = {k: round(v * level / 100) for k, v in base.items()}
+
+    def at(n):
+        lo, hi = int(n), int(n) if n == int(n) else int(n) + 1
+        return inc[f"{lo}p"] if lo == hi else (inc[f"{lo}p"] + inc[f"{hi}p"]) / 2
+
+    return {
+        "tier": level,
+        "max_rents": {br: int(at(n) * 0.30 / 12) for br, n in BR_PERSONS.items()},
+        "income_limits": inc,
+        "estimated": True,
+    }
+
+
+def apply_state_classification(payload: dict) -> dict:
+    """Mark the counties the Division of Housing classifies as rural resort (C.R.S. 39-22-5402(9)(c)).
+
+    CHFA's table marks 12; the state's list (data/policy/rural-resort-classification.json) adds any
+    others, which get CHFA-method 130-160% tiers marked estimated. Towns on the state's list are not
+    counties, so they change nothing here.
+    """
+    cls = json.loads(CLASSIFICATION_FILE.read_text())
+    state = {c["fips"] for c in cls["counties"]}
+    added = []
+    for c in payload["counties"]:
+        chfa = c["county_name"] in RURAL_RESORT_COUNTIES
+        if chfa:
+            c["rural_resort"] = True
+            c["rural_resort_basis"] = "chfa"
+        elif c["fips"] in state:
+            c["rural_resort"] = True
+            c["rural_resort_basis"] = "state"
+            for level in ESTIMATED_TIERS:
+                if str(level) not in c["regular_tiers"]:
+                    est = estimate_tier(c["regular_tiers"], level)
+                    if est:
+                        c["regular_tiers"][str(level)] = est
+            added.append(c["county_name"])
+        else:
+            c["rural_resort"] = False
+    meta = payload["meta"]
+    meta["rural_resort_classification"] = {
+        "source": cls["meta"]["source"] + ", " + cls["meta"]["publisher"],
+        "source_url": cls["meta"]["source_url"],
+        "checked": cls["meta"]["checked"],
+        "file": "data/policy/rural-resort-classification.json",
+        "added_by_state_list": added,
+        "estimate_method": cls["meta"]["estimate_method"],
+    }
+    meta["rural_resort_state_note"] = (
+        "CHFA's 12 carry rural_resort_basis \"chfa\". The Division of Housing's list also classifies "
+        + (" and ".join(added) or "no other county")
+        + " as rural resort (rural_resort_basis \"state\"); their 130-160% tiers are estimated by CHFA's method "
+        "and carry \"estimated\": true."
+    )
+    return payload
+
+
 def load_fips_map() -> dict[str, str]:
     """Build county_name -> FIPS map from existing HUD file."""
     with HUD_FILE.open() as f:
@@ -224,6 +298,7 @@ def build():
         "county_count": len(counties),
         "counties": counties,
     }
+    apply_state_classification(payload)
     OUT_FILE.write_text(json.dumps(payload, indent=2))
     print(f"wrote {OUT_FILE} ({len(counties)} counties)")
     # Print a quick spot-check
@@ -233,4 +308,10 @@ def build():
 
 
 if __name__ == "__main__":
-    build()
+    if "--apply-classification" in sys.argv:
+        # Re-apply the state's rural resort list to the written file, without downloading CHFA's PDF.
+        data = json.loads(OUT_FILE.read_text())
+        OUT_FILE.write_text(json.dumps(apply_state_classification(data), indent=2))
+        print(f"applied {CLASSIFICATION_FILE.name} to {OUT_FILE.name}")
+    else:
+        build()
