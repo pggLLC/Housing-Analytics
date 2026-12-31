@@ -3070,7 +3070,7 @@
         <p style="font-size:var(--tiny);color:var(--muted);margin:.35rem 0 0;line-height:1.45;">Equity uses the award when you enter one, otherwise the request (up to capacity), otherwise the capacity.</p>
         <details id="dc-mihtc-wrap" style="margin-top:var(--sp2);">
           <summary style="cursor:pointer;min-height:44px;font-weight:600;font-size:var(--small);">Middle-income credit (MIHTC): rentals for 80% to 120% of area income</summary>
-          <p style="font-size:var(--tiny);color:var(--muted);margin:.35rem 0;line-height:1.45;">Colorado's Middle Income Housing Tax Credit pays for rental homes for households earning 80% to 120% of the area's middle income (up to 140% in rural resort counties). Enter how many homes carry it, and the calculator sizes it the way CHFA's adopted 2027 plan does: the smaller of 30% of the eligible costs for those homes, spread over five years, and the gap left after every other source. For example, 40 of 100 homes on $30,000,000 of eligible costs gives up to $720,000 a year. A home carries one credit, so MIHTC homes are not also federal tax credit homes.</p>
+          <p style="font-size:var(--tiny);color:var(--muted);margin:.35rem 0;line-height:1.45;">Colorado's Middle Income Housing Tax Credit pays for rental homes for households earning 80% to 120% of the area's middle income (up to 140% in rural resort counties). Enter how many homes carry it, and the calculator sizes it the way CHFA's adopted 2027 plan does: the smaller of 30% of the eligible costs for those homes, spread over five years, and the gap left after every other source. For example, 40 of 100 homes on $30,000,000 of eligible costs gives up to $720,000 a year. A home carries one credit, so MIHTC homes are not also federal tax credit homes. CHFA also calls MIHTC a standalone credit that cannot be paired with federal or state housing tax credits (<a href="https://www.chfainfo.com/getattachment/4497af3a-7e4c-4edd-aede-f7db87d51ab7/StateHousingTaxCreditOverviewFlyer-CreditTypes.pdf" target="_blank" rel="noopener">CHFA 2027 overview</a>), so for an MIHTC project leave the federal tax credit rows empty. CHFA has not said whether a separate building or phase on the same site may use them; ask CHFA first.</p>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:var(--sp2);">
             <label style="display:block;font-size:var(--small);color:var(--muted);">Homes with the middle-income credit
               <input id="dc-mihtc-units" type="number" min="0" step="1" placeholder="none" style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);min-height:44px;"></label>
@@ -5400,6 +5400,10 @@
       note: 'Suggested sources, not counted in this deal: each is awarded in competition, and only what you enter counts.',
       gapNow: gap,
       gapWithFits: (add.length || statePending) && after != null && isFinite(after) ? after : null,
+      // What "Gap if these come through" counts, as the page names it, and whether a state credit entered but not
+      // yet awarded is one of them (paul's card, 31 Dec 2026: the PDF summary shows what the page shows).
+      ifAwardedNames: ifNames.slice(),
+      statePending: statePending,
       stateCreditPrice: add.some(function (x) { return x.k === 'state'; }) ? (Number(fields['dc-state-price']) > 0 ? Number(fields['dc-state-price']) : GAP_STATE_PRICE) : null,
       rules: srcEl ? srcEl.textContent : '',
       rows: plan.rows.map(function (x) {

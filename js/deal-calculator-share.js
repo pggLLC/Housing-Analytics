@@ -773,10 +773,12 @@
   }
   // The gap-filler suggestions as text lines, one per source, each saying it is not counted. [] when there are none.
   function _money(v) { return (v < 0 ? '-$' : '$') + Math.round(Math.abs(v)).toLocaleString('en-US'); }
+  // What the if-awarded figure counts (paul's card, 31 Dec 2026): a state credit entered but not yet awarded too.
+  function ifWhat(ss) { return ss && ss.statePending ? 'the sources that fit, and any entered but not yet awarded' : 'the sources that fit'; }
   function suggestedLines(ss) {
     if (!ss || !ss.rows || !ss.rows.length) return [];
     var lines = ss.rows.map(function (r) { return (r.fitLabel || r.fit) + '. ' + r.source + ': ' + r.text + (r.url ? ' ' + r.url : ''); });
-    if (ss.gapWithFits != null) lines.push('Gap if these come through (the sources that fit): ' + (Math.abs(ss.gapWithFits) < 1000 ? 'covered' : ss.gapWithFits > 0 ? _money(ss.gapWithFits) : _money(-ss.gapWithFits) + ' overfunded') +
+    if (ss.gapWithFits != null) lines.push('Gap if these come through (' + ifWhat(ss) + '): ' + (Math.abs(ss.gapWithFits) < 1000 ? 'covered' : ss.gapWithFits > 0 ? _money(ss.gapWithFits) : _money(-ss.gapWithFits) + ' overfunded') +
       (ss.stateCreditPrice ? ', counting the state credit as awarded at $' + Number(ss.stateCreditPrice).toFixed(2) : '') + '. This is not the deal\u2019s gap: none of them is counted.');
     if (ss.rules) lines.push(ss.rules);
     return lines;
@@ -788,7 +790,7 @@
       out.push(['suggested.' + r.key, r.amount != null ? r.amount : (r.annualCredit != null ? r.annualCredit : ''),
         (r.fitLabel || r.fit) + '. ' + r.source + (r.annualCredit != null ? ' (a year)' : '') + ': ' + r.text + ' Not counted.', '']);
     });
-    if (ss.gapWithFits != null) out.push(['suggested.gapWithFits', ss.gapWithFits, 'Gap if these come through (the sources that fit); not counted in the funding gap', '']);
+    if (ss.gapWithFits != null) out.push(['suggested.gapWithFits', ss.gapWithFits, 'Gap if these come through (' + ifWhat(ss) + '); not counted in the funding gap', '']);
     return out;
   }
   // The report's sections, with the suggested sources last: the PDF says, as the CSV and JSON do, that none is counted.

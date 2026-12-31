@@ -567,17 +567,17 @@
         {
           "file": "js/deal-calculator.js",
           "function": "renderGapFillers",
-          "sha": "5a8310fa95e36aba"
+          "sha": "1ac86df4793c83ee"
         },
         {
           "file": "js/deal-calculator-share.js",
           "function": "suggestedLines",
-          "sha": "0a1a9d51c58ca05d"
+          "sha": "6a6636b23f95e457"
         },
         {
           "file": "js/deal-calculator-share.js",
           "function": "suggestedRows",
-          "sha": "f7d47ebf13b3418e"
+          "sha": "8c2ab430049500f3"
         },
         {
           "file": "js/deal-calculator-share.js",
@@ -593,9 +593,14 @@
           "file": "js/deal-cost-basis.js",
           "function": "stateCredit",
           "sha": "a143c255cf26a820"
+        },
+        {
+          "file": "js/deal-report-pdf.js",
+          "function": "rentalBody",
+          "sha": "14ccb91e3f5b2cf7"
         }
       ],
-      "reviewed": "2026-12-30"
+      "reviewed": "2026-12-31"
     },
     {
       "section": "m-calc-rate",
