@@ -1519,6 +1519,34 @@ function getKey(){ return CONFIG_KEY || ""; }
         }
       }
     },
+    'binary': {
+      // One Yes/No market with no Colorado tile of its own (the recession role
+      // fills the Colorado recession tile, so it can't be reused). Shows Yes and
+      // No with the traded volume, so a thin market reads as thin.
+      body: detailBody,
+      render: function(e, event) {
+        var rm = parseMarkets(event);
+        var vol = totalVolume(rm);
+        var yes = null;
+        (event.markets || []).slice(0, 1).forEach(function(m) {
+          try { yes = parseFloat(JSON.parse(m.outcomePrices)[0]); } catch (err) { yes = null; }
+        });
+        var detail = document.getElementById('pm-' + e.key + '-detail');
+        if (!detail) return;
+        if (pmEventIsResolved(rm)) {
+          detail.innerHTML = '<div class="pm-settled">Settled</div><div style="font-size:var(--fs-note, 13px);color:var(--muted);margin-top:.35rem;">Vol: ' + fmtVol(vol) + '</div>';
+          return;
+        }
+        if (!isFinite(yes)) return;
+        detail.innerHTML = '<div class="hp-odds-row">' +
+            '<div class="hp-odds-yes"><span class="hp-odds-pct">' + pct(yes) + '</span><span class="hp-odds-lbl">Yes</span></div>' +
+            '<div class="hp-odds-sep">|</div>' +
+            '<div class="hp-odds-no"><span class="hp-odds-pct">' + pct(1 - yes) + '</span><span class="hp-odds-lbl">No</span></div>' +
+          '</div>' +
+          '<div class="hp-binary-bar"><div class="hp-binary-bar-fill" style="width:' + (yes * 100) + '%;"></div></div>' +
+          '<div style="font-size:var(--fs-note, 13px);color:var(--muted);margin-top:.35rem;">Vol: ' + fmtVol(vol) + '</div>';
+      }
+    },
     'up-down': {
       body: function(e) {
         return '<div class="hp-odds-row">' +

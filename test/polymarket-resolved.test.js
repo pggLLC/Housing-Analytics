@@ -305,6 +305,8 @@ const cardCases = [
   ['how-high-will-10-year-treasury-yield-go-before-2027', 'pm-t10-high-detail', '5.5%', .26],
   ['how-low-will-10-year-treasury-yield-get-before-2027', 'pm-t10-low-detail', 'Below 4.7%', .24],
   ['us-recession-by-end-of-2027-20260807185409760', 'pm-recession-2027-detail', 'Recession', .35],
+  ['how-high-will-10-year-treasury-yield-go-in-2027', 'pm-t10-high-2027-detail', '5.5%', .42],
+  ['mortgage-delinquency-rate-exceeds-3-by-end-of-q4-2027', 'pm-mort-delinq-2027-detail', 'Mortgage delinquency rate exceeds 3%', .19],
 ];
 assert.deepEqual(cardCases.map(([slug]) => slug).sort(), [...curated].sort(), 'exercise every curated card');
 
@@ -418,10 +420,12 @@ async function render(cache, live, curatedOverride) {
   } finally { ended.dom.window.close(); }
 
   // A section whose only market settles shows its empty state, not a blank grid.
-  const mortgageSlug = 'will-the-30-year-mortgage-rate-hit-in-2026';
+  // Every market in the mortgage section settles (the 2026 rate and the 2027 delinquency market).
+  const mortgageSlugs = curatedDoc.events.filter((e) => e.section === 'mortgage').map((e) => e.slug);
+  assert(mortgageSlugs.length >= 2, 'the mortgage section has the rate and delinquency markets');
   const noMortgage = { ...fixtures };
-  delete noMortgage[mortgageSlug];
-  const emptied = await render({ events: noMortgage, dropped_settled: [mortgageSlug] }, {});
+  mortgageSlugs.forEach((slug) => delete noMortgage[slug]);
+  const emptied = await render({ events: noMortgage, dropped_settled: mortgageSlugs }, {});
   try {
     const grid = emptied.document.querySelector('[data-pm-section="mortgage"]');
     assert.equal(grid.querySelector('a'), null);
