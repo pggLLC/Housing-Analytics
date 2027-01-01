@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T14:38:50.277Z",
+  "generatedAt": "2027-01-01T15:43:33.198Z",
   "limit": 30,
   "placesChecked": 30,
   "placesWithCandidates": 9,
@@ -8,7 +8,7 @@
     "place:0827810": {
       "name": "Fort Morgan",
       "county_fips": "08087",
-      "households": 1649,
+      "households": 1582,
       "slug": "fort morgan",
       "candidateUrls": [
         {
@@ -24,7 +24,7 @@
     "place:0848445": {
       "name": "Manitou Springs",
       "county_fips": "08041",
-      "households": 839,
+      "households": 716,
       "slug": "manitou springs",
       "candidateUrls": [
         {
@@ -40,7 +40,7 @@
     "place:0886750": {
       "name": "Yuma",
       "county_fips": "08125",
-      "households": 542,
+      "households": 521,
       "slug": "yuma",
       "candidateUrls": [
         {
@@ -56,7 +56,7 @@
     "place:0806255": {
       "name": "Berthoud",
       "county_fips": "08069",
-      "households": 442,
+      "households": 446,
       "slug": "berthoud",
       "candidateUrls": [
         {
@@ -69,26 +69,10 @@
         }
       ]
     },
-    "place:0825610": {
-      "name": "Fairplay",
-      "county_fips": "08093",
-      "households": 341,
-      "slug": "fairplay",
-      "candidateUrls": [
-        {
-          "url": "https://www.townoffairplay.com/",
-          "type": "base",
-          "status": 200,
-          "title": "Town of Fairplay Colorado",
-          "hasHousingKeyword": false,
-          "looksLikeColorado": true
-        }
-      ]
-    },
     "place:0849875": {
       "name": "Meeker",
       "county_fips": "08103",
-      "households": 277,
+      "households": 336,
       "slug": "meeker",
       "candidateUrls": [
         {
@@ -122,7 +106,7 @@
     "place:0812855": {
       "name": "Center",
       "county_fips": "08109",
-      "households": 273,
+      "households": 294,
       "slug": "center",
       "candidateUrls": [
         {
@@ -135,17 +119,17 @@
         }
       ]
     },
-    "place:0818530": {
-      "name": "Cripple Creek",
-      "county_fips": "08119",
-      "households": 262,
-      "slug": "cripple creek",
+    "place:0825610": {
+      "name": "Fairplay",
+      "county_fips": "08093",
+      "households": 254,
+      "slug": "fairplay",
       "candidateUrls": [
         {
-          "url": "https://www.cityofcripplecreek.com/",
+          "url": "https://www.townoffairplay.com/",
           "type": "base",
           "status": 200,
-          "title": "Cripple Creek, CO | Official Website",
+          "title": "Town of Fairplay Colorado",
           "hasHousingKeyword": false,
           "looksLikeColorado": true
         }
@@ -154,7 +138,7 @@
     "place:0850480": {
       "name": "Milliken",
       "county_fips": "08123",
-      "households": 221,
+      "households": 207,
       "slug": "milliken",
       "candidateUrls": [
         {
@@ -166,18 +150,34 @@
           "looksLikeColorado": true
         }
       ]
+    },
+    "place:0818530": {
+      "name": "Cripple Creek",
+      "county_fips": "08119",
+      "households": 203,
+      "slug": "cripple creek",
+      "candidateUrls": [
+        {
+          "url": "https://www.cityofcripplecreek.com/",
+          "type": "base",
+          "status": 200,
+          "title": "Cripple Creek, CO | Official Website",
+          "hasHousingKeyword": false,
+          "looksLikeColorado": true
+        }
+      ]
     }
   },
   "notFound": [
     {
-      "geoid": "0830340",
-      "name": "Glendale",
-      "slug": "glendale"
-    },
-    {
       "geoid": "0826270",
       "name": "Federal Heights",
       "slug": "federal heights"
+    },
+    {
+      "geoid": "0830340",
+      "name": "Glendale",
+      "slug": "glendale"
     },
     {
       "geoid": "0825280",
@@ -210,9 +210,9 @@
       "slug": "brush"
     },
     {
-      "geoid": "0865190",
-      "name": "Rocky Ford",
-      "slug": "rocky ford"
+      "geoid": "0843660",
+      "name": "Las Animas",
+      "slug": "las animas"
     },
     {
       "geoid": "0827040",
@@ -220,14 +220,19 @@
       "slug": "florence"
     },
     {
+      "geoid": "0865190",
+      "name": "Rocky Ford",
+      "slug": "rocky ford"
+    },
+    {
       "geoid": "0882350",
       "name": "Walsenburg",
       "slug": "walsenburg"
     },
     {
-      "geoid": "0843660",
-      "name": "Las Animas",
-      "slug": "las animas"
+      "geoid": "0810600",
+      "name": "Burlington",
+      "slug": "burlington"
     },
     {
       "geoid": "0856970",
@@ -240,9 +245,9 @@
       "slug": "cedaredge"
     },
     {
-      "geoid": "0810600",
-      "name": "Burlington",
-      "slug": "burlington"
+      "geoid": "0820770",
+      "name": "Dolores",
+      "slug": "dolores"
     },
     {
       "geoid": "0837270",
@@ -250,9 +255,14 @@
       "slug": "holyoke"
     },
     {
-      "geoid": "0820770",
-      "name": "Dolores",
-      "slug": "dolores"
+      "geoid": "0855540",
+      "name": "Olathe",
+      "slug": "olathe"
+    },
+    {
+      "geoid": "0838370",
+      "name": "Idaho Springs",
+      "slug": "idaho springs"
     },
     {
       "geoid": "0819795",
@@ -263,16 +273,6 @@
       "geoid": "0855980",
       "name": "Orchard City",
       "slug": "orchard"
-    },
-    {
-      "geoid": "0828305",
-      "name": "Fraser",
-      "slug": "fraser"
-    },
-    {
-      "geoid": "0885705",
-      "name": "Winter Park",
-      "slug": "winter park"
     }
   ]
 }
