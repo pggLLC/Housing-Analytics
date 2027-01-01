@@ -86,19 +86,27 @@ if os.environ.get('REFUSE') and args[:2]==['workflow','run']: sys.exit(1)
             self.assertEqual(sum(x[:2]==['pr','create'] for x in seen),1)
             self.assertEqual(sum(x[:2]==['workflow','run'] for x in seen),4)
             self.assertIn('AUTOMATION_UPDATE_PR=true',(tmp/'env').read_text())
-            # The new candidate asks Codex for a review on the PR it opened, naming what
-            # to check against which source and the files that changed (paul, 31 Dec).
+            # A routine update asks nobody for a review: it merges on its checks (paul, 1 Jan 2027).
+            self.assertFalse((tmp/'calls.comments').exists(), 'a routine update posts no Codex ask')
+            self.assertFalse(any(x[:2]==['pr','merge'] for x in seen), 'with the workflow token, auto-merge is left off')
+            # The news refresh still asks Codex for a review on the PR it opened, naming what
+            # to check against which source and the files that changed (paul, 31 Dec; 1 Jan).
+            news_env = dict(env, GITHUB_WORKFLOW_REF='fixture/repo/.github/workflows/weekly_housing_brief.yml@refs/heads/main', GITHUB_JOB='refresh-policy-briefs')
+            run('bash', 'scripts/push-update-pr.sh', 'origin', 'HEAD:main', env=news_env)
             asks=[json.loads(x) for x in (tmp/'calls.comments').read_text().splitlines()]
-            self.assertEqual([n for n,_ in asks],['1'], 'one ask, on the PR just opened')
+            self.assertEqual([n for n,_ in asks],['1'], 'one ask, on the news PR just opened')
             ask=asks[0][1]
             self.assertTrue(ask.startswith('@codex review'), ask)
             self.assertIn('against the source it names', ask)
             self.assertIn('- source.txt', ask)
             self.assertIn(run('git','rev-parse','HEAD').stdout.strip(), ask)
             # A retry of the same candidate does not ask twice (Codex, #3604).
-            publish()
+            run('bash', 'scripts/push-update-pr.sh', 'origin', 'HEAD:main', env=news_env)
             asks=[json.loads(x) for x in (tmp/'calls.comments').read_text().splitlines()]
             self.assertEqual(len(asks), 1, 'a retry of the same candidate does not ask again')
+            run('git','--git-dir',str(remote),'branch','-D','automation/update-weekly_housing_brief-refresh-policy-briefs')
+            (tmp/'calls.prs').write_text(json.dumps({branch: 1}))
+            publish()
             # An explicitly selected branch stays on that branch in Actions.
             before_calls = calls.read_text()
             run('git', 'checkout', '-b', 'selected-update')
@@ -130,7 +138,7 @@ if os.environ.get('REFUSE') and args[:2]==['workflow','run']: sys.exit(1)
             publish()
             self.assertEqual(run('git','--git-dir',str(remote),'show',branch+':source.txt').stdout, 'next day\n')
             seen=[json.loads(x) for x in calls.read_text().splitlines()]
-            self.assertEqual(sum(x[:2]==['pr','create'] for x in seen),1, 'the next run reuses the open PR')
+            self.assertEqual(sum(x[:2]==['pr','create'] for x in seen),2, 'the next run reuses the open PR (the other create is the news fixture)')
             self.assertTrue(any(x[:2]==['pr','edit'] for x in seen), 'the reused PR names the newest run')
             listed=run('git','--git-dir',str(remote),'for-each-ref','--format=%(refname)','refs/heads/automation/').stdout.split()
             self.assertEqual(listed, ['refs/heads/'+branch], 'one candidate branch per workflow and job')
@@ -151,7 +159,7 @@ if os.environ.get('REFUSE') and args[:2]==['workflow','run']: sys.exit(1)
                 publish()
                 self.assertEqual(run('git','--git-dir',str(remote),'show','automation/generated-reconciliation:data/manifest.json').stdout,value)
             seen=[json.loads(x) for x in calls.read_text().splitlines()]
-            self.assertEqual(sum(x[:2]==['pr','create'] for x in seen),2, 'one data PR and one reused reconciliation PR')
+            self.assertEqual(sum(x[:2]==['pr','create'] for x in seen),3, 'one data PR, the news fixture and one reused reconciliation PR')
             self.assertEqual(run('git','--git-dir',str(remote),'rev-parse','main').stdout.strip(),base)
 
 class UpdateWorkflowsAreSerialized(unittest.TestCase):
@@ -223,7 +231,16 @@ elif args[0]=='api': print(subprocess.check_output(['git','rev-parse','HEAD'],te
         runs = [c for c in seen if c['args'][:2] == ['workflow', 'run']]
         self.assertEqual([c['args'][2] for c in runs], ['codex-clean.yml'], 'only codex-clean is dispatched')
         self.assertTrue(all(c['token'] == 'workflow-token' for c in runs), 'and with the workflow token')
+        merges = [c for c in seen if c['args'][:2] == ['pr', 'merge']]
+        self.assertEqual(len(merges), 1, 'a routine update opened as the app turns on auto-merge')
+        self.assertIn('--auto', merges[0]['args']); self.assertEqual(merges[0]['token'], 'app-token')
         self.assertIn('::add-mask::app-token', out.stdout)
+    def test_news_update_is_left_out_of_auto_merge(self):
+        self.env['UPDATE_APP_TOKEN_CMD'] = 'echo app-token'
+        self.env['GITHUB_WORKFLOW_REF'] = 'fixture/repo/.github/workflows/weekly_housing_brief.yml@refs/heads/main'
+        self.env['GITHUB_JOB'] = 'refresh-policy-briefs'
+        self.sh('bash', 'scripts/push-update-pr.sh', 'origin', 'HEAD:main', env=self.env)
+        self.assertFalse(any(c['args'][:2] == ['pr', 'merge'] for c in self.seen()), 'the news refresh waits for review')
     def test_app_push_drops_the_checkout_token_header(self):
         # actions/checkout persists the workflow token as an http extraheader; the app's
         # push must not send it (Codex, #3599). A local server records what Git sends.
