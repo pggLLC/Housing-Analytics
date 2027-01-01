@@ -690,6 +690,7 @@
     "test:land-value-ask": "node test/land-value-ask.test.js",
     "test:land-comps": "node test/land-comps.test.js",
     "test:source-watch": "node --test test/source-watch.test.mjs",
+    "test:funding-watch-repeats": "node --test test/funding-watch-repeats.test.mjs",
     "test:hna-lehd-partial-flows": "node test/hna-lehd-partial-flows.test.js",
     "test:hub-data-files-ship": "node test/hub-data-files-ship.test.mjs",
     "test:old-pages-forward": "node test/old-pages-forward.test.mjs",
