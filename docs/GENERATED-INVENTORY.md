@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2027-01-01T20:45:46.053Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2027-01-01T23:04:24.815Z. Do not edit by hand.
 
 ---
 
@@ -72,7 +72,7 @@
 | `market-analysis.html` | Full market study | COHO Analytics | 9.5 KB |
 | `market-intelligence.html` | Colorado Deep Dive | COHO Analytics | 1.1 KB |
 | `member-sign-in.html` | Member sign in | COHO Analytics | 9.9 KB |
-| `methods.html` | Computational Methods | COHO Analytics | 91.1 KB |
+| `methods.html` | Computational Methods | COHO Analytics | 91.2 KB |
 | `og-card.html` | Share card — COHO Analytics | 2.1 KB |
 | `opportunities-hub.html` | Find a site · COHO Analytics | 12.1 KB |
 | `pipeline.html` | How Affordable Housing Gets Built in Colorado | COHO Analytics | 2.2 KB |
@@ -104,7 +104,7 @@
 
 | File | Size | Valid JSON | Notes |
 |------|------|-----------|-------|
-| `data/_manifest.json` | 1011.4 KB | ✅ | — |
+| `data/_manifest.json` | 1012.8 KB | ✅ | — |
 | `data/_qa-status.json` | 7.3 KB | ✅ | — |
 | `data/affordable-housing/chfa-awards/2026-round-one.json` | 15.8 KB | ✅ | — |
 | `data/affordable-housing/chfa-awards/2026-round-two.json` | 29.2 KB | ✅ | — |
@@ -132,7 +132,7 @@
 | `data/alerts/outlet-review.json` | 46.9 KB | ✅ | — |
 | `data/alerts/owner-news.json` | 324 B | ✅ | — |
 | `data/allocations.json` | 16.3 KB | ✅ | — |
-| `data/audit/chfa-qap-watch.json` | 3.41 MB | ✅ | — |
+| `data/audit/chfa-qap-watch.json` | 3.40 MB | ✅ | — |
 | `data/audit/funding-watch.json` | 723.8 KB | ✅ | — |
 | `data/audit/open-confirms.json` | 2.3 KB | ✅ | — |
 | `data/audit/owner-lists.json` | 12.0 KB | ✅ | — |
@@ -1843,7 +1843,7 @@
 | `data/jurisdiction-briefs/_lihtc-applications.json` | 438.9 KB | ✅ | — |
 | `data/kalshi/prediction-market.json` | 8.7 KB | ✅ | — |
 | `data/lihtc-trends-by-county.json` | 13.9 KB | ✅ | — |
-| `data/manifest.json` | 254.1 KB | ✅ | — |
+| `data/manifest.json` | 254.5 KB | ✅ | — |
 | `data/market/aamd-denver-vacancy.json` | 2.9 KB | ✅ | — |
 | `data/market/acs_median_rent_co.json` | 133.0 KB | ✅ | — |
 | `data/market/acs_older_rentals_co.json` | 836.4 KB | ✅ | — |
@@ -1940,7 +1940,7 @@
 | `data/multifamily-inventory-co.json` | 100.5 KB | ✅ | — |
 | `data/news-digest/index.json` | 6.4 KB | ✅ | — |
 | `data/paper/compute-footprint.json` | 1.8 KB | ✅ | — |
-| `data/paper/figures.json` | 15.9 KB | ✅ | — |
+| `data/paper/figures.json` | 16.0 KB | ✅ | — |
 | `data/paper/model-parameters.json` | 6.1 KB | ✅ | — |
 | `data/pipeline/content.json` | 41.4 KB | ✅ | — |
 | `data/policy/affordability-models.json` | 14.6 KB | ✅ | — |

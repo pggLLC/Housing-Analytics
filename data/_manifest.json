@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2027-01-01T20:46:19.844Z",
+    "generated_at": "2027-01-01T23:05:15.534Z",
     "root": "data/",
     "file_count": 2056,
-    "total_size_bytes": 256811835,
+    "total_size_bytes": 256811634,
     "kinds": {
       "json": 2002,
       "geojson": 35,
@@ -14,8 +14,8 @@
     {
       "path": "_qa-status.json",
       "kind": "json",
-      "size_bytes": 7518,
-      "mtime": "2026-12-28T19:38:10.529Z",
+      "size_bytes": 7515,
+      "mtime": "2027-01-01T23:04:06.145Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -694,8 +694,8 @@
     {
       "path": "audit/chfa-qap-watch.json",
       "kind": "json",
-      "size_bytes": 3570801,
-      "mtime": "2026-12-23T12:21:44.197Z",
+      "size_bytes": 3570226,
+      "mtime": "2027-01-01T23:04:06.224Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -819,7 +819,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2027-01-01T20:46:16.118Z",
+      "mtime": "2027-01-01T23:05:10.260Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -22780,8 +22780,8 @@
     {
       "path": "hna/local-resources-candidates.json",
       "kind": "json",
-      "size_bytes": 6703,
-      "mtime": "2026-12-25T21:37:00.219Z",
+      "size_bytes": 6707,
+      "mtime": "2027-01-01T23:04:06.393Z",
       "shape": "object",
       "keys": [
         "generatedAt",
@@ -37803,8 +37803,8 @@
     {
       "path": "manifest.json",
       "kind": "json",
-      "size_bytes": 260218,
-      "mtime": "2026-12-30T11:49:21.638Z",
+      "size_bytes": 260590,
+      "mtime": "2027-01-01T23:04:06.619Z",
       "shape": "object",
       "keys": [
         "generated",
@@ -40122,8 +40122,8 @@
     {
       "path": "paper/figures.json",
       "kind": "json",
-      "size_bytes": 16381,
-      "mtime": "2027-01-01T20:46:17.744Z",
+      "size_bytes": 16382,
+      "mtime": "2027-01-01T23:05:12.775Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -40147,7 +40147,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6288,
-      "mtime": "2027-01-01T20:46:17.376Z",
+      "mtime": "2027-01-01T23:05:12.198Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
