@@ -59,7 +59,7 @@ The sections below are the detailed catalogue.
 
 ## Repository inventory
 
-Current tracked inventory: **85 top-level / 580 total HTML pages**, **94 workflows**, **290 JavaScript files under `js/`**, and **546 geographies** (**64 counties / 272 places / 210 CDPs**).
+Current tracked inventory: **85 top-level / 580 total HTML pages**, **95 workflows**, **290 JavaScript files under `js/`**, and **546 geographies** (**64 counties / 272 places / 210 CDPs**).
 
 Run `node scripts/compute-inventory.mjs` to verify these counts locally. CI runs the same check and fails when this line drifts from the tracked files or geography registry.
 
