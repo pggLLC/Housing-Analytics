@@ -168,7 +168,7 @@ assert.deepEqual(uncurated, [],
 // Word-boundaried. A bare /rent/ matches "Brentford FC" and "different",
 // which is how a football fixture nearly qualified as a housing market while
 // this was being written.
-const HOUSING = /\b(home value|home prices?|housing|mortgage rate|rents?)\b/i;
+const HOUSING = /\b(home value|home prices?|housing|mortgage (?:rate|delinquency)|rents?)\b/i;
 const housing = slugs.filter((s) => HOUSING.test(String(events[s].title || '')));
 assert(housing.length > 0,
   'no housing-related market is published, on a housing site — the curated list in '
@@ -431,6 +431,20 @@ async function render(cache, live, curatedOverride) {
     assert.equal(grid.querySelector('a'), null);
     assert(grid.querySelector('.pm-empty'), 'an emptied section says it has no live market');
   } finally { emptied.dom.window.close(); }
+
+  // A binary market with no market or an unreadable price stays Unavailable,
+  // never a made-up 0% Yes (Codex, #3652).
+  const delinqSlug = 'mortgage-delinquency-rate-exceeds-3-by-end-of-q4-2027';
+  for (const [why, ev] of [['no markets', { markets: [] }], ['bad price', { markets: [{ question: 'x', outcomePrices: 'not json', volume: '5' }] }]]) {
+    const blank = await render({ events: { ...fixtures, [delinqSlug]: ev } }, {});
+    try {
+      const txt = blank.document.getElementById('pm-mort-delinq-2027-detail').textContent;
+      assert.equal(txt, 'Unavailable', `binary market with ${why} stays Unavailable, got "${txt}"`);
+    } finally { blank.dom.window.close(); }
+  }
+  // The delinquency successor counts as housing content once the 2026 rate market is gone.
+  assert(HOUSING.test('Mortgage delinquency rate exceeds 3% by end of Q4 2027?'), 'the delinquency market counts as housing');
+  assert(!HOUSING.test('H100 average rental price in January 2027?'), 'a GPU rental market does not');
 
   // Adding a market is a data change: a new curated entry renders with no page edit.
   const extraSlug = 'fixture-new-market-2027';

@@ -457,11 +457,13 @@
     var ms = parse(ev), all = ms.length && ms.every(function (m) { return m.settled; }), body = '', head = '';
     var has = function (w) { return ms.reduce(function (t, m) { return t + (m.q.toLowerCase().indexOf(w) > -1 ? m.prob : 0); }, 0); };
     if (!ms.length) body = '<p class="econ-what">No prices in the data yet.</p>';
-    else if (e.role === 'recession' || e.role === 'up-down') {
+    else if (e.role === 'recession' || e.role === 'binary' || e.role === 'up-down') {
       var y = e.role === 'up-down' ? (ms.filter(function (m) { return /up/i.test(m.q); })[0] || ms[0]).prob : ms[ms.length - 1].prob;
       // A recession market shows both sides, Yes and No, as the old page did (No is 1 less Yes there too).
+      // A binary market (one Yes/No question, such as mortgage delinquency) is drawn the same way,
+      // but never fills the Colorado recession tile.
       head = all ? 'Settled' : Math.round(y * 100) + '% ' + (e.role === 'up-down' ? 'up' : 'yes, ' + Math.round((1 - y) * 100) + '% no');
-      body = bars([{ label: e.role === 'up-down' ? 'Up' : 'Yes', prob: y, settled: all }].concat(e.role === 'recession' ? [{ label: 'No', prob: 1 - y, settled: all }] : []));
+      body = bars([{ label: e.role === 'up-down' ? 'Up' : 'Yes', prob: y, settled: all }].concat(e.role === 'recession' || e.role === 'binary' ? [{ label: 'No', prob: 1 - y, settled: all }] : []));
     } else if (e.role === 'fed-decision-pair') {
       var hold = ms.filter(function (m) { return /no change/i.test(m.q); })[0];
       head = all ? 'Settled' : hold ? Math.round(hold.prob * 100) + '% hold' : '';

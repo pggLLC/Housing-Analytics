@@ -65,7 +65,7 @@ jobs:
           # Anything matching this in an event title counts as housing content.
           # Word-boundaried on purpose.
           import re
-          HOUSING = re.compile(r"\b(home value|home prices?|housing|mortgage rate|rents?)\b", re.I)
+          HOUSING = re.compile(r"\b(home value|home prices?|housing|mortgage (?:rate|delinquency)|rents?)\b", re.I)
 
           def fetch_event(slug):
               url = f"{API}/events?slug={slug}"

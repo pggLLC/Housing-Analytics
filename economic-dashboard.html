@@ -1537,7 +1537,8 @@ function getKey(){ return CONFIG_KEY || ""; }
           detail.innerHTML = '<div class="pm-settled">Settled</div><div style="font-size:var(--fs-note, 13px);color:var(--muted);margin-top:.35rem;">Vol: ' + fmtVol(vol) + '</div>';
           return;
         }
-        if (!isFinite(yes)) return;
+        // No market or an unreadable price stays Unavailable: global isFinite(null) is true (Codex, #3652).
+        if (yes === null || !Number.isFinite(yes)) return;
         detail.innerHTML = '<div class="hp-odds-row">' +
             '<div class="hp-odds-yes"><span class="hp-odds-pct">' + pct(yes) + '</span><span class="hp-odds-lbl">Yes</span></div>' +
             '<div class="hp-odds-sep">|</div>' +
