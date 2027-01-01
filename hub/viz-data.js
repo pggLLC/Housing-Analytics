@@ -74,6 +74,39 @@
       rows: order.map(function (k) { return [xs[k]].concat(maps.map(function (m) { return m[k]; })); }) };
   }
 
+  // Lines drawn from each month's last reading (o.tableByMonth): one row per month, so the table keeps the same rows
+  // when daily and weekly series end a month on different days. The Reading dates column keeps each value's own
+  // date, as the source dates it: the most common one first, then any line read on another day, by name.
+  function monthOf(p) {
+    if (typeof p[2] === 'string' && /^\d{4}-\d{2}/.test(p[2])) return p[2].slice(0, 7);
+    var d = p[0]; return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+  }
+  function dayOf(p) {
+    if (typeof p[2] === 'string' && /^\d{4}-\d{2}-\d{2}/.test(p[2])) return p[2].slice(0, 10);
+    var d = p[0]; return monthOf(p) + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function monthTable(series) {
+    var months = {}, order = [];
+    series.forEach(function (s, j) {
+      (s.points || []).forEach(function (p) {
+        var m = monthOf(p);
+        if (!(m in months)) { months[m] = { v: [], d: [] }; order.push(m); }
+        months[m].v[j] = p[1]; months[m].d[j] = dayOf(p);
+      });
+    });
+    order.sort();
+    var names = series.map(function (s) { return plain(s.label) || 'Value'; });
+    return { cols: ['Month'].concat(names, ['Reading dates']),
+      rows: order.map(function (m) {
+        var r = months[m], count = {}, top = null;
+        r.d.forEach(function (d) { if (d) count[d] = (count[d] || 0) + 1; });
+        Object.keys(count).sort().forEach(function (d) { if (top == null || count[d] > count[top]) top = d; });
+        var others = [];
+        r.d.forEach(function (d, j) { if (d && d !== top) others.push(names[j] + ' ' + d); });
+        return [m].concat(series.map(function (s, j) { return r.v[j]; }), [[top].concat(others).join('; ')]);
+      }) };
+  }
+
   // Reads a chart's inputs by their shape, so any chart that takes rows, parts, series or points gets a table.
   function tableFor(name, o) {
     if (!o) return null;
@@ -118,6 +151,7 @@
     }
     if (Array.isArray(o.series) && o.series.length && o.series[0] && o.series[0].points) {
       var ss = o.series.filter(function (x) { return x.points && x.points.length; });
+      if (o.tableByMonth) return monthTable(ss);
       var anyDate = ss.some(function (x) { return x.points.some(function (p) { return p[0] instanceof Date; }); });
       return seriesTable(ss, o.xLabel || (anyDate ? 'Date' : o.xUnit === 'year' || !o.xUnit ? 'Year' : plain(o.xUnit)));
     }

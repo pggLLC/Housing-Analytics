@@ -209,6 +209,8 @@
       (d12 > 0.05 ? ' The same rents now carry a smaller loan.' : d12 < -0.05 ? ' The same rents now carry a larger loan.' : '');
     var chart = global.LabViz.timeLines({
       title: 'Borrowing costs since ' + since.slice(0, 4),
+      // One table row per month: the lines end a month on different days (weekly mortgage, daily Treasuries).
+      tableByMonth: true,
       answer: m30.length ? 'The 30-year mortgage is ' + pct(m30[m30.length - 1].value, 2) + ' (' + when(m30[m30.length - 1].date, 'weekly') + '); SOFR, the construction-loan base, is ' + (sofr.length ? pct(sofr[sofr.length - 1].value, 2) : 'not in the file') + '.' : '',
       series: [
         { label: '30-year mortgage', color: 'var(--rust)', points: monthly(pts(m30, since)) },
