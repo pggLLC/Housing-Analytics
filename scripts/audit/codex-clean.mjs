@@ -13,11 +13,18 @@
 // a Codex finding is open.
 //
 // Also red, before anything else, while a generated update PR (a bot PR from an
-// automation/ branch; docs/runbooks/automated-update-prs.md) is built on an older main: main's
-// ruleset does not require branches to be up to date, so a candidate whose base
-// moved would otherwise merge on checks it passed against data that is gone
-// (two derived-chain rebuilds, or an update made before a generator fix). Every
-// push to main re-judges those PRs; the next run of the workflow rebuilds them. It reads GitHub and writes only the status: it never
+// automation/ branch; docs/runbooks/automated-update-prs.md) is built on an older main
+// that has since changed one of the files the update changes: merging it would
+// overwrite that newer work. An update that is only behind on other files stays
+// green (paul, 1 Jan 2027: "block an update only if main changed the same files"),
+// because the merge queue runs every required check again on the update merged
+// onto the real main before anything lands. Every push to main re-judges those PRs;
+// the next run of the workflow rebuilds a blocked one.
+//
+// A routine update (every generated update except the news refresh) needs no Codex
+// review: it merges once its checks pass (paul, 1 Jan 2027: "merge routine updates
+// automatically once their checks pass. Keep news waiting for review."). The news
+// refresh still waits for Codex, and push-update-pr.sh leaves it out of auto-merge. It reads GitHub and writes only the status: it never
 // asks Codex, comments, dispatches or merges.
 //
 // Env: GITHUB_TOKEN, GITHUB_REPOSITORY, GITHUB_EVENT_NAME, GITHUB_EVENT_PATH,
@@ -37,6 +44,22 @@ const NO_CODEX = [
 export const UPDATE_LOGINS = ['github-actions[bot]', 'coho-update-bot[bot]'];
 export const isBotUpdate = (pr) => Boolean(pr && pr.user && UPDATE_LOGINS.includes(pr.user.login)
   && pr.head && /^automation\/(update-|generated-reconciliation$)/.test(pr.head.ref || ''));
+/** The news refresh's update branches: these wait for review and never merge by themselves. */
+export const NEWS_BRANCH = /^automation\/update-(weekly_housing_brief|backfill_housing_brief)-/;
+export const isNewsUpdate = (pr) => isBotUpdate(pr) && NEWS_BRANCH.test(pr.head.ref || '');
+/** A routine generated update: a bot update that is not the news refresh. */
+export const isRoutineUpdate = (pr) => isBotUpdate(pr) && !isNewsUpdate(pr);
+/**
+ * The compare API lists at most 300 files. A list that long may be cut short, so
+ * it cannot prove main left the update's files alone (null: treat as overlapping).
+ */
+export const COMPARE_FILE_CAP = 300;
+export function sharedFiles(updateFiles, mainFiles) {
+  if (!Array.isArray(mainFiles) || mainFiles.length >= COMPARE_FILE_CAP) return null;
+  const mine = new Set(updateFiles);
+  return [...new Set(mainFiles.flatMap((f) => (f && f.previous_filename ? [f.filename, f.previous_filename] : [f && f.filename])))]
+    .filter((f) => f && mine.has(f)).sort();
+}
 /**
  * Head SHAs the event itself names, by PR number, so a failed PR read can still mark
  * that head (Codex, #3580: a workflow_run can list several PRs, each with its head).
@@ -91,13 +114,20 @@ export function namedPrs(text, repo) {
 /**
  * Decide the status from what GitHub says about one PR.
  * { files, headSha, state (codexState), openThreads (unresolved Codex threads), issues (open codex-review issues naming it),
- *   behindBy (for a generated update PR: commits on main the candidate lacks) }
+ *   behindBy (for a generated update PR: commits on main the candidate lacks),
+ *   shared (files main changed since the candidate's base that the update also changes;
+ *     undefined or null when unknown, which counts as shared), routine (a routine generated update) }
  */
-export function judge({ files, headSha, state, openThreads, issues, behindBy = 0 }) {
-  if (behindBy > 0) return { state: 'failure', description: `Update built on an older main (${behindBy} commit(s) behind): rerun its workflow to rebuild it.` };
+export function judge({ files, headSha, state, openThreads, issues, behindBy = 0, shared, routine = false }) {
+  if (behindBy > 0 && !(Array.isArray(shared) && shared.length === 0)) {
+    const which = Array.isArray(shared) && shared.length ? ` (${shared[0]}${shared.length > 1 ? ` and ${shared.length - 1} more` : ''})` : '';
+    const d = `Main changed this update's files${which} since it was built, ${behindBy} commit(s) ago: rerun its workflow to rebuild it.`;
+    return { state: 'failure', description: d.length <= 140 ? d : `Main changed ${shared ? shared.length : 'some of'} this update's files since it was built: rerun its workflow to rebuild it.` };
+  }
   if (!needsCodex(files)) return { state: 'success', description: 'Wording, layout or docs only: Codex not required.' };
   if (issues.length) return { state: 'failure', description: `Open codex-review issue #${issues[0]} names this PR.` };
   if (openThreads > 0) return { state: 'failure', description: `${openThreads} Codex finding(s) not resolved.` };
+  if (routine) return { state: 'success', description: 'Routine data update, current with main for its files: Codex not required.' };
   const cr = state && state.code_review;
   if (!cr || cr.commit_sha !== headSha) return { state: 'pending', description: 'Codex has not reviewed this head yet: comment "@codex review".' };
   if (cr.status !== 'completed') return { state: 'pending', description: 'Codex review still running.' };
@@ -193,19 +223,33 @@ async function evaluateOpen(gh, repo, number, owner, name, pr, base) {
   // A comparison that fails must not leave an earlier green status standing on a
   // candidate whose base may have moved (Codex, #3566): judge it red instead.
   let behindBy = 0;
+  let shared = [];
   if (isBotUpdate(pr)) {
+    const failed = { number, sha: pr.head.sha, state: 'failure', description: 'Could not compare this update with main; rerun codex-clean.' };
+    const mainRef = base || pr.base.ref;
     let compared;
     try {
-      compared = await gh.rest(`/repos/${repo}/compare/${encodeURIComponent(base || pr.base.ref)}...${pr.head.sha}`);
+      compared = await gh.rest(`/repos/${repo}/compare/${encodeURIComponent(mainRef)}...${pr.head.sha}`);
     } catch (e) {
-      return { number, sha: pr.head.sha, state: 'failure', description: 'Could not compare this update with main; rerun codex-clean.' };
+      return failed;
     }
     behindBy = behindByOf(compared);
-    if (behindBy === null) {
-      return { number, sha: pr.head.sha, state: 'failure', description: 'Could not compare this update with main; rerun codex-clean.' };
+    if (behindBy === null) return failed;
+    if (behindBy > 0) {
+      // What main changed since the candidate's base: the candidate's merge base with main, up to main.
+      const from = compared.merge_base_commit && compared.merge_base_commit.sha;
+      if (typeof from !== 'string' || !from) return failed;
+      let moved;
+      try {
+        moved = await gh.rest(`/repos/${repo}/compare/${from}...${encodeURIComponent(mainRef)}`);
+      } catch (e) {
+        return failed;
+      }
+      if (!moved || !Array.isArray(moved.files)) return failed;
+      shared = sharedFiles(files, moved.files);
     }
   }
-  const verdict = judge({ files, headSha: pr.head.sha, state: codexState(comments), openThreads, issues, behindBy });
+  const verdict = judge({ files, headSha: pr.head.sha, state: codexState(comments), openThreads, issues, behindBy, shared, routine: isRoutineUpdate(pr) });
   return { number, sha: pr.head.sha, ...verdict };
 }
 
