@@ -110,13 +110,17 @@ on_main=$(git rev-parse --short "origin/$base")
 # The news refresh waits for review (paul, 1 Jan 2027: "merge routine updates
 # automatically once their checks pass. Keep news waiting for review."). Every other
 # update is routine: it needs no Codex review and joins the merge queue by itself.
-# Keep this list in step with NEWS_BRANCH in scripts/audit/codex-clean.mjs.
+# The HUD QCT/DDA cache waits too: a new designation year changes place figures,
+# and figure changes need paul's approval.
+# Keep this list in step with NEWS_BRANCH and HUD_DESIGNATION_BRANCH in scripts/audit/codex-clean.mjs.
 news=
+held_what=
 case "$branch" in
-  automation/update-weekly_housing_brief-*|automation/update-backfill_housing_brief-*) news=1 ;;
+  automation/update-weekly_housing_brief-*|automation/update-backfill_housing_brief-*) news=1; held_what='News refresh' ;;
+  automation/update-cache-hud-gis-data-*) news=1; held_what='HUD QCT/DDA designations (a figure change)' ;;
 esac
 if [ -n "$news" ]; then
-  review_line='News refresh: it waits for review. It merges only after Codex is clean on this commit, every required check passes and paul says so.'
+  review_line="${held_what}: it waits for review. It merges only after Codex is clean on this commit, every required check passes and paul says so."
 else
   review_line='Routine update: it joins the merge queue by itself and merges once every required check passes. Codex review is not required.'
 fi

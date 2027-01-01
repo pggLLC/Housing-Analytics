@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 const yaml = createRequire(import.meta.url)('js-yaml');
 import {
-  needsCodex, codexState, namedPrs, judge, prsForEvent, evaluate, judgeAll, judgeOne, behindByOf, isBotUpdate, isNewsUpdate, isRoutineUpdate, sharedFiles, knownShas, queuedPr, judgeMergeGroup, CODEX_LOGIN,
+  needsCodex, codexState, namedPrs, judge, prsForEvent, evaluate, judgeAll, judgeOne, behindByOf, isBotUpdate, isNewsUpdate, isRoutineUpdate, isHeldUpdate, sharedFiles, knownShas, queuedPr, judgeMergeGroup, CODEX_LOGIN,
 } from '../scripts/audit/codex-clean.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -133,6 +133,11 @@ check(prsForEvent('workflow_run', { workflow_run: { pull_requests: [{ number: 9 
   check((await evaluate(bare(newsPr), 'o/r', 12)).state === 'pending', 'the news refresh still waits for Codex');
   check((await evaluate(bot(0, [], newsPr), 'o/r', 12)).state === 'success', 'the news refresh is green once Codex reviewed its head');
   check(isNewsUpdate(newsPr) && !isRoutineUpdate(newsPr) && isRoutineUpdate(botPr) && !isNewsUpdate(botPr), 'news and routine updates are told apart');
+  // The HUD QCT/DDA cache changes figures, so it waits for Codex and paul like the news.
+  const hudPr = { ...botPr, head: { sha: SHA, ref: 'automation/update-cache-hud-gis-data-cache-hud-gis' } };
+  check(isHeldUpdate(hudPr) && !isRoutineUpdate(hudPr) && !isNewsUpdate(hudPr), 'the HUD designation cache is held, not routine');
+  check((await evaluate(bare(hudPr), 'o/r', 12)).state === 'pending', 'the HUD designation cache waits for Codex');
+  check(!isHeldUpdate(botPr), 'an ordinary data update is not held');
   check(!isRoutineUpdate({ ...botPr, user: { login: 'paulglasow' } }), "a person's PR is never a routine update");
   const flagged = { ...bare(botPr), graphql: async () => ({ repository: { pullRequest: { reviewThreads: { pageInfo: { hasNextPage: false },
     nodes: [{ isResolved: false, comments: { nodes: [{ author: { login: 'chatgpt-codex-connector' } }] } }] } } } }) };
