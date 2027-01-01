@@ -29,6 +29,7 @@
   }
   function mihtcLine(m) {
     if (!m || !m.limits || !m.limits.length) return '';
+    if (m.counted === false) return 'Middle-income credit (MIHTC): not counted in the sources. ' + m.limits.join(' ');
     return 'Middle-income credit (MIHTC): ' + (m.conditional ? 'a conditional estimate that could not be requested as it stands. ' : '') + m.limits.join(' ');
   }
   function buildReportMeta(result) {
@@ -38,7 +39,8 @@
     // The middle-income credit's limits travel with its equity in every export (Codex audit #3273).
     var mi = result && result.costBasis && result.costBasis.mihtc;
     if (mi && mi.entered) {
-      report.mihtc = { annual: mi.annual, equity: mi.equity, conditional: !!mi.conditional, belowMinimum: !!mi.belowMinimum,
+      report.mihtc = { annual: mi.annual, equity: mi.equity, counted: mi.compatible !== false, notCountedReason: mi.notCountedReason || null,
+        conditional: !!mi.conditional, belowMinimum: !!mi.belowMinimum,
         cappedAnnual: !!mi.cappedAnnual, rateRaised: !!mi.rateRaised, methodThreeRun: false, payInTimingModeled: false,
         reason: mi.reason || null, limits: (mi.limits || []).slice() };
       report.limitations = LIMITATIONS + ' ' + mihtcLine(report.mihtc);

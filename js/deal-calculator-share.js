@@ -599,7 +599,7 @@
     function add(key, v, style, reason, none) {
       var ok = !reason && typeof v === 'number' && isFinite(v);
       reason = ok ? '' : (reason || none || 'Not computed for this deal.');
-      rows.push(['lender.' + key, ok ? v : '', ok ? (style === 'ratio' ? v.toFixed(2) + 'x' : style === 'month' ? 'Month ' + v : style === 'year' ? 'Year ' + v : money(v)) : 'Unavailable — ' + reason, reason]);
+      rows.push(['lender.' + key, ok ? v : '', ok ? (style === 'ratio' ? v.toFixed(3) + 'x' : style === 'month' ? 'Month ' + v : style === 'year' ? 'Year ' + v : money(v)) : 'Unavailable — ' + reason, reason]);
     }
     if (!ls || !ls.schedules) { add('schedules', null, null, ls && ls.unavailableReason); return rows; }
     var s = ls.schedules, d = s.draw || {}, cv = s.conversion || {}, b = s.budget || {}, st = s.stress || {}, rs = s.reserves || {}, ex = s.exit || {};
@@ -813,6 +813,7 @@
     // The middle-income credit's limits, beside its equity row (Codex audit #3273).
     var mi = snapshot.reportMeta && snapshot.reportMeta.mihtc;
     if (snapshot.dealMode === 'rental' && mi) {
+      if (mi.counted === false) rows.push(['mihtc_counted', 'no', 'Not counted in the sources', mi.notCountedReason || '']);
       rows.push(['mihtc_conditional', mi.conditional ? 'yes' : 'no', mi.conditional ? 'Could not be requested as it stands' : 'Screening estimate', '']);
       mi.limits.forEach(function (line, i) { rows.push(['mihtc_limit_' + (i + 1), '', line, '']); });
     }

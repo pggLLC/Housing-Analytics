@@ -99,9 +99,9 @@ test('unknown credit equity stays unknown in the whole-project row and the total
 });
 
 test('middle-income credit (MIHTC) equity is a whole-project source, so the table still adds back (Codex P2, #3237)', () => {
-  // Invented: 40 federal credit homes and 20 MIHTC homes of 60.
-  const { r, s, su } = views(withTranches([], { 'dc-units-30': '10', 'dc-units-40': '10', 'dc-units-50': '10', 'dc-units-60': '10',
-    'dc-units-120': '20', 'dc-mihtc-units': '20', 'dc-mihtc-price': '0.8', 'dc-res-sf': '54000', 'dc-restricted-sf': '36000' }));
+  // Invented: all 60 homes carry MIHTC and none the federal credit, since MIHTC is standalone (CHFA; rule mihtc_standalone).
+  const { r, s, su } = views(withTranches([], { 'dc-units-30': '0', 'dc-units-40': '0', 'dc-units-50': '0', 'dc-units-60': '0',
+    'dc-units-120': '60', 'dc-mihtc-units': '60', 'dc-mihtc-price': '0.8', 'dc-res-sf': '54000', 'dc-restricted-sf': '54000' }));
   assert(s.taxCredit.mihtc > 0, 'the scenario counts MIHTC equity');
   const row = su.general.sources.find(e => e.id === 'mihtc_credit');
   assert(row, 'MIHTC equity is listed');

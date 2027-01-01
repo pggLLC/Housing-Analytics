@@ -282,6 +282,18 @@ group('5. calculateAbsorptionRisk', () => {
     assert.match(r.unavailableReason, /coverage.*unverified/i);
   });
 
+  // M1 (#2167, release register 31 Dec 2026): with complete coverage, an empty set is unknown, not the lowest risk.
+  test('an empty competitive set reports absorption risk unavailable with a reason', () => {
+    PMACS.buildCompetitiveSet([], [], SITE_LAT, SITE_LON, 5, { complete: true, recordCount: 0 });
+    const r = PMACS.calculateAbsorptionRisk([], 40);
+    assert.equal(r.risk, null);
+    assert.equal(r.captureRate, null);
+    assert.match(r.unavailableReason, /unknown, not low/);
+    // Sabotage the other way: one competing property with complete coverage gets a tier and no reason.
+    const one = PMACS.calculateAbsorptionRisk([{ units: 1200 }], 100);
+    assert.equal(one.risk, 'moderate'); assert.equal(one.unavailableReason, null);
+  });
+
   // Regression guard for #1150: the risk-tier assertion above previously
   // checked ['low', 'medium', 'high'] against code that actually returns
   // 'moderate' for the middle tier -- a typo that passed for years only

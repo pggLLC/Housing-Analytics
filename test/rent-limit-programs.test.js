@@ -154,6 +154,34 @@ test('a petition stops applying after its cycle ends, and says so', () => {
   } finally { globalThis.COHO_TODAY = '2026-12-30'; }
 });
 
+// Release register, 31 Dec 2026: an approval with a missing, malformed or impossible end date was read as open-ended.
+test('an approval without a real end date is not in force: the date is to confirm, and the program limit applies', () => {
+  const x = rules.rural_resort_petitions.petitions.find((y) => y.status === 'approved' && y.programs.includes('land_banking'));
+  assert(x, 'no approved Land Banking petition: the check checked nothing');
+  for (const bad of [null, undefined, '', 'not-a-date', '2027-02-30', '2026-13-01']) {
+    const y = Object.assign({}, x, { valid_through: bad });
+    assert.equal(limits.petitionInForce(y, '2026-06-01'), false, String(bad) + ': not in force');
+    assert.equal(limits.petitionEnded(y, '2026-06-01'), false, String(bad) + ': not ended either');
+    assert.equal(limits.petitionDateUnconfirmed(y), true, String(bad) + ': date to confirm');
+    assert.match(limits.petitionEndedNote(y), /approval end date to confirm$/);
+    const r = Object.assign({}, rules, { rural_resort_petitions: Object.assign({}, rules.rural_resort_petitions, {
+      petitions: rules.rural_resort_petitions.petitions.map((z) => z === x ? y : z) }) });
+    const at = (tier) => limits.rentCeiling({ regime: 'prop123', program: 'land_banking', prop123Rules: r, chfaTable: chfa,
+      fips: x.county_fips[0], tier, bedrooms: '2BR', petitionJurisdiction: x.jurisdiction, today: '2026-06-01' });
+    assert.equal(at(x.ami_pct_rental).unavailableReason, 'prop123_petition_date_unconfirmed', String(bad) + ': refused above the program limit');
+    const base = at(60);
+    assert.equal(base.petition, null);
+    assert(base.caveats.some((c) => c.includes('approval end date to confirm')), String(bad) + ': caveat shown');
+  }
+  assert.match(limits.unavailableMessage('prop123_petition_date_unconfirmed'), /end date to confirm/);
+  assert.equal(limits.petitionDateUnconfirmed(x), false, 'a real date is confirmed');
+  assert.equal(limits.petitionInForce(x, '2026-06-01'), true, 'and in force inside its cycle');
+  const denied = rules.rural_resort_petitions.petitions.find((y) => y.status === 'denied');
+  assert.equal(limits.petitionDateUnconfirmed(Object.assign({}, denied, { valid_through: null })), false, 'only approvals need a date');
+  // Every production approval has a real date, so no live figure changes.
+  rules.rural_resort_petitions.petitions.filter((y) => y.status === 'approved').forEach((y) => assert.equal(limits.petitionDateUnconfirmed(y), false, y.jurisdiction));
+});
+
 test('every petition names the county it applies in', () => {
   const counties = new Set(chfa.counties.map((c) => c.fips));
   for (const x of rules.rural_resort_petitions.petitions) {
