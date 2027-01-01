@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-31T13:02:12.169Z",
+  "generated": "2027-01-01T01:13:39.864Z",
   "values": {
     "renter_cost_burden_pct": 52.9,
     "lihtc_property_count": 926,
@@ -29,14 +29,15 @@
   },
   "lihtc_window": {
     "start_year_exclusive": 2015,
-    "end_year_inclusive": 2026,
+    "end_year_inclusive": 2025,
     "observed_years": 10,
+    "window_rule": "last 10 award years in the CHFA file, ending at its latest award year",
     "new_construction_rule": "CHFA ProjectType beginning \"New Construction\"; everything else counted as preservation",
     "losses_from_existing_stock": "not measured by any source here; the coverage ratio is therefore a ceiling"
   },
   "source_vintages": {
     "data/hna/ranking-index.json": {
-      "updated": "2026-12-31T12:56:52Z",
+      "updated": "2027-01-01T01:10:34Z",
       "source": "metadata.generatedAt"
     },
     "data/market/acs_tract_metrics_co.json": {

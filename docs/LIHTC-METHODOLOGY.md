@@ -166,6 +166,7 @@ The F184 mistake was elevating signal #5 to a tag. F185 removed those false posi
 | F183 | 2026-06-09 | Surfaced Prairie Run (Hayden) — was in preservation feed but not tagged LIHTC |
 | F184 | 2026-06-09 | **Overreached** — bulk-tagged 773 preservation records as LIHTC. Wrong. |
 | F185 | 2026-06-09 | Cross-validated F184 against HUD. Kept 106 (validated + enriched with HUD's year + credit). Rolled back 667 (no HUD evidence). |
+| #3623 | 2027-01-01 | `drought_years` and `recency_score` count to the calendar year, as Compare and Finder do; the index records it in `metadata.recency_as_of_year`, and `check-ranking-index-fresh.py` rebuilds with that year, so New Year's Day is not read as stale inputs. Home's "10-year average" covers the last 10 award years in `data/chfa-lihtc.json` (2016–2025), not the calendar's last 11 (which held 9 award years on 1 Jan 2027). |
 
 ---
 

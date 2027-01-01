@@ -127,8 +127,18 @@ export function buildSnapshot({ ranking, acs, chfa, projections, amiGap, summary
     throw new Error('Cannot build homepage snapshot: CHFA LIHTC feature list is empty');
   }
 
-  const currentYear = now.getUTCFullYear();
-  const startYearExclusive = currentYear - 11;
+  // The window is the last ten award years in CHFA's file, ending at its latest
+  // award year, not at the calendar year: on 1 Jan 2027 a calendar window
+  // dropped to nine observed years while Home still said "10-year average".
+  const clockYear = now.getUTCFullYear();
+  const awardYears = features
+    .map((f) => Number(f && f.properties && f.properties.AwardYear) || 0)
+    .filter((y) => y > 0 && y !== 8888 && y <= clockYear);
+  if (!awardYears.length) {
+    throw new Error('Cannot build homepage snapshot: no CHFA LIHTC feature has an award year');
+  }
+  const currentYear = Math.max(...awardYears);
+  const startYearExclusive = currentYear - 10;
   const unitsByYear = new Map();
   // Acquisition/rehab units keep an affordable building affordable; they do
   // not add a home. Only projects CHFA types as New Construction (including
@@ -178,6 +188,7 @@ export function buildSnapshot({ ranking, acs, chfa, projections, amiGap, summary
       start_year_exclusive: startYearExclusive,
       end_year_inclusive: currentYear,
       observed_years: unitsByYear.size,
+      window_rule: 'last 10 award years in the CHFA file, ending at its latest award year',
       new_construction_rule: 'CHFA ProjectType beginning "New Construction"; everything else counted as preservation',
       losses_from_existing_stock: 'not measured by any source here; the coverage ratio is therefore a ceiling',
     },
