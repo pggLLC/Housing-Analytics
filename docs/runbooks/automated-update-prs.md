@@ -29,14 +29,16 @@ PR workflows retain their branch processes. Cleanup and the manual ruleset probe
 retain their separate purposes.
 
 Routine updates (every generated update except the news refresh, the
-`weekly_housing_brief` and `backfill_housing_brief` workflows) need no Codex review:
+`weekly_housing_brief` and `backfill_housing_brief` workflows, and the HUD QCT/DDA
+cache, `cache-hud-gis-data`, whose new designation year changes place figures) need no Codex review:
 when opened as the update app, the candidate turns on auto-merge and joins the merge
 queue by itself, and it merges once every required check passes (paul, 1 Jan 2027:
 "merge routine updates automatically once their checks pass. Keep news waiting for
 review."). An open Codex finding or codex-review issue still blocks one. The news
 refresh posts an `@codex review` comment naming what to check against which source,
 is left out of auto-merge, and waits for Codex and paul's review. If an ask fails,
-the job only warns, and the Daily PR check posts it instead. This migration changes no repository
+the job only warns, and the Daily PR check posts it instead. The HUD QCT/DDA cache
+is held the same way, because figure changes need paul's approval. This migration changes no repository
 rulesets, environment restrictions, deploy-key secrets or bypass actors. Keep the
 existing bypass until this PR has been reviewed and a real scheduled update PR
 has passed its required checks and been merged by the owner.
