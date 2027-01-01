@@ -477,5 +477,26 @@ async function render(cache, live, curatedOverride) {
     assert.match(low, /2 more open lines are under 5%/);
   } finally { shaped.dom.window.close(); }
 
+  // The public hub's Economy card (hub/economy.js, ported from the lab) draws the same binary market
+  // as Yes and No, and shows Unavailable when its Yes price can't be read, never 0% yes, 100% no.
+  {
+    const vm = require('node:vm');
+    const hub = read('hub/economy.js').split('\n');
+    const from = hub.findIndex((l) => l.startsWith('  function bars('));
+    const to = hub.findIndex((l) => l.startsWith('  function polymarket('));
+    assert.ok(from > -1 && to > from, 'hub/economy.js still has bars() before polymarket()');
+    const ctx = { esc: String, link: (t) => t, JSON, Math, isFinite, parseFloat, encodeURIComponent, Array };
+    vm.runInNewContext(hub.slice(from, to).join('\n') + '\nthis.polyCard = polyCard;', ctx);
+    const plainHub = (h) => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    const hubCard = (prices) => plainHub(ctx.polyCard({ role: 'binary', slug: 'mort-delinq' },
+      { markets: [{ question: 'Above 3%?', outcomePrices: prices, volume: '1000' }] }));
+    assert.match(hubCard('["0.19","0.81"]'), /19% yes, 81% no/);
+    for (const bad of ['not json', '[]', '[null,null]', undefined]) {
+      const t = hubCard(bad);
+      assert.match(t, /Unavailable/, `hub binary card with ${JSON.stringify(bad)}`);
+      assert.doesNotMatch(t, /\d+% (yes|no)/i, `hub binary card with ${JSON.stringify(bad)} shows no odds`);
+    }
+  }
+
   console.log(`polymarket-resolved: PASS (${slugs.length} cached live events, ${housing.length} housing, ${cardCases.length} rendered cards, 0 settled)`);
 })().catch((error) => { console.error(error); process.exitCode = 1; });

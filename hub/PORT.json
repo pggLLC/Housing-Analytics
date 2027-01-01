@@ -21,7 +21,7 @@
   "policy-hub.html"
  ],
  "lab": {
-  "commit": "de3692b351bfac200928bd230cabb1b706368f7f",
+  "commit": "5e48f6c711ee6e191a50160edd3eb52884aa6f19",
   "dirty": false
  },
  "files": {
@@ -65,7 +65,7 @@
   "hub/design-guide.css": "0af1c6a4375ac1f7c859c36191b1602b85915ed8ac8b75a8d6a0e8e00fbe02a9",
   "hub/design-guide.js": "b3bd0f04a18f7edb601aba413bab4e9c50fb94ee58bfa9514b3bc97ca3320fa3",
   "hub/economy.css": "14b63caacc0eaaeb5551e8b0c16aacac064418ca1445d665be1f0b05a9c1e364",
-  "hub/economy.js": "a79778fcff7952c8b214732da56c75d4aa48e298c3bf66295e86b51bab3e7f1e",
+  "hub/economy.js": "1b7e5774e1586a0dfee971ccdd11bd7673db7338b460bfd0813154c1ddfaa81a",
   "hub/employers.js": "b88b55893ff703a8e7b4868804e125f2c8b07a10cdeb0ed5a3825e38c7821d48",
   "hub/equity.css": "53bb0d5d0c61318228d514d3c8db7e719dc9dee91b44ebdb690c1671e3491b3e",
   "hub/equity.js": "817ac46f9b563da8e4b1788ca0d2f779c679ed802aef3de3d2baf64abb393f4c",

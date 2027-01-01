@@ -446,9 +446,12 @@
   }
   function parse(ev) {
     return (ev && ev.markets || []).map(function (m) {
-      var pr = [0, 0]; try { pr = JSON.parse(m.outcomePrices); } catch (e) {}
+      var pr = [0, 0]; try { pr = JSON.parse(m.outcomePrices); } catch (e) { pr = []; }
+      if (!Array.isArray(pr)) pr = [];
       var n = pr.map(Number).filter(function (x) { return !isNaN(x); });
-      return { q: m.groupItemTitle || m.question || '', prob: parseFloat(pr[0]) || 0, settled: n.length > 1 && Math.max.apply(null, n) >= 0.999 && Math.min.apply(null, n) <= 0.001, vol: parseFloat(m.volume) || 0 };
+      // priced: the Yes price could be read. A missing one is still counted as 0 in prob, as before,
+      // so only cards that check priced (binary) change.
+      return { q: m.groupItemTitle || m.question || '', prob: parseFloat(pr[0]) || 0, priced: isFinite(parseFloat(pr[0])), settled: n.length > 1 && Math.max.apply(null, n) >= 0.999 && Math.min.apply(null, n) <= 0.001, vol: parseFloat(m.volume) || 0 };
     }).sort(function (a, b) { return b.prob - a.prob; });
   }
   function vol(ms) { var v = ms.reduce(function (s, m) { return s + m.vol; }, 0); return v >= 1e6 ? '$' + (v / 1e6).toFixed(1) + 'M' : v >= 1e3 ? '$' + Math.round(v / 1e3) + 'K' : '$' + Math.round(v); }
@@ -457,6 +460,8 @@
     var ms = parse(ev), all = ms.length && ms.every(function (m) { return m.settled; }), body = '', head = '';
     var has = function (w) { return ms.reduce(function (t, m) { return t + (m.q.toLowerCase().indexOf(w) > -1 ? m.prob : 0); }, 0); };
     if (!ms.length) body = '<p class="econ-what">No prices in the data yet.</p>';
+    // A binary market whose Yes price can't be read shows Unavailable, never made-up 0% yes, 100% no odds.
+    else if (e.role === 'binary' && !ms[ms.length - 1].priced) { head = 'Unavailable'; body = '<p class="econ-what">Unavailable: no readable price in the data yet.</p>'; }
     else if (e.role === 'recession' || e.role === 'binary' || e.role === 'up-down') {
       var y = e.role === 'up-down' ? (ms.filter(function (m) { return /up/i.test(m.q); })[0] || ms[0]).prob : ms[ms.length - 1].prob;
       // A recession market shows both sides, Yes and No, as the old page did (No is 1 less Yes there too).
