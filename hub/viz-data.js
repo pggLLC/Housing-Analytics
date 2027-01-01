@@ -96,7 +96,7 @@
     });
     order.sort();
     var names = series.map(function (s) { return plain(s.label) || 'Value'; });
-    return { cols: ['Month'].concat(names, ['Reading dates']),
+    return { cols: ['Date'].concat(names, ['Reading dates']),
       rows: order.map(function (m) {
         var r = months[m], count = {}, top = null;
         r.d.forEach(function (d) { if (d) count[d] = (count[d] || 0) + 1; });

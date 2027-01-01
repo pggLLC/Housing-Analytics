@@ -21,7 +21,7 @@
   "policy-hub.html"
  ],
  "lab": {
-  "commit": "db9820dd27b5793e970a56b3fa5205332cbcabab",
+  "commit": "a221913346fd6175d281d298e1d33e16d3acc1fb",
   "dirty": false
  },
  "files": {
@@ -138,7 +138,7 @@
   "hub/tract-capture.js": "58534096f9f2dd48b2ecad7082a6cd7c6b6fff63cf895b4e38fffc806aea9cbd",
   "hub/type-scale.css": "9004c8a1bb6aad75309001d0b51685af5dda2b28e40178be8f20fb954350b7b2",
   "hub/visual-pass.css": "c4ead044c619d3b38e1dfad1a52198b3825a1c770c0c46e5a8f684d03778df45",
-  "hub/viz-data.js": "6abef9c2dfee722fb09b987e40edec27db00d574464ede54fc0a695c4bca8dca",
+  "hub/viz-data.js": "ca01d68535cedc31774fffbfea238a814d092bce9cb9d789b3ef0817d54428ff",
   "hub/viz-tip.js": "0d9ccb4a63a5da29953d75fbc47f71d40f57fa2e74afea832b1e02b305dc1dbc",
   "hub/viz.js": "33c83c43cb764fe3c2e9dfa91f8c4dd6b8e2ca4c372ac7e1d71aeaf985fbfc35",
   "hub/walk-bike.css": "3585a8a901f75a73a5ca304ab3a90d6b78562dac77471efd0e7ecd4d06ead2ea",
