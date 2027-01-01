@@ -17,6 +17,7 @@ an HNA input without re-running build_ranking_index.py fails CI.
 Mechanism: build into the working tree, capture `git diff` (timestamp-ignored),
 then restore so a local run leaves no mess (CI checkouts are ephemeral).
 """
+import json
 import os
 import subprocess
 import sys
@@ -51,13 +52,33 @@ def git(*args):
     return subprocess.run(["git", *args], capture_output=True, text=True)
 
 
+def committed_recency_year():
+    """The year the committed index counts drought_years to (None if unstamped).
+
+    The recency augmenter reads the calendar year. Rebuilding with today's year
+    would turn every PR red at 00:00 UTC on 1 January, when no input changed (it
+    did on 1 Jan 2027). So the check replays the build for the year the index
+    records; a changed input still shows as drift. The weekly data builds move
+    the index to the new calendar year."""
+    try:
+        with open(TARGET, encoding="utf-8") as fh:
+            year = json.load(fh).get("metadata", {}).get("recency_as_of_year")
+    except (OSError, ValueError):
+        return None
+    return year if isinstance(year, int) else None
+
+
 def main() -> int:
     refuse_if_dirty([TARGET], checker="check-ranking-index-fresh.py",
                     npm_script="test:ranking-fresh")
 
+    env = dict(os.environ)
+    year = committed_recency_year()
+    if year is not None:
+        env["RECENCY_AS_OF_YEAR"] = str(year)
     for runtime, script in CHAIN:
         argv = [sys.executable, script] if runtime == "python" else ["node", script]
-        gen = subprocess.run(argv, capture_output=True, text=True)
+        gen = subprocess.run(argv, capture_output=True, text=True, env=env)
         if gen.returncode != 0:
             print(f"{script} failed to run:\n" + (gen.stderr or gen.stdout)[-2000:])
             return 2

@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generatedAt": "2027-01-01T00:58:27Z",
+    "generatedAt": "2027-01-01T01:10:34Z",
     "version": "1.0",
     "totalCounties": 64,
     "totalPlaces": 272,
@@ -29,6 +29,7 @@
     },
     "recencyAugmentedAt": "2026-06-09",
     "recencyAugmentedBy": "scripts/augment_ranking_index_recency.mjs",
+    "recency_as_of_year": 2027,
     "lihtcGeometryAugmentedAt": "2026-06-09",
     "lihtcGeometryAugmentedBy": "scripts/augment_lihtc_by_geometry.mjs"
   },

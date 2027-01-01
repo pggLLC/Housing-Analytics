@@ -1,13 +1,13 @@
 {
-  "generated": "2027-01-01T01:01:43.749Z",
+  "generated": "2027-01-01T01:13:39.864Z",
   "values": {
     "renter_cost_burden_pct": 52.9,
     "lihtc_property_count": 926,
-    "average_lihtc_units_per_year": 3760,
-    "average_lihtc_new_construction_units_per_year": 3013,
-    "average_lihtc_preservation_units_per_year": 747,
+    "average_lihtc_units_per_year": 3735,
+    "average_lihtc_new_construction_units_per_year": 2935,
+    "average_lihtc_preservation_units_per_year": 800,
     "annual_le60_renter_household_growth": 3553,
-    "lihtc_new_construction_coverage_of_le60_renter_growth": 0.848
+    "lihtc_new_construction_coverage_of_le60_renter_growth": 0.826
   },
   "deficit_growth_basis": {
     "dola_household_growth_per_year": 22978,
@@ -28,15 +28,16 @@
     }
   },
   "lihtc_window": {
-    "start_year_exclusive": 2016,
-    "end_year_inclusive": 2027,
-    "observed_years": 9,
+    "start_year_exclusive": 2015,
+    "end_year_inclusive": 2025,
+    "observed_years": 10,
+    "window_rule": "last 10 award years in the CHFA file, ending at its latest award year",
     "new_construction_rule": "CHFA ProjectType beginning \"New Construction\"; everything else counted as preservation",
     "losses_from_existing_stock": "not measured by any source here; the coverage ratio is therefore a ceiling"
   },
   "source_vintages": {
     "data/hna/ranking-index.json": {
-      "updated": "2027-01-01T00:58:27Z",
+      "updated": "2027-01-01T01:10:34Z",
       "source": "metadata.generatedAt"
     },
     "data/market/acs_tract_metrics_co.json": {

@@ -39,8 +39,17 @@ const __dirname  = path.dirname(__filename);
 const REPO_ROOT  = path.resolve(__dirname, '..');
 
 const DRY_RUN = process.argv.includes('--dry');
-// Same clock the Finder page uses, so the build and the page agree on the year.
-const CURRENT_YEAR = new Date().getFullYear();
+// Same clock the Finder and Compare pages use, so the build and the pages agree
+// on the year. The year is stamped into metadata.recency_as_of_year, and
+// RECENCY_AS_OF_YEAR replays a build for that year: check-ranking-index-fresh.py
+// rebuilds with the committed year, so the calendar turning over is not read as
+// stale inputs (it was, on every PR, at 00:00 UTC on 1 Jan 2027). The weekly
+// data builds rebuild with the new calendar year.
+const YEAR_OVERRIDE = Number(process.env.RECENCY_AS_OF_YEAR);
+if (process.env.RECENCY_AS_OF_YEAR && !(Number.isInteger(YEAR_OVERRIDE) && YEAR_OVERRIDE >= 2000 && YEAR_OVERRIDE <= 2100)) {
+  throw new Error(`RECENCY_AS_OF_YEAR must be a four-digit year, got ${process.env.RECENCY_AS_OF_YEAR}`);
+}
+const CURRENT_YEAR = process.env.RECENCY_AS_OF_YEAR ? YEAR_OVERRIDE : new Date().getFullYear();
 const MAX_RECENCY_YEARS = 4;  // matches F146 / compare.js / OF
 
 const RANKING_INDEX_PATH = path.join(REPO_ROOT, 'data', 'hna', 'ranking-index.json');
@@ -464,6 +473,8 @@ async function main() {
   ri.metadata = ri.metadata || {};
   ri.metadata.recencyAugmentedAt = '2026-06-09';
   ri.metadata.recencyAugmentedBy = 'scripts/augment_ranking_index_recency.mjs';
+  // The year drought_years and recency_score count to.
+  ri.metadata.recency_as_of_year = CURRENT_YEAR;
 
   console.log('Augmented ' + touched + ' ranking entries.');
   console.log('  · ' + neverFunded + ' never-funded on record');
