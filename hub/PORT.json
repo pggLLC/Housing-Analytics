@@ -21,7 +21,7 @@
   "policy-hub.html"
  ],
  "lab": {
-  "commit": "5647afdd26024e5b40f0d117779588b81901d2ae",
+  "commit": "f3283853e480526dc3bc5425f323fb6156878271",
   "dirty": false
  },
  "files": {
@@ -131,7 +131,7 @@
   "hub/step-bar.js": "e79d9f161fef36148dbf3f415874ceed5301261f848e1eb0ebf4ab9d8a5e73e6",
   "hub/strength.js": "7562c2118fb0ca732567a92e49c755b72159e46a549a1eafefb90b4f7b31a7e0",
   "hub/templates.css": "df204a91630f9e485411b8be97b0ce6f4ecebd284fd26c11331aef8f54904c6f",
-  "hub/templates.js": "8cc3aa834887bfb7ffa65e7fba3d4f2d52fe8a5a6614980edf674baa731e5eb5",
+  "hub/templates.js": "42f050a5baf6b9b51f3075f04d9c6b1d7acdfcfd2bb061a64a561d793e5350bf",
   "hub/terms.js": "382446088e246d4aec607fd9e8e4978c6e888f81811cab9b12a0d964ee04e74c",
   "hub/text-fit.css": "2f9a594ab90789848a6c65c024c9490b05d731b17cf57a31bc57a2a02a67455a",
   "hub/text-fit.js": "583c08d1ce2e9c0b7fd7cd3baca0bee436da9f3741625d9aa7eb683276ea78f8",
@@ -151,13 +151,13 @@
  "engines": {
   "js/money-input.js": "6701d0d5ea6e22f9826a8a962ad8b790ad40d1e97001f7b71c81a85c246c781c",
   "js/deal-calculator-math.js": "305fc93936feecf0756732ccf52046adfc2af113ab232abe4769b7ff83701612",
-  "js/chfa-rent-limits.js": "303578b45c7ac487b6d2d31acc91c9c39c531a596d33b12246cc9e7edd96befe",
+  "js/chfa-rent-limits.js": "d44a8c44fcb21fc3f38e3888312ea77f97f8bc6ede64b8bdb456457899b7fd6a",
   "js/deal-cost-basis.js": "8fc3cc570825e0d20d184980f3d2d62192792f60465ba74db5cba2dd7a8e7427",
   "js/deal-operating-budget.js": "c52148ef395522b78dc32ef141c5848904d26eedfb4fa3e1ae1630edd8f320df",
   "js/deal-lender-schedules.js": "4549d310502c9ab2057a2ab730201bf3993394cf15a75a92a059fd3f58bc84d1",
   "js/deal-permanent-financing.js": "cee83b10e901ca6148efeffdc7fd7b51486210584807ecc265641a652bae74c7",
   "js/deal-doh-schedules.js": "c610b3a9f5edb41b949d05497765455e5b6e3c85d44b6e15c8ea6d7fbea85d3f",
-  "js/deal-engine.js": "2d41d0d300f1264e356d596d75d2f1f1384d7e6f834073e2eda2f2464474b27f",
+  "js/deal-engine.js": "6e019fbfd81c3544e520c2832e4748cc4ac962511f2750450d96a09045517559",
   "js/components/zori-rent-utils.js": "abc03b5eede8deafb6b9dc4e435e45a7833359b45d75fd2339976c2d95141c3d",
   "js/hna/geography-provenance.js": "72b4721bff6f5b7ff369229d69c3c2e7e62962cfeeb417ad2cc802403c3a9919",
   "js/home-jurisdiction-search.js": "8e64e5572c2645f2c57c97764525709855cca35470a2af512cf65b9fb8b9cd2f",
@@ -174,11 +174,11 @@
   "js/local-incentives-data.js": "f1ad486017680b9af8781485def973e6f3294634c0ae96542c7e0a27cebc55a5",
   "js/components/land-value-tool.js": "0eba8f5627fa56db6ef73e2d8a37e11671ce02b2bc6871323d5b806fde620cfb",
   "js/land-comps.js": "f44d06e4a206699667d7ae316db1a65dbffe75a8364b2316c5a91bab55afad4f",
-  "js/data-source-inventory.js": "ef304a9f822c44cd052d9c40fe329ac407c3e0f1c63e1c230912237f38c50565",
+  "js/data-source-inventory.js": "20fbaab91101c659b9d37eb510f0b87f7021208d4fbe207331809b81a43465f7",
   "js/provenance-label.js": "3ff209e63e783bef704042871c665727bcd9f49bec3e5c84a5f1a3118e589b05",
   "js/hna/hna-ownership-need.js": "93f2d39100e5201a0bc50f29794e15068e6168aab1cb86d31b6d94308a8387ef",
   "js/hna/ownership-resale.js": "cc92b329b502d004c28449772649f21d39aa673efdfb4378ca8e9c0b7e5b2f93",
-  "js/market-analysis-scoring.js": "61cb84373ec30eeb0e3a4aba3e78736520d0d042214d7bb1bcd820d5fa01e86e",
+  "js/market-analysis-scoring.js": "26bd9fa40f01415944abc5edeb3e0080fef48d05b8db8a53500b44c2b679edc2",
   "js/workflow/recommendation-contract.js": "813839222cee55b832a29415a92f913df19f72c5f687e99db614bfc6571f51a6",
   "js/transit-zone.js": "e625afb1746b576a159cb5167cf2432c627635e6dcd88205c990190b549282b6",
   "js/data-quality-check.js": "1922da9fa9e90c2422409cc9e902bc3b68b9cb7c939ddfc720bf78d632595578",
