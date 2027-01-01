@@ -1,6 +1,6 @@
 {
   "meta": {
-    "source": "U.S. Census Bureau ACS 2023 5-year DP04 (live API)",
+    "source": "U.S. Census Bureau ACS 2024 5-year DP04 (live API)",
     "dataset": "DP04 (units in structure)",
     "variables": {
       "totalHU": "DP04_0001E (total housing units)",
@@ -9,9 +9,9 @@
       "pct_20p": "DP04_0013* share of HU in 20+ unit structures",
       "pct_mf": "sum of 5\u20139, 10\u201319, 20+ shares (5+ unit multifamily)"
     },
-    "pulled_at_utc": "2026-12-29T17:37:03Z",
+    "pulled_at_utc": "2027-01-01T15:35:16Z",
     "geography_scope": "Colorado: state + all counties + all places",
-    "acs_year": 2023,
+    "acs_year": 2024,
     "mode": "live",
     "notes": "Snapshot used by census-dashboard.html. The page no longer calls api.census.gov from the browser because unauthenticated requests now redirect to /missing_key.html (blocked by CORS)."
   },
@@ -19,109 +19,109 @@
     {
       "level": "state",
       "name": "Colorado",
-      "totalHU": 2545124,
+      "totalHU": 2589053,
       "pct_5_9": 4.4,
       "pct_10_19": 5.7,
-      "pct_20p": 12.2,
+      "pct_20p": 12.5,
       "geoid": "08",
-      "pct_mf": 22.3
+      "pct_mf": 22.6
     }
   ],
   "counties": [
     {
       "level": "county",
       "name": "Adams County, Colorado",
-      "totalHU": 191765,
+      "totalHU": 195793,
       "pct_5_9": 4.8,
-      "pct_10_19": 6.2,
-      "pct_20p": 8.5,
+      "pct_10_19": 6.1,
+      "pct_20p": 9.0,
       "geoid": "08001",
-      "pct_mf": 19.5
+      "pct_mf": 19.9
     },
     {
       "level": "county",
       "name": "Alamosa County, Colorado",
-      "totalHU": 7148,
-      "pct_5_9": 3.0,
-      "pct_10_19": 8.5,
-      "pct_20p": 2.1,
+      "totalHU": 7241,
+      "pct_5_9": 3.6,
+      "pct_10_19": 5.8,
+      "pct_20p": 2.3,
       "geoid": "08003",
-      "pct_mf": 13.6
+      "pct_mf": 11.7
     },
     {
       "level": "county",
       "name": "Arapahoe County, Colorado",
-      "totalHU": 265980,
+      "totalHU": 269345,
       "pct_5_9": 5.3,
-      "pct_10_19": 8.6,
-      "pct_20p": 14.6,
+      "pct_10_19": 8.8,
+      "pct_20p": 14.8,
       "geoid": "08005",
-      "pct_mf": 28.5
+      "pct_mf": 28.9
     },
     {
       "level": "county",
       "name": "Archuleta County, Colorado",
-      "totalHU": 9710,
-      "pct_5_9": 3.3,
-      "pct_10_19": 1.4,
+      "totalHU": 9858,
+      "pct_5_9": 4.5,
+      "pct_10_19": 2.2,
       "pct_20p": 0.3,
       "geoid": "08007",
-      "pct_mf": 5.0
+      "pct_mf": 7.0
     },
     {
       "level": "county",
       "name": "Baca County, Colorado",
-      "totalHU": 1986,
-      "pct_5_9": 1.1,
-      "pct_10_19": 2.8,
-      "pct_20p": 1.4,
+      "totalHU": 1983,
+      "pct_5_9": 0.3,
+      "pct_10_19": 3.2,
+      "pct_20p": 2.9,
       "geoid": "08009",
-      "pct_mf": 5.3
+      "pct_mf": 6.4
     },
     {
       "level": "county",
       "name": "Bent County, Colorado",
-      "totalHU": 2163,
-      "pct_5_9": 1.9,
-      "pct_10_19": 2.3,
-      "pct_20p": 0.8,
+      "totalHU": 2174,
+      "pct_5_9": 1.7,
+      "pct_10_19": 1.2,
+      "pct_20p": 0.9,
       "geoid": "08011",
-      "pct_mf": 5.0
+      "pct_mf": 3.8
     },
     {
       "level": "county",
       "name": "Boulder County, Colorado",
-      "totalHU": 142809,
-      "pct_5_9": 5.9,
-      "pct_10_19": 6.5,
-      "pct_20p": 12.4,
+      "totalHU": 144729,
+      "pct_5_9": 6.2,
+      "pct_10_19": 6.4,
+      "pct_20p": 13.4,
       "geoid": "08013",
-      "pct_mf": 24.8
+      "pct_mf": 26.0
     },
     {
       "level": "county",
       "name": "Broomfield County, Colorado",
-      "totalHU": 32261,
-      "pct_5_9": 5.1,
-      "pct_10_19": 5.8,
-      "pct_20p": 19.2,
+      "totalHU": 33202,
+      "pct_5_9": 5.3,
+      "pct_10_19": 6.2,
+      "pct_20p": 19.4,
       "geoid": "08014",
-      "pct_mf": 30.1
+      "pct_mf": 30.9
     },
     {
       "level": "county",
       "name": "Chaffee County, Colorado",
-      "totalHU": 11315,
-      "pct_5_9": 1.9,
-      "pct_10_19": 0.8,
-      "pct_20p": 0.8,
+      "totalHU": 11482,
+      "pct_5_9": 1.7,
+      "pct_10_19": 1.1,
+      "pct_20p": 1.1,
       "geoid": "08015",
-      "pct_mf": 3.5
+      "pct_mf": 3.9
     },
     {
       "level": "county",
       "name": "Cheyenne County, Colorado",
-      "totalHU": 965,
+      "totalHU": 986,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -131,307 +131,307 @@
     {
       "level": "county",
       "name": "Clear Creek County, Colorado",
-      "totalHU": 5768,
-      "pct_5_9": 3.4,
-      "pct_10_19": 3.1,
+      "totalHU": 5814,
+      "pct_5_9": 2.8,
+      "pct_10_19": 2.8,
       "pct_20p": 0.9,
       "geoid": "08019",
-      "pct_mf": 7.4
+      "pct_mf": 6.5
     },
     {
       "level": "county",
       "name": "Conejos County, Colorado",
-      "totalHU": 4058,
+      "totalHU": 4106,
       "pct_5_9": 1.0,
-      "pct_10_19": 0.4,
-      "pct_20p": 0.5,
+      "pct_10_19": 0.5,
+      "pct_20p": 0.6,
       "geoid": "08021",
-      "pct_mf": 1.9
+      "pct_mf": 2.1
     },
     {
       "level": "county",
       "name": "Costilla County, Colorado",
-      "totalHU": 2418,
-      "pct_5_9": 1.9,
-      "pct_10_19": 0.0,
-      "pct_20p": 0.3,
+      "totalHU": 2433,
+      "pct_5_9": 0.9,
+      "pct_10_19": 0.1,
+      "pct_20p": 0.2,
       "geoid": "08023",
-      "pct_mf": 2.2
+      "pct_mf": 1.2
     },
     {
       "level": "county",
       "name": "Crowley County, Colorado",
-      "totalHU": 1535,
-      "pct_5_9": 0.5,
+      "totalHU": 1556,
+      "pct_5_9": 1.3,
       "pct_10_19": 0.0,
-      "pct_20p": 2.9,
+      "pct_20p": 2.4,
       "geoid": "08025",
-      "pct_mf": 3.4
+      "pct_mf": 3.7
     },
     {
       "level": "county",
       "name": "Custer County, Colorado",
-      "totalHU": 4349,
-      "pct_5_9": 0.5,
+      "totalHU": 4631,
+      "pct_5_9": 1.1,
       "pct_10_19": 1.1,
-      "pct_20p": 0.2,
+      "pct_20p": 0.3,
       "geoid": "08027",
-      "pct_mf": 1.8
+      "pct_mf": 2.5
     },
     {
       "level": "county",
       "name": "Delta County, Colorado",
-      "totalHU": 14931,
-      "pct_5_9": 1.0,
-      "pct_10_19": 0.7,
-      "pct_20p": 1.2,
+      "totalHU": 15025,
+      "pct_5_9": 1.2,
+      "pct_10_19": 0.6,
+      "pct_20p": 2.1,
       "geoid": "08029",
-      "pct_mf": 2.9
+      "pct_mf": 3.9
     },
     {
       "level": "county",
       "name": "Denver County, Colorado",
-      "totalHU": 352593,
-      "pct_5_9": 4.7,
-      "pct_10_19": 7.9,
-      "pct_20p": 32.0,
+      "totalHU": 359581,
+      "pct_5_9": 4.6,
+      "pct_10_19": 8.4,
+      "pct_20p": 32.3,
       "geoid": "08031",
-      "pct_mf": 44.6
+      "pct_mf": 45.3
     },
     {
       "level": "county",
       "name": "Dolores County, Colorado",
-      "totalHU": 1640,
+      "totalHU": 1572,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
-      "pct_20p": 3.6,
+      "pct_20p": 3.0,
       "geoid": "08033",
-      "pct_mf": 3.6
+      "pct_mf": 3.0
     },
     {
       "level": "county",
       "name": "Douglas County, Colorado",
-      "totalHU": 140542,
-      "pct_5_9": 3.8,
-      "pct_10_19": 5.3,
-      "pct_20p": 8.8,
+      "totalHU": 144432,
+      "pct_5_9": 4.1,
+      "pct_10_19": 5.0,
+      "pct_20p": 9.1,
       "geoid": "08035",
-      "pct_mf": 17.9
+      "pct_mf": 18.2
     },
     {
       "level": "county",
       "name": "Eagle County, Colorado",
-      "totalHU": 33455,
-      "pct_5_9": 7.4,
-      "pct_10_19": 7.9,
-      "pct_20p": 20.1,
+      "totalHU": 33915,
+      "pct_5_9": 8.3,
+      "pct_10_19": 7.3,
+      "pct_20p": 20.4,
       "geoid": "08037",
-      "pct_mf": 35.4
+      "pct_mf": 36.0
     },
     {
       "level": "county",
       "name": "El Paso County, Colorado",
-      "totalHU": 296753,
-      "pct_5_9": 3.8,
-      "pct_10_19": 5.3,
-      "pct_20p": 8.1,
+      "totalHU": 303482,
+      "pct_5_9": 3.6,
+      "pct_10_19": 5.2,
+      "pct_20p": 8.6,
       "geoid": "08041",
-      "pct_mf": 17.2
+      "pct_mf": 17.4
     },
     {
       "level": "county",
       "name": "Elbert County, Colorado",
-      "totalHU": 10193,
-      "pct_5_9": 0.2,
-      "pct_10_19": 0.0,
-      "pct_20p": 0.0,
+      "totalHU": 10510,
+      "pct_5_9": 0.1,
+      "pct_10_19": 0.1,
+      "pct_20p": 0.3,
       "geoid": "08039",
-      "pct_mf": 0.2
+      "pct_mf": 0.5
     },
     {
       "level": "county",
       "name": "Fremont County, Colorado",
-      "totalHU": 20449,
-      "pct_5_9": 3.2,
-      "pct_10_19": 1.1,
-      "pct_20p": 3.3,
+      "totalHU": 20605,
+      "pct_5_9": 2.8,
+      "pct_10_19": 1.2,
+      "pct_20p": 2.9,
       "geoid": "08043",
-      "pct_mf": 7.6
-    },
-    {
-      "level": "county",
-      "name": "Garfield County, Colorado",
-      "totalHU": 24640,
-      "pct_5_9": 4.0,
-      "pct_10_19": 3.6,
-      "pct_20p": 4.3,
-      "geoid": "08045",
-      "pct_mf": 11.9
-    },
-    {
-      "level": "county",
-      "name": "Gilpin County, Colorado",
-      "totalHU": 3706,
-      "pct_5_9": 1.4,
-      "pct_10_19": 0.3,
-      "pct_20p": 2.6,
-      "geoid": "08047",
-      "pct_mf": 4.3
-    },
-    {
-      "level": "county",
-      "name": "Grand County, Colorado",
-      "totalHU": 17037,
-      "pct_5_9": 6.1,
-      "pct_10_19": 9.0,
-      "pct_20p": 7.3,
-      "geoid": "08049",
-      "pct_mf": 22.4
-    },
-    {
-      "level": "county",
-      "name": "Gunnison County, Colorado",
-      "totalHU": 12348,
-      "pct_5_9": 6.8,
-      "pct_10_19": 3.7,
-      "pct_20p": 7.0,
-      "geoid": "08051",
-      "pct_mf": 17.5
-    },
-    {
-      "level": "county",
-      "name": "Hinsdale County, Colorado",
-      "totalHU": 1384,
-      "pct_5_9": 1.5,
-      "pct_10_19": 0.3,
-      "pct_20p": 0.0,
-      "geoid": "08053",
-      "pct_mf": 1.8
-    },
-    {
-      "level": "county",
-      "name": "Huerfano County, Colorado",
-      "totalHU": 4750,
-      "pct_5_9": 1.9,
-      "pct_10_19": 1.0,
-      "pct_20p": 0.5,
-      "geoid": "08055",
-      "pct_mf": 3.4
-    },
-    {
-      "level": "county",
-      "name": "Jackson County, Colorado",
-      "totalHU": 1155,
-      "pct_5_9": 0.7,
-      "pct_10_19": 0.0,
-      "pct_20p": 0.0,
-      "geoid": "08057",
-      "pct_mf": 0.7
-    },
-    {
-      "level": "county",
-      "name": "Jefferson County, Colorado",
-      "totalHU": 251183,
-      "pct_5_9": 4.8,
-      "pct_10_19": 6.7,
-      "pct_20p": 10.3,
-      "geoid": "08059",
-      "pct_mf": 21.8
-    },
-    {
-      "level": "county",
-      "name": "Kiowa County, Colorado",
-      "totalHU": 704,
-      "pct_5_9": 2.0,
-      "pct_10_19": 2.1,
-      "pct_20p": 1.1,
-      "geoid": "08061",
-      "pct_mf": 5.2
-    },
-    {
-      "level": "county",
-      "name": "Kit Carson County, Colorado",
-      "totalHU": 3426,
-      "pct_5_9": 2.2,
-      "pct_10_19": 3.7,
-      "pct_20p": 1.2,
-      "geoid": "08063",
-      "pct_mf": 7.1
-    },
-    {
-      "level": "county",
-      "name": "La Plata County, Colorado",
-      "totalHU": 28613,
-      "pct_5_9": 3.2,
-      "pct_10_19": 1.9,
-      "pct_20p": 6.8,
-      "geoid": "08067",
-      "pct_mf": 11.9
-    },
-    {
-      "level": "county",
-      "name": "Lake County, Colorado",
-      "totalHU": 4033,
-      "pct_5_9": 1.0,
-      "pct_10_19": 3.0,
-      "pct_20p": 1.5,
-      "geoid": "08065",
-      "pct_mf": 5.5
-    },
-    {
-      "level": "county",
-      "name": "Larimer County, Colorado",
-      "totalHU": 161882,
-      "pct_5_9": 5.9,
-      "pct_10_19": 4.9,
-      "pct_20p": 7.5,
-      "geoid": "08069",
-      "pct_mf": 18.3
-    },
-    {
-      "level": "county",
-      "name": "Las Animas County, Colorado",
-      "totalHU": 8134,
-      "pct_5_9": 2.7,
-      "pct_10_19": 1.3,
-      "pct_20p": 1.0,
-      "geoid": "08071",
-      "pct_mf": 5.0
-    },
-    {
-      "level": "county",
-      "name": "Lincoln County, Colorado",
-      "totalHU": 2385,
-      "pct_5_9": 4.4,
-      "pct_10_19": 1.8,
-      "pct_20p": 3.0,
-      "geoid": "08073",
-      "pct_mf": 9.2
-    },
-    {
-      "level": "county",
-      "name": "Logan County, Colorado",
-      "totalHU": 8709,
-      "pct_5_9": 1.1,
-      "pct_10_19": 1.1,
-      "pct_20p": 4.7,
-      "geoid": "08075",
       "pct_mf": 6.9
     },
     {
       "level": "county",
+      "name": "Garfield County, Colorado",
+      "totalHU": 24953,
+      "pct_5_9": 4.4,
+      "pct_10_19": 3.6,
+      "pct_20p": 5.1,
+      "geoid": "08045",
+      "pct_mf": 13.1
+    },
+    {
+      "level": "county",
+      "name": "Gilpin County, Colorado",
+      "totalHU": 3746,
+      "pct_5_9": 0.9,
+      "pct_10_19": 0.3,
+      "pct_20p": 3.2,
+      "geoid": "08047",
+      "pct_mf": 4.4
+    },
+    {
+      "level": "county",
+      "name": "Grand County, Colorado",
+      "totalHU": 17421,
+      "pct_5_9": 7.1,
+      "pct_10_19": 8.4,
+      "pct_20p": 7.1,
+      "geoid": "08049",
+      "pct_mf": 22.6
+    },
+    {
+      "level": "county",
+      "name": "Gunnison County, Colorado",
+      "totalHU": 12506,
+      "pct_5_9": 6.2,
+      "pct_10_19": 2.3,
+      "pct_20p": 6.6,
+      "geoid": "08051",
+      "pct_mf": 15.1
+    },
+    {
+      "level": "county",
+      "name": "Hinsdale County, Colorado",
+      "totalHU": 1343,
+      "pct_5_9": 3.6,
+      "pct_10_19": 0.4,
+      "pct_20p": 0.0,
+      "geoid": "08053",
+      "pct_mf": 4.0
+    },
+    {
+      "level": "county",
+      "name": "Huerfano County, Colorado",
+      "totalHU": 4783,
+      "pct_5_9": 3.3,
+      "pct_10_19": 1.7,
+      "pct_20p": 0.4,
+      "geoid": "08055",
+      "pct_mf": 5.4
+    },
+    {
+      "level": "county",
+      "name": "Jackson County, Colorado",
+      "totalHU": 1107,
+      "pct_5_9": 0.6,
+      "pct_10_19": 0.0,
+      "pct_20p": 0.0,
+      "geoid": "08057",
+      "pct_mf": 0.6
+    },
+    {
+      "level": "county",
+      "name": "Jefferson County, Colorado",
+      "totalHU": 253574,
+      "pct_5_9": 5.0,
+      "pct_10_19": 6.5,
+      "pct_20p": 10.7,
+      "geoid": "08059",
+      "pct_mf": 22.2
+    },
+    {
+      "level": "county",
+      "name": "Kiowa County, Colorado",
+      "totalHU": 740,
+      "pct_5_9": 3.0,
+      "pct_10_19": 0.9,
+      "pct_20p": 1.1,
+      "geoid": "08061",
+      "pct_mf": 5.0
+    },
+    {
+      "level": "county",
+      "name": "Kit Carson County, Colorado",
+      "totalHU": 3428,
+      "pct_5_9": 0.9,
+      "pct_10_19": 4.0,
+      "pct_20p": 1.3,
+      "geoid": "08063",
+      "pct_mf": 6.2
+    },
+    {
+      "level": "county",
+      "name": "La Plata County, Colorado",
+      "totalHU": 28990,
+      "pct_5_9": 2.3,
+      "pct_10_19": 2.1,
+      "pct_20p": 6.6,
+      "geoid": "08067",
+      "pct_mf": 11.0
+    },
+    {
+      "level": "county",
+      "name": "Lake County, Colorado",
+      "totalHU": 3983,
+      "pct_5_9": 2.4,
+      "pct_10_19": 2.4,
+      "pct_20p": 1.2,
+      "geoid": "08065",
+      "pct_mf": 6.0
+    },
+    {
+      "level": "county",
+      "name": "Larimer County, Colorado",
+      "totalHU": 164690,
+      "pct_5_9": 5.7,
+      "pct_10_19": 5.5,
+      "pct_20p": 7.5,
+      "geoid": "08069",
+      "pct_mf": 18.7
+    },
+    {
+      "level": "county",
+      "name": "Las Animas County, Colorado",
+      "totalHU": 8170,
+      "pct_5_9": 2.0,
+      "pct_10_19": 1.2,
+      "pct_20p": 1.1,
+      "geoid": "08071",
+      "pct_mf": 4.3
+    },
+    {
+      "level": "county",
+      "name": "Lincoln County, Colorado",
+      "totalHU": 2382,
+      "pct_5_9": 4.8,
+      "pct_10_19": 1.3,
+      "pct_20p": 1.3,
+      "geoid": "08073",
+      "pct_mf": 7.4
+    },
+    {
+      "level": "county",
+      "name": "Logan County, Colorado",
+      "totalHU": 8741,
+      "pct_5_9": 2.4,
+      "pct_10_19": 2.0,
+      "pct_20p": 4.6,
+      "geoid": "08075",
+      "pct_mf": 9.0
+    },
+    {
+      "level": "county",
       "name": "Mesa County, Colorado",
-      "totalHU": 68861,
-      "pct_5_9": 2.6,
-      "pct_10_19": 1.8,
-      "pct_20p": 4.7,
+      "totalHU": 69969,
+      "pct_5_9": 2.5,
+      "pct_10_19": 1.9,
+      "pct_20p": 5.3,
       "geoid": "08077",
-      "pct_mf": 9.1
+      "pct_mf": 9.7
     },
     {
       "level": "county",
       "name": "Mineral County, Colorado",
-      "totalHU": 1251,
+      "totalHU": 1179,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -441,239 +441,239 @@
     {
       "level": "county",
       "name": "Moffat County, Colorado",
-      "totalHU": 6114,
-      "pct_5_9": 2.3,
-      "pct_10_19": 0.3,
+      "totalHU": 6136,
+      "pct_5_9": 2.5,
+      "pct_10_19": 0.9,
       "pct_20p": 6.5,
       "geoid": "08081",
-      "pct_mf": 9.1
+      "pct_mf": 9.9
     },
     {
       "level": "county",
       "name": "Montezuma County, Colorado",
-      "totalHU": 12314,
-      "pct_5_9": 1.1,
+      "totalHU": 12375,
+      "pct_5_9": 1.8,
       "pct_10_19": 0.3,
-      "pct_20p": 1.1,
+      "pct_20p": 1.4,
       "geoid": "08083",
-      "pct_mf": 2.5
+      "pct_mf": 3.5
     },
     {
       "level": "county",
       "name": "Montrose County, Colorado",
-      "totalHU": 19429,
-      "pct_5_9": 2.0,
+      "totalHU": 19758,
+      "pct_5_9": 1.5,
       "pct_10_19": 0.4,
-      "pct_20p": 2.0,
+      "pct_20p": 2.7,
       "geoid": "08085",
-      "pct_mf": 4.4
+      "pct_mf": 4.6
     },
     {
       "level": "county",
       "name": "Morgan County, Colorado",
-      "totalHU": 11670,
-      "pct_5_9": 2.8,
-      "pct_10_19": 3.6,
-      "pct_20p": 2.4,
+      "totalHU": 11804,
+      "pct_5_9": 5.5,
+      "pct_10_19": 2.1,
+      "pct_20p": 2.3,
       "geoid": "08087",
-      "pct_mf": 8.8
+      "pct_mf": 9.9
     },
     {
       "level": "county",
       "name": "Otero County, Colorado",
-      "totalHU": 8725,
-      "pct_5_9": 3.5,
-      "pct_10_19": 1.4,
-      "pct_20p": 4.0,
+      "totalHU": 8746,
+      "pct_5_9": 2.2,
+      "pct_10_19": 1.1,
+      "pct_20p": 4.6,
       "geoid": "08089",
-      "pct_mf": 8.9
+      "pct_mf": 7.9
     },
     {
       "level": "county",
       "name": "Ouray County, Colorado",
-      "totalHU": 3466,
-      "pct_5_9": 7.3,
-      "pct_10_19": 1.5,
-      "pct_20p": 0.2,
+      "totalHU": 3531,
+      "pct_5_9": 4.6,
+      "pct_10_19": 2.5,
+      "pct_20p": 0.0,
       "geoid": "08091",
-      "pct_mf": 9.0
+      "pct_mf": 7.1
     },
     {
       "level": "county",
       "name": "Park County, Colorado",
-      "totalHU": 14362,
-      "pct_5_9": 1.3,
+      "totalHU": 14066,
+      "pct_5_9": 1.9,
       "pct_10_19": 0.0,
-      "pct_20p": 0.3,
+      "pct_20p": 1.3,
       "geoid": "08093",
-      "pct_mf": 1.6
+      "pct_mf": 3.2
     },
     {
       "level": "county",
       "name": "Phillips County, Colorado",
-      "totalHU": 2085,
-      "pct_5_9": 1.1,
+      "totalHU": 2164,
+      "pct_5_9": 2.1,
       "pct_10_19": 1.2,
-      "pct_20p": 0.5,
+      "pct_20p": 0.7,
       "geoid": "08095",
-      "pct_mf": 2.8
+      "pct_mf": 4.0
     },
     {
       "level": "county",
       "name": "Pitkin County, Colorado",
-      "totalHU": 13350,
+      "totalHU": 13412,
       "pct_5_9": 11.4,
-      "pct_10_19": 12.7,
-      "pct_20p": 11.1,
+      "pct_10_19": 13.8,
+      "pct_20p": 12.9,
       "geoid": "08097",
-      "pct_mf": 35.2
+      "pct_mf": 38.1
     },
     {
       "level": "county",
       "name": "Prowers County, Colorado",
-      "totalHU": 5466,
-      "pct_5_9": 1.4,
-      "pct_10_19": 4.4,
-      "pct_20p": 1.8,
+      "totalHU": 5479,
+      "pct_5_9": 0.9,
+      "pct_10_19": 4.0,
+      "pct_20p": 2.5,
       "geoid": "08099",
-      "pct_mf": 7.6
+      "pct_mf": 7.4
     },
     {
       "level": "county",
       "name": "Pueblo County, Colorado",
-      "totalHU": 73031,
-      "pct_5_9": 2.1,
-      "pct_10_19": 2.1,
-      "pct_20p": 5.7,
+      "totalHU": 73646,
+      "pct_5_9": 1.7,
+      "pct_10_19": 2.3,
+      "pct_20p": 5.9,
       "geoid": "08101",
       "pct_mf": 9.9
     },
     {
       "level": "county",
       "name": "Rio Blanco County, Colorado",
-      "totalHU": 3288,
-      "pct_5_9": 3.7,
-      "pct_10_19": 1.0,
-      "pct_20p": 2.0,
+      "totalHU": 3296,
+      "pct_5_9": 2.6,
+      "pct_10_19": 0.6,
+      "pct_20p": 2.6,
       "geoid": "08103",
-      "pct_mf": 6.7
+      "pct_mf": 5.8
     },
     {
       "level": "county",
       "name": "Rio Grande County, Colorado",
-      "totalHU": 6574,
-      "pct_5_9": 3.8,
+      "totalHU": 6616,
+      "pct_5_9": 3.5,
       "pct_10_19": 0.8,
-      "pct_20p": 2.8,
+      "pct_20p": 2.7,
       "geoid": "08105",
-      "pct_mf": 7.4
+      "pct_mf": 7.0
     },
     {
       "level": "county",
       "name": "Routt County, Colorado",
-      "totalHU": 16913,
-      "pct_5_9": 4.4,
-      "pct_10_19": 5.8,
-      "pct_20p": 16.1,
+      "totalHU": 17169,
+      "pct_5_9": 5.5,
+      "pct_10_19": 5.3,
+      "pct_20p": 14.4,
       "geoid": "08107",
-      "pct_mf": 26.3
+      "pct_mf": 25.2
     },
     {
       "level": "county",
       "name": "Saguache County, Colorado",
-      "totalHU": 3838,
-      "pct_5_9": 1.7,
-      "pct_10_19": 1.0,
-      "pct_20p": 0.9,
+      "totalHU": 3902,
+      "pct_5_9": 4.0,
+      "pct_10_19": 1.3,
+      "pct_20p": 0.8,
       "geoid": "08109",
-      "pct_mf": 3.6
+      "pct_mf": 6.1
     },
     {
       "level": "county",
       "name": "San Juan County, Colorado",
-      "totalHU": 720,
-      "pct_5_9": 2.4,
-      "pct_10_19": 2.1,
-      "pct_20p": 15.4,
+      "totalHU": 738,
+      "pct_5_9": 1.1,
+      "pct_10_19": 0.4,
+      "pct_20p": 13.7,
       "geoid": "08111",
-      "pct_mf": 19.9
+      "pct_mf": 15.2
     },
     {
       "level": "county",
       "name": "San Miguel County, Colorado",
-      "totalHU": 6606,
-      "pct_5_9": 3.9,
-      "pct_10_19": 11.1,
-      "pct_20p": 16.2,
+      "totalHU": 6656,
+      "pct_5_9": 2.6,
+      "pct_10_19": 9.9,
+      "pct_20p": 21.8,
       "geoid": "08113",
-      "pct_mf": 31.2
+      "pct_mf": 34.3
     },
     {
       "level": "county",
       "name": "Sedgwick County, Colorado",
-      "totalHU": 1184,
-      "pct_5_9": 2.7,
-      "pct_10_19": 0.8,
-      "pct_20p": 4.0,
+      "totalHU": 1214,
+      "pct_5_9": 1.6,
+      "pct_10_19": 1.1,
+      "pct_20p": 3.4,
       "geoid": "08115",
-      "pct_mf": 7.5
+      "pct_mf": 6.1
     },
     {
       "level": "county",
       "name": "Summit County, Colorado",
-      "totalHU": 31849,
-      "pct_5_9": 6.5,
-      "pct_10_19": 9.5,
-      "pct_20p": 27.4,
+      "totalHU": 32251,
+      "pct_5_9": 5.9,
+      "pct_10_19": 9.2,
+      "pct_20p": 27.5,
       "geoid": "08117",
-      "pct_mf": 43.4
+      "pct_mf": 42.6
     },
     {
       "level": "county",
       "name": "Teller County, Colorado",
-      "totalHU": 13516,
-      "pct_5_9": 2.1,
-      "pct_10_19": 1.7,
-      "pct_20p": 1.3,
+      "totalHU": 13674,
+      "pct_5_9": 1.7,
+      "pct_10_19": 1.8,
+      "pct_20p": 1.5,
       "geoid": "08119",
-      "pct_mf": 5.1
+      "pct_mf": 5.0
     },
     {
       "level": "county",
       "name": "Washington County, Colorado",
-      "totalHU": 2280,
-      "pct_5_9": 0.8,
-      "pct_10_19": 0.5,
-      "pct_20p": 1.1,
+      "totalHU": 2287,
+      "pct_5_9": 0.7,
+      "pct_10_19": 0.8,
+      "pct_20p": 0.4,
       "geoid": "08121",
-      "pct_mf": 2.4
+      "pct_mf": 1.9
     },
     {
       "level": "county",
       "name": "Weld County, Colorado",
-      "totalHU": 125033,
-      "pct_5_9": 3.3,
-      "pct_10_19": 3.3,
-      "pct_20p": 4.3,
+      "totalHU": 129637,
+      "pct_5_9": 3.2,
+      "pct_10_19": 3.2,
+      "pct_20p": 4.6,
       "geoid": "08123",
-      "pct_mf": 10.9
+      "pct_mf": 11.0
     },
     {
       "level": "county",
       "name": "Yuma County, Colorado",
-      "totalHU": 4324,
-      "pct_5_9": 2.2,
-      "pct_10_19": 0.5,
-      "pct_20p": 0.9,
+      "totalHU": 4336,
+      "pct_5_9": 0.0,
+      "pct_10_19": 0.6,
+      "pct_20p": 1.7,
       "geoid": "08125",
-      "pct_mf": 3.6
+      "pct_mf": 2.3
     }
   ],
   "places": [
     {
       "level": "place",
       "name": "Acres Green CDP, Colorado",
-      "totalHU": 1068,
+      "totalHU": 1053,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -683,17 +683,17 @@
     {
       "level": "place",
       "name": "Aetna Estates CDP, Colorado",
-      "totalHU": 441,
+      "totalHU": 363,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
-      "pct_20p": 23.1,
+      "pct_20p": 28.1,
       "geoid": "0800620",
-      "pct_mf": 23.1
+      "pct_mf": 28.1
     },
     {
       "level": "place",
       "name": "Aguilar town, Colorado",
-      "totalHU": 346,
+      "totalHU": 320,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -703,27 +703,27 @@
     {
       "level": "place",
       "name": "Air Force Academy CDP, Colorado",
-      "totalHU": 681,
+      "totalHU": 722,
       "pct_5_9": 0.0,
-      "pct_10_19": 1.2,
-      "pct_20p": 2.1,
+      "pct_10_19": 1.4,
+      "pct_20p": 5.4,
       "geoid": "0800870",
-      "pct_mf": 3.3
+      "pct_mf": 6.8
     },
     {
       "level": "place",
       "name": "Akron town, Colorado",
-      "totalHU": 903,
-      "pct_5_9": 1.4,
-      "pct_10_19": 1.3,
+      "totalHU": 889,
+      "pct_5_9": 0.8,
+      "pct_10_19": 2.1,
       "pct_20p": 0.8,
       "geoid": "0800925",
-      "pct_mf": 3.5
+      "pct_mf": 3.7
     },
     {
       "level": "place",
       "name": "Alamosa East CDP, Colorado",
-      "totalHU": 676,
+      "totalHU": 583,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -733,37 +733,37 @@
     {
       "level": "place",
       "name": "Alamosa city, Colorado",
-      "totalHU": 4197,
-      "pct_5_9": 5.1,
-      "pct_10_19": 14.5,
-      "pct_20p": 2.9,
+      "totalHU": 4464,
+      "pct_5_9": 5.9,
+      "pct_10_19": 9.3,
+      "pct_20p": 3.2,
       "geoid": "0801090",
-      "pct_mf": 22.5
+      "pct_mf": 18.4
     },
     {
       "level": "place",
       "name": "Allenspark CDP, Colorado",
-      "totalHU": 813,
-      "pct_5_9": 0.7,
+      "totalHU": 903,
+      "pct_5_9": 0.9,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
       "geoid": "0801420",
-      "pct_mf": 0.7
+      "pct_mf": 0.9
     },
     {
       "level": "place",
       "name": "Alma town, Colorado",
-      "totalHU": 205,
-      "pct_5_9": 7.8,
+      "totalHU": 289,
+      "pct_5_9": 0.7,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
       "geoid": "0801530",
-      "pct_mf": 7.8
+      "pct_mf": 0.7
     },
     {
       "level": "place",
       "name": "Alpine CDP, Colorado",
-      "totalHU": 258,
+      "totalHU": 200,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -773,7 +773,7 @@
     {
       "level": "place",
       "name": "Altona CDP, Colorado",
-      "totalHU": 280,
+      "totalHU": 282,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -783,7 +783,7 @@
     {
       "level": "place",
       "name": "Amherst CDP, Colorado",
-      "totalHU": 39,
+      "totalHU": 38,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -793,27 +793,27 @@
     {
       "level": "place",
       "name": "Antonito town, Colorado",
-      "totalHU": 432,
-      "pct_5_9": 1.9,
+      "totalHU": 403,
+      "pct_5_9": 3.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
       "geoid": "0802355",
-      "pct_mf": 1.9
+      "pct_mf": 3.0
     },
     {
       "level": "place",
       "name": "Applewood CDP, Colorado",
-      "totalHU": 3537,
-      "pct_5_9": 4.2,
-      "pct_10_19": 6.1,
-      "pct_20p": 7.0,
+      "totalHU": 3680,
+      "pct_5_9": 3.9,
+      "pct_10_19": 4.7,
+      "pct_20p": 8.3,
       "geoid": "0802575",
-      "pct_mf": 17.3
+      "pct_mf": 16.9
     },
     {
       "level": "place",
       "name": "Arapahoe CDP, Colorado",
-      "totalHU": 24,
+      "totalHU": 16,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -823,17 +823,17 @@
     {
       "level": "place",
       "name": "Arboles CDP, Colorado",
-      "totalHU": 239,
-      "pct_5_9": 1.7,
+      "totalHU": 236,
+      "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
       "geoid": "0802905",
-      "pct_mf": 1.7
+      "pct_mf": 0.0
     },
     {
       "level": "place",
       "name": "Aristocrat Ranchettes CDP, Colorado",
-      "totalHU": 647,
+      "totalHU": 529,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -843,27 +843,27 @@
     {
       "level": "place",
       "name": "Arriba town, Colorado",
-      "totalHU": 167,
-      "pct_5_9": 1.2,
-      "pct_10_19": 7.2,
+      "totalHU": 169,
+      "pct_5_9": 1.8,
+      "pct_10_19": 8.3,
       "pct_20p": 0.0,
       "geoid": "0803235",
-      "pct_mf": 8.4
+      "pct_mf": 10.1
     },
     {
       "level": "place",
       "name": "Arvada city, Colorado",
-      "totalHU": 51655,
-      "pct_5_9": 3.9,
+      "totalHU": 52169,
+      "pct_5_9": 4.3,
       "pct_10_19": 6.0,
-      "pct_20p": 8.1,
+      "pct_20p": 7.8,
       "geoid": "0803455",
-      "pct_mf": 18.0
+      "pct_mf": 18.1
     },
     {
       "level": "place",
       "name": "Aspen Park CDP, Colorado",
-      "totalHU": 295,
+      "totalHU": 317,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -873,17 +873,17 @@
     {
       "level": "place",
       "name": "Aspen city, Colorado",
-      "totalHU": 6107,
-      "pct_5_9": 11.2,
-      "pct_10_19": 17.6,
-      "pct_20p": 22.1,
+      "totalHU": 6152,
+      "pct_5_9": 11.0,
+      "pct_10_19": 18.9,
+      "pct_20p": 24.7,
       "geoid": "0803620",
-      "pct_mf": 50.9
+      "pct_mf": 54.6
     },
     {
       "level": "place",
       "name": "Atwood CDP, Colorado",
-      "totalHU": 72,
+      "totalHU": 19,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -893,7 +893,7 @@
     {
       "level": "place",
       "name": "Ault town, Colorado",
-      "totalHU": 866,
+      "totalHU": 984,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -903,27 +903,27 @@
     {
       "level": "place",
       "name": "Aurora city, Colorado",
-      "totalHU": 150242,
+      "totalHU": 152377,
       "pct_5_9": 6.7,
-      "pct_10_19": 9.6,
-      "pct_20p": 12.8,
+      "pct_10_19": 9.8,
+      "pct_20p": 12.9,
       "geoid": "0804000",
-      "pct_mf": 29.1
+      "pct_mf": 29.4
     },
     {
       "level": "place",
       "name": "Avon town, Colorado",
-      "totalHU": 4360,
-      "pct_5_9": 5.9,
-      "pct_10_19": 18.5,
-      "pct_20p": 37.1,
+      "totalHU": 4434,
+      "pct_5_9": 5.7,
+      "pct_10_19": 15.9,
+      "pct_20p": 35.6,
       "geoid": "0804110",
-      "pct_mf": 61.5
+      "pct_mf": 57.2
     },
     {
       "level": "place",
       "name": "Avondale CDP, Colorado",
-      "totalHU": 108,
+      "totalHU": 137,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -933,7 +933,7 @@
     {
       "level": "place",
       "name": "Bark Ranch CDP, Colorado",
-      "totalHU": 60,
+      "totalHU": 98,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -943,57 +943,57 @@
     {
       "level": "place",
       "name": "Basalt town, Colorado",
-      "totalHU": 2143,
-      "pct_5_9": 9.5,
-      "pct_10_19": 4.2,
-      "pct_20p": 11.9,
+      "totalHU": 2181,
+      "pct_5_9": 10.8,
+      "pct_10_19": 5.4,
+      "pct_20p": 15.1,
       "geoid": "0804935",
-      "pct_mf": 25.6
+      "pct_mf": 31.3
     },
     {
       "level": "place",
       "name": "Battlement Mesa CDP, Colorado",
-      "totalHU": 2372,
-      "pct_5_9": 4.3,
-      "pct_10_19": 8.3,
-      "pct_20p": 9.7,
+      "totalHU": 2433,
+      "pct_5_9": 2.3,
+      "pct_10_19": 4.3,
+      "pct_20p": 11.3,
       "geoid": "0805120",
-      "pct_mf": 22.3
+      "pct_mf": 17.9
     },
     {
       "level": "place",
       "name": "Bayfield town, Colorado",
-      "totalHU": 1074,
+      "totalHU": 1172,
       "pct_5_9": 0.5,
-      "pct_10_19": 0.8,
-      "pct_20p": 0.9,
+      "pct_10_19": 1.6,
+      "pct_20p": 1.3,
       "geoid": "0805265",
-      "pct_mf": 2.2
+      "pct_mf": 3.4
     },
     {
       "level": "place",
       "name": "Bennett town, Colorado",
-      "totalHU": 1114,
-      "pct_5_9": 2.0,
+      "totalHU": 1157,
+      "pct_5_9": 1.6,
       "pct_10_19": 0.0,
-      "pct_20p": 1.7,
+      "pct_20p": 0.0,
       "geoid": "0806090",
-      "pct_mf": 3.7
+      "pct_mf": 1.6
     },
     {
       "level": "place",
       "name": "Berkley CDP, Colorado",
-      "totalHU": 4277,
-      "pct_5_9": 1.5,
-      "pct_10_19": 0.3,
-      "pct_20p": 6.2,
+      "totalHU": 4410,
+      "pct_5_9": 0.8,
+      "pct_10_19": 0.4,
+      "pct_20p": 5.5,
       "geoid": "0806172",
-      "pct_mf": 8.0
+      "pct_mf": 6.7
     },
     {
       "level": "place",
       "name": "Berthoud town, Colorado",
-      "totalHU": 4636,
+      "totalHU": 5158,
       "pct_5_9": 5.5,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -1003,7 +1003,7 @@
     {
       "level": "place",
       "name": "Bethune town, Colorado",
-      "totalHU": 82,
+      "totalHU": 67,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -1013,7 +1013,7 @@
     {
       "level": "place",
       "name": "Beulah Valley CDP, Colorado",
-      "totalHU": 469,
+      "totalHU": 428,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -1023,17 +1023,17 @@
     {
       "level": "place",
       "name": "Black Forest CDP, Colorado",
-      "totalHU": 5400,
+      "totalHU": 5638,
       "pct_5_9": 0.0,
-      "pct_10_19": 0.4,
+      "pct_10_19": 0.5,
       "pct_20p": 0.0,
       "geoid": "0806970",
-      "pct_mf": 0.4
+      "pct_mf": 0.5
     },
     {
       "level": "place",
       "name": "Black Hawk city, Colorado",
-      "totalHU": 81,
+      "totalHU": 87,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -1043,7 +1043,7 @@
     {
       "level": "place",
       "name": "Blanca town, Colorado",
-      "totalHU": 137,
+      "totalHU": 120,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -1053,7 +1053,7 @@
     {
       "level": "place",
       "name": "Blende CDP, Colorado",
-      "totalHU": 346,
+      "totalHU": 373,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -1063,17 +1063,17 @@
     {
       "level": "place",
       "name": "Blue River town, Colorado",
-      "totalHU": 754,
-      "pct_5_9": 2.0,
-      "pct_10_19": 2.1,
-      "pct_20p": 0.0,
+      "totalHU": 840,
+      "pct_5_9": 2.3,
+      "pct_10_19": 1.9,
+      "pct_20p": 0.8,
       "geoid": "0807410",
-      "pct_mf": 4.1
+      "pct_mf": 5.0
     },
     {
       "level": "place",
       "name": "Blue Sky CDP, Colorado",
-      "totalHU": 46,
+      "totalHU": 12,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -1083,7 +1083,7 @@
     {
       "level": "place",
       "name": "Blue Valley CDP, Colorado",
-      "totalHU": 95,
+      "totalHU": 66,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -1093,7 +1093,7 @@
     {
       "level": "place",
       "name": "Bonanza Mountain Estates CDP, Colorado",
-      "totalHU": 98,
+      "totalHU": 28,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -1103,7 +1103,7 @@
     {
       "level": "place",
       "name": "Bonanza town, Colorado",
-      "totalHU": 25,
+      "totalHU": 20,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -1113,7 +1113,7 @@
     {
       "level": "place",
       "name": "Boone town, Colorado",
-      "totalHU": 222,
+      "totalHU": 229,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -1123,17 +1123,17 @@
     {
       "level": "place",
       "name": "Boulder city, Colorado",
-      "totalHU": 46765,
-      "pct_5_9": 8.2,
-      "pct_10_19": 9.0,
-      "pct_20p": 24.2,
+      "totalHU": 47465,
+      "pct_5_9": 8.4,
+      "pct_10_19": 8.8,
+      "pct_20p": 25.8,
       "geoid": "0807850",
-      "pct_mf": 41.4
+      "pct_mf": 43.0
     },
     {
       "level": "place",
       "name": "Bow Mar town, Colorado",
-      "totalHU": 337,
+      "totalHU": 375,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -1143,7 +1143,7 @@
     {
       "level": "place",
       "name": "Brandon CDP, Colorado",
-      "totalHU": 9,
+      "totalHU": 4,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -1153,7 +1153,7 @@
     {
       "level": "place",
       "name": "Branson town, Colorado",
-      "totalHU": 64,
+      "totalHU": 65,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -1163,17 +1163,17 @@
     {
       "level": "place",
       "name": "Breckenridge town, Colorado",
-      "totalHU": 7719,
-      "pct_5_9": 10.1,
-      "pct_10_19": 8.1,
-      "pct_20p": 35.1,
+      "totalHU": 7883,
+      "pct_5_9": 11.4,
+      "pct_10_19": 5.9,
+      "pct_20p": 33.0,
       "geoid": "0808400",
-      "pct_mf": 53.3
+      "pct_mf": 50.3
     },
     {
       "level": "place",
       "name": "Brick Center CDP, Colorado",
-      "totalHU": 39,
+      "totalHU": 66,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -1183,7 +1183,7 @@
     {
       "level": "place",
       "name": "Briggsdale CDP, Colorado",
-      "totalHU": 40,
+      "totalHU": 35,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -1193,17 +1193,17 @@
     {
       "level": "place",
       "name": "Brighton city, Colorado",
-      "totalHU": 13819,
-      "pct_5_9": 5.6,
-      "pct_10_19": 4.3,
-      "pct_20p": 7.5,
+      "totalHU": 14116,
+      "pct_5_9": 4.0,
+      "pct_10_19": 5.3,
+      "pct_20p": 8.4,
       "geoid": "0808675",
-      "pct_mf": 17.4
+      "pct_mf": 17.7
     },
     {
       "level": "place",
       "name": "Brook Forest CDP, Colorado",
-      "totalHU": 344,
+      "totalHU": 200,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -1223,47 +1223,47 @@
     {
       "level": "place",
       "name": "Broomfield city, Colorado",
-      "totalHU": 32261,
-      "pct_5_9": 5.1,
-      "pct_10_19": 5.8,
-      "pct_20p": 19.2,
+      "totalHU": 33202,
+      "pct_5_9": 5.3,
+      "pct_10_19": 6.2,
+      "pct_20p": 19.4,
       "geoid": "0809280",
-      "pct_mf": 30.1
+      "pct_mf": 30.9
     },
     {
       "level": "place",
       "name": "Brush city, Colorado",
-      "totalHU": 2069,
-      "pct_5_9": 7.2,
-      "pct_10_19": 1.3,
-      "pct_20p": 7.2,
+      "totalHU": 2311,
+      "pct_5_9": 18.0,
+      "pct_10_19": 0.5,
+      "pct_20p": 6.4,
       "geoid": "0809555",
-      "pct_mf": 15.7
+      "pct_mf": 24.9
     },
     {
       "level": "place",
       "name": "Buena Vista town, Colorado",
-      "totalHU": 1517,
-      "pct_5_9": 8.6,
+      "totalHU": 1676,
+      "pct_5_9": 5.0,
       "pct_10_19": 0.0,
-      "pct_20p": 4.4,
+      "pct_20p": 5.7,
       "geoid": "0810105",
-      "pct_mf": 13.0
+      "pct_mf": 10.7
     },
     {
       "level": "place",
       "name": "Burlington city, Colorado",
-      "totalHU": 1575,
-      "pct_5_9": 4.9,
-      "pct_10_19": 6.2,
+      "totalHU": 1542,
+      "pct_5_9": 0.0,
+      "pct_10_19": 6.0,
       "pct_20p": 2.0,
       "geoid": "0810600",
-      "pct_mf": 13.1
+      "pct_mf": 8.0
     },
     {
       "level": "place",
       "name": "Byers CDP, Colorado",
-      "totalHU": 604,
+      "totalHU": 609,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -1273,17 +1273,17 @@
     {
       "level": "place",
       "name": "Calhan town, Colorado",
-      "totalHU": 265,
-      "pct_5_9": 0.4,
+      "totalHU": 290,
+      "pct_5_9": 0.3,
       "pct_10_19": 0.0,
-      "pct_20p": 0.0,
+      "pct_20p": 1.0,
       "geoid": "0811260",
-      "pct_mf": 0.4
+      "pct_mf": 1.3
     },
     {
       "level": "place",
       "name": "Campo town, Colorado",
-      "totalHU": 77,
+      "totalHU": 61,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -1293,7 +1293,7 @@
     {
       "level": "place",
       "name": "Capulin CDP, Colorado",
-      "totalHU": 53,
+      "totalHU": 46,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -1313,17 +1313,17 @@
     {
       "level": "place",
       "name": "Carbondale town, Colorado",
-      "totalHU": 3037,
-      "pct_5_9": 2.7,
-      "pct_10_19": 1.3,
-      "pct_20p": 5.2,
+      "totalHU": 2956,
+      "pct_5_9": 4.0,
+      "pct_10_19": 1.9,
+      "pct_20p": 6.2,
       "geoid": "0812045",
-      "pct_mf": 9.2
+      "pct_mf": 12.1
     },
     {
       "level": "place",
       "name": "Cascade-Chipita Park CDP, Colorado",
-      "totalHU": 733,
+      "totalHU": 791,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -1333,7 +1333,7 @@
     {
       "level": "place",
       "name": "Castle Pines Village CDP, Colorado",
-      "totalHU": 1796,
+      "totalHU": 1839,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -1343,27 +1343,27 @@
     {
       "level": "place",
       "name": "Castle Pines city, Colorado",
-      "totalHU": 4628,
-      "pct_5_9": 4.8,
-      "pct_10_19": 3.6,
-      "pct_20p": 0.6,
+      "totalHU": 5119,
+      "pct_5_9": 6.5,
+      "pct_10_19": 3.3,
+      "pct_20p": 1.2,
       "geoid": "0812387",
-      "pct_mf": 9.0
+      "pct_mf": 11.0
     },
     {
       "level": "place",
       "name": "Castle Rock town, Colorado",
-      "totalHU": 27824,
-      "pct_5_9": 4.3,
-      "pct_10_19": 4.9,
-      "pct_20p": 7.7,
+      "totalHU": 29159,
+      "pct_5_9": 4.4,
+      "pct_10_19": 4.5,
+      "pct_20p": 7.8,
       "geoid": "0812415",
-      "pct_mf": 16.9
+      "pct_mf": 16.7
     },
     {
       "level": "place",
       "name": "Cathedral CDP, Colorado",
-      "totalHU": 25,
+      "totalHU": 14,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -1373,7 +1373,7 @@
     {
       "level": "place",
       "name": "Catherine CDP, Colorado",
-      "totalHU": 129,
+      "totalHU": 72,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -1383,7 +1383,7 @@
     {
       "level": "place",
       "name": "Cattle Creek CDP, Colorado",
-      "totalHU": 221,
+      "totalHU": 241,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -1393,57 +1393,57 @@
     {
       "level": "place",
       "name": "Ca\u00f1on City city, Colorado",
-      "totalHU": 7836,
+      "totalHU": 7850,
       "pct_5_9": 1.9,
       "pct_10_19": 2.3,
-      "pct_20p": 7.3,
+      "pct_20p": 6.1,
       "geoid": "0811810",
-      "pct_mf": 11.5
+      "pct_mf": 10.3
     },
     {
       "level": "place",
       "name": "Cedaredge town, Colorado",
-      "totalHU": 1273,
-      "pct_5_9": 2.4,
-      "pct_10_19": 2.5,
-      "pct_20p": 1.1,
+      "totalHU": 1304,
+      "pct_5_9": 3.1,
+      "pct_10_19": 2.1,
+      "pct_20p": 0.5,
       "geoid": "0812635",
-      "pct_mf": 6.0
+      "pct_mf": 5.7
     },
     {
       "level": "place",
       "name": "Centennial city, Colorado",
-      "totalHU": 42513,
-      "pct_5_9": 2.8,
-      "pct_10_19": 2.6,
-      "pct_20p": 8.9,
+      "totalHU": 43291,
+      "pct_5_9": 2.6,
+      "pct_10_19": 3.0,
+      "pct_20p": 9.7,
       "geoid": "0812815",
-      "pct_mf": 14.3
+      "pct_mf": 15.3
     },
     {
       "level": "place",
       "name": "Center town, Colorado",
-      "totalHU": 1137,
-      "pct_5_9": 5.8,
-      "pct_10_19": 3.2,
-      "pct_20p": 5.6,
+      "totalHU": 1117,
+      "pct_5_9": 11.7,
+      "pct_10_19": 2.4,
+      "pct_20p": 6.4,
       "geoid": "0812855",
-      "pct_mf": 14.6
+      "pct_mf": 20.5
     },
     {
       "level": "place",
       "name": "Central city, Colorado",
-      "totalHU": 470,
-      "pct_5_9": 10.9,
-      "pct_10_19": 2.6,
-      "pct_20p": 20.9,
+      "totalHU": 494,
+      "pct_5_9": 7.1,
+      "pct_10_19": 2.4,
+      "pct_20p": 23.9,
       "geoid": "0812900",
-      "pct_mf": 34.4
+      "pct_mf": 33.4
     },
     {
       "level": "place",
       "name": "Chacra CDP, Colorado",
-      "totalHU": 206,
+      "totalHU": 239,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -1453,27 +1453,27 @@
     {
       "level": "place",
       "name": "Cheraw town, Colorado",
-      "totalHU": 120,
-      "pct_5_9": 6.7,
+      "totalHU": 98,
+      "pct_5_9": 7.1,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
       "geoid": "0813460",
-      "pct_mf": 6.7
+      "pct_mf": 7.1
     },
     {
       "level": "place",
       "name": "Cherry Creek CDP, Colorado",
-      "totalHU": 4293,
-      "pct_5_9": 8.4,
-      "pct_10_19": 10.9,
-      "pct_20p": 3.6,
+      "totalHU": 4340,
+      "pct_5_9": 8.8,
+      "pct_10_19": 7.9,
+      "pct_20p": 4.6,
       "geoid": "0813590",
-      "pct_mf": 22.9
+      "pct_mf": 21.3
     },
     {
       "level": "place",
       "name": "Cherry Hills Village city, Colorado",
-      "totalHU": 2383,
+      "totalHU": 2381,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -1483,7 +1483,7 @@
     {
       "level": "place",
       "name": "Cheyenne Wells town, Colorado",
-      "totalHU": 509,
+      "totalHU": 532,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -1493,17 +1493,17 @@
     {
       "level": "place",
       "name": "Cimarron Hills CDP, Colorado",
-      "totalHU": 7327,
-      "pct_5_9": 1.1,
-      "pct_10_19": 3.9,
+      "totalHU": 7672,
+      "pct_5_9": 1.0,
+      "pct_10_19": 5.2,
       "pct_20p": 4.5,
       "geoid": "0814587",
-      "pct_mf": 9.5
+      "pct_mf": 10.7
     },
     {
       "level": "place",
       "name": "City of Creede town, Colorado",
-      "totalHU": 317,
+      "totalHU": 305,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -1513,17 +1513,17 @@
     {
       "level": "place",
       "name": "Clifton CDP, Colorado",
-      "totalHU": 7794,
-      "pct_5_9": 1.8,
-      "pct_10_19": 0.0,
+      "totalHU": 7933,
+      "pct_5_9": 2.0,
+      "pct_10_19": 0.2,
       "pct_20p": 1.1,
       "geoid": "0815165",
-      "pct_mf": 2.9
+      "pct_mf": 3.3
     },
     {
       "level": "place",
       "name": "Coal Creek CDP, Colorado",
-      "totalHU": 1360,
+      "totalHU": 1260,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -1533,17 +1533,17 @@
     {
       "level": "place",
       "name": "Coal Creek town, Colorado",
-      "totalHU": 150,
-      "pct_5_9": 2.7,
+      "totalHU": 143,
+      "pct_5_9": 2.8,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
       "geoid": "0815330",
-      "pct_mf": 2.7
+      "pct_mf": 2.8
     },
     {
       "level": "place",
       "name": "Coaldale CDP, Colorado",
-      "totalHU": 206,
+      "totalHU": 271,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -1553,7 +1553,7 @@
     {
       "level": "place",
       "name": "Cokedale town, Colorado",
-      "totalHU": 118,
+      "totalHU": 120,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -1563,17 +1563,17 @@
     {
       "level": "place",
       "name": "Collbran town, Colorado",
-      "totalHU": 158,
-      "pct_5_9": 5.1,
+      "totalHU": 134,
+      "pct_5_9": 4.5,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
       "geoid": "0815605",
-      "pct_mf": 5.1
+      "pct_mf": 4.5
     },
     {
       "level": "place",
       "name": "Colona CDP, Colorado",
-      "totalHU": 29,
+      "totalHU": 47,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -1583,37 +1583,37 @@
     {
       "level": "place",
       "name": "Colorado City CDP, Colorado",
-      "totalHU": 964,
+      "totalHU": 920,
       "pct_5_9": 0.0,
-      "pct_10_19": 1.1,
+      "pct_10_19": 1.3,
       "pct_20p": 0.0,
       "geoid": "0815935",
-      "pct_mf": 1.1
+      "pct_mf": 1.3
     },
     {
       "level": "place",
       "name": "Colorado Springs city, Colorado",
-      "totalHU": 207078,
-      "pct_5_9": 5.2,
-      "pct_10_19": 7.0,
-      "pct_20p": 10.8,
+      "totalHU": 211353,
+      "pct_5_9": 4.8,
+      "pct_10_19": 6.8,
+      "pct_20p": 11.6,
       "geoid": "0816000",
-      "pct_mf": 23.0
+      "pct_mf": 23.2
     },
     {
       "level": "place",
       "name": "Columbine CDP, Colorado",
-      "totalHU": 9849,
-      "pct_5_9": 3.1,
-      "pct_10_19": 1.4,
-      "pct_20p": 3.5,
+      "totalHU": 9809,
+      "pct_5_9": 3.2,
+      "pct_10_19": 1.5,
+      "pct_20p": 3.4,
       "geoid": "0816110",
-      "pct_mf": 8.0
+      "pct_mf": 8.1
     },
     {
       "level": "place",
       "name": "Columbine Valley town, Colorado",
-      "totalHU": 808,
+      "totalHU": 792,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -1623,7 +1623,7 @@
     {
       "level": "place",
       "name": "Comanche Creek CDP, Colorado",
-      "totalHU": 107,
+      "totalHU": 83,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -1633,27 +1633,27 @@
     {
       "level": "place",
       "name": "Commerce City city, Colorado",
-      "totalHU": 22165,
-      "pct_5_9": 1.6,
-      "pct_10_19": 3.0,
-      "pct_20p": 2.0,
+      "totalHU": 23169,
+      "pct_5_9": 1.9,
+      "pct_10_19": 2.4,
+      "pct_20p": 2.2,
       "geoid": "0816495",
-      "pct_mf": 6.6
+      "pct_mf": 6.5
     },
     {
       "level": "place",
       "name": "Conejos CDP, Colorado",
-      "totalHU": 9,
-      "pct_5_9": 0.0,
-      "pct_10_19": 0.0,
-      "pct_20p": 0.0,
+      "totalHU": 0,
+      "pct_5_9": null,
+      "pct_10_19": null,
+      "pct_20p": null,
       "geoid": "0816715",
-      "pct_mf": 0.0
+      "pct_mf": null
     },
     {
       "level": "place",
       "name": "Cope CDP, Colorado",
-      "totalHU": 45,
+      "totalHU": 48,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -1663,27 +1663,27 @@
     {
       "level": "place",
       "name": "Copper Mountain CDP, Colorado",
-      "totalHU": 1400,
+      "totalHU": 1467,
       "pct_5_9": 1.7,
-      "pct_10_19": 0.0,
-      "pct_20p": 90.5,
+      "pct_10_19": 1.2,
+      "pct_20p": 93.7,
       "geoid": "0817150",
-      "pct_mf": 92.2
+      "pct_mf": 96.6
     },
     {
       "level": "place",
       "name": "Cortez city, Colorado",
-      "totalHU": 3980,
-      "pct_5_9": 1.8,
-      "pct_10_19": 0.8,
-      "pct_20p": 2.5,
+      "totalHU": 3991,
+      "pct_5_9": 3.6,
+      "pct_10_19": 0.6,
+      "pct_20p": 3.6,
       "geoid": "0817375",
-      "pct_mf": 5.1
+      "pct_mf": 7.8
     },
     {
       "level": "place",
       "name": "Cotopaxi CDP, Colorado",
-      "totalHU": 88,
+      "totalHU": 81,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -1693,57 +1693,57 @@
     {
       "level": "place",
       "name": "Craig city, Colorado",
-      "totalHU": 4295,
-      "pct_5_9": 3.3,
-      "pct_10_19": 0.4,
-      "pct_20p": 8.7,
+      "totalHU": 4326,
+      "pct_5_9": 3.5,
+      "pct_10_19": 1.2,
+      "pct_20p": 8.8,
       "geoid": "0817760",
-      "pct_mf": 12.4
+      "pct_mf": 13.5
     },
     {
       "level": "place",
       "name": "Crawford town, Colorado",
-      "totalHU": 183,
+      "totalHU": 206,
       "pct_5_9": 0.0,
-      "pct_10_19": 0.5,
+      "pct_10_19": 1.0,
       "pct_20p": 0.0,
       "geoid": "0817925",
-      "pct_mf": 0.5
+      "pct_mf": 1.0
     },
     {
       "level": "place",
       "name": "Crested Butte town, Colorado",
-      "totalHU": 1272,
-      "pct_5_9": 4.2,
-      "pct_10_19": 1.3,
+      "totalHU": 1179,
+      "pct_5_9": 4.7,
+      "pct_10_19": 0.0,
       "pct_20p": 0.0,
       "geoid": "0818310",
-      "pct_mf": 5.5
+      "pct_mf": 4.7
     },
     {
       "level": "place",
       "name": "Crestone town, Colorado",
-      "totalHU": 44,
-      "pct_5_9": 0.0,
+      "totalHU": 94,
+      "pct_5_9": 29.8,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
       "geoid": "0818420",
-      "pct_mf": 0.0
+      "pct_mf": 29.8
     },
     {
       "level": "place",
       "name": "Cripple Creek city, Colorado",
-      "totalHU": 698,
-      "pct_5_9": 12.0,
-      "pct_10_19": 9.6,
-      "pct_20p": 0.0,
+      "totalHU": 793,
+      "pct_5_9": 7.4,
+      "pct_10_19": 10.2,
+      "pct_20p": 2.9,
       "geoid": "0818530",
-      "pct_mf": 21.6
+      "pct_mf": 20.5
     },
     {
       "level": "place",
       "name": "Crisman CDP, Colorado",
-      "totalHU": 95,
+      "totalHU": 113,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -1753,7 +1753,7 @@
     {
       "level": "place",
       "name": "Crook town, Colorado",
-      "totalHU": 86,
+      "totalHU": 99,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -1763,7 +1763,7 @@
     {
       "level": "place",
       "name": "Crowley town, Colorado",
-      "totalHU": 67,
+      "totalHU": 83,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -1773,97 +1773,97 @@
     {
       "level": "place",
       "name": "Dacono city, Colorado",
-      "totalHU": 2295,
-      "pct_5_9": 0.7,
-      "pct_10_19": 0.0,
-      "pct_20p": 0.0,
-      "geoid": "0819080",
-      "pct_mf": 0.7
-    },
-    {
-      "level": "place",
-      "name": "Dakota Ridge CDP, Colorado",
-      "totalHU": 13488,
-      "pct_5_9": 2.8,
-      "pct_10_19": 5.3,
-      "pct_20p": 5.2,
-      "geoid": "0819150",
-      "pct_mf": 13.3
-    },
-    {
-      "level": "place",
-      "name": "De Beque town, Colorado",
-      "totalHU": 210,
+      "totalHU": 2344,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
-      "geoid": "0819355",
+      "geoid": "0819080",
       "pct_mf": 0.0
     },
     {
       "level": "place",
+      "name": "Dakota Ridge CDP, Colorado",
+      "totalHU": 13576,
+      "pct_5_9": 3.1,
+      "pct_10_19": 4.3,
+      "pct_20p": 6.1,
+      "geoid": "0819150",
+      "pct_mf": 13.5
+    },
+    {
+      "level": "place",
+      "name": "De Beque town, Colorado",
+      "totalHU": 207,
+      "pct_5_9": 1.9,
+      "pct_10_19": 0.0,
+      "pct_20p": 0.0,
+      "geoid": "0819355",
+      "pct_mf": 1.9
+    },
+    {
+      "level": "place",
       "name": "Deer Trail town, Colorado",
-      "totalHU": 420,
-      "pct_5_9": 2.1,
-      "pct_10_19": 2.1,
+      "totalHU": 472,
+      "pct_5_9": 1.7,
+      "pct_10_19": 1.9,
       "pct_20p": 0.0,
       "geoid": "0819630",
-      "pct_mf": 4.2
+      "pct_mf": 3.6
     },
     {
       "level": "place",
       "name": "Del Norte town, Colorado",
-      "totalHU": 890,
-      "pct_5_9": 1.6,
-      "pct_10_19": 1.2,
-      "pct_20p": 3.5,
+      "totalHU": 922,
+      "pct_5_9": 1.8,
+      "pct_10_19": 2.1,
+      "pct_20p": 4.2,
       "geoid": "0819795",
-      "pct_mf": 6.3
+      "pct_mf": 8.1
     },
     {
       "level": "place",
       "name": "Delta city, Colorado",
-      "totalHU": 3975,
-      "pct_5_9": 2.3,
-      "pct_10_19": 0.9,
-      "pct_20p": 3.6,
+      "totalHU": 4095,
+      "pct_5_9": 2.2,
+      "pct_10_19": 1.6,
+      "pct_20p": 7.0,
       "geoid": "0819850",
-      "pct_mf": 6.8
+      "pct_mf": 10.8
     },
     {
       "level": "place",
       "name": "Denver city, Colorado",
-      "totalHU": 352593,
-      "pct_5_9": 4.7,
-      "pct_10_19": 7.9,
-      "pct_20p": 32.0,
+      "totalHU": 359581,
+      "pct_5_9": 4.6,
+      "pct_10_19": 8.4,
+      "pct_20p": 32.3,
       "geoid": "0820000",
-      "pct_mf": 44.6
+      "pct_mf": 45.3
     },
     {
       "level": "place",
       "name": "Derby CDP, Colorado",
-      "totalHU": 2611,
-      "pct_5_9": 0.5,
+      "totalHU": 2617,
+      "pct_5_9": 0.8,
       "pct_10_19": 0.0,
-      "pct_20p": 0.0,
+      "pct_20p": 0.3,
       "geoid": "0820275",
-      "pct_mf": 0.5
+      "pct_mf": 1.1
     },
     {
       "level": "place",
       "name": "Dillon town, Colorado",
-      "totalHU": 1222,
-      "pct_5_9": 2.8,
-      "pct_10_19": 12.3,
-      "pct_20p": 43.2,
+      "totalHU": 1224,
+      "pct_5_9": 2.7,
+      "pct_10_19": 10.7,
+      "pct_20p": 45.0,
       "geoid": "0820440",
-      "pct_mf": 58.3
+      "pct_mf": 58.4
     },
     {
       "level": "place",
       "name": "Dinosaur town, Colorado",
-      "totalHU": 199,
+      "totalHU": 172,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -1873,7 +1873,7 @@
     {
       "level": "place",
       "name": "Divide CDP, Colorado",
-      "totalHU": 20,
+      "totalHU": 28,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -1883,17 +1883,17 @@
     {
       "level": "place",
       "name": "Dolores town, Colorado",
-      "totalHU": 591,
-      "pct_5_9": 9.0,
+      "totalHU": 549,
+      "pct_5_9": 9.5,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
       "geoid": "0820770",
-      "pct_mf": 9.0
+      "pct_mf": 9.5
     },
     {
       "level": "place",
       "name": "Dotsero CDP, Colorado",
-      "totalHU": 417,
+      "totalHU": 463,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 1.7,
@@ -1903,27 +1903,27 @@
     {
       "level": "place",
       "name": "Dove Creek town, Colorado",
-      "totalHU": 359,
+      "totalHU": 375,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
-      "pct_20p": 16.4,
+      "pct_20p": 12.5,
       "geoid": "0821265",
-      "pct_mf": 16.4
+      "pct_mf": 12.5
     },
     {
       "level": "place",
       "name": "Dove Valley CDP, Colorado",
-      "totalHU": 2372,
-      "pct_5_9": 4.3,
-      "pct_10_19": 22.2,
-      "pct_20p": 28.5,
+      "totalHU": 2190,
+      "pct_5_9": 7.0,
+      "pct_10_19": 26.5,
+      "pct_20p": 27.1,
       "geoid": "0821330",
-      "pct_mf": 55.0
+      "pct_mf": 60.6
     },
     {
       "level": "place",
       "name": "Downieville-Lawson-Dumont CDP, Colorado",
-      "totalHU": 216,
+      "totalHU": 223,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -1933,37 +1933,37 @@
     {
       "level": "place",
       "name": "Durango city, Colorado",
-      "totalHU": 9464,
-      "pct_5_9": 7.0,
-      "pct_10_19": 5.0,
-      "pct_20p": 13.1,
+      "totalHU": 9634,
+      "pct_5_9": 5.8,
+      "pct_10_19": 5.3,
+      "pct_20p": 13.3,
       "geoid": "0822035",
-      "pct_mf": 25.1
+      "pct_mf": 24.4
     },
     {
       "level": "place",
       "name": "Eads town, Colorado",
-      "totalHU": 311,
-      "pct_5_9": 4.5,
-      "pct_10_19": 2.3,
+      "totalHU": 351,
+      "pct_5_9": 6.3,
+      "pct_10_19": 2.0,
       "pct_20p": 0.0,
       "geoid": "0822145",
-      "pct_mf": 6.8
+      "pct_mf": 8.3
     },
     {
       "level": "place",
       "name": "Eagle town, Colorado",
-      "totalHU": 2701,
-      "pct_5_9": 8.6,
-      "pct_10_19": 3.4,
-      "pct_20p": 4.9,
+      "totalHU": 2838,
+      "pct_5_9": 9.8,
+      "pct_10_19": 1.8,
+      "pct_20p": 2.0,
       "geoid": "0822200",
-      "pct_mf": 16.9
+      "pct_mf": 13.6
     },
     {
       "level": "place",
       "name": "East Pleasant View CDP, Colorado",
-      "totalHU": 108,
+      "totalHU": 188,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -1973,17 +1973,17 @@
     {
       "level": "place",
       "name": "Eaton town, Colorado",
-      "totalHU": 2367,
+      "totalHU": 2249,
       "pct_5_9": 0.0,
       "pct_10_19": 0.5,
-      "pct_20p": 0.8,
+      "pct_20p": 0.9,
       "geoid": "0822860",
-      "pct_mf": 1.3
+      "pct_mf": 1.4
     },
     {
       "level": "place",
       "name": "Echo Hills CDP, Colorado",
-      "totalHU": 160,
+      "totalHU": 118,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -1993,7 +1993,7 @@
     {
       "level": "place",
       "name": "Eckley town, Colorado",
-      "totalHU": 165,
+      "totalHU": 150,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -2003,37 +2003,37 @@
     {
       "level": "place",
       "name": "Edgewater city, Colorado",
-      "totalHU": 2466,
-      "pct_5_9": 14.0,
-      "pct_10_19": 9.2,
-      "pct_20p": 14.9,
+      "totalHU": 2589,
+      "pct_5_9": 11.3,
+      "pct_10_19": 11.7,
+      "pct_20p": 14.5,
       "geoid": "0823135",
-      "pct_mf": 38.1
+      "pct_mf": 37.5
     },
     {
       "level": "place",
       "name": "Edwards CDP, Colorado",
-      "totalHU": 5447,
-      "pct_5_9": 10.2,
-      "pct_10_19": 6.7,
-      "pct_20p": 5.3,
+      "totalHU": 5712,
+      "pct_5_9": 11.6,
+      "pct_10_19": 8.3,
+      "pct_20p": 4.1,
       "geoid": "0823300",
-      "pct_mf": 22.2
+      "pct_mf": 24.0
     },
     {
       "level": "place",
       "name": "El Jebel CDP, Colorado",
-      "totalHU": 1477,
-      "pct_5_9": 4.7,
-      "pct_10_19": 4.4,
+      "totalHU": 1336,
+      "pct_5_9": 1.6,
+      "pct_10_19": 4.7,
       "pct_20p": 0.0,
       "geoid": "0823795",
-      "pct_mf": 9.1
+      "pct_mf": 6.3
     },
     {
       "level": "place",
       "name": "El Moro CDP, Colorado",
-      "totalHU": 93,
+      "totalHU": 99,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -2043,7 +2043,7 @@
     {
       "level": "place",
       "name": "Elbert CDP, Colorado",
-      "totalHU": 86,
+      "totalHU": 91,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -2053,7 +2053,7 @@
     {
       "level": "place",
       "name": "Eldora CDP, Colorado",
-      "totalHU": 517,
+      "totalHU": 480,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -2063,7 +2063,7 @@
     {
       "level": "place",
       "name": "Eldorado Springs CDP, Colorado",
-      "totalHU": 170,
+      "totalHU": 199,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -2073,27 +2073,27 @@
     {
       "level": "place",
       "name": "Elizabeth town, Colorado",
-      "totalHU": 610,
-      "pct_5_9": 2.3,
+      "totalHU": 812,
+      "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
       "geoid": "0823740",
-      "pct_mf": 2.3
+      "pct_mf": 0.0
     },
     {
       "level": "place",
       "name": "Ellicott CDP, Colorado",
-      "totalHU": 403,
+      "totalHU": 553,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
-      "pct_20p": 1.2,
+      "pct_20p": 1.1,
       "geoid": "0824235",
-      "pct_mf": 1.2
+      "pct_mf": 1.1
     },
     {
       "level": "place",
       "name": "Empire town, Colorado",
-      "totalHU": 327,
+      "totalHU": 399,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -2103,57 +2103,57 @@
     {
       "level": "place",
       "name": "Englewood city, Colorado",
-      "totalHU": 17283,
-      "pct_5_9": 2.1,
-      "pct_10_19": 6.4,
-      "pct_20p": 27.3,
+      "totalHU": 17798,
+      "pct_5_9": 2.6,
+      "pct_10_19": 5.7,
+      "pct_20p": 29.2,
       "geoid": "0824785",
-      "pct_mf": 35.8
+      "pct_mf": 37.5
     },
     {
       "level": "place",
       "name": "Erie town, Colorado",
-      "totalHU": 11277,
-      "pct_5_9": 0.4,
-      "pct_10_19": 2.0,
-      "pct_20p": 1.2,
+      "totalHU": 11964,
+      "pct_5_9": 1.1,
+      "pct_10_19": 2.3,
+      "pct_20p": 1.1,
       "geoid": "0824950",
-      "pct_mf": 3.6
+      "pct_mf": 4.5
     },
     {
       "level": "place",
       "name": "Estes Park town, Colorado",
-      "totalHU": 4203,
-      "pct_5_9": 5.6,
-      "pct_10_19": 1.7,
-      "pct_20p": 2.6,
+      "totalHU": 3953,
+      "pct_5_9": 6.6,
+      "pct_10_19": 0.9,
+      "pct_20p": 2.4,
       "geoid": "0825115",
       "pct_mf": 9.9
     },
     {
       "level": "place",
       "name": "Evans city, Colorado",
-      "totalHU": 7211,
-      "pct_5_9": 5.7,
-      "pct_10_19": 3.5,
-      "pct_20p": 3.1,
+      "totalHU": 7491,
+      "pct_5_9": 6.4,
+      "pct_10_19": 4.6,
+      "pct_20p": 3.2,
       "geoid": "0825280",
-      "pct_mf": 12.3
+      "pct_mf": 14.2
     },
     {
       "level": "place",
       "name": "Evergreen CDP, Colorado",
-      "totalHU": 3938,
-      "pct_5_9": 0.5,
-      "pct_10_19": 1.0,
-      "pct_20p": 0.2,
+      "totalHU": 3893,
+      "pct_5_9": 0.1,
+      "pct_10_19": 1.2,
+      "pct_20p": 0.1,
       "geoid": "0825390",
-      "pct_mf": 1.7
+      "pct_mf": 1.4
     },
     {
       "level": "place",
       "name": "Fairmount CDP, Colorado",
-      "totalHU": 3816,
+      "totalHU": 3710,
       "pct_5_9": 0.0,
       "pct_10_19": 0.4,
       "pct_20p": 0.0,
@@ -2163,67 +2163,67 @@
     {
       "level": "place",
       "name": "Fairplay town, Colorado",
-      "totalHU": 516,
-      "pct_5_9": 10.3,
+      "totalHU": 712,
+      "pct_5_9": 7.3,
       "pct_10_19": 0.0,
-      "pct_20p": 7.8,
+      "pct_20p": 26.5,
       "geoid": "0825610",
-      "pct_mf": 18.1
+      "pct_mf": 33.8
     },
     {
       "level": "place",
       "name": "Federal Heights city, Colorado",
-      "totalHU": 5403,
-      "pct_5_9": 3.0,
-      "pct_10_19": 15.6,
-      "pct_20p": 11.8,
+      "totalHU": 5452,
+      "pct_5_9": 4.3,
+      "pct_10_19": 15.1,
+      "pct_20p": 9.8,
       "geoid": "0826270",
-      "pct_mf": 30.4
+      "pct_mf": 29.2
     },
     {
       "level": "place",
       "name": "Firestone town, Colorado",
-      "totalHU": 6094,
-      "pct_5_9": 1.5,
-      "pct_10_19": 4.4,
-      "pct_20p": 6.0,
+      "totalHU": 6520,
+      "pct_5_9": 1.3,
+      "pct_10_19": 4.9,
+      "pct_20p": 4.7,
       "geoid": "0826600",
-      "pct_mf": 11.9
+      "pct_mf": 10.9
     },
     {
       "level": "place",
       "name": "Flagler town, Colorado",
-      "totalHU": 359,
+      "totalHU": 398,
       "pct_5_9": 0.0,
-      "pct_10_19": 7.8,
+      "pct_10_19": 11.3,
       "pct_20p": 0.0,
       "geoid": "0826765",
-      "pct_mf": 7.8
+      "pct_mf": 11.3
     },
     {
       "level": "place",
       "name": "Fleming town, Colorado",
-      "totalHU": 268,
-      "pct_5_9": 1.5,
+      "totalHU": 279,
+      "pct_5_9": 1.4,
       "pct_10_19": 0.0,
       "pct_20p": 0.4,
       "geoid": "0826875",
-      "pct_mf": 1.9
+      "pct_mf": 1.8
     },
     {
       "level": "place",
       "name": "Florence city, Colorado",
-      "totalHU": 1697,
-      "pct_5_9": 18.3,
+      "totalHU": 1631,
+      "pct_5_9": 16.1,
       "pct_10_19": 0.0,
-      "pct_20p": 2.2,
+      "pct_20p": 1.9,
       "geoid": "0827040",
-      "pct_mf": 20.5
+      "pct_mf": 18.0
     },
     {
       "level": "place",
       "name": "Florissant CDP, Colorado",
-      "totalHU": 47,
+      "totalHU": 60,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -2233,7 +2233,7 @@
     {
       "level": "place",
       "name": "Floyd Hill CDP, Colorado",
-      "totalHU": 418,
+      "totalHU": 450,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -2243,97 +2243,97 @@
     {
       "level": "place",
       "name": "Fort Carson CDP, Colorado",
-      "totalHU": 3646,
-      "pct_5_9": 0.4,
-      "pct_10_19": 0.2,
+      "totalHU": 3745,
+      "pct_5_9": 2.1,
+      "pct_10_19": 0.3,
       "pct_20p": 0.0,
       "geoid": "0827370",
-      "pct_mf": 0.6
-    },
-    {
-      "level": "place",
-      "name": "Fort Collins city, Colorado",
-      "totalHU": 73332,
-      "pct_5_9": 8.3,
-      "pct_10_19": 7.8,
-      "pct_20p": 11.8,
-      "geoid": "0827425",
-      "pct_mf": 27.9
-    },
-    {
-      "level": "place",
-      "name": "Fort Garland CDP, Colorado",
-      "totalHU": 210,
-      "pct_5_9": 0.0,
-      "pct_10_19": 0.0,
-      "pct_20p": 2.4,
-      "geoid": "0827535",
       "pct_mf": 2.4
     },
     {
       "level": "place",
-      "name": "Fort Lupton city, Colorado",
-      "totalHU": 2922,
-      "pct_5_9": 0.5,
-      "pct_10_19": 2.1,
+      "name": "Fort Collins city, Colorado",
+      "totalHU": 74558,
+      "pct_5_9": 8.2,
+      "pct_10_19": 8.7,
+      "pct_20p": 11.9,
+      "geoid": "0827425",
+      "pct_mf": 28.8
+    },
+    {
+      "level": "place",
+      "name": "Fort Garland CDP, Colorado",
+      "totalHU": 203,
+      "pct_5_9": 0.0,
+      "pct_10_19": 0.0,
       "pct_20p": 1.5,
+      "geoid": "0827535",
+      "pct_mf": 1.5
+    },
+    {
+      "level": "place",
+      "name": "Fort Lupton city, Colorado",
+      "totalHU": 2904,
+      "pct_5_9": 1.8,
+      "pct_10_19": 0.9,
+      "pct_20p": 1.4,
       "geoid": "0827700",
       "pct_mf": 4.1
     },
     {
       "level": "place",
       "name": "Fort Morgan city, Colorado",
-      "totalHU": 4426,
-      "pct_5_9": 4.1,
-      "pct_10_19": 8.7,
-      "pct_20p": 2.8,
+      "totalHU": 4313,
+      "pct_5_9": 5.4,
+      "pct_10_19": 5.4,
+      "pct_20p": 2.4,
       "geoid": "0827810",
-      "pct_mf": 15.6
+      "pct_mf": 13.2
     },
     {
       "level": "place",
       "name": "Fountain city, Colorado",
-      "totalHU": 10899,
-      "pct_5_9": 0.2,
-      "pct_10_19": 2.1,
-      "pct_20p": 3.8,
+      "totalHU": 10984,
+      "pct_5_9": 0.4,
+      "pct_10_19": 2.3,
+      "pct_20p": 4.3,
       "geoid": "0827865",
-      "pct_mf": 6.1
+      "pct_mf": 7.0
     },
     {
       "level": "place",
       "name": "Four Square Mile CDP, Colorado",
-      "totalHU": 10634,
-      "pct_5_9": 9.9,
-      "pct_10_19": 25.4,
-      "pct_20p": 32.5,
+      "totalHU": 10834,
+      "pct_5_9": 10.7,
+      "pct_10_19": 24.6,
+      "pct_20p": 31.1,
       "geoid": "0827950",
-      "pct_mf": 67.8
+      "pct_mf": 66.4
     },
     {
       "level": "place",
       "name": "Fowler town, Colorado",
-      "totalHU": 702,
-      "pct_5_9": 3.3,
-      "pct_10_19": 1.9,
+      "totalHU": 625,
+      "pct_5_9": 1.8,
+      "pct_10_19": 3.2,
       "pct_20p": 0.0,
       "geoid": "0827975",
-      "pct_mf": 5.2
+      "pct_mf": 5.0
     },
     {
       "level": "place",
       "name": "Foxfield town, Colorado",
-      "totalHU": 292,
+      "totalHU": 257,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
-      "pct_20p": 0.0,
+      "pct_20p": 0.4,
       "geoid": "0828105",
-      "pct_mf": 0.0
+      "pct_mf": 0.4
     },
     {
       "level": "place",
       "name": "Franktown CDP, Colorado",
-      "totalHU": 130,
+      "totalHU": 157,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -2343,57 +2343,57 @@
     {
       "level": "place",
       "name": "Fraser town, Colorado",
-      "totalHU": 1290,
-      "pct_5_9": 11.3,
-      "pct_10_19": 3.8,
-      "pct_20p": 1.1,
+      "totalHU": 1466,
+      "pct_5_9": 13.4,
+      "pct_10_19": 4.4,
+      "pct_20p": 1.0,
       "geoid": "0828305",
-      "pct_mf": 16.2
+      "pct_mf": 18.8
     },
     {
       "level": "place",
       "name": "Frederick town, Colorado",
-      "totalHU": 5584,
+      "totalHU": 5930,
       "pct_5_9": 0.3,
       "pct_10_19": 0.0,
-      "pct_20p": 0.3,
+      "pct_20p": 0.9,
       "geoid": "0828360",
-      "pct_mf": 0.6
+      "pct_mf": 1.2
     },
     {
       "level": "place",
       "name": "Frisco town, Colorado",
-      "totalHU": 3649,
-      "pct_5_9": 9.8,
-      "pct_10_19": 11.4,
-      "pct_20p": 22.0,
+      "totalHU": 3561,
+      "pct_5_9": 6.0,
+      "pct_10_19": 13.5,
+      "pct_20p": 25.4,
       "geoid": "0828690",
-      "pct_mf": 43.2
+      "pct_mf": 44.9
     },
     {
       "level": "place",
       "name": "Fruita city, Colorado",
-      "totalHU": 5331,
-      "pct_5_9": 0.0,
+      "totalHU": 5455,
+      "pct_5_9": 0.5,
       "pct_10_19": 0.3,
-      "pct_20p": 3.0,
+      "pct_20p": 2.0,
       "geoid": "0828745",
-      "pct_mf": 3.3
+      "pct_mf": 2.8
     },
     {
       "level": "place",
       "name": "Fruitvale CDP, Colorado",
-      "totalHU": 3471,
-      "pct_5_9": 0.0,
+      "totalHU": 3525,
+      "pct_5_9": 0.4,
       "pct_10_19": 0.5,
       "pct_20p": 0.0,
       "geoid": "0828800",
-      "pct_mf": 0.5
+      "pct_mf": 0.9
     },
     {
       "level": "place",
       "name": "Fulford CDP, Colorado",
-      "totalHU": 30,
+      "totalHU": 32,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -2403,17 +2403,17 @@
     {
       "level": "place",
       "name": "Garden City town, Colorado",
-      "totalHU": 179,
-      "pct_5_9": 3.4,
-      "pct_10_19": 2.2,
+      "totalHU": 217,
+      "pct_5_9": 0.9,
+      "pct_10_19": 6.5,
       "pct_20p": 18.4,
       "geoid": "0829185",
-      "pct_mf": 24.0
+      "pct_mf": 25.8
     },
     {
       "level": "place",
       "name": "Gardner CDP, Colorado",
-      "totalHU": 114,
+      "totalHU": 125,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -2423,7 +2423,7 @@
     {
       "level": "place",
       "name": "Garfield CDP, Colorado",
-      "totalHU": 38,
+      "totalHU": 87,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -2433,17 +2433,17 @@
     {
       "level": "place",
       "name": "Genesee CDP, Colorado",
-      "totalHU": 1589,
-      "pct_5_9": 3.5,
-      "pct_10_19": 0.8,
+      "totalHU": 1648,
+      "pct_5_9": 3.2,
+      "pct_10_19": 0.7,
       "pct_20p": 0.0,
       "geoid": "0829625",
-      "pct_mf": 4.3
+      "pct_mf": 3.9
     },
     {
       "level": "place",
       "name": "Genoa town, Colorado",
-      "totalHU": 109,
+      "totalHU": 124,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -2453,17 +2453,17 @@
     {
       "level": "place",
       "name": "Georgetown town, Colorado",
-      "totalHU": 798,
-      "pct_5_9": 17.2,
-      "pct_10_19": 7.9,
-      "pct_20p": 2.8,
+      "totalHU": 788,
+      "pct_5_9": 17.1,
+      "pct_10_19": 9.3,
+      "pct_20p": 1.9,
       "geoid": "0829735",
-      "pct_mf": 27.9
+      "pct_mf": 28.3
     },
     {
       "level": "place",
       "name": "Gerrard CDP, Colorado",
-      "totalHU": 186,
+      "totalHU": 192,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -2483,7 +2483,7 @@
     {
       "level": "place",
       "name": "Glendale CDP, Colorado",
-      "totalHU": 69,
+      "totalHU": 24,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -2493,37 +2493,37 @@
     {
       "level": "place",
       "name": "Glendale city, Colorado",
-      "totalHU": 2866,
-      "pct_5_9": 9.3,
-      "pct_10_19": 12.2,
-      "pct_20p": 71.7,
+      "totalHU": 2902,
+      "pct_5_9": 6.4,
+      "pct_10_19": 13.9,
+      "pct_20p": 73.9,
       "geoid": "0830340",
-      "pct_mf": 93.2
+      "pct_mf": 94.2
     },
     {
       "level": "place",
       "name": "Gleneagle CDP, Colorado",
-      "totalHU": 2619,
-      "pct_5_9": 2.7,
-      "pct_10_19": 6.6,
-      "pct_20p": 4.6,
+      "totalHU": 2708,
+      "pct_5_9": 2.1,
+      "pct_10_19": 6.7,
+      "pct_20p": 5.8,
       "geoid": "0830420",
-      "pct_mf": 13.9
+      "pct_mf": 14.6
     },
     {
       "level": "place",
       "name": "Glenwood Springs city, Colorado",
-      "totalHU": 4215,
-      "pct_5_9": 7.0,
-      "pct_10_19": 6.7,
-      "pct_20p": 11.6,
+      "totalHU": 4201,
+      "pct_5_9": 7.4,
+      "pct_10_19": 5.8,
+      "pct_20p": 12.7,
       "geoid": "0830780",
-      "pct_mf": 25.3
+      "pct_mf": 25.9
     },
     {
       "level": "place",
       "name": "Gold Hill CDP, Colorado",
-      "totalHU": 175,
+      "totalHU": 129,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -2533,17 +2533,17 @@
     {
       "level": "place",
       "name": "Golden city, Colorado",
-      "totalHU": 8108,
-      "pct_5_9": 5.8,
-      "pct_10_19": 6.9,
-      "pct_20p": 16.4,
+      "totalHU": 8175,
+      "pct_5_9": 5.3,
+      "pct_10_19": 7.2,
+      "pct_20p": 18.4,
       "geoid": "0830835",
-      "pct_mf": 29.1
+      "pct_mf": 30.9
     },
     {
       "level": "place",
       "name": "Goldfield CDP, Colorado",
-      "totalHU": 118,
+      "totalHU": 104,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -2553,47 +2553,47 @@
     {
       "level": "place",
       "name": "Granada town, Colorado",
-      "totalHU": 260,
-      "pct_5_9": 6.2,
+      "totalHU": 211,
+      "pct_5_9": 5.2,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
       "geoid": "0831550",
-      "pct_mf": 6.2
+      "pct_mf": 5.2
     },
     {
       "level": "place",
       "name": "Granby town, Colorado",
-      "totalHU": 1844,
-      "pct_5_9": 5.7,
-      "pct_10_19": 17.4,
-      "pct_20p": 14.1,
+      "totalHU": 2015,
+      "pct_5_9": 6.1,
+      "pct_10_19": 17.0,
+      "pct_20p": 12.4,
       "geoid": "0831605",
-      "pct_mf": 37.2
+      "pct_mf": 35.5
     },
     {
       "level": "place",
       "name": "Grand Junction city, Colorado",
-      "totalHU": 30626,
-      "pct_5_9": 4.6,
+      "totalHU": 31367,
+      "pct_5_9": 4.0,
       "pct_10_19": 3.4,
-      "pct_20p": 8.6,
+      "pct_20p": 10.1,
       "geoid": "0831660",
-      "pct_mf": 16.6
+      "pct_mf": 17.5
     },
     {
       "level": "place",
       "name": "Grand Lake town, Colorado",
-      "totalHU": 869,
-      "pct_5_9": 7.1,
-      "pct_10_19": 7.0,
-      "pct_20p": 0.8,
+      "totalHU": 806,
+      "pct_5_9": 7.8,
+      "pct_10_19": 6.1,
+      "pct_20p": 1.6,
       "geoid": "0831715",
-      "pct_mf": 14.9
+      "pct_mf": 15.5
     },
     {
       "level": "place",
       "name": "Grand View Estates CDP, Colorado",
-      "totalHU": 250,
+      "totalHU": 197,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -2603,47 +2603,47 @@
     {
       "level": "place",
       "name": "Greeley city, Colorado",
-      "totalHU": 41134,
-      "pct_5_9": 6.3,
-      "pct_10_19": 6.8,
-      "pct_20p": 8.9,
+      "totalHU": 41784,
+      "pct_5_9": 6.2,
+      "pct_10_19": 6.5,
+      "pct_20p": 9.1,
       "geoid": "0832155",
-      "pct_mf": 22.0
+      "pct_mf": 21.8
     },
     {
       "level": "place",
       "name": "Green Mountain Falls town, Colorado",
-      "totalHU": 525,
-      "pct_5_9": 2.5,
+      "totalHU": 439,
+      "pct_5_9": 1.8,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
       "geoid": "0832650",
-      "pct_mf": 2.5
+      "pct_mf": 1.8
     },
     {
       "level": "place",
       "name": "Greenwood Village city, Colorado",
-      "totalHU": 6869,
-      "pct_5_9": 6.6,
-      "pct_10_19": 5.7,
-      "pct_20p": 22.5,
+      "totalHU": 6938,
+      "pct_5_9": 7.3,
+      "pct_10_19": 6.5,
+      "pct_20p": 20.2,
       "geoid": "0833035",
-      "pct_mf": 34.8
+      "pct_mf": 34.0
     },
     {
       "level": "place",
       "name": "Grover town, Colorado",
-      "totalHU": 87,
-      "pct_5_9": 0.0,
-      "pct_10_19": 3.4,
+      "totalHU": 80,
+      "pct_5_9": 2.5,
+      "pct_10_19": 0.0,
       "pct_20p": 0.0,
       "geoid": "0833310",
-      "pct_mf": 3.4
+      "pct_mf": 2.5
     },
     {
       "level": "place",
       "name": "Guffey CDP, Colorado",
-      "totalHU": 105,
+      "totalHU": 74,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -2653,42 +2653,42 @@
     {
       "level": "place",
       "name": "Gunbarrel CDP, Colorado",
-      "totalHU": 4897,
-      "pct_5_9": 7.0,
-      "pct_10_19": 11.6,
-      "pct_20p": 16.5,
+      "totalHU": 5017,
+      "pct_5_9": 10.8,
+      "pct_10_19": 10.9,
+      "pct_20p": 14.7,
       "geoid": "0833502",
-      "pct_mf": 35.1
+      "pct_mf": 36.4
     },
     {
       "level": "place",
       "name": "Gunnison city, Colorado",
-      "totalHU": 3111,
-      "pct_5_9": 11.0,
-      "pct_10_19": 5.7,
-      "pct_20p": 10.3,
+      "totalHU": 3190,
+      "pct_5_9": 7.2,
+      "pct_10_19": 2.7,
+      "pct_20p": 9.5,
       "geoid": "0833640",
-      "pct_mf": 27.0
+      "pct_mf": 19.4
     },
     {
       "level": "place",
       "name": "Gypsum town, Colorado",
-      "totalHU": 2607,
-      "pct_5_9": 8.0,
-      "pct_10_19": 2.8,
-      "pct_20p": 5.1,
+      "totalHU": 2822,
+      "pct_5_9": 17.6,
+      "pct_10_19": 3.0,
+      "pct_20p": 11.9,
       "geoid": "0833695",
-      "pct_mf": 15.9
+      "pct_mf": 32.5
     },
     {
       "level": "place",
       "name": "Hartman town, Colorado",
-      "totalHU": 44,
+      "totalHU": 29,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
-      "pct_20p": 6.8,
+      "pct_20p": 17.2,
       "geoid": "0834520",
-      "pct_mf": 6.8
+      "pct_mf": 17.2
     },
     {
       "level": "place",
@@ -2703,7 +2703,7 @@
     {
       "level": "place",
       "name": "Hasty CDP, Colorado",
-      "totalHU": 56,
+      "totalHU": 57,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -2713,7 +2713,7 @@
     {
       "level": "place",
       "name": "Haswell town, Colorado",
-      "totalHU": 29,
+      "totalHU": 34,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -2723,27 +2723,27 @@
     {
       "level": "place",
       "name": "Haxtun town, Colorado",
-      "totalHU": 445,
-      "pct_5_9": 1.1,
-      "pct_10_19": 3.8,
-      "pct_20p": 0.9,
+      "totalHU": 472,
+      "pct_5_9": 0.0,
+      "pct_10_19": 5.3,
+      "pct_20p": 1.1,
       "geoid": "0834960",
-      "pct_mf": 5.8
+      "pct_mf": 6.4
     },
     {
       "level": "place",
       "name": "Hayden town, Colorado",
-      "totalHU": 870,
-      "pct_5_9": 3.4,
-      "pct_10_19": 2.3,
-      "pct_20p": 1.3,
+      "totalHU": 907,
+      "pct_5_9": 1.5,
+      "pct_10_19": 3.2,
+      "pct_20p": 0.2,
       "geoid": "0835070",
-      "pct_mf": 7.0
+      "pct_mf": 4.9
     },
     {
       "level": "place",
       "name": "Heeney CDP, Colorado",
-      "totalHU": 184,
+      "totalHU": 166,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -2753,7 +2753,7 @@
     {
       "level": "place",
       "name": "Hidden Lake CDP, Colorado",
-      "totalHU": 54,
+      "totalHU": 56,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -2763,17 +2763,17 @@
     {
       "level": "place",
       "name": "Highlands Ranch CDP, Colorado",
-      "totalHU": 39066,
-      "pct_5_9": 5.2,
-      "pct_10_19": 3.2,
-      "pct_20p": 6.1,
+      "totalHU": 39551,
+      "pct_5_9": 5.8,
+      "pct_10_19": 3.6,
+      "pct_20p": 6.4,
       "geoid": "0836410",
-      "pct_mf": 14.5
+      "pct_mf": 15.8
     },
     {
       "level": "place",
       "name": "Hillrose town, Colorado",
-      "totalHU": 129,
+      "totalHU": 131,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -2783,7 +2783,7 @@
     {
       "level": "place",
       "name": "Hoehne CDP, Colorado",
-      "totalHU": 48,
+      "totalHU": 28,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -2793,67 +2793,67 @@
     {
       "level": "place",
       "name": "Holly Hills CDP, Colorado",
-      "totalHU": 1006,
-      "pct_5_9": 1.2,
-      "pct_10_19": 2.8,
-      "pct_20p": 0.8,
+      "totalHU": 1013,
+      "pct_5_9": 1.5,
+      "pct_10_19": 3.4,
+      "pct_20p": 0.9,
       "geoid": "0837220",
-      "pct_mf": 4.8
+      "pct_mf": 5.8
     },
     {
       "level": "place",
       "name": "Holly town, Colorado",
-      "totalHU": 310,
+      "totalHU": 339,
       "pct_5_9": 0.0,
-      "pct_10_19": 31.9,
-      "pct_20p": 0.0,
+      "pct_10_19": 27.4,
+      "pct_20p": 2.4,
       "geoid": "0837215",
-      "pct_mf": 31.9
+      "pct_mf": 29.8
     },
     {
       "level": "place",
       "name": "Holyoke city, Colorado",
-      "totalHU": 1098,
-      "pct_5_9": 1.5,
-      "pct_10_19": 0.6,
-      "pct_20p": 0.4,
+      "totalHU": 1180,
+      "pct_5_9": 3.8,
+      "pct_10_19": 0.0,
+      "pct_20p": 0.9,
       "geoid": "0837270",
-      "pct_mf": 2.5
+      "pct_mf": 4.7
     },
     {
       "level": "place",
       "name": "Hooper town, Colorado",
-      "totalHU": 77,
+      "totalHU": 70,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
-      "pct_20p": 3.9,
+      "pct_20p": 0.0,
       "geoid": "0837380",
-      "pct_mf": 3.9
+      "pct_mf": 0.0
     },
     {
       "level": "place",
       "name": "Hot Sulphur Springs town, Colorado",
-      "totalHU": 370,
-      "pct_5_9": 2.7,
+      "totalHU": 395,
+      "pct_5_9": 0.0,
       "pct_10_19": 0.0,
-      "pct_20p": 2.2,
+      "pct_20p": 1.3,
       "geoid": "0837600",
-      "pct_mf": 4.9
+      "pct_mf": 1.3
     },
     {
       "level": "place",
       "name": "Hotchkiss town, Colorado",
-      "totalHU": 431,
+      "totalHU": 444,
       "pct_5_9": 0.0,
-      "pct_10_19": 2.6,
+      "pct_10_19": 0.0,
       "pct_20p": 0.0,
       "geoid": "0837545",
-      "pct_mf": 2.6
+      "pct_mf": 0.0
     },
     {
       "level": "place",
       "name": "Howard CDP, Colorado",
-      "totalHU": 688,
+      "totalHU": 665,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -2863,37 +2863,37 @@
     {
       "level": "place",
       "name": "Hudson town, Colorado",
-      "totalHU": 642,
-      "pct_5_9": 7.8,
-      "pct_10_19": 3.3,
-      "pct_20p": 0.8,
+      "totalHU": 678,
+      "pct_5_9": 5.6,
+      "pct_10_19": 2.8,
+      "pct_20p": 1.0,
       "geoid": "0837820",
-      "pct_mf": 11.9
+      "pct_mf": 9.4
     },
     {
       "level": "place",
       "name": "Hugo town, Colorado",
-      "totalHU": 452,
-      "pct_5_9": 1.1,
-      "pct_10_19": 1.3,
+      "totalHU": 475,
+      "pct_5_9": 0.8,
+      "pct_10_19": 1.7,
       "pct_20p": 0.0,
       "geoid": "0837875",
-      "pct_mf": 2.4
+      "pct_mf": 2.5
     },
     {
       "level": "place",
       "name": "Idaho Springs city, Colorado",
-      "totalHU": 832,
-      "pct_5_9": 6.3,
-      "pct_10_19": 9.3,
-      "pct_20p": 3.5,
+      "totalHU": 842,
+      "pct_5_9": 2.6,
+      "pct_10_19": 5.9,
+      "pct_20p": 0.0,
       "geoid": "0838370",
-      "pct_mf": 19.1
+      "pct_mf": 8.5
     },
     {
       "level": "place",
       "name": "Idalia CDP, Colorado",
-      "totalHU": 51,
+      "totalHU": 52,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -2903,7 +2903,7 @@
     {
       "level": "place",
       "name": "Idledale CDP, Colorado",
-      "totalHU": 176,
+      "totalHU": 161,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -2913,27 +2913,27 @@
     {
       "level": "place",
       "name": "Ignacio town, Colorado",
-      "totalHU": 522,
-      "pct_5_9": 1.5,
+      "totalHU": 524,
+      "pct_5_9": 3.1,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
       "geoid": "0838535",
-      "pct_mf": 1.5
+      "pct_mf": 3.1
     },
     {
       "level": "place",
       "name": "Iliff town, Colorado",
-      "totalHU": 143,
-      "pct_5_9": 0.0,
+      "totalHU": 169,
+      "pct_5_9": 3.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
       "geoid": "0838590",
-      "pct_mf": 0.0
+      "pct_mf": 3.0
     },
     {
       "level": "place",
       "name": "Indian Hills CDP, Colorado",
-      "totalHU": 603,
+      "totalHU": 481,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -2943,37 +2943,37 @@
     {
       "level": "place",
       "name": "Inverness CDP, Colorado",
-      "totalHU": 1905,
-      "pct_5_9": 2.0,
-      "pct_10_19": 5.2,
-      "pct_20p": 82.3,
+      "totalHU": 1715,
+      "pct_5_9": 0.0,
+      "pct_10_19": 5.5,
+      "pct_20p": 80.8,
       "geoid": "0838910",
-      "pct_mf": 89.5
+      "pct_mf": 86.3
     },
     {
       "level": "place",
       "name": "Jackson Lake CDP, Colorado",
       "totalHU": 222,
       "pct_5_9": 0.0,
-      "pct_10_19": 0.0,
+      "pct_10_19": 1.8,
       "pct_20p": 0.0,
       "geoid": "0839160",
-      "pct_mf": 0.0
+      "pct_mf": 1.8
     },
     {
       "level": "place",
       "name": "Jamestown town, Colorado",
-      "totalHU": 132,
-      "pct_5_9": 4.5,
+      "totalHU": 154,
+      "pct_5_9": 3.2,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
       "geoid": "0839195",
-      "pct_mf": 4.5
+      "pct_mf": 3.2
     },
     {
       "level": "place",
       "name": "Jansen CDP, Colorado",
-      "totalHU": 75,
+      "totalHU": 63,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -2993,7 +2993,7 @@
     {
       "level": "place",
       "name": "Johnson Village CDP, Colorado",
-      "totalHU": 153,
+      "totalHU": 85,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -3003,47 +3003,47 @@
     {
       "level": "place",
       "name": "Johnstown town, Colorado",
-      "totalHU": 6647,
-      "pct_5_9": 3.6,
-      "pct_10_19": 4.9,
-      "pct_20p": 5.5,
+      "totalHU": 7124,
+      "pct_5_9": 3.0,
+      "pct_10_19": 5.5,
+      "pct_20p": 6.0,
       "geoid": "0839855",
-      "pct_mf": 14.0
+      "pct_mf": 14.5
     },
     {
       "level": "place",
       "name": "Julesburg town, Colorado",
-      "totalHU": 652,
-      "pct_5_9": 4.9,
-      "pct_10_19": 1.5,
-      "pct_20p": 7.2,
+      "totalHU": 647,
+      "pct_5_9": 2.9,
+      "pct_10_19": 2.0,
+      "pct_20p": 6.3,
       "geoid": "0839965",
-      "pct_mf": 13.6
+      "pct_mf": 11.2
     },
     {
       "level": "place",
       "name": "Keenesburg town, Colorado",
-      "totalHU": 688,
+      "totalHU": 801,
       "pct_5_9": 0.0,
-      "pct_10_19": 1.0,
+      "pct_10_19": 0.2,
       "pct_20p": 0.0,
       "geoid": "0840185",
-      "pct_mf": 1.0
+      "pct_mf": 0.2
     },
     {
       "level": "place",
       "name": "Ken Caryl CDP, Colorado",
-      "totalHU": 13844,
-      "pct_5_9": 3.5,
-      "pct_10_19": 6.9,
-      "pct_20p": 5.3,
+      "totalHU": 13945,
+      "pct_5_9": 3.8,
+      "pct_10_19": 6.2,
+      "pct_20p": 5.9,
       "geoid": "0840377",
-      "pct_mf": 15.7
+      "pct_mf": 15.9
     },
     {
       "level": "place",
       "name": "Kersey town, Colorado",
-      "totalHU": 506,
+      "totalHU": 409,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -3053,17 +3053,17 @@
     {
       "level": "place",
       "name": "Keystone CDP, Colorado",
-      "totalHU": 3589,
-      "pct_5_9": 7.4,
-      "pct_10_19": 11.3,
-      "pct_20p": 52.5,
+      "totalHU": 3598,
+      "pct_5_9": 6.1,
+      "pct_10_19": 15.4,
+      "pct_20p": 50.3,
       "geoid": "0840550",
-      "pct_mf": 71.2
+      "pct_mf": 71.8
     },
     {
       "level": "place",
       "name": "Kim town, Colorado",
-      "totalHU": 53,
+      "totalHU": 59,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -3073,17 +3073,17 @@
     {
       "level": "place",
       "name": "Kiowa town, Colorado",
-      "totalHU": 264,
+      "totalHU": 271,
       "pct_5_9": 0.0,
-      "pct_10_19": 1.9,
+      "pct_10_19": 1.1,
       "pct_20p": 0.0,
       "geoid": "0840790",
-      "pct_mf": 1.9
+      "pct_mf": 1.1
     },
     {
       "level": "place",
       "name": "Kirk CDP, Colorado",
-      "totalHU": 23,
+      "totalHU": 22,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -3093,7 +3093,7 @@
     {
       "level": "place",
       "name": "Kit Carson town, Colorado",
-      "totalHU": 154,
+      "totalHU": 161,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -3103,7 +3103,7 @@
     {
       "level": "place",
       "name": "Kittredge CDP, Colorado",
-      "totalHU": 389,
+      "totalHU": 364,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -3113,27 +3113,27 @@
     {
       "level": "place",
       "name": "Kremmling town, Colorado",
-      "totalHU": 652,
-      "pct_5_9": 1.5,
-      "pct_10_19": 0.5,
-      "pct_20p": 7.7,
+      "totalHU": 742,
+      "pct_5_9": 0.9,
+      "pct_10_19": 1.8,
+      "pct_20p": 5.7,
       "geoid": "0841560",
-      "pct_mf": 9.7
+      "pct_mf": 8.4
     },
     {
       "level": "place",
       "name": "La Jara town, Colorado",
-      "totalHU": 294,
-      "pct_5_9": 3.4,
+      "totalHU": 302,
+      "pct_5_9": 3.0,
       "pct_10_19": 0.0,
-      "pct_20p": 0.3,
+      "pct_20p": 0.7,
       "geoid": "0842055",
       "pct_mf": 3.7
     },
     {
       "level": "place",
       "name": "La Junta Gardens CDP, Colorado",
-      "totalHU": 94,
+      "totalHU": 91,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -3143,17 +3143,17 @@
     {
       "level": "place",
       "name": "La Junta city, Colorado",
-      "totalHU": 3363,
-      "pct_5_9": 5.1,
-      "pct_10_19": 0.5,
-      "pct_20p": 4.4,
+      "totalHU": 3281,
+      "pct_5_9": 3.0,
+      "pct_10_19": 0.0,
+      "pct_20p": 5.6,
       "geoid": "0842110",
-      "pct_mf": 10.0
+      "pct_mf": 8.6
     },
     {
       "level": "place",
       "name": "La Salle town, Colorado",
-      "totalHU": 1102,
+      "totalHU": 1077,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -3163,27 +3163,27 @@
     {
       "level": "place",
       "name": "La Veta town, Colorado",
-      "totalHU": 604,
-      "pct_5_9": 0.0,
-      "pct_10_19": 2.3,
+      "totalHU": 617,
+      "pct_5_9": 5.0,
+      "pct_10_19": 8.1,
       "pct_20p": 0.0,
       "geoid": "0844100",
-      "pct_mf": 2.3
+      "pct_mf": 13.1
     },
     {
       "level": "place",
       "name": "Lafayette city, Colorado",
-      "totalHU": 13323,
-      "pct_5_9": 4.1,
-      "pct_10_19": 5.6,
-      "pct_20p": 6.6,
+      "totalHU": 12939,
+      "pct_5_9": 3.9,
+      "pct_10_19": 5.5,
+      "pct_20p": 7.1,
       "geoid": "0841835",
-      "pct_mf": 16.3
+      "pct_mf": 16.5
     },
     {
       "level": "place",
       "name": "Laird CDP, Colorado",
-      "totalHU": 5,
+      "totalHU": 4,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -3193,17 +3193,17 @@
     {
       "level": "place",
       "name": "Lake City town, Colorado",
-      "totalHU": 493,
-      "pct_5_9": 3.7,
+      "totalHU": 506,
+      "pct_5_9": 9.1,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
       "geoid": "0842330",
-      "pct_mf": 3.7
+      "pct_mf": 9.1
     },
     {
       "level": "place",
       "name": "Lakeside town, Colorado",
-      "totalHU": 12,
+      "totalHU": 9,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -3213,37 +3213,37 @@
     {
       "level": "place",
       "name": "Lakewood city, Colorado",
-      "totalHU": 73000,
-      "pct_5_9": 7.9,
+      "totalHU": 73547,
+      "pct_5_9": 8.2,
       "pct_10_19": 9.7,
-      "pct_20p": 16.8,
+      "pct_20p": 17.8,
       "geoid": "0843000",
-      "pct_mf": 34.4
+      "pct_mf": 35.7
     },
     {
       "level": "place",
       "name": "Lamar city, Colorado",
-      "totalHU": 3419,
-      "pct_5_9": 1.5,
-      "pct_10_19": 4.1,
-      "pct_20p": 2.7,
+      "totalHU": 3462,
+      "pct_5_9": 0.9,
+      "pct_10_19": 3.6,
+      "pct_20p": 2.9,
       "geoid": "0843110",
-      "pct_mf": 8.3
+      "pct_mf": 7.4
     },
     {
       "level": "place",
       "name": "Laporte CDP, Colorado",
-      "totalHU": 1078,
-      "pct_5_9": 6.3,
+      "totalHU": 962,
+      "pct_5_9": 5.6,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
       "geoid": "0843220",
-      "pct_mf": 6.3
+      "pct_mf": 5.6
     },
     {
       "level": "place",
       "name": "Larkspur town, Colorado",
-      "totalHU": 79,
+      "totalHU": 69,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -3253,17 +3253,17 @@
     {
       "level": "place",
       "name": "Las Animas city, Colorado",
-      "totalHU": 1258,
-      "pct_5_9": 3.3,
-      "pct_10_19": 4.0,
-      "pct_20p": 1.4,
+      "totalHU": 1259,
+      "pct_5_9": 2.9,
+      "pct_10_19": 2.1,
+      "pct_20p": 0.7,
       "geoid": "0843660",
-      "pct_mf": 8.7
+      "pct_mf": 5.7
     },
     {
       "level": "place",
       "name": "Lazear CDP, Colorado",
-      "totalHU": 50,
+      "totalHU": 81,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -3273,7 +3273,7 @@
     {
       "level": "place",
       "name": "Lazy Acres CDP, Colorado",
-      "totalHU": 478,
+      "totalHU": 361,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -3283,27 +3283,27 @@
     {
       "level": "place",
       "name": "Leadville North CDP, Colorado",
-      "totalHU": 829,
-      "pct_5_9": 5.1,
-      "pct_10_19": 11.0,
-      "pct_20p": 3.3,
+      "totalHU": 859,
+      "pct_5_9": 10.0,
+      "pct_10_19": 8.6,
+      "pct_20p": 2.2,
       "geoid": "0844375",
-      "pct_mf": 19.4
+      "pct_mf": 20.8
     },
     {
       "level": "place",
       "name": "Leadville city, Colorado",
-      "totalHU": 1523,
+      "totalHU": 1525,
       "pct_5_9": 0.0,
-      "pct_10_19": 1.8,
-      "pct_20p": 1.2,
+      "pct_10_19": 1.4,
+      "pct_20p": 0.7,
       "geoid": "0844320",
-      "pct_mf": 3.0
+      "pct_mf": 2.1
     },
     {
       "level": "place",
       "name": "Lewis CDP, Colorado",
-      "totalHU": 161,
+      "totalHU": 155,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -3323,37 +3323,37 @@
     {
       "level": "place",
       "name": "Limon town, Colorado",
-      "totalHU": 820,
-      "pct_5_9": 7.1,
-      "pct_10_19": 3.2,
-      "pct_20p": 8.8,
+      "totalHU": 778,
+      "pct_5_9": 8.5,
+      "pct_10_19": 1.2,
+      "pct_20p": 3.9,
       "geoid": "0844980",
-      "pct_mf": 19.1
+      "pct_mf": 13.6
     },
     {
       "level": "place",
       "name": "Lincoln Park CDP, Colorado",
-      "totalHU": 1920,
+      "totalHU": 1970,
       "pct_5_9": 0.0,
-      "pct_10_19": 1.7,
+      "pct_10_19": 1.8,
       "pct_20p": 0.0,
       "geoid": "0845145",
-      "pct_mf": 1.7
+      "pct_mf": 1.8
     },
     {
       "level": "place",
       "name": "Littleton city, Colorado",
-      "totalHU": 21506,
-      "pct_5_9": 5.3,
-      "pct_10_19": 10.7,
-      "pct_20p": 19.7,
+      "totalHU": 21606,
+      "pct_5_9": 4.8,
+      "pct_10_19": 10.5,
+      "pct_20p": 20.1,
       "geoid": "0845255",
-      "pct_mf": 35.7
+      "pct_mf": 35.4
     },
     {
       "level": "place",
       "name": "Lochbuie town, Colorado",
-      "totalHU": 3061,
+      "totalHU": 3038,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -3363,27 +3363,27 @@
     {
       "level": "place",
       "name": "Log Lane Village town, Colorado",
-      "totalHU": 355,
+      "totalHU": 391,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
-      "pct_20p": 1.4,
+      "pct_20p": 1.3,
       "geoid": "0845695",
-      "pct_mf": 1.4
+      "pct_mf": 1.3
     },
     {
       "level": "place",
       "name": "Loghill Village CDP, Colorado",
-      "totalHU": 459,
-      "pct_5_9": 7.0,
+      "totalHU": 458,
+      "pct_5_9": 8.3,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
       "geoid": "0845680",
-      "pct_mf": 7.0
+      "pct_mf": 8.3
     },
     {
       "level": "place",
       "name": "Loma CDP, Colorado",
-      "totalHU": 321,
+      "totalHU": 327,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -3393,32 +3393,32 @@
     {
       "level": "place",
       "name": "Lone Tree city, Colorado",
-      "totalHU": 6651,
-      "pct_5_9": 2.2,
-      "pct_10_19": 5.9,
-      "pct_20p": 34.9,
+      "totalHU": 6798,
+      "pct_5_9": 2.7,
+      "pct_10_19": 6.7,
+      "pct_20p": 35.1,
       "geoid": "0845955",
-      "pct_mf": 43.0
+      "pct_mf": 44.5
     },
     {
       "level": "place",
       "name": "Longmont city, Colorado",
-      "totalHU": 42435,
-      "pct_5_9": 6.0,
-      "pct_10_19": 7.4,
-      "pct_20p": 9.1,
+      "totalHU": 43528,
+      "pct_5_9": 6.1,
+      "pct_10_19": 7.3,
+      "pct_20p": 10.9,
       "geoid": "0845970",
-      "pct_mf": 22.5
+      "pct_mf": 24.3
     },
     {
       "level": "place",
       "name": "Louisville city, Colorado",
-      "totalHU": 8304,
-      "pct_5_9": 3.6,
+      "totalHU": 8497,
+      "pct_5_9": 2.3,
       "pct_10_19": 5.4,
-      "pct_20p": 12.5,
+      "pct_20p": 12.7,
       "geoid": "0846355",
-      "pct_mf": 21.5
+      "pct_mf": 20.4
     },
     {
       "level": "place",
@@ -3433,37 +3433,37 @@
     {
       "level": "place",
       "name": "Loveland city, Colorado",
-      "totalHU": 35330,
-      "pct_5_9": 6.7,
-      "pct_10_19": 4.2,
-      "pct_20p": 7.9,
+      "totalHU": 35143,
+      "pct_5_9": 5.5,
+      "pct_10_19": 4.6,
+      "pct_20p": 8.0,
       "geoid": "0846465",
-      "pct_mf": 18.8
+      "pct_mf": 18.1
     },
     {
       "level": "place",
       "name": "Lynn CDP, Colorado",
-      "totalHU": 3,
-      "pct_5_9": 0.0,
-      "pct_10_19": 0.0,
-      "pct_20p": 0.0,
+      "totalHU": 0,
+      "pct_5_9": null,
+      "pct_10_19": null,
+      "pct_20p": null,
       "geoid": "0847015",
-      "pct_mf": 0.0
+      "pct_mf": null
     },
     {
       "level": "place",
       "name": "Lyons town, Colorado",
-      "totalHU": 792,
-      "pct_5_9": 1.5,
-      "pct_10_19": 2.0,
+      "totalHU": 762,
+      "pct_5_9": 1.8,
+      "pct_10_19": 2.4,
       "pct_20p": 0.0,
       "geoid": "0847070",
-      "pct_mf": 3.5
+      "pct_mf": 4.2
     },
     {
       "level": "place",
       "name": "Manassa town, Colorado",
-      "totalHU": 401,
+      "totalHU": 381,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -3473,37 +3473,37 @@
     {
       "level": "place",
       "name": "Mancos town, Colorado",
-      "totalHU": 541,
-      "pct_5_9": 2.8,
-      "pct_10_19": 2.0,
-      "pct_20p": 3.0,
+      "totalHU": 558,
+      "pct_5_9": 3.9,
+      "pct_10_19": 2.7,
+      "pct_20p": 3.2,
       "geoid": "0848115",
-      "pct_mf": 7.8
+      "pct_mf": 9.8
     },
     {
       "level": "place",
       "name": "Manitou Springs city, Colorado",
-      "totalHU": 2603,
-      "pct_5_9": 4.0,
-      "pct_10_19": 9.6,
-      "pct_20p": 1.4,
+      "totalHU": 2625,
+      "pct_5_9": 5.3,
+      "pct_10_19": 8.2,
+      "pct_20p": 2.6,
       "geoid": "0848445",
-      "pct_mf": 15.0
+      "pct_mf": 16.1
     },
     {
       "level": "place",
       "name": "Manzanola town, Colorado",
-      "totalHU": 189,
-      "pct_5_9": 5.8,
+      "totalHU": 202,
+      "pct_5_9": 2.5,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
       "geoid": "0848500",
-      "pct_mf": 5.8
+      "pct_mf": 2.5
     },
     {
       "level": "place",
       "name": "Marble town, Colorado",
-      "totalHU": 143,
+      "totalHU": 193,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -3513,7 +3513,7 @@
     {
       "level": "place",
       "name": "Marvel CDP, Colorado",
-      "totalHU": 45,
+      "totalHU": 44,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -3523,7 +3523,7 @@
     {
       "level": "place",
       "name": "Matheson CDP, Colorado",
-      "totalHU": 20,
+      "totalHU": 29,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -3533,7 +3533,7 @@
     {
       "level": "place",
       "name": "Maybell CDP, Colorado",
-      "totalHU": 33,
+      "totalHU": 16,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -3543,7 +3543,7 @@
     {
       "level": "place",
       "name": "Maysville CDP, Colorado",
-      "totalHU": 223,
+      "totalHU": 292,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -3553,7 +3553,7 @@
     {
       "level": "place",
       "name": "McClave CDP, Colorado",
-      "totalHU": 44,
+      "totalHU": 59,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -3573,87 +3573,87 @@
     {
       "level": "place",
       "name": "Mead town, Colorado",
-      "totalHU": 1867,
+      "totalHU": 1994,
       "pct_5_9": 0.0,
-      "pct_10_19": 2.1,
+      "pct_10_19": 3.0,
       "pct_20p": 0.5,
       "geoid": "0849600",
-      "pct_mf": 2.6
+      "pct_mf": 3.5
     },
     {
       "level": "place",
       "name": "Meeker town, Colorado",
-      "totalHU": 1255,
-      "pct_5_9": 7.2,
-      "pct_10_19": 2.3,
-      "pct_20p": 0.0,
+      "totalHU": 1312,
+      "pct_5_9": 3.3,
+      "pct_10_19": 1.6,
+      "pct_20p": 3.4,
       "geoid": "0849875",
-      "pct_mf": 9.5
+      "pct_mf": 8.3
     },
     {
       "level": "place",
       "name": "Meridian CDP, Colorado",
-      "totalHU": 2783,
-      "pct_5_9": 16.4,
-      "pct_10_19": 31.7,
-      "pct_20p": 28.5,
+      "totalHU": 2938,
+      "pct_5_9": 15.5,
+      "pct_10_19": 29.0,
+      "pct_20p": 34.2,
       "geoid": "0850012",
-      "pct_mf": 76.6
+      "pct_mf": 78.7
     },
     {
       "level": "place",
       "name": "Meridian Village CDP, Colorado",
-      "totalHU": 1000,
+      "totalHU": 1090,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
-      "pct_20p": 0.0,
+      "pct_20p": 2.1,
       "geoid": "0850026",
-      "pct_mf": 0.0
+      "pct_mf": 2.1
     },
     {
       "level": "place",
       "name": "Merino town, Colorado",
-      "totalHU": 165,
-      "pct_5_9": 1.2,
+      "totalHU": 150,
+      "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
       "geoid": "0850040",
-      "pct_mf": 1.2
+      "pct_mf": 0.0
     },
     {
       "level": "place",
       "name": "Midland CDP, Colorado",
-      "totalHU": 146,
+      "totalHU": 136,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
-      "pct_20p": 12.3,
+      "pct_20p": 2.2,
       "geoid": "0850380",
-      "pct_mf": 12.3
+      "pct_mf": 2.2
     },
     {
       "level": "place",
       "name": "Milliken town, Colorado",
-      "totalHU": 3152,
+      "totalHU": 3310,
       "pct_5_9": 0.0,
-      "pct_10_19": 2.0,
+      "pct_10_19": 2.2,
       "pct_20p": 0.0,
       "geoid": "0850480",
-      "pct_mf": 2.0
+      "pct_mf": 2.2
     },
     {
       "level": "place",
       "name": "Minturn town, Colorado",
-      "totalHU": 503,
-      "pct_5_9": 1.6,
+      "totalHU": 516,
+      "pct_5_9": 0.0,
       "pct_10_19": 0.0,
-      "pct_20p": 2.4,
+      "pct_20p": 2.3,
       "geoid": "0850920",
-      "pct_mf": 4.0
+      "pct_mf": 2.3
     },
     {
       "level": "place",
       "name": "Moffat town, Colorado",
-      "totalHU": 41,
+      "totalHU": 34,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -3663,17 +3663,17 @@
     {
       "level": "place",
       "name": "Monte Vista city, Colorado",
-      "totalHU": 1880,
-      "pct_5_9": 11.4,
+      "totalHU": 1929,
+      "pct_5_9": 9.3,
       "pct_10_19": 0.0,
-      "pct_20p": 6.4,
+      "pct_20p": 4.8,
       "geoid": "0851635",
-      "pct_mf": 17.8
+      "pct_mf": 14.1
     },
     {
       "level": "place",
       "name": "Montezuma town, Colorado",
-      "totalHU": 44,
+      "totalHU": 55,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -3683,27 +3683,27 @@
     {
       "level": "place",
       "name": "Montrose city, Colorado",
-      "totalHU": 9611,
-      "pct_5_9": 4.0,
+      "totalHU": 9805,
+      "pct_5_9": 3.0,
       "pct_10_19": 0.7,
-      "pct_20p": 4.1,
+      "pct_20p": 5.4,
       "geoid": "0851745",
-      "pct_mf": 8.8
+      "pct_mf": 9.1
     },
     {
       "level": "place",
       "name": "Monument town, Colorado",
-      "totalHU": 4087,
-      "pct_5_9": 1.1,
-      "pct_10_19": 3.1,
-      "pct_20p": 6.2,
+      "totalHU": 4407,
+      "pct_5_9": 2.7,
+      "pct_10_19": 2.3,
+      "pct_20p": 6.5,
       "geoid": "0851800",
-      "pct_mf": 10.4
+      "pct_mf": 11.5
     },
     {
       "level": "place",
       "name": "Morgan Heights CDP, Colorado",
-      "totalHU": 87,
+      "totalHU": 81,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -3713,7 +3713,7 @@
     {
       "level": "place",
       "name": "Morrison town, Colorado",
-      "totalHU": 137,
+      "totalHU": 151,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -3723,17 +3723,17 @@
     {
       "level": "place",
       "name": "Mount Crested Butte town, Colorado",
-      "totalHU": 1597,
-      "pct_5_9": 15.3,
-      "pct_10_19": 16.8,
-      "pct_20p": 31.1,
+      "totalHU": 1603,
+      "pct_5_9": 13.8,
+      "pct_10_19": 9.7,
+      "pct_20p": 26.4,
       "geoid": "0852570",
-      "pct_mf": 63.2
+      "pct_mf": 49.9
     },
     {
       "level": "place",
       "name": "Mountain Meadows CDP, Colorado",
-      "totalHU": 105,
+      "totalHU": 101,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -3743,7 +3743,7 @@
     {
       "level": "place",
       "name": "Mountain View town, Colorado",
-      "totalHU": 228,
+      "totalHU": 260,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -3753,17 +3753,17 @@
     {
       "level": "place",
       "name": "Mountain Village town, Colorado",
-      "totalHU": 1809,
-      "pct_5_9": 5.0,
-      "pct_10_19": 10.3,
-      "pct_20p": 41.0,
+      "totalHU": 2250,
+      "pct_5_9": 3.8,
+      "pct_10_19": 10.2,
+      "pct_20p": 48.3,
       "geoid": "0852550",
-      "pct_mf": 56.3
+      "pct_mf": 62.3
     },
     {
       "level": "place",
       "name": "Mulford CDP, Colorado",
-      "totalHU": 221,
+      "totalHU": 227,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -3773,7 +3773,7 @@
     {
       "level": "place",
       "name": "Nathrop CDP, Colorado",
-      "totalHU": 203,
+      "totalHU": 227,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -3783,7 +3783,7 @@
     {
       "level": "place",
       "name": "Naturita town, Colorado",
-      "totalHU": 268,
+      "totalHU": 287,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -3793,37 +3793,37 @@
     {
       "level": "place",
       "name": "Nederland town, Colorado",
-      "totalHU": 691,
-      "pct_5_9": 2.5,
+      "totalHU": 729,
+      "pct_5_9": 2.6,
       "pct_10_19": 0.0,
-      "pct_20p": 0.0,
+      "pct_20p": 0.4,
       "geoid": "0853175",
-      "pct_mf": 2.5
+      "pct_mf": 3.0
     },
     {
       "level": "place",
       "name": "New Castle town, Colorado",
-      "totalHU": 1901,
-      "pct_5_9": 10.2,
-      "pct_10_19": 2.8,
-      "pct_20p": 2.1,
+      "totalHU": 2056,
+      "pct_5_9": 16.2,
+      "pct_10_19": 2.6,
+      "pct_20p": 1.7,
       "geoid": "0853395",
-      "pct_mf": 15.1
+      "pct_mf": 20.5
     },
     {
       "level": "place",
       "name": "Niwot CDP, Colorado",
-      "totalHU": 1577,
-      "pct_5_9": 9.1,
-      "pct_10_19": 4.5,
+      "totalHU": 1526,
+      "pct_5_9": 14.4,
+      "pct_10_19": 5.0,
       "pct_20p": 0.0,
       "geoid": "0853780",
-      "pct_mf": 13.6
+      "pct_mf": 19.4
     },
     {
       "level": "place",
       "name": "No Name CDP, Colorado",
-      "totalHU": 91,
+      "totalHU": 105,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -3843,47 +3843,47 @@
     {
       "level": "place",
       "name": "North La Junta CDP, Colorado",
-      "totalHU": 232,
-      "pct_5_9": 3.0,
+      "totalHU": 264,
+      "pct_5_9": 2.7,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
       "geoid": "0854495",
-      "pct_mf": 3.0
+      "pct_mf": 2.7
     },
     {
       "level": "place",
       "name": "North Washington CDP, Colorado",
-      "totalHU": 224,
+      "totalHU": 244,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
-      "pct_20p": 4.9,
+      "pct_20p": 0.0,
       "geoid": "0854750",
-      "pct_mf": 4.9
+      "pct_mf": 0.0
     },
     {
       "level": "place",
       "name": "Northglenn city, Colorado",
-      "totalHU": 15020,
-      "pct_5_9": 4.9,
-      "pct_10_19": 11.2,
-      "pct_20p": 11.0,
+      "totalHU": 14914,
+      "pct_5_9": 3.5,
+      "pct_10_19": 12.7,
+      "pct_20p": 10.8,
       "geoid": "0854330",
-      "pct_mf": 27.1
+      "pct_mf": 27.0
     },
     {
       "level": "place",
       "name": "Norwood town, Colorado",
-      "totalHU": 279,
-      "pct_5_9": 5.4,
+      "totalHU": 233,
+      "pct_5_9": 4.3,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
       "geoid": "0854880",
-      "pct_mf": 5.4
+      "pct_mf": 4.3
     },
     {
       "level": "place",
       "name": "Nucla town, Colorado",
-      "totalHU": 340,
+      "totalHU": 336,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -3893,7 +3893,7 @@
     {
       "level": "place",
       "name": "Nunn town, Colorado",
-      "totalHU": 217,
+      "totalHU": 183,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -3903,27 +3903,27 @@
     {
       "level": "place",
       "name": "Oak Creek town, Colorado",
-      "totalHU": 389,
+      "totalHU": 434,
       "pct_5_9": 0.0,
-      "pct_10_19": 4.4,
+      "pct_10_19": 1.4,
       "pct_20p": 0.0,
       "geoid": "0855155",
-      "pct_mf": 4.4
+      "pct_mf": 1.4
     },
     {
       "level": "place",
       "name": "Olathe town, Colorado",
-      "totalHU": 583,
-      "pct_5_9": 0.7,
+      "totalHU": 561,
+      "pct_5_9": 0.9,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
       "geoid": "0855540",
-      "pct_mf": 0.7
+      "pct_mf": 0.9
     },
     {
       "level": "place",
       "name": "Olney Springs town, Colorado",
-      "totalHU": 170,
+      "totalHU": 173,
       "pct_5_9": 0.6,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -3933,7 +3933,7 @@
     {
       "level": "place",
       "name": "Ophir town, Colorado",
-      "totalHU": 62,
+      "totalHU": 68,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -3953,7 +3953,7 @@
     {
       "level": "place",
       "name": "Orchard City town, Colorado",
-      "totalHU": 1479,
+      "totalHU": 1500,
       "pct_5_9": 0.6,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -3963,47 +3963,47 @@
     {
       "level": "place",
       "name": "Orchard Mesa CDP, Colorado",
-      "totalHU": 2803,
-      "pct_5_9": 1.4,
-      "pct_10_19": 0.5,
+      "totalHU": 2762,
+      "pct_5_9": 1.6,
+      "pct_10_19": 0.8,
       "pct_20p": 0.0,
       "geoid": "0856035",
-      "pct_mf": 1.9
+      "pct_mf": 2.4
     },
     {
       "level": "place",
       "name": "Ordway town, Colorado",
-      "totalHU": 639,
-      "pct_5_9": 0.9,
+      "totalHU": 672,
+      "pct_5_9": 2.8,
       "pct_10_19": 0.0,
-      "pct_20p": 7.0,
+      "pct_20p": 5.7,
       "geoid": "0856145",
-      "pct_mf": 7.9
+      "pct_mf": 8.5
     },
     {
       "level": "place",
       "name": "Otis town, Colorado",
-      "totalHU": 276,
-      "pct_5_9": 1.8,
+      "totalHU": 261,
+      "pct_5_9": 3.4,
       "pct_10_19": 0.0,
-      "pct_20p": 2.5,
+      "pct_20p": 0.8,
       "geoid": "0856365",
-      "pct_mf": 4.3
+      "pct_mf": 4.2
     },
     {
       "level": "place",
       "name": "Ouray city, Colorado",
-      "totalHU": 793,
-      "pct_5_9": 11.7,
-      "pct_10_19": 6.6,
+      "totalHU": 798,
+      "pct_5_9": 4.9,
+      "pct_10_19": 11.3,
       "pct_20p": 0.0,
       "geoid": "0856420",
-      "pct_mf": 18.3
+      "pct_mf": 16.2
     },
     {
       "level": "place",
       "name": "Ovid town, Colorado",
-      "totalHU": 163,
+      "totalHU": 187,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4013,7 +4013,7 @@
     {
       "level": "place",
       "name": "Padroni CDP, Colorado",
-      "totalHU": 22,
+      "totalHU": 11,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4023,27 +4023,27 @@
     {
       "level": "place",
       "name": "Pagosa Springs town, Colorado",
-      "totalHU": 1005,
-      "pct_5_9": 6.6,
-      "pct_10_19": 2.5,
-      "pct_20p": 1.3,
+      "totalHU": 1148,
+      "pct_5_9": 6.3,
+      "pct_10_19": 5.3,
+      "pct_20p": 1.2,
       "geoid": "0856860",
-      "pct_mf": 10.4
+      "pct_mf": 12.8
     },
     {
       "level": "place",
       "name": "Palisade town, Colorado",
-      "totalHU": 1318,
-      "pct_5_9": 13.2,
-      "pct_10_19": 0.6,
+      "totalHU": 1440,
+      "pct_5_9": 14.0,
+      "pct_10_19": 3.0,
       "pct_20p": 0.0,
       "geoid": "0856970",
-      "pct_mf": 13.8
+      "pct_mf": 17.0
     },
     {
       "level": "place",
       "name": "Palmer Lake town, Colorado",
-      "totalHU": 1122,
+      "totalHU": 1138,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4053,37 +4053,37 @@
     {
       "level": "place",
       "name": "Paoli town, Colorado",
-      "totalHU": 36,
+      "totalHU": 29,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
-      "pct_20p": 5.6,
+      "pct_20p": 0.0,
       "geoid": "0857245",
-      "pct_mf": 5.6
+      "pct_mf": 0.0
     },
     {
       "level": "place",
       "name": "Paonia town, Colorado",
-      "totalHU": 917,
-      "pct_5_9": 2.5,
+      "totalHU": 943,
+      "pct_5_9": 2.4,
       "pct_10_19": 0.0,
-      "pct_20p": 2.2,
+      "pct_20p": 1.7,
       "geoid": "0857300",
-      "pct_mf": 4.7
+      "pct_mf": 4.1
     },
     {
       "level": "place",
       "name": "Parachute town, Colorado",
-      "totalHU": 561,
-      "pct_5_9": 8.2,
-      "pct_10_19": 9.8,
-      "pct_20p": 8.2,
+      "totalHU": 548,
+      "pct_5_9": 9.9,
+      "pct_10_19": 12.6,
+      "pct_20p": 6.4,
       "geoid": "0857400",
-      "pct_mf": 26.2
+      "pct_mf": 28.9
     },
     {
       "level": "place",
       "name": "Paragon Estates CDP, Colorado",
-      "totalHU": 338,
+      "totalHU": 309,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4093,37 +4093,37 @@
     {
       "level": "place",
       "name": "Park Center CDP, Colorado",
-      "totalHU": 1105,
-      "pct_5_9": 2.9,
+      "totalHU": 1022,
+      "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
       "geoid": "0857465",
-      "pct_mf": 2.9
+      "pct_mf": 0.0
     },
     {
       "level": "place",
       "name": "Parker town, Colorado",
-      "totalHU": 22340,
-      "pct_5_9": 3.1,
-      "pct_10_19": 10.7,
+      "totalHU": 22397,
+      "pct_5_9": 2.9,
+      "pct_10_19": 9.9,
       "pct_20p": 10.6,
       "geoid": "0857630",
-      "pct_mf": 24.4
+      "pct_mf": 23.4
     },
     {
       "level": "place",
       "name": "Parshall CDP, Colorado",
-      "totalHU": 34,
-      "pct_5_9": 23.5,
+      "totalHU": 25,
+      "pct_5_9": 100.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
       "geoid": "0857850",
-      "pct_mf": 23.5
+      "pct_mf": 100.0
     },
     {
       "level": "place",
       "name": "Peetz town, Colorado",
-      "totalHU": 124,
+      "totalHU": 151,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4133,17 +4133,17 @@
     {
       "level": "place",
       "name": "Penrose CDP, Colorado",
-      "totalHU": 1541,
-      "pct_5_9": 1.5,
-      "pct_10_19": 0.0,
+      "totalHU": 1622,
+      "pct_5_9": 1.9,
+      "pct_10_19": 1.7,
       "pct_20p": 0.0,
       "geoid": "0858400",
-      "pct_mf": 1.5
+      "pct_mf": 3.6
     },
     {
       "level": "place",
       "name": "Peoria CDP, Colorado",
-      "totalHU": 41,
+      "totalHU": 36,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4153,7 +4153,7 @@
     {
       "level": "place",
       "name": "Perry Park CDP, Colorado",
-      "totalHU": 753,
+      "totalHU": 730,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4163,7 +4163,7 @@
     {
       "level": "place",
       "name": "Peyton CDP, Colorado",
-      "totalHU": 40,
+      "totalHU": 46,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4173,7 +4173,7 @@
     {
       "level": "place",
       "name": "Phippsburg CDP, Colorado",
-      "totalHU": 170,
+      "totalHU": 160,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4183,7 +4183,7 @@
     {
       "level": "place",
       "name": "Piedra CDP, Colorado",
-      "totalHU": 61,
+      "totalHU": 53,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4193,7 +4193,7 @@
     {
       "level": "place",
       "name": "Pierce town, Colorado",
-      "totalHU": 443,
+      "totalHU": 493,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4203,7 +4203,7 @@
     {
       "level": "place",
       "name": "Pine Brook Hill CDP, Colorado",
-      "totalHU": 319,
+      "totalHU": 362,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4213,7 +4213,7 @@
     {
       "level": "place",
       "name": "Pine Valley CDP, Colorado",
-      "totalHU": 135,
+      "totalHU": 155,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4223,17 +4223,17 @@
     {
       "level": "place",
       "name": "Pitkin town, Colorado",
-      "totalHU": 221,
+      "totalHU": 206,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
-      "pct_20p": 1.4,
+      "pct_20p": 1.5,
       "geoid": "0859830",
-      "pct_mf": 1.4
+      "pct_mf": 1.5
     },
     {
       "level": "place",
       "name": "Placerville CDP, Colorado",
-      "totalHU": 176,
+      "totalHU": 178,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4243,17 +4243,17 @@
     {
       "level": "place",
       "name": "Platteville town, Colorado",
-      "totalHU": 996,
-      "pct_5_9": 1.2,
+      "totalHU": 1067,
+      "pct_5_9": 1.1,
       "pct_10_19": 0.0,
-      "pct_20p": 1.4,
+      "pct_20p": 0.0,
       "geoid": "0860160",
-      "pct_mf": 2.6
+      "pct_mf": 1.1
     },
     {
       "level": "place",
       "name": "Poncha Springs town, Colorado",
-      "totalHU": 529,
+      "totalHU": 626,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4263,7 +4263,7 @@
     {
       "level": "place",
       "name": "Ponderosa Park CDP, Colorado",
-      "totalHU": 1265,
+      "totalHU": 1173,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4273,7 +4273,7 @@
     {
       "level": "place",
       "name": "Portland CDP, Colorado",
-      "totalHU": 81,
+      "totalHU": 96,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4283,7 +4283,7 @@
     {
       "level": "place",
       "name": "Pritchett town, Colorado",
-      "totalHU": 73,
+      "totalHU": 75,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4293,27 +4293,27 @@
     {
       "level": "place",
       "name": "Pueblo West CDP, Colorado",
-      "totalHU": 12678,
+      "totalHU": 13027,
       "pct_5_9": 0.7,
-      "pct_10_19": 0.2,
-      "pct_20p": 0.8,
+      "pct_10_19": 0.1,
+      "pct_20p": 1.0,
       "geoid": "0862220",
-      "pct_mf": 1.7
+      "pct_mf": 1.8
     },
     {
       "level": "place",
       "name": "Pueblo city, Colorado",
-      "totalHU": 49409,
-      "pct_5_9": 2.9,
-      "pct_10_19": 3.1,
-      "pct_20p": 8.1,
+      "totalHU": 49813,
+      "pct_5_9": 2.4,
+      "pct_10_19": 3.4,
+      "pct_20p": 8.2,
       "geoid": "0862000",
-      "pct_mf": 14.1
+      "pct_mf": 14.0
     },
     {
       "level": "place",
       "name": "Ramah town, Colorado",
-      "totalHU": 73,
+      "totalHU": 79,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4323,17 +4323,17 @@
     {
       "level": "place",
       "name": "Rangely town, Colorado",
-      "totalHU": 1163,
-      "pct_5_9": 2.8,
-      "pct_10_19": 0.3,
-      "pct_20p": 5.7,
+      "totalHU": 1137,
+      "pct_5_9": 3.9,
+      "pct_10_19": 0.0,
+      "pct_20p": 3.6,
       "geoid": "0862880",
-      "pct_mf": 8.8
+      "pct_mf": 7.5
     },
     {
       "level": "place",
       "name": "Raymer (New Raymer) town, Colorado",
-      "totalHU": 45,
+      "totalHU": 39,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4343,7 +4343,7 @@
     {
       "level": "place",
       "name": "Red Cliff town, Colorado",
-      "totalHU": 149,
+      "totalHU": 165,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4353,7 +4353,7 @@
     {
       "level": "place",
       "name": "Red Feather Lakes CDP, Colorado",
-      "totalHU": 943,
+      "totalHU": 942,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4363,17 +4363,17 @@
     {
       "level": "place",
       "name": "Redlands CDP, Colorado",
-      "totalHU": 3758,
+      "totalHU": 3784,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
-      "pct_20p": 0.9,
+      "pct_20p": 0.4,
       "geoid": "0863375",
-      "pct_mf": 0.9
+      "pct_mf": 0.4
     },
     {
       "level": "place",
       "name": "Redstone CDP, Colorado",
-      "totalHU": 50,
+      "totalHU": 43,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4383,7 +4383,7 @@
     {
       "level": "place",
       "name": "Redvale CDP, Colorado",
-      "totalHU": 149,
+      "totalHU": 148,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4393,7 +4393,7 @@
     {
       "level": "place",
       "name": "Rico town, Colorado",
-      "totalHU": 283,
+      "totalHU": 259,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4403,27 +4403,27 @@
     {
       "level": "place",
       "name": "Ridgway town, Colorado",
-      "totalHU": 702,
-      "pct_5_9": 18.2,
+      "totalHU": 663,
+      "pct_5_9": 13.1,
       "pct_10_19": 0.0,
-      "pct_20p": 1.0,
+      "pct_20p": 0.0,
       "geoid": "0864200",
-      "pct_mf": 19.2
+      "pct_mf": 13.1
     },
     {
       "level": "place",
       "name": "Rifle city, Colorado",
-      "totalHU": 3892,
-      "pct_5_9": 5.2,
-      "pct_10_19": 5.1,
-      "pct_20p": 1.1,
+      "totalHU": 3968,
+      "pct_5_9": 3.8,
+      "pct_10_19": 7.9,
+      "pct_20p": 2.8,
       "geoid": "0864255",
-      "pct_mf": 11.4
+      "pct_mf": 14.5
     },
     {
       "level": "place",
       "name": "Rock Creek Park CDP, Colorado",
-      "totalHU": 45,
+      "totalHU": 36,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4433,7 +4433,7 @@
     {
       "level": "place",
       "name": "Rockvale town, Colorado",
-      "totalHU": 311,
+      "totalHU": 308,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4443,17 +4443,17 @@
     {
       "level": "place",
       "name": "Rocky Ford city, Colorado",
-      "totalHU": 1679,
-      "pct_5_9": 4.3,
-      "pct_10_19": 2.6,
-      "pct_20p": 10.9,
+      "totalHU": 1781,
+      "pct_5_9": 2.9,
+      "pct_10_19": 1.5,
+      "pct_20p": 11.1,
       "geoid": "0865190",
-      "pct_mf": 17.8
+      "pct_mf": 15.5
     },
     {
       "level": "place",
       "name": "Rollinsville CDP, Colorado",
-      "totalHU": 136,
+      "totalHU": 119,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4463,7 +4463,7 @@
     {
       "level": "place",
       "name": "Romeo town, Colorado",
-      "totalHU": 206,
+      "totalHU": 202,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4473,27 +4473,27 @@
     {
       "level": "place",
       "name": "Roxborough Park CDP, Colorado",
-      "totalHU": 3618,
+      "totalHU": 3405,
       "pct_5_9": 0.0,
-      "pct_10_19": 0.0,
+      "pct_10_19": 0.3,
       "pct_20p": 0.2,
       "geoid": "0866197",
-      "pct_mf": 0.2
+      "pct_mf": 0.5
     },
     {
       "level": "place",
       "name": "Rye town, Colorado",
-      "totalHU": 125,
-      "pct_5_9": 9.6,
-      "pct_10_19": 0.0,
+      "totalHU": 107,
+      "pct_5_9": 12.1,
+      "pct_10_19": 7.5,
       "pct_20p": 0.0,
       "geoid": "0866895",
-      "pct_mf": 9.6
+      "pct_mf": 19.6
     },
     {
       "level": "place",
       "name": "Saddle Ridge CDP, Colorado",
-      "totalHU": 19,
+      "totalHU": 7,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4503,27 +4503,27 @@
     {
       "level": "place",
       "name": "Saguache town, Colorado",
-      "totalHU": 368,
-      "pct_5_9": 1.4,
-      "pct_10_19": 10.1,
+      "totalHU": 355,
+      "pct_5_9": 1.7,
+      "pct_10_19": 14.4,
       "pct_20p": 0.0,
       "geoid": "0867005",
-      "pct_mf": 11.5
+      "pct_mf": 16.1
     },
     {
       "level": "place",
       "name": "Salida city, Colorado",
-      "totalHU": 3191,
-      "pct_5_9": 2.6,
-      "pct_10_19": 2.9,
-      "pct_20p": 0.3,
+      "totalHU": 3131,
+      "pct_5_9": 3.0,
+      "pct_10_19": 4.2,
+      "pct_20p": 0.4,
       "geoid": "0867280",
-      "pct_mf": 5.8
+      "pct_mf": 7.6
     },
     {
       "level": "place",
       "name": "Salt Creek CDP, Colorado",
-      "totalHU": 373,
+      "totalHU": 360,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4533,7 +4533,7 @@
     {
       "level": "place",
       "name": "San Acacio CDP, Colorado",
-      "totalHU": 41,
+      "totalHU": 67,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4543,22 +4543,22 @@
     {
       "level": "place",
       "name": "San Luis town, Colorado",
-      "totalHU": 350,
-      "pct_5_9": 13.1,
-      "pct_10_19": 0.0,
+      "totalHU": 355,
+      "pct_5_9": 6.5,
+      "pct_10_19": 0.6,
       "pct_20p": 0.6,
       "geoid": "0868105",
-      "pct_mf": 13.7
+      "pct_mf": 7.7
     },
     {
       "level": "place",
       "name": "Sanford town, Colorado",
-      "totalHU": 492,
+      "totalHU": 518,
       "pct_5_9": 0.0,
-      "pct_10_19": 3.0,
-      "pct_20p": 4.3,
+      "pct_10_19": 1.7,
+      "pct_20p": 4.1,
       "geoid": "0867830",
-      "pct_mf": 7.3
+      "pct_mf": 5.8
     },
     {
       "level": "place",
@@ -4573,17 +4573,17 @@
     {
       "level": "place",
       "name": "Security-Widefield CDP, Colorado",
-      "totalHU": 13770,
-      "pct_5_9": 0.9,
-      "pct_10_19": 0.7,
-      "pct_20p": 1.3,
+      "totalHU": 13875,
+      "pct_5_9": 0.6,
+      "pct_10_19": 0.6,
+      "pct_20p": 0.8,
       "geoid": "0868847",
-      "pct_mf": 2.9
+      "pct_mf": 2.0
     },
     {
       "level": "place",
       "name": "Sedalia CDP, Colorado",
-      "totalHU": 34,
+      "totalHU": 27,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4593,7 +4593,7 @@
     {
       "level": "place",
       "name": "Sedgwick town, Colorado",
-      "totalHU": 86,
+      "totalHU": 110,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4603,7 +4603,7 @@
     {
       "level": "place",
       "name": "Segundo CDP, Colorado",
-      "totalHU": 82,
+      "totalHU": 74,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4613,7 +4613,7 @@
     {
       "level": "place",
       "name": "Seibert town, Colorado",
-      "totalHU": 86,
+      "totalHU": 85,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4623,7 +4623,7 @@
     {
       "level": "place",
       "name": "Seven Hills CDP, Colorado",
-      "totalHU": 44,
+      "totalHU": 108,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4633,7 +4633,7 @@
     {
       "level": "place",
       "name": "Severance town, Colorado",
-      "totalHU": 3190,
+      "totalHU": 3426,
       "pct_5_9": 1.2,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4643,117 +4643,117 @@
     {
       "level": "place",
       "name": "Shaw Heights CDP, Colorado",
-      "totalHU": 1697,
+      "totalHU": 1783,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
-      "pct_20p": 0.4,
+      "pct_20p": 0.0,
       "geoid": "0869480",
-      "pct_mf": 0.4
+      "pct_mf": 0.0
     },
     {
       "level": "place",
       "name": "Sheridan Lake town, Colorado",
-      "totalHU": 27,
+      "totalHU": 34,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
-      "pct_20p": 7.4,
+      "pct_20p": 5.9,
       "geoid": "0869700",
-      "pct_mf": 7.4
+      "pct_mf": 5.9
     },
     {
       "level": "place",
       "name": "Sheridan city, Colorado",
-      "totalHU": 2542,
-      "pct_5_9": 4.6,
-      "pct_10_19": 6.5,
-      "pct_20p": 14.8,
+      "totalHU": 2486,
+      "pct_5_9": 4.3,
+      "pct_10_19": 7.5,
+      "pct_20p": 12.0,
       "geoid": "0869645",
-      "pct_mf": 25.9
+      "pct_mf": 23.8
     },
     {
       "level": "place",
       "name": "Sherrelwood CDP, Colorado",
-      "totalHU": 6568,
-      "pct_5_9": 3.1,
-      "pct_10_19": 7.8,
-      "pct_20p": 10.3,
+      "totalHU": 6742,
+      "pct_5_9": 3.4,
+      "pct_10_19": 8.8,
+      "pct_20p": 9.9,
       "geoid": "0869810",
-      "pct_mf": 21.2
+      "pct_mf": 22.1
     },
     {
       "level": "place",
       "name": "Sierra Ridge CDP, Colorado",
-      "totalHU": 1180,
+      "totalHU": 1221,
       "pct_5_9": 0.0,
-      "pct_10_19": 5.3,
-      "pct_20p": 16.9,
+      "pct_10_19": 5.9,
+      "pct_20p": 17.9,
       "geoid": "0870112",
-      "pct_mf": 22.2
+      "pct_mf": 23.8
     },
     {
       "level": "place",
       "name": "Silt town, Colorado",
-      "totalHU": 1273,
-      "pct_5_9": 1.3,
-      "pct_10_19": 1.9,
-      "pct_20p": 0.5,
+      "totalHU": 1314,
+      "pct_5_9": 1.1,
+      "pct_10_19": 1.1,
+      "pct_20p": 0.8,
       "geoid": "0870195",
-      "pct_mf": 3.7
+      "pct_mf": 3.0
     },
     {
       "level": "place",
       "name": "Silver Cliff town, Colorado",
-      "totalHU": 384,
-      "pct_5_9": 4.9,
-      "pct_10_19": 8.9,
+      "totalHU": 434,
+      "pct_5_9": 7.8,
+      "pct_10_19": 7.8,
       "pct_20p": 1.8,
       "geoid": "0870250",
-      "pct_mf": 15.6
+      "pct_mf": 17.4
     },
     {
       "level": "place",
       "name": "Silver Plume town, Colorado",
-      "totalHU": 162,
-      "pct_5_9": 3.7,
-      "pct_10_19": 2.5,
+      "totalHU": 131,
+      "pct_5_9": 6.1,
+      "pct_10_19": 0.0,
       "pct_20p": 0.0,
       "geoid": "0870360",
-      "pct_mf": 6.2
+      "pct_mf": 6.1
     },
     {
       "level": "place",
       "name": "Silverthorne town, Colorado",
-      "totalHU": 2943,
-      "pct_5_9": 4.4,
-      "pct_10_19": 11.7,
+      "totalHU": 2945,
+      "pct_5_9": 2.4,
+      "pct_10_19": 7.2,
       "pct_20p": 0.0,
       "geoid": "0870525",
-      "pct_mf": 16.1
+      "pct_mf": 9.6
     },
     {
       "level": "place",
       "name": "Silverton town, Colorado",
-      "totalHU": 498,
-      "pct_5_9": 1.0,
-      "pct_10_19": 3.0,
+      "totalHU": 545,
+      "pct_5_9": 0.0,
+      "pct_10_19": 0.0,
       "pct_20p": 0.0,
       "geoid": "0870580",
-      "pct_mf": 4.0
+      "pct_mf": 0.0
     },
     {
       "level": "place",
       "name": "Simla town, Colorado",
-      "totalHU": 273,
-      "pct_5_9": 2.9,
-      "pct_10_19": 0.0,
+      "totalHU": 208,
+      "pct_5_9": 4.3,
+      "pct_10_19": 1.4,
       "pct_20p": 0.0,
       "geoid": "0870635",
-      "pct_mf": 2.9
+      "pct_mf": 5.7
     },
     {
       "level": "place",
       "name": "Smeltertown CDP, Colorado",
-      "totalHU": 43,
+      "totalHU": 112,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4763,17 +4763,17 @@
     {
       "level": "place",
       "name": "Snowmass Village town, Colorado",
-      "totalHU": 3046,
+      "totalHU": 2978,
       "pct_5_9": 22.1,
-      "pct_10_19": 15.4,
-      "pct_20p": 3.0,
+      "pct_10_19": 16.4,
+      "pct_20p": 4.9,
       "geoid": "0871755",
-      "pct_mf": 40.5
+      "pct_mf": 43.4
     },
     {
       "level": "place",
       "name": "Snyder CDP, Colorado",
-      "totalHU": 43,
+      "totalHU": 40,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4783,27 +4783,27 @@
     {
       "level": "place",
       "name": "Somerset CDP, Colorado",
-      "totalHU": 0,
-      "pct_5_9": null,
-      "pct_10_19": null,
-      "pct_20p": null,
+      "totalHU": 37,
+      "pct_5_9": 0.0,
+      "pct_10_19": 0.0,
+      "pct_20p": 0.0,
       "geoid": "0871845",
-      "pct_mf": null
+      "pct_mf": 0.0
     },
     {
       "level": "place",
       "name": "South Fork town, Colorado",
-      "totalHU": 701,
-      "pct_5_9": 1.7,
+      "totalHU": 780,
+      "pct_5_9": 3.1,
       "pct_10_19": 0.0,
-      "pct_20p": 0.6,
+      "pct_20p": 0.8,
       "geoid": "0872395",
-      "pct_mf": 2.3
+      "pct_mf": 3.9
     },
     {
       "level": "place",
       "name": "Southern Ute CDP, Colorado",
-      "totalHU": 59,
+      "totalHU": 55,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4813,17 +4813,17 @@
     {
       "level": "place",
       "name": "Springfield town, Colorado",
-      "totalHU": 741,
-      "pct_5_9": 2.2,
+      "totalHU": 711,
+      "pct_5_9": 0.0,
       "pct_10_19": 0.4,
-      "pct_20p": 0.0,
+      "pct_20p": 2.8,
       "geoid": "0873330",
-      "pct_mf": 2.6
+      "pct_mf": 3.2
     },
     {
       "level": "place",
       "name": "St. Ann Highlands CDP, Colorado",
-      "totalHU": 189,
+      "totalHU": 179,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4833,17 +4833,17 @@
     {
       "level": "place",
       "name": "St. Mary's CDP, Colorado",
-      "totalHU": 231,
+      "totalHU": 219,
       "pct_5_9": 0.0,
-      "pct_10_19": 6.5,
+      "pct_10_19": 4.1,
       "pct_20p": 0.0,
       "geoid": "0867142",
-      "pct_mf": 6.5
+      "pct_mf": 4.1
     },
     {
       "level": "place",
       "name": "Starkville town, Colorado",
-      "totalHU": 71,
+      "totalHU": 77,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4853,17 +4853,17 @@
     {
       "level": "place",
       "name": "Steamboat Springs city, Colorado",
-      "totalHU": 10663,
-      "pct_5_9": 5.8,
-      "pct_10_19": 8.6,
-      "pct_20p": 24.8,
+      "totalHU": 10942,
+      "pct_5_9": 7.2,
+      "pct_10_19": 8.0,
+      "pct_20p": 21.5,
       "geoid": "0873825",
-      "pct_mf": 39.2
+      "pct_mf": 36.7
     },
     {
       "level": "place",
       "name": "Stepping Stone CDP, Colorado",
-      "totalHU": 941,
+      "totalHU": 1005,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4873,7 +4873,7 @@
     {
       "level": "place",
       "name": "Sterling Ranch CDP, Colorado",
-      "totalHU": 923,
+      "totalHU": 1573,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4883,27 +4883,27 @@
     {
       "level": "place",
       "name": "Sterling city, Colorado",
-      "totalHU": 5298,
-      "pct_5_9": 1.6,
-      "pct_10_19": 1.8,
+      "totalHU": 5290,
+      "pct_5_9": 3.9,
+      "pct_10_19": 2.8,
       "pct_20p": 7.6,
       "geoid": "0873935",
-      "pct_mf": 11.0
+      "pct_mf": 14.3
     },
     {
       "level": "place",
       "name": "Stonegate CDP, Colorado",
-      "totalHU": 3276,
-      "pct_5_9": 7.5,
-      "pct_10_19": 1.4,
+      "totalHU": 3303,
+      "pct_5_9": 8.3,
+      "pct_10_19": 1.1,
       "pct_20p": 2.3,
       "geoid": "0874080",
-      "pct_mf": 11.2
+      "pct_mf": 11.7
     },
     {
       "level": "place",
       "name": "Stonewall Gap CDP, Colorado",
-      "totalHU": 120,
+      "totalHU": 122,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4913,37 +4913,37 @@
     {
       "level": "place",
       "name": "Strasburg CDP, Colorado",
-      "totalHU": 1152,
+      "totalHU": 1114,
       "pct_5_9": 0.0,
-      "pct_10_19": 3.1,
+      "pct_10_19": 4.0,
       "pct_20p": 0.0,
       "geoid": "0874375",
-      "pct_mf": 3.1
+      "pct_mf": 4.0
     },
     {
       "level": "place",
       "name": "Stratmoor CDP, Colorado",
-      "totalHU": 2517,
-      "pct_5_9": 0.6,
-      "pct_10_19": 1.0,
-      "pct_20p": 6.6,
+      "totalHU": 2322,
+      "pct_5_9": 0.0,
+      "pct_10_19": 1.1,
+      "pct_20p": 6.8,
       "geoid": "0874430",
-      "pct_mf": 8.2
+      "pct_mf": 7.9
     },
     {
       "level": "place",
       "name": "Stratton town, Colorado",
-      "totalHU": 309,
+      "totalHU": 324,
       "pct_5_9": 0.0,
-      "pct_10_19": 0.6,
-      "pct_20p": 2.6,
+      "pct_10_19": 0.0,
+      "pct_20p": 4.3,
       "geoid": "0874485",
-      "pct_mf": 3.2
+      "pct_mf": 4.3
     },
     {
       "level": "place",
       "name": "Sugar City town, Colorado",
-      "totalHU": 176,
+      "totalHU": 156,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4953,7 +4953,7 @@
     {
       "level": "place",
       "name": "Sugarloaf CDP, Colorado",
-      "totalHU": 215,
+      "totalHU": 236,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4963,7 +4963,7 @@
     {
       "level": "place",
       "name": "Sunshine CDP, Colorado",
-      "totalHU": 75,
+      "totalHU": 114,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -4973,27 +4973,27 @@
     {
       "level": "place",
       "name": "Superior town, Colorado",
-      "totalHU": 4907,
-      "pct_5_9": 14.6,
-      "pct_10_19": 5.2,
-      "pct_20p": 2.9,
+      "totalHU": 5267,
+      "pct_5_9": 13.4,
+      "pct_10_19": 5.6,
+      "pct_20p": 3.0,
       "geoid": "0875640",
-      "pct_mf": 22.7
+      "pct_mf": 22.0
     },
     {
       "level": "place",
       "name": "Swink town, Colorado",
-      "totalHU": 299,
+      "totalHU": 261,
       "pct_5_9": 0.0,
-      "pct_10_19": 7.0,
+      "pct_10_19": 8.4,
       "pct_20p": 0.0,
       "geoid": "0875970",
-      "pct_mf": 7.0
+      "pct_mf": 8.4
     },
     {
       "level": "place",
       "name": "Tabernash CDP, Colorado",
-      "totalHU": 393,
+      "totalHU": 429,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -5003,7 +5003,7 @@
     {
       "level": "place",
       "name": "Tall Timber CDP, Colorado",
-      "totalHU": 133,
+      "totalHU": 124,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -5013,17 +5013,17 @@
     {
       "level": "place",
       "name": "Telluride town, Colorado",
-      "totalHU": 2294,
-      "pct_5_9": 4.5,
-      "pct_10_19": 23.7,
-      "pct_20p": 13.8,
+      "totalHU": 1886,
+      "pct_5_9": 2.1,
+      "pct_10_19": 22.7,
+      "pct_20p": 18.7,
       "geoid": "0876795",
-      "pct_mf": 42.0
+      "pct_mf": 43.5
     },
     {
       "level": "place",
       "name": "The Pinery CDP, Colorado",
-      "totalHU": 3995,
+      "totalHU": 4017,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -5033,37 +5033,37 @@
     {
       "level": "place",
       "name": "Thornton city, Colorado",
-      "totalHU": 51088,
-      "pct_5_9": 5.6,
-      "pct_10_19": 6.6,
-      "pct_20p": 6.4,
+      "totalHU": 52250,
+      "pct_5_9": 5.7,
+      "pct_10_19": 6.3,
+      "pct_20p": 7.8,
       "geoid": "0877290",
-      "pct_mf": 18.6
+      "pct_mf": 19.8
     },
     {
       "level": "place",
       "name": "Timnath town, Colorado",
-      "totalHU": 2855,
-      "pct_5_9": 2.9,
-      "pct_10_19": 2.3,
-      "pct_20p": 3.6,
+      "totalHU": 3308,
+      "pct_5_9": 2.3,
+      "pct_10_19": 1.5,
+      "pct_20p": 2.7,
       "geoid": "0877510",
-      "pct_mf": 8.8
+      "pct_mf": 6.5
     },
     {
       "level": "place",
       "name": "Todd Creek CDP, Colorado",
-      "totalHU": 1732,
+      "totalHU": 1808,
       "pct_5_9": 0.0,
-      "pct_10_19": 0.0,
+      "pct_10_19": 1.2,
       "pct_20p": 0.0,
       "geoid": "0877757",
-      "pct_mf": 0.0
+      "pct_mf": 1.2
     },
     {
       "level": "place",
       "name": "Towaoc CDP, Colorado",
-      "totalHU": 286,
+      "totalHU": 362,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -5073,7 +5073,7 @@
     {
       "level": "place",
       "name": "Towner CDP, Colorado",
-      "totalHU": 10,
+      "totalHU": 17,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -5083,7 +5083,7 @@
     {
       "level": "place",
       "name": "Trail Side CDP, Colorado",
-      "totalHU": 39,
+      "totalHU": 13,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -5093,27 +5093,27 @@
     {
       "level": "place",
       "name": "Trinidad city, Colorado",
-      "totalHU": 4313,
-      "pct_5_9": 4.5,
-      "pct_10_19": 2.3,
-      "pct_20p": 1.7,
+      "totalHU": 4276,
+      "pct_5_9": 3.5,
+      "pct_10_19": 2.2,
+      "pct_20p": 2.1,
       "geoid": "0878610",
-      "pct_mf": 8.5
+      "pct_mf": 7.8
     },
     {
       "level": "place",
       "name": "Twin Lakes CDP (Adams County), Colorado",
-      "totalHU": 3282,
-      "pct_5_9": 1.3,
-      "pct_10_19": 4.4,
-      "pct_20p": 8.6,
+      "totalHU": 3455,
+      "pct_5_9": 2.1,
+      "pct_10_19": 3.5,
+      "pct_20p": 6.8,
       "geoid": "0879100",
-      "pct_mf": 14.3
+      "pct_mf": 12.4
     },
     {
       "level": "place",
       "name": "Twin Lakes CDP (Lake County), Colorado",
-      "totalHU": 335,
+      "totalHU": 341,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -5123,7 +5123,7 @@
     {
       "level": "place",
       "name": "Two Buttes town, Colorado",
-      "totalHU": 13,
+      "totalHU": 14,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -5133,7 +5133,7 @@
     {
       "level": "place",
       "name": "Upper Bear Creek CDP, Colorado",
-      "totalHU": 534,
+      "totalHU": 558,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -5143,7 +5143,7 @@
     {
       "level": "place",
       "name": "Upper Witter Gulch CDP, Colorado",
-      "totalHU": 288,
+      "totalHU": 376,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -5153,17 +5153,17 @@
     {
       "level": "place",
       "name": "Vail town, Colorado",
-      "totalHU": 7099,
-      "pct_5_9": 10.6,
-      "pct_10_19": 10.8,
-      "pct_20p": 34.2,
+      "totalHU": 6787,
+      "pct_5_9": 9.3,
+      "pct_10_19": 9.4,
+      "pct_20p": 35.9,
       "geoid": "0880040",
-      "pct_mf": 55.6
+      "pct_mf": 54.6
     },
     {
       "level": "place",
       "name": "Valdez CDP, Colorado",
-      "totalHU": 4,
+      "totalHU": 13,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -5173,7 +5173,7 @@
     {
       "level": "place",
       "name": "Valmont CDP, Colorado",
-      "totalHU": 43,
+      "totalHU": 20,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -5193,17 +5193,17 @@
     {
       "level": "place",
       "name": "Victor city, Colorado",
-      "totalHU": 274,
-      "pct_5_9": 5.5,
+      "totalHU": 271,
+      "pct_5_9": 5.2,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
       "geoid": "0880865",
-      "pct_mf": 5.5
+      "pct_mf": 5.2
     },
     {
       "level": "place",
       "name": "Vilas town, Colorado",
-      "totalHU": 102,
+      "totalHU": 80,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -5213,7 +5213,7 @@
     {
       "level": "place",
       "name": "Vineland CDP, Colorado",
-      "totalHU": 145,
+      "totalHU": 187,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -5223,7 +5223,7 @@
     {
       "level": "place",
       "name": "Vona town, Colorado",
-      "totalHU": 64,
+      "totalHU": 71,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -5233,7 +5233,7 @@
     {
       "level": "place",
       "name": "Walden town, Colorado",
-      "totalHU": 353,
+      "totalHU": 339,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -5243,27 +5243,27 @@
     {
       "level": "place",
       "name": "Walsenburg city, Colorado",
-      "totalHU": 1455,
-      "pct_5_9": 4.3,
-      "pct_10_19": 1.7,
+      "totalHU": 1442,
+      "pct_5_9": 6.7,
+      "pct_10_19": 1.5,
       "pct_20p": 0.0,
       "geoid": "0882350",
-      "pct_mf": 6.0
+      "pct_mf": 8.2
     },
     {
       "level": "place",
       "name": "Walsh town, Colorado",
-      "totalHU": 317,
-      "pct_5_9": 1.9,
-      "pct_10_19": 16.4,
-      "pct_20p": 8.8,
+      "totalHU": 368,
+      "pct_5_9": 1.4,
+      "pct_10_19": 16.3,
+      "pct_20p": 10.1,
       "geoid": "0882460",
-      "pct_mf": 27.1
+      "pct_mf": 27.8
     },
     {
       "level": "place",
       "name": "Ward town, Colorado",
-      "totalHU": 68,
+      "totalHU": 76,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -5273,7 +5273,7 @@
     {
       "level": "place",
       "name": "Watkins CDP, Colorado",
-      "totalHU": 383,
+      "totalHU": 311,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -5283,17 +5283,17 @@
     {
       "level": "place",
       "name": "Welby CDP, Colorado",
-      "totalHU": 5932,
-      "pct_5_9": 3.7,
-      "pct_10_19": 5.3,
-      "pct_20p": 7.1,
+      "totalHU": 5985,
+      "pct_5_9": 3.5,
+      "pct_10_19": 6.8,
+      "pct_20p": 5.7,
       "geoid": "0883120",
-      "pct_mf": 16.1
+      "pct_mf": 16.0
     },
     {
       "level": "place",
       "name": "Weldona CDP, Colorado",
-      "totalHU": 61,
+      "totalHU": 79,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -5303,37 +5303,37 @@
     {
       "level": "place",
       "name": "Wellington town, Colorado",
-      "totalHU": 4059,
-      "pct_5_9": 1.4,
-      "pct_10_19": 0.7,
-      "pct_20p": 0.2,
+      "totalHU": 4210,
+      "pct_5_9": 2.3,
+      "pct_10_19": 0.6,
+      "pct_20p": 0.3,
       "geoid": "0883230",
-      "pct_mf": 2.3
+      "pct_mf": 3.2
     },
     {
       "level": "place",
       "name": "West Pleasant View CDP, Colorado",
-      "totalHU": 1817,
-      "pct_5_9": 5.0,
-      "pct_10_19": 3.2,
-      "pct_20p": 1.2,
+      "totalHU": 1832,
+      "pct_5_9": 5.3,
+      "pct_10_19": 0.0,
+      "pct_20p": 2.7,
       "geoid": "0884042",
-      "pct_mf": 9.4
+      "pct_mf": 8.0
     },
     {
       "level": "place",
       "name": "Westcliffe town, Colorado",
-      "totalHU": 378,
-      "pct_5_9": 1.1,
-      "pct_10_19": 4.2,
-      "pct_20p": 0.0,
+      "totalHU": 386,
+      "pct_5_9": 4.4,
+      "pct_10_19": 4.4,
+      "pct_20p": 2.1,
       "geoid": "0883450",
-      "pct_mf": 5.3
+      "pct_mf": 10.9
     },
     {
       "level": "place",
       "name": "Westcreek CDP, Colorado",
-      "totalHU": 137,
+      "totalHU": 134,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -5343,17 +5343,17 @@
     {
       "level": "place",
       "name": "Westminster city, Colorado",
-      "totalHU": 50166,
-      "pct_5_9": 6.4,
-      "pct_10_19": 8.7,
-      "pct_20p": 14.2,
+      "totalHU": 50471,
+      "pct_5_9": 6.8,
+      "pct_10_19": 8.3,
+      "pct_20p": 15.3,
       "geoid": "0883835",
-      "pct_mf": 29.3
+      "pct_mf": 30.4
     },
     {
       "level": "place",
       "name": "Weston CDP, Colorado",
-      "totalHU": 32,
+      "totalHU": 24,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -5363,17 +5363,17 @@
     {
       "level": "place",
       "name": "Wheat Ridge city, Colorado",
-      "totalHU": 15805,
-      "pct_5_9": 6.4,
-      "pct_10_19": 9.3,
-      "pct_20p": 12.0,
+      "totalHU": 15695,
+      "pct_5_9": 5.9,
+      "pct_10_19": 8.4,
+      "pct_20p": 11.8,
       "geoid": "0884440",
-      "pct_mf": 27.7
+      "pct_mf": 26.1
     },
     {
       "level": "place",
       "name": "Wiggins town, Colorado",
-      "totalHU": 439,
+      "totalHU": 588,
       "pct_5_9": 0.0,
       "pct_10_19": 0.9,
       "pct_20p": 0.0,
@@ -5383,7 +5383,7 @@
     {
       "level": "place",
       "name": "Wiley town, Colorado",
-      "totalHU": 178,
+      "totalHU": 183,
       "pct_5_9": 2.2,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -5393,7 +5393,7 @@
     {
       "level": "place",
       "name": "Williamsburg town, Colorado",
-      "totalHU": 325,
+      "totalHU": 324,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.6,
@@ -5403,22 +5403,22 @@
     {
       "level": "place",
       "name": "Windsor town, Colorado",
-      "totalHU": 14432,
+      "totalHU": 15463,
       "pct_5_9": 5.2,
-      "pct_10_19": 1.3,
-      "pct_20p": 4.0,
+      "pct_10_19": 2.9,
+      "pct_20p": 4.9,
       "geoid": "0885485",
-      "pct_mf": 10.5
+      "pct_mf": 13.0
     },
     {
       "level": "place",
       "name": "Winter Park town, Colorado",
-      "totalHU": 2850,
-      "pct_5_9": 9.7,
-      "pct_10_19": 21.4,
-      "pct_20p": 30.5,
+      "totalHU": 2854,
+      "pct_5_9": 12.2,
+      "pct_10_19": 19.7,
+      "pct_20p": 30.6,
       "geoid": "0885705",
-      "pct_mf": 61.6
+      "pct_mf": 62.5
     },
     {
       "level": "place",
@@ -5433,27 +5433,27 @@
     {
       "level": "place",
       "name": "Woodland Park city, Colorado",
-      "totalHU": 3493,
-      "pct_5_9": 2.2,
-      "pct_10_19": 4.7,
-      "pct_20p": 3.9,
+      "totalHU": 3647,
+      "pct_5_9": 2.0,
+      "pct_10_19": 4.6,
+      "pct_20p": 4.6,
       "geoid": "0886090",
-      "pct_mf": 10.8
+      "pct_mf": 11.2
     },
     {
       "level": "place",
       "name": "Woodmoor CDP, Colorado",
-      "totalHU": 3322,
+      "totalHU": 3412,
       "pct_5_9": 0.0,
-      "pct_10_19": 0.5,
+      "pct_10_19": 0.6,
       "pct_20p": 0.0,
       "geoid": "0886117",
-      "pct_mf": 0.5
+      "pct_mf": 0.6
     },
     {
       "level": "place",
       "name": "Woody Creek CDP, Colorado",
-      "totalHU": 80,
+      "totalHU": 68,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -5463,17 +5463,17 @@
     {
       "level": "place",
       "name": "Wray city, Colorado",
-      "totalHU": 1033,
+      "totalHU": 966,
       "pct_5_9": 0.0,
-      "pct_10_19": 2.0,
-      "pct_20p": 0.3,
+      "pct_10_19": 2.9,
+      "pct_20p": 3.6,
       "geoid": "0886310",
-      "pct_mf": 2.3
+      "pct_mf": 6.5
     },
     {
       "level": "place",
       "name": "Yampa town, Colorado",
-      "totalHU": 189,
+      "totalHU": 185,
       "pct_5_9": 0.0,
       "pct_10_19": 0.0,
       "pct_20p": 0.0,
@@ -5483,12 +5483,12 @@
     {
       "level": "place",
       "name": "Yuma city, Colorado",
-      "totalHU": 1355,
-      "pct_5_9": 7.0,
+      "totalHU": 1515,
+      "pct_5_9": 0.0,
       "pct_10_19": 0.0,
-      "pct_20p": 2.8,
+      "pct_20p": 2.5,
       "geoid": "0886750",
-      "pct_mf": 9.8
+      "pct_mf": 2.5
     }
   ]
 }
