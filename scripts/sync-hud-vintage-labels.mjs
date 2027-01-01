@@ -13,6 +13,7 @@
  *
  *   node scripts/sync-hud-vintage-labels.mjs           # rewrite labels
  *   node scripts/sync-hud-vintage-labels.mjs --check   # exit 1 on any mismatch
+ *   node scripts/sync-hud-vintage-labels.mjs --files   # the files a workflow stages (those in this repo)
  *
  * Each rule names one label pattern with the year as its only capture group,
  * or, with `span: true`, an ACS 5-year range ("ACS 2020–2024") whose second
@@ -175,6 +176,19 @@ function readHere(rel) {
   return fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : null;
 }
 
+/**
+ * The files a fetch workflow stages after running this script: every file a RULE or an EXPIRING_NOTE names that is
+ * in this repo. Four rule files (js/market-analysis.js, js/components/vacancy-context.js, js/pma-commute-context.js,
+ * js/pma-commute-shaped.js) moved to coho-backend with the member tools; plan() skips them, and handing their paths to
+ * git add stopped cache-hud-gis-data at staging on 1 Jan 2027 (exit 128, nothing committed, alert #3633).
+ *
+ *   node scripts/sync-hud-vintage-labels.mjs --files   # one line, space-separated
+ */
+export function filesToStage(root = ROOT) {
+  const names = [...new Set([...RULES.flatMap((r) => r.files), ...EXPIRING_NOTES.map((n) => n.file)])];
+  return names.filter((rel) => fs.existsSync(path.join(root, rel)));
+}
+
 export function plan(vintages, read = readHere) {
   const texts = new Map();
   const mismatches = [];
@@ -234,6 +248,7 @@ export function plan(vintages, read = readHere) {
 }
 
 function main() {
+  if (process.argv.includes('--files')) { console.log(filesToStage().join(' ')); return; }
   const check = process.argv.includes('--check');
   const vintages = readVintages();
   const { matches, mismatches, rewrites } = plan(vintages);

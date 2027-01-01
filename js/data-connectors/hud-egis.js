@@ -151,10 +151,14 @@
    */
   function _layerMeta(fc, file) {
     var source = fc && typeof fc.source === 'string' ? fc.source : null;
-    var m = source ? /_(\d{4})\b/.exec(source) : null;
+    // The file's own designationYear first: HUD loaded its 2027 lists into the layers named 2026 (scripts/hud/
+    // designation-year.js), so a 2027 file's source names Qualified_Census_Tracts_2026. The layer name is only
+    // the fallback for files written before designationYear was recorded.
+    var own = fc && Number.isInteger(fc.designationYear) ? fc.designationYear : null;
+    var m = own == null && source ? /_(\d{4})\b/.exec(source) : null;
     return {
       file: file,
-      year: m ? Number(m[1]) : null,
+      year: own != null ? own : (m ? Number(m[1]) : null),
       source: source,
       fetchedAt: fc && typeof fc.fetchedAt === 'string' ? fc.fetchedAt : null
     };
