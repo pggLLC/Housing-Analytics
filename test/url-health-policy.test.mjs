@@ -293,6 +293,10 @@ console.log('url-health-policy: PASS');
   assert.equal(isTemporaryLink(`${SCHEME}docs.google.com/document/d/1NmIASlRckCkg5sSOziJPOcW_2zeb3H6FqdYVCHGM9cQ/export?format=txt`), false, 'the doc address itself is stable');
   assert.equal(isTemporaryLink(`${SCHEME}www.chfainfo.com/rental-housing`), false, 'an ordinary page is stable');
   assert.equal(isTemporaryLink('not a url'), false, 'a bad value is not a temporary link');
+  assert.equal(isTemporaryLink(`${SCHEME}d1.cloudfront.net/f.pdf?Expires=1&Signature=abc&Key-Pair-Id=K`), true, 'a CloudFront signed URL is temporary');
+  assert.equal(isTemporaryLink(`${SCHEME}site.example.invalid/search?se=housing`), false, 'an ordinary ?se= search is stable');
+  assert.equal(isTemporaryLink(`${SCHEME}site.example.invalid/page?expires=never`), false, 'an ordinary ?expires= page is stable');
+  assert.equal(isTemporaryLink(`${SCHEME}site.example.invalid/page?sig=1&signature=2`), false, 'generic sig/signature keys alone are stable');
   const sweep = fs.readFileSync(path.join(ROOT, 'scripts/audit/url-health-sweep.mjs'), 'utf8');
   assert.match(sweep, /const redirectTo = [^\n]*!isTemporaryLink\(res\.url\)/, 'the sweep drops a temporary redirect target instead of storing it');
 }
