@@ -42,6 +42,19 @@ async function testSnapshotFidelity() {
   });
   assert.deepEqual(committed.values, recomputed.values, 'every homepage value equals a fresh recomputation from the source files');
   assert.deepEqual(committed.deficit_growth_basis, recomputed.deficit_growth_basis, 'the deficit-growth basis reproduces from the source files');
+  // The tax credit window follows the award data, not the calendar: on 1 Jan 2027 a calendar window held nine
+  // award years while Home said "10-year average". Build it as of two later New Years and the figures hold.
+  assert.equal(committed.lihtc_window.observed_years, 10, 'Home labels the pace a "10-year average", so the window holds ten award years');
+  for (const when of ['2027-01-01T00:30:00Z', '2028-01-01T00:30:00Z']) {
+    const later = generator.buildSnapshot({
+      ranking: require('../data/hna/ranking-index.json'),
+      acs: require('../data/market/acs_tract_metrics_co.json'),
+      chfa: require('../data/chfa-lihtc.json'),
+      projections, amiGap, summary, now: new Date(when),
+    });
+    assert.deepEqual(later.values, committed.values, `the homepage values do not move when the calendar reaches ${when.slice(0, 4)}`);
+    assert.deepEqual(later.lihtc_window, committed.lihtc_window, `the tax credit window does not move when the calendar reaches ${when.slice(0, 4)}`);
+  }
   // Burden is weighted by the renters Census scores (B25070 total less "not
   // computed"), not every renter household, once the tract file carries it.
   const weighted = generator.buildSnapshot({
