@@ -24,7 +24,7 @@
 // A routine update (every generated update except the news refresh) needs no Codex
 // review: it merges once its checks pass (paul, 1 Jan 2027: "merge routine updates
 // automatically once their checks pass. Keep news waiting for review."). The news
-// refresh still waits for Codex, and push-update-pr.sh leaves it out of auto-merge. It reads GitHub and writes only the status: it never
+// refresh still waits for Codex, and the update publisher leaves it out of auto-merge. It reads GitHub and writes only the status: it never
 // asks Codex, comments, dispatches or merges.
 //
 // Env: GITHUB_TOKEN, GITHUB_REPOSITORY, GITHUB_EVENT_NAME, GITHUB_EVENT_PATH,
