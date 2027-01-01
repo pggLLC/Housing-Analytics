@@ -186,6 +186,28 @@ test('a never-funded basis beside mapped projects is reported as a disagreement'
     + 'inside its boundary can be told it has no awards');
 });
 
+test('every town CHFA lists a property in is matched to its place', () => {
+  // Until Jan 2027 the matcher dropped a trailing "City"/"Village" from CHFA's
+  // spelling but not from the index label, so Cañon City (13 properties),
+  // Commerce City (11), Central City and Greenwood Village read as never
+  // funded. Every CHFA city name must now land on a place, except where the
+  // town is not a Colorado place in this index.
+  const chfa = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'affordable-housing', 'lihtc', 'chfa-properties.json'), 'utf8'));
+  const counts = {};
+  for (const f of chfa.features) { const c = f.properties.PROJ_CTY; if (c) counts[c] = (counts[c] || 0) + 1; }
+  const at = (name) => rows.find((r) => r.name === name);
+  for (const [name, n] of [['Cañon City (city)', 13], ['Commerce City (city)', 11], ['Central City (city)', 1], ['Greenwood Village (city)', 1]]) {
+    const r = at(name);
+    assert.ok(r && r.metrics.lihtc_project_count >= n && r.metrics.recency_basis !== 'never_funded', `${name} carries its CHFA properties`);
+  }
+  // Glendale city (Arapahoe) and Glendale CDP (Boulder) share a name: the one
+  // Glendale property, in Arapahoe County, is the city's.
+  assert.strictEqual(at('Glendale (city)').metrics.lihtc_project_count, 1, 'Glendale city has the Arapahoe property');
+  assert.strictEqual(at('Glendale (CDP)').metrics.lihtc_project_count, 0, 'Glendale CDP in Boulder County is not given it');
+  const placeTotal = rows.filter((r) => r.type !== 'county').reduce((t, r) => t + (r.metrics.lihtc_project_count || 0), 0);
+  assert.strictEqual(placeTotal, chfa.features.length, 'every CHFA property is counted for exactly one place');
+});
+
 console.log(failures === 0
   ? '  ranking-index-augmentation-present: PASS'
   : `  ranking-index-augmentation-present: FAIL (${failures})`);

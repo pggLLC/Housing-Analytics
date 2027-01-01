@@ -21,6 +21,18 @@
   // per place (loadAll, buildRecord, fundingQuery), which the lab's Compare check reads.
   var TARGETS = { '9pct': true, '4pct': true, 'preservation': true, 'workforce_resort': true, 'prop123_local': true, 'any': true };
   var CURRENT_YEAR = new Date().getFullYear();
+
+  // CHFA spells towns as people do ("Canon City", "Ft. Lupton") and misspells one
+  // ("Colordo Springs"); this page's labels carry Census's spelling ("Cañon City").
+  // Matching them letter for letter left Cañon City's 13 properties and Central
+  // City's one out of Compare until Jan 2027. The same key as the Finder's.
+  var CITY_ALIASES = { 'COLORDO SPRINGS': 'COLORADO SPRINGS' };
+  function cityKey(name) {
+    var k = String(name || '');
+    if (k.normalize) k = k.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    k = k.toUpperCase().replace(/\bFT\b\.?/g, 'FORT').replace(/\bST\b\.?/g, 'SAINT').replace(/\bMT\b\.?/g, 'MOUNT').replace(/\s+/g, ' ').trim();
+    return CITY_ALIASES[k] || k;
+  }
   var MAX_COMPARE = 6;
 
   var state = {
@@ -124,6 +136,11 @@
         else if (p.type) type = p.type;
         state.placeMeta[p.geoid] = { label: p.label, containingCounty: p.containingCounty, type: type };
       });
+      state.placesPerCityKey = {};
+      Object.keys(state.placeMeta).forEach(function (g) {
+        var k = cityKey(String(state.placeMeta[g].label || '').replace(/\s*\([^)]+\)\s*$/, '').replace(/ CDP$/, ''));
+        state.placesPerCityKey[k] = (state.placesPerCityKey[k] || 0) + 1;
+      });
       state.policyScores = (parts[7] && parts[7].scores) || {};
       // Index affordable-housing preservation by city
       var ahProps = parts[8];
@@ -160,7 +177,7 @@
         file.awards.forEach(function (a) {
           a._source = b[1];
           a._bridge = true;
-          var key = (a.city || '').trim().toLowerCase();
+          var key = cityKey(a.city);
           if (!key) return;
           (state[b[2]][key] = state[b[2]][key] || []).push(a);
         });
@@ -205,6 +222,10 @@
       if (t && t.tract_geoid) containingCounty = t.tract_geoid.substring(0, 5);
     }
     var cityUpper = label.toUpperCase();
+    // The town's name as Census writes it: the tract file shortens "Central City" to "Central".
+    var matchKey = cityKey(String(meta.label || label).replace(/\s*\([^)]+\)\s*$/, '').replace(/ CDP$/, ''));
+    // Two places share a name in two counties (Glendale, Coal Creek): an award there counts only in its own county.
+    var sharedName = (state.placesPerCityKey[matchKey] || 0) > 1;
 
     // Geo dims
     var qctTracts = (membership.tracts || []).filter(function (t) {
@@ -217,14 +238,15 @@
 
     // LIHTC projects
     var inside = state.projects.filter(function (p) {
-      return ((p.properties.PROJ_CTY || '').toUpperCase().trim()) === cityUpper;
+      if (cityKey(p.properties.PROJ_CTY) !== matchKey) return false;
+      return !sharedName || String(p.properties.CNTY_FIPS || '') === String(containingCounty || '');
     });
     // F116 — 2026 R1 bridge awards in this place (matched by lowercased
     // city name). Surfaces fresh CHFA activity that the live feed lags.
-    var r1Awards = state.chfa2026R1ByCity[label.toLowerCase()] || [];
+    var r1Awards = state.chfa2026R1ByCity[matchKey] || [];
     var r1Count = r1Awards.length;
     var r1Units = r1Awards.reduce(function (s, a) { return s + (+a.total_units || 0); }, 0);
-    var r2Awards = state.chfa2026R2ByCity[label.toLowerCase()] || [];
+    var r2Awards = state.chfa2026R2ByCity[matchKey] || [];
     var r2Count = r2Awards.length;
     var r2Units = r2Awards.reduce(function (s, a) { return s + (+a.total_units || 0); }, 0);
 
