@@ -501,6 +501,7 @@
     var s = UI.load(LAW);
     if (!s.data) return wait('Laws and who decides', s);
     var m = s.data.law.meta, e = s.data.law.entries, w = s.data.watch;
+    var ledger = moneyLedger(s.data.ledger, s.data.awardsOedit, s.data.awardsDola);
     var count = function (k) { return e.filter(function (x) { return x.status === k; }).length; };
     var byStatus = Object.keys(STATUS).map(function (k) { return [STATUS[k], count(k)]; }).filter(function (r) { return r[1]; });
     var cards = Object.keys(STATUS).map(function (k) {
@@ -519,10 +520,20 @@
       answer: 'Colorado housing bills at the Capitol, where Proposition 123 money went, and the federal and Colorado tax credit laws COHO tracks: ' + count('enacted') + ' enacted, ' + count('proposed') + ' proposed.',
       meta: '<span class="scope-tag">Checked ' + esc(m.last_verified) + '</span> Next review by ' + esc(m.review_by) + '. Status links go to official federal or Colorado sources.',
       facts: byStatus.map(function (r) { return { value: num(r[1]), label: r[0], source: 'Official legislative sources', href: LIVE + 'housing-legislation-2026.html' }; })
-    }) +
+    }) + (function () {
+      // What each part found, from what the parts themselves print (31 Dec 2026, page overviews).
+      var sess = ((s.data.bills && s.data.bills.sessions) || []).filter(function (x) { return x.listed && x.bills && x.bills.length; })[0];
+      var take = (ledger.match(/class="fold-take">([^<]*)</) || [])[1];
+      return T.onThisPage([
+        { id: 'capitol-bills', title: 'Colorado housing bills', say: sess ? sess.session + ': ' + (billSession(sess).match(/^<p>([^<]*)<\/p>/) || [0, ''])[1].replace(/&amp;/g, '&') : 'The legislature has not listed this session’s bills yet.' },
+        ledger ? { id: 'prop123-money', title: 'Proposition 123 money', say: take ? take.replace(/&amp;/g, '&') : 'Money in, moved out and awarded.' } : null,
+        { id: 'tax-credit-laws', title: 'Tax credit laws COHO tracks', say: count('enacted') + ' enacted and ' + count('proposed') + ' proposed, each with what it does to credit prices and its official source.' },
+        { id: 'policy-watch', title: 'Colorado policy watch', say: 'Colorado housing laws and CHFA allocation plan changes, as of ' + w.meta.as_of + '.' }
+      ].filter(Boolean), true);
+    })() +
       capitolSection(s.data.bills) +
-      moneyLedger(s.data.ledger, s.data.awardsOedit, s.data.awardsDola) +
-      '<h2>Tax credit laws COHO tracks</h2>' +
+      ledger +
+      '<h2 id="tax-credit-laws" tabindex="-1">Tax credit laws COHO tracks</h2>' +
       lawTimeline(e) +
       cards +
       roadSections() +
@@ -549,8 +560,12 @@
       return '<a class="hub-card' + (lab ? '' : ' is-live') + '" href="' + esc(global.LabNav.href(it)) + '"><span class="hub-card-title">' + esc(it.label) + (lab ? '' : ' <span class="live-tag">live site ↗</span>') + '</span><span class="hub-card-desc">' + esc(it.desc) + '</span></a>';
     };
     var rest = LIVE_HUB ? LIVE_HUB().replace(/^[\s\S]*?<\/header>/, '') : '';
-    return T.head({ kind: 'hub', crumbs: [{ label: 'Home', href: '#/' }, { label: m.title }], title: m.title, answer: esc(m.question) }) +
-      m.groups.map(function (g) { return '<h2>' + esc(g.title) + '</h2><div class="hub-cards">' + g.items.map(card).join('') + '</div>'; }).join('') +
+    // What the menu holds, group by group (31 Dec 2026, page overviews: a hub said only its question).
+    var gid = function (g) { return 'hub-' + g.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); };
+    var nPages = m.groups.reduce(function (t, g) { return t + g.items.length; }, 0);
+    return T.head({ kind: 'hub', crumbs: [{ label: 'Home', href: '#/' }, { label: m.title }], title: m.title, answer: esc(m.question + ' ' + nPages + ' pages in ' + m.groups.length + ' groups.') }) +
+      T.onThisPage(m.groups.map(function (g) { return { id: gid(g), title: g.title, say: g.items.length === 1 ? g.items[0].desc : g.items.map(function (it) { return it.label; }).join(', ') + '.' }; }), true) +
+      m.groups.map(function (g) { return '<h2 id="' + esc(gid(g)) + '" tabindex="-1">' + esc(g.title) + '</h2><div class="hub-cards">' + g.items.map(card).join('') + '</div>'; }).join('') +
       // The research list, which was its own Research overview page (duplicates batch 3).
       (global.LabPolicyMore && global.LabPolicyMore.researchSection ? global.LabPolicyMore.researchSection() : '') +
       (function () { var n = {}; rest.replace(/href="([^"#][^"]*)"/g, function (_, u) { n[u] = 1; }); var k = Object.keys(n).length;

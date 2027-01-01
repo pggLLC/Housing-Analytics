@@ -365,7 +365,14 @@
       'See the Recommendation for ' + p.jurisdiction.name);
   }
 
+  // A saved project opens under its own place (release check, 31 Dec 2026: "Salida site" opened with "Working on:
+  // Lake County", the last place visited). Its place becomes the working place, as a page opened on a place does
+  // (site/step-bar.js viewing: a member's kept site still stays, and the bar offers the one tap to switch).
+  function workOnProject(p) {
+    if (p && p.jurisdiction && global.LabStep && global.LabStep.viewing) global.LabStep.viewing(p.jurisdiction.geoid, p.jurisdiction.name);
+  }
   function projectView(p, askDelete, placeQ) {
+    workOnProject(p);
     if (!p) return '<a class="back-link" href="#/projects">\u2190 Projects</a><h1>Project not found</h1><p class="lede">It is not saved in this browser.</p>';
     var rows = p.scenarios.map(function (s) {
       return '<h3>' + esc(s.name) + '</h3><ul class="route-list">' + EVIDENCE.map(function (ev) {
@@ -760,7 +767,7 @@
     views: VIEWS, esc: esc, when: when, KIND: KIND, render: function () { render(); },
     // For views built in other files (places.js): the same catalog, rows and search box as the hubs here.
     catalog: function () { return catalog; }, list: list, searchBox: searchBox, hubHead: hubHead, matches: matches,
-    inHub: function (hub, filter) { return inHub(hub, filter); }, recent: recent, choice: choice
+    inHub: function (hub, filter) { return inHub(hub, filter); }, recent: recent, choice: choice, workOnProject: workOnProject
   };
 
   // The first render waits for every script on the page, so views added by later files (homes.js,

@@ -83,7 +83,18 @@
       dated: s.data, datedWord: 'Checked'
     }) +
       UI.intro('Can I trust the numbers on this site?', finding) +
-      '<h2>How a number reaches a page</h2><ol class="trust-steps">' + steps.map(function (x) {
+      (function () {
+        // What each part found (31 Dec 2026, page overviews), from the same check files the parts read.
+        var fr = (qa.layers && qa.layers.freshness) || {}, files = fr.files || [], tot = (s.data.cov && s.data.cov.totals) || {}, c = stats && stats.counts;
+        return T.onThisPage([
+          { id: 'trust-steps', title: 'How a number reaches a page', say: 'Publisher, dated copy, five checks, and a source under every figure.' },
+          c ? { id: 'trust-health', title: 'Data health', say: num(stats.total) + ' sources watched: ' + num(c.current || 0) + ' current, ' + num(c.aging || 0) + ' aging, ' + num(c.stale || 0) + ' stale' + (stats.avgFreshness != null ? '; average freshness ' + stats.avgFreshness + '%.' : '.') } : null,
+          { id: 'trust-checks', title: 'The nightly checks', say: ok + ' of 5 passed on ' + when + '; ' + num(fr.ok || 0) + ' of ' + num(files.length) + ' tracked files within their refresh window' + (tot.coverage_pct != null ? '; ' + tot.coverage_pct + '% of places have their own affordability figures.' : '.') },
+          { id: 'trust-today', title: 'Today’s check', say: 'Whether the four datasets the main tools depend on load and are recent enough. Runs when you open it.' },
+          { id: 'trust-maint', title: 'For maintainers', say: 'How new data files are caught and registered.' }
+        ].filter(Boolean), true);
+      })() +
+      '<h2 id="trust-steps" tabindex="-1">How a number reaches a page</h2><ol class="trust-steps">' + steps.map(function (x) {
         return '<li><a href="' + esc(x.href) + '"><span class="ts-n" aria-hidden="true">' + x.n + '</span><span class="ts-title">' + esc(x.title) + '</span>' +
           '<span class="ts-detail">' + esc(x.detail) + '</span><span class="ts-go">' + esc(x.go) + ' →</span></a></li>';
       }).join('') + '</ol>' +
@@ -115,7 +126,7 @@
       [num(c.unknown || 0), 'No date', 'No update date recorded'],
       [stats.avgFreshness != null ? stats.avgFreshness + '%' : '—', 'Average freshness', 'Across sources with a window; 100% is just brought in']
     ];
-    return '<h2>Data health overview</h2><ul class="fresh-tiles dt-health">' + tiles.map(function (t) {
+    return '<h2 id="trust-health" tabindex="-1">Data health overview</h2><ul class="fresh-tiles dt-health">' + tiles.map(function (t) {
       return '<li><span class="fresh-n">' + esc(t[0]) + '</span><span class="fresh-word">' + esc(t[1]) + '</span><span class="fresh-why">' + esc(t[2]) + '</span></li>';
     }).join('') + '</ul>' +
       '<p class="note">' + num(c.curated || 0) + ' sources are kept by hand, ' + num(c.planned || 0) + ' are planned and ' + num(c.unavailable || 0) + ' cannot be refreshed; none of those has a window to score. <a href="#/data/sources">Every source</a>.</p>';
@@ -145,7 +156,7 @@
     var r = scan(d), found = r.filter(function (x) { return x.on; }), pending = found.filter(function (x) { return !x.reg; }), gone = r.filter(function (x) { return !x.on && x.reg; });
     var name = function (p) { return p.replace(/^data\//, ''); };
     return '<details class="dt-maint"><summary>For maintainers: how new and missing files are caught</summary>' +
-      '<h2>Admin and configuration</h2>' +
+      '<h2 id="trust-maint" tabindex="-1">Admin and configuration</h2>' +
       '<h3>Daily data-source check</h3><p>An automated check runs every day to:</p><ul><li>look for new data files that are not in the source list yet;</li><li>check each source’s age against its expected update window;</li><li>write a discovery report;</li><li>flag new files for a maintainer to review.</li></ul>' +
       '<h3 id="dt-scan">Discovery scan</h3><p>The scan looks for ' + r.length + ' known file paths and compares them with the site’s source list. Today: <strong>' + found.length + ' found</strong>, ' + (found.length - pending.length) + ' already registered, ' +
       '<strong>' + pending.length + ' pending review</strong>' + (gone.length ? ', ' + gone.length + ' registered but missing' : '') + ', ' + (r.length - found.length) + ' not on the site.</p>' +

@@ -251,7 +251,7 @@
     var pool = E.chfaQualifiedRenters(s.x.demand, limits, tracts, PEN_TIERS, undefined, liveOpts(s.x));
     var line = E.CHFA_CAPTURE_LIMIT || 0.85;
     var existing = s.county.lowIncomeHomes || 0;
-    var capture = q.value > 0 ? units / q.value : null;
+    var capture = q.value > 0 ? units / q.value : null, thin = thinQ(q.value), over = overQ(capture, q.value);
     var pen = pool.value > 0 ? (existing + units) / pool.value : null;
     var p1 = function (x) { return (Math.round(x * 1000) / 10).toFixed(1).replace(/\.0$/, '') + '%'; };
     var form = noForm ? '' : '<form class="capture-form" data-capture="' + esc(s.entry.geoid) + '">' +
@@ -260,13 +260,14 @@
       '<label>Rent and income level <select name="t">' + CAP_TIERS.map(function (t) { return '<option value="' + t + '"' + (t === tier ? ' selected' : '') + '>' + t + '% AMI</option>'; }).join('') + '</select></label>') + '</form>' +
       (mix ? '<p class="note">The county-wide rate below puts all ' + num(units) + ' homes at ' + tier + '% AMI, the mix’s top level. The market area at the top reads the mix level by level.</p>' : '');
     if (capture == null) return { html: form + '<p class="callout">No capture rate: ' + esc(q.reason || 'no renter household in ' + s.countyName + ' qualifies for a ' + tier + '% AMI home under CHFA\u2019s rules') + '.</p>', capture: null, reason: q.reason || null };
-    var meter = function (label, v, note) {
-      var w = Math.min(v / 1.2, 1) * 100, lw = line / 1.2 * 100;
-      return '<div class="cap-row"><p class="cap-label">' + esc(label) + ' <strong>' + p1(v) + '</strong></p>' +
-        '<div class="cap-track" role="img" aria-label="' + esc(label + ' ' + p1(v) + ', against the 85% line') + '"><span class="cap-fill' + (v > line ? ' cap-over' : '') + '" style="width:' + w.toFixed(1) + '%"></span><span class="cap-line" style="left:' + lw.toFixed(1) + '%"></span></div>' +
+    var meter = function (label, v, note, shown) {
+      var w = Math.min(v / 1.2, 1) * 100, lw = line / 1.2 * 100, vt = shown || p1(v);
+      return '<div class="cap-row"><p class="cap-label">' + esc(label) + ' <strong>' + esc(vt) + '</strong></p>' +
+        '<div class="cap-track" role="img" aria-label="' + esc(label + ' ' + vt + ', against the 85% line') + '"><span class="cap-fill' + (v > line ? ' cap-over' : '') + '" style="width:' + w.toFixed(1) + '%"></span><span class="cap-line" style="left:' + lw.toFixed(1) + '%"></span></div>' +
         '<p class="note">' + esc(note) + '</p></div>';
     };
-    var answer = global.LabTpl.aAn(units) + ' ' + num(units) + '-home project at ' + tier + '% AMI would need ' + p1(capture) + ' of the ' + num(q.value) + ' renter households in ' + s.countyName + ' who qualify for it.' +
+    var answer = (over ? global.LabTpl.aAn(units) + ' ' + num(units) + '-home project at ' + tier + '% AMI has more homes than the ' + num(q.value) + ' renter households in ' + s.countyName + ' who qualify for it.'
+      : global.LabTpl.aAn(units) + ' ' + num(units) + '-home project at ' + tier + '% AMI would need ' + p1(capture) + ' of the ' + num(q.value) + ' renter households in ' + s.countyName + ' who qualify for it.') +
       (pen != null ? ' With the county\u2019s ' + num(existing) + ' tax credit homes, ' + p1(pen) + ' of renters who qualify at any tax credit level would be in one' + (pen > line ? ', over the 85% line in CHFA\u2019s rules.' : ', under the 85% line in CHFA\u2019s rules.') : '');
     var src = s.x.demand.meta && s.x.demand.meta.sources || {};
     // A town that holds a small slice of the county's low-income renters still gets the whole county's pool here
@@ -284,12 +285,13 @@
     }
     var html = form + smallNote + '<figure class="viz cap-figure"><figcaption><strong>Capture rate</strong>' + Pl.scope(s.isCounty ? { level: 'county' } : { level: 'county-proxy', countyName: s.countyName }) + '</figcaption>' +
       '<p class="viz-answer">' + esc(answer) + '</p>' +
-      meter('Capture rate, this project', capture, num(units) + ' homes \u00f7 ' + num(q.value) + ' renter households who qualify for a ' + tier + '% AMI home, counted on Census ACS 2020\u20132024 renters as published.') +
+      (thin ? '<p class="callout mk-thin">' + esc(thinWords(q.value)) + ' <a href="#/place/' + esc(s.entry.geoid) + '">The 10-year count of homes needed</a> does not rest on this sample.</p>' : '') +
+      meter('Capture rate, this project', capture, num(units) + ' homes \u00f7 ' + num(q.value) + ' renter households who qualify for a ' + tier + '% AMI home, counted on Census ACS 2020\u20132024 renters as published.', over ? 'over 100%' : null) +
       (pen != null ? meter('Penetration, all tax credit homes', pen, '(' + num(existing) + ' existing + ' + num(units) + ' proposed) \u00f7 ' + num(pool.value) + ' renter households who qualify at 20 to 80% AMI.') : '') +
       '<p class="note">Which renters: this county-wide rate counts renter households as the Census published them (ACS 2020\u20132024).' + (global.LabTractCapture ? ' The market area figures above, and the whole-county view under Who could rent here, count renters as of 2026 (the 2026 estimate), so their rates differ a little from this one.' : '') + '</p>' +
       '<p class="note">The marked line is 85%: CHFA\u2019s 2027\u201328 QAP (adopted October 2026) will not accept a rate above it without more demand data. The 2025\u201326 QAP sets no number. Qualified renters follow CHFA\u2019s Market Study Guide: income at or under the limit, rent no more than 40% of income, 1 to 3 bedroom household sizes.</p>' +
       '<p class="metric-source">' + Pl.srcLine([[(src.chas ? src.chas.name : 'HUD CHAS 2019\u20132023'), src.chas && src.chas.url], [(src.pums ? src.pums.name : 'Census ACS PUMS'), src.pums && src.pums.url], ['CHFA 2026 rent limits', LINKS.chfa], ['CHFA Housing Tax Credit property list', s.d.lihtc.source]]) + '</p></figure>';
-    return { html: html, capture: capture, penetration: pen, qualified: q.value, pool: pool.value, small: !!smallNote };
+    return { html: html, capture: capture, penetration: pen, qualified: q.value, pool: pool.value, small: !!smallNote, thin: thin };
   }
   document.addEventListener('change', function (ev) {
     var form = ev.target.form;
@@ -935,6 +937,21 @@
   // county capture rate as its own section does (capturePart).
   function shareBox(x) { return x == null || !isFinite(x) ? '—' : (Math.round(x * 1000) / 10).toFixed(1) + '%'; }
   function shareCounty(x) { return (Math.round(x * 1000) / 10).toFixed(1).replace(/\.0$/, '') + '%'; }
+  // paul 31 Dec 2026 ("do all recommended items", release register P-3d): under 50 renter households who qualify, HUD's
+  // sample is too small for a precise rate. The count stays, labelled; a rate over 100% is shown as "over 100%" (boxes)
+  // or "more homes than renters who qualify" (sentences). 50 is the same cut as the HNA low-count rule (places.js
+  // MIN_RENTERS; digest meta min_renters, HA #3574). Nothing is counted differently.
+  var MIN_QUALIFIED = 50;
+  function thinQ(q) { return typeof q === 'number' && isFinite(q) && q < MIN_QUALIFIED; }
+  function overQ(cap, q) { return thinQ(q) && cap != null && isFinite(cap) && cap > 1; }
+  function boxQ(cap, q) { return overQ(cap, q) ? 'Over 100%' : shareBox(cap); }
+  // A two-count range: the low rate goes with the larger count, the high rate with the smaller one.
+  function rangeQ(lo, hi, qBig, qSmall, f) {
+    f = f || shareBox;
+    if (overQ(lo, qBig)) return f === shareBox ? 'Over 100%' : 'more than 100%';
+    return f(lo) + (f === shareBox ? '–' : ' to ') + (overQ(hi, qSmall) ? (f === shareBox ? 'over 100%' : 'more than 100%') : f(hi));
+  }
+  function thinWords(q) { return 'HUD\u2019s sample here is small: about ' + num(q) + ' renter household' + (q === 1 ? '' : 's') + ' qualify, and the true count could be several times that.'; }
   // The US Census Geocoder answers in capitals ("544 ROOD AVE"); a title reads them as words ("544 Rood Ave"), with
   // compass points as written (N, SW) and ordinals in lower case (5th).
   function tidy(text) {
@@ -982,7 +999,7 @@
     };
     var spread = mix ? mixSpreadWords(mix) : null;
     return '<ul class="fact-strip mk-site-facts" data-mk-area-for="' + esc(key) + '" data-units="' + units + '" data-tier="' + tier + '"' + (mix ? ' data-mix="' + esc(spread) + '"' : '') +
-      ' data-county-cap="' + esc(cap.capture != null ? shareCounty(cap.capture) : '') + '" data-county="' + esc(county.name) + '">' +
+      ' data-county-cap="' + esc(cap.capture != null ? (overQ(cap.capture, cap.qualified) ? 'over 100%' : shareCounty(cap.capture)) : '') + '" data-county="' + esc(county.name) + '">' +
       li('qualified', mix ? 'Renter households who qualify at any of ' + spread + ', market area' : (older ? 'Older-adult renter households (62+) who qualify' : 'Renter households who qualify') + ' for a ' + tier + '% AMI home, market area', older ? 'HUD CHAS, Census ACS PUMS, CHFA older-adult rules' : 'Census ACS 2020–2024, CHFA rules') +
       li('capture', mix ? 'Capture rate, ' + num(units) + ' homes spread over ' + spread : 'Capture rate, ' + num(units) + (older ? ' older-adult' : '') + ' homes at ' + tier + '% AMI', 'COHO capture engine') +
       li('existing', 'Tax credit homes in the market area', 'HUD tax credit property list') +
@@ -996,7 +1013,9 @@
   }
   // The page top's answer: how much of the renters who qualify one project would need (the capture rate).
   function countyLead(cap, units, tier, s) {
-    return cap && cap.capture != null ? esc(num(units)) + ' homes would need <em>' + esc(shareCounty(cap.capture)) + '</em> of the ' + esc(num(cap.qualified)) + ' renter households in ' + esc(s.countyName) + ' who qualify for a ' + esc(tier) + '% AMI home.'
+    var thinTail = cap && thinQ(cap.qualified) ? ' HUD\u2019s sample here is small.' : '';
+    return cap && cap.capture != null && overQ(cap.capture, cap.qualified) ? esc(num(units)) + ' homes are <em>more than</em> the ' + esc(num(cap.qualified)) + ' renter households in ' + esc(s.countyName) + ' who qualify for a ' + esc(tier) + '% AMI home.' + thinTail
+      : cap && cap.capture != null ? esc(num(units)) + ' homes would need <em>' + esc(shareCounty(cap.capture)) + '</em> of the ' + esc(num(cap.qualified)) + ' renter households in ' + esc(s.countyName) + ' who qualify for a ' + esc(tier) + '% AMI home.' + thinTail
       : cap && cap.reason ? 'No capture rate yet: ' + esc(cap.reason) + '.' : 'No capture rate here: no renter household qualifies under CHFA’s rules.';
   }
   function countyLeadSrc(s) { return 'Capture rate across the whole county. COHO capture engine, Census ACS 2020–2024, CHFA rules.'; }
@@ -1012,6 +1031,10 @@
       var l = label && ul.querySelector('[data-mk-area-label="' + k + '"]'); if (l) l.textContent = label;
     };
     var cc = ul.getAttribute('data-county-cap'), tier = ul.getAttribute('data-tier'), units = +ul.getAttribute('data-units');
+    var rgBig = rg ? Math.max(rg.hud.q, rg.census.q) : null, rgSmall = rg ? Math.min(rg.hud.q, rg.census.q) : null;
+    var mxBig = mx ? (mx.capRange && mx.census ? Math.max(mx.q, mx.census.q) : mx.q) : null, mxSmall = mx ? (mx.capRange && mx.census ? Math.min(mx.q, mx.census.q) : mx.q) : null;
+    var isThin = mx ? thinQ(mxSmall) : rg ? thinQ(rgSmall) : m ? thinQ(m.qualified) : false;
+    var thinArea = isThin ? ' HUD\u2019s sample here is small.' : '';
     var mq = mx && mx.capRange && mx.census ? num(Math.min(mx.q, mx.census.q)) + '–' + num(Math.max(mx.q, mx.census.q)) : mx ? num(mx.q) : null;
     set('qualified', mx ? mq : m ? (rg ? num(Math.min(rg.hud.q, rg.census.q)) + '–' + num(Math.max(rg.hud.q, rg.census.q)) : num(m.qualified)) : '—');
     // Renters are counted as of 2026 when the estimate loaded (site/tract-capture.js), so the source says so.
@@ -1024,11 +1047,11 @@
     // rate for the same renters.
     var all = now.all ? 'CHFA’s all-levels rate: ' + shareBox(now.all.rate) + ', ' + num(now.all.homes) + ' homes (this project plus ' +
       num(now.all.existing) + ' comparable) over ' + num(now.all.qualified) + ' renters who qualify at any level to ' + now.all.top + '% AMI' : null;
-    var spread = ul.getAttribute('data-mix'), one = rg ? shareBox(rg.capLo) + '–' + shareBox(rg.capHi) : m && m.capture != null ? shareBox(m.capture) : 'no capture rate (no renter household qualifies at that level)';
-    if (mx) set('capture', mx.capRange ? shareBox(mx.capRange[0]) + '–' + shareBox(mx.capRange[1]) : shareBox(mx.capture), 'Capture rate, ' + num(units) + ' homes over renters who qualify at any of ' + spread +
+    var spread = ul.getAttribute('data-mix'), one = rg ? rangeQ(rg.capLo, rg.capHi, rgBig, rgSmall) : m && m.capture != null ? boxQ(m.capture, m.qualified) : 'no capture rate (no renter household qualifies at that level)';
+    if (mx) set('capture', mx.capRange ? rangeQ(mx.capRange[0], mx.capRange[1], mxBig, mxSmall) : boxQ(mx.capture, mx.q), 'Capture rate, ' + num(units) + ' homes over renters who qualify at any of ' + spread +
       (mx.capRange ? ', by HUD’s and the Census’s income counts' : '') + '. If all ' + num(units) + ' were at ' + tier + '% AMI: ' + one +
       (mx.help && mx.help.capture != null ? '. With rental help on ' + num(mx.help.homes) + ' of the homes (COHO’s assumption, below): ' + shareBox(mx.help.capture) : ''));
-    else set('capture', m && m.capture != null ? (rg ? shareBox(rg.capLo) + '–' + shareBox(rg.capHi) : shareBox(m.capture)) : '—', 'Capture rate, ' + num(units) + ' homes over renters who qualify at ' + tier + '% AMI' + (rg ? ', by the Census’s and HUD’s income counts' : '') +
+    else set('capture', m && m.capture != null ? (rg ? rangeQ(rg.capLo, rg.capHi, rgBig, rgSmall) : boxQ(m.capture, m.qualified)) : '—', 'Capture rate, ' + num(units) + ' homes over renters who qualify at ' + tier + '% AMI' + (rg ? ', by the Census’s and HUD’s income counts' : '') +
       (cc ? ' (' + ul.getAttribute('data-county') + ': ' + cc + ')' : '') + (all ? '. ' + all : ''));
     set('existing', m ? num(m.existing) : '—', 'Tax credit homes in the market area' + (m ? ', ' + num(m.projects) + (m.projects === 1 ? ' property' : ' properties') : ''));
     set('pen', m && m.pen != null ? shareBox(m.pen) : '—');
@@ -1048,7 +1071,7 @@
       mixEl.innerHTML = mx ? '<p class="mk-mix-h">Capture rate at each level</p><ul class="mk-mix-rows">' + mx.rows.map(function (r) {
         var lo = r.capRange ? r.capRange[0] : r.capture, hi = r.capRange ? r.capRange[1] : null;
         return '<li><span class="mk-mix-lv">' + r.tier + '% AMI</span><span class="fact-bar" aria-hidden="true"><i style="width:' + pct(lo).toFixed(1) + '%"></i>' + (hi != null ? '<b style="left:' + pct(lo).toFixed(1) + '%;width:' + Math.max(0, pct(hi) - pct(lo)).toFixed(1) + '%"></b>' : '') + '</span>' +
-          '<span class="mk-mix-v">' + (hi != null ? shareBox(lo) + '–' + shareBox(hi) : r.capture != null ? shareBox(r.capture) : '—') + '</span><span class="mk-mix-n">' + num(r.homes) + (r.homes === 1 ? ' home' : ' homes') + ' ÷ ' + (r.q != null ? num(r.q) : '—') + ' who qualify</span></li>';
+          '<span class="mk-mix-v">' + (hi != null ? rangeQ(lo, hi, r.q, r.q) : r.capture != null ? boxQ(r.capture, r.q) : '—') + '</span><span class="mk-mix-n">' + num(r.homes) + (r.homes === 1 ? ' home' : ' homes') + ' ÷ ' + (r.q != null ? num(r.q) : '—') + ' who qualify</span></li>';
       }).join('') + (mx.commuters && mx.commuters.capture != null ? '<li class="mk-mix-ic"><span class="mk-mix-lv">With in-commuters</span><span class="fact-bar" aria-hidden="true"><i style="width:' + pct(mx.commuters.capture).toFixed(1) + '%"></i></span><span class="mk-mix-v">' + shareBox(mx.commuters.capture) + '</span><span class="mk-mix-n">' + num(units) + ' homes ÷ (' + num(mx.q) + ' + ' + num(mx.commuters.households) + ' workers’ households who could move in)</span></li>' : '') +
         '</ul><p class="fact-source">' + (mx.commuters && mx.commuters.capture != null ? 'With in-commuters: a quarter of those who work in the market area and live 15+ miles away or in another state, as households at these pay levels (LEHD LODES 2024)' + (mx.commuters.partial ? ', counted only to ' + mx.commuters.edge + '% AMI, since the pay data cannot split the band above it' : '') + '; tenure unknown, and CHFA counts them only where comparable properties show them. ' : '') + 'That level’s homes over the renter households in the market area who qualify at it. HUD CHAS 2019–2023' + (mx.ranged ? ' and Census renter incomes' : '') + ', CHFA 2026 limits, COHO capture engine.</p>' : '';
     }
@@ -1067,16 +1090,17 @@
         var tight = mx.rows.filter(function (r) { return r.capture != null; }).sort(function (x, y) { return y.capture - x.capture; })[0];
         var none = mx.rows.filter(function (r) { return r.q === 0 && r.homes > 0; }), noneHomes = none.reduce(function (n, r) { return n + r.homes; }, 0);
         var noneLv = none.map(function (r) { return r.tier + '%'; }), noneWords = noneLv.length > 1 ? noneLv.slice(0, -1).join(', ') + ' and ' + noneLv[noneLv.length - 1] : noneLv[0];
-        ld.innerHTML = esc(num(units)) + ' homes spread over ' + esc(spread) + ' would need <em>' + esc(mx.capRange ? shareCounty(mx.capRange[0]) + ' to ' + shareCounty(mx.capRange[1]) : shareCounty(mx.capture)) + '</em> of the ' + esc(mq) + ' renter households who qualify at any of those levels' +
+        ld.innerHTML = esc(num(units)) + ' homes spread over ' + esc(spread) + ' would need <em>' + esc(mx.capRange ? rangeQ(mx.capRange[0], mx.capRange[1], mxBig, mxSmall, shareCounty) : overQ(mx.capture, mx.q) ? 'more than 100%' : shareCounty(mx.capture)) + '</em> of the ' + esc(mq) + ' renter households who qualify at any of those levels' +
           (none.length ? '; no renter household in the market area qualifies at ' + esc(noneWords) + ' AMI, so ' + esc(num(noneHomes)) + ' of the homes have no renters there to draw on'
-            : tight && mx.rows.length > 1 ? '; the tightest level, ' + esc(tight.tier) + '% AMI, would need ' + esc(shareCounty(tight.capture)) : '') + '. All ' + esc(num(units)) + ' at ' + esc(tier) + '% AMI ' + (m && m.capture != null ? 'would need ' + esc(rg ? shareCounty(rg.capLo) + ' to ' + shareCounty(rg.capHi) : shareCounty(m.capture))
-            : 'would have no capture rate: no renter household in the market area qualifies at that level') + '.';
+            : tight && mx.rows.length > 1 ? '; the tightest level, ' + esc(tight.tier) + '% AMI, would need ' + esc(overQ(tight.capture, tight.q) ? 'more homes than the renters who qualify there' : shareCounty(tight.capture)) : '') + '. All ' + esc(num(units)) + ' at ' + esc(tier) + '% AMI ' + (m && m.capture != null ? 'would need ' + esc(rg ? rangeQ(rg.capLo, rg.capHi, rgBig, rgSmall, shareCounty) : overQ(m.capture, m.qualified) ? 'more than 100%' : shareCounty(m.capture))
+            : 'would have no capture rate: no renter household in the market area qualifies at that level') + '.' + thinArea;
         if (ls) ls.textContent = 'Capture rate for the mix (' + mx.rows.map(function (r) { return num(r.homes) + ' at ' + r.tier + '%'; }).join(', ') + ' AMI) across ' + areaWords + '. COHO capture engine, HUD CHAS 2019–2023' + (mx.ranged || rg ? ' and Census renter incomes' : '') + ', Census ACS 2020–2024' + (now.est26 ? ' grown to 2026' : '') + ', CHFA rules.';
       } else if (m && m.capture != null) {
         // Two income counts that disagree by more than 10 points: the headline is the range, with each count named.
-        ld.innerHTML = rg ? esc(num(units)) + ' homes would need <em>' + esc(shareCounty(rg.capLo)) + ' to ' + esc(shareCounty(rg.capHi)) + '</em> of the renter households who qualify for a ' + esc(tier) + '% AMI home: ' +
+        ld.innerHTML = (rg ? esc(num(units)) + ' homes would need <em>' + esc(rangeQ(rg.capLo, rg.capHi, rgBig, rgSmall, shareCounty)) + '</em> of the renter households who qualify for a ' + esc(tier) + '% AMI home: ' +
             esc(num(rg.census.q)) + ' by the Census’s count of renter incomes, ' + esc(num(rg.hud.q)) + ' by HUD’s.'
-          : esc(num(units)) + ' homes would need <em>' + esc(shareCounty(m.capture)) + '</em> of the ' + esc(num(m.qualified)) + ' renter households who qualify for a ' + esc(tier) + '% AMI home.';
+          : overQ(m.capture, m.qualified) ? esc(num(units)) + ' homes are <em>more than</em> the ' + esc(num(m.qualified)) + ' renter households who qualify for a ' + esc(tier) + '% AMI home.'
+          : esc(num(units)) + ' homes would need <em>' + esc(shareCounty(m.capture)) + '</em> of the ' + esc(num(m.qualified)) + ' renter households who qualify for a ' + esc(tier) + '% AMI home.') + thinArea;
         if (ls) ls.textContent = 'Capture rate at ' + tier + '% AMI across ' + areaWords + '. COHO capture engine, ' + (rg ? 'HUD CHAS 2019–2023 and Census renter incomes, ' : '') + 'Census ACS 2020–2024' + (now.est26 ? ' grown to 2026' : '') + ', CHFA rules.';
       } else {
         // An unmeasured count (the older-adult file still loading or failed) keeps its own reason, as the market area

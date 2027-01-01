@@ -31,8 +31,29 @@
   function money(n) { return n == null ? '—' : '$' + Math.round(n).toLocaleString('en-US'); }
   function reasonText(code) { return code ? ChfaRentLimits.unavailableMessage(code) : ''; }
 
+  // The county a new schedule starts in: the project's own, so its rent limits are the place's (release check,
+  // 31 Dec 2026: a Salida project's Homes page opened with no county). A county project is its own county; a town
+  // takes its county from HA's place-to-county lookup. Only an empty schedule starts there; a saved one keeps its
+  // county, and the visitor can still pick another.
+  var placeCounty = null, placeCountyError = false;
+  function loadPlaceCounty() {
+    if (placeCounty || placeCountyError) return;
+    placeCounty = 'loading';
+    fetch(VENDOR + 'data/hna/derived/place_county_lookup.json').then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }).then(function (t) { placeCounty = (t && t.places) || {}; Shell.render(); })
+      .catch(function () { placeCounty = null; placeCountyError = true; Shell.render(); });
+  }
+  function projectCounty(p) {
+    var g = p && p.jurisdiction ? String(p.jurisdiction.geoid || '') : '';
+    if (/^08\d{3}$/.test(g)) return g;
+    if (!/^08\d{5}$/.test(g) || !placeCounty || placeCounty === 'loading') return '';
+    var c = String(placeCounty[g] || '');
+    return /^08\d{3}$/.test(c) ? c : '';
+  }
   function emptyDraft(p) {
-    return { county_fips: '', total_units: '', vacancy_rate: '', use_hera_special: false,
+    return { county_fips: projectCounty(p), total_units: '', vacancy_rate: '', use_hera_special: false,
       utility_allowance_basis: { method: '', reference: '', effective_date: '', resident_paid: [] },
       unit_mix: [{ bedrooms: '2BR', ami_tier: 60, count: '', proposed_gross_rent: '', utility_allowance: '', fees: '' }] };
   }
@@ -93,9 +114,12 @@
   function homesView(params, parts) {
     var p = P.get(parts[1]);
     if (!p) return '<a class="back-link" href="#/projects">← Projects</a><h1>Project not found</h1>';
+    if (Shell.workOnProject) Shell.workOnProject(p);
     var s = p.scenarios.filter(function (x) { return x.scenarioId === parts[2]; })[0];
     if (!s) return '<a class="back-link" href="#/project/' + esc(p.projectId) + '">← ' + esc(p.name) + '</a><h1>Scenario not found</h1>';
     loadChfa();
+    var town = /^08\d{5}$/.test(String((p.jurisdiction || {}).geoid || ''));
+    if (town) loadPlaceCounty();
     var head = '<a class="back-link" href="#/project/' + esc(p.projectId) + '">← ' + esc(p.name) + '</a>' +
       '<h1>Homes and affordability</h1><p class="lede">' + esc(s.name) + '. Set the homes, who they are for, and their rents. Ceilings come from CHFA’s published table, checked by the site’s own code.</p>' +
       (global.LabStart ? global.LabStart.homesNote(p, s) : '');
@@ -103,6 +127,9 @@
     if (manual) return head + manualSummary(p, s, manual);
     if (chfaError) return head + '<p class="callout">' + esc(chfaError) + '</p>';
     if (!chfa) return head + '<p role="status">Loading the CHFA rent table…</p>';
+    // A new schedule waits for the town's county so it does not open blank (a failed lookup opens blank, as before).
+    var saved = p.overrides[s.scenarioId] && p.overrides[s.scenarioId].homesDraft;
+    if (town && !saved && placeCounty === 'loading') return head + '<p role="status">Loading the county for ' + esc(p.jurisdiction.name) + '…</p>';
     var d = draftFor(p, s.scenarioId);
     var schedule = ChfaRentLimits.rentSchedule(subjectFrom(d), { chfaTable: chfa });
     var saved = p.attachments.filter(function (a) { return a.scenarioId === s.scenarioId && a.kind === 'rent-schedule' && a.state !== 'replaced'; })[0];

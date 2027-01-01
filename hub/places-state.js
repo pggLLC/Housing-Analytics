@@ -207,6 +207,7 @@
     // Free: the three cases, each with its own 20-year totals, as links (the address keeps the case, so it can be shared).
     // Case names say what changes, not which way growth goes: where a county loses people to migration, half the
     // migration means more residents, not fewer (Codex P1, HA #3168).
+    var caseSay = '';
     var freeForm = free ? (function () {
       var cases = (global.ScenarioPresets && global.ScenarioPresets.list || []).map(function (pr) {
         var pc = { migration_pct: pr.params.migration_pct, births_pct: 100, deaths_pct: 100 };
@@ -216,6 +217,7 @@
         var how = pc.migration_pct === 100 ? 'Migration, births and deaths as the state forecasts them' : 'Migration at ' + pc.migration_pct + '% of the state forecast; births and deaths as forecast';
         return { href: '#/places/scenario?' + x, name: name, how: how, f: f, on: pc.migration_pct === p.migration_pct };
       });
+      caseSay = cases.filter(function (c) { return c.f; }).map(function (c) { return c.name + ' ' + num(c.f.total); }).join(', ') + (cases[0] && cases[0].f ? ' homes by ' + cases[0].f.year + '.' : '');
       var R = global.ScenarioPresets && global.ScenarioPresets.record, MS = SLIDE[0], mid = R && R.middle_half ? [Math.round(R.middle_half[0] * 100), Math.round(R.middle_half[1] * 100)] : null;
       var slider = '<form class="sc-free-slider" data-sc-form="1" onsubmit="return false"><input type="hidden" data-sc="g" value="' + esc(g) + '">' +
         '<label class="sc-slider"><span>' + esc(MS.label) + ' <output id="sc-m-v">' + p.migration_pct + '%</output></span>' +
@@ -224,7 +226,7 @@
           text: mid ? 'Middle half of past decades: ' + mid[0] + '% to ' + mid[1] + '% of the ten years before (the record below).' : '',
           markText: '100%: the State Demography Office forecast.' }) : '') + '</label>' +
         '<p class="note" id="sc-m-help">' + esc('100% is the state forecast: ' + count(avg) + '.' + (past != null ? ' In ' + span + ', ' + count(past, true) + '.' : '') + ' Births and deaths stay as forecast.') + '</p></form>';
-      return '<div class="lv-form sc-form sc-free">' + strip + slider + '<h2 class="sc-free-h">Three cases</h2><ul class="sc-cases">' + cases.map(function (c) {
+      return '<div class="lv-form sc-form sc-free">' + strip + slider + '<h2 class="sc-free-h" id="sc-cases" tabindex="-1">Three cases</h2><ul class="sc-cases">' + cases.map(function (c) {
         return '<li><a href="' + esc(c.href) + '"' + (c.on ? ' class="is-on" aria-current="true"' : '') + '><b>' + esc(c.name) + '</b>' +
           '<span class="sc-case-v">' + esc(c.f ? num(c.f.total) + ' homes by ' + c.f.year : '—') + '</span><span class="note">' + esc(c.how) +
           (c.f && c.f.inCommuters != null ? '. ' + num(c.f.growth) + ' for new residents plus ' + num(c.f.inCommuters) + ' for in-commuters.' : '.') + '</span></a></li>';
@@ -268,7 +270,13 @@
       UI.intro(free ? 'How many homes would ' + geo.name + ' need if migration ran higher or lower than the forecast?' : 'How many homes would ' + geo.name + ' need if growth ran faster or slower?',
         fig ? (isDefault ? 'On the state forecast, ' : free ? 'With ' + caseName.toLowerCase() + ', ' : 'In your scenario, ') + num(fig.growth) + ' homes for new residents by ' + fig.year +
           (fig.inCommuters != null ? ', plus ' + num(fig.inCommuters) + ' for people who commute in today: ' + num(fig.total) + ' in all' + (fig.total < 0 ? ', a net forecast decline' : '') + '.' : '.') : '') +
-      '<div class="lv-layout sc-layout">' + form + '<section class="lv-out" aria-live="polite"><h2>Result</h2>' +
+      // What each part found (31 Dec 2026, page overviews), on the free page; the members' builder is a form only.
+      (free ? T.onThisPage([
+        caseSay ? { id: 'sc-cases', title: 'Three cases', say: caseSay } : null,
+        fig ? { id: 'sc-result', title: 'Result', say: num(fig.total) + ' homes in all by ' + fig.year + (isDefault ? ' on the state forecast' : ' with ' + caseName.toLowerCase()) + (fig.inCommuters != null ? ', ' + num(fig.inCommuters) + ' of them for people who commute in today' : '') + '; ' + num(end.population) + ' people in ' + end.year + '.' } : null,
+        { id: 'sc-years', title: 'Year by year', say: 'Every fifth year against the state forecast, with a download.' }
+      ].filter(Boolean), true) : '') +
+      '<div class="lv-layout sc-layout">' + form + '<section class="lv-out" aria-live="polite"><h2 id="sc-result" tabindex="-1">Result</h2>' +
       '<div class="metrics">' +
       '<div class="metric"><p class="metric-label">' + esc(fig && fig.total < 0 ? 'Net forecast change in homes needed by ' + fig.year + (fig.inCommuters != null ? ', growth plus in-commuters' : '') : fig && fig.inCommuters != null ? 'All homes needed by ' + fig.year + ', growth plus in-commuters' : 'Homes for new residents by ' + (fig ? fig.year : '')) + '</p><p class="metric-value">' + esc(fig ? num(fig.total) : '—') + '</p><p class="metric-detail">' + esc((fig && fig.inCommuters != null ? num(fig.growth) + ' for new residents (the chart and table), ' + num(fig.inCommuters) + ' for in-commuters (fixed)' : 'The chart and table count these') + (fig && fig.total < 0 ? '. Below zero means the forecast has fewer households, not that no homes are needed today: today\u2019s shortfall is counted apart.' : '')) + '</p></div>' +
       '<div class="metric"><p class="metric-label">People in ' + esc(end.year) + '</p><p class="metric-value">' + esc(end.population == null ? '—' : num(end.population)) + '</p><p class="metric-detail">From ' + esc(rows[0].population == null ? '—' : num(rows[0].population)) + ' in ' + esc(rows[0].year) + '</p></div>' +
@@ -276,7 +284,7 @@
       '<p class="note sc-fixed"><strong>Fixed here.</strong> Target vacancy' + (vacTxt ? ' (' + esc(vacTxt) + ')' : '') + '.' +
         (fig && fig.inCommuters != null ? ' The ' + esc(num(fig.inCommuters)) + ' homes for people who commute in today, which come from today’s commuting and do not move with these settings.' : '') + '</p>' +
       chart + '<p class="note">' + (free ? 'This page keeps the case in its link, so you can copy the address to share it.' : 'This page keeps your settings in its link, so you can copy the address to share it. Saved scenarios are a member feature.') + '</p></section></div>' +
-      '<h2>Year by year</h2>' + UI.table('sc-years', 'Every fifth year of the scenario. Running totals since ' + base0 + '; in-commuter homes are not in these columns', [
+      '<h2 id="sc-years" tabindex="-1">Year by year</h2>' + UI.table('sc-years', 'Every fifth year of the scenario. Running totals since ' + base0 + '; in-commuter homes are not in these columns', [
         { key: 'year', label: 'Year' },
         { key: 'pop', label: 'People', num: true, fmt: num },
         { key: 'hh', label: 'Households added', num: true, fmt: num },

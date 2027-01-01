@@ -417,7 +417,7 @@
   // default sizes), run once for each size on its own, as a market study counts demand by unit type: each size is
   // weighted by the renters who fit it, qualify at the limit and can pay its rent. A household that fits two sizes counts
   // for both. Only the resulting home counts are shown; the counts behind them belong to the members’ full market study.
-  var mixCache = {};
+  var mixCache = {}, lastWts = null;
   function marketMix(q, src, E) {
     var tiers = TIERS.filter(function (t) { return q.tiers[t] > 0; });
     // A town whose renter figures hold (deal-town.js) counts its own tracts, each by its share inside the town.
@@ -444,6 +444,7 @@
       }
       mixCache[key] = wts;
     }
+    lastWts = wts;
     if (!wts) return null;
     var out = {};
     tiers.forEach(function (t) { out[t] = splitHomes(Math.round(q.tiers[t]), wts.byTier[t]) || splitHomes(Math.round(q.tiers[t]), wts.all); });
@@ -1227,7 +1228,7 @@
         '<span class="hint">' + esc(sizeNote) + (q.mix === 'market' && !mix && units > 0 ? ' The market mix is not available here, so every home is priced as a 2-bedroom.' : '') + '</span></label>' +
         help('mix', 'How many bedrooms the homes have. Rent limits rise with bedrooms, so this moves the rent more than anything else here. ' +
           '“Suggested for this market” sizes the homes to the renters in this county, or in the town you picked when its figures are reliable enough, who qualify at your income limits and can pay each size’s rent, the way CHFA’s market study rules count them. Change it if a market study for the site says otherwise.',
-          'Census ACS 2020-2024 and HUD CHAS 2019-2023 renter households; <a href="' + esc(data.rules && data.rules.sources && data.rules.sources.S5 ? data.rules.sources.S5.url : '') + '">CHFA 2027-2028 Qualified Allocation Plan</a>, Appendix A, Market Study Guide; rents assume 1.5 people a bedroom, <a href="' + IRC + '">26 U.S.C. 42(g)(2)(C)</a>. The full market study is a member tool.') + '</div>' +
+          'Census ACS 2020-2024 and HUD CHAS 2019-2023 renter households; <a href="' + esc(data.rules && data.rules.sources && data.rules.sources.S5 ? data.rules.sources.S5.url : '') + '">CHFA 2027-2028 Qualified Allocation Plan</a>, Appendix A, Market Study Guide; rents assume 1.5 people a bedroom, <a href="' + IRC + '">26 U.S.C. 42(g)(2)(C)</a>. The full market study is a member tool.') + '</div>' + (q.mix === 'market' && mix ? mixGrid(q, mix, lastWts) : '') +
       '<div class="field-wrap"><label class="field">Land cost ($)<input name="quick:land" type="number" data-money min="0" step="50000" inputmode="numeric" placeholder="example: 5% of cost" value="' + (q.land != null && isFinite(q.land) ? esc(String(q.land)) : '') + '"' + (landProblem(q.land, q.tdc) ? ' aria-invalid="true" aria-describedby="quick-land-why"' : '') + '>' +
         (landProblem(q.land, q.tdc) ? '<span class="hint warn" id="quick-land-why">' + esc(landProblem(q.land, q.tdc)) + '</span>' : landPer) + '</label>' +
         help('land', 'What the land costs, inside the total development cost. Enter 0 if it is donated. Land never earns tax credits, so the more of the cost that is land, the smaller the credit. Leave it blank to use the example budget’s 5%.',
@@ -1244,7 +1245,109 @@
         }).join('') + '</div>' + (allowanceFor(q, sizes).applied ? '' : '<p class="hint warn">Enter an allowance for each size. Until then rents assume the owner pays.</p>') : '') +
         help('util', 'If renters pay their own heat or electric, CHFA’s rent limit has to cover those bills too, so the rent the owner collects is the limit less a utility allowance. Get the allowance for each size from the local housing authority’s schedule. If renters pay, lower the running costs by what the owner no longer pays.',
           '<a href="' + IRC + '">26 U.S.C. 42(g)(2)(B)(ii)</a>: gross rent includes the utility allowance; <a href="https://www.law.cornell.edu/cfr/text/26/1.42-10">26 CFR 1.42-10</a> sets how allowances are figured.') +
-      '</fieldset></div></fieldset>';
+      '</fieldset></div></fieldset>' + waitFields();
+  }
+
+  // The homes by income level and size, in CHFA's own layout (AMI columns, bedroom rows), under the suggested mix
+  // (paul, 29 Dec 2026: "the current page says 33 1-bedroom, 10 2-bedroom, 17 3-bedroom but doesn't suggest amis";
+  // plan https://claude.ai/artifact/SbrQ6XUd3EEGsWCUWZdD9S, built on "Do the six waiting items"). It shows the split
+  // the estimate already prices; nothing here changes a figure. Two flags, each from the engine's own weights:
+  // - uneven: the bedroom split differs from one income level to the next. CHFA's 2027-2028 QAP, 3.O, asks for
+  //   levels spread proportionately over the bedroom mix and more information when they are not.
+  // - thin: a size at a level rests on fewer than THIN qualifying renter households, too few to rely on. The counts
+  //   themselves stay in the members' full market study, as the split's own comment above says.
+  var THIN = 10;
+  function mixShape(q, mix, wts) {
+    var tiers = TIERS.filter(function (t) { return q.tiers[t] > 0 && mix && mix[t]; });
+    if (!tiers.length) return null;
+    var tot = { '1br': 0, '2br': 0, '3br': 0 }, n = 0;
+    tiers.forEach(function (t) { SIZES.forEach(function (b) { tot[b] += mix[t][b]; }); n += Math.round(q.tiers[t]); });
+    // Uneven when a level's split is not what the deal's own split gives that level's homes, or when the levels'
+    // shares differ by more than one home's rounding.
+    var uneven = tiers.length > 1 && tiers.some(function (t) {
+      var nt = Math.round(q.tiers[t]);
+      return SIZES.some(function (b) { return Math.abs(mix[t][b] - nt * tot[b] / n) >= 1; });
+    });
+    var thin = {};
+    if (wts && wts.byTier) tiers.forEach(function (t) { SIZES.forEach(function (b) { if (mix[t][b] > 0 && !(wts.byTier[t] && wts.byTier[t][b] >= THIN)) thin[t + '-' + b] = true; }); });
+    return { tiers: tiers, tot: tot, n: n, uneven: uneven, thin: thin, anyThin: Object.keys(thin).length > 0 };
+  }
+  function mixGrid(q, mix, wts) {
+    var sh = mixShape(q, mix, wts);
+    if (!sh) return '';
+    var qap = data.rules && data.rules.sources && data.rules.sources.S5;
+    var qapLink = qap ? '<a href="' + esc(qap.url) + '">' + esc(qap.title) + '</a>' : 'CHFA’s 2027-2028 Qualified Allocation Plan';
+    var cell = function (t, b) { var v = mix[t][b], th = sh.thin[t + '-' + b]; return '<td class="num' + (th ? ' quick-mix-thin' : '') + '">' + esc(String(v)) + (th ? '<span aria-hidden="true">*</span><span class="visually-hidden"> (few renters)</span>' : '') + '</td>'; };
+    return '<div class="quick-mix-grid" data-quick-mix-grid="1"' + (sh.uneven ? ' data-uneven="1"' : '') + (sh.anyThin ? ' data-thin="1"' : '') + '>' +
+      '<div class="table-scroll"><table><caption>Homes by income level and size, as priced</caption><thead><tr><th scope="col">Beds</th>' +
+      sh.tiers.map(function (t) { return '<th scope="col" class="num">' + t + '%<span class="visually-hidden"> AMI</span></th>'; }).join('') + '<th scope="col" class="num">All</th></tr></thead><tbody>' +
+      SIZES.map(function (b) {
+        return '<tr><th scope="row">' + esc(b.charAt(0)) + '</th>' + sh.tiers.map(function (t) { return cell(t, b); }).join('') + '<td class="num">' + esc(String(sh.tot[b])) + '</td></tr>';
+      }).join('') +
+      '<tr><th scope="row">All</th>' + sh.tiers.map(function (t) { return '<td class="num">' + esc(String(Math.round(q.tiers[t]))) + '</td>'; }).join('') + '<td class="num">' + esc(String(sh.n)) + '</td></tr>' +
+      '</tbody></table></div><p class="hint">Columns are income levels as a share of area median income (AMI); rows are bedrooms.</p>' +
+      (sh.uneven ? '<p class="hint warn quick-mix-uneven">The bedroom split changes from one income level to the next. CHFA asks for income levels spread “proportionately ... throughout the bedroom/bath mix”, and “Projects with disproportionate targeting levels based on bedroom size must provide additional information” (' + qapLink + ', 3.O). A market study for the site would need to explain this split.</p>' : '') +
+      (sh.anyThin ? '<p class="hint quick-mix-thin-note">* Rests on fewer than ' + THIN + ' qualifying renter households in this area, too few to rely on. Check these sizes against a market study for the site.</p>' : '') +
+      '<p class="source-line"><span>Source</span> Census ACS 2020-2024 and HUD CHAS 2019-2023 renter households, counted the CHFA way (under the income limit, rent at most 40% of income, fits the size); CHFA 2026 income and rent limits; quotes from the <a href="' + esc(data && data.rules && data.rules.sources && data.rules.sources.S5 ? data.rules.sources.S5.url : '') + '">CHFA 2027-2028 Qualified Allocation Plan</a>, 3.O.</p>' +
+      '</div>';
+  }
+
+  // Waiting lists (same plan): dated evidence of pent-up demand, typed by the reader, beside the estimate. CHFA's
+  // Market Study Guide asks for each comparable's "# on wait list" and "evidence of pent-up demand"; nothing here
+  // changes the homes, the rents or any capture rate. Counts only: a list of applicants never goes in here (the
+  // members' tool reads a property's own list). Kept in this tab with the rest of the estimate, never in a link.
+  var WAIT_MAX = 6;
+  function monthsOld(ym) {
+    var m = /^(\d{4})-(\d{2})$/.exec(String(ym || ''));
+    if (!m) return null;
+    var now = new Date();
+    return (now.getFullYear() - Number(m[1])) * 12 + (now.getMonth() + 1 - Number(m[2]));
+  }
+  function waitSummary(w) {
+    var comps = (w && w.comps || []).filter(function (c) { return c && (c.name || c.homes > 0 || c.waiting > 0); });
+    var homes = 0, vacant = 0, waiting = 0, withHomes = 0;
+    comps.forEach(function (c) { if (c.homes > 0) { homes += c.homes; withHomes++; if (c.vacant >= 0) vacant += Math.min(c.vacant, c.homes); if (c.waiting >= 0) waiting += c.waiting; } });
+    return { comps: comps, homes: homes, vacant: vacant, waiting: waiting, withHomes: withHomes };
+  }
+  function waitFields() {
+    var w = q.wait || {}, comps = (w.comps || []).slice(0, WAIT_MAX), sm = waitSummary(w), ha = w.ha || {};
+    var rows = comps.concat(comps.length < WAIT_MAX ? [{}] : []);
+    var num = function (name, v, label) { return '<label class="field">' + esc(label) + '<input name="' + name + '" type="number" min="0" step="1" inputmode="numeric" value="' + (v >= 0 && v !== '' && v != null ? esc(String(v)) : '') + '"></label>'; };
+    var txt = function (name, v, label, type) { return '<label class="field">' + esc(label) + '<input name="' + name + '" type="' + (type || 'text') + '" maxlength="80" value="' + esc(String(v || '')) + '"></label>'; };
+    var flag = function (c) {
+      var out = [], age = monthsOld(c.date);
+      if (!c.date) out.push('no date');
+      else if (age != null && age > 12) out.push('older than a year');
+      if (!c.source) out.push('no source');
+      if (c.homes > 0 && c.vacant > c.homes) out.push('more vacant than homes');
+      return out;
+    };
+    var row = function (c, i) {
+      var p = 'quick:wait:c' + i + ':', fl = c.name || c.homes > 0 || c.waiting > 0 ? flag(c) : [];
+      var line = c.homes > 0 ? (c.vacant >= 0 ? Math.round(1000 * Math.min(c.vacant, c.homes) / c.homes) / 10 + '% vacant' : 'vacancy not given') + (c.waiting >= 0 ? ', ' + (Math.round(10 * c.waiting / c.homes) / 10) + ' households waiting a home' : '') : '';
+      return '<fieldset class="quick-wait-row"><legend>' + (c.name ? esc(c.name) : 'Nearby tax credit property ' + (i + 1)) + '</legend><div class="field-grid">' +
+        txt(p + 'name', c.name, 'Property name') + num(p + 'homes', c.homes, 'Homes') + num(p + 'vacant', c.vacant, 'Vacant now') + num(p + 'waiting', c.waiting, 'Households on its waiting list') +
+        txt(p + 'date', c.date, 'As of (month)', 'month') + txt(p + 'source', c.source, 'Who said so (manager, report)') + '</div>' +
+        (line ? '<p class="hint">' + esc(line) + '.</p>' : '') + (fl.length ? '<p class="hint warn">Mark: ' + esc(fl.join(', ')) + '.</p>' : '') + '</fieldset>';
+    };
+    var haAge = monthsOld(ha.date);
+    var overall = sm.withHomes ? '<p class="note quick-wait-sum" data-quick-wait-sum="1">' + esc(String(sm.withHomes)) + (sm.withHomes === 1 ? ' property' : ' properties') + ', ' + esc(String(sm.homes)) + ' homes: ' +
+      esc(String(Math.round(1000 * sm.vacant / sm.homes) / 10)) + '% vacant, ' + esc(String(sm.waiting)) + ' households waiting (' + esc(String(Math.round(10 * sm.waiting / sm.homes) / 10)) + ' a home).</p>' : '';
+    var haLine = ha.waiting > 0 ? '<p class="hint">' + esc(String(ha.waiting)) + ' households on the housing authority’s list' + (ha.area ? ', ' + esc(ha.area) : '') + (ha.date ? ', as of ' + esc(ha.date) : '') + '.' +
+      (!ha.date ? ' Mark: no date.' : haAge != null && haAge > 12 ? ' Mark: older than a year.' : '') + (!ha.source ? ' Mark: no source.' : '') + '</p>' : '';
+    var qap = data.rules && data.rules.sources && data.rules.sources.S5;
+    var qapLink = qap ? '<a href="' + esc(qap.url) + '">' + esc(qap.title) + '</a>' : 'CHFA’s 2027-2028 Qualified Allocation Plan';
+    var fs = '<fieldset class="quick-extra quick-wait"><legend>Waiting lists</legend>' +
+      '<p class="hint">Evidence of demand beside the estimate. Type counts only, never names. Nothing here changes the homes, the rents or the result.</p>' +
+      rows.map(row).join('') + overall +
+      '<fieldset class="quick-wait-row"><legend>Housing authority waiting list</legend><div class="field-grid">' +
+        num('quick:wait:ha:waiting', ha.waiting, 'Households waiting (vouchers or public housing)') + txt('quick:wait:ha:area', ha.area, 'Area it covers (town, county)') +
+        txt('quick:wait:ha:date', ha.date, 'As of (month)', 'month') + txt('quick:wait:ha:source', ha.source, 'Who said so') + '</div>' + haLine + '</fieldset>' +
+      '<p class="note quick-wait-point">Scoring: CHFA gives one point to an applicant who commits to “collecting information on their rental application about whether a resident applicant is on a housing authority waitlist” (' + qapLink + ', Section 5, Housing Authority Waitlist).</p>' +
+      help('wait', 'For each tax credit property near the site, ask its manager how many homes it has, how many are empty and how many households are waiting, and the month they told you. CHFA’s market study table lists the same for each comparable. A long list beside low vacancy is evidence of demand the census counts may miss. It does not lower the capture rate: CHFA counts demand from outside the market area only “where warranted and documented.”',
+        qapLink + ', Appendix A, Market Study Guide: “Vacancies and Wait Lists”, “# on wait list” and “evidence of pent-up demand”.') + '</fieldset>';
+    var now = sm.withHomes ? sm.waiting + ' waiting at ' + sm.withHomes + (sm.withHomes === 1 ? ' property' : ' properties') : ha.waiting > 0 ? ha.waiting + ' on the housing authority list' : 'none entered';
+    return fold('wait', 'Waiting lists', now, fs);
   }
 
   // The lender and investor terms: closed by default; each field starts at the live page's default and says where it comes from.
@@ -1499,6 +1602,13 @@
     else if (n === 'quick:p123pay') q.p123 = { mode: (q.p123 && q.p123.mode) || 'pilot', pay: t.value === 'interest_only' ? 'interest_only' : 'amortizing' };
     else if (n.indexOf('quick:softRate:') === 0) { q.softRate = q.softRate || {}; q.softRate[n.slice(15)] = t.value === '' ? '' : Math.max(0, Number(t.value) || 0); }
     else if (n.indexOf('quick:soft:') === 0) { q.soft = q.soft || {}; q.soft[n.slice(11)] = Math.max(0, Number(t.value) || 0); }
+    else if (n.indexOf('quick:wait:') === 0) {
+      var wp = n.slice(11).split(':'), wv = String(t.value).trim(), isNum = /^(homes|vacant|waiting)$/.test(wp[1]);
+      var val = isNum ? (wv === '' || !(Number(wv) >= 0) ? null : Math.round(Number(wv))) : wv.slice(0, 80);
+      q.wait = q.wait || {}; q.wait.comps = q.wait.comps || [];
+      if (wp[0] === 'ha') { q.wait.ha = q.wait.ha || {}; q.wait.ha[wp[1]] = val; }
+      else { var wi = Number(wp[0].slice(1)); if (wi >= 0 && wi < WAIT_MAX && /^(name|homes|vacant|waiting|date|source)$/.test(wp[1])) { while (q.wait.comps.length <= wi) q.wait.comps.push({}); q.wait.comps[wi][wp[1]] = val; } }
+    }
     else if (n === 'quick:mix') q.mix = ['market', '1br', '2br', '3br'].indexOf(t.value) > -1 ? t.value : 'market';
     // A land cost stays as typed, even one that cannot be used: landProblem says why and the estimate waits (audit F2).
     else if (n === 'quick:land') { var ld = String(t.value).trim(); q.land = ld === '' ? null : isFinite(Number(ld)) ? Math.round(Number(ld)) : NaN; }
@@ -1542,7 +1652,7 @@
     Shell.render();
   });
 
-  global.LabDealQuick = { view: view, kind: function () { return kind; }, lead: function () { return kind === 'sale' ? null : lastLead; }, build: build, pilotCap: pilotCap, pilotAward: pilotAward, softCtx: softCtx, tranches: tranches, scaledLines: scaledLines, scaledOpex: scaledOpex, splitHomes: splitHomes, marketMix: marketMix, allowanceFor: allowanceFor, sizeTotals: sizeTotals, permRate: permRate, boostFor: boostFor, designations: designations, stateCap: stateCap, stateGone: stateGone, YEARS: YEARS, softCap: softCap, SOFT: SOFT, TIERS: TIERS, START: START,
+  global.LabDealQuick = { view: view, kind: function () { return kind; }, lead: function () { return kind === 'sale' ? null : lastLead; }, build: build, pilotCap: pilotCap, pilotAward: pilotAward, softCtx: softCtx, tranches: tranches, scaledLines: scaledLines, scaledOpex: scaledOpex, splitHomes: splitHomes, marketMix: marketMix, mixShape: mixShape, waitSummary: waitSummary, THIN: THIN, allowanceFor: allowanceFor, sizeTotals: sizeTotals, permRate: permRate, boostFor: boostFor, designations: designations, stateCap: stateCap, stateGone: stateGone, YEARS: YEARS, softCap: softCap, SOFT: SOFT, TIERS: TIERS, START: START,
     place: pagePlace, fullTool: fullTool, handoff: handoff, rentalParams: rentalParams, saleParams: saleParams, landProblem: landProblem, adopt: adopt,
     committedGapCard: committedGapCard,
     _inputs: function () { return data && q.county ? build(q, data, mods()) : null; },

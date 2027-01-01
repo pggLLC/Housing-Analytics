@@ -2774,6 +2774,21 @@ section.quick #quick-result > div[data-out="gapIfAwarded"] { order: -1; border-s
 /* One plain link to the same check for the other kind of home, under the page's answer (paul, 29 Dec 2026). */
 .page-other { margin: 0 0 .75rem; font-size: 16px; font-weight: 600; }
 .page-other a { display: inline-flex; align-items: center; min-height: 44px; }
+/* Homes by income level and size under the suggested mix, and the waiting lists fold (deal sizing plan, 29 Dec 2026). */
+.quick .quick-mix-grid { grid-column: 1 / -1; width: 100%; max-width: 40rem; margin: .25rem 0 0; }
+.quick .quick-mix-grid th[scope="row"] { width: 4.5rem; }
+.quick .quick-mix-grid table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .9rem; }
+.quick .quick-mix-grid caption { text-align: left; font-weight: 700; padding: .4rem .6rem; }
+.quick .quick-mix-grid th, .quick .quick-mix-grid td { padding: .3rem .6rem; border-top: 1px solid var(--line); text-align: left; }
+.quick .quick-mix-grid .num { text-align: right; }
+.quick .quick-mix-grid tbody tr:last-child { font-weight: 700; }
+.quick .quick-mix-thin { color: var(--muted); }
+.quick .quick-wait-row { margin: .5rem 0; padding: .5rem .75rem; border: 1px solid var(--line); border-radius: 6px; }
+.quick .quick-wait-row > legend { font-weight: 700; padding: 0 .25rem; }
+@media (max-width: 480px) { .quick .quick-mix-grid th, .quick .quick-mix-grid td { padding: .3rem .35rem; } .quick .quick-mix-grid table { font-size: .85rem; } }
+.quick .quick-mix-grid .table-scroll table { min-width: 0; table-layout: fixed; }
+@media (max-width: 480px) { .quick .quick-mix-grid th[scope="row"], .quick .quick-mix-grid thead th:first-child { width: 4.25rem; } }
+
 
 /* Site guide drawings (paul 29 Dec 2026, "more graphic / have flow charts"): the four menus as doors, the five
    steps as a flow chart that forks for the three kinds of building, and a path of stops on each how-to. */
@@ -2825,3 +2840,15 @@ section.quick #quick-result > div[data-out="gapIfAwarded"] { order: -1; border-s
 .sg-path li { position: relative; display: inline-flex; align-items: center; gap: .45rem; padding: .35rem .8rem .35rem .35rem; background: var(--tint); border: 1px solid var(--line); border-radius: 999px; font-size: 14px; font-weight: 600; line-height: 1.25; }
 .sg-path .g-card-n { width: 1.5rem; height: 1.5rem; font-size: 13px; flex: none; }
 .sg-path li:not(:last-child)::after { content: "\2192"; position: absolute; right: -1.2rem; font-weight: 700; color: var(--pine); }
+
+/* The findings list (paul, 31 Dec 2026): "On this page" with one sentence a section, so the page top says what the
+   page found. Same links as the row of chips it replaces; one card, two columns on a wide screen. */
+.on-this-page.otp-says { position: static; margin: 1rem 0 1.25rem; padding: 1rem 1.1rem; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+.on-this-page.otp-says .otp-title { font-size: 1.05rem; letter-spacing: 0; text-transform: none; color: var(--ink); margin: 0 0 .6rem; font-family: var(--font-display, inherit); }
+.on-this-page.otp-says ol { display: grid; grid-template-columns: minmax(0, 1fr); gap: .65rem 1.75rem; border-left: 0; }
+@media (min-width: 900px) { .on-this-page.otp-says ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.on-this-page.otp-says li { line-height: 1.45; color: var(--ink-soft); }
+.on-this-page.otp-says a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; margin: 0; border: 0; border-radius: 0; background: none; font-weight: 700; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.on-this-page.otp-says a:hover { color: var(--green); }
+.on-this-page.otp-says .otp-say { display: block; margin-top: -.35rem; }
+.guide-layout.guide-wide { grid-template-columns: minmax(0, 1fr); }

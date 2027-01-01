@@ -522,6 +522,9 @@
       'Transit: ' + (shown(bandOf(doc, 'transit_reach', r.transit_reach)) || 'No data') + ', ' + pct(r.transit_reach) + ' within a 10-minute walk of a fixed-route stop'];
     var srcLine = 'Sources: Census TIGER/Line 2025 streets; CPW COTREX trails; 2020 Census homes; LEHD LODES 2023 jobs; OpenStreetMap, HRSA and CDOT services.|Built ' + String(doc.meta.generated).slice(0, 10) + ' (Housing-Analytics, data/market/walk_bike_access_co.json). Routes by street and trail; hills not counted; sidewalks and bike lanes where local maps exist. Transit zone: OEDIT THIZ map.';
     var figSrc = '<p class="metric-source">Source: COHO walking and biking access, from Census TIGER/Line 2025 streets, CPW COTREX trails and 2020 Census homes; built ' + esc(String(doc.meta.generated).slice(0, 10)) + '.</p>';
+    out += T.onThisPage([{ id: 'wb-card', title: r.kind === 'bg' ? 'Around ' + r.name : r.name, say: lines.join('. ') + '.' },
+      { id: 'wb-all', title: 'Every place', say: 'All ' + Object.keys(doc.places).length + ' towns and 64 counties, sortable.' },
+      { id: 'wb-about', title: 'How this is measured', say: 'Routes by street and trail, not straight lines; hills not counted.' }], true);
     out += '<section class="wb-place" id="wb-card" data-title="' + esc('Walking and biking: ' + (r.name || '')) + '" data-lines="' + esc(lines.join('|')) + '" data-source="' + esc(srcLine) + '">' +
       '<p class="print-only wb-print-title">Walking and biking \u00b7 COHO Analytics \u00b7 ' + esc(String(doc.meta.generated).slice(0, 10)) + '</p>' + '<h2>' + esc(r.kind === 'bg' ? 'Around ' + r.name : r.name) + (r.homes ? ' <span class="note">' + esc(num(r.homes)) + ' homes</span>' : '') + '</h2>' +
       (r.kind === 'bg' ? '<p class="note">Readings for the 2010 block group this address sits in, the smallest area the file reports.' + (G && G.precisionTag ? G.precisionTag(G.precision(q.get('ps'), label), q.get('ps')) : '') + '</p>' : '') +

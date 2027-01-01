@@ -697,6 +697,23 @@
       "title": "Retired and replaced",
       "no_sources": "Records method changes already specified in their own sections (m-need-demand and the growth scenarios); each row matches an entry of scripts/audit/nothing-lost/retired-methods.json, whose wording paul approves before it goes in.",
       "sources": []
+    },
+    {
+      "section": "m-econ-areas",
+      "title": "Economy and building costs: regions and counties",
+      "sources": [
+        {
+          "file": "hub/economy.js",
+          "function": "areaStats",
+          "sha": "efafadc42d4c7bd0"
+        },
+        {
+          "file": "hub/economy.js",
+          "function": "regionSay",
+          "sha": "13d095d6dd08a998"
+        }
+      ],
+      "reviewed": "2027-01-01"
     }
   ]
 }
