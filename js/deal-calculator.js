@@ -6281,7 +6281,9 @@
         var notRepaid = !!(dfrNote && dfrNote.passes === false && dfrNote.owed > 0.5);
         var unpaidNote = notRepaid ? ' Cash flow leaves ' + fmt(dfrNote.owed) + ' of the deferred fee unpaid after year ' + dfrNote.years +
           ', so it is not repaid within CHFA\'s 15-year review (' + (dfrNote.citation || 'QAP 2.B') + ').' : '';
-        if (deferredDevFee >= deferredCap - 1 && gapBeforeDeferred > deferredCap) {
+        // Half a dollar of slack, as the remaining-gap line uses: a gap that equals the cap to the cent is filled, not
+        // capped (a float tie flipped this note as FRED moved the rate by 0.02 points, 1 Jan 2027).
+        if (deferredDevFee >= deferredCap - 1 && gapBeforeDeferred > deferredCap + 0.5) {
           autoNote.textContent = (repayCap && repayCap.binds
             ? 'Hit cap: deferring max ' + fmt(deferredCap) + ', what cash flow repays in years 1 to ' + repayCap.years +
               ' (the ' + (deferredPctSlider * 100).toFixed(0) + '% slider allows ' + fmt(repayCap.bySlider) + '; QAP 2.B).'
