@@ -537,7 +537,10 @@
       });
     }
     if (items.length < TAB_MIN) { if (old) old.remove(); return; }
-    var key = items.map(function (x) { return x.id; }).join('|');
+    // The key holds each tab's words as well as its address: a heading renamed after the row was drawn (Elections'
+    // "On the ballot" gains the election date once its data loads) redraws the row, or its tab kept the old words
+    // (nothing-lost on HA #3611, 1 run in 3).
+    var key = items.map(function (x) { return x.id + '=' + x.label; }).join('|');
     if (old && old.getAttribute('data-key') === key) return;
     if (old) old.remove();
     var route = location.hash.slice(2).split('?')[0];
