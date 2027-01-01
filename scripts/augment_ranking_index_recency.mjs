@@ -76,12 +76,28 @@ function _haversineMiles(latA, lonA, latB, lonB) {
   return 2 * R * Math.asin(Math.sqrt(a));
 }
 
+// CHFA spells a town as people do ("Canon City", "Commerce City", "Ft.
+// Collins"); the index labels it with Census's type in brackets ("Cañon City
+// (city)"). Only that bracketed type is dropped. Dropping a bare trailing
+// "city"/"village" as well, as this did until Jan 2027, turned CHFA's "Canon
+// City" into "canon" while the label stayed "canon city", so Cañon City,
+// Central City, Commerce City and Greenwood Village read as never funded.
+const CITY_ALIASES = new Map([
+  // CHFA's property file misspells one Colorado Springs property (Shooks Run, 2019).
+  ['colordo springs', 'colorado springs'],
+]);
 function _normCity(s) {
-  return String(s || '')
+  const k = String(s || '')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
-    .replace(/\s*\(?(city|town|cdp|cdp\.|village)\)?\s*$/i, '')
+    .replace(/\s*\((city|town|cdp|village)\)\s*$/, '')
+    .replace(/\bft\b\.?/g, 'fort')
+    .replace(/\bst\b\.?/g, 'saint')
+    .replace(/\bmt\b\.?/g, 'mount')
     .replace(/[^a-z0-9 ]+/g, '')
+    .replace(/\s+/g, ' ')
     .trim();
+  return CITY_ALIASES.get(k) || k;
 }
 
 function _recencyScore(lastYear) {
@@ -122,6 +138,17 @@ async function main() {
   // Counties are keyed by CHFA's own CNTY_FIPS, not by name: a county's
   // name ("Denver County") never equals a PROJ_CTY, so name matching alone
   // stamped all 64 counties with 0 projects and "never funded".
+  // Two places share a name in two counties (Glendale city, Arapahoe, and
+  // Glendale CDP, Boulder; Coal Creek town and CDP). For those names an award
+  // counts only for the place in the award's county.
+  const placesPerName = new Map();
+  for (const e of (ri.rankings || [])) {
+    if (e.type === 'county') continue;
+    const k = _normCity(e.name);
+    placesPerName.set(k, (placesPerName.get(k) || 0) + 1);
+  }
+  const placeKey = (city, fips) => (placesPerName.get(city) > 1 ? city + '|' + (fips || '') : city);
+
   let unattributedToCounty = 0;
   const chfaByCity = new Map();
   const chfaByCounty = new Map();
@@ -129,7 +156,7 @@ async function main() {
     const p = f.properties || {};
     const city = _normCity(p.PROJ_CTY || p.PROJ_CITY);
     const fips = /^08\d{3}$/.test(String(p.CNTY_FIPS || '')) ? String(p.CNTY_FIPS) : null;
-    if (city) _accumulate(chfaByCity, city, p);
+    if (city) _accumulate(chfaByCity, placeKey(city, fips), p);
     if (fips) _accumulate(chfaByCounty, fips, p);
     else unattributedToCounty++;
   }
@@ -205,9 +232,9 @@ async function main() {
       m.set(k, c);
     };
     for (const a of (bridge.awards || [])) {
-      const city = _normCity(a.city);
-      if (city) { byCity.set(city, (byCity.get(city) || 0) + 1); addCredits(creditsByCity, city, a); }
       const fips = countyForPoint(countyIdx, Number(a.lon), Number(a.lat));
+      const city = _normCity(a.city) && placeKey(_normCity(a.city), fips);
+      if (city) { byCity.set(city, (byCity.get(city) || 0) + 1); addCredits(creditsByCity, city, a); }
       if (fips) { byCounty.set(fips, (byCounty.get(fips) || 0) + 1); addCredits(creditsByCounty, fips, a); }
       else console.warn(label + ' award outside every county boundary (not counted for any county): ' + a.name);
     }
@@ -222,7 +249,7 @@ async function main() {
   let neverFunded = 0;
   for (const e of (ri.rankings || [])) {
     const isCounty = e.type === 'county';
-    const cityKey = _normCity(e.name);
+    const cityKey = isCounty ? null : placeKey(_normCity(e.name), e.containingCounty);
     const chfaAgg = (isCounty ? chfaByCounty.get(e.geoid) : chfaByCity.get(cityKey)) || null;
     const r1n     = (isCounty ? r1ByCounty.get(e.geoid) : r1ByCity.get(cityKey)) || 0;
     const r2n     = (isCounty ? r2ByCounty.get(e.geoid) : r2ByCity.get(cityKey)) || 0;
