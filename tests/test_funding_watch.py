@@ -898,7 +898,7 @@ def test_a_change_already_reported_is_not_posted_again(tmp_path):
     change again. It was opened anew once closed (#3603, then #3612) and commented daily
     while open (#2789). A report whose key is already on the marker's issue is skipped; a
     different change is still posted (funding-watch-repeats.js)."""
-    page = {"id": "guide:chfa-colorado-state-ahtc", "url": "https://x", "agency": "CHFA", "programs": [],
+    page = {"id": "guide:chfa-colorado-state-ahtc", "url": "https://chfa.localhost/ahtc", "agency": "CHFA", "programs": [],
             "key_lines": {"added": ["2026 State AHTC report"], "removed": []}}
     summary = {"generated_at": "2026-12-31T06:37:06Z",
                "changes": {"changed_pages": [page], "new_federal_notices": [], "newly_unverifiable": []},
@@ -919,7 +919,7 @@ def test_a_change_already_reported_is_not_posted_again(tmp_path):
 def test_a_report_cut_off_partway_is_posted_again(tmp_path):
     """A long report goes out in parts; the key is on the last part only, so a run that
     failed after part 1 does not make the retry skip the parts never posted (Codex, #3622)."""
-    notices = [{"key": f"grants.gov:{i}", "source": "grants.gov", "query": "housing", "url": f"https://g/{i}",
+    notices = [{"key": f"grants.gov:{i}", "source": "grants.gov", "query": "housing", "url": f"https://grants.localhost/{i}",
                 "title": f"Housing grant number {i} " + "x" * 120} for i in range(600)]
     summary = {"generated_at": "2026-12-31T06:37:06Z",
                "changes": {"changed_pages": [], "new_federal_notices": notices, "newly_unverifiable": []},

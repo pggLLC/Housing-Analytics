@@ -8,7 +8,7 @@ const require = createRequire(import.meta.url);
 const { reportKey, keyMark, alreadyReported, REPEAT_WINDOW_DAYS } = require('../scripts/audit/funding-watch-repeats.js');
 
 const MARKER = '<!-- funding-watch:guide:chfa-colorado-state-ahtc -->';
-const REPORT = '# Funding page changed: [guide:chfa-colorado-state-ahtc](https://chfainfo.com/x)\n\nLines added:\n```\n2026 State AHTC report\n```';
+const REPORT = '# Funding page changed: [guide:chfa-colorado-state-ahtc](https://chfa.localhost/ahtc)\n\nLines added:\n```\n2026 State AHTC report\n```';
 
 // A fake of the two GitHub calls the check makes.
 function fakeGithub({ closed = [], comments = {} } = {}) {
