@@ -633,6 +633,9 @@
       url: _shareUrl(_serialize()),
       inputProvenance: _provenanceMap(),
       reportMeta: buildReportMeta(result),
+      // The mortgage rate's basis: placeholder (the page's 6.50%, not sourced) until the Treasury hint or a person
+      // writes the field; the reason says whether the Treasury rate failed to load.
+      permRate: window.__DealCalc && window.__DealCalc.getPermRateStatus ? window.__DealCalc.getPermRateStatus() : null,
       inputs: {},
       tranches: [],
       // Added after `inputs`; importers that read only inputs/tranches are
@@ -758,6 +761,11 @@
       if (el && el.tagName === 'SELECT' && el.selectedIndex > -1 && el.options[el.selectedIndex]) shown = el.options[el.selectedIndex].text.replace(/\s+/g, ' ').trim();
       rows.push(['input.' + key, snapshot.inputs[key], shown, '']);
     });
+    // The rate row says when it is the page's placeholder, not a sourced rate (release check, 31 Dec 2026).
+    var pr = snapshot.permRate;
+    if (snapshot.dealMode === 'rental' && pr && pr.placeholder) {
+      rows.push(['input.rate.basis', 'placeholder', 'Mortgage rate ' + (pr.value != null ? pr.value.toFixed(2) + '%' : '') + ': placeholder, not sourced', pr.reason || '']);
+    }
     var meta = snapshot.reportMeta || {};
     (meta.sources || []).forEach(function (src, i) {
       var dated = [src.vintage, src.effectiveDate ? 'effective ' + src.effectiveDate : '', src.geography].filter(Boolean).join(' · ');

@@ -4379,7 +4379,7 @@
         </div>
         <div>
           <span style="color:var(--muted);display:block;margin-bottom:0.25rem;">Interest Rate</span>
-          <span id="dc-assump-rate" style="font-weight:700;">6.5%</span>
+          <span id="dc-assump-rate" style="font-weight:700;">6.50% (placeholder, not sourced)</span>
           <span style="color:var(--muted);"> (edit in Debt sizing inputs)</span>
         </div>
         <div>
@@ -4885,13 +4885,10 @@
       if (!el) return;
       el.addEventListener('input', function () {
         var dcrEl = document.getElementById('dc-dcr');
-        var rateEl = document.getElementById('dc-rate');
         var termEl = document.getElementById('dc-term');
         var assumDcr = document.getElementById('dc-assump-dcr');
-        var assumRate = document.getElementById('dc-assump-rate');
         var assumTerm = document.getElementById('dc-assump-term');
         if (assumDcr && dcrEl) assumDcr.textContent = parseFloat(dcrEl.value).toFixed(2);
-        if (assumRate && rateEl) assumRate.textContent = parseFloat(rateEl.value).toFixed(1) + '%';
         if (assumTerm && termEl) assumTerm.textContent = parseInt(termEl.value, 10) + ' years';
       });
     });
@@ -9528,6 +9525,45 @@
   document.addEventListener('input', function (e) { if (e.target && e.target.id === 'dc-rate') _permRateWritten = true; }, true);
   document.addEventListener('change', function (e) { if (e.target && e.target.id === 'dc-rate') _permRateWritten = true; }, true);
 
+  // The rate field's 6.50% is the template's offline placeholder, not a sourced rate (release check, 31 Dec 2026).
+  // Until the Treasury hint or a person writes the field, the page, the PDF, the CSV and the deal file say so; when
+  // the Treasury rate or the spread does not load, a visible note says that too, instead of staying silent.
+  var _permRateLoadFailed = false;
+  var PERM_RATE_FAILED = 'The 10-year Treasury rate or the rate spread did not load, so the mortgage rate is the page\u2019s starting value, not a sourced rate. Enter your lender\u2019s rate.';
+  var PERM_RATE_PENDING = 'The mortgage rate is the page\u2019s placeholder, not sourced, until the 10-year Treasury rate loads.';
+  function permRateStatus() {
+    var el = document.getElementById('dc-rate');
+    var placeholder = !_permRateWritten && !!el && el.value === el.defaultValue;
+    var v = el ? parseFloat(el.value) : NaN;
+    return { placeholder: placeholder, value: isFinite(v) ? v : null, treasuryLoaded: !_permRateLoadFailed,
+      reason: placeholder ? (_permRateLoadFailed ? PERM_RATE_FAILED : PERM_RATE_PENDING) : null };
+  }
+  function paintPermRateLabel() {
+    var st = permRateStatus(), el = document.getElementById('dc-assump-rate');
+    if (el && st.value != null) el.textContent = st.value.toFixed(2) + '%' + (st.placeholder ? ' (placeholder, not sourced)' : '');
+  }
+  document.addEventListener('input', function (e) {
+    if (!e.target || e.target.id !== 'dc-rate') return;
+    setTimeout(function () {
+      paintPermRateLabel();
+      var target = document.getElementById('dc-freddie-benchmark');
+      if (_permRateLoadFailed && target) _paintPermRateFailedNote(target);
+    }, 0);
+  });
+  function _permRateLoadFailedNote(target) {
+    _permRateLoadFailed = true;
+    var input = document.getElementById('dc-rate');
+    if (permRateStatus().placeholder && input && window.InputProvenance) window.InputProvenance.missing(input, 'Placeholder, not sourced: the 10-year Treasury rate did not load. Enter your lender\u2019s rate.');
+    _paintPermRateFailedNote(target);
+    paintPermRateLabel();
+  }
+  function _paintPermRateFailedNote(target) {
+    var st = permRateStatus();
+    target.innerHTML = '<p id="dc-perm-rate-placeholder" role="status" style="margin:0;padding:.35rem .5rem;border-left:3px solid var(--warn);background:var(--warn-dim);color:var(--text);">' +
+      (st.placeholder ? '<strong>Placeholder rate, not sourced.</strong> ' + _escHtml(PERM_RATE_FAILED)
+        : 'The 10-year Treasury rate did not load, so no rate hint is shown. The rate above is yours.') + '</p>';
+  }
+
   function _initFreddieBenchmark() {
     function _go() {
       var target = document.getElementById('dc-freddie-benchmark');
@@ -9541,7 +9577,7 @@
         var a = res[1] && res[1].permRateSpreadOverTreasury;
         var spread = a && Number.isFinite(a.spreadPct) && a.spreadPct >= 0 ? a.spreadPct : null;
         if (!t10 || spread == null) {
-          target.textContent = '';
+          _permRateLoadFailedNote(target);
           return;
         }
         target.innerHTML =
@@ -9590,7 +9626,8 @@
         // rule; a rate the user typed or a shared link restored, even 6.5,
         // is left alone.
         if (!_permRateWritten) apply(t10.value + spread);
-      }).catch(function () { /* silent — graceful degradation */ });
+        paintPermRateLabel();
+      }).catch(function () { _permRateLoadFailedNote(target); });
     }
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', function () { setTimeout(_go, 200); });
@@ -9637,6 +9674,7 @@
     },
     mixSource: function (o) { return countySource(o); },
     getGapFillers: function () { return _gapFillExport == null ? null : JSON.parse(JSON.stringify(_gapFillExport)); },
+    getPermRateStatus: permRateStatus,
     getPermanentFinancing: function () { return _lastPermanentFinancing == null ? null : JSON.parse(JSON.stringify(_lastPermanentFinancing)); },
     getDohSchedules: function () { return _lastDohSchedules == null ? null : JSON.parse(JSON.stringify(_lastDohSchedules)); },
     updateAmiLimitsFromFmr: updateAmiLimitsFromFmr,

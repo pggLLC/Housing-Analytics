@@ -597,10 +597,10 @@
         {
           "file": "js/deal-report-pdf.js",
           "function": "rentalBody",
-          "sha": "1e8638a1a6a053b7"
+          "sha": "e681678b9c04875d"
         }
       ],
-      "reviewed": "2026-12-31"
+      "reviewed": "2027-01-01"
     },
     {
       "section": "m-calc-rate",
@@ -609,10 +609,10 @@
         {
           "file": "js/deal-calculator.js",
           "function": "_initFreddieBenchmark",
-          "sha": "7700de768c2039ad"
+          "sha": "96135e119b2c1880"
         }
       ],
-      "reviewed": "2026-12-29"
+      "reviewed": "2027-01-01"
     },
     {
       "section": "m-calc-mihtc",

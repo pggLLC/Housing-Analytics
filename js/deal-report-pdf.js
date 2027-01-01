@@ -515,7 +515,8 @@
     w.heading('Main assumptions', 2);
     w.kv([
       ['Credit pricing', num(r.equityPrice) ? '$' + r.equityPrice.toFixed(2) + ' per credit' : 'not available'],
-      ['Mortgage rate', num(r.interestRate) ? r.interestRate.toFixed(2) + '%' : 'not available'],
+      ['Mortgage rate', num(r.interestRate) ? r.interestRate.toFixed(2) + '%' +
+        (s.snapshot.permRate && s.snapshot.permRate.placeholder && !(r.permLoan && r.permLoan.applied) ? ' (placeholder, not sourced' + (s.snapshot.permRate.treasuryLoaded === false ? ': the 10-year Treasury rate did not load; enter your lender\'s rate)' : ')') : '') : 'not available'],
       ['Mortgage term', num(r.term) ? r.term + ' years' : 'not available'],
       ['Debt coverage the lender requires', num(r.dcr) ? times2(r.dcr) : 'not available'],
       ['Developer fee', num(r.devfeePct) ? pct(r.devfeePct) + ' of cost (' + shown(o, 'developerFee') + ')' : shown(o, 'developerFee')],

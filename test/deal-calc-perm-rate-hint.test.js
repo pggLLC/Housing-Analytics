@@ -71,6 +71,8 @@ async function render(fred, typedRate, beforeFred) {
   assert.strictEqual(doc.getElementById('dc-rate').value, (t10.value + spread).toFixed(2),
     'an untouched rate field starts at the hint, so the page shows one rate rule');
   assert(!doc.getElementById('dc-perm-spread').closest('label[for], label').querySelector('#dc-rate'), 'spread input is not inside the Interest Rate label');
+  assert.strictEqual(doc.getElementById('dc-perm-rate-placeholder'), null, 'no placeholder note when the 10-year value loads');
+  assert.strictEqual(doc.getElementById('dc-assump-rate').textContent, (t10.value + spread).toFixed(2) + '%', 'a sourced rate carries no placeholder label');
 
   doc.getElementById('dc-perm-spread').value = '2.00';
   doc.getElementById('dc-perm-spread').dispatchEvent(new window.Event('input'));
@@ -112,6 +114,10 @@ async function render(fred, typedRate, beforeFred) {
   assert.strictEqual(doc3.getElementById('dc-perm-hint'), null, 'no hint without a 10-year value');
   assert.strictEqual(doc3.getElementById('dc-freddie-apply'), null, 'no apply button without a 10-year value');
   assert.strictEqual(doc3.getElementById('dc-rate').value, doc3.getElementById('dc-rate').defaultValue, 'no 10-year value leaves the placeholder rate');
+  // ...and says so, instead of staying silent (release check, 31 Dec 2026).
+  const note3 = doc3.getElementById('dc-perm-rate-placeholder');
+  assert(note3 && /did not load/.test(note3.textContent) && /^Placeholder rate, not sourced\./.test(note3.textContent), 'a missing 10-year value shows the placeholder note');
+  assert.strictEqual(doc3.getElementById('dc-assump-rate').textContent, '6.50% (placeholder, not sourced)', 'the assumptions panel labels the placeholder');
 
   console.log('All Deal Calculator perm-rate hint tests passed.');
 })().catch((err) => { console.error(err); process.exit(1); });
