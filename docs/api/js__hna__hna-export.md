@@ -107,10 +107,6 @@ The other home value readings the place page sets beside the headline
 
 Why the readings differ, saying only what the file shows.
 
-### `_snapshotRows(d)`
-
-Executive-snapshot rows, labelled as the page's stat cards are.
-
 ### `CENSUS_GAP_NOTE`
 
 AMI-gap rows: numbers kept as numbers, a real 0 kept as 0.
@@ -135,6 +131,15 @@ The 90% margin COHO works out for each band's shown count from HUD's CHAS cell m
 
 The likely range the place page shows beside HUD's count: the count plus or minus COHO's margin from HUD's CHAS cell margins, each end
  rounded to the nearest 10, the low end never below 0. Null without a margin or a shortfall.
+
+### `_hudLikelyText(range)`
+
+paul 30 Dec 2026 (card, "Margin line where range hits 0"): a low end of 0 comes from cutting the margin at zero, not from
+ evidence, so where the range reaches 0 the download gives the margin, as the place page does.
+
+### `_hudShortSmallFromPage()`
+
+Bands the card leaves blank because HUD's sample has fewer than 50 renter households (the card's data-small).
 
 ### `_hudShortRawFromPage()`
 

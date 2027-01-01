@@ -1,6 +1,6 @@
 # API reference
 
-_Auto-generated from JSDoc — 2026-12-26. Regenerated weekly by `.github/workflows/docs-sync.yml` and on every `npm run docs:api`._
+_Auto-generated from JSDoc — 2026-12-31. Regenerated weekly by `.github/workflows/docs-sync.yml` and on every `npm run docs:api`._
 
 Only modules with at least one JSDoc-commented symbol are indexed. To get a module on this page, add a `/** ... */` comment on any exported function, constant, or class.
 
@@ -14,6 +14,7 @@ Only modules with at least one JSDoc-commented symbol are indexed. To get a modu
 | [`affordability-metrics-panel.js`](./js__affordability-metrics-panel.md) | affordability-metrics-panel. | 4 |
 | [`agency-funding-model.js`](./js__agency-funding-model.md) | agency-funding-model. | 1 |
 | [`agency-funding.js`](./js__agency-funding.md) | agency-funding. | 0 |
+| [`app-back.js`](./js__app-back.md) | app-back. | 0 |
 | [`audit-hook.js`](./js__audit-hook.md) | audit-hook. | 0 |
 | [`cache-manager.js`](./js__cache-manager.md) | js/cache-manager. | 1 |
 | [`census-geo.js`](./js__census-geo.md) | Census snapshot (ACS Profile) with geography dropdowns for: | 0 |
@@ -57,6 +58,7 @@ Only modules with at least one JSDoc-commented symbol are indexed. To get a modu
 | [`deal-operating-budget.js`](./js__deal-operating-budget.md) | Operating budget and other income in the Division of Housing layout (DOH PR 2). | 6 |
 | [`deal-permanent-financing.js`](./js__deal-permanent-financing.md) | Permanent financing in the Division of Housing layout (DOH PR 3). | 4 |
 | [`deal-report-pdf.js`](./js__deal-report-pdf.md) | Deal Calculator report PDF: a short written report of the deal, not a | 0 |
+| [`deal-start-cost.js`](./js__deal-start-cost.md) | js/deal-start-cost. | 0 |
 | [`deal-summary.js`](./js__deal-summary.md) | deal-summary. | 0 |
 | [`discovery-ui-handler.js`](./js__discovery-ui-handler.md) | _no header_ | 3 |
 | [`economic-section-callouts.js`](./js__economic-section-callouts.md) | economic-section-callouts. | 0 |
@@ -64,6 +66,7 @@ Only modules with at least one JSDoc-commented symbol are indexed. To get a modu
 | [`funding-fit.js`](./js__funding-fit.md) | funding-fit. | 4 |
 | [`funding-region-map.js`](./js__funding-region-map.md) | funding-region-map. | 0 |
 | [`funding-vs-need.js`](./js__funding-vs-need.md) | funding-vs-need. | 0 |
+| [`gap-fillers.js`](./js__gap-fillers.md) | js/gap-fillers. | 4 |
 | [`geo-search.js`](./js__geo-search.md) | geo-search. | 0 |
 | [`glossary.js`](./js__glossary.md) | glossary. | 1 |
 | [`green-building.js`](./js__green-building.md) | js/green-building. | 0 |
@@ -85,7 +88,7 @@ Only modules with at least one JSDoc-commented symbol are indexed. To get a modu
 | [`legislative-tracker.js`](./js__legislative-tracker.md) | js/legislative-tracker. | 6 |
 | [`lihtc-concept-card-renderer.js`](./js__lihtc-concept-card-renderer.md) | js/lihtc-concept-card-renderer. | 7 |
 | [`lihtc-deal-predictor-enhanced.js`](./js__lihtc-deal-predictor-enhanced.md) | js/lihtc-deal-predictor-enhanced. | 8 |
-| [`lihtc-deal-predictor.js`](./js__lihtc-deal-predictor.md) | js/lihtc-deal-predictor. | 11 |
+| [`lihtc-deal-predictor.js`](./js__lihtc-deal-predictor.md) | js/lihtc-deal-predictor. | 10 |
 | [`lihtc-project-size.js`](./js__lihtc-project-size.md) | js/lihtc-project-size. | 0 |
 | [`local-incentives-data.js`](./js__local-incentives-data.md) | js/local-incentives-data. | 8 |
 | [`local-incentives.js`](./js__local-incentives.md) | js/local-incentives. | 0 |
@@ -254,7 +257,7 @@ Only modules with at least one JSDoc-commented symbol are indexed. To get a modu
 | [`geography-provenance.js`](./js__hna__geography-provenance.md) | Shared geography-provenance chips. | 3 |
 | [`hna-chapter-handoff.js`](./js__hna__hna-chapter-handoff.md) | hna-chapter-handoff. | 0 |
 | [`hna-controller.js`](./js__hna__hna-controller.md) | hna-controller. | 15 |
-| [`hna-export.js`](./js__hna__hna-export.md) | _no header_ | 39 |
+| [`hna-export.js`](./js__hna__hna-export.md) | _no header_ | 40 |
 | [`hna-market-call.js`](./js__hna__hna-market-call.md) | js/hna/hna-market-call. | 0 |
 | [`hna-narratives.js`](./js__hna__hna-narratives.md) | hna-narratives. | 0 |
 | [`hna-ownership-need.js`](./js__hna__hna-ownership-need.md) | js/hna/hna-ownership-need. | 0 |
@@ -361,6 +364,7 @@ Only modules with at least one JSDoc-commented symbol are indexed. To get a modu
 | [`build-data-manifest.mjs`](./scripts__audit__build-data-manifest.md) | build-data-manifest. | 2 |
 | [`chart-axes-audit.mjs`](./scripts__audit__chart-axes-audit.md) | chart-axes-audit. | 0 |
 | [`chart-population-audit.mjs`](./scripts__audit__chart-population-audit.md) | chart-population-audit. | 0 |
+| [`codex-clean.mjs`](./scripts__audit__codex-clean.md) | _no header_ | 11 |
 | [`console-error-reporter.mjs`](./scripts__audit__console-error-reporter.md) | console-error-reporter. | 3 |
 | [`content-date.mjs`](./scripts__audit__content-date.md) | content-date. | 6 |
 | [`core-rendered-smoke.mjs`](./scripts__audit__core-rendered-smoke.md) | core-rendered-smoke. | 0 |
@@ -369,6 +373,7 @@ Only modules with at least one JSDoc-commented symbol are indexed. To get a modu
 | [`data-sentinels-check.mjs`](./scripts__audit__data-sentinels-check.md) | data-sentinels-check. | 1 |
 | [`duplicate-artifact-scan.mjs`](./scripts__audit__duplicate-artifact-scan.md) | scripts/audit/duplicate-artifact-scan. | 0 |
 | [`equity-pricing-watch.mjs`](./scripts__audit__equity-pricing-watch.md) | _no header_ | 5 |
+| [`feed-guard.mjs`](./scripts__audit__feed-guard.md) | _no header_ | 4 |
 | [`finish-line.mjs`](./scripts__audit__finish-line.md) | scripts/audit/finish-line. | 3 |
 | [`generated-change-can-wait.mjs`](./scripts__audit__generated-change-can-wait.md) | Can the post-merge regeneration wait for the daily run? | 7 |
 | [`heal-local-resource-links.mjs`](./scripts__audit__heal-local-resource-links.md) | heal-local-resource-links. | 0 |
@@ -432,7 +437,7 @@ Only modules with at least one JSDoc-commented symbol are indexed. To get a modu
 | Module | Summary | Symbols |
 |---|---|---:|
 | [`build_home_value_cascade.mjs`](./scripts__hna__build_home_value_cascade.md) | Build current-market median home value display fields for HNA places and | 0 |
-| [`build_jurisdiction_metrics_digest.mjs`](./scripts__hna__build_jurisdiction_metrics_digest.md) | Build per-jurisdiction metric digests for future brief generation. | 4 |
+| [`build_jurisdiction_metrics_digest.mjs`](./scripts__hna__build_jurisdiction_metrics_digest.md) | Build per-jurisdiction metric digests for future brief generation. | 5 |
 | [`stamp_home_value_cascade.mjs`](./scripts__hna__stamp_home_value_cascade.md) | Re-stamp HNA summary files with committed median home value cascade values. | 0 |
 
 ## `scripts/hud/`
@@ -440,6 +445,7 @@ Only modules with at least one JSDoc-commented symbol are indexed. To get a modu
 | Module | Summary | Symbols |
 |---|---|---:|
 | [`designation-year.js`](./scripts__hud__designation-year.md) | _no header_ | 3 |
+| [`keep-year-copies.js`](./scripts__hud__keep-year-copies.md) | _no header_ | 1 |
 
 ## `scripts/kalshi/`
 
@@ -467,7 +473,14 @@ Only modules with at least one JSDoc-commented symbol are indexed. To get a modu
 |---|---|---:|
 | [`generate-report.js`](./scripts__monitoring__generate-report.md) | generate-report. | 0 |
 | [`merge-ref-gate.mjs`](./scripts__monitoring__merge-ref-gate.md) | _no header_ | 4 |
+| [`site-health.mjs`](./scripts__monitoring__site-health.md) | _no header_ | 5 |
 | [`workflow-outcome-monitor.mjs`](./scripts__monitoring__workflow-outcome-monitor.md) | workflow-outcome-monitor — observe scheduled workflow outcomes from OUTSIDE | 31 |
+
+## `scripts/ops/`
+
+| Module | Summary | Symbols |
+|---|---|---:|
+| [`ops-digest.mjs`](./scripts__ops__ops-digest.md) | Ops digest: replaces GitHub's one-email-per-failed-run notices with | 21 |
 
 ## `scripts/paper/`
 

@@ -51,6 +51,19 @@ explicit and reported back (opts):
 @param {Array<string>} [bedrooms] - unit sizes offered ('0br'..'3br');
   default 1-3BR. Household sizes no offered unit fits are left out, as
   CHFA's guide says (no one-bedroom units: no one-person households).
-@param {{rule?:string, acsIdx?:Object, sizeIdx?:Object<string,Array<number>>}} [opts]
+ - opts.program 'mihtc': middle-income credit homes. The law's 80% to
+   120% range limits the home's AMI level, not the household (paul,
+   29 Dec 2026, matching CHFA's plan, which lists 80% homes): a tier
+   under 80% is refused, a household counts from the rent floor up to
+   the tier's limit, all-student households are
+   kept, a tier above 120% is refused unless every county in the area
+   is a rural resort county, and such a tier is counted only to 120% and
+   flagged (the PUMS bins stop there).
+ - opts.rentalHelp true, or an array of AMI tiers: homes with rental help
+   tied to the home (project-based vouchers or a rent contract) at those
+   tiers (true = all). No 40% rent floor there: every renter household at
+   or under the limit counts, down to $0 income. Default off. Ignored for
+   middle-income credit homes.
+@param {{rule?:string, acsIdx?:Object, sizeIdx?:Object<string,Array<number>>, program?:string, rentalHelp?:boolean|Array<number>}} [opts]
 @returns {{value:number|null, byTier:Object<string,number>, byBedroom:Object<string,number>,
   source:string, tractsUsed:number, tractsMissing:number, reason:string|null, assumptions:Object}}

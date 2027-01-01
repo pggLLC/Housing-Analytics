@@ -1,7 +1,10 @@
 # `js/components/equity-forecast-panel.js`
 
 js/components/equity-forecast-panel.js
-LIHTC Equity Pricing Trend Extension — renders an ARIMA-based forward curve.
+LIHTC equity pricing: the ARIMA forward curve AND the recent pace (an 8-quarter straight line), side by side
+(paul, 27 Dec 2026: "I think we should have the forcast and trend line"). Each line carries its own score from a
+rolling backtest on this same quarterly series, worked out here on every load (_score), so the label never goes
+stale: the forecast made at each past quarter vs what pricing did four quarters later.
 With ~19 quarters of history this extends the trend; the panel says so.
 with 95% confidence interval on the Deal Calculator page.
 

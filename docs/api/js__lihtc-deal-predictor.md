@@ -94,26 +94,20 @@ Everything the mix check needs for one county, read from the files in
 MIX_FILES (plus the underwriting rules). Pure: tests pass the files in.
 A file or record that is missing leaves its part null, never 0.
 
-### `_HARD_COST_MULTIPLIERS_BY_FIPS`
+### `_getHardCostPerUnit(units)`
 
-Geographic cost multipliers by CO county FIPS. Calibrated to bracket
-the ~$180k (rural) to ~$450k (resort) range with a Front-Range base
-of ~1.0. Applied on top of concept-specific base costs from
-lihtc-assumptions.json. Counties not listed here use the base cost
-(treated as Front-Range-ish). This is explicit so callers can audit
-the assumption rather than inheriting a single statewide number.
+The cost a home before the developer fee, from the Deal Calculator's starting all-in cost a home: the median of the
+Colorado tax credit applications of the last two years whose cost is published, carried to the credit year by the
+multifamily construction price index (js/deal-start-cost.js, Methods #m-quick-cost). The card's total cost for a
+project of this size then equals the full calculator's starting cost. Until 29 Dec 2026 the card used an unsourced
+$275,000 hard cost (a March 2026 screening figure, $260,000 to $310,000 by concept), plus 22% soft cost and the fee,
+times an unsourced county factor (0.75 plains to 1.35 Pitkin): on the 32 applications the start rule reads it ran
+about 23% low, against an 11% typical miss and no lean for the start rule left one out at a time. The start rule
+has no county factor: Western Slope and rural applications ran about 6% below the statewide middle, too few to
+prove a difference (js/deal-start-cost.js).
 
-### `_getHardCostPerUnit(conceptType, countyFips)`
-
-Return hard cost per unit for the given concept type, optionally
-adjusted for the project's county FIPS. When countyFips is not
-provided (e.g. caller couldn't resolve it) returns the concept-
-specific base cost unmodified — callers should treat that case as
-"approximate, no geographic adjustment applied" and surface to user.
-
-@param {string} conceptType  'family' / 'seniors' / 'mixed-use' / 'supportive'
-@param {string} [countyFips] 5-digit FIPS for geographic multiplier
-@returns {{value:number, source:string, multiplier:number}}
+@param {number} units  homes in the project (the developer fee share depends on it)
+@returns {{value:number|null, allIn:number|null, source:string, multiplier:number}}
 
 ### `_getEligibleBasisPct()`
 
