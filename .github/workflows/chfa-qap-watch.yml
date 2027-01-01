@@ -380,7 +380,7 @@ jobs:
             // different line has a different key and is (scripts/audit/funding-watch-repeats.js).
             const repeats = require(`${process.env.GITHUB_WORKSPACE}/scripts/audit/funding-watch-repeats.js`);
             async function post(marker, title, body, extraLabels = []) {
-              const key = repeats.reportKey(body);
+              const key = repeats.reportKey(body, run.generated_at);
               const openIssue = open.find(i => i.body && i.body.includes(marker));
               try {
                 if (await repeats.alreadyReported({ github, owner, repo, marker, key, openIssue })) {
@@ -393,7 +393,8 @@ jobs:
               const chunks = splitBody(body);
               for (const [k, chunk] of chunks.entries()) {
                 const label = chunks.length > 1 ? `_Part ${k + 1} of ${chunks.length}_\n\n` : '';
-                const text = [marker, repeats.keyMark(key), '', label + chunk, '', footer].join('\n');
+                // The key goes on the last part only: it means every part was posted.
+                const text = [marker, ...(k === chunks.length - 1 ? [repeats.keyMark(key)] : []), '', label + chunk, '', footer].join('\n');
                 const existing = open.find(i => i.body && i.body.includes(marker));
                 if (existing) {
                   await github.rest.issues.createComment({ owner, repo, issue_number: existing.number, body: text });

@@ -19,10 +19,14 @@ function fakeGithub({ closed = [], comments = {} } = {}) {
 }
 const args = (github, extra = {}) => ({ github, owner: 'o', repo: 'r', marker: MARKER, key: reportKey(REPORT), now: new Date('2026-12-31T12:00:00Z'), ...extra });
 
-test('the key ignores run times and trailing spaces, and changes with any line', () => {
-  const a = reportKey(`# 3 more changed funding pages (2026-12-30T05:34:00Z)\n- x  `);
-  assert.equal(a, reportKey(`# 3 more changed funding pages (2026-12-31T06:37:06.123Z)\n- x`));
+test('the key leaves out the run time only, and changes with any line', () => {
+  const RUN1 = '2026-12-30T05:34:00Z', RUN2 = '2026-12-31T06:37:06Z';
+  assert.equal(reportKey(`# 3 more changed funding pages (${RUN1})\n- x  `, RUN1),
+    reportKey(`# 3 more changed funding pages (${RUN2})\n- x`, RUN2));
   assert.notEqual(reportKey(REPORT), reportKey(REPORT.replace('2026 State', '2027 State')));
+  // A deadline copied from the agency's page is the change, not the run time (Codex, #3622).
+  const due = (d) => `# Round change\n\`\`\`\nApplications due ${d}\n\`\`\``;
+  assert.notEqual(reportKey(due('2027-02-01T23:59:00Z'), RUN2), reportKey(due('2027-03-01T23:59:00Z'), RUN2));
   assert.match(keyMark(reportKey(REPORT)), /^<!-- funding-watch-key:[0-9a-f]{16} -->$/);
 });
 
@@ -52,11 +56,13 @@ test('a new change, or the same words under another page, is still reported', as
   assert.equal(await alreadyReported(args(fakeGithub())), false, 'nothing reported before');
 });
 
-test('the workflow checks before posting and stamps every part with the key', () => {
+test('the workflow checks before posting and stamps the last part with the key', () => {
   const yml = fs.readFileSync(new URL('../.github/workflows/chfa-qap-watch.yml', import.meta.url), 'utf8');
   const post = yml.slice(yml.indexOf('async function post('), yml.indexOf('const programLines'));
   assert.ok(post.length > 100, 'post() found');
   assert.ok(post.indexOf('repeats.alreadyReported(') < post.indexOf('splitBody(body)'), 'checked before anything is posted');
-  assert.match(post, /\[marker, repeats\.keyMark\(key\),/, 'each part carries the key');
+  // The key goes on the last part only, so a report cut off partway is posted again (Codex, #3622).
+  assert.match(post, /\[marker, \.\.\.\(k === chunks\.length - 1 \? \[repeats\.keyMark\(key\)\] : \[\]\),/);
+  assert.match(post, /repeats\.reportKey\(body, run\.generated_at\)/, 'only the run time is left out of the key');
   assert.match(yml, /require\(`\$\{process\.env\.GITHUB_WORKSPACE\}\/scripts\/audit\/funding-watch-repeats\.js`\)/);
 });

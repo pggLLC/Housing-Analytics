@@ -916,6 +916,25 @@ def test_a_change_already_reported_is_not_posted_again(tmp_path):
     assert [(p["kind"], p.get("issue")) for p in posts] == [("comment", 3603)], "a new change is still reported"
 
 
+def test_a_report_cut_off_partway_is_posted_again(tmp_path):
+    """A long report goes out in parts; the key is on the last part only, so a run that
+    failed after part 1 does not make the retry skip the parts never posted (Codex, #3622)."""
+    notices = [{"key": f"grants.gov:{i}", "source": "grants.gov", "query": "housing", "url": f"https://g/{i}",
+                "title": f"Housing grant number {i} " + "x" * 120} for i in range(600)]
+    summary = {"generated_at": "2026-12-31T06:37:06Z",
+               "changes": {"changed_pages": [], "new_federal_notices": notices, "newly_unverifiable": []},
+               "federal_failures": [], "fetch_failures": []}
+    _stdout, posts = run_issue_script(tmp_path, summary)
+    assert len(posts) >= 2, "the report was split into parts"
+    assert ["<!-- funding-watch-key:" in p["body"] for p in posts] == [False] * (len(posts) - 1) + [True]
+    cut_off = {"number": 1, "labels": [], "body": posts[0]["body"]}
+    _stdout, again = run_issue_script(tmp_path, summary, existing=[cut_off])
+    assert len(again) == len(posts), "the retry posts the whole report"
+    done = {"number": 1, "labels": [], "body": posts[-1]["body"]}
+    _stdout, again = run_issue_script(tmp_path, summary, existing=[done])
+    assert again == [], "once every part is posted, it is not posted again"
+
+
 def test_a_notice_waits_while_any_query_that_found_it_is_failing():
     """A notice found by two keywords keeps both; absent from one keyword's answer while
     the other keyword fails, its clock does not start (Codex, 2026-10-15)."""
