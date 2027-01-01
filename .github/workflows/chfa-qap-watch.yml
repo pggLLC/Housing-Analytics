@@ -374,11 +374,26 @@ jobs:
             } catch (error) {
               if (error.status !== 422) core.warning(`Could not create label ${ROUND_LABEL}: ${error.message}`);
             }
+            // The baseline on main moves only when the refresh PR merges, so until then every
+            // run finds the same change again. A report already on the issue for its marker,
+            // or on one closed in the last 30 days, is not posted again; a report with any
+            // different line has a different key and is (scripts/audit/funding-watch-repeats.js).
+            const repeats = require(`${process.env.GITHUB_WORKSPACE}/scripts/audit/funding-watch-repeats.js`);
             async function post(marker, title, body, extraLabels = []) {
+              const key = repeats.reportKey(body);
+              const openIssue = open.find(i => i.body && i.body.includes(marker));
+              try {
+                if (await repeats.alreadyReported({ github, owner, repo, marker, key, openIssue })) {
+                  core.info(`Already reported (${marker}, key ${key}); not posted again.`);
+                  return;
+                }
+              } catch (error) {
+                core.warning(`Could not check for an earlier report of ${marker} (${error.message}); posting it.`);
+              }
               const chunks = splitBody(body);
               for (const [k, chunk] of chunks.entries()) {
                 const label = chunks.length > 1 ? `_Part ${k + 1} of ${chunks.length}_\n\n` : '';
-                const text = [marker, '', label + chunk, '', footer].join('\n');
+                const text = [marker, repeats.keyMark(key), '', label + chunk, '', footer].join('\n');
                 const existing = open.find(i => i.body && i.body.includes(marker));
                 if (existing) {
                   await github.rest.issues.createComment({ owner, repo, issue_number: existing.number, body: text });

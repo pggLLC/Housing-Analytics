@@ -314,7 +314,7 @@ def run_issue_script(tmp_path, summary, label_rejected=False, existing=()):
     driver = ("const f = require('./issue.js'); const posts = []; let n = 0;"
               "const core = {info: m => console.log('INFO ' + m), warning: m => console.log('WARN ' + m)};"
               "const github = {paginate: async (fn, args) => { console.log('LIST ' + JSON.stringify(args));"
-              "   return " + json.dumps(list(existing)) + "; }, rest: {issues: {listForRepo: () => {},"
+              "   return args.issue_number ? [] : " + json.dumps(list(existing)) + "; }, rest: {issues: {listForRepo: () => {}, listComments: () => {},"
               " createLabel: async a => { console.log('LABEL ' + a.name);"
               + ("   const e = new Error('label service down'); e.status = 500; throw e; },"
                  if label_rejected else "   const e = new Error('exists'); e.status = 422; throw e; },")
@@ -328,7 +328,7 @@ def run_issue_script(tmp_path, summary, label_rejected=False, existing=()):
               ".then(() => console.log('POSTS ' + JSON.stringify(posts)))"
               ".catch(e => { console.error(e); process.exit(1); });")
     out = subprocess.run([node, "-e", driver], cwd=tmp_path, capture_output=True, text=True,
-                         env={**os.environ, "RUN_SUMMARY": str(tmp_path / "run.json")}, timeout=60)
+                         env={**os.environ, "RUN_SUMMARY": str(tmp_path / "run.json"), "GITHUB_WORKSPACE": str(ROOT)}, timeout=60)
     assert out.returncode == 0, out.stderr
     posts = json.loads(out.stdout.rsplit("POSTS ", 1)[1])
     return out.stdout, posts
@@ -891,6 +891,29 @@ def test_an_issue_opened_without_the_label_is_found_again_by_its_marker(tmp_path
     listed = json.loads(stdout.split("LIST ", 1)[1].splitlines()[0])
     assert "labels" not in listed and listed["state"] == "open"
     assert [(p["kind"], p["issue"]) for p in posts] == [("comment", 7)], "updated the tracker, not the PR; opened nothing"
+
+
+def test_a_change_already_reported_is_not_posted_again(tmp_path):
+    """While the refreshed baseline waits in an unmerged update PR, every run finds the same
+    change again. It was opened anew once closed (#3603, then #3612) and commented daily
+    while open (#2789). A report whose key is already on the marker's issue is skipped; a
+    different change is still posted (funding-watch-repeats.js)."""
+    page = {"id": "guide:chfa-colorado-state-ahtc", "url": "https://x", "agency": "CHFA", "programs": [],
+            "key_lines": {"added": ["2026 State AHTC report"], "removed": []}}
+    summary = {"generated_at": "2026-12-31T06:37:06Z",
+               "changes": {"changed_pages": [page], "new_federal_notices": [], "newly_unverifiable": []},
+               "federal_failures": [], "fetch_failures": []}
+    _stdout, posts = run_issue_script(tmp_path, summary)
+    [first] = posts
+    assert first["kind"] == "create" and "<!-- funding-watch-key:" in first["body"]
+    again = {"number": 3603, "labels": [], "body": first["body"]}
+    stdout, posts = run_issue_script(tmp_path, {**summary, "generated_at": "2027-01-01T06:00:00Z"}, existing=[again])
+    assert posts == [], "the same change is not posted again"
+    assert "Already reported" in stdout
+    page2 = {**page, "key_lines": {"added": ["2027 State AHTC report"], "removed": []}}
+    _stdout, posts = run_issue_script(tmp_path, {**summary, "changes": {**summary["changes"], "changed_pages": [page2]}},
+                                      existing=[again])
+    assert [(p["kind"], p.get("issue")) for p in posts] == [("comment", 3603)], "a new change is still reported"
 
 
 def test_a_notice_waits_while_any_query_that_found_it_is_failing():
