@@ -746,11 +746,15 @@
     if (!x) return { head: head, rows: [{ label: 'Total, ' + from + ' to ' + to, value: null, note: 'Not in this file: the place page had not drawn its 10-year count when the file was made. Open the place page\u2019s Overview and download again.' }] };
     var rows = [{ label: 'Total, ' + from + ' to ' + to, value: x.total, note: 'Growth, today\u2019s shortage, homes that wear out and tax credit rent limits that may end (State Demography Office forecast, 2025; Census ACS 2020\u20132024; COHO estimate). ' + _tenRounding(x) }];
     TEN_PART_LABELS.forEach(function (p) {
-      if (x.parts[p[0]] == null) return;
+      if (x.parts[p[0]] == null || (p[0] === 'rentLimits' && x.rentLimitsKnown === false)) return;
       rows.push({ label: p[1], value: x.parts[p[0]], note: p[0] === 'growth' && x.decline ? 'None: the forecast has fewer households in ' + to + ' than today.' : '' });
     });
     rows.push({ label: 'Of the total: rentals', value: x.renter, note: '' });
     rows.push({ label: 'Of the total: owner homes', value: x.owner, note: '' });
+    // Tax credit homes with no opening year in HUD's list are left out of the total, not counted as zero (paul 1 Jan 2027,
+    // "do all of these": label incomplete 10-year counts; Codex release register, 31 Dec 2026).
+    if (x.undatedUnits) rows.push({ label: 'Not in the total: tax credit homes with no opening year', value: x.undatedUnits, note: 'Up to this many more tax credit homes may have rent limits ending by ' + to + '. HUD\u2019s list has no opening year for them, so the count cannot tell.' });
+    if (x.rentLimitsKnown === false) rows.push({ label: 'Tax credit rentals whose rent limits may end: not known', value: null, note: 'No tax credit property here has an opening year in HUD\u2019s list, so the part is left out rather than read as none.' });
     if (x.missing && x.missing.length) rows.push({ label: 'Not counted', value: null, note: 'Its file did not load on the page: ' + x.missing.join(', ') + '.' });
     return { head: head, rows: rows };
   }
@@ -2162,7 +2166,8 @@
     if (x.parts.wearOut != null) bits.push(num(x.parts.wearOut) + ' to replace homes that wear out');
     if (x.parts.rentLimits) bits.push(num(x.parts.rentLimits) + ' tax credit rentals whose rent limits may end');
     var parts = bits.length > 1 ? bits.slice(0, -1).join(', ') + ' and ' + bits[bits.length - 1] : bits.join('');
-    var src = ' (State Demography Office forecast, 2025; Census ACS 2020\u20132024; COHO estimate; ' + _tenRounding(x).replace(/\.$/, '').replace(/^R/, 'r') + '.)';
+    var src = ' (State Demography Office forecast, 2025; Census ACS 2020\u20132024; COHO estimate; ' + _tenRounding(x).replace(/\.$/, '').replace(/^R/, 'r') + '.)' +
+      (x.undatedUnits ? ' Not in the total: up to ' + num(x.undatedUnits) + ' more tax credit homes whose rent limits may end; HUD\u2019s list has no opening year for them.' : '');
     return x.decline
       ? { kind: '', head: short + '\u2019s forecast has fewer households in ' + x.to + ' than today, so growth adds no homes.', body: 'About ' + num(x.total) + ' are still needed from ' + x.from + ' to ' + x.to + ': ' + parts + '.' + src }
       : { kind: '', head: short + ' needs about ' + num(x.total) + ' more homes from ' + x.from + ' to ' + x.to + '.', body: parts + '. About ' + num(x.renter) + ' are rentals and ' + num(x.owner) + ' owner homes.' + src };

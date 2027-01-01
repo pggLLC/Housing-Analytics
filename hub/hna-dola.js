@@ -199,7 +199,7 @@
   var LIMIT_YEARS = 30;
   function rentLimitsEnding(features, town, from, to) {
     if (!features) return null;
-    var nm = town ? String(town).toLowerCase() : null, units = 0, list = [], undated = [], undatedUnits = 0;
+    var nm = town ? String(town).toLowerCase() : null, units = 0, list = [], undated = [], undatedUnits = 0, dated = 0;
     features.forEach(function (f) {
       var x = f && f.properties ? f.properties : f || {};
       if (nm && String(x.PROJ_CTY || '').trim().toLowerCase() !== nm) return;
@@ -212,12 +212,15 @@
         undatedUnits += li; undated.push({ name: name, units: li, award: award });
         return;
       }
+      dated++;
       var end = opened + LIMIT_YEARS;
       if (end < from || end > to) return;
       units += li; list.push({ name: name, units: li, opened: opened, end: end });
     });
     list.sort(function (a, b) { return a.end - b.end || b.units - a.units; });
-    return { units: units, list: list, undated: undated, undatedUnits: undatedUnits };
+    // dated: properties here with an opening year, in or out of the window. None with one while some lack it means the
+    // part is not known, not that no limits end (Codex release register, 31 Dec 2026).
+    return { units: units, list: list, undated: undated, undatedUnits: undatedUnits, dated: dated };
   }
 
   // COHO's complete 10-year count (paul 15 Dec 2026, "fix coho"; proposal of the same day): growth over the window
@@ -456,7 +459,8 @@
         survey: { total: cu.total, owner: cu.owner, renter: cu.renter, year: carry ? carry.surveyYear : null },
         carried: carry } : null,
       wearOut: lost != null && lostOwn != null ? { total: lost, owner: lostOwn, renter: lost - lostOwn } : null,
-      rentLimits: ex != null ? { total: ex, owner: 0, renter: ex, list: o.credits.list, undated: o.credits.undated || [], undatedUnits: o.credits.undatedUnits || 0 } : null
+      rentLimits: ex != null ? { total: ex, owner: 0, renter: ex, list: o.credits.list, undated: o.credits.undated || [], undatedUnits: o.credits.undatedUnits || 0,
+        unknown: !o.credits.dated && (o.credits.undatedUnits || 0) > 0 } : null
     };
     var have = Object.keys(parts).filter(function (p) { return parts[p]; });
     var add = function (f) { return have.reduce(function (t, p) { return t + parts[p][f]; }, 0); };

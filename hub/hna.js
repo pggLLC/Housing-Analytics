@@ -339,9 +339,10 @@
       ['ten_year_need_growth', ten.parts.growth, 'For growth' + (ten.decline ? ' (none: the forecast has fewer households in ' + ten.to + ' than today)' : '')],
       ['ten_year_need_short_today', ten.parts.shortToday, 'To ease crowding and low vacancy today (DOLA\u2019s method)'],
       ['ten_year_need_wear_out', ten.parts.wearOut, 'To replace homes that wear out'],
-      ['ten_year_need_rent_limits', ten.parts.rentLimits, 'Tax credit rentals whose rent limits may end'],
+      ['ten_year_need_rent_limits', ten.rentLimitsKnown === false ? '' : ten.parts.rentLimits, 'Tax credit rentals whose rent limits may end' + (ten.rentLimitsKnown === false ? ' (not known: no property here has an opening year in HUD\u2019s list)' : '')],
       ['ten_year_need_rentals', ten.renter, 'Of the total: rentals'],
-      ['ten_year_need_owner_homes', ten.owner, 'Of the total: owner homes']].forEach(function (r) {
+      ['ten_year_need_owner_homes', ten.owner, 'Of the total: owner homes'],
+      ['ten_year_need_rent_limits_no_opening_year', ten.undatedUnits || null, 'Not in the total: tax credit homes whose rent limits may end, with no opening year in HUD\u2019s list (up to this many more)']].forEach(function (r) {
       if (r[1] == null) return;
       rows.push([geoid, r[0], r[1], tenSrc, 'coho-ten-year', tw, String(geoid).length === 5 ? 'county' : 'place', '', '', r[2]]);
     });
@@ -950,6 +951,9 @@
         return txt ? '<p class="metric-detail ten-check" data-check="' + esc(c.kind) + '"><strong>' + esc(txt.slice(0, k + 1)) + '</strong>' + esc(txt.slice(k + 1)) + '</p>' : '';
       }).join('');
     }
+    function undatedLine(n) {
+      return 'Not in the total: up to ' + num(n) + ' more tax credit homes whose rent limits may end. HUD\u2019s list has no opening year for them, so the count cannot tell whether their limits reach 30 years by ' + TEN_TO + '.';
+    }
     function tenYearCard() {
       var t = tenYearRun();
       if (!t) return '';
@@ -977,17 +981,22 @@
       // rather than build it again (export check of 31 Dec 2026, paul "build the export fixes").
       var shownParts = {}; keys.forEach(function (k) { shownParts[k] = P[k] && k === 'growth' && P.growth.decline ? 0 : shown[k]; });
       global.LabHnaTen = global.LabHnaTen || {};
+      // Tax credit homes with no opening year on file are left out of the count; the card says so under the total and the
+      // downloads carry it (paul 1 Jan 2027, "do all of these": label incomplete 10-year counts; Codex release register).
+      var undated = P.rentLimits ? P.rentLimits.undatedUnits || 0 : 0, rlUnknown = !!(P.rentLimits && P.rentLimits.unknown);
+      global.LabHnaTen = global.LabHnaTen || {};
       global.LabHnaTen[geoid] = { from: t.from, to: t.to, total: total, renter: split[0], owner: split[1], parts: shownParts, decline: !!P.growth.decline,
-        missing: t.missing.slice(), rounded: isCounty ? null : unit };
+        missing: t.missing.slice(), rounded: isCounty ? null : unit, undatedUnits: undated, rentLimitsKnown: !rlUnknown };
       // paul 28 Dec 2026 (card, "Fold under the card"): the card shows the total, its four parts as a short list, the
       // rent/own split, the range and the commuter line; every other sentence moves, unchanged, into one fold under it.
       var rows = [], notes = [];
       rows.push(['For growth', P.growth.decline ? 'none' : num(shown.growth)]);
       if (P.shortToday) rows.push(['To ease crowding and low vacancy today (DOLA\u2019s method)', num(shown.shortToday)]);
       if (P.wearOut) rows.push(['To replace homes that wear out', num(shown.wearOut)]);
-      if (P.rentLimits) rows.push(['Tax credit rentals whose rent limits may end', P.rentLimits.total > 0 ? num(shown.rentLimits) : 'none']);
+      if (P.rentLimits) rows.push(['Tax credit rentals whose rent limits may end', P.rentLimits.total > 0 ? num(shown.rentLimits) : rlUnknown ? 'not known' : 'none']);
       var list = '<ul class="ten-parts">' + rows.map(function (x) { return '<li><span>' + esc(x[0]) + '</span><b>' + esc(x[1]) + '</b></li>'; }).join('') +
-        '<li class="ten-total"><span>Total</span><b>' + esc(num(total)) + '</b></li></ul>';
+        '<li class="ten-total"><span>Total</span><b>' + esc(num(total)) + '</b></li></ul>' +
+        (undated ? '<p class="metric-detail ten-undated">' + esc(undatedLine(undated)) + '</p>' : '');
       // Audit F4 (paul 20 Dec, "fixes now"): each need card says what it counts and what it leaves out.
       // paul 24 Dec 2026 ("Household share + what-if"): the in-commuter what-if leads the card, labelled, never added.
       var wi = whatIfText(t), g = P.growth, rng = rangeText(total, shown.growth || 0, g);
@@ -999,7 +1008,7 @@
       var checks = lowLines(t);
       notes.push(['What it counts', 'Includes growth, today\u2019s shortage, homes that wear out and rent limits that may end; leaves out workers who commute in, and renters already here who pay more than they can afford (the price gap counts them).' +
         (g.decline ? ' Growth adds none: the State Demography Office\u2019s forecast has about ' + needNum(g.decline) + ' fewer homes\u2019 worth of households by ' + TEN_TO + '.' : '') +
-        (P.rentLimits && !(P.rentLimits.total > 0) ? ' No tax credit rent limits reach 30 years.' : '')]);
+        (P.rentLimits && !(P.rentLimits.total > 0) && !undated ? ' No tax credit rent limits reach 30 years.' : '')]);
       if (P.shortToday) notes.push(['Today\u2019s shortage', carriedText(P.shortToday, isCounty, t).trim()]);
       var how = (splitLead(g).trim() + ' ' + (rng ? rng.trim() : '') + (g && !g.decline ? ' Other ways to count growth and its rentals are in the charts below.' : '') + forecastText(t, P)).trim();
       if (how) notes.push(['Rent or own, and the range', how]);

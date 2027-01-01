@@ -841,6 +841,26 @@ async function exportAll(c) {
     assert(!/share of the 10-year need/.test(none.pdf.map(String).join(' ')), 'the accessible row still calls Table 2\'s share "the 10-year need"');
   });
 
+  await test('tax credit homes with no opening year are named beside the total in every download, never counted (paul 1 Jan 2027)', async () => {
+    // An invented card state: 225 homes with no HUD opening year, left out of the total; then a list with no opening years
+    // at all, whose part reads as not known rather than none.
+    const fr = CASES.find((c) => c.geoid === '0828745');
+    window.LabHnaTen = { '0828745': { from: 2026, to: 2036, total: 1070, renter: 530, owner: 540, parts: { growth: 890, shortToday: 90, wearOut: 90, rentLimits: 0 }, decline: false, missing: [], rounded: 10, undatedUnits: 225, rentLimitsKnown: true } };
+    try {
+      const r = await exportAll(fr), pdf = r.pdf.map(String).join(' ').replace(/\s+/g, ' ');
+      assert(pdf.indexOf('Not in the total: up to 225 more tax credit homes whose rent limits may end') !== -1, 'the PDF lead does not name the 225 homes left out');
+      assert(pdf.indexOf('needs about 1,070 more homes') !== -1, 'the total changed');
+      const rows = (sheets.Summary || {}).rows || [], at = (k) => rows.find((x) => x.k === k);
+      assert(at('Not in the total: tax credit homes with no opening year') && at('Not in the total: tax credit homes with no opening year').v === 225 && at('Total, 2026 to 2036').v === 1070, 'the workbook does not name the 225 homes beside an unchanged total');
+      assert(r.csvRows.some((x) => x[0] === 'Not in the total: tax credit homes with no opening year' && x[1] === '225'), 'the CSV does not name the 225 homes');
+      window.LabHnaTen['0828745'] = Object.assign({}, window.LabHnaTen['0828745'], { rentLimitsKnown: false });
+      await exportAll(fr);
+      const rows2 = (sheets.Summary || {}).rows || [];
+      assert(!rows2.some((x) => x.k === 'Tax credit rentals whose rent limits may end'), 'an unknown part still prints as a number');
+      assert(rows2.some((x) => x.k === 'Tax credit rentals whose rent limits may end: not known'), 'an unknown part is not named as not known');
+    } finally { delete window.LabHnaTen; }
+  });
+
   await test('HUD counts survive a browser that groups digits without commas (Codex P2, PR 2769)', async () => {
     // Still on Fruita from the test above. A German or French browser prints
     // 119735 as "119.735" or "119 735"; the export must not read the text.
