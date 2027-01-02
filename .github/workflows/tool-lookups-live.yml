@@ -1,0 +1,134 @@
+name: Daily live address lookups
+
+# The merge check runs test/tool-real-inputs.test.js on answers saved from the outside services (US Census
+# Geocoder, OpenStreetMap Nominatim and Photon, the state's parcel sales service), so a slow lookup can no longer
+# fail a good update in the merge queue (1 Jan 2027). This job runs the same cases against the real services once a
+# day, so a broken lookup still shows up, within a day:
+#   - a failing case fails this run, names the case in the run summary, and opens (or comments on) one tracking
+#     issue "[workflow-fail:tool-lookups-live]", closed again by the next green run; the ops digest lists it too.
+#   - answers the services now give differently from the saved ones are listed in the run summary, and the fresh
+#     answers are kept as the run's artifact.
+#   - Run workflow with "refresh" ticked opens a PR that replaces the saved answers with today's.
+
+on:
+  schedule:
+    - cron: "23 12 * * *"   # daily 12:23 UTC (5:23 am Mountain), before the 7:00 am ops digest
+  workflow_dispatch:
+    inputs:
+      refresh:
+        description: "Open a PR that replaces the saved answers with today's (only after every case passes)"
+        type: boolean
+        default: false
+  pull_request:
+    paths:
+      - .github/workflows/tool-lookups-live.yml
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+  actions: write         # dispatch ci-checks.yml on the refresh PR branch
+
+concurrency:
+  group: tool-lookups-live-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  live-lookups:
+    name: tool real inputs, live lookups
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PR_BRANCH: chore/tool-lookups-refresh
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Install Node.js dependencies
+        run: npm ci
+
+      # record = the real services, as LOOKUPS=live, and their answers kept. A refresh writes them over the saved
+      # file; otherwise they go to the runner's temp folder for the artifact and the list of changed answers. The
+      # test writes nothing when a case fails.
+      - name: Run every tool case against the live services
+        id: run
+        env:
+          LOOKUPS: record
+          LOOKUPS_OUT: ${{ (github.event_name == 'workflow_dispatch' && inputs.refresh) && 'test/fixtures/tool-real-inputs/lookups.json' || format('{0}/lookups.json', runner.temp) }}
+        run: |
+          set -o pipefail
+          npm run test:tool-real-inputs 2>&1 | tee "$RUNNER_TEMP/tool-real-inputs.log"
+
+      - name: Write the run summary
+        if: always()
+        run: |
+          log="$RUNNER_TEMP/tool-real-inputs.log"
+          [ -f "$log" ] || exit 0
+          {
+            echo "## Tool cases against the live lookup services"
+            echo
+            grep -E '^tool real inputs' "$log" || echo "The test did not finish."
+            if grep -q '^  ✗' "$log"; then
+              echo
+              echo "### Failing cases"
+              echo "Each line names the tool and the input typed, then what the page showed. A case passes on the"
+              echo "merge check's saved answers, so a failure here means a live service was slow, down or changed."
+              echo
+              grep -E '^  ✗' "$log" | sed 's/^  ✗ /- /'
+            fi
+            if grep -qE 'differ from what the live services gave now|not saved yet|service error' "$log"; then
+              echo
+              echo "### Saved answers vs the live services"
+              echo '```'
+              grep -E '^(  [~+!] |[0-9]+ (saved answer|answer|service error))' "$log"
+              echo '```'
+              echo "To refresh the saved answers: Run workflow with refresh ticked."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep today's answers
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: tool-lookups-live
+          path: |
+            ${{ runner.temp }}/lookups.json
+            ${{ runner.temp }}/tool-real-inputs.log
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Open the saved-answers refresh PR
+        id: cpr
+        if: github.event_name == 'workflow_dispatch' && inputs.refresh
+        uses: peter-evans/create-pull-request@v8
+        with:
+          commit-message: "chore(test): refresh saved address lookup answers"
+          title: "chore(test): refresh saved address lookup answers"
+          body: |
+            Today's answers from the outside lookup services, saved for the merge check's run of
+            test/tool-real-inputs.test.js. Every case passed against the live services before they were written.
+            Changed answers are listed in the run summary: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          branch: ${{ env.PR_BRANCH }}
+          add-paths: |
+            test/fixtures/tool-real-inputs/lookups.json
+
+      - name: Dispatch ci-checks on the refresh PR branch
+        if: steps.cpr.outputs.pull-request-operation == 'created' || steps.cpr.outputs.pull-request-operation == 'updated'
+        uses: ./.github/actions/dispatch-ci-checks
+        with:
+          ref: ${{ env.PR_BRANCH }}
+          sha: ${{ steps.cpr.outputs.pull-request-head-sha }}
+
+      - name: Report a failure / close the tracker on recovery
+        if: always() && github.event_name != 'pull_request'
+        uses: ./.github/actions/notify-workflow-outcome
+        with:
+          workflow_id: tool-lookups-live
+          outcome: ${{ job.status }}
+          slack_webhook: ${{ secrets.SLACK_WEBHOOK_URL }}
+          github_token: ${{ github.token }}

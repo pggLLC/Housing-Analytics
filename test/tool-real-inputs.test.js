@@ -16,10 +16,24 @@
 // KNOWN lists cases that fail today and have an owner, so the check can join the quality gate. Empty now; it may only
 // hold a case with a named owner thread, and a known case that starts to pass says so.
 //
-// Usage: node test/tool-real-inputs.test.js            (the repository, served on localhost: the CI quality gate)
+// Outside services. Address lookups (US Census Geocoder, OpenStreetMap Nominatim and Photon) and the state's parcel
+// sales service sit outside the site, and a slow answer from one of them failed good updates in the merge queue after
+// they had passed on their own PR (1 Jan 2027: Lake City on the Market check, Fruita on Land value). LOOKUPS says where
+// their answers come from:
+//   saved   the answers saved in test/fixtures/tool-real-inputs/lookups.json (the default in the repository: the merge
+//           check). Same cases and same tests; only the services' answers are replayed. Map tiles and web fonts get a
+//           blank answer, because nothing here reads them. A case that asks a service for something with no saved
+//           answer fails and says so, so the saved file cannot quietly fall behind the pages.
+//   live    the real services (the default with BASE, and the daily live run, .github/workflows/tool-lookups-live.yml).
+//   record  the real services, and their answers are written to LOOKUPS_OUT (default the saved file), only after a run
+//           with no failures. It also lists the saved answers the live services no longer give.
+//
+// Usage: node test/tool-real-inputs.test.js            (the repository, served on localhost, saved answers: the CI gate)
+//        LOOKUPS=live node test/tool-real-inputs.test.js   (the repository, with the real services: the daily live run)
+//        LOOKUPS=record node test/tool-real-inputs.test.js   (as live, and refresh the saved answers)
 //        BASE=https://cohoanalytics.com/ node test/tool-real-inputs.test.js   (the live site: the weekly stale sweep)
 //        ONLY=report,market node test/tool-real-inputs.test.js   (some tools only)
-const fs = require('fs'), path = require('path'), http = require('http');
+const fs = require('fs'), path = require('path'), http = require('http'), crypto = require('crypto');
 const { chromium } = require('playwright');
 const ROOT = path.join(__dirname, '..');
 const mime = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg', '.geojson': 'application/json', '.csv': 'text/csv' };
@@ -108,6 +122,54 @@ const BAD = /\bNaN\b|\bundefined\b|\[object Object\]|\bInfinity\b/;
 
 const onLive = !!process.env.BASE;
 let server, BASE = process.env.BASE;
+
+const LOOKUPS = process.env.LOOKUPS || (onLive ? 'live' : 'saved');
+if (!['saved', 'live', 'record'].includes(LOOKUPS)) { console.error('LOOKUPS must be saved, live or record, not ' + LOOKUPS); process.exit(2); }
+const SAVED_FILE = path.join(__dirname, 'fixtures', 'tool-real-inputs', 'lookups.json');
+const SAVED = fs.existsSync(SAVED_FILE) ? JSON.parse(fs.readFileSync(SAVED_FILE, 'utf8')).answers : {};
+const recorded = {}, serviceErrors = [];
+// Read by no case: map tiles and web fonts. In saved mode they get a blank answer instead of the network.
+const BLANK = /(^|\.)tile\.openstreetmap\.org$|^fonts\.(googleapis|gstatic)\.com$|(^|\.)arcgisonline\.com$/;
+const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=', 'base64');
+// Photon only fills the list under an address box while it is typed. The answer a case checks never comes from it, and
+// a slow runner can ask for a part-typed address, so an unsaved Photon question gets an empty list, not a failure.
+const SUGGEST = /^photon\.komoot\.io$/;
+function isLocal(u) { return u.hostname === '127.0.0.1' || u.hostname === 'localhost'; }
+// One saved answer per question: method, address without the JSONP callback name (the page numbers its callbacks),
+// and for a POST a hash of what was sent.
+function keyOf(req) {
+  const u = new URL(req.url());
+  u.searchParams.delete('callback');
+  const body = req.postData();
+  return req.method() + ' ' + u.toString() + (body ? ' #' + crypto.createHash('sha256').update(body).digest('hex').slice(0, 16) : '');
+}
+const JSONP = /^\s*[\w$.]+\s*\(([\s\S]*)\)\s*;?\s*$/;
+async function outside(route, unsaved) {
+  const req = route.request(), u = new URL(req.url());
+  if (isLocal(u)) return route.continue();
+  if (LOOKUPS === 'saved' && BLANK.test(u.hostname)) {
+    return /\.css|fonts\.googleapis/.test(u.hostname + u.pathname) ? route.fulfill({ status: 200, contentType: 'text/css', body: '' })
+      : /gstatic/.test(u.hostname) ? route.fulfill({ status: 404, body: '' })
+      : route.fulfill({ status: 200, contentType: 'image/png', body: PNG });
+  }
+  const key = keyOf(req), cb = u.searchParams.get('callback');
+  if (LOOKUPS === 'saved') {
+    const a = SAVED[key];
+    if (a) return route.fulfill({ status: a.status, contentType: a.type, body: a.jsonp && cb ? cb + '(' + a.body + ');' : a.body });
+    if (SUGGEST.test(u.hostname)) return route.fulfill({ status: 200, contentType: 'application/json', body: '{"type":"FeatureCollection","features":[]}' });
+    unsaved.push(key.slice(0, 160));
+    return route.abort('failed');
+  }
+  // record: ask the real service, keep its answer, pass it on unchanged.
+  if (BLANK.test(u.hostname)) return route.continue();
+  let res;
+  try { res = await route.fetch({ timeout: 60000 }); } catch (e) { return route.abort('failed'); }
+  const text = await res.text(), m = cb && text.match(JSONP);
+  // A service error is not an answer to keep: saved, it would replay an outage as if it were normal.
+  if (res.status() >= 500 || res.status() === 429) { serviceErrors.push(res.status() + ' ' + key.slice(0, 140)); return route.fulfill({ response: res, body: text }); }
+  recorded[key] = { status: res.status(), type: (res.headers()['content-type'] || '').split(';')[0], jsonp: !!m || undefined, body: m ? m[1] : text };
+  return route.fulfill({ response: res, body: text });
+}
 if (!onLive) {
   server = http.createServer((req, res) => {
     const file = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://localhost').pathname));
@@ -150,9 +212,13 @@ async function run(browser, c) {
   const [tool, route, steps, want, address, never, agree] = c;
   const name = tool + ' ' + steps.map((s) => s[2] || '').filter(Boolean)[0];
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-  const errors = [];
+  const errors = [], unsaved = [];
   page.on('pageerror', (e) => errors.push(e.message.split('\n')[0]));
+  if (LOOKUPS !== 'live') await page.route('**/*', (r) => outside(r, unsaved));
   let text = '', why = '';
+  // A question with no saved answer fails the case before anything else is judged: the fix is to record, not to retry.
+  const noSaved = () => unsaved.length ? 'asked an outside service with no saved answer (' + [...new Set(unsaved)].slice(0, 2).join(' ; ') +
+    '). Record it: LOOKUPS=record ONLY=' + tool + ' node test/tool-real-inputs.test.js' : '';
   try {
     await page.goto(BASE + route, { waitUntil: 'load', timeout: 45000 });
     for (const s of steps) await step(page, s);
@@ -160,6 +226,7 @@ async function run(browser, c) {
       why = await agree(page);
       text = await page.evaluate(() => (document.querySelector('main') || document.body).innerText);
       if (!why && (text.match(BAD) || [])[0]) why = 'shows "' + text.match(BAD)[0] + '"';
+      why = noSaved() || why;
       await page.close();
       return { name, why, missed: false, errors };
     }
@@ -188,6 +255,7 @@ async function run(browser, c) {
     const bad = !why && good && (text.match(BAD) || [])[0];
     if (bad) why = 'shows "' + bad + '"';
   } catch (e) { why = 'error: ' + e.message.split('\n')[0]; }
+  why = noSaved() || why;
   await page.close();
   return { name, why, missed: address && MISS.test(text) && !why && !want.test(text), errors };
 }
@@ -221,6 +289,25 @@ async function run(browser, c) {
     if (r.errors.length) console.log('      page errors: ' + [...new Set(r.errors)].slice(0, 2).join(' ; '));
   }
   fixed.forEach((n) => console.log('  ! ' + n + ' passes now: remove it from KNOWN in test/tool-real-inputs.test.js'));
-  console.log('\ntool real inputs (' + (onLive ? BASE : 'repository') + '): ' + (results.length - failed - known) + ' pass, ' + failed + ' fail, ' + known + ' known');
+  if (LOOKUPS === 'record') {
+    const changed = Object.keys(recorded).filter((k) => SAVED[k] && (SAVED[k].status !== recorded[k].status || SAVED[k].body !== recorded[k].body));
+    const added = Object.keys(recorded).filter((k) => !SAVED[k]);
+    if (changed.length) console.log('\n' + changed.length + ' saved answer(s) differ from what the live services gave now:\n' + changed.map((k) => '  ~ ' + k.slice(0, 160)).join('\n'));
+    if (serviceErrors.length) console.log('\n' + serviceErrors.length + ' service error(s), not saved:\n' + [...new Set(serviceErrors)].map((k) => '  ! ' + k).join('\n'));
+    if (added.length) console.log('\n' + added.length + ' answer(s) not saved yet:\n' + added.map((k) => '  + ' + k.slice(0, 160)).join('\n'));
+    const out = process.env.LOOKUPS_OUT ? path.resolve(process.env.LOOKUPS_OUT) : SAVED_FILE;
+    if (failed) console.log('\nNot written: a case failed, so these answers are not saved (' + path.relative(ROOT, out) + ').');
+    else {
+      // A run of some tools only (ONLY) adds to the saved answers; a whole run replaces them, so none goes stale.
+      const answers = only ? Object.assign({}, SAVED, recorded) : recorded;
+      const sorted = Object.fromEntries(Object.keys(answers).sort().map((k) => [k, answers[k]]));
+      fs.mkdirSync(path.dirname(out), { recursive: true });
+      fs.writeFileSync(out, JSON.stringify({
+        note: 'Answers from outside services for test/tool-real-inputs.test.js in saved mode (the merge check). Refresh with LOOKUPS=record, or the Refresh option of the daily live run (.github/workflows/tool-lookups-live.yml). Public places and buildings only.',
+        recorded: new Date().toISOString().slice(0, 10), answers: sorted }, null, 1) + '\n');
+      console.log('\nWrote ' + Object.keys(sorted).length + ' answers to ' + path.relative(ROOT, out));
+    }
+  }
+  console.log('\ntool real inputs (' + (onLive ? BASE : 'repository') + ', ' + LOOKUPS + ' lookups): ' + (results.length - failed - known) + ' pass, ' + failed + ' fail, ' + known + ' known');
   process.exit(failed ? 1 : 0);
 })();
