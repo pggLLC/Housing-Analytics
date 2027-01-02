@@ -165,6 +165,14 @@ function test(name, fn) {
     assert.strictEqual(passedDates('Applications must be completed by December 31, 2026.', TODAY).length, 1);
     assert.strictEqual(passedDates('The report was published December 31, 2026.', TODAY).length, 0);
   });
+  // Codex review of HA #3663, ninth round.
+  await test('"will not be due" keeps its negation', () => {
+    assert.strictEqual(passedDates('Applications will not be due December 31, 2026.', TODAY).length, 0);
+  });
+  await test('?id= is kept: research-brief.html shows a brief only with it', () => {
+    const r = routeList(path.join(ROOT, 'scripts/audit/nothing-lost/routes.txt'));
+    assert.ok(r.includes('research-brief.html?id=co-fee-reductions-2026'));
+  });
   await test('route list keeps one route per page and hash path', () => {
     assert.deepStrictEqual(routeList(path.join(FIX, 'routes.txt')), ['hub.html#/economy', 'missing.html', 'old-page.html']);
   });

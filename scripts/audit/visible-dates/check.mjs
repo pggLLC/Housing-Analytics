@@ -132,7 +132,7 @@ export function passedDates(text, today) {
       const near = before + ' \u2026 ' + after;
       // "by" right before a date is a deadline too ("due to DOLA by December 31, 2026").
       // "will be published", "must be completed by": a participle after will/must/shall/to be is still to come.
-      const plain = (t) => t.replace(PROSPECTIVE, ' will ');
+      const plain = (t) => t.replace(PROSPECTIVE, (m) => (/\bnot\b/i.test(m) ? ' will not ' : ' will '));
       if (!(FORWARD.test(plain(near)) || (BY.test(before) && !HISTORIC_BY.test(plain(before)))) || OVER.test(plain(near)) || SHIFTED.test(after)) return;
       const key = s + '|' + d.text;
       if (seen.has(key)) return;
@@ -165,7 +165,8 @@ export function routeList(file, only) {
     if (!r || r.startsWith('//')) continue;
     // ?classic=1 shows an old page as written instead of forwarding it (js/path-resolver.js), so it is kept.
     // So do ?next=, ?step= and ?new=: the page then stays put and its wording follows them (js/path-resolver.js).
-    const q = (r.split('#')[0].split('?')[1] || '').split('&').filter((kv) => /^(classic|next|step|new)(=|$)/.test(kv));
+    // ?id= picks the record a page shows (research-brief.html shows "Brief not found" without it).
+    const q = (r.split('#')[0].split('?')[1] || '').split('&').filter((kv) => /^(classic|next|step|new|id)(=|$)/.test(kv));
     // In a hub route, ?source=, ?tab=, ?view= and ?kind= pick which text shows (hub/data-hub.js sourceDetail); the
     // rest (towns, counties, calculator and map state) share the route's wording.
     const h = r.includes('#') ? (r.split('#')[1].split('?')[1] || '').split('&').filter((kv) => /^(source|tab|view|kind)=/.test(kv)) : [];
