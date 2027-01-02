@@ -181,7 +181,7 @@ def score(B, C, allow=set(), forms=None):
             if code == 'form' and s[0] in PAIRED:
                 for t in list(surplus):
                     if short <= 0: break
-                    if t[:3] == s[:3] and t[-1] == 'shown' and surplus[t] > 0:
+                    if t[:-1] == s[:-1] and t[-1] == 'shown' and surplus[t] > 0:  # same kind, name (and address, where it has one)
                         k = min(short, surplus[t]); surplus[t] -= k; short -= k
                         if forms is not None: forms.append((key, s, k, 'approved form: same link, now shown'))
                 if short <= 0: continue
