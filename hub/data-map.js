@@ -18,10 +18,16 @@
   var MAX_ON = 3;
 
   // shape: 'fill' (see-through fill), 'hatch' (diagonal lines), 'outline' (dashed edge), 'dot' (points).
+  // A HUD list is named by its designationYear, else the year in its ArcGIS layer name; never typed in, so a
+  // new year's lists relabel the map themselves (HUD 2027 switch, 2 Jan 2027).
+  function hudListSrc(j) {
+    var y = j && j.designationYear ? String(j.designationYear) : ((/_(20\d\d)\b/.exec(String((j && j.source) || '')) || [])[1] || '');
+    return y ? 'HUD, ' + y + ' list' : 'HUD list';
+  }
   var LAYERS = [
     { id: 'lihtc', glyph: 'circle', group: 'Affordable housing', label: 'Tax credit properties', file: 'data/chfa-lihtc.json', kind: 'point', shape: 'dot', color: 'var(--layer-lihtc)', src: 'CHFA', name: function (p) { return p.PROJECT + ', ' + p.PROJ_CTY + (p.N_UNITS ? ': ' + num(p.N_UNITS) + ' homes' : ''); }, short: function (p) { return p.PROJECT + ', ' + p.PROJ_CTY; } },
-    { id: 'qct', group: 'Tax credit designations', label: 'Qualified Census Tracts', file: 'data/qct-colorado.json', kind: 'area', shape: 'fill', color: 'var(--layer-qct)', src: 'HUD, 2026 list', county: function (p) { return p.STATE && p.COUNTY ? p.STATE + p.COUNTY : null; }, name: function (p) { return (p.NAME || 'Census tract') + ' (' + p.GEOID + ')'; } },
-    { id: 'dda', group: 'Tax credit designations', label: 'Difficult Development Areas', file: 'data/dda-colorado.json', kind: 'area', shape: 'hatch', color: 'var(--rust)', src: 'HUD, 2026 list', county: function (p) { return p.DDA_KIND === 'county' ? p.GEOID : null; }, name: function (p) { return p.DDA_NAME || p.NAME || 'Difficult Development Area'; } },
+    { id: 'qct', group: 'Tax credit designations', label: 'Qualified Census Tracts', file: 'data/qct-colorado.json', kind: 'area', shape: 'fill', color: 'var(--layer-qct)', src: 'HUD list', srcOf: hudListSrc, county: function (p) { return p.STATE && p.COUNTY ? p.STATE + p.COUNTY : null; }, name: function (p) { return (p.NAME || 'Census tract') + ' (' + p.GEOID + ')'; } },
+    { id: 'dda', group: 'Tax credit designations', label: 'Difficult Development Areas', file: 'data/dda-colorado.json', kind: 'area', shape: 'hatch', color: 'var(--rust)', src: 'HUD list', srcOf: hudListSrc, county: function (p) { return p.DDA_KIND === 'county' ? p.GEOID : null; }, name: function (p) { return p.DDA_NAME || p.NAME || 'Difficult Development Area'; } },
     { id: 'oz', group: 'Tax credit designations', label: 'Opportunity Zones (2018 round)', file: 'data/market/opportunity_zones_co.geojson', kind: 'area', shape: 'outline', color: 'var(--layer-oz)', src: 'US Treasury, in force to the end of 2028', county: function (p) { return p.county_fips || null; }, name: function (p) { return 'Tract ' + p.geoid; } },
     // The 2027-36 round: Treasury lists tract numbers only (data/market/opportunity_zones_co_2027.json, designated
     // 5 Nov 2026), drawn from the site's 2020 Census tract shapes (data/market/tract_boundaries_co.geojson); all 91
@@ -614,7 +620,7 @@
       });
       var meta = st.data.meta || {};
       var asOf = L.asOf ? L.asOf(files[L.join] && files[L.join].data) : day(st.data.fetchedAt || meta.generated || meta.generated_at) || (st.data.designationYear ? String(st.data.designationYear) : null);
-      legend.push({ L: L, n: drawn, asOf: asOf, note: L.note });
+      legend.push({ L: L, n: drawn, asOf: asOf, note: L.note, src: L.srcOf ? L.srcOf(st.data) : null });
       if (L.kind === 'point' && near.length) insetGroups.push({ cls: 'dm-point dm-inset-' + L.id, style: '--c:' + L.color, dots: near });
       return '<g class="dm-layer dm-' + L.kind + ' dm-' + L.shape + '" data-layer="' + L.id + '" style="--c:' + L.color + '"' + (L.shape === 'hatch' ? ' fill="url(#dm-hatch-' + L.id + ')"' : '') + '>' + shapes.join('') + '</g>';
     }).join('');
@@ -627,7 +633,7 @@
       var L = r.L;
       var said = r.text ? esc(r.text)
         : r.live ? '<span class="dm-live-status" role="status">' + esc(r.live) + '</span> ' + esc(L.src + '.')
-        : esc(num(r.n) + (L.unit ? ' ' + L.unit : L.kind === 'area' ? ' areas' : ' places') + (L.id === 'jobs' ? ' (tracts with 2,000 or more jobs)' : '') + '. ' + (r.note ? r.note + ' ' : '') + L.src + (r.asOf ? ', ' + r.asOf : '') + '.');
+        : esc(num(r.n) + (L.unit ? ' ' + L.unit : L.kind === 'area' ? ' areas' : ' places') + (L.id === 'jobs' ? ' (tracts with 2,000 or more jobs)' : '') + '. ' + (r.note ? r.note + ' ' : '') + (r.src || L.src) + (r.asOf ? ', ' + r.asOf : '') + '.');
       var src = L.file ? '<a href="' + esc('#/data/explorer?file=' + encodeURIComponent((L.mix ? L.join : L.file).replace(/^data\//, ''))) + '">File</a>' : '<a href="' + esc(L.link) + '" rel="noopener">FEMA service ↗</a>';
       return '<li>' + swatch(L) + '<span class="dm-legend-name"><strong>' + esc(L.label) + '</strong> <span class="note">' + said + ' ' + src + '</span></span>' +
         '<a class="dm-off" href="' + esc(href(toggled(ids, L.id), at, label)) + '" aria-label="' + esc('Turn off ' + L.label) + '">Off</a></li>';
