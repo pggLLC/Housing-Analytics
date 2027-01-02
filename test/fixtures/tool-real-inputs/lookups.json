@@ -5,32 +5,38 @@
   "GET https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=1199+Bayfield+Pkwy%2C+Bayfield%2C+CO&benchmark=Public_AR_Current&format=jsonp": {
    "status": 200,
    "type": "application/javascript",
-   "body": "/**/__cohoGeocode1({\"result\":{\"input\":{\"address\":{\"address\":\"1199 Bayfield Pkwy, Bayfield, CO\"},\"benchmark\":{\"isDefault\":true,\"benchmarkDescription\":\"Public Address Ranges - Current Benchmark\",\"id\":\"4\",\"benchmarkName\":\"Public_AR_Current\"}},\"addressMatches\":[]}});"
+   "jsonp": true,
+   "body": "{\"result\":{\"input\":{\"address\":{\"address\":\"1199 Bayfield Pkwy, Bayfield, CO\"},\"benchmark\":{\"isDefault\":true,\"benchmarkDescription\":\"Public Address Ranges - Current Benchmark\",\"id\":\"4\",\"benchmarkName\":\"Public_AR_Current\"}},\"addressMatches\":[]}}"
   },
   "GET https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=317+Henson+St%2C+Lake+City%2C+CO&benchmark=Public_AR_Current&format=jsonp": {
    "status": 200,
    "type": "application/javascript",
-   "body": "/**/__cohoGeocode1({\"result\":{\"input\":{\"address\":{\"address\":\"317 Henson St, Lake City, CO\"},\"benchmark\":{\"isDefault\":true,\"benchmarkDescription\":\"Public Address Ranges - Current Benchmark\",\"id\":\"4\",\"benchmarkName\":\"Public_AR_Current\"}},\"addressMatches\":[{\"tigerLine\":{\"side\":\"L\",\"tigerLineId\":\"607539670\"},\"coordinates\":{\"x\":-107.314856723763,\"y\":38.028409094191},\"addressComponents\":{\"zip\":\"81235\",\"streetName\":\"HENSON\",\"preType\":\"\",\"city\":\"LAKE CITY\",\"preDirection\":\"\",\"suffixDirection\":\"\",\"fromAddress\":\"301\",\"state\":\"CO\",\"suffixType\":\"ST\",\"toAddress\":\"399\",\"suffixQualifier\":\"\",\"preQualifier\":\"\"},\"matchedAddress\":\"317 HENSON ST, LAKE CITY, CO, 81235\"}]}});"
+   "jsonp": true,
+   "body": "{\"result\":{\"input\":{\"address\":{\"address\":\"317 Henson St, Lake City, CO\"},\"benchmark\":{\"isDefault\":true,\"benchmarkDescription\":\"Public Address Ranges - Current Benchmark\",\"id\":\"4\",\"benchmarkName\":\"Public_AR_Current\"}},\"addressMatches\":[{\"tigerLine\":{\"side\":\"L\",\"tigerLineId\":\"607539670\"},\"coordinates\":{\"x\":-107.314856723763,\"y\":38.028409094191},\"addressComponents\":{\"zip\":\"81235\",\"streetName\":\"HENSON\",\"preType\":\"\",\"city\":\"LAKE CITY\",\"preDirection\":\"\",\"suffixDirection\":\"\",\"fromAddress\":\"301\",\"state\":\"CO\",\"suffixType\":\"ST\",\"toAddress\":\"399\",\"suffixQualifier\":\"\",\"preQualifier\":\"\"},\"matchedAddress\":\"317 HENSON ST, LAKE CITY, CO, 81235\"}]}}"
   },
   "GET https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=325+E+Aspen+Ave%2C+Fruita%2C+CO&benchmark=Public_AR_Current&format=jsonp": {
    "status": 200,
    "type": "application/javascript",
-   "body": "/**/__cohoGeocode1({\"result\":{\"input\":{\"address\":{\"address\":\"325 E Aspen Ave, Fruita, CO\"},\"benchmark\":{\"isDefault\":true,\"benchmarkDescription\":\"Public Address Ranges - Current Benchmark\",\"id\":\"4\",\"benchmarkName\":\"Public_AR_Current\"}},\"addressMatches\":[{\"tigerLine\":{\"side\":\"R\",\"tigerLineId\":\"122425353\"},\"coordinates\":{\"x\":-108.731040301396,\"y\":39.158931214802},\"addressComponents\":{\"zip\":\"81521\",\"streetName\":\"ASPEN\",\"preType\":\"\",\"city\":\"FRUITA\",\"preDirection\":\"E\",\"suffixDirection\":\"\",\"fromAddress\":\"399\",\"state\":\"CO\",\"suffixType\":\"AVE\",\"toAddress\":\"301\",\"suffixQualifier\":\"\",\"preQualifier\":\"\"},\"matchedAddress\":\"325 E ASPEN AVE, FRUITA, CO, 81521\"}]}});"
+   "jsonp": true,
+   "body": "{\"result\":{\"input\":{\"address\":{\"address\":\"325 E Aspen Ave, Fruita, CO\"},\"benchmark\":{\"isDefault\":true,\"benchmarkDescription\":\"Public Address Ranges - Current Benchmark\",\"id\":\"4\",\"benchmarkName\":\"Public_AR_Current\"}},\"addressMatches\":[{\"tigerLine\":{\"side\":\"R\",\"tigerLineId\":\"122425353\"},\"coordinates\":{\"x\":-108.731040301396,\"y\":39.158931214802},\"addressComponents\":{\"zip\":\"81521\",\"streetName\":\"ASPEN\",\"preType\":\"\",\"city\":\"FRUITA\",\"preDirection\":\"E\",\"suffixDirection\":\"\",\"fromAddress\":\"399\",\"state\":\"CO\",\"suffixType\":\"AVE\",\"toAddress\":\"301\",\"suffixQualifier\":\"\",\"preQualifier\":\"\"},\"matchedAddress\":\"325 E ASPEN AVE, FRUITA, CO, 81521\"}]}}"
   },
   "GET https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=448+E+1st+St%2C+Salida%2C+CO&benchmark=Public_AR_Current&format=jsonp": {
    "status": 200,
    "type": "application/javascript",
-   "body": "/**/__cohoGeocode1({\"result\":{\"input\":{\"address\":{\"address\":\"448 E 1st St, Salida, CO\"},\"benchmark\":{\"isDefault\":true,\"benchmarkDescription\":\"Public Address Ranges - Current Benchmark\",\"id\":\"4\",\"benchmarkName\":\"Public_AR_Current\"}},\"addressMatches\":[{\"tigerLine\":{\"side\":\"R\",\"tigerLineId\":\"108244541\"},\"coordinates\":{\"x\":-105.988000846848,\"y\":38.53407097682},\"addressComponents\":{\"zip\":\"81201\",\"streetName\":\"1ST\",\"preType\":\"\",\"city\":\"SALIDA\",\"preDirection\":\"E\",\"suffixDirection\":\"\",\"fromAddress\":\"498\",\"state\":\"CO\",\"suffixType\":\"ST\",\"toAddress\":\"400\",\"suffixQualifier\":\"\",\"preQualifier\":\"\"},\"matchedAddress\":\"448 E 1ST ST, SALIDA, CO, 81201\"}]}});"
+   "jsonp": true,
+   "body": "{\"result\":{\"input\":{\"address\":{\"address\":\"448 E 1st St, Salida, CO\"},\"benchmark\":{\"isDefault\":true,\"benchmarkDescription\":\"Public Address Ranges - Current Benchmark\",\"id\":\"4\",\"benchmarkName\":\"Public_AR_Current\"}},\"addressMatches\":[{\"tigerLine\":{\"side\":\"R\",\"tigerLineId\":\"108244541\"},\"coordinates\":{\"x\":-105.988000846848,\"y\":38.53407097682},\"addressComponents\":{\"zip\":\"81201\",\"streetName\":\"1ST\",\"preType\":\"\",\"city\":\"SALIDA\",\"preDirection\":\"E\",\"suffixDirection\":\"\",\"fromAddress\":\"498\",\"state\":\"CO\",\"suffixType\":\"ST\",\"toAddress\":\"400\",\"suffixQualifier\":\"\",\"preQualifier\":\"\"},\"matchedAddress\":\"448 E 1ST ST, SALIDA, CO, 81201\"}]}}"
   },
   "GET https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=County+Road+501%2C+Bayfield%2C+CO&benchmark=Public_AR_Current&format=jsonp": {
    "status": 200,
    "type": "application/javascript",
-   "body": "/**/__cohoGeocode1({\"result\":{\"input\":{\"address\":{\"address\":\"County Road 501, Bayfield, CO\"},\"benchmark\":{\"isDefault\":true,\"benchmarkDescription\":\"Public Address Ranges - Current Benchmark\",\"id\":\"4\",\"benchmarkName\":\"Public_AR_Current\"}},\"addressMatches\":[]}});"
+   "jsonp": true,
+   "body": "{\"result\":{\"input\":{\"address\":{\"address\":\"County Road 501, Bayfield, CO\"},\"benchmark\":{\"isDefault\":true,\"benchmarkDescription\":\"Public Address Ranges - Current Benchmark\",\"id\":\"4\",\"benchmarkName\":\"Public_AR_Current\"}},\"addressMatches\":[]}}"
   },
   "GET https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=K+1%2F2+Rd%2C+Fruita%2C+CO&benchmark=Public_AR_Current&format=jsonp": {
    "status": 200,
    "type": "application/javascript",
-   "body": "/**/__cohoGeocode1({\"result\":{\"input\":{\"address\":{\"address\":\"K 1/2 Rd, Fruita, CO\"},\"benchmark\":{\"isDefault\":true,\"benchmarkDescription\":\"Public Address Ranges - Current Benchmark\",\"id\":\"4\",\"benchmarkName\":\"Public_AR_Current\"}},\"addressMatches\":[]}});"
+   "jsonp": true,
+   "body": "{\"result\":{\"input\":{\"address\":{\"address\":\"K 1/2 Rd, Fruita, CO\"},\"benchmark\":{\"isDefault\":true,\"benchmarkDescription\":\"Public Address Ranges - Current Benchmark\",\"id\":\"4\",\"benchmarkName\":\"Public_AR_Current\"}},\"addressMatches\":[]}}"
   },
   "GET https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=5&countrycodes=us&bounded=1&viewbox=-109.1%2C41.05%2C-102%2C36.95&q=1199+Bayfield+Pkwy%2C+Bayfield%2C+CO": {
    "status": 200,

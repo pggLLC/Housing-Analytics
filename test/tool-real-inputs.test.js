@@ -128,6 +128,7 @@ if (!['saved', 'live', 'record'].includes(LOOKUPS)) { console.error('LOOKUPS mus
 const SAVED_FILE = path.join(__dirname, 'fixtures', 'tool-real-inputs', 'lookups.json');
 const SAVED = fs.existsSync(SAVED_FILE) ? JSON.parse(fs.readFileSync(SAVED_FILE, 'utf8')).answers : {};
 const recorded = {}, serviceErrors = [];
+let refreshBlocked = false;
 // Read by no case: map tiles and web fonts. In saved mode they get a blank answer instead of the network.
 const BLANK = /(^|\.)tile\.openstreetmap\.org$|^fonts\.(googleapis|gstatic)\.com$|(^|\.)arcgisonline\.com$/;
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=', 'base64');
@@ -143,7 +144,8 @@ function keyOf(req) {
   const body = req.postData();
   return req.method() + ' ' + u.toString() + (body ? ' #' + crypto.createHash('sha256').update(body).digest('hex').slice(0, 16) : '');
 }
-const JSONP = /^\s*[\w$.]+\s*\(([\s\S]*)\)\s*;?\s*$/;
+// The Census Geocoder starts its JSONP with an empty comment: /**/name({...})
+const JSONP = /^\s*(?:\/\*\*\/)?\s*[\w$.]+\s*\(([\s\S]*)\)\s*;?\s*$/;
 async function outside(route, unsaved) {
   const req = route.request(), u = new URL(req.url());
   if (isLocal(u)) return route.continue();
@@ -163,10 +165,10 @@ async function outside(route, unsaved) {
   // record: ask the real service, keep its answer, pass it on unchanged.
   if (BLANK.test(u.hostname)) return route.continue();
   let res;
-  try { res = await route.fetch({ timeout: 60000 }); } catch (e) { return route.abort('failed'); }
+  try { res = await route.fetch({ timeout: 60000 }); } catch (e) { serviceErrors.push({ host: u.hostname, text: 'no answer ' + key.slice(0, 140) }); return route.abort('failed'); }
   const text = await res.text(), m = cb && text.match(JSONP);
   // A service error is not an answer to keep: saved, it would replay an outage as if it were normal.
-  if (res.status() >= 500 || res.status() === 429) { serviceErrors.push(res.status() + ' ' + key.slice(0, 140)); return route.fulfill({ response: res, body: text }); }
+  if (res.status() >= 500 || res.status() === 429) { serviceErrors.push({ host: u.hostname, text: res.status() + ' ' + key.slice(0, 140) }); return route.fulfill({ response: res, body: text }); }
   recorded[key] = { status: res.status(), type: (res.headers()['content-type'] || '').split(';')[0], jsonp: !!m || undefined, body: m ? m[1] : text };
   return route.fulfill({ response: res, body: text });
 }
@@ -293,10 +295,14 @@ async function run(browser, c) {
     const changed = Object.keys(recorded).filter((k) => SAVED[k] && (SAVED[k].status !== recorded[k].status || SAVED[k].body !== recorded[k].body));
     const added = Object.keys(recorded).filter((k) => !SAVED[k]);
     if (changed.length) console.log('\n' + changed.length + ' saved answer(s) differ from what the live services gave now:\n' + changed.map((k) => '  ~ ' + k.slice(0, 160)).join('\n'));
-    if (serviceErrors.length) console.log('\n' + serviceErrors.length + ' service error(s), not saved:\n' + [...new Set(serviceErrors)].map((k) => '  ! ' + k).join('\n'));
+    if (serviceErrors.length) console.log('\n' + serviceErrors.length + ' service error(s), not saved:\n' + [...new Set(serviceErrors.map((e) => e.text))].map((k) => '  ! ' + k).join('\n'));
+    // A case can still pass when a lookup failed (the address-miss sentence, or a fallback service), but a saved file
+    // without that answer would fail the merge check. Only Photon's type-ahead list may be missing.
+    const gaps = serviceErrors.filter((e) => !SUGGEST.test(e.host));
     if (added.length) console.log('\n' + added.length + ' answer(s) not saved yet:\n' + added.map((k) => '  + ' + k.slice(0, 160)).join('\n'));
     const out = process.env.LOOKUPS_OUT ? path.resolve(process.env.LOOKUPS_OUT) : SAVED_FILE;
-    if (failed) console.log('\nNot written: a case failed, so these answers are not saved (' + path.relative(ROOT, out) + ').');
+    refreshBlocked = !!gaps.length && out === SAVED_FILE;
+    if (failed || gaps.length) console.log('\nNot written: ' + (failed ? 'a case failed' : 'a lookup service did not answer') + ', so these answers are not saved (' + path.relative(ROOT, out) + ').');
     else {
       // A run of some tools only (ONLY) adds to the saved answers; a whole run replaces them, so none goes stale.
       const answers = only ? Object.assign({}, SAVED, recorded) : recorded;
@@ -309,5 +315,8 @@ async function run(browser, c) {
     }
   }
   console.log('\ntool real inputs (' + (onLive ? BASE : 'repository') + ', ' + LOOKUPS + ' lookups): ' + (results.length - failed - known) + ' pass, ' + failed + ' fail, ' + known + ' known');
-  process.exit(failed ? 1 : 0);
+  // A refresh of the saved file that could not be written fails, so the refresh PR never opens on a partial recording.
+  const refreshFailed = LOOKUPS === 'record' && !failed && refreshBlocked;
+  if (refreshFailed) console.log('The saved answers were not refreshed: run it again when the services answer.');
+  process.exit(failed || refreshFailed ? 1 : 0);
 })();
