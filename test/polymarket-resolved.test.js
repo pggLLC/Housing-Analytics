@@ -168,7 +168,7 @@ assert.deepEqual(uncurated, [],
 // Word-boundaried. A bare /rent/ matches "Brentford FC" and "different",
 // which is how a football fixture nearly qualified as a housing market while
 // this was being written.
-const HOUSING = /\b(home value|home prices?|housing|mortgage rate|rents?)\b/i;
+const HOUSING = /\b(home value|home prices?|housing|mortgage (?:rate|delinquency)|rents?)\b/i;
 const housing = slugs.filter((s) => HOUSING.test(String(events[s].title || '')));
 assert(housing.length > 0,
   'no housing-related market is published, on a housing site — the curated list in '
@@ -305,6 +305,8 @@ const cardCases = [
   ['how-high-will-10-year-treasury-yield-go-before-2027', 'pm-t10-high-detail', '5.5%', .26],
   ['how-low-will-10-year-treasury-yield-get-before-2027', 'pm-t10-low-detail', 'Below 4.7%', .24],
   ['us-recession-by-end-of-2027-20260807185409760', 'pm-recession-2027-detail', 'Recession', .35],
+  ['how-high-will-10-year-treasury-yield-go-in-2027', 'pm-t10-high-2027-detail', '5.5%', .42],
+  ['mortgage-delinquency-rate-exceeds-3-by-end-of-q4-2027', 'pm-mort-delinq-2027-detail', 'Mortgage delinquency rate exceeds 3%', .19],
 ];
 assert.deepEqual(cardCases.map(([slug]) => slug).sort(), [...curated].sort(), 'exercise every curated card');
 
@@ -418,15 +420,31 @@ async function render(cache, live, curatedOverride) {
   } finally { ended.dom.window.close(); }
 
   // A section whose only market settles shows its empty state, not a blank grid.
-  const mortgageSlug = 'will-the-30-year-mortgage-rate-hit-in-2026';
+  // Every market in the mortgage section settles (the 2026 rate and the 2027 delinquency market).
+  const mortgageSlugs = curatedDoc.events.filter((e) => e.section === 'mortgage').map((e) => e.slug);
+  assert(mortgageSlugs.length >= 2, 'the mortgage section has the rate and delinquency markets');
   const noMortgage = { ...fixtures };
-  delete noMortgage[mortgageSlug];
-  const emptied = await render({ events: noMortgage, dropped_settled: [mortgageSlug] }, {});
+  mortgageSlugs.forEach((slug) => delete noMortgage[slug]);
+  const emptied = await render({ events: noMortgage, dropped_settled: mortgageSlugs }, {});
   try {
     const grid = emptied.document.querySelector('[data-pm-section="mortgage"]');
     assert.equal(grid.querySelector('a'), null);
     assert(grid.querySelector('.pm-empty'), 'an emptied section says it has no live market');
   } finally { emptied.dom.window.close(); }
+
+  // A binary market with no market or an unreadable price stays Unavailable,
+  // never a made-up 0% Yes (Codex, #3652).
+  const delinqSlug = 'mortgage-delinquency-rate-exceeds-3-by-end-of-q4-2027';
+  for (const [why, ev] of [['no markets', { markets: [] }], ['bad price', { markets: [{ question: 'x', outcomePrices: 'not json', volume: '5' }] }]]) {
+    const blank = await render({ events: { ...fixtures, [delinqSlug]: ev } }, {});
+    try {
+      const txt = blank.document.getElementById('pm-mort-delinq-2027-detail').textContent;
+      assert.equal(txt, 'Unavailable', `binary market with ${why} stays Unavailable, got "${txt}"`);
+    } finally { blank.dom.window.close(); }
+  }
+  // The delinquency successor counts as housing content once the 2026 rate market is gone.
+  assert(HOUSING.test('Mortgage delinquency rate exceeds 3% by end of Q4 2027?'), 'the delinquency market counts as housing');
+  assert(!HOUSING.test('H100 average rental price in January 2027?'), 'a GPU rental market does not');
 
   // Adding a market is a data change: a new curated entry renders with no page edit.
   const extraSlug = 'fixture-new-market-2027';
@@ -458,6 +476,27 @@ async function render(cache, live, curatedOverride) {
     assert.doesNotMatch(low, /below 2\.0%/i, 'a 2% long shot is not drawn');
     assert.match(low, /2 more open lines are under 5%/);
   } finally { shaped.dom.window.close(); }
+
+  // The public hub's Economy card (hub/economy.js, ported from the lab) draws the same binary market
+  // as Yes and No, and shows Unavailable when its Yes price can't be read, never 0% yes, 100% no.
+  {
+    const vm = require('node:vm');
+    const hub = read('hub/economy.js').split('\n');
+    const from = hub.findIndex((l) => l.startsWith('  function bars('));
+    const to = hub.findIndex((l) => l.startsWith('  function polymarket('));
+    assert.ok(from > -1 && to > from, 'hub/economy.js still has bars() before polymarket()');
+    const ctx = { esc: String, link: (t) => t, JSON, Math, isFinite, parseFloat, encodeURIComponent, Array };
+    vm.runInNewContext(hub.slice(from, to).join('\n') + '\nthis.polyCard = polyCard;', ctx);
+    const plainHub = (h) => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    const hubCard = (prices) => plainHub(ctx.polyCard({ role: 'binary', slug: 'mort-delinq' },
+      { markets: [{ question: 'Above 3%?', outcomePrices: prices, volume: '1000' }] }));
+    assert.match(hubCard('["0.19","0.81"]'), /19% yes, 81% no/);
+    for (const bad of ['not json', '[]', '[null,null]', undefined]) {
+      const t = hubCard(bad);
+      assert.match(t, /Unavailable/, `hub binary card with ${JSON.stringify(bad)}`);
+      assert.doesNotMatch(t, /\d+% (yes|no)/i, `hub binary card with ${JSON.stringify(bad)} shows no odds`);
+    }
+  }
 
   console.log(`polymarket-resolved: PASS (${slugs.length} cached live events, ${housing.length} housing, ${cardCases.length} rendered cards, 0 settled)`);
 })().catch((error) => { console.error(error); process.exitCode = 1; });
