@@ -17,7 +17,8 @@
   var Shell = global.LabShell, T = global.LabTpl, UI = global.LabUI, Pl = global.LabPlaces, M = global.LabMarket;
   var esc = Shell.esc, num = Pl.num;
   var LIVE = Pl.LIVE;
-  var FILES = { members: 'data/hna/place-tract-membership.json', qct: 'data/qct-colorado.json', dda: 'data/dda-colorado.json', counties: 'data/boundaries/counties_co.geojson', centroids: 'data/co-place-centroids.json' };
+  var FILES = { members: 'data/hna/place-tract-membership.json', qct: 'data/qct-colorado.json', dda: 'data/dda-colorado.json', counties: 'data/boundaries/counties_co.geojson', centroids: 'data/co-place-centroids.json',
+    r1: 'data/affordable-housing/chfa-awards/2026-round-one.json', r2: 'data/affordable-housing/chfa-awards/2026-round-two.json' };
   var REC_FILES = { transit: 'data/hna/transit-zone-by-geography.json', thiz: 'data/policy/thiz-map-status.json' };
   var STRENGTH = { strong: 'Strong', mixed: 'Mixed', thin: 'Thin' };
 
@@ -26,7 +27,9 @@
   function cityKey(name) {
     var k = String(name || '');
     if (k.normalize) k = k.normalize('NFD').replace(/[̀-ͯ]/g, '');
-    return k.toUpperCase().replace(/\bFT\b\.?/g, 'FORT').replace(/\bST\b\.?/g, 'SAINT').replace(/\s+/g, ' ').trim();
+    k = k.toUpperCase().replace(/\bFT\b\.?/g, 'FORT').replace(/\bST\b\.?/g, 'SAINT').replace(/\s+/g, ' ').trim();
+    // CHFA's property file misspells one Colorado Springs property (Shooks Run, 2019).
+    return k === 'COLORDO SPRINGS' ? 'COLORADO SPRINGS' : k;
   }
   function shortName(label) { return String(label || '').replace(/ (town|city|CDP)$/, ''); }
   function ddaZip(f) {
@@ -40,21 +43,40 @@
     var qct = {}; x.qct.features.forEach(function (f) { if (f.properties && f.properties.GEOID) qct[f.properties.GEOID] = true; });
     var ddaCounty = {}, ddaZips = [];
     x.dda.features.forEach(function (f) { if (ddaZip(f)) ddaZips.push(f); else if (f.properties && String(f.properties.GEOID || '').length === 5) ddaCounty[f.properties.GEOID] = true; });
+    // Two places share a name in two counties (Glendale city and CDP, Coal Creek town and CDP): an award
+    // there counts only for the place in the award's county.
+    var perName = {};
+    Object.keys(d.gapPlace.places).forEach(function (g) { var e = Pl.entryFor(g); if (e) { var k = cityKey(shortName(e.label)); perName[k] = (perName[k] || 0) + 1; } });
+    var awardKey = function (k, fips) { return perName[k] > 1 ? k + '|' + fips : k; };
     var awards = {};
-    d.lihtc.features.forEach(function (f) {
-      var p = f.properties, k = cityKey(p.PROJ_CTY), y = parseInt(p.AwardYear, 10);
-      if (!k) return;
+    var addAward = function (k, y) {
       var a = awards[k] = awards[k] || { count: 0, last: null };
       a.count++; if (y && (!a.last || y > a.last)) a.last = y;
+    };
+    d.lihtc.features.forEach(function (f) {
+      var p = f.properties, k = cityKey(p.PROJ_CTY), y = parseInt(p.AwardYear, 10);
+      if (k) addAward(awardKey(k, p.CNTY_FIPS), y);
+    });
+    // CHFA's property file has no 2026 awards yet; its round lists carry them (Round One 21 May, Round Two 16 Nov 2026),
+    // as the ranking index and Compare count them.
+    [x.r1, x.r2].forEach(function (round) {
+      if (!round || !Array.isArray(round.awards)) return;
+      var y = parseInt((/(\d{4})/.exec((round.metadata && round.metadata.round) || '') || [])[1], 10);
+      round.awards.forEach(function (a) { var k = cityKey(a.city); if (k) addAward(awardKey(k, a.county_fips), y); });
     });
     var now = new Date().getFullYear();
+    // Place names as keys, so the "City" retry below never borrows another place's awards (Orchard vs Orchard City).
+    var placeKeys = {};
+    Object.keys(d.gapPlace.places).forEach(function (g) { var e = Pl.entryFor(g); if (e) placeKeys[cityKey(shortName(e.label))] = true; });
     rowsCache = Object.keys(d.gapPlace.places).map(function (g) {
       var entry = Pl.entryFor(g), f = Pl.placeFacts(g, d);
       if (!entry || !f) return null;
       var name = shortName(entry.label), fips = f.rec.containing_county_fips;
       var mem = x.members.places[g], qn = mem ? mem.tracts.filter(function (t) { return qct[t.tract_geoid]; }).length : null;
       var zips = ddaZips.filter(function (z) { var pl = z.properties.PLACE_GEOIDS; return Array.isArray(pl) && pl.indexOf(g) > -1; }).map(ddaZip);
-      var a = awards[cityKey(name)] || null;
+      // Census names some cities without the "City" CHFA writes (its "Central city" is Central City): try that too.
+      var withCity = cityKey(name + ' City');
+      var a = awards[awardKey(cityKey(name), fips)] || (placeKeys[withCity] ? null : awards[awardKey(withCity, fips)]) || null;
       var tally = global.LabStrength.tally(g);
       var county = Pl.countyFacts(fips, d);
       return {

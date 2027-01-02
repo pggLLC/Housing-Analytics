@@ -311,7 +311,9 @@
     // site keeps them, matched to a place by the site's own name rule (LocalIncentivesData.resolveFilingName).
     p123j: 'data/policy/prop123_jurisdictions.json', geo: 'data/hna/geo-config.json',
     // As the live Market Analysis passes them to the capture engine (QA 11-09): ACS renter counts per tract, B25009 sizes.
-    acs: 'data/market/acs_tract_metrics_co.json', sizes: 'data/market/acs_tract_renter_household_size_co.json' };
+    acs: 'data/market/acs_tract_metrics_co.json', sizes: 'data/market/acs_tract_renter_household_size_co.json',
+    // Renter homes by bedrooms (ACS B25042), shown beside the suggested mix as a check, never used to set it. Optional.
+    beds: 'data/market/acs_renter_bedrooms_co.json' };
   var engineOpts = null;
   function liveOpts(src) {
     if (engineOpts && engineOpts.from === src) return engineOpts.o;
@@ -324,7 +326,7 @@
     if (asked) return;
     asked = true;
     var keys = Object.keys(FILES);
-    var OPTIONAL = /^(dda|qct)\d{4}$/;
+    var OPTIONAL = /^((dda|qct)\d{4}|beds)$/;
     Promise.all(keys.map(function (k) { return fetch(VENDOR + FILES[k]).then(function (r) { if (!r.ok) { if (OPTIONAL.test(k)) return null; throw new Error(FILES[k] + ' ' + r.status); } return r.json(); }); }))
       .then(function (r) { data = {}; keys.forEach(function (k, i) { data[k] = r[i]; }); Shell.render(); })
       .catch(function (e) { failed = e.message; Shell.render(); });
@@ -431,13 +433,19 @@
       if (!E || !E.chfaQualifiedRenters || !src.demand || !q.county || !tiers.length) return null;
       var limits = {}; (src.chfa.counties || []).forEach(function (c) { limits[c.fips] = c; });
       var tracts = townTracts || Object.keys(src.demand.tracts || {}).filter(function (g) { return g.slice(0, 5) === q.county; }).map(function (g) { return { geoid: g }; });
-      var runs = SIZES.map(function (b) { return E.chfaQualifiedRenters(src.demand, limits, tracts, tiers, [b], liveOpts(src)); });
-      if (runs.some(function (r) { return r.value == null; })) wts = null;
+      // Each qualifying renter household counted once (paul, 1 Jan 2027): one run per income level with every size offered,
+      // so the engine puts a household at the smallest home it fits and splits two-person households between 1- and
+      // 2-bedroom homes as local two-person renters live, as the Market check counts them. Until Jan 2027 the page ran
+      // the engine once per size, so a household counted toward every size it fit (a median 1.37 times the households).
+      // Backtest against HUD's built family tax credit homes (89 places, placed in service through 2020): 2.7 points
+      // less error overall, 4.7 on the Front Range, no measurable change elsewhere (deal sizing doc, 1 Jan 2027).
+      var runs = tiers.map(function (t) { return E.chfaQualifiedRenters(src.demand, limits, tracts, [t], SIZES, liveOpts(src)); });
+      if (runs.some(function (r) { return r.value == null || !r.byBedroom; })) wts = null;
       else {
         var byTier = {}, all = { '1br': 0, '2br': 0, '3br': 0 };
-        tiers.forEach(function (t) {
+        tiers.forEach(function (t, i) {
           var w = {};
-          SIZES.forEach(function (b, i) { w[b] = runs[i].byTier[t] > 0 ? runs[i].byTier[t] : 0; all[b] += w[b]; });
+          SIZES.forEach(function (b) { var v = runs[i].byBedroom[b]; w[b] = v > 0 ? v : 0; all[b] += w[b]; });
           byTier[t] = w;
         });
         wts = { byTier: byTier, all: all };
@@ -446,9 +454,57 @@
     }
     lastWts = wts;
     if (!wts) return null;
-    var out = {};
-    tiers.forEach(function (t) { out[t] = splitHomes(Math.round(q.tiers[t]), wts.byTier[t]) || splitHomes(Math.round(q.tiers[t]), wts.all); });
-    return tiers.every(function (t) { return out[t]; }) ? out : null;
+    // One bedroom split for every income level (CHFA 2027-28 QAP 3.O, "distributed proportionately ... throughout the
+    // bedroom/bath mix"): the deal's homes are split by all the levels' renters together, then each size is shared out
+    // across the levels in proportion to their homes, so rows and columns both add up.
+    return evenGrid(tiers.map(function (t) { return [t, Math.round(q.tiers[t])]; }), wts.all);
+  }
+  // Whole homes for an income level x size grid whose rows (levels) and columns (sizes) both add up, each cell as
+  // close as whole homes allow to level homes x size share. It rounds running totals: down the levels, each size's
+  // running total is rounded so the running totals across sizes add up to the levels' running homes (largest
+  // remainder), and a cell is the step between one level's rounded total and the next.
+  function evenGrid(rows, w) {
+    var n = rows.reduce(function (s, r) { return s + (r[1] > 0 ? r[1] : 0); }, 0);
+    var col = splitHomes(n, w);
+    if (!col || !(n > 0)) return null;
+    var out = {}, prev = { '1br': 0, '2br': 0, '3br': 0 }, runHomes = 0;
+    rows.forEach(function (r) {
+      var t = r[0], h = r[1] > 0 ? r[1] : 0; runHomes += h;
+      var exact = {}, cur = {}, left = runHomes;
+      // A running total never falls below the level before's, so no cell is negative.
+      SIZES.forEach(function (b) { exact[b] = runHomes * col[b] / n; cur[b] = Math.max(prev[b], Math.floor(exact[b] + 1e-9)); left -= cur[b]; });
+      var order = SIZES.slice().sort(function (a, c) { return (exact[c] - cur[c]) - (exact[a] - cur[a]) || SIZES.indexOf(a) - SIZES.indexOf(c); });
+      order.forEach(function (b) { if (left > 0) { cur[b]++; left--; } });
+      order.slice().reverse().forEach(function (b) { if (left < 0 && cur[b] > prev[b]) { cur[b]--; left++; } });
+      out[t] = {};
+      SIZES.forEach(function (b) { out[t][b] = cur[b] - prev[b]; });
+      prev = cur;
+    });
+    // Then swap homes in pairs (one level gives a size to another and takes another size back), which keeps every row
+    // and column total, while that brings the cells closer to their exact shares.
+    var gap = function (t, h, b, v) { var x = v - h * col[b] / n; return x * x; };
+    for (var guard = 0, moved = true; moved && guard < 200; guard++) {
+      moved = false;
+      rows.forEach(function (r1) { rows.forEach(function (r2) { if (r1 === r2) return;
+        SIZES.forEach(function (b1) { SIZES.forEach(function (b2) { if (b1 === b2) return;
+          var A = out[r1[0]], B = out[r2[0]];
+          if (!(A[b2] > 0 && B[b1] > 0)) return;
+          var before = gap(0, r1[1], b1, A[b1]) + gap(0, r1[1], b2, A[b2]) + gap(0, r2[1], b1, B[b1]) + gap(0, r2[1], b2, B[b2]);
+          var after = gap(0, r1[1], b1, A[b1] + 1) + gap(0, r1[1], b2, A[b2] - 1) + gap(0, r2[1], b1, B[b1] - 1) + gap(0, r2[1], b2, B[b2] + 1);
+          if (after < before - 1e-9) { A[b1]++; A[b2]--; B[b1]--; B[b2]++; moved = true; }
+        }); });
+      }); });
+    }
+    return out;
+  }
+  // The renter homes in the same area by bedrooms (studios with 1-bedroom, 4+ with 3-bedroom), as shares, or null.
+  function rentedNow(q, useTown) {
+    var B = data && data.beds, rec = B && (useTown ? B.places && B.places[q.place] : B.counties && B.counties[q.county]);
+    var b = rec && rec.bedrooms;
+    if (!b) return null;
+    var w = { '1br': (b.studio || 0) + (b['1br'] || 0), '2br': b['2br'] || 0, '3br': (b['3br'] || 0) + (b['4br'] || 0) + (b['5plus'] || 0) };
+    var tot = w['1br'] + w['2br'] + w['3br'];
+    return tot > 0 ? { share: { '1br': w['1br'] / tot, '2br': w['2br'] / tot, '3br': w['3br'] / tot }, name: rec.name || '', homes: tot } : null;
   }
   // Homes of each size across the deal, for the note under the picker.
   function sizeTotals(q, mix) {
@@ -1227,7 +1283,7 @@
       '<div class="field-wrap"><label class="field">Home sizes<select name="quick:mix">' + opt('market', 'Suggested for this market', q.mix) + opt('1br', 'All 1-bedroom', q.mix) + opt('2br', 'All 2-bedroom', q.mix) + opt('3br', 'All 3-bedroom', q.mix) + '</select>' +
         '<span class="hint">' + esc(sizeNote) + (q.mix === 'market' && !mix && units > 0 ? ' The market mix is not available here, so every home is priced as a 2-bedroom.' : '') + '</span></label>' +
         help('mix', 'How many bedrooms the homes have. Rent limits rise with bedrooms, so this moves the rent more than anything else here. ' +
-          '“Suggested for this market” sizes the homes to the renters in this county, or in the town you picked when its figures are reliable enough, who qualify at your income limits and can pay each size’s rent, the way CHFA’s market study rules count them. Change it if a market study for the site says otherwise.',
+          '“Suggested for this market” sizes the homes to the renters in this county, or in the town you picked when its figures are reliable enough, who qualify at your income limits and can pay each size’s rent, the way CHFA’s market study rules count them. Each household is counted once, at the smallest home its size fits, and every income level gets the same bedroom split. Change it if a market study for the site says otherwise.',
           'Census ACS 2020-2024 and HUD CHAS 2019-2023 renter households; <a href="' + esc(data.rules && data.rules.sources && data.rules.sources.S5 ? data.rules.sources.S5.url : '') + '">CHFA 2027-2028 Qualified Allocation Plan</a>, Appendix A, Market Study Guide; rents assume 1.5 people a bedroom, <a href="' + IRC + '">26 U.S.C. 42(g)(2)(C)</a>. The full market study is a member tool.') + '</div>' + (q.mix === 'market' && mix ? mixGrid(q, mix, lastWts) : '') +
       '<div class="field-wrap"><label class="field">Land cost ($)<input name="quick:land" type="number" data-money min="0" step="50000" inputmode="numeric" placeholder="example: 5% of cost" value="' + (q.land != null && isFinite(q.land) ? esc(String(q.land)) : '') + '"' + (landProblem(q.land, q.tdc) ? ' aria-invalid="true" aria-describedby="quick-land-why"' : '') + '>' +
         (landProblem(q.land, q.tdc) ? '<span class="hint warn" id="quick-land-why">' + esc(landProblem(q.land, q.tdc)) + '</span>' : landPer) + '</label>' +
@@ -1272,6 +1328,16 @@
     if (wts && wts.byTier) tiers.forEach(function (t) { SIZES.forEach(function (b) { if (mix[t][b] > 0 && !(wts.byTier[t] && wts.byTier[t][b] >= THIN)) thin[t + '-' + b] = true; }); });
     return { tiers: tiers, tot: tot, n: n, uneven: uneven, thin: thin, anyThin: Object.keys(thin).length > 0 };
   }
+  // Beside the suggested mix, the homes renters in the same area rent now: a check on the suggestion, not a target. It
+  // differs most on 1-bedrooms, because many small households rent larger homes today (deal sizing doc, 1 Jan 2027).
+  function rentedLine(q, sh) {
+    var T = global.LabDealTown, useTown = !!(T && q.place && T.mixTracts(q.place, q.county)), r = rentedNow(q, useTown);
+    if (!r || !(sh.n > 0)) return '';
+    var pct = function (x) { return Math.round(x * 100) + '%'; };
+    var mine = SIZES.map(function (b) { return pct(sh.tot[b] / sh.n); }).join(' / '), now = SIZES.map(function (b) { return pct(r.share[b]); }).join(' / ');
+    return '<p class="hint quick-mix-rented" data-quick-mix-rented="1">Renter homes in ' + esc(r.name || (useTown ? 'this town' : 'this county')) + ' today, 1 / 2 / 3+ bedrooms: <b>' + now + '</b>. This mix: ' + mine +
+      '. The mix counts households by the size of home they fit, the way CHFA’s market study rules do; many small households rent larger homes today. A market study can justify moving toward what renters rent now.</p>';
+  }
   function mixGrid(q, mix, wts) {
     var sh = mixShape(q, mix, wts);
     if (!sh) return '';
@@ -1285,10 +1351,10 @@
         return '<tr><th scope="row">' + esc(b.charAt(0)) + '</th>' + sh.tiers.map(function (t) { return cell(t, b); }).join('') + '<td class="num">' + esc(String(sh.tot[b])) + '</td></tr>';
       }).join('') +
       '<tr><th scope="row">All</th>' + sh.tiers.map(function (t) { return '<td class="num">' + esc(String(Math.round(q.tiers[t]))) + '</td>'; }).join('') + '<td class="num">' + esc(String(sh.n)) + '</td></tr>' +
-      '</tbody></table></div><p class="hint">Columns are income levels as a share of area median income (AMI); rows are bedrooms.</p>' +
+      '</tbody></table></div><p class="hint">Columns are income levels as a share of area median income (AMI); rows are bedrooms.</p>' + rentedLine(q, sh) +
       (sh.uneven ? '<p class="hint warn quick-mix-uneven">The bedroom split changes from one income level to the next. CHFA asks for income levels spread “proportionately ... throughout the bedroom/bath mix”, and “Projects with disproportionate targeting levels based on bedroom size must provide additional information” (' + qapLink + ', 3.O). A market study for the site would need to explain this split.</p>' : '') +
       (sh.anyThin ? '<p class="hint quick-mix-thin-note">* Rests on fewer than ' + THIN + ' qualifying renter households in this area, too few to rely on. Check these sizes against a market study for the site.</p>' : '') +
-      '<p class="source-line"><span>Source</span> Census ACS 2020-2024 and HUD CHAS 2019-2023 renter households, counted the CHFA way (under the income limit, rent at most 40% of income, fits the size); CHFA 2026 income and rent limits; quotes from the <a href="' + esc(data && data.rules && data.rules.sources && data.rules.sources.S5 ? data.rules.sources.S5.url : '') + '">CHFA 2027-2028 Qualified Allocation Plan</a>, 3.O.</p>' +
+      '<p class="source-line"><span>Source</span> Census ACS 2020-2024 and HUD CHAS 2019-2023 renter households, each counted once the CHFA way (under the income limit, rent at most 40% of income, at the smallest home its size fits); renter homes by bedrooms, Census ACS 2020-2024 (B25042); CHFA 2026 income and rent limits; quotes from the <a href="' + esc(data && data.rules && data.rules.sources && data.rules.sources.S5 ? data.rules.sources.S5.url : '') + '">CHFA 2027-2028 Qualified Allocation Plan</a>, 3.O.</p>' +
       '</div>';
   }
 
@@ -1658,7 +1724,7 @@
     Shell.render();
   });
 
-  global.LabDealQuick = { view: view, kind: function () { return kind; }, lead: function () { return kind === 'sale' ? null : lastLead; }, build: build, pilotCap: pilotCap, pilotAward: pilotAward, softCtx: softCtx, tranches: tranches, scaledLines: scaledLines, scaledOpex: scaledOpex, splitHomes: splitHomes, marketMix: marketMix, mixShape: mixShape, waitSummary: waitSummary, THIN: THIN, allowanceFor: allowanceFor, sizeTotals: sizeTotals, permRate: permRate, boostFor: boostFor, designations: designations, stateCap: stateCap, stateGone: stateGone, YEARS: YEARS, softCap: softCap, SOFT: SOFT, TIERS: TIERS, START: START,
+  global.LabDealQuick = { view: view, kind: function () { return kind; }, lead: function () { return kind === 'sale' ? null : lastLead; }, build: build, pilotCap: pilotCap, pilotAward: pilotAward, softCtx: softCtx, tranches: tranches, scaledLines: scaledLines, scaledOpex: scaledOpex, splitHomes: splitHomes, marketMix: marketMix, evenGrid: evenGrid, mixShape: mixShape, waitSummary: waitSummary, THIN: THIN, allowanceFor: allowanceFor, sizeTotals: sizeTotals, permRate: permRate, boostFor: boostFor, designations: designations, stateCap: stateCap, stateGone: stateGone, YEARS: YEARS, softCap: softCap, SOFT: SOFT, TIERS: TIERS, START: START,
     place: pagePlace, fullTool: fullTool, handoff: handoff, rentalParams: rentalParams, saleParams: saleParams, landProblem: landProblem, adopt: adopt,
     committedGapCard: committedGapCard,
     _inputs: function () { return data && q.county ? build(q, data, mods()) : null; },
