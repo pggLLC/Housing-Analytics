@@ -277,6 +277,16 @@ function test(name, fn) {
   await test('a table row keeps its whole event cell', () => {
     assert.strictEqual(passedDates('2026-09-15\tGunnison County Housing Authority board scheduled to consider the TWG property management agreement', TODAY).length, 1);
   });
+  // Codex review of HA #3663, twentieth round.
+  await test('late-2026 and early-2026 are year windows', () => {
+    assert.strictEqual(passedDates('Groundbreaking targeted for late-2026.', TODAY).length, 1);
+  });
+  await test('"Q4 2026 or Q1 2027" is one window ending in March 2027', () => {
+    assert.strictEqual(passedDates('Completion expected Q4 2026 or Q1 2027.', TODAY).length, 0);
+  });
+  await test('a report date in a row is not given the later target\'s words', () => {
+    assert.strictEqual(passedDates('2026-04\tRMC annual report lists Townview: 160 units, construction start about Q2 2027', TODAY).length, 0);
+  });
   await test('route list keeps one route per page and hash path', () => {
     assert.deepStrictEqual(routeList(path.join(FIX, 'routes.txt')), ['hub.html#/economy', 'missing.html', 'old-page.html']);
   });

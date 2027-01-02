@@ -44,7 +44,7 @@ const PATTERNS = [
   { re: /\b(20\d\d)(?:[- ]| \()Q([1-4])\)?/g, end: (m) => lastDay(+m[1], +m[2] * 3) },
   // A year with a word that makes it a window ("later in 2026", "by the end of 2026", "summer 2026") ends on 31 December.
   // A bare year is not read: it is mostly history ("the 2026 plan").
-  { re: /\b(later in|early|mid-?|late|(?:the )?end of|(?:the )?(?:spring|summer|fall|autumn|winter)(?: of)?)\s*(20\d\d)\b/gi, end: (m) => ymd(+m[2], 12, 31) },
+  { re: /\b(later in|early-?|mid-?|late-?|(?:the )?end of|(?:the )?(?:spring|summer|fall|autumn|winter)(?: of)?)\s*(20\d\d)\b/gi, end: (m) => ymd(+m[2], 12, 31) },
   { re: /\b(first|second|1st|2nd) half(?: of)? (20\d\d)\b/gi, end: (m) => (/^(first|1st)$/i.test(m[1]) ? ymd(+m[2], 6, 30) : ymd(+m[2], 12, 31)) },
   { re: /\bH([12]) (20\d\d)\b/g, end: (m) => (m[1] === '1' ? ymd(+m[2], 6, 30) : ymd(+m[2], 12, 31)) },
   // A month and year alone ends on the month's last day.
@@ -99,7 +99,7 @@ export function sentences(text) {
 }
 
 // Words that join two dates into one span ("Q4 2026–Q1 2027", "December 2026 to March 2027"): the span ends on the later.
-const RANGE = /^\s*(?:–|—|-|to|through|until)\s*$/i;
+const RANGE = /^\s*(?:–|—|-|to|through|until|or)\s*$/i; // "Q4 2026 or Q1 2027" is one window too
 // A clause ends at these marks, so a "last checked" in one clause does not cancel a "next review" in another.
 // A dated timeline row is judged by its words like any other line.
 const CLAUSE = /[;·|]/; // not a tab: a table row's cells read together ("Applications due<tab>December 31, 2026")
@@ -145,7 +145,8 @@ export function passedDates(text, today) {
       const prevEnd = i > 0 ? dates[i - 1].b : 0, nextStart = i + 1 < dates.length ? dates[i + 1].a : s.length;
       let before = s.slice(Math.max(prevEnd, a - BEFORE), a), after = s.slice(b, Math.min(nextStart, b + AFTER));
       // A table row ("2026-09-15<tab>…board scheduled to consider…"): the whole cell after the date is its context.
-      if (/^\s*$/.test(s.slice(prevEnd, a)) && s[b] === '\t') after = s.slice(b, nextStart);
+      // Only when the cell holds no other date: words before a later date belong to that date.
+      if (/^\s*$/.test(s.slice(prevEnd, a)) && s[b] === '\t' && nextStart === s.length) after = s.slice(b, nextStart);
       const wholeAfter = after; // "…, but the round was cancelled" still speaks of this date
       after = after.split(/\b(?:and|but|while|whereas|or (?:they|it|you|the|your|an?|else|otherwise))\b/i)[0]; // "…, or they will not be considered" is a consequence
       // "Built and open (October 2024)": a finished state joined by "and" is one clause.
