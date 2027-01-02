@@ -137,8 +137,8 @@ test('the lasting "which year\'s lists apply" rule stays when the 2027 note expi
   // Nothing lost (2 Jan 2027): dc-dda-2027 leaves once the site carries the 2027 lists, but the bond-deal and
   // 730-day rules it carried still apply (HUD notice, Federal Register 2026-20390), so dc-hud-list-year keeps them.
   const v = { ...readVintages(), qct: 2027, dda: 2027 };
-  const calc = plan(v).rewrites.get('js/deal-calculator.js');
-  assert.ok(calc, 'the calculator is rewritten');
+  // Once the repository carries 2027 (note already gone), plan() leaves the file alone: read it as it stands.
+  const calc = plan(v).rewrites.get('js/deal-calculator.js') ?? fs.readFileSync(path.join(ROOT, 'js/deal-calculator.js'), 'utf8');
   assert.doesNotMatch(calc, /id="dc-dda-2027"/, 'the 2027 note expires');
   assert.match(calc, /id="dc-hud-list-year"/, 'the lasting rule stays');
   assert.match(calc, /bonds are issued and its buildings placed in service/);
