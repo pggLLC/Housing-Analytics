@@ -1064,7 +1064,7 @@
     }
     // What each part found: every section of the edition with its first sentence, read from the rendered text (31 Dec 2026).
     // Each section heading gets its own id here, so the list's links land on it.
-    var says = [], used = {}, plain = function (h) { return h.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&rsquo;/g, '’').replace(/&quot;/g, '"').replace(/\s+/g, ' ').replace(/\s+([.,;:!?])/g, '$1').trim(); };
+    var says = [], used = {}, plain = function (h) { return h.replace(/<[^>]+>/g, ' ').replace(/&#39;|&rsquo;/g, '’').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ').replace(/\s+([.,;:!?])/g, '$1').trim(); };
     if (md.text != null && R) body = body.replace(/<h2>([\s\S]*?)<\/h2>(\s*<(p|ol|ul)[^>]*>([\s\S]*?)<\/\3>)?/g, function (all, h, next, tag, inner) {
       var t = plain(h), id = 'sec-' + (t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'part');
       while (used[id]) id += '-2';

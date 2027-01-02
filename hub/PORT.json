@@ -21,7 +21,7 @@
   "policy-hub.html"
  ],
  "lab": {
-  "commit": "68956c59e71d671e5823ffdc74227086959ebe63",
+  "commit": "a3b22289b9c36f706ffc6e93b58663a92e93fb35",
   "dirty": false
  },
  "files": {
@@ -75,9 +75,9 @@
   "hub/finder.js": "970abc3822142b97040de7567425bd0efc7d12ee9cf404efb0c48dcb4b94f7f6",
   "hub/geocode.js": "1430df14fecc8911dde2b493c3990942b4aa58b80ff293e7303b2e0d2f26f96f",
   "hub/guide-extract.js": "a64f2404ac5c5809e7ac115981e3da792ae00d310798992c25c50f2608589dea",
-  "hub/guide.js": "679a6b412cdbd252d98df857957d955040c119b9b05585de5cb613bf9e948557",
+  "hub/guide.js": "4f0ea7b0675899bcdcbb62559bd58067eec299b8da98d65a05d4f8135a543fcd",
   "hub/hna-dola.js": "cf27b506099f8e2e9dd29220699e1b7511f32d3ed1b09155a0003778c2623fba",
-  "hub/hna.js": "575fd10695f7680e657576578e540591604b1362e9fd6890cc18fb3a8d69c33c",
+  "hub/hna.js": "df0669b1e92acfa413cfee700065bd649582a091d6bb51976aca3082befa99d6",
   "hub/home.css": "784850b3133605e29fde265ce7b1ac907d236c0bc6ac512b0cf72b2ea1f31a82",
   "hub/home.js": "8d37d39aadf2fd6fee01a3fac4fa7b0e2b51e33ef0daa9d5b687432ae7df2b46",
   "hub/homes.js": "927b205a9b780e4ad360e7698298094f8ac872256ee19fcd555aa93f0ffef00a",
@@ -113,7 +113,7 @@
   "hub/places-more.js": "42b0b18d627c2f5d6ecb6b5d23c19e6149317d21c4d8a5c42e2cf87235a1519b",
   "hub/places-state.js": "a43b236a40629e7590c86ec52024b010f6dac275c59a86a8736485f926d20e62",
   "hub/places.js": "50c7187825a60f0eec5aa36ca4ba2ccc2ca0212f8a7fa59bce3a26ce5595310f",
-  "hub/policy-more.js": "7f1e3f5c51cee2c80ded9c20971f6b0893bb03f9f16845a40f8c890eb015e01f",
+  "hub/policy-more.js": "e34c8669218321238212a6fdd9530bc7a03b59f004e302f42bdd480ca1822fd7",
   "hub/policy.js": "bf64af2336f00aea3fb3ac9ff84884d3edf9b0fc8a5506a538ede5af456b6021",
   "hub/profile.css": "9e85e344dcec384c243ec26a9ccea6ae128893c8f30c102434676ddea9f2a883",
   "hub/project-store.js": "f94e76abfd374f16a8e555dc6adc3435a62b1bfed131e4d1ba7859766b3857f0",

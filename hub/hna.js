@@ -3647,7 +3647,7 @@
     function overviewSays(html) {
       var T2 = global.LabTpl;
       if (!T2 || !T2.onThisPage) return '';
-      var plainOf = function (h) { return String(h || '').replace(/<(svg|style|script)[^>]*>[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/&#39;|&rsquo;/g, '\u2019').replace(/&quot;/g, '"').replace(/\s+/g, ' ').replace(/\s+([.,;:!?])/g, '$1').trim(); };
+      var plainOf = function (h) { return String(h || '').replace(/<(svg|style|script)[^>]*>[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&#39;|&rsquo;/g, '\u2019').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ').replace(/\s+([.,;:!?])/g, '$1').trim(); };
       var firstOf = function (t) { return ((t.match(/[^.!?]+[.!?]+(?=\s|$)/g) || [t]).map(function (y) { return y.trim(); }).filter(function (y) { return y.split(/\s+/).length >= 4; })[0]) || ''; };
       // The part of the page from a heading to the next top-level heading.
       var part = function (re) {

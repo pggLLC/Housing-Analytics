@@ -581,7 +581,7 @@
       // A guide marked says: the list says what each part found, as one card above the text (31 Dec 2026, page overviews).
       (conf.says ? T.onThisPage(sections.map(function (x) {
         var html = x.id === 'g-start' ? g.intro : ((g.sections.filter(function (y) { return 'g-' + y.id === x.id; })[0]) || {}).html;
-        var t = String(html || '').replace(/<(h[1-6]|figcaption|summary)[^>]*>[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/&#39;|&rsquo;/g, '’').replace(/&quot;|&ldquo;|&rdquo;/g, '"').replace(/\s+/g, ' ').replace(/\s+([.,;:!?])/g, '$1').trim();
+        var t = String(html || '').replace(/<(h[1-6]|figcaption|summary)[^>]*>[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&#39;|&rsquo;/g, '’').replace(/&quot;|&ldquo;|&rdquo;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ').replace(/\s+([.,;:!?])/g, '$1').trim();
         // The first sentence of five words or more: a lead-in label ("The definition.") is skipped. A guide may name its own line.
         var own = typeof conf.says === 'object' && conf.says[x.id.replace(/^g-/, '')];
         var first = own || (t.match(/[^.!?]+[.!?]+(?=\s|$)/g) || [t]).map(function (y) { return y.trim(); }).filter(function (y) { return y.split(/\s+/).length >= 5; })[0] || t;
