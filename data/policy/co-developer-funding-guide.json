@@ -7372,7 +7372,8 @@
         {
           "label": "Cycle 27-03",
           "opens": "2026-11-02T00:00:00-07:00",
-          "closes": "2026-12-02T17:00:00-07:00",
+          "closes": "2026-12-02T23:59:00-07:00",
+          "closes_text": "December 2, 2026 (time not published)",
           "after": "no later round announced as of January 1, 2027",
           "quote": "Current Cycle: 27-03 - $15,000,000 ... Application period opens: November 2, 2026 ... Application period closes: December 2, 2026",
           "source": "https://dlg.colorado.gov/energy-mineral-impact-assistance-fund-grant-eiaf",
