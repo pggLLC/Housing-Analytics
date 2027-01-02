@@ -282,3 +282,22 @@ for (const url of Object.keys(committedCache.byUrl)) {
 }
 
 console.log('url-health-policy: PASS');
+
+// Temporary signed links are never stored as a redirect target (#3639, 1 Jan 2027):
+// Google Docs' export redirect expired and failed the new-link check on the next PR.
+{
+  const { isTemporaryLink } = await import('../scripts/audit/url-temporary-link.mjs');
+  assert.equal(isTemporaryLink(`${SCHEME}doc-10-4o-docstext.googleusercontent.com/export/a/b/1798815080000/1/*/X?format=txt`), true, 'a docstext export redirect is temporary');
+  assert.equal(isTemporaryLink(`${SCHEME}bucket.s3.us-west-1.amazonaws.com/f.pdf?X-Amz-Algorithm=AWS4&X-Amz-Signature=abc`), true, 'an S3 signed URL is temporary');
+  assert.equal(isTemporaryLink(`${SCHEME}x.blob.core.windows.net/c/f.pdf?sv=1&se=2027-01-01&sig=abc`), true, 'an Azure SAS URL is temporary');
+  assert.equal(isTemporaryLink(`${SCHEME}docs.google.com/document/d/1NmIASlRckCkg5sSOziJPOcW_2zeb3H6FqdYVCHGM9cQ/export?format=txt`), false, 'the doc address itself is stable');
+  assert.equal(isTemporaryLink(`${SCHEME}www.chfainfo.com/rental-housing`), false, 'an ordinary page is stable');
+  assert.equal(isTemporaryLink('not a url'), false, 'a bad value is not a temporary link');
+  assert.equal(isTemporaryLink(`${SCHEME}d1.cloudfront.net/f.pdf?Expires=1&Signature=abc&Key-Pair-Id=K`), true, 'a CloudFront signed URL is temporary');
+  assert.equal(isTemporaryLink(`${SCHEME}site.example.invalid/search?se=housing`), false, 'an ordinary ?se= search is stable');
+  assert.equal(isTemporaryLink(`${SCHEME}site.example.invalid/page?expires=never`), false, 'an ordinary ?expires= page is stable');
+  assert.equal(isTemporaryLink(`${SCHEME}site.example.invalid/page?sig=1&signature=2`), false, 'generic sig/signature keys alone are stable');
+  const sweep = fs.readFileSync(path.join(ROOT, 'scripts/audit/url-health-sweep.mjs'), 'utf8');
+  assert.match(sweep, /const redirectTo = [^\n]*!isTemporaryLink\(res\.url\)/, 'the sweep drops a temporary redirect target instead of storing it');
+}
+console.log('url-health temporary links: ok');

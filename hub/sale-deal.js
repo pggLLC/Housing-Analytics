@@ -332,7 +332,7 @@
     else if (ok) head = (T.withLead || function (h) { return h; })(head, { html: 'The price a buyer at the ' + esc(String(s.target)) + '% income limit can pay covers the cost, with <em>' + esc(money(r.surplusPerUnit)) + '</em> room a home.', src: leadSrc });
     var counties = (data.hud.counties || []).slice().sort(function (a, b) { return String(a.county_name).localeCompare(String(b.county_name)); });
     var county = counties.filter(function (c) { return c.fips === s.county; })[0];
-    var inputs = '<form class="homes sale-form" data-action="sale-full" novalidate>' +
+    var inputs = '<form class="homes sale-form" id="sale-inputs" data-action="sale-full" novalidate>' +
       step(1, 'Homes and buyers', county ? esc(county.county_name) + ', ' + esc(s.units == null ? '?' : String(s.units)) + ' homes for buyers earning ' + esc(String(s.target)) + '% of median income' : 'Pick the county first.',
         '<div class="field-grid"><label class="field">County<select name="sale:county" data-place-picker="Pick a county"><option value="">Pick a county</option>' + counties.map(function (c) {
           return '<option value="' + esc(c.fips) + '"' + (c.fips === s.county ? ' selected' : '') + '>' + esc(c.county_name) + '</option>';
@@ -351,14 +351,21 @@
       return head + link + '<div class="sale-layout">' + inputs + '<aside class="sale-board"><p class="callout" role="' + (bad ? 'alert' : 'status') + '">' + esc(why) + '</p></aside></div>';
     }
     var pi = publicInterest(r.ownershipResale);
-    var board = '<aside class="sale-board" aria-label="The deal at a glance">' + gapGraphic(s, r) +
+    var board = '<aside class="sale-board" id="sale-board" tabindex="-1" aria-label="The deal at a glance">' + gapGraphic(s, r) +
       '<dl class="sale-facts"><div><dt>Cost a square foot</dt><dd>' + (r.tdcPerSf ? esc(money(r.tdcPerSf)) : '<span class="muted">Add the floor area</span>') + '</dd></div>' +
       (pi ? '<div><dt>At resale, ' + esc(pi.label) + '</dt><dd>' + (pi.outcome.maxResalePrice == null ? '<span class="muted">' + esc(pi.outcome.unavailableReason || 'Unavailable') + '</span>'
         : 'Next buyer pays up to <strong data-out="publicResalePrice" data-value="' + Math.round(pi.outcome.maxResalePrice) + '">' + esc(money(pi.outcome.maxResalePrice)) + '</strong>' +
           (pi.outcome.priceNote ? ' before selling costs (blank)' : '') +
           (pi.outcome.publicSubsidyRecaptured > 0 ? ', ' + esc(money(pi.outcome.publicSubsidyRecaptured)) + ' back to the public' : '')) + '<small>' + esc(pi.scenario || '') + ' market</small></dd></div>' : '') +
       '</dl>' + programList(s, r) + '</aside>';
-    return head + link + '<div class="sale-layout">' + board + inputs + '</div>' + priceTiles(r, build(s, x, data)) +
+    // What each part found (31 Dec 2026, page overviews), from the same run the parts show.
+    var otp = T.onThisPage([
+      { id: 'sale-board', title: 'The deal at a glance', say: (r.subsidyGapPerUnit > 0 ? money(r.subsidyGapPerUnit) + ' gap a home' : money(r.surplusPerUnit) + ' room a home') + ' for buyers at ' + s.target + '% of median income' + (county ? ' in ' + county.county_name : '') + ', with the programs that may fill it.' },
+      { id: 'sale-inputs', title: 'Your inputs', say: (s.units == null ? '?' : s.units) + ' homes, ' + money(s.tdc) + ' to build, first resale after ' + (x['dc-own-resale-years'] || '5') + ' years. Change any of them.' },
+      { id: 'sale-price', title: 'How the buyer’s price is figured', say: 'Income, mortgage rate and payment, step by step.' },
+      { id: 'sale-resale-h', title: 'When the home resells', say: 'How each resale rule keeps the home affordable for the next buyer, in a falling, steady and rising market.' }
+    ], true);
+    return head + link + otp + '<div class="sale-layout">' + board + inputs + '</div><div id="sale-price" tabindex="-1">' + priceTiles(r, build(s, x, data)) + '</div>' +
       '<section class="tool-section" aria-labelledby="sale-resale-h"><h2 id="sale-resale-h">When the home resells</h2><p>How each resale rule keeps the home affordable for the next buyer, after ' + esc(x['dc-own-resale-years'] || '5') + ' years, in a falling, steady and rising market.</p>' + resaleTable(r) + '</section>' +
       '<p class="note">Calculated by the COHO Deal Engine for homes for sale. Funding programs checked ' + esc(data.programs.meta && data.programs.meta.last_verified || '') + '. Screening only, not underwriting.</p>' +
       // One pointer to the other market (paul 27 Dec 2026, plan step 2).

@@ -300,7 +300,11 @@
         hudRaw[k] = o; hud[k] = o == null || o < 0 ? null : n != null && n > o ? n : o;
       });
     }
-    return { definition: SHOWN_DEFINITION, census: census, censusBandAlone: censusRaw, censusUsesGapFile: !!(place && place.rec), hud: hud, hudBandAlone: hudRaw };
+    // The definition names the dataset the record is built on (Codex QA F01, 31 Dec 2026): since 29 Dec 2026 the 30-80%
+    // tiers are HUD CHAS on both sides, with a Census ACS step from 80% to 100%. The key stays "census" for old readers.
+    var rec = place && place.rec, chas = rec && rec.demand_source === 'chas_renter_by_hamfi';
+    var definition = { census: chas ? SHOWN_DEFINITION.census.replace('Census ACS 5-year, as on the page', 'HUD CHAS, price only, as on the page; 100% AMI adds the Census ACS step from 80% to 100%') : SHOWN_DEFINITION.census, hud: SHOWN_DEFINITION.hud };
+    return { definition: definition, priceOnlySource: chas ? 'HUD CHAS' : 'Census ACS', census: census, censusBandAlone: censusRaw, censusUsesGapFile: !!rec, hud: hud, hudBandAlone: hudRaw };
   }
   // One row per published figure: its key, value, source, vintage and the geography it is measured for.
   function csvOf(digest, geoid) {
@@ -318,7 +322,7 @@
       var k = 'ami_gap_' + b + 'pct', m = ms[k];
       if (!m) return;
       var v = shownAll.census[b];
-      rows.push([geoid, k + '_shown_never_falls', v == null ? '' : v, sourceOf(m, sctx), m.source_id || '', m.as_of || '', m.geography_level || '', v == null ? 'not published' : (m.confidence || ''), v == null ? (whyMissing(m) || '') : '', SHOWN_DEFINITION.census]);
+      rows.push([geoid, k + '_shown_never_falls', v == null ? '' : v, sourceOf(m, sctx), m.source_id || '', m.as_of || '', m.geography_level || '', v == null ? 'not published' : (m.confidence || ''), v == null ? (whyMissing(m) || '') : '', shownAll.definition.census]);
     });
     // HUD's affordable-and-available count, the page's headline, under its own keys and source.
     var h = hudFor(geoid);
@@ -2723,7 +2727,7 @@
         mc('Renter-occupied homes', 'pct_renters', function (x) { return pct(x); }) +
         (need == null ? '' : Pl.card('Income needed to buy', money(need), gapNote, sourceOf(hm, ctx) + '; ' + (OF.MORTGAGE_RATE.rateAnnual * 100).toFixed(2) + '% rate, ' + OF.MORTGAGE_RATE.source, sourceUrl(hm, ctx), buyScope())) +
         Pl.card('Mean commute', commute == null ? null : Math.round(commute) + ' min', 'One way, for workers who live here', acs + ', S0801', acsUrl('S0801'), here) +
-        '</div>' + basics() + homeValueNote() + versusCounty()) + '<h2>Need at a glance: renters and owners</h2><div class="metrics">' +
+        '</div>' + basics() + homeValueNote() + versusCounty()) + '<h2 id="ov-need" tabindex="-1">Need at a glance: renters and owners</h2><div class="metrics">' +
         // The digest's shortfall is never below 0: where homes priced for the group outnumber its renter households it
         // reads 0 (scripts/hna/build_ranking_index.py clamps a surplus), so the card names a shortfall, not a signed
         // difference, and says what 0 means (functionality audit F4, 19 Nov 2026).
@@ -3244,7 +3248,7 @@
       // The changes and the rent-to-income share are worked out from the surveys' figures, not published by them
       // (Codex whole-site review W3, 6 Dec 2026): their badge says Calculated, not measured directly.
       var calc = { level: 'calculated', where: 'this place', from: 'Census median rent and income in two published survey periods' };
-      return '<h2>How affordable has housing become since ' + a.year + '?</h2><p>Rent and income in ' + esc(placeShort) + ' across three Census surveys: whether rents kept pace with incomes, or outran them.</p><div class="metrics">' +
+      return '<h2' + (compact ? ' id="ov-since" tabindex="-1"' : '') + '>How affordable has housing become since ' + a.year + '?</h2><p>Rent and income in ' + esc(placeShort) + ' across three Census surveys: whether rents kept pace with incomes, or outran them.</p><div class="metrics">' +
         Pl.card('Median rent change', ch(a.median_gross_rent, z.median_gross_rent), money(a.median_gross_rent) + ' → ' + money(z.median_gross_rent) + ' a month (' + a.year + '–' + z.year + ')', vint(a) + ' to ' + vint(z) + ', DP04', acsUrl('DP04'), calc) +
         Pl.card('Median income change', ch(a.median_hh_income, z.median_hh_income), money(a.median_hh_income) + ' → ' + money(z.median_hh_income), vint(a) + ' to ' + vint(z) + ', DP03', acsUrl('DP03'), calc) +
         (a.rent_burden_30_plus != null && z.rent_burden_30_plus != null ? Pl.card('Renters paying 30% or more', Math.round(a.rent_burden_30_plus * 100) + '% → ' + Math.round(z.rent_burden_30_plus * 100) + '%', (a.rent_burden_30_plus > 0 ? 'Change ' + ch(a.rent_burden_30_plus, z.rent_burden_30_plus) : (z.rent_burden_30_plus > 0 ? 'Up ' + Math.round(z.rent_burden_30_plus * 100) + ' points from none' : 'None in either survey')) /* a share that starts at 0 has no % change (Cokedale, Crook, Peetz read +Infinity%) */, vint(a) + ' to ' + vint(z) + ', DP04', acsUrl('DP04'), here) : '') + '</div>' +
@@ -3571,7 +3575,8 @@
     if (brief) return intro + body;
     // Rent against income for the county (a town uses its county's: the ACS series is county-level here).
     var rentCard = tab === 'afford' && global.LabRentIncome ? global.LabRentIncome.card(isCounty ? geoid : place && place.rec && place.rec.containing_county_fips, isCounty ? null : name) : '';
-    return intro + (tab === 'afford' ? amiLine() : '') + rentCard + body + (tab === 'overview' ? comingCard() + thenNow() : '') + recap(tab) + (tab === 'overview' ? sourcesMethod() : '');
+    var rest = (tab === 'afford' ? amiLine() : '') + rentCard + body + (tab === 'overview' ? comingCard() + thenNow() : '') + recap(tab) + (tab === 'overview' ? sourcesMethod() : '');
+    return intro + (tab === 'overview' ? overviewSays(rest) : '') + rest;
 
     // What's coming here (paul, 2 Dec 2026, "do it": land banked with no building money yet, and the other dated public
     // facts that usually come before an application). Reads data/policy/leading-signals.json
@@ -3636,6 +3641,51 @@
         esc(meta.caveat || '') + '</p></section>';
     }
 
+    // What each part of the Overview found (paul, 31 Dec 2026: page overviews must say what the page found; 1 Jan 2027
+    // "do all of these"). Each line re-quotes the cards and chart answers its own part already prints, read from that
+    // part's drawn HTML, so it can never show a figure the page does not. A part with nothing to quote is left out.
+    function overviewSays(html) {
+      var T2 = global.LabTpl;
+      if (!T2 || !T2.onThisPage) return '';
+      var plainOf = function (h) { return String(h || '').replace(/<(svg|style|script)[^>]*>[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&#39;|&rsquo;/g, '\u2019').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ').replace(/\s+([.,;:!?])/g, '$1').trim(); };
+      var firstOf = function (t) { return ((t.match(/[^.!?]+[.!?]+(?=\s|$)/g) || [t]).map(function (y) { return y.trim(); }).filter(function (y) { return y.split(/\s+/).length >= 4; })[0]) || ''; };
+      // The part of the page from a heading to the next top-level heading.
+      var part = function (re) {
+        var m = re.exec(html);
+        if (!m) return '';
+        var tail = html.slice(m.index + m[0].length), next = tail.search(/<h2[\s>]/);
+        return next < 0 ? tail : tail.slice(0, next);
+      };
+      var cards = function (h) {
+        var out = {}, re = /<p class="metric-label">([^<]*)<\/p>(?:<p class="metric-scope">[\s\S]*?<\/p>)?<p class="metric-value">([^<]*)<\/p>/g, c;
+        while ((c = re.exec(h))) out[plainOf(c[1])] = plainOf(c[2]);
+        return out;
+      };
+      var answers = function (h) { var out = [], re = /class="viz-answer"[^>]*>([\s\S]*?)<\/span>/g, a; while ((a = re.exec(h))) out.push(plainOf(a[1])); return out; };
+      var pick = function (c, pairs) { return pairs.map(function (x) { var k = Object.keys(c).filter(function (y) { return x[0].test(y); })[0]; return k && c[k] !== 'Not published' ? x[1](c[k]) : null; }).filter(Boolean).join('; '); };
+      var says = [];
+      // More numbers: the snapshot's headline cards (the fold's own content).
+      var snap = cards(part(/<h2>Executive snapshot<\/h2>/));
+      var snapSay = pick(snap, [[/^Population$/, function (v) { return v + ' people'; }], [/^Median household income$/, function (v) { return 'median household income ' + v; }],
+        [/^Median gross rent$/, function (v) { return 'median rent ' + v + ' a month'; }], [/^Typical home value$/, function (v) { return 'typical home value ' + v; }]]);
+      if (snapSay) says.push({ id: 'more-numbers', title: 'More numbers', say: snapSay.charAt(0).toUpperCase() + snapSay.slice(1) + '. Households, jobs and the county side by side.' });
+      // Need at a glance: the need counts, then the burden cards.
+      var needH = part(/<h2[^>]*>Need at a glance: renters and owners<\/h2>/), need = cards(needH);
+      var needSay = pick(need, [[/^Homes needed, \d{4} to \d{4}/, function (v) { var k = Object.keys(need).filter(function (y) { return /^Homes needed, \d{4} to \d{4}/.test(y); })[0]; return v + ' homes needed, ' + k.replace(/^Homes needed, /, '').replace(/, rented and owned$/, ''); }],
+        [/^Homes needed over 20 years/, function (v) { return v + ' over 20 years'; }], [/^Renters paying over 30%/, function (v) { return v + ' of renters pay over 30% of income'; }]]);
+      // Only with the need count itself: a place too small for one carries caveats the list could not hold (Lakeside, 4 people).
+      if (needSay && Object.keys(need).some(function (y) { return /^Homes needed/.test(y); })) says.push({ id: 'ov-need', title: 'Need at a glance', say: needSay + '.' });
+      // Renting and buying: the chart's own answer.
+      // Renting and buying: its own opening sentence (the section's first paragraph, not the charts after it).
+      var ro = part(/<h2[^>]*id="hna-rent-own"[^>]*>[\s\S]*?<\/h2>/), roA = firstOf(plainOf((ro.match(/<p[^>]*>([\s\S]*?)<\/p>/) || [])[1]));
+      if (roA) says.push({ id: 'hna-rent-own', title: 'Renting and buying', say: roA });
+      // Since 2009: the rent and income changes.
+      var since = html.match(/<h2[^>]*>(How affordable has housing become since \d{4}\?)<\/h2>/), sc = since ? cards(part(/<h2[^>]*>How affordable has housing become since \d{4}\?<\/h2>/)) : {};
+      var sinceSay = pick(sc, [[/^Median rent change$/, function (v) { return 'rent ' + v; }], [/^Median income change$/, function (v) { return 'income ' + v; }], [/^Renters paying 30% or more$/, function (v) { return 'renters paying 30% or more ' + v; }]]);
+      if (sinceSay) says.push({ id: 'ov-since', title: since[1].replace(/\?$/, ''), say: 'Since ' + since[1].match(/\d{4}/)[0] + ': ' + sinceSay + '.' });
+      says.push({ id: 'check-numbers', title: 'Check these numbers', say: 'Every source, and how far off each figure could be.' });
+      return says.length > 2 ? T2.onThisPage(says, true) : '';
+    }
     function comingCard() {
       if (!global.LabUI || !global.LabUI.load) return '';
       var s = global.LabUI.load({ ls: 'data/policy/leading-signals.json' });

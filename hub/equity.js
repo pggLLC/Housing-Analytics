@@ -491,9 +491,15 @@
         { value: cents(nc.median_all_credits), label: 'North Central region median, ' + b.meta.vintage, source: 'Novogradac', href: p.regional_source_url }
       ]
     }) +
-      T.onThisPage([{ id: 'eq-tracks', title: 'What this page tracks' }, { id: 'eq-trend', title: 'Price history' }, { id: 'eq-drivers', title: 'What moves pricing' },
-        { id: 'eq-where', title: 'Benchmarks' }, { id: 'eq-qap', title: 'State plans' }, { id: 'eq-transfer', title: 'Transfer prices' },
-        { id: 'eq-how', title: 'How pricing works' }, { id: 'eq-law', title: 'Law watch' }, { id: 'eq-sources', title: 'Sources' }], true) +
+      T.onThisPage([{ id: 'eq-tracks', title: 'What this page tracks', say: 'What investors pay for tax credits: history, what rates explain, benchmarks, state plans, credit sales and the law.' },
+        { id: 'eq-trend', title: 'Price history', say: '9% credits ' + cents(now.nine) + ' and 4% ' + cents(now.four) + ' in ' + now.quarter + ', from ' + cents(first.nine) + ' and ' + cents(first.four) + ' in ' + first.quarter + ' (national).' },
+        { id: 'eq-drivers', title: 'What moves pricing', say: a ? 'Over ' + a.months + ' months the trend is ' + signed(a.driftCentsPerYear.nine) + '¢ a year for 9% and ' + signed(a.driftCentsPerYear.four) + '¢ for 4%; interest rates line up with prices only through that trend.' : 'Too few months to compare prices with rates.' },
+        { id: 'eq-where', title: 'Benchmarks', say: 'Colorado median ' + cents(co.median_all_credits) + ' for all credits; North Central region ' + cents(nc.median_all_credits) + ' (' + b.meta.vintage + ').' },
+        { id: 'eq-qap', title: 'State plans', say: 'The equity price each state’s award rules assume.' },
+        { id: 'eq-transfer', title: 'Transfer prices', say: 'Prices for credits that can be sold for cash; unverified ones say so.' },
+        { id: 'eq-how', title: 'How pricing works', say: 'Why housing, historic, New Markets and clean-energy credits sell at different discounts.' },
+        { id: 'eq-law', title: 'Law watch', say: 'The federal and Colorado laws that move credit prices, with status.' },
+        { id: 'eq-sources', title: 'Sources', say: 'Novogradac, FRED, Crux and official sources, and how each is used.' }], true) +
       '<section id="eq-tracks" tabindex="-1" class="callout"><h2>What this page tracks</h2><p>What investors pay for tax credits, in one place: the national 9% and 4% history, what interest rates do and do not explain, Novogradac’s regional and Colorado figures, what state plans assume, prices for credits that can be sold outright, and the laws that move all of these.</p>' +
       '<p class="note">Use these figures as market anchors. A real deal’s price depends on the sponsor, the location, bank CRA demand, investor tax appetite, guarantees, insurance, recapture risk and how the deal is structured.</p></section>' +
       '<section id="eq-trend" tabindex="-1"><h2>LIHTC equity pricing history</h2>' + lineChart(q) +

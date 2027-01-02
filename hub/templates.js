@@ -156,9 +156,20 @@
 
   // sections: [{ id, title }]
   // inline: a row of links under the page head, for pages without the guide's side column.
-  function onThisPage(sections, inline) {
-    return '<nav class="on-this-page' + (inline ? ' otp-inline' : '') + '" aria-label="On this page"><p class="otp-title">On this page</p><ol>' + sections.map(function (s) {
-      return '<li' + (s.lang ? ' lang="' + esc(s.lang) + '"' : '') + '><a href="#/' + esc(location.hash.slice(2).split('?')[0]) + '?at=' + esc(s.id) + '" data-jump="' + esc(s.id) + '">' + esc(s.title) + '</a></li>';
+  // A section may carry say: one sentence of what it found (paul, 31 Dec 2026: "The page overviews need to clearly
+  // indicate/summarize important findings/what's on the page"). The list then reads as the page's findings, one
+  // line a section, each still the same link. say is plain text; the list keeps every link it had.
+  // opts.tabs 'headings': the page's tab row stays built from its section headings, as it was before the list (a
+  // findings list added to a page that had no "On this page" list covers only some parts; its tabs and their
+  // addresses must not change; nothing-lost on the combined port, 1 Jan 2027).
+  function onThisPage(sections, inline, opts) {
+    var says = sections.some(function (s) { return s.say; });
+    // A findings list keeps the page's other choices (a picked region or county) in each link.
+    var keep = new URLSearchParams(location.hash.split('?')[1] || ''); keep.delete('at');
+    var area = keep.toString() ? '&' + keep.toString() : '';
+    return '<nav class="on-this-page' + (inline ? ' otp-inline' : '') + (says ? ' otp-says' : '') + '"' + (opts && opts.tabs === 'headings' ? ' data-tabs="headings"' : '') + ' aria-label="On this page"><p class="otp-title">' + (says ? 'On this page: what each part found' : 'On this page') + '</p><ol>' + sections.map(function (s) {
+      return '<li' + (s.lang ? ' lang="' + esc(s.lang) + '"' : '') + '><a href="#/' + esc(location.hash.slice(2).split('?')[0]) + '?at=' + esc(s.id) + (says ? esc(area) : '') + '" data-jump="' + esc(s.id) + '">' + esc(s.title) + '</a>' +
+        (s.say ? ' <span class="otp-say">' + esc(s.say) + '</span>' : '') + '</li>';
     }).join('') + '</ol></nav>';
   }
 
@@ -516,11 +527,14 @@
     var own = main.querySelector('.tabs:not(.page-tabs), .quick-live, .fc-work');
     var old = main.querySelector('.page-tabs');
     if (own) { if (old) old.remove(); return; }
-    var otp = main.querySelector('nav.on-this-page'), items = [];
+    var otp = main.querySelector('nav.on-this-page:not([data-tabs="headings"])'), items = [];
+    // A findings list (otp-says) stays on the page as its overview; the tab row is still built from its links,
+    // one tab a section, and sits under the page top.
+    var says = !!(otp && otp.classList.contains('otp-says'));
     if (otp) {
       Array.prototype.forEach.call(otp.querySelectorAll('a[data-jump]'), function (a) {
         var el = document.getElementById(a.getAttribute('data-jump'));
-        if (el) items.push({ id: el.id, el: el, label: tabLabel(a.textContent) });
+        if (el && !items.some(function (x) { return x.id === el.id; })) items.push({ id: el.id, el: el, label: tabLabel(a.textContent) });
       });
     } else {
       if (document.documentElement.scrollHeight < TAB_SCREENS * (global.innerHeight || 800)) { if (old) old.remove(); return; }
@@ -537,7 +551,10 @@
       });
     }
     if (items.length < TAB_MIN) { if (old) old.remove(); return; }
-    var key = items.map(function (x) { return x.id; }).join('|');
+    // The key holds each tab's words as well as its address: a heading renamed after the row was drawn (Elections'
+    // "On the ballot" gains the election date once its data loads) redraws the row, or its tab kept the old words
+    // (nothing-lost on HA #3611, 1 run in 3).
+    var key = items.map(function (x) { return x.id + '=' + x.label; }).join('|');
     if (old && old.getAttribute('data-key') === key) return;
     if (old) old.remove();
     var route = location.hash.slice(2).split('?')[0];
@@ -549,12 +566,12 @@
       return '<li><a href="#/' + esc(route) + '?at=' + esc(x.id) + '" data-jump="' + esc(x.id) + '"' + (i ? '' : ' aria-current="location"') + '>' + esc(x.label) + '</a></li>';
     }).join('') + '</ul>';
     // Placed in the container that holds the page head, so the row sticks for the whole page, not one wrapper.
-    var h1 = main.querySelector('h1'), at = otp || items[0].el;
+    var h1 = main.querySelector('h1'), at = otp && !says ? otp : items[0].el;
     while (at.parentNode && at.parentNode !== main && !at.parentNode.contains(h1)) at = at.parentNode;
     // A search that shares its row with the first section (Places) stays first; the row of tabs goes under that row.
     if (at.classList && at.classList.contains('start-row')) { at.parentNode.insertBefore(nav, at.nextSibling); } else
     at.parentNode.insertBefore(nav, at);
-    if (otp) otp.hidden = true;
+    if (otp && !says) otp.hidden = true;
     fitTabs(nav);
     spyTabs();
   }

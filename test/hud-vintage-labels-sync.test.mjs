@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { RULES, plan, readVintages, memberCodeElsewhere } from '../scripts/sync-hud-vintage-labels.mjs';
+import { RULES, EXPIRING_NOTES, plan, readVintages, memberCodeElsewhere, filesToStage } from '../scripts/sync-hud-vintage-labels.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // Member-only files moved to coho-backend (8 Dec 2026): a rule or case on files not here runs in the member build.
@@ -117,4 +117,51 @@ test('a 1-year state summary does not move the 5-year labels', () => {
   assert.equal(readVintages(dir).acs5, 2024);
   write('08003', 2025, 'acs5');
   assert.equal(readVintages(dir).acs5, 2025);
+});
+
+test('the workflows stage only files in this repo, and every rule file that is here', () => {
+  // cache-hud-gis-data passed every rule file to git add; four moved to coho-backend with the member tools, and
+  // git stopped with "pathspec 'js/market-analysis.js' did not match any files" (1 Jan 2027, alert #3633).
+  const staged = filesToStage();
+  for (const f of staged) assert.ok(fs.existsSync(path.join(ROOT, f)), f + ' is staged but not in this repo');
+  const named = [...new Set([...RULES.flatMap((r) => r.files), ...EXPIRING_NOTES.map((n) => n.file)])];
+  for (const f of named) if (fs.existsSync(path.join(ROOT, f))) assert.ok(staged.includes(f), f + ' is here but not staged');
+  for (const w of ['.github/workflows/cache-hud-gis-data.yml', '.github/workflows/fetch-fmr-data.yml']) {
+    const y = fs.readFileSync(path.join(ROOT, w), 'utf8');
+    assert.match(y, /LABEL_FILES=\$\(node scripts\/sync-hud-vintage-labels\.mjs --files\)/, w + ' stages filesToStage()');
+    assert.doesNotMatch(y, /m\.RULES\.flatMap/, w + ' no longer stages every rule file');
+  }
+});
+
+test('the lasting "which year\'s lists apply" rule stays when the 2027 note expires', () => {
+  // Nothing lost (2 Jan 2027): dc-dda-2027 leaves once the site carries the 2027 lists, but the bond-deal and
+  // 730-day rules it carried still apply (HUD notice, Federal Register 2026-20390), so dc-hud-list-year keeps them.
+  const v = { ...readVintages(), qct: 2027, dda: 2027 };
+  // Once the repository carries 2027 (note already gone), plan() leaves the file alone: read it as it stands.
+  const calc = plan(v).rewrites.get('js/deal-calculator.js') ?? fs.readFileSync(path.join(ROOT, 'js/deal-calculator.js'), 'utf8');
+  assert.doesNotMatch(calc, /id="dc-dda-2027"/, 'the 2027 note expires');
+  assert.match(calc, /id="dc-hud-list-year"/, 'the lasting rule stays');
+  assert.match(calc, /bonds are issued and its buildings placed in service/);
+  assert.match(calc, /730 days/);
+});
+
+test('2027 lists read from the layers named 2026 keep the 2026 service names', () => {
+  // 2 Jan 2027: HUD loaded its 2027 lists into Qualified_Census_Tracts_2026 and Difficult_Development_Areas_2026;
+  // the _2027 layers answer HTTP 400 "Invalid URL". Labels name the list year, service URLs the layer actually read.
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hud-vintage-'));
+  fs.mkdirSync(path.join(dir, 'data'));
+  fs.writeFileSync(path.join(dir, 'data/hud-fmr-income-limits.json'), JSON.stringify({ meta: { fiscal_year: 2027, income_limits_fiscal_year: 2026 } }));
+  fs.writeFileSync(path.join(dir, 'data/qct-colorado.json'), JSON.stringify({ designationYear: 2027, source: 'HUD ArcGIS Qualified_Census_Tracts_2026 FeatureServer — services.arcgis.com' }));
+  fs.writeFileSync(path.join(dir, 'data/dda-colorado.json'), JSON.stringify({ designationYear: 2027, source: 'HUD ArcGIS Difficult_Development_Areas_2026 FeatureServer — services.arcgis.com' }));
+  const v = readVintages(dir);
+  assert.equal(v.qct, 2027); assert.equal(v.dda, 2027);
+  assert.equal(v.qctService, 2026); assert.equal(v.ddaService, 2026);
+  const { rewrites } = plan({ ...readVintages(), qct: 2027, dda: 2027, qctService: 2026, ddaService: 2026 });
+  const utils = rewrites.get('js/hna/hna-utils.js') ?? fs.readFileSync(path.join(ROOT, 'js/hna/hna-utils.js'), 'utf8');
+  assert.match(utils, /Qualified_Census_Tracts_2026\/FeatureServer/, 'QCT service URL stays on the layer that exists');
+  assert.match(utils, /Difficult_Development_Areas_2026\/FeatureServer/, 'DDA service URL stays on the layer that exists');
+  assert.doesNotMatch(utils, /_2027\/FeatureServer/);
+  // Once the repository already carries 2027 labels, plan() leaves the page alone: read it as it stands.
+  const deep = rewrites.get('colorado-deep-dive.html') ?? fs.readFileSync(path.join(ROOT, 'colorado-deep-dive.html'), 'utf8');
+  assert.ok(deep.includes(' QCT 2027</label>') && deep.includes(' DDA 2027</label>'), 'map labels name the 2027 lists');
 });

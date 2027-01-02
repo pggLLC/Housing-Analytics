@@ -59,6 +59,7 @@ import {
   looksLikeCspValue,
   sanitizeExtractedUrl
 } from './url-health-policy.mjs';
+import { isTemporaryLink } from './url-temporary-link.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..', '..');
@@ -417,7 +418,9 @@ async function probeUrl(url) {
       });
     }
     clearTimeout(timeout);
-    const redirectTo = (res.url && normalizeUrl(res.url) !== url) ? normalizeUrl(res.url) : null;
+    // A temporary signed link (isTemporaryLink) expires within minutes: storing it
+    // would make url-health.json carry a link that fails the new-link check (#3639).
+    const redirectTo = (res.url && normalizeUrl(res.url) !== url && !isTemporaryLink(res.url)) ? normalizeUrl(res.url) : null;
     if (res.ok) return { url, status: 'ok', httpStatus: res.status, redirectTo, message: '' };
     // Parity with source-url-sweep.mjs's F162 bucket, which already treats the
     // 401/403/407/429 cluster as "server is alive, it just declined this

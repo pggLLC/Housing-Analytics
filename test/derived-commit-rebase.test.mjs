@@ -12,6 +12,16 @@ const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'derived-rebase-'));
 const helper = fs.readFileSync(path.join(root, 'scripts/commit-with-derived-chain.sh'), 'utf8');
 const outputs = [...helper.match(/^PATHS=\(([\s\S]*?)^\)/m)[1].matchAll(/^\s+([A-Za-z][A-Za-z0-9_./-]+)\s*$/gm)].map(m => m[1]);
 const dirs = new Set(['data/hna/ranking-scenarios', 'data/hna/jurisdiction-metrics-digest', 'data/jurisdiction-briefs', 'places', 'data/paper']);
+// Every chain step must live under a CHAIN_READS path, or update-PR mode would miss a change to it.
+const reads = helper.match(/^CHAIN_READS=\(([^)]*)\)/m)[1].trim().split(/\s+/);
+{
+  const { CHAIN } = await import(path.join(root, 'scripts/rebuild-derived.mjs'));
+  for (const step of CHAIN) {
+    const file = step.argv.find(a => /\.(mjs|js|py)$/.test(a));
+    if (file) assert(reads.some(r => file === r || file.startsWith(r + '/')), `${step.id}: ${file} is not under CHAIN_READS`);
+  }
+  for (const must of ['data', 'places', 'scripts']) assert(reads.includes(must), must + ' is in CHAIN_READS');
+}
 function run(cmd, args, cwd, env = process.env, success = true) {
   const r = spawnSync(cmd, args, { cwd, env, encoding: 'utf8' });
   if (success) assert.equal(r.status, 0, `${cmd} ${args.join(' ')}\n${r.stdout}\n${r.stderr}`);
@@ -20,11 +30,16 @@ function run(cmd, args, cwd, env = process.env, success = true) {
 const git = (cwd, ...args) => run('git', args, cwd).stdout.trim();
 const write = (file, value) => { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, value); };
 try {
-  for (const [label, branch, conflict] of [['manifests', 'main', false], ['tail-conflict', 'main', false], ['derived-conflict', 'main', false], ['selected-ref', 'verify-data', false], ['source-conflict', 'main', true], ['keeps-moving', 'main', false], ['keeps-moving-input', 'main', false], ['moved-twice-two-tries', 'main', false], ['moved-twice-recovers', 'main', false], ['push-rejected', 'main', false]]) {
+  for (const [label, branch, conflict] of [['manifests', 'main', false], ['tail-conflict', 'main', false], ['derived-conflict', 'main', false], ['selected-ref', 'verify-data', false], ['source-conflict', 'main', true], ['keeps-moving', 'main', false], ['keeps-moving-input', 'main', false], ['moved-twice-two-tries', 'main', false], ['moved-twice-recovers', 'main', false], ['push-rejected', 'main', false], ['pr-page-only', 'main', false], ['pr-chain-input', 'main', false], ['direct-page-only', 'main', false]]) {
     // 2026-11-29: the CHFA and ACS refreshes lost two attempts each to PR merges and pushed nothing.
     // keeps-moving*: the branch moves on every rebuild, so all three default tries fail.
     // moved-twice-*: it moves once more during the first retry; a third try recovers, two do not.
     // push-rejected: it moves between the clean rebase and the push.
+    // pr-*: update-PR mode (a push to main that opens a PR). A page-only move on main pushes after one
+    // chain (1 Jan 2027: queue merges made the permits and CAR rebuilds time out on three); a move in
+    // a chain input still rebuilds from the new tip. direct-page-only: outside PR mode it still rebuilds.
+    const prMode = label.startsWith('pr-');
+    const pageOnly = label.endsWith('page-only');
     const attempts = label === 'moved-twice-two-tries' ? '2' : undefined;
     const failsAfter = { 'keeps-moving': 3, 'keeps-moving-input': 3, 'moved-twice-two-tries': 2 }[label];
     const recoversAt = { 'moved-twice-recovers': 3, 'push-rejected': 3 }[label];
@@ -42,7 +57,8 @@ try {
     git(dir, 'clone', '--branch', branch, origin, peer); git(peer, 'config', 'user.name', 'Test'); git(peer, 'config', 'user.email', 'test@example.invalid');
     for (const name of ['data/_manifest.json', 'data/manifest.json']) write(path.join(peer, name), 'concurrent manifest\n');
     // The tail case moves only the tail, so the chain need not run again.
-    if (label !== 'tail-conflict') write(path.join(peer, 'data/remote.json'), '{"revision":1}\n');
+    if (label !== 'tail-conflict' && !pageOnly) write(path.join(peer, 'data/remote.json'), '{"revision":1}\n');
+    if (pageOnly) write(path.join(peer, 'about.html'), 'a page edit on main\n');
     if (label === 'derived-conflict') write(path.join(peer, 'data/hna/ranking-index.json'), 'concurrent derived output\n');
     // 2026-11-04: the BPS rebuild conflicted twice on these, which nearly every commit to main rewrites.
     // data/paper/added.json is new on both sides: an add/add the dropped tail must not carry.
@@ -70,7 +86,7 @@ try {
     for (const name of ['npm', 'python3']) { write(path.join(bin, name), generator); fs.chmodSync(path.join(bin, name), 0o755); }
     write(path.join(bin, 'node'), '#!/bin/sh\nexit 0\n'); fs.chmodSync(path.join(bin, 'node'), 0o755);
     const result = run('bash', ['scripts/commit-with-derived-chain.sh', 'Refresh source and derived data', '--', 'data/source.json'], work,
-      { ...process.env, GITHUB_ACTIONS: "false", PATH: bin + path.delimiter + process.env.PATH, DERIVED_COMMIT_BRANCH: branch, GITHUB_OUTPUT: path.join(dir, 'output'), ...(attempts ? { DERIVED_COMMIT_ATTEMPTS: attempts } : {}) }, false);
+      { ...process.env, GITHUB_ACTIONS: "false", PATH: bin + path.delimiter + process.env.PATH, DERIVED_COMMIT_BRANCH: branch, GITHUB_OUTPUT: path.join(dir, 'output'), ...(attempts ? { DERIVED_COMMIT_ATTEMPTS: attempts } : {}), DERIVED_COMMIT_PR_MODE: prMode ? 'true' : 'false' }, false);
     const remoteAfter = git(dir, '--git-dir=' + origin, 'rev-parse', 'refs/heads/' + branch);
     const builds = Number(fs.readFileSync(counter, 'utf8'));
     if (conflict || failsAfter) {
@@ -79,13 +95,14 @@ try {
       assert.equal(builds, conflict ? 1 : failsAfter, 'stops after DERIVED_COMMIT_ATTEMPTS tries (default 3)');
     } else {
       assert.equal(result.status, 0, result.stdout + result.stderr);
-      const retried = label !== 'tail-conflict';
-      const rev = recoversAt ? 2 : retried ? 1 : 0;
+      const retried = label !== 'tail-conflict' && label !== 'pr-page-only';
+      const rev = recoversAt ? 2 : retried && !pageOnly ? 1 : 0;
       assert.equal(builds, recoversAt || (retried ? 2 : 1), recoversAt
         ? 'initial chain plus two retries from the newest tip'
         : retried
         ? 'initial chain plus exactly one retry from the new tip'
-        : 'a concurrent paper, inventory or manifest change needs no second chain run');
+        : 'a concurrent paper, inventory or manifest change (or, in update-PR mode, a page change) needs no second chain run');
+      if (pageOnly) assert.equal(fs.readFileSync(path.join(work, 'about.html'), 'utf8'), 'a page edit on main\n', 'the page change on main is kept');
       assert.equal(git(work, 'rev-parse', 'HEAD^'), recoversAt ? git(peer, 'rev-parse', 'HEAD') : remoteBefore, 'one input+derived commit follows the remote head');
       assert.equal(remoteAfter, git(work, 'rev-parse', 'HEAD'));
       const files = git(work, 'diff-tree', '--no-commit-id', '--name-only', '-r', 'HEAD').split('\n');

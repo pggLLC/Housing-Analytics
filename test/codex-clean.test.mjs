@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 const yaml = createRequire(import.meta.url)('js-yaml');
 import {
-  needsCodex, codexState, namedPrs, judge, prsForEvent, evaluate, judgeAll, judgeOne, behindByOf, isBotUpdate, knownShas, queuedPr, judgeMergeGroup, CODEX_LOGIN,
+  needsCodex, codexState, namedPrs, judge, prsForEvent, evaluate, judgeAll, judgeOne, behindByOf, isBotUpdate, isNewsUpdate, isRoutineUpdate, isHeldUpdate, sharedFiles, knownShas, queuedPr, judgeMergeGroup, CODEX_LOGIN,
 } from '../scripts/audit/codex-clean.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -104,14 +104,45 @@ check(prsForEvent('workflow_run', { workflow_run: { pull_requests: [{ number: 9 
   // A generated update PR is judged on its base first (docs/runbooks/automated-update-prs.md).
   const botPr = { state: 'open', head: { sha: SHA, ref: 'automation/update-fetch-fred-data-fetch' }, base: { ref: 'main' }, user: { login: 'github-actions[bot]' } };
   const compared = [];
-  const bot = (behind) => ({ ...noIssue, rest: async (q) => {
-    if (q.endsWith('/pulls/12')) return botPr;
-    if (q.includes('/compare/')) { compared.push(q); return { behind_by: behind }; }
+  const MB = 'd'.repeat(40);
+  // mainFiles: what main changed since the candidate's merge base (the second comparison).
+  const bot = (behind, mainFiles = [{ filename: 'scripts/x.mjs' }], pr = botPr) => ({ ...noIssue, rest: async (q) => {
+    if (q.endsWith('/pulls/12')) return pr;
+    if (q.includes(`/compare/${MB}...`)) { compared.push(q); return { files: mainFiles }; }
+    if (q.includes('/compare/')) { compared.push(q); return { behind_by: behind, merge_base_commit: { sha: MB } }; }
     return [];
   } });
   const stale = await evaluate(bot(2), 'o/r', 12);
-  check(stale.state === 'failure' && /older main/.test(stale.description), 'a generated update behind main is red (fake GitHub)');
+  check(stale.state === 'failure' && /Main changed this update's files \(scripts\/x\.mjs\)/.test(stale.description), 'a generated update behind main on its own files is red (fake GitHub)');
   check(compared[0] === `/repos/o/r/compare/main...${SHA}`, 'it compares main to the candidate commit');
+  check(compared[1] === `/repos/o/r/compare/${MB}...main`, "then lists what main changed since the candidate's merge base");
+  // paul, 1 Jan 2027: "block an update only if main changed the same files".
+  const elsewhere = await evaluate(bot(4, [{ filename: 'js/other.js' }, { filename: 'data/other.json' }]), 'o/r', 12);
+  check(elsewhere.state === 'success', 'an update behind main only on other files is not blocked');
+  const movedName = await evaluate(bot(1, [{ filename: 'scripts/y.mjs', previous_filename: 'scripts/x.mjs' }]), 'o/r', 12);
+  check(movedName.state === 'failure', 'main renaming one of the update\'s files counts as the same file');
+  const capped = await evaluate(bot(9, Array.from({ length: 300 }, (_, i) => ({ filename: `data/f${i}.json` }))), 'o/r', 12);
+  check(capped.state === 'failure', 'a main change list at the compare cap (300) cannot prove the files differ: red');
+  const noBase = { ...noIssue, rest: async (q) => (q.endsWith('/pulls/12') ? botPr : q.includes('/compare/') ? { behind_by: 2 } : []) };
+  check((await evaluate(noBase, 'o/r', 12)).state === 'failure', 'a comparison with no merge base is red');
+  // Routine updates merge on their checks alone; the news refresh still waits for Codex.
+  const unreviewed = { ...noIssue, all: async (q) => (q.includes('/comments') ? [] : noIssue.all(q)) };
+  const bare = (pr) => ({ ...unreviewed, rest: bot(0, [], pr).rest });
+  check((await evaluate(bare(botPr), 'o/r', 12)).state === 'success', 'a routine update needs no Codex review');
+  const newsPr = { ...botPr, head: { sha: SHA, ref: 'automation/update-weekly_housing_brief-refresh-policy-briefs' } };
+  check((await evaluate(bare(newsPr), 'o/r', 12)).state === 'pending', 'the news refresh still waits for Codex');
+  check((await evaluate(bot(0, [], newsPr), 'o/r', 12)).state === 'success', 'the news refresh is green once Codex reviewed its head');
+  check(isNewsUpdate(newsPr) && !isRoutineUpdate(newsPr) && isRoutineUpdate(botPr) && !isNewsUpdate(botPr), 'news and routine updates are told apart');
+  // The HUD QCT/DDA cache changes figures, so it waits for Codex and paul like the news.
+  const hudPr = { ...botPr, head: { sha: SHA, ref: 'automation/update-cache-hud-gis-data-cache-hud-gis' } };
+  check(isHeldUpdate(hudPr) && !isRoutineUpdate(hudPr) && !isNewsUpdate(hudPr), 'the HUD designation cache is held, not routine');
+  check((await evaluate(bare(hudPr), 'o/r', 12)).state === 'pending', 'the HUD designation cache waits for Codex');
+  check(!isHeldUpdate(botPr), 'an ordinary data update is not held');
+  check(!isRoutineUpdate({ ...botPr, user: { login: 'paulglasow' } }), "a person's PR is never a routine update");
+  const flagged = { ...bare(botPr), graphql: async () => ({ repository: { pullRequest: { reviewThreads: { pageInfo: { hasNextPage: false },
+    nodes: [{ isResolved: false, comments: { nodes: [{ author: { login: 'chatgpt-codex-connector' } }] } }] } } } }) };
+  check((await evaluate(flagged, 'o/r', 12)).state === 'failure', 'an open Codex finding still blocks a routine update');
+  check(sharedFiles(['a', 'b'], [{ filename: 'b' }, { filename: 'c' }]).join() === 'b' && sharedFiles(['a'], null) === null, 'sharedFiles lists the overlap, null when unknown');
   check((await evaluate(bot(0), 'o/r', 12)).state === 'success', 'a generated update on the current main is judged as before');
   const broken = { ...noIssue, rest: async (q) => {
     if (q.endsWith('/pulls/12')) return botPr;
@@ -138,9 +169,10 @@ check(prsForEvent('workflow_run', { workflow_run: { pull_requests: [{ number: 9 
       rest: async (q, opts = {}) => {
         if (opts.method === 'POST' && q.includes('/statuses/')) { writes.push({ sha: q.split('/statuses/')[1], ...JSON.parse(opts.body) }); return {}; }
         if (q.endsWith('/pulls/12')) return fail === 'pr' ? boom('pull') : pr;
-        if (q.includes('/compare/')) return fail === 'compare' ? boom('compare') : compare;
+        if (q.includes('/compare/dddd')) return { files: [{ filename: 'data/fred-data.json' }] };
+        if (q.includes('/compare/')) return fail === 'compare' ? boom('compare') : (compare && typeof compare === 'object' ? { merge_base_commit: { sha: 'd'.repeat(40) }, ...compare } : compare);
         if (q.includes('/commits/') && q.endsWith('/status')) {
-          return fail === 'status' ? boom('status') : { statuses: [{ context: 'codex-clean', state: 'success', description: `Codex reviewed ${SHA.slice(0, 7)} with no open findings.` }] };
+          return fail === 'status' ? boom('status') : { statuses: [{ context: 'codex-clean', state: 'success', description: 'Routine data update, current with main for its files: Codex not required.' }] };
         }
         return [];
       },
@@ -185,7 +217,7 @@ check(prsForEvent('workflow_run', { workflow_run: { pull_requests: [{ number: 9 
     check(fresh.seen.some((q) => q === `/repos/o/r/compare/${BASE}...${SHA}`), "it compares against the queue's base, not the branch name");
     check(!fresh.seen.some((q) => q.includes('/commits/') && q.endsWith('/status')), "it never reads (or copies) the PR head's earlier status");
     const behind = await mgRun({ compare: { behind_by: 1 } });
-    check(behind.writes.length === 1 && behind.writes[0].sha === Q && behind.writes[0].state === 'failure' && /older main/.test(behind.writes[0].description),
+    check(behind.writes.length === 1 && behind.writes[0].sha === Q && behind.writes[0].state === 'failure' && /Main changed this update's files/.test(behind.writes[0].description),
       "an update behind the queue's base fails the queue commit, though its own head is green");
     const bad = await mgRun({ compare: { behind_by: -1 } });
     check(bad.writes[0].state === 'failure', 'a malformed comparison fails the queue commit');
@@ -210,7 +242,7 @@ check(prsForEvent('workflow_run', { workflow_run: { pull_requests: [{ number: 9 
   check(prFailUnknown.threw && prFailUnknown.writes.length === 0, 'with no known head, a failed PR read writes nothing and fails the run');
   const staleThenStatus = await run({ fail: 'status', compare: { behind_by: 2 } });
   check(!staleThenStatus.threw && staleThenStatus.writes.length === 1 && staleThenStatus.writes[0].state === 'failure'
-    && /older main/.test(staleThenStatus.writes[0].description), 'a stale comparison followed by a failed status read still writes red');
+    && /Main changed this update's files/.test(staleThenStatus.writes[0].description), 'a stale comparison followed by a failed status read still writes red');
   const compareFail = await run({ fail: 'compare' });
   check(compareFail.writes.length === 1 && compareFail.writes[0].state === 'failure', 'a failed comparison writes red over green');
   const fresh = await run({});

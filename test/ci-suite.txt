@@ -374,6 +374,7 @@ test:dc-market-test
 test:acs-tract-year-built
 test:quality-gate
 test:tool-real-inputs
+test:visible-dates-check
 test:page-consistency
 test:step-count
 test:chrome-working-place
@@ -497,6 +498,7 @@ test:county-housing-indicators-sourced
 test:nlihc-out-of-reach
 test:pbv-by-pha
 test:source-watch
+test:funding-watch-repeats
 test:deal-lender-schedules
 test:deal-calc-lender-schedules-page
 test:page-pdf

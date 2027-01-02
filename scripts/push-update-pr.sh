@@ -107,10 +107,29 @@ fi
 git "${reset_auth[@]}" push --force-with-lease="refs/heads/$branch:$previous" "$push_to" "HEAD:refs/heads/$branch"
 sha=$(git rev-parse HEAD)
 on_main=$(git rev-parse --short "origin/$base")
+# The news refresh waits for review (paul, 1 Jan 2027: "merge routine updates
+# automatically once their checks pass. Keep news waiting for review."). Every other
+# update is routine: it needs no Codex review and joins the merge queue by itself.
+# The HUD QCT/DDA cache waits too: a new designation year changes place figures,
+# and figure changes need paul's approval.
+# Keep this list in step with NEWS_BRANCH and HUD_DESIGNATION_BRANCH in scripts/audit/codex-clean.mjs.
+news=
+held_what=
+case "$branch" in
+  automation/update-weekly_housing_brief-*|automation/update-backfill_housing_brief-*) news=1; held_what='News refresh' ;;
+  automation/update-cache-hud-gis-data-*) news=1; held_what='HUD QCT/DDA designations (a figure change)' ;;
+esac
+if [ -n "$news" ]; then
+  review_line="${held_what}: it waits for review. It merges only after Codex is clean on this commit, every required check passes and paul says so."
+else
+  review_line='Routine update: it joins the merge queue by itself and merges once every required check passes. Codex review is not required.'
+fi
 cat > "$body" <<EOF
 Generated update from workflow run ${GITHUB_RUN_ID} (attempt ${GITHUB_RUN_ATTEMPT:-1}), built on main at ${on_main}.
 
-Each run of this job replaces this candidate with one rebuilt from the current main. codex-clean fails while the candidate is built on an older main: rerun the workflow to rebuild it. Required checks run on the candidate branch. It merges once Codex is clean on this commit and every required check passes.
+Each run of this job replaces this candidate with one rebuilt from the current main. codex-clean fails only while main has changed one of this update's own files since the candidate was built: the next run of the workflow rebuilds it. Required checks run on the candidate branch, and again in the merge queue on the candidate merged onto main.
+
+${review_line}
 
 Candidate branch: $branch
 Candidate commit: $sha
@@ -123,12 +142,15 @@ if [ -z "$number" ]; then
 else
   gh pr edit "$number" --repo "$GITHUB_REPOSITORY" --title "$title" --body-file "$body"
 fi
-# Each new candidate asks Codex to review it (paul, 31 Dec 2026: data updates merge
-# once Codex is clean and every check passes). The ask names what to check against
-# which source. A failed ask only warns: the Daily PR check asks instead.
+# The news refresh asks Codex to review each new candidate; the ask names what to
+# check against which source. A failed ask only warns: the Daily PR check asks
+# instead. Routine updates ask nobody: they merge on their checks (paul, 1 Jan 2027).
 case "$number" in
   ''|*[!0-9]*) echo "::warning::No PR number for $branch; Codex was not asked." ;;
   *)
+    if [ -z "$news" ]; then
+      echo "Routine update #$number: no Codex ask."
+    else
     # A retry of the same candidate asks once: skip when an ask already names this commit.
     # A failed lookup counts as not asked, so a missed ask is retried (Codex, #3604).
     asked=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$number/comments?per_page=100" \
@@ -150,6 +172,19 @@ case "$number" in
     } > "$body"
     gh pr comment "$number" --repo "$GITHUB_REPOSITORY" --body-file "$body" \
       || echo "::warning::Could not ask Codex to review #$number; the Daily PR check asks instead."
+    fi
+    fi
+    ;;
+esac
+# A routine update opened as the app turns on auto-merge, so it joins the merge queue
+# once its checks pass. Only as the app: a merge started with the workflow token would
+# not start the deploy. A refusal only warns; the Daily PR check can queue it instead.
+case "$number" in
+  ''|*[!0-9]*) ;;
+  *)
+    if [ -z "$news" ] && [ -n "$as_app" ]; then
+      gh pr merge "$number" --repo "$GITHUB_REPOSITORY" --auto --squash \
+        || echo "::warning::Could not turn on auto-merge for #$number; the Daily PR check queues it instead."
     fi
     ;;
 esac

@@ -13,6 +13,7 @@
  *
  *   node scripts/sync-hud-vintage-labels.mjs           # rewrite labels
  *   node scripts/sync-hud-vintage-labels.mjs --check   # exit 1 on any mismatch
+ *   node scripts/sync-hud-vintage-labels.mjs --files   # the files a workflow stages (those in this repo)
  *
  * Each rule names one label pattern with the year as its only capture group,
  * or, with `span: true`, an ACS 5-year range ("ACS 2020–2024") whose second
@@ -59,10 +60,12 @@ export const RULES = [
   { vintage: 'il', files: ['hna-what-households-can-afford.html', 'housing-needs-assessment.html', 'hna-where-its-heading.html', 'js/hna/hna-export.js'], pattern: /HUD MTSP FY(\d{4})/g },
   { vintage: 'il', files: ['js/co-ami-gap.js'], pattern: /FY (\d{4}) county Income Limits/g },
   // QCT/DDA designations: data/qct-colorado.json and data/dda-colorado.json
-  { vintage: 'qct', files: ['js/hna/hna-utils.js', 'js/data-source-inventory.js'], pattern: /Qualified_Census_Tracts_(\d{4})/g },
+  // Service names follow the layer the cache was fetched from (its `source`), not the list year: HUD loaded
+  // its 2027 lists into the layers named 2026, and no _2027 layer exists (checked 2 Jan 2027, HTTP 400).
+  { vintage: 'qctService', files: ['js/hna/hna-utils.js', 'js/data-source-inventory.js'], pattern: /Qualified_Census_Tracts_(\d{4})/g },
   { vintage: 'qct', files: ['lihtc-opportunity-finder.html'], pattern: />HUD QCT (\d{4})</g },
   { vintage: 'qct', files: ['colorado-deep-dive.html'], pattern: / QCT (\d{4})<\/label>/g },
-  { vintage: 'dda', files: ['js/hna/hna-utils.js', 'js/data-source-inventory.js'], pattern: /Difficult_Development_Areas_(\d{4})/g },
+  { vintage: 'ddaService', files: ['js/hna/hna-utils.js', 'js/data-source-inventory.js'], pattern: /Difficult_Development_Areas_(\d{4})/g },
   { vintage: 'dda', files: ['lihtc-opportunity-finder.html'], pattern: />HUD DDA (\d{4})</g },
   { vintage: 'dda', files: ['colorado-deep-dive.html'], pattern: / DDA (\d{4})<\/label>/g },
   { vintage: 'fmr', files: ['market-analysis.html'], pattern: /data-vintage="CHFA \d{4} · HUD FMR FY(\d{4})"/g },
@@ -92,6 +95,12 @@ function readJson(root, rel) {
 // `source` ("HUD ArcGIS Qualified_Census_Tracts_2026 FeatureServer").
 function designationYear(doc) {
   if (Number.isInteger(doc.designationYear)) return doc.designationYear;
+  const m = /_(\d{4}) FeatureServer/.exec(doc.source || '');
+  return m ? Number(m[1]) : null;
+}
+
+// The year in the name of the HUD layer the cache was read from ("..._2026 FeatureServer").
+function serviceYear(doc) {
   const m = /_(\d{4}) FeatureServer/.exec(doc.source || '');
   return m ? Number(m[1]) : null;
 }
@@ -147,11 +156,14 @@ function noteBlock(id) {
 /** The vintage each label must name, read from the data it describes. */
 export function readVintages(root = ROOT) {
   const hud = readJson(root, 'data/hud-fmr-income-limits.json').meta || {};
+  const qct = readJson(root, 'data/qct-colorado.json'), dda = readJson(root, 'data/dda-colorado.json');
   return {
     fmr: hud.fiscal_year ?? null,
     il: hud.income_limits_fiscal_year ?? null,
-    qct: designationYear(readJson(root, 'data/qct-colorado.json')),
-    dda: designationYear(readJson(root, 'data/dda-colorado.json')),
+    qct: designationYear(qct),
+    dda: designationYear(dda),
+    qctService: serviceYear(qct),
+    ddaService: serviceYear(dda),
     acs5: acs5Year(root),
     acsTract: year(readOptional(root, 'data/market/acs_tract_metrics_co.json')?.meta?.vintage),
     lodes: lodesCountyYear(root),
@@ -173,6 +185,19 @@ export function memberCodeElsewhere(text) {
 function readHere(rel) {
   const p = path.join(ROOT, rel);
   return fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : null;
+}
+
+/**
+ * The files a fetch workflow stages after running this script: every file a RULE or an EXPIRING_NOTE names that is
+ * in this repo. Four rule files (js/market-analysis.js, js/components/vacancy-context.js, js/pma-commute-context.js,
+ * js/pma-commute-shaped.js) moved to coho-backend with the member tools; plan() skips them, and handing their paths to
+ * git add stopped cache-hud-gis-data at staging on 1 Jan 2027 (exit 128, nothing committed, alert #3633).
+ *
+ *   node scripts/sync-hud-vintage-labels.mjs --files   # one line, space-separated
+ */
+export function filesToStage(root = ROOT) {
+  const names = [...new Set([...RULES.flatMap((r) => r.files), ...EXPIRING_NOTES.map((n) => n.file)])];
+  return names.filter((rel) => fs.existsSync(path.join(root, rel)));
 }
 
 export function plan(vintages, read = readHere) {
@@ -234,6 +259,7 @@ export function plan(vintages, read = readHere) {
 }
 
 function main() {
+  if (process.argv.includes('--files')) { console.log(filesToStage().join(' ')); return; }
   const check = process.argv.includes('--check');
   const vintages = readVintages();
   const { matches, mismatches, rewrites } = plan(vintages);

@@ -160,10 +160,10 @@
   function finder(params) {
     var t = params.get('t') === '4' ? '4' : '9';
     // n: how many places the list holds, once the data is in; the lead says it (redesign, 22 Dec 2026).
-    var headFor = function (dated, n) { return T.head({
+    var headFor = function (dated, n, top) { return T.head({
       kind: 'tool', crumbs: T.trail('opportunities', 'Opportunity finder'), title: 'Opportunity finder', step: { at: '#/finder' },
       lead: n ? { html: '<em>' + num(n) + '</em> Colorado places, side by side on the facts a ' + t + '% tax credit deal turns on.',
-        src: 'Every town and CDP, free. It sets no score: sort by what matters to you.' } : null,
+        src: (top || 'Every town and CDP, free.') + ' It sets no score: sort by what matters to you.' } : null,
       // With the lead, its line under it carries the answer's words (the first rows stay on a 1280x900 first screen).
       answer: n ? null : 'Every Colorado town and CDP on the facts that matter for a ' + t + '% tax credit deal. Free. It sets no score: sort by what matters to you.',
       dated: dated
@@ -233,7 +233,11 @@
         (showAll ? 'Show the first 150 only' : 'Show all ' + num(rows.length) + ' places') + '</a></p>' : '');
 
     // The list comes before its map (UX re-test, 6 Dec 2026), so the first rows show on the first screen. Same rows, same order.
-    return headFor(Object.assign({}, x.data, shared.data), all.length) + toggles +
+    // What the list found (31 Dec 2026, page overviews), in the lead's own line so the first rows stay on a 1280x900
+    // first screen: the top rows by the sort in use, thin-data places left out as the list does.
+    var top = rows.filter(function (r) { return r.strength !== 'thin'; }).slice(0, 3);
+    var topSay = top.map(function (r) { return r.name; }).join(', ');
+    return headFor(Object.assign({}, x.data, shared.data), all.length, topSay ? 'First by ' + sortedBy.toLowerCase() + ': ' + topSay + '.' : '') + toggles +
       '<p class="count" role="status">' + (rows.length > cut ? 'Showing 150 of ' + rows.length : rows.length) + ' places, sorted by ' + esc(sortedBy.toLowerCase()) + '.' + (hide ? ' ' + thinCount + ' places with thin survey data are hidden.' : ' Places with thin survey data come after the rest.') + ' Thin data means we know less about a place, not that its need is lower.</p>' + table +
       '<p class="chapter-finding">' + esc(why) + '</p>' + townMap(rows, x.data, sortedBy) +
       '<p class="metric-source">' + Pl.srcLine([['HUD QCT and DDA designations, ' + esc(String(x.data.dda.designationYear || '')), 'https://www.huduser.gov/portal/datasets/qct.html'], ['CHFA Housing Tax Credit property list, ' + String(shared.data.lihtc.fetchedAt).slice(0, 10), shared.data.lihtc.source], ['Census ACS 2020–2024', Pl.SRC.acsGap], ['Census TIGER 2024 place and tract boundaries', 'https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html']]) + '</p>' +

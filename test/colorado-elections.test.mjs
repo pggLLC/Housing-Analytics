@@ -706,7 +706,8 @@ test('ballot jump link keeps its label and destination before and after dated he
     window.LabTpl.pageTabs();
     const jump = doc.querySelector('.page-tabs a[data-jump="sec-on-the-ballot"]');
     assert.ok(jump, order + ': the ballot jump link must remain usable');
-    assert.equal(jump.textContent, 'On the ballot', order + ': stable navigation label');
+    assert.equal(jump.textContent, dated, order + ': jump label agrees with the dated ballot heading');
+    assert.equal(jump.textContent, 'On the November 3, 2026 ballot', order + ': retain the election date in navigation');
     assert.equal(jump.getAttribute('href'), '#/elections?at=sec-on-the-ballot');
     assert.match(heading.textContent, /November 3, 2026/, 'the dated heading is retained');
   }
