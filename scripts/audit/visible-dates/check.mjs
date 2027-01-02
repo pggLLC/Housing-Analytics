@@ -61,7 +61,7 @@ const BEFORE = 40, AFTER = 35;
 const BY = /\b(?:by|until|on or before)\s+$/i;
 const PROSPECTIVE = /\b(?:will|must|shall|should|(?<!used )to|can|may|would)\s+(?:not\s+)?be\s+[a-z-]+/gi;
 // ... but not a cutoff that describes what happened: "placed in service by December 31, 2008".
-const HISTORIC_BY = /\b(placed in service|built|completed|constructed|allocated|issued|enacted|approved|signed|owned|occupied|received|collected|submitted|filed|sold|leased|reached|recorded|[a-z]+ed (?:more than |over |about |nearly )?[\d,]+ [a-z ]+?)\s+by\s+$/i;
+const HISTORIC_BY = /\b(placed in service|built|completed|constructed|allocated|issued|enacted|approved|signed|owned|occupied|received|collected|submitted|filed|sold|leased|reached|recorded|[a-z]+ed (?:more than |over |about |nearly )?[\d,]+ [a-z ]+?|count|counted|total|tally)\s+(?:by|until|on or before)\s+$/i;
 
 function mon(s) { const k = s.toLowerCase().replace(/\./, '').slice(0, 3); return MONTHS.findIndex((x) => x.startsWith(k)) + 1; }
 function ymd(y, m, d) { return m > 0 && d > 0 && d <= 31 ? `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}` : null; }
@@ -142,7 +142,7 @@ export function passedDates(text, today) {
       const prevEnd = i > 0 ? dates[i - 1].b : 0, nextStart = i + 1 < dates.length ? dates[i + 1].a : s.length;
       let before = s.slice(Math.max(prevEnd, a - BEFORE), a), after = s.slice(b, Math.min(nextStart, b + AFTER));
       const wholeAfter = after; // "…, but the round was cancelled" still speaks of this date
-      after = after.split(/\b(?:and|but|while|whereas)\b/i)[0];
+      after = after.split(/\b(?:and|but|while|whereas|or (?:they|it|you|the|your|an?|else|otherwise))\b/i)[0]; // "…, or they will not be considered" is a consequence
       before = before.split(/\b(?:and|but|while|whereas)\b/i).pop();
       const cb = before.split(CLAUSE); before = cb[cb.length - 1];
       after = after.split(CLAUSE)[0];
@@ -190,7 +190,7 @@ export function routeList(file, only) {
     const q = (r.split('#')[0].split('?')[1] || '').split('&').filter((kv) => /^(classic|next|step|new|id|date)(=|$)/.test(kv));
     // In a hub route, ?source=, ?tab=, ?view= and ?kind= pick which text shows (hub/data-hub.js sourceDetail); the
     // rest (towns, counties, calculator and map state) share the route's wording.
-    const h = r.includes('#') ? (r.split('#')[1].split('?')[1] || '').split('&').filter((kv) => /^(source|tab|view|kind|date)=/.test(kv)) : [];
+    const h = r.includes('#') ? (r.split('#')[1].split('?')[1] || '').split('&').filter((kv) => /^(source|tab|view|kind|date|round)=/.test(kv)) : [];
     let base = r.replace(/\?[^#]*$/, '').replace(/(#\/[^?]*)\?.*$/, '$1').replace(/^([^#?]*)\?[^#]*/, '$1');
     if (q.length) base = base.replace(/^([^#]*)/, '$1?' + q.join('&'));
     if (h.length) base += '?' + h.join('&');

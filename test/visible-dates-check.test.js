@@ -229,6 +229,16 @@ function test(name, fn) {
     assert.strictEqual(passedDates('Applications accepted until December 31, 2026.', TODAY).length, 1);
     assert.strictEqual(passedDates('Submit applications on or before December 31, 2026.', TODAY).length, 1);
   });
+  // Codex review of HA #3663, fifteenth round.
+  await test('"the count until" a date is a past cutoff', () => {
+    assert.strictEqual(passedDates('By the forecast and permits alone (the count until 30 Dec 2026) it would be 250.', TODAY).length, 0);
+  });
+  await test('a negative consequence does not cancel the deadline', () => {
+    assert.strictEqual(passedDates('Applications must be received by December 31, 2026 or they will not be considered.', TODAY).length, 1);
+  });
+  await test('?round= is kept for deal rounds', () => {
+    assert.ok(routeList(path.join(ROOT, 'scripts/audit/nothing-lost/routes.txt')).some((r) => /#\/deals\?round=/.test(r)));
+  });
   await test('route list keeps one route per page and hash path', () => {
     assert.deepStrictEqual(routeList(path.join(FIX, 'routes.txt')), ['hub.html#/economy', 'missing.html', 'old-page.html']);
   });
