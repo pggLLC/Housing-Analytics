@@ -1,7 +1,7 @@
 {
   "schema": "jurisdiction-metrics-digest/v1",
   "generated_from": {
-    "ranking_index_generated_at": "2027-01-01T01:10:34Z",
+    "ranking_index_generated_at": "2027-01-01T02:33:44Z",
     "ranking_index_version": "1.0",
     "builder": "scripts/hna/build_jurisdiction_metrics_digest.mjs",
     "economic_bridge": "scripts/hna/economic_housing_bridge.py"
@@ -285,7 +285,7 @@
       "geography_level": "place",
       "confidence": "high",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2027-01-01T01:10:34Z",
+      "as_of": "2027-01-01T02:33:44Z",
       "measure_type": "level"
     },
     "future_units_reading": {
@@ -293,7 +293,7 @@
       "geography_level": "place",
       "confidence": "high",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2027-01-01T01:10:34Z",
+      "as_of": "2027-01-01T02:33:44Z",
       "measure_type": "level"
     },
     "future_units_growth_20yr": {
@@ -559,7 +559,7 @@
       "geography_level": "place",
       "confidence": "high",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2027-01-01T01:10:34Z",
+      "as_of": "2027-01-01T02:33:44Z",
       "measure_type": "derived"
     },
     "resident_gap_pressure_score": {
@@ -567,7 +567,7 @@
       "geography_level": "place",
       "confidence": "high",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2027-01-01T01:10:34Z",
+      "as_of": "2027-01-01T02:33:44Z",
       "measure_type": "derived"
     },
     "workforce_gap_pressure_score": {
@@ -575,7 +575,7 @@
       "geography_level": "place",
       "confidence": "high",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2027-01-01T01:10:34Z",
+      "as_of": "2027-01-01T02:33:44Z",
       "measure_type": "derived"
     },
     "cost_burden_pressure_score": {
@@ -591,7 +591,7 @@
       "geography_level": "place",
       "confidence": "high",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2027-01-01T01:10:34Z",
+      "as_of": "2027-01-01T02:33:44Z",
       "measure_type": "derived"
     },
     "future_pressure_score": {
@@ -607,7 +607,7 @@
       "geography_level": "place",
       "confidence": "high",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2027-01-01T01:10:34Z",
+      "as_of": "2027-01-01T02:33:44Z",
       "measure_type": "derived"
     },
     "commuter_pressure_score": {
@@ -631,7 +631,7 @@
       "geography_level": "place",
       "confidence": "high",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2027-01-01T01:10:34Z",
+      "as_of": "2027-01-01T02:33:44Z",
       "measure_type": "derived"
     },
     "community_need_augmented_raw": {
@@ -647,7 +647,7 @@
       "geography_level": "place",
       "confidence": "high",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2027-01-01T01:10:34Z",
+      "as_of": "2027-01-01T02:33:44Z",
       "measure_type": "derived"
     },
     "opportunity_score": {
@@ -663,7 +663,7 @@
       "geography_level": "place",
       "confidence": "high",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2027-01-01T01:10:34Z",
+      "as_of": "2027-01-01T02:33:44Z",
       "measure_type": "derived"
     },
     "score_confidence_multiplier": {
@@ -671,7 +671,7 @@
       "geography_level": "place",
       "confidence": "high",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2027-01-01T01:10:34Z",
+      "as_of": "2027-01-01T02:33:44Z",
       "measure_type": "derived"
     },
     "overall_need_score": {
@@ -679,19 +679,19 @@
       "geography_level": "place",
       "confidence": "high",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2027-01-01T01:10:34Z",
+      "as_of": "2027-01-01T02:33:44Z",
       "measure_type": "derived"
     },
     "latest_lihtc_year": {
-      "value": null,
+      "value": 2026,
       "geography_level": "place",
-      "confidence": "missing",
+      "confidence": "high",
       "source_id": "chfa-lihtc-and-2026-r1-awards",
       "as_of": "CHFA LIHTC feed, latest committed, plus 2026 Round One and Round Two awards",
       "measure_type": "level"
     },
     "lihtc_project_count": {
-      "value": 0,
+      "value": 13,
       "geography_level": "place",
       "confidence": "high",
       "source_id": "chfa-lihtc-properties",
@@ -699,7 +699,7 @@
       "measure_type": "level"
     },
     "r1_2026_count": {
-      "value": 0,
+      "value": 1,
       "geography_level": "place",
       "confidence": "high",
       "source_id": "chfa-2026-r1-awards",
@@ -715,23 +715,23 @@
       "measure_type": "level"
     },
     "drought_years": {
-      "value": null,
+      "value": 1,
       "geography_level": "place",
-      "confidence": "missing",
+      "confidence": "high",
       "source_id": "chfa-lihtc-and-2026-r1-awards",
       "as_of": "CHFA LIHTC feed, latest committed, plus 2026 Round One and Round Two awards",
       "measure_type": "level"
     },
     "recency_score": {
-      "value": 100,
+      "value": 25,
       "geography_level": "place",
       "confidence": "high",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2027-01-01T01:10:34Z",
+      "as_of": "2027-01-01T02:33:44Z",
       "measure_type": "derived"
     },
     "recency_basis": {
-      "value": "never_funded",
+      "value": "r1_bridge",
       "geography_level": "place",
       "confidence": "high",
       "source_id": "chfa-lihtc-and-2026-r1-awards",
@@ -739,17 +739,17 @@
       "measure_type": "level"
     },
     "latest_9pct_year": {
-      "value": null,
+      "value": 2016,
       "geography_level": "place",
-      "confidence": "missing",
+      "confidence": "high",
       "source_id": "chfa-lihtc-properties",
       "as_of": "CHFA LIHTC feed, latest committed",
       "measure_type": "level"
     },
     "latest_4pct_year": {
-      "value": null,
+      "value": 2012,
       "geography_level": "place",
-      "confidence": "missing",
+      "confidence": "high",
       "source_id": "chfa-lihtc-properties",
       "as_of": "CHFA LIHTC feed, latest committed",
       "measure_type": "level"
@@ -763,15 +763,15 @@
       "measure_type": "level"
     },
     "latest_competitive_year": {
-      "value": null,
+      "value": 2016,
       "geography_level": "place",
-      "confidence": "missing",
+      "confidence": "high",
       "source_id": "chfa-lihtc-properties",
       "as_of": "CHFA LIHTC feed, latest committed",
       "measure_type": "level"
     },
     "lihtc_9pct_count": {
-      "value": 0,
+      "value": 10,
       "geography_level": "place",
       "confidence": "high",
       "source_id": "chfa-lihtc-properties",
@@ -779,7 +779,7 @@
       "measure_type": "level"
     },
     "lihtc_4pct_count": {
-      "value": 0,
+      "value": 3,
       "geography_level": "place",
       "confidence": "high",
       "source_id": "chfa-lihtc-properties",
@@ -795,7 +795,7 @@
       "measure_type": "level"
     },
     "lihtc_competitive_count": {
-      "value": 0,
+      "value": 10,
       "geography_level": "place",
       "confidence": "high",
       "source_id": "chfa-lihtc-properties",
@@ -807,7 +807,7 @@
       "geography_level": "place",
       "confidence": "high",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2027-01-01T01:10:34Z",
+      "as_of": "2027-01-01T02:33:44Z",
       "measure_type": "derived"
     },
     "recency_score_4pct": {
@@ -815,7 +815,7 @@
       "geography_level": "place",
       "confidence": "high",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2027-01-01T01:10:34Z",
+      "as_of": "2027-01-01T02:33:44Z",
       "measure_type": "derived"
     },
     "recency_score_state_credit": {
@@ -823,7 +823,7 @@
       "geography_level": "place",
       "confidence": "high",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2027-01-01T01:10:34Z",
+      "as_of": "2027-01-01T02:33:44Z",
       "measure_type": "derived"
     },
     "recency_score_competitive": {
@@ -831,11 +831,11 @@
       "geography_level": "place",
       "confidence": "high",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2027-01-01T01:10:34Z",
+      "as_of": "2027-01-01T02:33:44Z",
       "measure_type": "derived"
     },
     "regional_latest_lihtc_year": {
-      "value": 2008,
+      "value": 2026,
       "geography_level": "place",
       "confidence": "high",
       "source_id": "chfa-lihtc-and-2026-r1-awards",
@@ -843,7 +843,7 @@
       "measure_type": "level"
     },
     "regional_latest_9pct_year": {
-      "value": 2008,
+      "value": 2016,
       "geography_level": "place",
       "confidence": "high",
       "source_id": "chfa-lihtc-properties",
@@ -851,9 +851,9 @@
       "measure_type": "level"
     },
     "regional_latest_4pct_year": {
-      "value": null,
+      "value": 2012,
       "geography_level": "place",
-      "confidence": "missing",
+      "confidence": "high",
       "source_id": "chfa-lihtc-properties",
       "as_of": "CHFA LIHTC feed, latest committed",
       "measure_type": "level"
@@ -867,7 +867,7 @@
       "measure_type": "level"
     },
     "regional_latest_competitive_year": {
-      "value": 2008,
+      "value": 2016,
       "geography_level": "place",
       "confidence": "high",
       "source_id": "chfa-lihtc-properties",
@@ -875,11 +875,11 @@
       "measure_type": "level"
     },
     "regional_recency_score": {
-      "value": 100,
+      "value": 25,
       "geography_level": "place",
       "confidence": "high",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2027-01-01T01:10:34Z",
+      "as_of": "2027-01-01T02:33:44Z",
       "measure_type": "derived"
     },
     "regional_recency_score_9pct": {
@@ -887,7 +887,7 @@
       "geography_level": "place",
       "confidence": "high",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2027-01-01T01:10:34Z",
+      "as_of": "2027-01-01T02:33:44Z",
       "measure_type": "derived"
     },
     "regional_recency_score_4pct": {
@@ -895,7 +895,7 @@
       "geography_level": "place",
       "confidence": "high",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2027-01-01T01:10:34Z",
+      "as_of": "2027-01-01T02:33:44Z",
       "measure_type": "derived"
     },
     "regional_recency_score_state_credit": {
@@ -903,7 +903,7 @@
       "geography_level": "place",
       "confidence": "high",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2027-01-01T01:10:34Z",
+      "as_of": "2027-01-01T02:33:44Z",
       "measure_type": "derived"
     },
     "regional_recency_score_competitive": {
@@ -911,7 +911,7 @@
       "geography_level": "place",
       "confidence": "high",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2027-01-01T01:10:34Z",
+      "as_of": "2027-01-01T02:33:44Z",
       "measure_type": "derived"
     },
     "regional_pma_miles": {
@@ -924,10 +924,10 @@
     },
     "regional_recency_anchor_9pct": {
       "value": {
-        "place": "Silver Cliff (town)",
-        "year": 2008,
+        "place": "Cañon City (city)",
+        "year": 2016,
         "type": "9% Competitive",
-        "from_neighbor": true
+        "from_neighbor": false
       },
       "geography_level": "place",
       "confidence": "high",
@@ -936,9 +936,14 @@
       "measure_type": "level"
     },
     "regional_recency_anchor_4pct": {
-      "value": null,
+      "value": {
+        "place": "Cañon City (city)",
+        "year": 2012,
+        "type": "4%",
+        "from_neighbor": false
+      },
       "geography_level": "place",
-      "confidence": "missing",
+      "confidence": "high",
       "source_id": "chfa-lihtc-properties",
       "as_of": "CHFA LIHTC feed, latest committed",
       "measure_type": "level"
@@ -953,10 +958,10 @@
     },
     "regional_recency_anchor_competitive": {
       "value": {
-        "place": "Silver Cliff (town)",
-        "year": 2008,
+        "place": "Cañon City (city)",
+        "year": 2016,
         "type": "competitive pool",
-        "from_neighbor": true
+        "from_neighbor": false
       },
       "geography_level": "place",
       "confidence": "high",
@@ -966,10 +971,10 @@
     },
     "regional_recency_anchor": {
       "value": {
-        "place": "Silver Cliff (town)",
-        "year": 2008,
+        "place": "Cañon City (city)",
+        "year": 2016,
         "type": "9% Competitive",
-        "from_neighbor": true
+        "from_neighbor": false
       },
       "geography_level": "place",
       "confidence": "high",
@@ -1154,7 +1159,7 @@
       "geography_level": "place",
       "confidence": "high",
       "source_id": "economic-housing-bridge",
-      "as_of": "2027-01-01T01:10:34Z",
+      "as_of": "2027-01-01T02:33:44Z",
       "measure_type": "derived",
       "formula_note": "Bounded 0-100 descriptive blend: place home-value pressure (30%), county service-sector share pressure (25%), place commute-ratio pressure (25%), county wage-gap pressure (20%). Not used for ranking."
     },
@@ -1163,7 +1168,7 @@
       "geography_level": "place",
       "confidence": "high",
       "source_id": "economic-housing-bridge",
-      "as_of": "2027-01-01T01:10:34Z",
+      "as_of": "2027-01-01T02:33:44Z",
       "measure_type": "derived"
     },
     "workforce_housing_commute_pressure": {
@@ -1171,7 +1176,7 @@
       "geography_level": "place",
       "confidence": "high",
       "source_id": "economic-housing-bridge",
-      "as_of": "2027-01-01T01:10:34Z",
+      "as_of": "2027-01-01T02:33:44Z",
       "measure_type": "derived"
     },
     "workforce_housing_service_sector_pressure": {
@@ -1195,7 +1200,7 @@
       "geography_level": "place",
       "confidence": "high",
       "source_id": "economic-housing-bridge",
-      "as_of": "2027-01-01T01:10:34Z",
+      "as_of": "2027-01-01T02:33:44Z",
       "measure_type": "level"
     },
     "wage_affordability_ownership_gap_dollars": {
@@ -1203,7 +1208,7 @@
       "geography_level": "place",
       "confidence": "high",
       "source_id": "economic-housing-bridge",
-      "as_of": "2027-01-01T01:10:34Z",
+      "as_of": "2027-01-01T02:33:44Z",
       "measure_type": "level"
     },
     "wage_affordability_rent_burden_pct": {
@@ -1211,7 +1216,7 @@
       "geography_level": "place",
       "confidence": "high",
       "source_id": "economic-housing-bridge",
-      "as_of": "2027-01-01T01:10:34Z",
+      "as_of": "2027-01-01T02:33:44Z",
       "measure_type": "rate"
     },
     "county_service_sector_share_pct": {
@@ -1275,7 +1280,7 @@
       "geography_level": "place",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
-      "as_of": "2027-01-01T01:10:34Z",
+      "as_of": "2027-01-01T02:33:44Z",
       "measure_type": "derived"
     },
     "ownership_need_data_quality": {
@@ -1283,7 +1288,7 @@
       "geography_level": "place",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
-      "as_of": "2027-01-01T01:10:34Z",
+      "as_of": "2027-01-01T02:33:44Z",
       "measure_type": "level"
     },
     "ownership_need_renter_cost_burdened": {
@@ -1291,7 +1296,7 @@
       "geography_level": "place",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
-      "as_of": "2027-01-01T01:10:34Z",
+      "as_of": "2027-01-01T02:33:44Z",
       "measure_type": "level"
     },
     "ownership_need_owner_cost_burdened": {
@@ -1299,7 +1304,7 @@
       "geography_level": "place",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
-      "as_of": "2027-01-01T01:10:34Z",
+      "as_of": "2027-01-01T02:33:44Z",
       "measure_type": "level"
     },
     "ownership_need_severe_renter_cost_burdened": {
@@ -1307,7 +1312,7 @@
       "geography_level": "place",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
-      "as_of": "2027-01-01T01:10:34Z",
+      "as_of": "2027-01-01T02:33:44Z",
       "measure_type": "level"
     },
     "ownership_need_moderate_income_renter_households": {
@@ -1315,7 +1320,7 @@
       "geography_level": "place",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
-      "as_of": "2027-01-01T01:10:34Z",
+      "as_of": "2027-01-01T02:33:44Z",
       "measure_type": "level"
     },
     "ownership_need_moderate_income_owner_cost_burdened": {
@@ -1323,7 +1328,7 @@
       "geography_level": "place",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
-      "as_of": "2027-01-01T01:10:34Z",
+      "as_of": "2027-01-01T02:33:44Z",
       "measure_type": "level"
     },
     "ownership_need_existing_rental_gap_lte80": {
@@ -1331,7 +1336,7 @@
       "geography_level": "place",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
-      "as_of": "2027-01-01T01:10:34Z",
+      "as_of": "2027-01-01T02:33:44Z",
       "measure_type": "level"
     },
     "ownership_need_rental_pressure_tier": {
@@ -1339,7 +1344,7 @@
       "geography_level": "place",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
-      "as_of": "2027-01-01T01:10:34Z",
+      "as_of": "2027-01-01T02:33:44Z",
       "measure_type": "derived"
     },
     "ownership_need_ownership_pressure_tier": {
@@ -1347,7 +1352,7 @@
       "geography_level": "place",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
-      "as_of": "2027-01-01T01:10:34Z",
+      "as_of": "2027-01-01T02:33:44Z",
       "measure_type": "derived"
     },
     "ownership_need_ownership_fit_tier": {
@@ -1355,7 +1360,7 @@
       "geography_level": "place",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
-      "as_of": "2027-01-01T01:10:34Z",
+      "as_of": "2027-01-01T02:33:44Z",
       "measure_type": "derived"
     },
     "ownership_need_affordability_classification": {
@@ -1363,7 +1368,7 @@
       "geography_level": "place",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
-      "as_of": "2027-01-01T01:10:34Z",
+      "as_of": "2027-01-01T02:33:44Z",
       "measure_type": "level"
     },
     "rank": {
@@ -1371,7 +1376,7 @@
       "geography_level": "place",
       "confidence": "high",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2027-01-01T01:10:34Z",
+      "as_of": "2027-01-01T02:33:44Z",
       "measure_type": "derived"
     },
     "estimate_2026_renter_households": {

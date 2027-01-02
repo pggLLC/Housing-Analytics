@@ -80,6 +80,7 @@ function interiorPoint(feature) {
 }
 // The year the file's own metadata names (HUD layer name, e.g. ..._2026).
 function metaYear(fc) {
+  if (Number.isInteger(fc.designationYear)) return fc.designationYear;
   const m = /_(\d{4})\b/.exec(String(fc.source || ''));
   return m ? Number(m[1]) : null;
 }
@@ -173,6 +174,14 @@ function checkConnector() {
   r = H2.checkDesignation(IN_QCT.lat, IN_QCT.lon);
   assert.strictEqual(r.in_qct, true);
   assert.strictEqual(r.evidence.qct.year, null, 'source without a year → year null, not a typed default');
+
+  // The file's own designationYear wins over the layer name: HUD loaded its 2027 lists into the layers named 2026,
+  // so a 2027 file's source names Qualified_Census_Tracts_2026 (cache-hud-gis-data, 1 Jan 2027).
+  const H3 = loadHudEgis(false);
+  H3.loadLocalQct(Object.assign({}, QCT, { designationYear: 2027, source: 'HUD ArcGIS Qualified_Census_Tracts_2026 FeatureServer — services.arcgis.com' }));
+  H3.loadLocalDda(DDA);
+  r = H3.checkDesignation(IN_QCT.lat, IN_QCT.lon);
+  assert.strictEqual(r.evidence.qct.year, 2027, 'designationYear 2027 is the year, not the 2026 in the layer name');
 
   // The evidence is plain data the snapshot can persist.
   r = H.checkDesignation(IN_QCT.lat, IN_QCT.lon);

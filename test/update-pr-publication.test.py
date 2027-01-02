@@ -241,6 +241,15 @@ elif args[0]=='api': print(subprocess.check_output(['git','rev-parse','HEAD'],te
         self.env['GITHUB_JOB'] = 'refresh-policy-briefs'
         self.sh('bash', 'scripts/push-update-pr.sh', 'origin', 'HEAD:main', env=self.env)
         self.assertFalse(any(c['args'][:2] == ['pr', 'merge'] for c in self.seen()), 'the news refresh waits for review')
+    def test_hud_designation_update_is_left_out_of_auto_merge(self):
+        # A new QCT/DDA year changes place figures: it waits for review (figure changes need paul).
+        self.env['UPDATE_APP_TOKEN_CMD'] = 'echo app-token'
+        self.env['GITHUB_WORKFLOW_REF'] = 'fixture/repo/.github/workflows/cache-hud-gis-data.yml@refs/heads/main'
+        self.env['GITHUB_JOB'] = 'cache-hud-gis'
+        self.sh('bash', 'scripts/push-update-pr.sh', 'origin', 'HEAD:main', env=self.env)
+        seen = self.seen()
+        self.assertFalse(any(c['args'][:2] == ['pr', 'merge'] for c in seen), 'the HUD designation cache waits for review')
+        self.assertTrue(any(c['args'][:2] == ['pr', 'create'] for c in seen), 'the PR is still opened')
     def test_app_push_drops_the_checkout_token_header(self):
         # actions/checkout persists the workflow token as an http extraheader; the app's
         # push must not send it (Codex, #3599). A local server records what Git sends.

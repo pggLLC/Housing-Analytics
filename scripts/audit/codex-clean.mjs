@@ -21,7 +21,8 @@
 // onto the real main before anything lands. Every push to main re-judges those PRs;
 // the next run of the workflow rebuilds a blocked one.
 //
-// A routine update (every generated update except the news refresh) needs no Codex
+// A routine update (every generated update except the news refresh and the HUD
+// QCT/DDA cache, which changes figures) needs no Codex
 // review: it merges once its checks pass (paul, 1 Jan 2027: "merge routine updates
 // automatically once their checks pass. Keep news waiting for review."). The news
 // refresh still waits for Codex, and the update publisher leaves it out of auto-merge. It reads GitHub and writes only the status: it never
@@ -47,8 +48,15 @@ export const isBotUpdate = (pr) => Boolean(pr && pr.user && UPDATE_LOGINS.includ
 /** The news refresh's update branches: these wait for review and never merge by themselves. */
 export const NEWS_BRANCH = /^automation\/update-(weekly_housing_brief|backfill_housing_brief)-/;
 export const isNewsUpdate = (pr) => isBotUpdate(pr) && NEWS_BRANCH.test(pr.head.ref || '');
-/** A routine generated update: a bot update that is not the news refresh. */
-export const isRoutineUpdate = (pr) => isBotUpdate(pr) && !isNewsUpdate(pr);
+/**
+ * The HUD QCT/DDA cache: a new designation year changes place figures (the ranking,
+ * the finder, deal basis boosts), and figure changes need paul's approval. It waits
+ * for review like the news refresh and never merges by itself.
+ */
+export const HUD_DESIGNATION_BRANCH = /^automation\/update-cache-hud-gis-data-/;
+export const isHeldUpdate = (pr) => isNewsUpdate(pr) || (isBotUpdate(pr) && HUD_DESIGNATION_BRANCH.test(pr.head.ref || ''));
+/** A routine generated update: a bot update that is not held for review (news, HUD designations). */
+export const isRoutineUpdate = (pr) => isBotUpdate(pr) && !isHeldUpdate(pr);
 /**
  * The compare API lists at most 300 files. A list that long may be cut short, so
  * it cannot prove main left the update's files alone (null: treat as overlapping).

@@ -355,7 +355,7 @@ jobs:
         # are committed with the overlays they describe.
         run: |
           node scripts/sync-hud-vintage-labels.mjs
-          LABEL_FILES=$(node --input-type=module -e "import('./scripts/sync-hud-vintage-labels.mjs').then(m => console.log([...new Set(m.RULES.flatMap(r => r.files))].join(' ')))")
+          LABEL_FILES=$(node scripts/sync-hud-vintage-labels.mjs --files)
           scripts/commit-with-derived-chain.sh "chore: update HUD QCT/DDA overlay cache and county boundaries [$(date -u '+%Y-%m-%d')]" -- data/qct-colorado.json data/dda-colorado.json $(ls data/qct-colorado-20[0-9][0-9].json data/dda-colorado-20[0-9][0-9].json) data/co-county-boundaries.json data/boundaries/counties_co.geojson $LABEL_FILES
 
       - name: Dispatch Pages deploy for this run's commit

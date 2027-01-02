@@ -23,6 +23,8 @@
 #      new tip: re-apply only the input diff and rebuild the whole chain. Up to
 #      DERIVED_COMMIT_ATTEMPTS tries in all (default 3). An input diff that
 #      cannot apply, or running out of tries, fails without pushing.
+#      In update-PR mode (GitHub, target main) only a change to the chain's own
+#      files (CHAIN_READS) counts as "changed anything besides the tail".
 #   6. rebuild the tail from the rebased tree, fold it into the commit, and push.
 #
 # The tail is the paper, methods and working-paper pages, the inventory line,
@@ -194,6 +196,30 @@ built_on=$(git rev-parse HEAD~1)
 git fetch origin "$target_branch"
 tail_excludes=()
 for p in "${TAIL[@]}"; do tail_excludes+=(":!$p"); done
+# Update-PR mode: on GitHub a push to main opens an update PR (scripts/push-update-pr.sh),
+# and that PR's checks, codex-clean's same-files rule and the merge queue all test it
+# against main again before it can merge. So a move on main only forces a rebuild when it
+# touched something the chain reads or writes (CHAIN_READS below, tail aside). Page, test,
+# doc and workflow merges no longer restart the ~10-minute chain. On 1 Jan 2027 the queue
+# merged every 10 to 25 minutes, and the permits and CAR rebuilds each ran three full chains
+# and hit their job time limits (runs 53215437086, 53215439811). A direct push to any other
+# branch keeps the strict rule: anything beyond the tail rebuilds.
+pr_mode="${DERIVED_COMMIT_PR_MODE:-}"
+if [ -z "$pr_mode" ]; then
+  if [ "${GITHUB_ACTIONS:-}" = true ] && [ "$target_branch" = main ]; then pr_mode=true; else pr_mode=false; fi
+fi
+# What the chain reads or writes: every chain step lives under scripts/ and reads data/
+# (place pages: places/, its template included); js/ and lib/ hold shared modules some
+# steps import; the package and requirements files pin the tools. Kept in step with
+# scripts/rebuild-derived.mjs CHAIN by test/derived-commit-rebase.test.mjs.
+CHAIN_READS=(data places scripts js lib package.json package-lock.json requirements.txt)
+main_moved_chain() {
+  if [ "$pr_mode" = true ]; then
+    [ -n "$(git diff --name-only "$built_on" "origin/$target_branch" -- "${CHAIN_READS[@]}" "${tail_excludes[@]}")" ]
+  else
+    [ -n "$(git diff --name-only "$built_on" "origin/$target_branch" -- . "${tail_excludes[@]}")" ]
+  fi
+}
 # Each attempt: rebase onto the branch, and push only if the branch changed
 # nothing but the tail since the tree the outputs were built on. Otherwise
 # rebuild from the new tip with inputs only and try again. On 2026-11-29 the
@@ -208,11 +234,16 @@ while :; do
   if ! git rebase "origin/$target_branch"; then
     git rebase --abort
     retry="Rebase conflicted"
-  elif [ -n "$(git diff --name-only "$built_on" "origin/$target_branch" -- . "${tail_excludes[@]}")" ]; then
+  elif main_moved_chain; then
     # A clean rebase is not enough when the branch changed more than the tail:
     # a chain input may have moved, so the derived outputs are rebuilt from the
-    # new tip, as the always-conflicting manifests used to force.
-    retry="$target_branch changed more than the tail"
+    # new tip, as the always-conflicting manifests used to force. In update-PR
+    # mode only a move in the chain's own files counts (see CHAIN_READS).
+    if [ "$pr_mode" = true ]; then
+      retry="$target_branch changed files the derived chain reads"
+    else
+      retry="$target_branch changed more than the tail"
+    fi
   else
     # Rebuild the tail from the rebased tree; the manifests record its byte counts.
     npm run paper:build
