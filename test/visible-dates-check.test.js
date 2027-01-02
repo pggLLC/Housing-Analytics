@@ -185,6 +185,17 @@ function test(name, fn) {
   await test('?date= is kept: it picks a digest edition', () => {
     assert.ok(routeList(path.join(ROOT, 'scripts/audit/nothing-lost/routes.txt')).some((r) => /^sunday-digest\.html\?classic=1&date=/.test(r)));
   });
+  // Codex review of HA #3663, eleventh round.
+  await test('"open since" a date is history', () => {
+    assert.strictEqual(passedDates('Applications have been open since December 1, 2026.', TODAY).length, 0);
+  });
+  await test('a scheduled grand opening is still read; a held one is not', () => {
+    assert.strictEqual(passedDates('Grand opening scheduled 2026-09-17.', TODAY).length, 1);
+    assert.strictEqual(passedDates('Grand opening 2026-09-17.', TODAY).length, 0);
+  });
+  await test('"Submit by the end of 2026" keeps its by', () => {
+    assert.strictEqual(passedDates('Submit by the end of 2026.', TODAY).length, 1);
+  });
   await test('route list keeps one route per page and hash path', () => {
     assert.deepStrictEqual(routeList(path.join(FIX, 'routes.txt')), ['hub.html#/economy', 'missing.html', 'old-page.html']);
   });

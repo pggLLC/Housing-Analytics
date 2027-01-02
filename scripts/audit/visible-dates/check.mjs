@@ -43,14 +43,14 @@ const PATTERNS = [
   { re: /\b(20\d\d)-Q([1-4])\b/g, end: (m) => lastDay(+m[1], +m[2] * 3) },
   // A year with a word that makes it a window ("later in 2026", "by the end of 2026", "summer 2026") ends on 31 December.
   // A bare year is not read: it is mostly history ("the 2026 plan").
-  { re: /\b(later in|early|mid-?|late|(?:by )?(?:the )?end of|(?:the )?(?:spring|summer|fall|autumn|winter)(?: of)?)\s*(20\d\d)\b/gi, end: (m) => ymd(+m[2], 12, 31) },
+  { re: /\b(later in|early|mid-?|late|(?:the )?end of|(?:the )?(?:spring|summer|fall|autumn|winter)(?: of)?)\s*(20\d\d)\b/gi, end: (m) => ymd(+m[2], 12, 31) },
   // A month and year alone ends on the month's last day.
   { re: new RegExp('\\b' + MON + ' (20\\d\\d)\\b', 'gi'), end: (m) => lastDay(+m[2], mon(m[1])) },
 ];
 // A date counts when one of these words sits just before it (or just after, as in "the 31 December 2026 deadline"),
 // and none of OVER does. Words like "effective", "approved" or "released" are history, so they are not here.
 export const FORWARD = /\b(due(?! to\b)|deadline|no later than|not later than|expected|next|upcoming|opens?|closes?|(?:apply|submit|file|renew|review|decide[sd]?) by|starts?|begins?|launch(?:es)?|scheduled|will|coming|forthcoming|takes effect|check(?:ed)? again|goes live|arrives?)\b/i;
-export const OVER = /\b(ended|closed|was due|were due|passed|expired|has closed|have closed|ago|last (?:checked|updated|update|report|reviewed|read|revised|modified|edited|year|month|week)|took effect|was scheduled|were scheduled|was expected|already|over now|no longer|renewal pending|published|released|approved|adopted|signed|checked|read on|as of|fetched|queried|opened|began|started|broke ground|moved? in|moving in|ribbon|grand opening|completed|topped out|Status: Open|was|were|had|held|lapsed|restored|tested|updated|re-read|posted|marked|dated|created|not(?! later than)|superseded|replaced|missed|met|cancell?ed|withdrawn)\b/i;
+export const OVER = /\b(ended|closed|was due|were due|passed|expired|has closed|have closed|ago|last (?:checked|updated|update|report|reviewed|read|revised|modified|edited|year|month|week)|took effect|was scheduled|were scheduled|was expected|already|over now|no longer|renewal pending|published|released|approved|adopted|signed|checked|read on|as of|fetched|queried|opened|began|started|broke ground|moved? in|moving in|(?:ribbon|grand opening)(?!\s+(?:is\s+)?(?:scheduled|planned|set|expected|coming))|since|completed|topped out|Status: Open|was|were|had|held|lapsed|restored|tested|updated|re-read|posted|marked|dated|created|not(?! later than)|superseded|replaced|missed|met|cancell?ed|withdrawn)\b/i;
 // Words that move a date: the date before them is over ("the 31 December 2026 deadline has been extended"), the date
 // after them is the new one and is still read ("extended to 31 December 2026").
 const SHIFTED = /\b(extended|postponed|delayed|moved|pushed back|rescheduled)\b/i;
