@@ -2879,6 +2879,11 @@
             Which year's HUD lists apply: a year's QCT and DDA lists apply to 9% credits allocated from January 1 of that year. A 4% bond deal uses them only if, on or after that date, its bonds are issued and its buildings placed in service. An area that leaves a list keeps its old status for a deal whose complete application was filed while the old list applied, if the credits are allocated within 730 days of filing. For a bond deal, both the bond issue and the building's placement in service must come after the complete application is filed, and one of them within 730 days of filing. A phased project keeps the status its first phase had only if that first application described the phases, the credits needed exceed one year's limit for one applicant, and every phase applied in back-to-back years.
             <a href="https://www.federalregister.gov/documents/2026/10/06/2026-20390/statutorily-mandated-designation-of-difficult-development-areas-and-qualified-census-tracts-for-2027" target="_blank" rel="noopener">HUD notice, Federal Register, October 6, 2026</a>
           </p>
+          <p id="dc-dda-2027-changes" style="font-size:var(--tiny);color:var(--muted);margin:0.35rem 0 0;line-height:1.45;">
+            The 2027 lists, used by this site's maps, changed these Colorado DDAs from 2026: added Archuleta and Chaffee counties and ZIP 80433; dropped San Miguel County and ZIPs 80129, 80249, 80465 and 80913.
+            <a href="https://www.huduser.gov/portal/Datasets/qct/DDA2027NM.PDF" target="_blank" rel="noopener">HUD 2027 county list</a> ·
+            <a href="https://www.huduser.gov/portal/Datasets/qct/DDA2027M.PDF" target="_blank" rel="noopener">HUD 2027 ZIP list</a>
+          </p>
           <p id="dc-qct-dda-note" role="status" style="display:none;font-size:var(--tiny);color:var(--accent);margin:0.3rem 0 0;font-weight:600;"></p>
         </div>
         <label data-dc-mode="rental" style="display:block;margin-bottom:var(--sp2);">
