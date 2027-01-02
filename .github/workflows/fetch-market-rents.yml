@@ -52,7 +52,9 @@ jobs:
       name: ${{ github.ref == 'refs/heads/main' && 'data-bots' || '' }}
       deployment: false
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # The commit step rebuilds the whole derived chain (7 to 10 minutes) and tries again
+    # when main moves, up to 3 times. At 20 minutes the 20 Dec 2026 run was cut off mid-retry.
+    timeout-minutes: 45
 
     steps:
       - name: Checkout repo
