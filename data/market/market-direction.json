@@ -96,7 +96,7 @@
     "file": "data/market/bps_monthly_ytd.json",
     "source": "U.S. Census Bureau, Building Permits Survey, monthly year-to-date files",
     "url": "https://www2.census.gov/econ/bps/County/",
-    "through": "2026-10",
+    "through": "2026-11",
     "note": "context only: no call reads it. Homes permitted this year to date against the same months last year; change_pct is read only when each period has at least 50 homes"
    }
   },
@@ -241,18 +241,18 @@
    },
    "permits_ytd": {
     "ytd": {
-     "total": 1813,
-     "single_family": 1579,
-     "multifamily": 234,
-     "reported": 1683
+     "total": 1900,
+     "single_family": 1658,
+     "multifamily": 242,
+     "reported": 1767
     },
     "prior_ytd": {
-     "total": 2317,
-     "single_family": 1656,
-     "multifamily": 661,
-     "reported": 2197
+     "total": 2481,
+     "single_family": 1807,
+     "multifamily": 674,
+     "reported": 2346
     },
-    "change_pct": -21.8
+    "change_pct": -23.4
    },
    "affordable_activity": {
     "since": 2023,
@@ -358,16 +358,16 @@
    },
    "permits_ytd": {
     "ytd": {
-     "total": 90,
-     "single_family": 38,
-     "multifamily": 52,
+     "total": 94,
+     "single_family": 40,
+     "multifamily": 54,
      "reported": 52
     },
     "prior_ytd": {
-     "total": 47,
-     "single_family": 35,
+     "total": 49,
+     "single_family": 37,
      "multifamily": 12,
-     "reported": 22
+     "reported": 23
     },
     "change_pct": null,
     "unavailable_reason": "fewer than 50 homes permitted in one of the two periods, too few to read a change"
@@ -448,18 +448,18 @@
    },
    "permits_ytd": {
     "ytd": {
-     "total": 2487,
-     "single_family": 1370,
-     "multifamily": 1117,
-     "reported": 2403
+     "total": 2592,
+     "single_family": 1459,
+     "multifamily": 1133,
+     "reported": 2499
     },
     "prior_ytd": {
-     "total": 3385,
-     "single_family": 1538,
+     "total": 3445,
+     "single_family": 1598,
      "multifamily": 1847,
-     "reported": 3290
+     "reported": 3350
     },
-    "change_pct": -26.5
+    "change_pct": -24.8
    },
    "affordable_activity": {
     "since": 2023,
@@ -553,18 +553,18 @@
    },
    "permits_ytd": {
     "ytd": {
-     "total": 108,
-     "single_family": 96,
+     "total": 114,
+     "single_family": 102,
      "multifamily": 12,
      "reported": 18
     },
     "prior_ytd": {
-     "total": 92,
-     "single_family": 92,
+     "total": 100,
+     "single_family": 100,
      "multifamily": 0,
      "reported": 6
     },
-    "change_pct": 17.4
+    "change_pct": 14.0
    },
    "affordable_activity": {
     "since": 2023,
@@ -833,18 +833,18 @@
    },
    "permits_ytd": {
     "ytd": {
-     "total": 1451,
-     "single_family": 390,
-     "multifamily": 1061,
-     "reported": 1444
+     "total": 1536,
+     "single_family": 403,
+     "multifamily": 1133,
+     "reported": 1529
     },
     "prior_ytd": {
-     "total": 1401,
-     "single_family": 368,
-     "multifamily": 1033,
-     "reported": 1145
+     "total": 1818,
+     "single_family": 401,
+     "multifamily": 1417,
+     "reported": 1652
     },
-    "change_pct": 3.6
+    "change_pct": -15.5
    },
    "affordable_activity": {
     "since": 2023,
@@ -937,18 +937,18 @@
    },
    "permits_ytd": {
     "ytd": {
-     "total": 131,
-     "single_family": 72,
+     "total": 132,
+     "single_family": 73,
      "multifamily": 59,
-     "reported": 131
+     "reported": 132
     },
     "prior_ytd": {
-     "total": 955,
-     "single_family": 61,
+     "total": 957,
+     "single_family": 63,
      "multifamily": 894,
-     "reported": 955
+     "reported": 957
     },
-    "change_pct": -86.3
+    "change_pct": -86.2
    },
    "affordable_activity": {
     "since": 2023,
@@ -1036,18 +1036,18 @@
    },
    "permits_ytd": {
     "ytd": {
-     "total": 163,
-     "single_family": 156,
+     "total": 168,
+     "single_family": 161,
      "multifamily": 7,
-     "reported": 163
+     "reported": 168
     },
     "prior_ytd": {
-     "total": 156,
-     "single_family": 148,
+     "total": 170,
+     "single_family": 162,
      "multifamily": 8,
-     "reported": 156
+     "reported": 170
     },
-    "change_pct": 4.5
+    "change_pct": -1.2
    },
    "affordable_activity": {
     "since": 2023,
@@ -1151,8 +1151,8 @@
      "reported": 0
     },
     "prior_ytd": {
-     "total": 5,
-     "single_family": 5,
+     "total": 6,
+     "single_family": 6,
      "multifamily": 0,
      "reported": 0
     },
@@ -1235,10 +1235,10 @@
      "reported": 11
     },
     "prior_ytd": {
-     "total": 17,
-     "single_family": 15,
+     "total": 21,
+     "single_family": 19,
      "multifamily": 2,
-     "reported": 3
+     "reported": 14
     },
     "change_pct": null,
     "unavailable_reason": "fewer than 50 homes permitted in one of the two periods, too few to read a change"
@@ -1321,10 +1321,10 @@
    },
    "permits_ytd": {
     "ytd": {
-     "total": 20,
-     "single_family": 20,
+     "total": 22,
+     "single_family": 22,
      "multifamily": 0,
-     "reported": 18
+     "reported": 20
     },
     "prior_ytd": {
      "total": 18,
@@ -1408,18 +1408,18 @@
    },
    "permits_ytd": {
     "ytd": {
-     "total": 86,
-     "single_family": 86,
+     "total": 92,
+     "single_family": 92,
      "multifamily": 0,
      "reported": 3
     },
     "prior_ytd": {
-     "total": 74,
-     "single_family": 74,
+     "total": 82,
+     "single_family": 82,
      "multifamily": 0,
      "reported": 0
     },
-    "change_pct": 16.2
+    "change_pct": 12.2
    },
    "affordable_activity": {
     "since": 2023,
@@ -1585,18 +1585,18 @@
    },
    "permits_ytd": {
     "ytd": {
-     "total": 71,
-     "single_family": 71,
+     "total": 74,
+     "single_family": 74,
      "multifamily": 0,
-     "reported": 71
+     "reported": 74
     },
     "prior_ytd": {
-     "total": 73,
-     "single_family": 73,
+     "total": 74,
+     "single_family": 74,
      "multifamily": 0,
-     "reported": 73
+     "reported": 74
     },
-    "change_pct": -2.7
+    "change_pct": 0.0
    },
    "affordable_activity": {
     "since": 2023,
@@ -1669,16 +1669,16 @@
    },
    "permits_ytd": {
     "ytd": {
-     "total": 46,
-     "single_family": 46,
+     "total": 47,
+     "single_family": 47,
      "multifamily": 0,
-     "reported": 17
+     "reported": 18
     },
     "prior_ytd": {
-     "total": 59,
-     "single_family": 57,
+     "total": 65,
+     "single_family": 63,
      "multifamily": 2,
-     "reported": 24
+     "reported": 28
     },
     "change_pct": null,
     "unavailable_reason": "fewer than 50 homes permitted in one of the two periods, too few to read a change"
@@ -1766,18 +1766,18 @@
    },
    "permits_ytd": {
     "ytd": {
-     "total": 4420,
-     "single_family": 681,
+     "total": 4457,
+     "single_family": 718,
      "multifamily": 3739,
-     "reported": 4420
+     "reported": 4457
     },
     "prior_ytd": {
-     "total": 3421,
-     "single_family": 916,
-     "multifamily": 2505,
-     "reported": 3421
+     "total": 4103,
+     "single_family": 967,
+     "multifamily": 3136,
+     "reported": 4103
     },
-    "change_pct": 29.2
+    "change_pct": 8.6
    },
    "affordable_activity": {
     "since": 2023,
@@ -1889,8 +1889,8 @@
      "reported": 0
     },
     "prior_ytd": {
-     "total": 8,
-     "single_family": 8,
+     "total": 9,
+     "single_family": 9,
      "multifamily": 0,
      "reported": 0
     },
@@ -1974,18 +1974,18 @@
    },
    "permits_ytd": {
     "ytd": {
-     "total": 1831,
-     "single_family": 1332,
-     "multifamily": 499,
-     "reported": 1831
+     "total": 2109,
+     "single_family": 1399,
+     "multifamily": 710,
+     "reported": 2109
     },
     "prior_ytd": {
-     "total": 2187,
-     "single_family": 1290,
-     "multifamily": 897,
-     "reported": 2187
+     "total": 2269,
+     "single_family": 1368,
+     "multifamily": 901,
+     "reported": 2269
     },
-    "change_pct": -16.3
+    "change_pct": -7.1
    },
    "affordable_activity": {
     "since": 2023,
@@ -2068,18 +2068,18 @@
    },
    "permits_ytd": {
     "ytd": {
-     "total": 546,
-     "single_family": 121,
-     "multifamily": 425,
-     "reported": 497
+     "total": 555,
+     "single_family": 127,
+     "multifamily": 428,
+     "reported": 500
     },
     "prior_ytd": {
-     "total": 201,
-     "single_family": 141,
+     "total": 216,
+     "single_family": 156,
      "multifamily": 60,
-     "reported": 165
+     "reported": 178
     },
-    "change_pct": 171.6
+    "change_pct": 156.9
    },
    "affordable_activity": {
     "since": 2023,
@@ -2168,18 +2168,18 @@
    },
    "permits_ytd": {
     "ytd": {
-     "total": 281,
-     "single_family": 281,
+     "total": 297,
+     "single_family": 297,
      "multifamily": 0,
-     "reported": 280
+     "reported": 296
     },
     "prior_ytd": {
-     "total": 281,
-     "single_family": 257,
-     "multifamily": 24,
-     "reported": 280
+     "total": 321,
+     "single_family": 273,
+     "multifamily": 48,
+     "reported": 320
     },
-    "change_pct": 0.0
+    "change_pct": -7.5
    },
    "affordable_activity": {
     "since": 2023,
@@ -2251,18 +2251,18 @@
    },
    "permits_ytd": {
     "ytd": {
-     "total": 3338,
-     "single_family": 2222,
+     "total": 3470,
+     "single_family": 2354,
      "multifamily": 1116,
-     "reported": 3338
+     "reported": 3470
     },
     "prior_ytd": {
-     "total": 3447,
-     "single_family": 2371,
-     "multifamily": 1076,
-     "reported": 3447
+     "total": 4819,
+     "single_family": 2537,
+     "multifamily": 2282,
+     "reported": 4819
     },
-    "change_pct": -3.2
+    "change_pct": -28.0
    },
    "affordable_activity": {
     "since": 2023,
@@ -2357,18 +2357,18 @@
    },
    "permits_ytd": {
     "ytd": {
-     "total": 104,
-     "single_family": 94,
+     "total": 107,
+     "single_family": 97,
      "multifamily": 10,
-     "reported": 99
+     "reported": 102
     },
     "prior_ytd": {
-     "total": 97,
-     "single_family": 95,
+     "total": 103,
+     "single_family": 101,
      "multifamily": 2,
-     "reported": 93
+     "reported": 98
     },
-    "change_pct": 7.2
+    "change_pct": 3.9
    },
    "affordable_activity": {
     "since": 2023,
@@ -2446,18 +2446,18 @@
    },
    "permits_ytd": {
     "ytd": {
-     "total": 141,
-     "single_family": 92,
-     "multifamily": 49,
-     "reported": 92
+     "total": 161,
+     "single_family": 105,
+     "multifamily": 56,
+     "reported": 105
     },
     "prior_ytd": {
-     "total": 166,
-     "single_family": 157,
-     "multifamily": 9,
-     "reported": 157
+     "total": 193,
+     "single_family": 168,
+     "multifamily": 25,
+     "reported": 183
     },
-    "change_pct": -15.1
+    "change_pct": -16.6
    },
    "affordable_activity": {
     "since": 2023,
@@ -2553,16 +2553,16 @@
    },
    "permits_ytd": {
     "ytd": {
-     "total": 17,
-     "single_family": 17,
+     "total": 18,
+     "single_family": 18,
      "multifamily": 0,
      "reported": 0
     },
     "prior_ytd": {
-     "total": 23,
-     "single_family": 23,
+     "total": 27,
+     "single_family": 27,
      "multifamily": 0,
-     "reported": 16
+     "reported": 22
     },
     "change_pct": null,
     "unavailable_reason": "fewer than 50 homes permitted in one of the two periods, too few to read a change"
@@ -2637,18 +2637,18 @@
    },
    "permits_ytd": {
     "ytd": {
-     "total": 155,
-     "single_family": 131,
+     "total": 160,
+     "single_family": 136,
      "multifamily": 24,
-     "reported": 155
+     "reported": 160
     },
     "prior_ytd": {
-     "total": 284,
-     "single_family": 200,
+     "total": 296,
+     "single_family": 212,
      "multifamily": 84,
-     "reported": 185
+     "reported": 191
     },
-    "change_pct": -45.4
+    "change_pct": -45.9
    },
    "affordable_activity": {
     "since": 2023,
@@ -2737,10 +2737,10 @@
    },
    "permits_ytd": {
     "ytd": {
-     "total": 70,
+     "total": 73,
      "single_family": 70,
-     "multifamily": 0,
-     "reported": 69
+     "multifamily": 3,
+     "reported": 72
     },
     "prior_ytd": {
      "total": 135,
@@ -2748,7 +2748,7 @@
      "multifamily": 2,
      "reported": 134
     },
-    "change_pct": -48.1
+    "change_pct": -45.9
    },
    "affordable_activity": {
     "since": 2023,
@@ -2925,14 +2925,14 @@
    },
    "permits_ytd": {
     "ytd": {
-     "total": 45,
-     "single_family": 40,
+     "total": 47,
+     "single_family": 42,
      "multifamily": 5,
      "reported": 0
     },
     "prior_ytd": {
-     "total": 56,
-     "single_family": 41,
+     "total": 58,
+     "single_family": 43,
      "multifamily": 15,
      "reported": 0
     },
@@ -3029,8 +3029,8 @@
      "reported": 0
     },
     "prior_ytd": {
-     "total": 3,
-     "single_family": 3,
+     "total": 4,
+     "single_family": 4,
      "multifamily": 0,
      "reported": 0
     },
@@ -3107,18 +3107,18 @@
    },
    "permits_ytd": {
     "ytd": {
-     "total": 902,
-     "single_family": 756,
-     "multifamily": 146,
-     "reported": 757
+     "total": 941,
+     "single_family": 783,
+     "multifamily": 158,
+     "reported": 793
     },
     "prior_ytd": {
-     "total": 966,
-     "single_family": 699,
-     "multifamily": 267,
-     "reported": 840
+     "total": 1010,
+     "single_family": 733,
+     "multifamily": 277,
+     "reported": 869
     },
-    "change_pct": -6.6
+    "change_pct": -6.8
    },
    "affordable_activity": {
     "since": 2023,
@@ -3306,8 +3306,8 @@
      "reported": 0
     },
     "prior_ytd": {
-     "total": 4,
-     "single_family": 4,
+     "total": 5,
+     "single_family": 5,
      "multifamily": 0,
      "reported": 0
     },
@@ -3385,14 +3385,14 @@
    },
    "permits_ytd": {
     "ytd": {
-     "total": 36,
-     "single_family": 36,
+     "total": 38,
+     "single_family": 38,
      "multifamily": 0,
      "reported": 0
     },
     "prior_ytd": {
-     "total": 40,
-     "single_family": 40,
+     "total": 43,
+     "single_family": 43,
      "multifamily": 0,
      "reported": 0
     },
@@ -3480,16 +3480,16 @@
    },
    "permits_ytd": {
     "ytd": {
-     "total": 181,
-     "single_family": 168,
+     "total": 191,
+     "single_family": 178,
      "multifamily": 13,
-     "reported": 173
+     "reported": 182
     },
     "prior_ytd": {
-     "total": 331,
-     "single_family": 147,
+     "total": 349,
+     "single_family": 165,
      "multifamily": 184,
-     "reported": 313
+     "reported": 330
     },
     "change_pct": -45.3
    },
@@ -3574,18 +3574,18 @@
    },
    "permits_ytd": {
     "ytd": {
-     "total": 1760,
-     "single_family": 867,
-     "multifamily": 893,
-     "reported": 1703
+     "total": 1858,
+     "single_family": 916,
+     "multifamily": 942,
+     "reported": 1801
     },
     "prior_ytd": {
-     "total": 1894,
-     "single_family": 851,
+     "total": 1947,
+     "single_family": 904,
      "multifamily": 1043,
-     "reported": 1867
+     "reported": 1920
     },
-    "change_pct": -7.1
+    "change_pct": -4.6
    },
    "affordable_activity": {
     "since": 2023,
@@ -3684,8 +3684,8 @@
    },
    "permits_ytd": {
     "ytd": {
-     "total": 25,
-     "single_family": 25,
+     "total": 27,
+     "single_family": 27,
      "multifamily": 0,
      "reported": 0
     },
@@ -3960,18 +3960,18 @@
    },
    "permits_ytd": {
     "ytd": {
-     "total": 774,
-     "single_family": 519,
-     "multifamily": 255,
-     "reported": 774
+     "total": 812,
+     "single_family": 554,
+     "multifamily": 258,
+     "reported": 812
     },
     "prior_ytd": {
-     "total": 629,
-     "single_family": 557,
+     "total": 675,
+     "single_family": 603,
      "multifamily": 72,
-     "reported": 609
+     "reported": 655
     },
-    "change_pct": 23.1
+    "change_pct": 20.3
    },
    "affordable_activity": {
     "since": 2023,
@@ -4066,8 +4066,8 @@
    },
    "permits_ytd": {
     "ytd": {
-     "total": 3,
-     "single_family": 3,
+     "total": 4,
+     "single_family": 4,
      "multifamily": 0,
      "reported": 0
     },
@@ -4248,14 +4248,14 @@
    },
    "permits_ytd": {
     "ytd": {
-     "total": 21,
-     "single_family": 21,
+     "total": 22,
+     "single_family": 22,
      "multifamily": 0,
      "reported": 0
     },
     "prior_ytd": {
-     "total": 14,
-     "single_family": 14,
+     "total": 15,
+     "single_family": 15,
      "multifamily": 0,
      "reported": 0
     },
@@ -4344,18 +4344,18 @@
    },
    "permits_ytd": {
     "ytd": {
-     "total": 373,
-     "single_family": 182,
-     "multifamily": 191,
-     "reported": 372
+     "total": 387,
+     "single_family": 194,
+     "multifamily": 193,
+     "reported": 386
     },
     "prior_ytd": {
-     "total": 245,
-     "single_family": 173,
+     "total": 262,
+     "single_family": 190,
      "multifamily": 72,
-     "reported": 244
+     "reported": 261
     },
-    "change_pct": 52.2
+    "change_pct": 47.7
    },
    "affordable_activity": {
     "since": 2023,
@@ -4439,16 +4439,16 @@
    },
    "permits_ytd": {
     "ytd": {
-     "total": 21,
-     "single_family": 21,
+     "total": 23,
+     "single_family": 23,
      "multifamily": 0,
-     "reported": 17
+     "reported": 19
     },
     "prior_ytd": {
-     "total": 49,
-     "single_family": 47,
+     "total": 55,
+     "single_family": 53,
      "multifamily": 2,
-     "reported": 46
+     "reported": 52
     },
     "change_pct": null,
     "unavailable_reason": "fewer than 50 homes permitted in one of the two periods, too few to read a change"
@@ -4536,15 +4536,15 @@
    },
    "permits_ytd": {
     "ytd": {
-     "total": 17,
-     "single_family": 7,
+     "total": 18,
+     "single_family": 8,
      "multifamily": 10,
      "reported": 0
     },
     "prior_ytd": {
-     "total": 47,
+     "total": 52,
      "single_family": 10,
-     "multifamily": 37,
+     "multifamily": 42,
      "reported": 0
     },
     "change_pct": null,
@@ -4627,18 +4627,18 @@
    },
    "permits_ytd": {
     "ytd": {
-     "total": 51,
-     "single_family": 51,
+     "total": 54,
+     "single_family": 54,
      "multifamily": 0,
-     "reported": 34
+     "reported": 37
     },
     "prior_ytd": {
-     "total": 58,
-     "single_family": 58,
+     "total": 63,
+     "single_family": 63,
      "multifamily": 0,
-     "reported": 41
+     "reported": 44
     },
-    "change_pct": -12.1
+    "change_pct": -14.3
    },
    "affordable_activity": {
     "since": 2023,
@@ -4717,18 +4717,18 @@
    },
    "permits_ytd": {
     "ytd": {
-     "total": 154,
-     "single_family": 154,
+     "total": 158,
+     "single_family": 158,
      "multifamily": 0,
-     "reported": 154
+     "reported": 158
     },
     "prior_ytd": {
-     "total": 128,
-     "single_family": 128,
+     "total": 143,
+     "single_family": 143,
      "multifamily": 0,
-     "reported": 127
+     "reported": 142
     },
-    "change_pct": 20.3
+    "change_pct": 10.5
    },
    "affordable_activity": {
     "since": 2023,
@@ -4808,8 +4808,8 @@
      "reported": 0
     },
     "prior_ytd": {
-     "total": 1,
-     "single_family": 1,
+     "total": 2,
+     "single_family": 2,
      "multifamily": 0,
      "reported": 0
     },
@@ -4893,16 +4893,16 @@
    },
    "permits_ytd": {
     "ytd": {
-     "total": 41,
-     "single_family": 30,
+     "total": 44,
+     "single_family": 33,
      "multifamily": 11,
-     "reported": 39
+     "reported": 44
     },
     "prior_ytd": {
-     "total": 32,
-     "single_family": 32,
+     "total": 34,
+     "single_family": 34,
      "multifamily": 0,
-     "reported": 32
+     "reported": 34
     },
     "change_pct": null,
     "unavailable_reason": "fewer than 50 homes permitted in one of the two periods, too few to read a change"
@@ -4998,8 +4998,8 @@
      "reported": 4
     },
     "prior_ytd": {
-     "total": 9,
-     "single_family": 9,
+     "total": 10,
+     "single_family": 10,
      "multifamily": 0,
      "reported": 3
     },
@@ -5083,18 +5083,18 @@
    },
    "permits_ytd": {
     "ytd": {
-     "total": 52,
-     "single_family": 52,
+     "total": 55,
+     "single_family": 55,
      "multifamily": 0,
-     "reported": 52
+     "reported": 55
     },
     "prior_ytd": {
-     "total": 200,
-     "single_family": 200,
+     "total": 216,
+     "single_family": 216,
      "multifamily": 0,
-     "reported": 200
+     "reported": 216
     },
-    "change_pct": -74.0
+    "change_pct": -74.5
    },
    "affordable_activity": {
     "since": 2023,
@@ -5183,10 +5183,10 @@
    },
    "permits_ytd": {
     "ytd": {
-     "total": 15,
-     "single_family": 15,
+     "total": 16,
+     "single_family": 16,
      "multifamily": 0,
-     "reported": 12
+     "reported": 13
     },
     "prior_ytd": {
      "total": 9,
@@ -5274,16 +5274,16 @@
    },
    "permits_ytd": {
     "ytd": {
-     "total": 29,
-     "single_family": 25,
+     "total": 32,
+     "single_family": 28,
      "multifamily": 4,
-     "reported": 29
+     "reported": 32
     },
     "prior_ytd": {
-     "total": 35,
-     "single_family": 27,
+     "total": 37,
+     "single_family": 29,
      "multifamily": 8,
-     "reported": 35
+     "reported": 37
     },
     "change_pct": null,
     "unavailable_reason": "fewer than 50 homes permitted in one of the two periods, too few to read a change"
@@ -5369,18 +5369,18 @@
    },
    "permits_ytd": {
     "ytd": {
-     "total": 334,
-     "single_family": 147,
-     "multifamily": 187,
-     "reported": 334
+     "total": 351,
+     "single_family": 158,
+     "multifamily": 193,
+     "reported": 351
     },
     "prior_ytd": {
-     "total": 209,
-     "single_family": 187,
+     "total": 212,
+     "single_family": 190,
      "multifamily": 22,
-     "reported": 209
+     "reported": 212
     },
-    "change_pct": 59.8
+    "change_pct": 65.6
    },
    "affordable_activity": {
     "since": 2023,
@@ -5465,18 +5465,18 @@
    },
    "permits_ytd": {
     "ytd": {
-     "total": 59,
-     "single_family": 54,
+     "total": 64,
+     "single_family": 59,
      "multifamily": 5,
-     "reported": 54
-    },
-    "prior_ytd": {
-     "total": 80,
-     "single_family": 60,
-     "multifamily": 20,
      "reported": 59
     },
-    "change_pct": -26.2
+    "prior_ytd": {
+     "total": 89,
+     "single_family": 64,
+     "multifamily": 25,
+     "reported": 63
+    },
+    "change_pct": -28.1
    },
    "affordable_activity": {
     "since": 2023,
@@ -5567,9 +5567,9 @@
      "reported": 0
     },
     "prior_ytd": {
-     "total": 15,
-     "single_family": 9,
-     "multifamily": 6,
+     "total": 18,
+     "single_family": 10,
+     "multifamily": 8,
      "reported": 0
     },
     "change_pct": null,
@@ -5653,14 +5653,14 @@
    },
    "permits_ytd": {
     "ytd": {
-     "total": 38,
-     "single_family": 38,
+     "total": 42,
+     "single_family": 42,
      "multifamily": 0,
-     "reported": 24
+     "reported": 27
     },
     "prior_ytd": {
-     "total": 48,
-     "single_family": 48,
+     "total": 49,
+     "single_family": 49,
      "multifamily": 0,
      "reported": 32
     },
@@ -5829,18 +5829,18 @@
    },
    "permits_ytd": {
     "ytd": {
-     "total": 287,
-     "single_family": 118,
-     "multifamily": 169,
-     "reported": 199
+     "total": 297,
+     "single_family": 123,
+     "multifamily": 174,
+     "reported": 202
     },
     "prior_ytd": {
-     "total": 220,
-     "single_family": 119,
-     "multifamily": 101,
-     "reported": 130
+     "total": 234,
+     "single_family": 128,
+     "multifamily": 106,
+     "reported": 136
     },
-    "change_pct": 30.5
+    "change_pct": 26.9
    },
    "affordable_activity": {
     "since": 2023,
@@ -5935,18 +5935,18 @@
    },
    "permits_ytd": {
     "ytd": {
-     "total": 79,
-     "single_family": 79,
+     "total": 85,
+     "single_family": 85,
      "multifamily": 0,
-     "reported": 1
+     "reported": 2
     },
     "prior_ytd": {
-     "total": 91,
-     "single_family": 91,
+     "total": 98,
+     "single_family": 98,
      "multifamily": 0,
-     "reported": 11
+     "reported": 13
     },
-    "change_pct": -13.2
+    "change_pct": -13.3
    },
    "affordable_activity": {
     "since": 2023,
@@ -6031,9 +6031,9 @@
    },
    "permits_ytd": {
     "ytd": {
-     "total": 3,
+     "total": 5,
      "single_family": 1,
-     "multifamily": 2,
+     "multifamily": 4,
      "reported": 0
     },
     "prior_ytd": {
@@ -6115,18 +6115,18 @@
    },
    "permits_ytd": {
     "ytd": {
-     "total": 2759,
-     "single_family": 1930,
-     "multifamily": 829,
-     "reported": 2390
+     "total": 2735,
+     "single_family": 1984,
+     "multifamily": 751,
+     "reported": 2658
     },
     "prior_ytd": {
-     "total": 2478,
-     "single_family": 1747,
-     "multifamily": 731,
-     "reported": 2132
+     "total": 2625,
+     "single_family": 1888,
+     "multifamily": 737,
+     "reported": 2242
     },
-    "change_pct": 11.3
+    "change_pct": 4.2
    },
    "affordable_activity": {
     "since": 2023,
@@ -6234,8 +6234,8 @@
      "reported": 0
     },
     "prior_ytd": {
-     "total": 9,
-     "single_family": 9,
+     "total": 10,
+     "single_family": 10,
      "multifamily": 0,
      "reported": 0
     },
@@ -7148,18 +7148,18 @@
    "county_call": "steady",
    "permits_ytd": {
     "ytd": {
-     "total": 310,
-     "single_family": 237,
-     "multifamily": 73,
-     "reported": 310
+     "total": 317,
+     "single_family": 240,
+     "multifamily": 77,
+     "reported": 317
     },
     "prior_ytd": {
-     "total": 153,
-     "single_family": 153,
+     "total": 162,
+     "single_family": 162,
      "multifamily": 0,
-     "reported": 153
+     "reported": 162
     },
-    "change_pct": 102.6
+    "change_pct": 95.7
    },
    "affordable_activity": {
     "since": 2023,
@@ -7212,20 +7212,10 @@
    },
    "county_call": "steady",
    "permits_ytd": {
-    "ytd": {
-     "total": 8,
-     "single_family": 8,
-     "multifamily": 0,
-     "reported": 8
-    },
-    "prior_ytd": {
-     "total": 8,
-     "single_family": 8,
-     "multifamily": 0,
-     "reported": 8
-    },
+    "ytd": null,
+    "prior_ytd": null,
     "change_pct": null,
-    "unavailable_reason": "fewer than 50 homes permitted in one of the two periods, too few to read a change"
+    "unavailable_reason": "the permit office does not report every month, so this year's figure is a Census estimate, not a count"
    },
    "affordable_activity": {
     "since": 2023,
@@ -7435,16 +7425,16 @@
    "county_call": "softening",
    "permits_ytd": {
     "ytd": {
-     "total": 1260,
-     "single_family": 974,
-     "multifamily": 286,
-     "reported": 1260
+     "total": 1301,
+     "single_family": 1010,
+     "multifamily": 291,
+     "reported": 1301
     },
     "prior_ytd": {
-     "total": 1424,
-     "single_family": 1019,
+     "total": 1470,
+     "single_family": 1065,
      "multifamily": 405,
-     "reported": 1424
+     "reported": 1470
     },
     "change_pct": -11.5
    },
@@ -7507,10 +7497,10 @@
      "reported": 293
     },
     "prior_ytd": {
-     "total": 17,
-     "single_family": 17,
+     "total": 24,
+     "single_family": 24,
      "multifamily": 0,
-     "reported": 17
+     "reported": 24
     },
     "change_pct": null,
     "unavailable_reason": "fewer than 50 homes permitted in one of the two periods, too few to read a change"
@@ -7806,10 +7796,19 @@
    },
    "county_call": "steady",
    "permits_ytd": {
-    "ytd": null,
-    "prior_ytd": null,
-    "change_pct": null,
-    "unavailable_reason": "the permit office does not report every month, so this year's figure is a Census estimate, not a count"
+    "ytd": {
+     "total": 141,
+     "single_family": 141,
+     "multifamily": 0,
+     "reported": 141
+    },
+    "prior_ytd": {
+     "total": 125,
+     "single_family": 121,
+     "multifamily": 4,
+     "reported": 125
+    },
+    "change_pct": 12.8
    },
    "affordable_activity": null
   },
@@ -7908,18 +7907,18 @@
    "county_call": "steady",
    "permits_ytd": {
     "ytd": {
-     "total": 109,
-     "single_family": 109,
+     "total": 115,
+     "single_family": 115,
      "multifamily": 0,
-     "reported": 109
+     "reported": 115
     },
     "prior_ytd": {
-     "total": 124,
-     "single_family": 124,
+     "total": 131,
+     "single_family": 131,
      "multifamily": 0,
-     "reported": 124
+     "reported": 131
     },
-    "change_pct": -12.1
+    "change_pct": -12.2
    },
    "affordable_activity": {
     "since": 2023,
@@ -8558,10 +8557,10 @@
    "county_call": "softening",
    "permits_ytd": {
     "ytd": {
-     "total": 204,
-     "single_family": 154,
+     "total": 208,
+     "single_family": 158,
      "multifamily": 50,
-     "reported": 204
+     "reported": 208
     },
     "prior_ytd": {
      "total": 335,
@@ -8569,7 +8568,7 @@
      "multifamily": 305,
      "reported": 335
     },
-    "change_pct": -39.1
+    "change_pct": -37.9
    },
    "affordable_activity": {
     "since": 2023,
@@ -8770,18 +8769,18 @@
    "county_call": "steady",
    "permits_ytd": {
     "ytd": {
-     "total": 90,
-     "single_family": 50,
+     "total": 93,
+     "single_family": 53,
      "multifamily": 40,
-     "reported": 90
+     "reported": 93
     },
     "prior_ytd": {
-     "total": 54,
-     "single_family": 54,
+     "total": 59,
+     "single_family": 59,
      "multifamily": 0,
-     "reported": 54
+     "reported": 59
     },
-    "change_pct": 66.7
+    "change_pct": 57.6
    },
    "affordable_activity": {
     "since": 2023,
@@ -8923,18 +8922,18 @@
    "county_call": "steady",
    "permits_ytd": {
     "ytd": {
-     "total": 146,
-     "single_family": 146,
+     "total": 153,
+     "single_family": 153,
      "multifamily": 0,
-     "reported": 146
+     "reported": 153
     },
     "prior_ytd": {
-     "total": 379,
-     "single_family": 379,
+     "total": 398,
+     "single_family": 398,
      "multifamily": 0,
-     "reported": 379
+     "reported": 398
     },
-    "change_pct": -61.5
+    "change_pct": -61.6
    },
    "affordable_activity": {
     "since": 2023,
@@ -9083,18 +9082,18 @@
    "county_call": "steady",
    "permits_ytd": {
     "ytd": {
-     "total": 131,
-     "single_family": 72,
+     "total": 132,
+     "single_family": 73,
      "multifamily": 59,
-     "reported": 131
+     "reported": 132
     },
     "prior_ytd": {
-     "total": 955,
-     "single_family": 61,
+     "total": 957,
+     "single_family": 63,
      "multifamily": 894,
-     "reported": 955
+     "reported": 957
     },
-    "change_pct": -86.3
+    "change_pct": -86.2
    },
    "affordable_activity": {
     "since": 2023,
@@ -9463,10 +9462,10 @@
    "county_call": "steady",
    "permits_ytd": {
     "ytd": {
-     "total": 14,
-     "single_family": 14,
+     "total": 15,
+     "single_family": 15,
      "multifamily": 0,
-     "reported": 14
+     "reported": 15
     },
     "prior_ytd": {
      "total": 20,
@@ -9630,16 +9629,16 @@
    "county_call": "emerging",
    "permits_ytd": {
     "ytd": {
-     "total": 16,
-     "single_family": 6,
-     "multifamily": 10,
-     "reported": 16
+     "total": 19,
+     "single_family": 7,
+     "multifamily": 12,
+     "reported": 19
     },
     "prior_ytd": {
-     "total": 14,
-     "single_family": 14,
-     "multifamily": 0,
-     "reported": 14
+     "total": 31,
+     "single_family": 15,
+     "multifamily": 16,
+     "reported": 31
     },
     "change_pct": null,
     "unavailable_reason": "fewer than 50 homes permitted in one of the two periods, too few to read a change"
@@ -9745,12 +9744,12 @@
      "reported": 327
     },
     "prior_ytd": {
-     "total": 85,
-     "single_family": 78,
+     "total": 90,
+     "single_family": 83,
      "multifamily": 7,
-     "reported": 85
+     "reported": 90
     },
-    "change_pct": 284.7
+    "change_pct": 263.3
    },
    "affordable_activity": {
     "since": 2023,
@@ -9847,18 +9846,18 @@
    "county_call": "steady",
    "permits_ytd": {
     "ytd": {
-     "total": 125,
-     "single_family": 125,
+     "total": 129,
+     "single_family": 129,
      "multifamily": 0,
-     "reported": 125
+     "reported": 129
     },
     "prior_ytd": {
-     "total": 235,
-     "single_family": 235,
+     "total": 245,
+     "single_family": 245,
      "multifamily": 0,
-     "reported": 235
+     "reported": 245
     },
-    "change_pct": -46.8
+    "change_pct": -47.3
    },
    "affordable_activity": {
     "since": 2023,
@@ -10396,16 +10395,16 @@
    "county_call": "softening",
    "permits_ytd": {
     "ytd": {
-     "total": 6,
-     "single_family": 6,
-     "multifamily": 0,
-     "reported": 6
-    },
-    "prior_ytd": {
      "total": 7,
      "single_family": 7,
      "multifamily": 0,
      "reported": 7
+    },
+    "prior_ytd": {
+     "total": 8,
+     "single_family": 8,
+     "multifamily": 0,
+     "reported": 8
     },
     "change_pct": null,
     "unavailable_reason": "fewer than 50 homes permitted in one of the two periods, too few to read a change"
@@ -11172,18 +11171,18 @@
    "county_call": "steady",
    "permits_ytd": {
     "ytd": {
-     "total": 545,
-     "single_family": 528,
+     "total": 581,
+     "single_family": 564,
      "multifamily": 17,
-     "reported": 545
+     "reported": 581
     },
     "prior_ytd": {
-     "total": 858,
-     "single_family": 415,
+     "total": 904,
+     "single_family": 461,
      "multifamily": 443,
-     "reported": 858
+     "reported": 904
     },
-    "change_pct": -36.5
+    "change_pct": -35.7
    },
    "affordable_activity": {
     "since": 2023,
@@ -11907,16 +11906,16 @@
    "county_call": "steady",
    "permits_ytd": {
     "ytd": {
-     "total": 40,
-     "single_family": 40,
+     "total": 41,
+     "single_family": 41,
      "multifamily": 0,
-     "reported": 40
+     "reported": 41
     },
     "prior_ytd": {
-     "total": 13,
-     "single_family": 13,
+     "total": 17,
+     "single_family": 17,
      "multifamily": 0,
-     "reported": 13
+     "reported": 17
     },
     "change_pct": null,
     "unavailable_reason": "fewer than 50 homes permitted in one of the two periods, too few to read a change"
@@ -12167,16 +12166,16 @@
    "county_call": "emerging",
    "permits_ytd": {
     "ytd": {
-     "total": 17,
-     "single_family": 17,
+     "total": 18,
+     "single_family": 18,
      "multifamily": 0,
-     "reported": 17
+     "reported": 18
     },
     "prior_ytd": {
-     "total": 24,
-     "single_family": 22,
+     "total": 28,
+     "single_family": 26,
      "multifamily": 2,
-     "reported": 24
+     "reported": 28
     },
     "change_pct": null,
     "unavailable_reason": "fewer than 50 homes permitted in one of the two periods, too few to read a change"
@@ -12239,18 +12238,18 @@
    "county_call": "softening",
    "permits_ytd": {
     "ytd": {
-     "total": 4420,
-     "single_family": 681,
+     "total": 4457,
+     "single_family": 718,
      "multifamily": 3739,
-     "reported": 4420
+     "reported": 4457
     },
     "prior_ytd": {
-     "total": 3421,
-     "single_family": 916,
-     "multifamily": 2505,
-     "reported": 3421
+     "total": 4103,
+     "single_family": 967,
+     "multifamily": 3136,
+     "reported": 4103
     },
-    "change_pct": 29.2
+    "change_pct": 8.6
    },
    "affordable_activity": {
     "since": 2023,
@@ -12747,10 +12746,10 @@
      "reported": 49
     },
     "prior_ytd": {
-     "total": 204,
-     "single_family": 22,
+     "total": 208,
+     "single_family": 26,
      "multifamily": 182,
-     "reported": 204
+     "reported": 208
     },
     "change_pct": null,
     "unavailable_reason": "fewer than 50 homes permitted in one of the two periods, too few to read a change"
@@ -13361,10 +13360,10 @@
      "reported": 0
     },
     "prior_ytd": {
-     "total": 26,
+     "total": 50,
      "single_family": 2,
-     "multifamily": 24,
-     "reported": 26
+     "multifamily": 48,
+     "reported": 50
     },
     "change_pct": null,
     "unavailable_reason": "fewer than 50 homes permitted in one of the two periods, too few to read a change"
@@ -13610,8 +13609,8 @@
      "reported": 18
     },
     "prior_ytd": {
-     "total": 53,
-     "single_family": 23,
+     "total": 52,
+     "single_family": 22,
      "multifamily": 30,
      "reported": 52
     },
@@ -13669,18 +13668,18 @@
    "county_call": "steady",
    "permits_ytd": {
     "ytd": {
-     "total": 268,
-     "single_family": 268,
-     "multifamily": 0,
-     "reported": 268
+     "total": 286,
+     "single_family": 283,
+     "multifamily": 3,
+     "reported": 286
     },
     "prior_ytd": {
-     "total": 156,
-     "single_family": 92,
+     "total": 174,
+     "single_family": 110,
      "multifamily": 64,
-     "reported": 156
+     "reported": 174
     },
-    "change_pct": 71.8
+    "change_pct": 64.4
    },
    "affordable_activity": null
   },
@@ -13729,16 +13728,16 @@
    "county_call": "steady",
    "permits_ytd": {
     "ytd": {
-     "total": 5,
-     "single_family": 5,
+     "total": 6,
+     "single_family": 6,
      "multifamily": 0,
-     "reported": 5
+     "reported": 6
     },
     "prior_ytd": {
-     "total": 5,
-     "single_family": 5,
+     "total": 6,
+     "single_family": 6,
      "multifamily": 0,
-     "reported": 5
+     "reported": 6
     },
     "change_pct": null,
     "unavailable_reason": "fewer than 50 homes permitted in one of the two periods, too few to read a change"
@@ -14040,18 +14039,18 @@
    "county_call": "steady",
    "permits_ytd": {
     "ytd": {
-     "total": 186,
-     "single_family": 144,
+     "total": 192,
+     "single_family": 150,
      "multifamily": 42,
-     "reported": 186
+     "reported": 192
     },
     "prior_ytd": {
-     "total": 106,
-     "single_family": 106,
+     "total": 114,
+     "single_family": 114,
      "multifamily": 0,
-     "reported": 106
+     "reported": 114
     },
-    "change_pct": 75.5
+    "change_pct": 68.4
    },
    "affordable_activity": null
   },
@@ -14403,18 +14402,18 @@
    "county_call": "steady",
    "permits_ytd": {
     "ytd": {
-     "total": 1173,
-     "single_family": 379,
-     "multifamily": 794,
-     "reported": 1173
+     "total": 1232,
+     "single_family": 389,
+     "multifamily": 843,
+     "reported": 1232
     },
     "prior_ytd": {
-     "total": 858,
-     "single_family": 249,
+     "total": 873,
+     "single_family": 264,
      "multifamily": 609,
-     "reported": 858
+     "reported": 873
     },
-    "change_pct": 36.7
+    "change_pct": 41.1
    },
    "affordable_activity": {
     "since": 2023,
@@ -14513,18 +14512,18 @@
    "county_call": "steady",
    "permits_ytd": {
     "ytd": {
-     "total": 174,
-     "single_family": 174,
+     "total": 177,
+     "single_family": 177,
      "multifamily": 0,
-     "reported": 174
+     "reported": 177
     },
     "prior_ytd": {
-     "total": 194,
-     "single_family": 194,
+     "total": 201,
+     "single_family": 201,
      "multifamily": 0,
-     "reported": 194
+     "reported": 201
     },
-    "change_pct": -10.3
+    "change_pct": -11.9
    },
    "affordable_activity": {
     "since": 2023,
@@ -15744,16 +15743,16 @@
    "county_call": "emerging",
    "permits_ytd": {
     "ytd": {
-     "total": 3,
-     "single_family": 1,
+     "total": 5,
+     "single_family": 3,
      "multifamily": 2,
-     "reported": 3
+     "reported": 5
     },
     "prior_ytd": {
-     "total": 22,
-     "single_family": 13,
+     "total": 24,
+     "single_family": 15,
      "multifamily": 9,
-     "reported": 22
+     "reported": 24
     },
     "change_pct": null,
     "unavailable_reason": "fewer than 50 homes permitted in one of the two periods, too few to read a change"
@@ -15808,10 +15807,20 @@
    },
    "county_call": "steady",
    "permits_ytd": {
-    "ytd": null,
-    "prior_ytd": null,
+    "ytd": {
+     "total": 10,
+     "single_family": 10,
+     "multifamily": 0,
+     "reported": 10
+    },
+    "prior_ytd": {
+     "total": 36,
+     "single_family": 36,
+     "multifamily": 0,
+     "reported": 36
+    },
     "change_pct": null,
-    "unavailable_reason": "the permit office does not report every month, so this year's figure is a Census estimate, not a count"
+    "unavailable_reason": "fewer than 50 homes permitted in one of the two periods, too few to read a change"
    },
    "affordable_activity": {
     "since": 2023,
@@ -16203,18 +16212,18 @@
    "county_call": "steady",
    "permits_ytd": {
     "ytd": {
-     "total": 785,
-     "single_family": 205,
+     "total": 796,
+     "single_family": 216,
      "multifamily": 580,
-     "reported": 785
+     "reported": 796
     },
     "prior_ytd": {
-     "total": 646,
-     "single_family": 163,
+     "total": 669,
+     "single_family": 186,
      "multifamily": 483,
-     "reported": 646
+     "reported": 669
     },
-    "change_pct": 21.5
+    "change_pct": 19.0
    },
    "affordable_activity": {
     "since": 2023,
@@ -16315,10 +16324,20 @@
    },
    "county_call": "softening",
    "permits_ytd": {
-    "ytd": null,
-    "prior_ytd": null,
+    "ytd": {
+     "total": 7,
+     "single_family": 7,
+     "multifamily": 0,
+     "reported": 7
+    },
+    "prior_ytd": {
+     "total": 5,
+     "single_family": 5,
+     "multifamily": 0,
+     "reported": 5
+    },
     "change_pct": null,
-    "unavailable_reason": "the permit office does not report every month, so this year's figure is a Census estimate, not a count"
+    "unavailable_reason": "fewer than 50 homes permitted in one of the two periods, too few to read a change"
    },
    "affordable_activity": null
   },
@@ -16514,10 +16533,10 @@
    "county_call": "steady",
    "permits_ytd": {
     "ytd": {
-     "total": 4,
+     "total": 7,
      "single_family": 4,
-     "multifamily": 0,
-     "reported": 4
+     "multifamily": 3,
+     "reported": 7
     },
     "prior_ytd": {
      "total": 8,
@@ -16580,18 +16599,18 @@
    "county_call": "steady",
    "permits_ytd": {
     "ytd": {
-     "total": 176,
-     "single_family": 68,
+     "total": 177,
+     "single_family": 69,
      "multifamily": 108,
-     "reported": 176
+     "reported": 177
     },
     "prior_ytd": {
-     "total": 56,
-     "single_family": 56,
+     "total": 59,
+     "single_family": 59,
      "multifamily": 0,
-     "reported": 56
+     "reported": 59
     },
-    "change_pct": 214.3
+    "change_pct": 200.0
    },
    "affordable_activity": null
   },
@@ -18190,18 +18209,18 @@
    "county_call": "steady",
    "permits_ytd": {
     "ytd": {
-     "total": 379,
-     "single_family": 377,
+     "total": 393,
+     "single_family": 391,
      "multifamily": 2,
-     "reported": 379
+     "reported": 393
     },
     "prior_ytd": {
-     "total": 446,
-     "single_family": 446,
+     "total": 465,
+     "single_family": 465,
      "multifamily": 0,
-     "reported": 446
+     "reported": 465
     },
-    "change_pct": -15.0
+    "change_pct": -15.5
    },
    "affordable_activity": null
   },
@@ -18808,10 +18827,10 @@
      "reported": 6
     },
     "prior_ytd": {
-     "total": 11,
-     "single_family": 11,
+     "total": 13,
+     "single_family": 13,
      "multifamily": 0,
-     "reported": 11
+     "reported": 13
     },
     "change_pct": null,
     "unavailable_reason": "fewer than 50 homes permitted in one of the two periods, too few to read a change"
@@ -19159,16 +19178,16 @@
    "county_call": "steady",
    "permits_ytd": {
     "ytd": {
-     "total": 20,
-     "single_family": 20,
+     "total": 25,
+     "single_family": 25,
      "multifamily": 0,
-     "reported": 20
+     "reported": 25
     },
     "prior_ytd": {
-     "total": 52,
-     "single_family": 52,
+     "total": 53,
+     "single_family": 53,
      "multifamily": 0,
-     "reported": 52
+     "reported": 53
     },
     "change_pct": null,
     "unavailable_reason": "fewer than 50 homes permitted in one of the two periods, too few to read a change"
@@ -19907,18 +19926,18 @@
    "county_call": "softening",
    "permits_ytd": {
     "ytd": {
-     "total": 474,
-     "single_family": 52,
+     "total": 477,
+     "single_family": 55,
      "multifamily": 422,
-     "reported": 474
+     "reported": 477
     },
     "prior_ytd": {
-     "total": 1079,
-     "single_family": 61,
+     "total": 1083,
+     "single_family": 65,
      "multifamily": 1018,
-     "reported": 1079
+     "reported": 1083
     },
-    "change_pct": -56.1
+    "change_pct": -56.0
    },
    "affordable_activity": {
     "since": 2023,
@@ -19972,18 +19991,18 @@
    "county_call": "steady",
    "permits_ytd": {
     "ytd": {
-     "total": 102,
-     "single_family": 102,
+     "total": 109,
+     "single_family": 109,
      "multifamily": 0,
-     "reported": 102
+     "reported": 109
     },
     "prior_ytd": {
-     "total": 66,
-     "single_family": 66,
+     "total": 67,
+     "single_family": 67,
      "multifamily": 0,
-     "reported": 66
+     "reported": 67
     },
-    "change_pct": 54.5
+    "change_pct": 62.7
    },
    "affordable_activity": null
   },
@@ -20173,18 +20192,18 @@
    "county_call": "steady",
    "permits_ytd": {
     "ytd": {
-     "total": 177,
-     "single_family": 139,
+     "total": 184,
+     "single_family": 146,
      "multifamily": 38,
-     "reported": 177
+     "reported": 184
     },
     "prior_ytd": {
-     "total": 207,
-     "single_family": 177,
+     "total": 218,
+     "single_family": 188,
      "multifamily": 30,
-     "reported": 207
+     "reported": 218
     },
-    "change_pct": -14.5
+    "change_pct": -15.6
    },
    "affordable_activity": {
     "since": 2023,
@@ -20292,16 +20311,16 @@
    "county_call": "softening",
    "permits_ytd": {
     "ytd": {
-     "total": 20,
-     "single_family": 20,
+     "total": 22,
+     "single_family": 22,
      "multifamily": 0,
-     "reported": 20
+     "reported": 22
     },
     "prior_ytd": {
-     "total": 33,
-     "single_family": 33,
+     "total": 38,
+     "single_family": 38,
      "multifamily": 0,
-     "reported": 33
+     "reported": 38
     },
     "change_pct": null,
     "unavailable_reason": "fewer than 50 homes permitted in one of the two periods, too few to read a change"
@@ -21087,18 +21106,18 @@
    "county_call": "steady",
    "permits_ytd": {
     "ytd": {
-     "total": 58,
-     "single_family": 58,
+     "total": 63,
+     "single_family": 63,
      "multifamily": 0,
-     "reported": 58
+     "reported": 63
     },
     "prior_ytd": {
-     "total": 70,
-     "single_family": 70,
+     "total": 77,
+     "single_family": 77,
      "multifamily": 0,
-     "reported": 70
+     "reported": 77
     },
-    "change_pct": -17.1
+    "change_pct": -18.2
    },
    "affordable_activity": null
   },
@@ -21643,18 +21662,18 @@
    "county_call": "emerging",
    "permits_ytd": {
     "ytd": {
-     "total": 273,
-     "single_family": 82,
-     "multifamily": 191,
-     "reported": 273
+     "total": 278,
+     "single_family": 85,
+     "multifamily": 193,
+     "reported": 278
     },
     "prior_ytd": {
-     "total": 148,
-     "single_family": 76,
+     "total": 159,
+     "single_family": 87,
      "multifamily": 72,
-     "reported": 148
+     "reported": 159
     },
-    "change_pct": 84.5
+    "change_pct": 74.8
    },
    "affordable_activity": {
     "since": 2023,
@@ -21956,10 +21975,10 @@
    "county_call": "steady",
    "permits_ytd": {
     "ytd": {
-     "total": 9,
-     "single_family": 9,
+     "total": 11,
+     "single_family": 11,
      "multifamily": 0,
-     "reported": 9
+     "reported": 11
     },
     "prior_ytd": {
      "total": 7,
@@ -23760,18 +23779,18 @@
    "county_call": "steady",
    "permits_ytd": {
     "ytd": {
-     "total": 485,
-     "single_family": 485,
+     "total": 503,
+     "single_family": 503,
      "multifamily": 0,
-     "reported": 485
+     "reported": 503
     },
     "prior_ytd": {
-     "total": 1071,
-     "single_family": 258,
+     "total": 1086,
+     "single_family": 273,
      "multifamily": 813,
-     "reported": 1071
+     "reported": 1086
     },
-    "change_pct": -54.7
+    "change_pct": -53.7
    },
    "affordable_activity": {
     "since": 2023,
@@ -26454,18 +26473,18 @@
    "county_call": "steady",
    "permits_ytd": {
     "ytd": {
-     "total": 54,
-     "single_family": 54,
+     "total": 58,
+     "single_family": 58,
      "multifamily": 0,
-     "reported": 54
+     "reported": 58
     },
     "prior_ytd": {
-     "total": 69,
-     "single_family": 69,
+     "total": 75,
+     "single_family": 75,
      "multifamily": 0,
-     "reported": 69
+     "reported": 75
     },
-    "change_pct": -21.7
+    "change_pct": -22.7
    },
    "affordable_activity": null
   },
@@ -26927,10 +26946,10 @@
      "reported": 52
     },
     "prior_ytd": {
-     "total": 4,
-     "single_family": 4,
+     "total": 5,
+     "single_family": 5,
      "multifamily": 0,
-     "reported": 4
+     "reported": 5
     },
     "change_pct": null,
     "unavailable_reason": "fewer than 50 homes permitted in one of the two periods, too few to read a change"
@@ -28053,18 +28072,18 @@
    "county_call": "softening",
    "permits_ytd": {
     "ytd": {
-     "total": 318,
-     "single_family": 67,
+     "total": 322,
+     "single_family": 71,
      "multifamily": 251,
-     "reported": 318
+     "reported": 322
     },
     "prior_ytd": {
-     "total": 325,
-     "single_family": 69,
-     "multifamily": 256,
-     "reported": 325
+     "total": 330,
+     "single_family": 70,
+     "multifamily": 260,
+     "reported": 330
     },
-    "change_pct": -2.2
+    "change_pct": -2.4
    },
    "affordable_activity": {
     "since": 2023,
@@ -28259,10 +28278,10 @@
    "county_call": "steady",
    "permits_ytd": {
     "ytd": {
-     "total": 5,
-     "single_family": 5,
+     "total": 6,
+     "single_family": 6,
      "multifamily": 0,
-     "reported": 5
+     "reported": 6
     },
     "prior_ytd": {
      "total": 20,
@@ -28362,19 +28381,10 @@
    },
    "county_call": "steady",
    "permits_ytd": {
-    "ytd": {
-     "total": 337,
-     "single_family": 333,
-     "multifamily": 4,
-     "reported": 337
-    },
-    "prior_ytd": {
-     "total": 357,
-     "single_family": 343,
-     "multifamily": 14,
-     "reported": 336
-    },
-    "change_pct": -5.6
+    "ytd": null,
+    "prior_ytd": null,
+    "change_pct": null,
+    "unavailable_reason": "the permit office does not report every month, so this year's figure is a Census estimate, not a count"
    },
    "affordable_activity": {
     "since": 2023,
@@ -28428,18 +28438,18 @@
    "county_call": "steady",
    "permits_ytd": {
     "ytd": {
-     "total": 104,
-     "single_family": 104,
+     "total": 107,
+     "single_family": 107,
      "multifamily": 0,
-     "reported": 104
+     "reported": 107
     },
     "prior_ytd": {
-     "total": 495,
-     "single_family": 167,
+     "total": 499,
+     "single_family": 171,
      "multifamily": 328,
-     "reported": 495
+     "reported": 499
     },
-    "change_pct": -79.0
+    "change_pct": -78.6
    },
    "affordable_activity": null
   },
@@ -29681,16 +29691,16 @@
    "county_call": "steady",
    "permits_ytd": {
     "ytd": {
-     "total": 34,
-     "single_family": 14,
+     "total": 36,
+     "single_family": 16,
      "multifamily": 20,
-     "reported": 34
+     "reported": 36
     },
     "prior_ytd": {
-     "total": 24,
-     "single_family": 24,
+     "total": 27,
+     "single_family": 27,
      "multifamily": 0,
-     "reported": 24
+     "reported": 27
     },
     "change_pct": null,
     "unavailable_reason": "fewer than 50 homes permitted in one of the two periods, too few to read a change"
@@ -30361,16 +30371,16 @@
    "county_call": "steady",
    "permits_ytd": {
     "ytd": {
-     "total": 1,
-     "single_family": 1,
+     "total": 2,
+     "single_family": 2,
      "multifamily": 0,
-     "reported": 1
+     "reported": 2
     },
     "prior_ytd": {
-     "total": 11,
-     "single_family": 11,
+     "total": 13,
+     "single_family": 13,
      "multifamily": 0,
-     "reported": 11
+     "reported": 13
     },
     "change_pct": null,
     "unavailable_reason": "fewer than 50 homes permitted in one of the two periods, too few to read a change"
