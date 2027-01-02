@@ -2,7 +2,8 @@
 tax credit homes (A = per-size count, retired 1 Jan 2027; Bone = each household once, one split; C = renter homes;
 D = half Bone, half C). Prints group means and paired bootstrap ranges."""
 import json,statistics as st,sys
-d=json.load(open(sys.argv[1] if len(sys.argv) > 1 else '/tmp/quick-mix-bt.json'))
+with open(sys.argv[1] if len(sys.argv) > 1 else '/tmp/quick-mix-bt.json') as fh:
+    d = json.load(fh)
 S=['1br','2br','3br']
 def err(a,b): return None if not a or not b else 50*sum(abs(a[k]-b[k]) for k in S)
 M=['A','Bone','B','C','D']
