@@ -127,6 +127,19 @@ function test(name, fn) {
     assert.strictEqual(outsideRepo(path.join(dir, 'report.md')), false);
     fs.rmSync(dir, { recursive: true, force: true });
   });
+  // Codex review of HA #3663, sixth round.
+  await test('a long sentence is still read', () => {
+    assert.strictEqual(passedDates('Applications are due December 31, 2026, ' + 'and the rules explain more. '.repeat(40), TODAY).length, 1);
+  });
+  await test('another event\'s forward words do not make an earlier date look coming', () => {
+    assert.deepStrictEqual(passedDates('Applications received December 1, 2026 and next round opens March 1, 2027.', TODAY), []);
+  });
+  await test('"Last day to apply by" a passed date is flagged', () => {
+    assert.strictEqual(passedDates('Last day to apply by December 31, 2026.', TODAY).length, 1);
+  });
+  await test('hub ?source= routes are kept: they show a source\'s own detail', () => {
+    assert.ok(routeList(path.join(ROOT, 'scripts/audit/nothing-lost/routes.txt')).includes('data-hub.html#/data/sources?source=car-market-report'));
+  });
   await test('route list keeps one route per page and hash path', () => {
     assert.deepStrictEqual(routeList(path.join(FIX, 'routes.txt')), ['hub.html#/economy', 'missing.html', 'old-page.html']);
   });

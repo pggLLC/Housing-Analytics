@@ -46,7 +46,7 @@ const PATTERNS = [
 // A date counts when one of these words sits just before it (or just after, as in "the 31 December 2026 deadline"),
 // and none of OVER does. Words like "effective", "approved" or "released" are history, so they are not here.
 export const FORWARD = /\b(due(?! to\b)|deadline|expected|next|upcoming|opens?|closes?|(?:apply|submit|file|renew|review|decide[sd]?) by|starts?|begins?|launch(?:es)?|scheduled|will|coming|forthcoming|takes effect|check(?:ed)? again|goes live|arrives?)\b/i;
-export const OVER = /\b(ended|closed|was due|were due|passed|expired|has closed|have closed|ago|last|took effect|was scheduled|were scheduled|was expected|already|over now|no longer|renewal pending|published|released|approved|adopted|signed|checked|read on|as of|fetched|queried|opened|began|started|broke ground|moved? in|moving in|ribbon|grand opening|completed|topped out|Status: Open|was|were|had|held|lapsed|restored|tested|updated|re-read|posted|marked|dated|created|not|superseded|replaced|missed|met|cancell?ed|withdrawn)\b/i;
+export const OVER = /\b(ended|closed|was due|were due|passed|expired|has closed|have closed|ago|last (?:checked|updated|update|report|reviewed|read|revised|modified|edited|year|month|week)|took effect|was scheduled|were scheduled|was expected|already|over now|no longer|renewal pending|published|released|approved|adopted|signed|checked|read on|as of|fetched|queried|opened|began|started|broke ground|moved? in|moving in|ribbon|grand opening|completed|topped out|Status: Open|was|were|had|held|lapsed|restored|tested|updated|re-read|posted|marked|dated|created|not|superseded|replaced|missed|met|cancell?ed|withdrawn)\b/i;
 // Words that move a date: the date before them is over ("the 31 December 2026 deadline has been extended"), the date
 // after them is the new one and is still read ("extended to 31 December 2026").
 const SHIFTED = /\b(extended|postponed|delayed|moved|pushed back|rescheduled)\b/i;
@@ -111,23 +111,28 @@ export function passedDates(text, today) {
   const seen = new Set();
   // No-break and thin spaces (from &nbsp;) read as spaces, so "Q3&nbsp;2026" is a date like "Q3 2026".
   for (const s of sentences(String(text).replace(/[\u00a0\u2007\u202f]/g, ' '))) {
-    if (s.length > 600) continue;
-    for (const d of dateMatches(s)) {
+    const dates = dateMatches(s);
+    dates.forEach((d, i) => {
       const { a, b, end } = d;
-      if (end >= today) continue;
+      if (end >= today) return;
       // A cited source: a web address in the sentence and the date in brackets right after a title, "(2025-09-03)".
-      if (CITATION.test(s) && s[a - 1] === '(' && s[b] === ')') continue;
-      let before = s.slice(Math.max(0, a - BEFORE), a), after = s.slice(b, b + AFTER);
+      if (CITATION.test(s) && s[a - 1] === '(' && s[b] === ')') return;
+      // The words read around a date stop at its neighbours and at "and" / "but", so another event's "next round
+      // opens March 2027" does not make an earlier date look coming.
+      const prevEnd = i > 0 ? dates[i - 1].b : 0, nextStart = i + 1 < dates.length ? dates[i + 1].a : s.length;
+      let before = s.slice(Math.max(prevEnd, a - BEFORE), a), after = s.slice(b, Math.min(nextStart, b + AFTER));
+      after = after.split(/\b(?:and|but|while|whereas)\b/i)[0];
+      before = before.split(/\b(?:and|but|while|whereas)\b/i).pop();
       const cb = before.split(CLAUSE); before = cb[cb.length - 1];
       after = after.split(CLAUSE)[0];
       const near = before + ' \u2026 ' + after;
       // "by" right before a date is a deadline too ("due to DOLA by December 31, 2026").
-      if (!(FORWARD.test(near) || BY.test(before)) || OVER.test(near) || SHIFTED.test(after)) continue;
+      if (!(FORWARD.test(near) || BY.test(before)) || OVER.test(near) || SHIFTED.test(after)) return;
       const key = s + '|' + d.text;
-      if (seen.has(key)) continue;
+      if (seen.has(key)) return;
       seen.add(key);
       out.push({ date: d.text, ends: end, sentence: s });
-    }
+    });
   }
   return out;
 }
@@ -155,8 +160,13 @@ export function routeList(file, only) {
     // ?classic=1 shows an old page as written instead of forwarding it (js/path-resolver.js), so it is kept.
     // So do ?next=, ?step= and ?new=: the page then stays put and its wording follows them (js/path-resolver.js).
     const q = (r.split('#')[0].split('?')[1] || '').split('&').filter((kv) => /^(classic|next|step|new)(=|$)/.test(kv));
-    const base = r.replace(/\?[^#]*$/, '').replace(/(#\/[^?]*)\?.*$/, '$1').replace(/^([^#?]*)\?[^#]*/, '$1');
-    seen.add(q.length ? base.replace(/^([^#]*)/, '$1?' + q.join('&')) : base);
+    // In a hub route, ?source=, ?tab=, ?view= and ?kind= pick which text shows (hub/data-hub.js sourceDetail); the
+    // rest (towns, counties, calculator and map state) share the route's wording.
+    const h = r.includes('#') ? (r.split('#')[1].split('?')[1] || '').split('&').filter((kv) => /^(source|tab|view|kind)=/.test(kv)) : [];
+    let base = r.replace(/\?[^#]*$/, '').replace(/(#\/[^?]*)\?.*$/, '$1').replace(/^([^#?]*)\?[^#]*/, '$1');
+    if (q.length) base = base.replace(/^([^#]*)/, '$1?' + q.join('&'));
+    if (h.length) base += '?' + h.join('&');
+    seen.add(base);
   }
   return [...seen].sort();
 }
