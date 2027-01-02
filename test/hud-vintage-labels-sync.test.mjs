@@ -132,3 +132,24 @@ test('the workflows stage only files in this repo, and every rule file that is h
     assert.doesNotMatch(y, /m\.RULES\.flatMap/, w + ' no longer stages every rule file');
   }
 });
+
+test('2027 lists read from the layers named 2026 keep the 2026 service names', () => {
+  // 2 Jan 2027: HUD loaded its 2027 lists into Qualified_Census_Tracts_2026 and Difficult_Development_Areas_2026;
+  // the _2027 layers answer HTTP 400 "Invalid URL". Labels name the list year, service URLs the layer actually read.
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hud-vintage-'));
+  fs.mkdirSync(path.join(dir, 'data'));
+  fs.writeFileSync(path.join(dir, 'data/hud-fmr-income-limits.json'), JSON.stringify({ meta: { fiscal_year: 2027, income_limits_fiscal_year: 2026 } }));
+  fs.writeFileSync(path.join(dir, 'data/qct-colorado.json'), JSON.stringify({ designationYear: 2027, source: 'HUD ArcGIS Qualified_Census_Tracts_2026 FeatureServer — services.arcgis.com' }));
+  fs.writeFileSync(path.join(dir, 'data/dda-colorado.json'), JSON.stringify({ designationYear: 2027, source: 'HUD ArcGIS Difficult_Development_Areas_2026 FeatureServer — services.arcgis.com' }));
+  const v = readVintages(dir);
+  assert.equal(v.qct, 2027); assert.equal(v.dda, 2027);
+  assert.equal(v.qctService, 2026); assert.equal(v.ddaService, 2026);
+  const { rewrites } = plan({ ...readVintages(), qct: 2027, dda: 2027, qctService: 2026, ddaService: 2026 });
+  const utils = rewrites.get('js/hna/hna-utils.js') ?? fs.readFileSync(path.join(ROOT, 'js/hna/hna-utils.js'), 'utf8');
+  assert.match(utils, /Qualified_Census_Tracts_2026\/FeatureServer/, 'QCT service URL stays on the layer that exists');
+  assert.match(utils, /Difficult_Development_Areas_2026\/FeatureServer/, 'DDA service URL stays on the layer that exists');
+  assert.doesNotMatch(utils, /_2027\/FeatureServer/);
+  // Once the repository already carries 2027 labels, plan() leaves the page alone: read it as it stands.
+  const deep = rewrites.get('colorado-deep-dive.html') ?? fs.readFileSync(path.join(ROOT, 'colorado-deep-dive.html'), 'utf8');
+  assert.ok(deep.includes(' QCT 2027</label>') && deep.includes(' DDA 2027</label>'), 'map labels name the 2027 lists');
+});
