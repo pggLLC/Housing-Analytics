@@ -1,0 +1,79 @@
+'use strict';
+// scripts/audit/visible-dates/check.mjs: the weekly stale sweep reads pages as visitors see them.
+// Checks (paul 2 Jan 2027, "do what's good"): an old file that sends visitors on is read where it lands, a line
+// built by code from data is read, a line inside a fold is read, and only forward-looking dates that have passed
+// are flagged.
+const assert = require('assert');
+const fs = require('fs');
+const http = require('http');
+const path = require('path');
+
+const ROOT = path.resolve(__dirname, '..');
+const FIX = path.join(__dirname, 'fixtures', 'visible-dates');
+let failed = 0;
+function test(name, fn) {
+  return Promise.resolve().then(fn).then(() => console.log('  ok  ' + name), (e) => { failed++; console.log('  FAIL ' + name + '\n       ' + (e && e.message)); });
+}
+
+(async () => {
+  const mod = await import(path.join(ROOT, 'scripts/audit/visible-dates/check.mjs'));
+  const { passedDates, routeList, crawl, report } = mod;
+  const TODAY = '2027-01-04';
+
+  await test('flags a passed quarter and a passed deadline', () => {
+    const f = passedDates('Next report expected Q3 2026.\nLocal housing needs assessments are due December 31, 2026.', TODAY);
+    assert.deepStrictEqual(f.map((x) => x.date), ['Q3 2026', 'December 31, 2026']);
+    assert.strictEqual(f[0].ends, '2026-09-30');
+  });
+  await test('leaves out future dates, history and dates said to be over', () => {
+    const f = passedDates([
+      'Applications open 15 March 2027 for the next round.',
+      'Second-cycle filings were due 1 November 2026.',
+      'Last checked 28 December 2026 · next review by 11 January 2027.',
+      'The law was approved on May 30, 2024 and took effect August 7, 2024.',
+      'Summit County: 2024 to 2026 approval ended, renewal pending.',
+    ].join('\n'), TODAY);
+    assert.deepStrictEqual(f, []);
+  });
+  await test('a quarter counts until its last day', () => {
+    assert.strictEqual(passedDates('Next report expected Q4 2026.', '2026-12-31').length, 0);
+    assert.strictEqual(passedDates('Next report expected Q4 2026.', '2027-01-01').length, 1);
+  });
+  await test('route list keeps one route per page and hash path', () => {
+    assert.deepStrictEqual(routeList(path.join(FIX, 'routes.txt')), ['hub.html#/economy', 'old-page.html']);
+  });
+  await test('the default route list is the nothing-lost list and reads', () => {
+    const r = routeList(path.join(ROOT, 'scripts/audit/nothing-lost/routes.txt'));
+    assert.ok(r.length > 100, 'expected the full route list, got ' + r.length);
+  });
+
+  // In a browser: old file -> landed page, code-built line, fold opened.
+  const server = http.createServer((req, res) => {
+    const f = path.join(FIX, decodeURIComponent(req.url.split(/[?#]/)[0]).replace(/^\/+/, '') || 'hub.html');
+    if (!f.startsWith(FIX) || !fs.existsSync(f)) { res.writeHead(404); return res.end(); }
+    res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+    fs.createReadStream(f).pipe(res);
+  }).listen(0, '127.0.0.1');
+  await new Promise((r) => server.on('listening', r));
+  const o = { base: 'http://127.0.0.1:' + server.address().port + '/', routes: path.join(FIX, 'routes.txt'), today: TODAY, concurrency: 2 };
+  let out;
+  await test('crawls the fixture site', async () => {
+    out = report(o, await crawl(o));
+    assert.strictEqual(out.failed.length, 0, JSON.stringify(out.failed));
+  });
+  if (out) {
+    await test('an old file is read where visitors land', () => {
+      assert.strictEqual(out.pages, 1, 'old-page.html and hub.html#/economy land on one page');
+      assert.deepStrictEqual(out.moved, [{ route: 'old-page.html', landed: 'hub.html#/economy' }]);
+      assert.ok(!out.flags.some((f) => /1 March 2030/.test(f.sentence)), 'the old file text is not read');
+    });
+    await test('a line built by code and a line in a fold are flagged', () => {
+      assert.deepStrictEqual(out.flags.map((f) => f.date).sort(), ['December 31, 2026', 'Q3 2026']);
+      assert.ok(out.flags.every((f) => f.page === 'hub.html#/economy'));
+      assert.ok(/Q3 2026/.test(out.md) && /old-page\.html → hub\.html#\/economy/.test(out.md));
+    });
+  }
+  server.close();
+  if (failed) { console.log(failed + ' failed'); process.exit(1); }
+  console.log('visible-dates check: all passed');
+})().catch((e) => { console.error(e); process.exit(1); });

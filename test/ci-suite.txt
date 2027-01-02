@@ -374,6 +374,7 @@ test:dc-market-test
 test:acs-tract-year-built
 test:quality-gate
 test:tool-real-inputs
+test:visible-dates-check
 test:page-consistency
 test:step-count
 test:chrome-working-place
