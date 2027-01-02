@@ -266,6 +266,17 @@ function test(name, fn) {
   await test('"Built and open (October 2024)" is history', () => {
     assert.strictEqual(passedDates('Status: Built and open (October 2024).', TODAY).length, 0);
   });
+  // Codex review of HA #3663, nineteenth round.
+  await test('half-year windows end on 30 June or 31 December', () => {
+    assert.strictEqual(passedDates('Completion targeted for the second half of 2026', TODAY).length, 1);
+    assert.strictEqual(passedDates('Closing targeted for the first half of 2026', '2026-06-30').length, 0);
+  });
+  await test('"to be this project" is not prospective', () => {
+    assert.strictEqual(passedDates('Building permit issued 2025-09-04 (inferred to be this project).', TODAY).length, 0);
+  });
+  await test('a table row keeps its whole event cell', () => {
+    assert.strictEqual(passedDates('2026-09-15\tGunnison County Housing Authority board scheduled to consider the TWG property management agreement', TODAY).length, 1);
+  });
   await test('route list keeps one route per page and hash path', () => {
     assert.deepStrictEqual(routeList(path.join(FIX, 'routes.txt')), ['hub.html#/economy', 'missing.html', 'old-page.html']);
   });

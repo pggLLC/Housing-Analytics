@@ -45,6 +45,8 @@ const PATTERNS = [
   // A year with a word that makes it a window ("later in 2026", "by the end of 2026", "summer 2026") ends on 31 December.
   // A bare year is not read: it is mostly history ("the 2026 plan").
   { re: /\b(later in|early|mid-?|late|(?:the )?end of|(?:the )?(?:spring|summer|fall|autumn|winter)(?: of)?)\s*(20\d\d)\b/gi, end: (m) => ymd(+m[2], 12, 31) },
+  { re: /\b(first|second|1st|2nd) half(?: of)? (20\d\d)\b/gi, end: (m) => (/^(first|1st)$/i.test(m[1]) ? ymd(+m[2], 6, 30) : ymd(+m[2], 12, 31)) },
+  { re: /\bH([12]) (20\d\d)\b/g, end: (m) => (m[1] === '1' ? ymd(+m[2], 6, 30) : ymd(+m[2], 12, 31)) },
   // A month and year alone ends on the month's last day.
   { re: new RegExp('\\b' + MON + ' (20\\d\\d)\\b', 'gi'), end: (m) => lastDay(+m[2], mon(m[1])) },
 ];
@@ -60,7 +62,7 @@ const CITATION = /\b[a-z0-9-]+\.(?:com|org|gov|net|us|edu|info)\b/i;
 const BEFORE = 40, AFTER = 35;
 // "by", "until" and "on or before" right before a date make it a cutoff.
 const BY = /\b(?:by|until|on or before)\s+$/i;
-const PROSPECTIVE = /\b(?:will|must|shall|should|(?<!used )to|can|may|would)\s+(?:not\s+)?be\s+[a-z-]+/gi;
+const PROSPECTIVE = /\b(?:will|must|shall|should|(?<!used )to|can|may|would)\s+(?:not\s+)?be\s+(?:[a-z]+(?:ed|en|wn)|due|held|open|set|built|made|paid|sent|done|shut|met|run|read|cut|put|kept|sold|won|lost|heard)\b/gi;
 // ... but not a cutoff that describes what happened: "placed in service by December 31, 2008".
 const HISTORIC_BY = /\b(placed in service|built|completed|constructed|allocated|issued|enacted|approved|signed|owned|occupied|received|collected|submitted|filed|sold|leased|reached|recorded|[a-z]+ed (?:more than |over |about |nearly )?[\d,]+ [a-z ]+?|count|counted|total|tally)\s+(?:by|until|on or before)\s+$/i;
 
@@ -142,6 +144,8 @@ export function passedDates(text, today) {
       // opens March 2027" does not make an earlier date look coming.
       const prevEnd = i > 0 ? dates[i - 1].b : 0, nextStart = i + 1 < dates.length ? dates[i + 1].a : s.length;
       let before = s.slice(Math.max(prevEnd, a - BEFORE), a), after = s.slice(b, Math.min(nextStart, b + AFTER));
+      // A table row ("2026-09-15<tab>…board scheduled to consider…"): the whole cell after the date is its context.
+      if (/^\s*$/.test(s.slice(prevEnd, a)) && s[b] === '\t') after = s.slice(b, nextStart);
       const wholeAfter = after; // "…, but the round was cancelled" still speaks of this date
       after = after.split(/\b(?:and|but|while|whereas|or (?:they|it|you|the|your|an?|else|otherwise))\b/i)[0]; // "…, or they will not be considered" is a consequence
       // "Built and open (October 2024)": a finished state joined by "and" is one clause.
