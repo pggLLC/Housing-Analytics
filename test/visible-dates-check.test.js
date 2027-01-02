@@ -294,6 +294,14 @@ function test(name, fn) {
   await test('"per May 2025 city slides" dates the source', () => {
     assert.strictEqual(passedDates('2027-07-31\tTargeted completion per May 2025 city slides', TODAY).length, 0);
   });
+  // Codex review of HA #3663, twenty-second round.
+  await test('"fourth-quarter 2026" is a quarter', () => {
+    assert.strictEqual(passedDates('Next report expected fourth-quarter 2026.', TODAY).length, 1);
+    assert.strictEqual(passedDates('Next report expected fourth-quarter 2026.', '2026-12-31').length, 0);
+  });
+  await test('"then expected" is a former expectation', () => {
+    assert.strictEqual(passedDates('Groundbreaking reported (completion then expected in spring 2025)', TODAY).length, 0);
+  });
   await test('route list keeps one route per page and hash path', () => {
     assert.deepStrictEqual(routeList(path.join(FIX, 'routes.txt')), ['hub.html#/economy', 'missing.html', 'old-page.html']);
   });
