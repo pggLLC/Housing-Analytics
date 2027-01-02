@@ -126,7 +126,11 @@ function verifyCsvCounts(sources) {
   });
 
   const ddaRow = rowsById.get('dda-colorado');
-  assert.equal(ddaRow.features, '44', 'DDA CSV row must report the 44 records in data/dda-colorado.json (10 nonmetro counties + 34 Small Area ZIP rows)');
+  // The 2027 lists (2 Jan 2027): 11 nonmetro counties + 31 Small Area ZIP rows (28 ZIPs) = 42 records.
+  const ddaFile = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/dda-colorado.json'), 'utf8'));
+  const kinds = ddaFile.features.reduce((n, f) => ((n[f.properties.DDA_KIND] = (n[f.properties.DDA_KIND] || 0) + 1), n), {});
+  assert.equal(ddaRow.features, String(ddaFile.features.length), 'DDA CSV row must report every record in data/dda-colorado.json');
+  assert.equal(ddaFile.features.length, kinds.county + kinds.zip, 'every DDA record is a nonmetro county or a Small Area ZIP row');
 }
 
 const sources = loadSources();
@@ -154,7 +158,7 @@ assert.match(scoringDoc, /measured terms are renormalized/i,
 const dda = sources.find((source) => source.id === 'dda-colorado');
 assert.throws(
   () => verifySource(Object.assign({}, dda, { features: dda.features + 1 })),
-  /declares 45 features but committed data contains 44/,
+  new RegExp(`declares ${dda.features + 1} features but committed data contains ${dda.features}`),
 );
 
 

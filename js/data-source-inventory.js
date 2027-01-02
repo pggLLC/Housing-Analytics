@@ -224,7 +224,7 @@
       maxAgeDays: 365,
       geoUnit: 'Census Tract',
       coverage: 'Colorado statewide',
-      features: 224,
+      features: 217,
       description: 'HUD Qualified Census Tract designations for Colorado. Used for LIHTC boost calculations.',
       tags: ['qct', 'census-tract', 'hud'],
       apiEndpoint: 'https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/Qualified_Census_Tracts_2026/FeatureServer/0'
@@ -242,8 +242,8 @@
       maxAgeDays: 365,
       geoUnit: 'HUD Metro/Non-Metro',
       coverage: 'Colorado statewide',
-      features: 44,
-      description: 'HUD Difficult Development Area designations: 10 nonmetro counties and 31 metro Small Area ZIPs (34 ZIP rows). Enables 130% basis boost for LIHTC projects.',
+      features: 42,
+      description: 'HUD Difficult Development Area designations: 11 nonmetro counties and 28 metro Small Area ZIPs (31 ZIP rows). Enables 130% basis boost for LIHTC projects.',
       tags: ['dda', 'hud', 'basis-boost'],
       apiEndpoint: 'https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/Difficult_Development_Areas_2026/FeatureServer/0'
     },

@@ -169,7 +169,9 @@ function checkConnector() {
 
   // A file whose source names no year → year null (never assumed).
   const H2 = loadHudEgis(false);
-  H2.loadLocalQct(Object.assign({}, QCT, { source: 'HUD ArcGIS FeatureServer' }));
+  const noYear = Object.assign({}, QCT, { source: 'HUD ArcGIS FeatureServer' });
+  delete noYear.designationYear; // the 2027 cache carries one; this case is a file with none
+  H2.loadLocalQct(noYear);
   H2.loadLocalDda(DDA);
   r = H2.checkDesignation(IN_QCT.lat, IN_QCT.lon);
   assert.strictEqual(r.in_qct, true);
