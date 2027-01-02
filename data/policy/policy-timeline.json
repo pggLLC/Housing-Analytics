@@ -74,7 +74,7 @@
       "id": "sb24-174",
       "date": "2024-05-30",
       "title": "Colorado SB24-174 signed",
-      "detail": "The enacted act covers municipalities and counties (county population means unincorporated residents). Local housing needs assessments are due December 31, 2026, with exemptions for a qualifying regional assessment, population below 1,000, or a census population decline of at least 1%; the latter two exemptions do not apply when DOLA funds the assessment. Housing action plans are due January 1, 2028 for populations of at least 5,000, or at least 1,000 for regional-assessment participants or rural resort communities. These are the 2024 act’s requirements, not a mandate for every jurisdiction.",
+      "detail": "The enacted act covers municipalities and counties (county population means unincorporated residents). Local housing needs assessments were due December 31, 2026, with exemptions for a qualifying regional assessment, population below 1,000, or a census population decline of at least 1%; the latter two exemptions do not apply when DOLA funds the assessment. Housing action plans are due January 1, 2028 for populations of at least 5,000, or at least 1,000 for regional-assessment participants or rural resort communities. These are the 2024 act’s requirements, not a mandate for every jurisdiction.",
       "status": "historical",
       "source_url": "https://leg.colorado.gov/bill_files/44943/download",
       "verified": "2026-10-03"
@@ -125,7 +125,7 @@
       "legislation_ids": [
         "hr6644-road-act"
       ],
-      "note": "Enrolled text read on 2026-10-03; it supports the described provisions but does not establish the July 11 enactment date. That date is retained from tax-credit-legislation.json and is not independently re-verified here."
+      "note": "Enrolled text read Oct 3, 2026. It supports the provisions described but does not show the July 11 enactment date. That date comes from our legislation record and has not been checked against the signed law."
     }
   ]
 }
