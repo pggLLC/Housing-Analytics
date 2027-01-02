@@ -538,11 +538,278 @@
       '<li><strong>Market odds</strong>: ' + link('Kalshi', 'https://kalshi.com') + ' (saved weekly) and ' + link('Polymarket', 'https://polymarket.com') + ' (saved daily).</li></ul>' +
       '<h3>Methodology</h3>' +
       '<p>FRED series are checked daily and read from a saved copy (this one updated ' + esc(String(fred.updated || '').slice(0, 10)) + '). Each small chart shows the latest 120 readings of its series. A change “on a year” compares the latest reading with the last one on or before the same date a year earlier, so a month that was never published (October 2025, during the federal shutdown) is not counted as a year. A series without a reading a year back is compared with the reading before, and says so. Rates change in points; everything else in per cent.</p>' +
+      '<h3 id="econ-method-areas">Regions and counties</h3>' +
+      '<p>The six regions are the site’s own groups of Colorado’s 64 counties; each region card lists its counties. A region’s homes permitted add up its counties in Census’s county year-to-date permit files, and a change on a year is shown only when both periods have at least 50 homes. Its unemployment rate is each county’s 2025 average (BLS LAUS) weighted by the county’s households (ACS 5-year). Apartment vacancy is CHFA’s survey of stabilized market-rate apartments; a survey area counts toward the county CHFA lists first for it, and a region shows the range across its survey areas, never an average. Homes for sale (Realtor.com) add up, and their change on a year is rebuilt from each county’s own. Loans turned down are denials over decisions in HMDA, added over the counties; Colorado’s own rate comes from the state HMDA file. A median (income, home value, Zillow’s rent index) is never averaged: a region shows the range. Rates, building material prices, monthly construction pay and jobs, late payments and the market odds exist only for Colorado or the U.S., so they stay statewide when the page is focused on a region or county.</p>' +
       '<p>Prediction-market cards show each contract’s latest saved price. They are not adjusted, averaged or combined with forecasts. A Kalshi line with no reliable price (buyers and sellers more than 10 points apart) is left out and counted, never shown as 0%.</p>' +
       '<p class="note">Screening tool only: for early deal context, not investment advice or an underwriting input. Each series updates on its agency’s own schedule, monthly or quarterly.</p></div></details>');
   }
 
-  function view() {
+  /* ── What every section found, and the same page for one region or county (paul, 31 Dec 2026: "The page
+     overviews need to clearly indicate/summarize important findings/what's on the page ... It also should allow
+     either regional selections or county to focus the information", then "I also want regional assessment...
+     front range...etc."). Proposal https://claude.ai/artifact/1XNFxbFwQhogcmwpPSPKdJ. ── */
+  // County files for the focus picker and the region cards, loaded after the statewide page draws. Each is keyed by
+  // county FIPS, except the LAUS and ACS county files, which are keyed by county name.
+  var AREA_FILES = {
+    bps: 'data/market/bps_monthly_ytd.json', ind: 'data/co-county-economic-indicators.json', cdemo: 'data/co-county-demographics.json',
+    chfa: 'data/market/chfa_apartment_survey_co.json', zori: 'data/market/zori_rents_co.json', rdc: 'data/market/realtor_inventory_co.json',
+    hmdaC: 'data/hmda/co-county-aggregates.json'
+  };
+  function slug(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  // The site's six regions (LabUI.REGIONS: each county in exactly one), as { id, name, fips[] }.
+  function regions() {
+    return (UI.REGIONS || []).map(function (r) { return { id: 'r-' + slug(r[0]), name: r[0], fips: r[1].split(' ').map(function (c) { return '08' + c; }) }; });
+  }
+  function regionOf(fips) { return regions().filter(function (r) { return r.fips.indexOf(fips) > -1; })[0] || null; }
+  // ?area= is '' (all of Colorado), a region id (r-front-range) or a county FIPS (08077).
+  function parseArea(v, A) {
+    v = String(v || '');
+    var r = regions().filter(function (x) { return x.id === v; })[0];
+    if (r) return { id: r.id, kind: 'region', name: r.name, fips: r.fips, region: r };
+    if (/^08\d{3}$/.test(v) && A && A.bps && A.bps.counties[v]) return { id: v, kind: 'county', name: A.bps.counties[v].name, fips: [v], region: regionOf(v) };
+    return null;
+  }
+  function cname(A, f) { return A.bps.counties[f] ? A.bps.counties[f].name.replace(/ County$/, '') : f; }
+  // One area's figures from the county files. Sums for counts; the unemployment rate weighted by each county's
+  // households (LAUS gives rates only); the loan denial rate as denials over decisions; vacancy as the CHFA survey
+  // areas whose main (first) county is in the area. Medians are never averaged: a region shows the county range.
+  function areaStats(A, fips) {
+    var o = { fips: fips, n: fips.length };
+    var b = fips.map(function (f) { return A.bps.counties[f]; }).filter(function (c) { return c && c.ytd && c.prior_ytd; });
+    o.permits = b.reduce(function (s, c) { return s + c.ytd.total; }, 0);
+    o.permitsPrior = b.reduce(function (s, c) { return s + c.prior_ytd.total; }, 0);
+    o.permitsMf = b.reduce(function (s, c) { return s + (c.ytd.multifamily || 0); }, 0);
+    var floor = (A.bps.meta && A.bps.meta.change_floor) || 50;
+    o.permitsChange = o.permits >= floor && o.permitsPrior >= floor ? (o.permits / o.permitsPrior - 1) * 100 : null;
+    var hh = 0, uw = 0, us = [];
+    fips.forEach(function (f) {
+      var nm = cname(A, f), d = A.cdemo.counties[nm], u = A.ind.counties[nm] && A.ind.counties[nm].unemployment_rate;
+      if (d && d.households) o.households = (o.households || 0) + d.households;
+      if (d && d.households && u != null) { hh += d.households; uw += u * d.households; us.push(u); }
+    });
+    o.unemp = hh ? uw / hh : null; o.unempLo = us.length ? Math.min.apply(null, us) : null; o.unempHi = us.length ? Math.max.apply(null, us) : null;
+    o.survey = (A.chfa.areas || []).filter(function (a) { return a.counties && fips.indexOf(a.counties[0]) > -1 && a.vacancy_pct != null; })
+      .map(function (a) { return { name: a.name, vac: a.vacancy_pct, rent: a.average_rent, units: a.units_surveyed }; });
+    var z = fips.map(function (f) { return A.zori.counties[f]; }).filter(function (x) { return x && x.rent; });
+    o.zoriN = z.length; o.zori = z.length === 1 ? z[0] : null;
+    o.zoriLo = z.length ? Math.min.apply(null, z.map(function (x) { return x.rent; })) : null; o.zoriHi = z.length ? Math.max.apply(null, z.map(function (x) { return x.rent; })) : null;
+    var r = fips.map(function (f) { return A.rdc.counties[f]; }).filter(function (x) { return x && x.active_listings != null; });
+    o.listings = r.reduce(function (s, x) { return s + x.active_listings; }, 0);
+    var before = r.filter(function (x) { return x.active_listings_yy_pct != null; }).reduce(function (s, x) { return s + x.active_listings / (1 + x.active_listings_yy_pct / 100); }, 0);
+    o.listingsChange = before ? (r.filter(function (x) { return x.active_listings_yy_pct != null; }).reduce(function (s, x) { return s + x.active_listings; }, 0) / before - 1) * 100 : null;
+    o.county = fips.length === 1 ? r[0] || null : null;
+    var ys = (A.hmdaC.meta && A.hmdaC.meta.years || []).map(String).sort(), ly = ys[ys.length - 1], py = ys[ys.length - 2];
+    var tot = function (y, k) { return fips.reduce(function (s, f) { var c = A.hmdaC.counties[f], v = c && c.years && c.years[y] && c.years[y][k]; return s + (v || 0); }, 0); };
+    o.loanYear = ly; o.loanPrevYear = py; o.loans = tot(ly, 'originations');
+    o.denial = tot(ly, 'decision_total') ? tot(ly, 'denials') / tot(ly, 'decision_total') * 100 : null;
+    o.denialPrev = py && tot(py, 'decision_total') ? tot(py, 'denials') / tot(py, 'decision_total') * 100 : null;
+    if (fips.length === 1) { var e = A.ind.counties[cname(A, fips[0])] || {}; o.income = e.median_hh_income; o.homePrice = e.median_home_price; }
+    return o;
+  }
+  function allFips(A) { return Object.keys(A.bps.counties).sort(); }
+  // Colorado as a whole: the county sums, except the loan denial rate, which is the state file's (the one the
+  // Mortgage credit section shows), so the page never shows two Colorado denial rates.
+  var stateHmda = null;
+  function stateStats(A) {
+    var st = areaStats(A, allFips(A)), h = stateHmda && stateHmda.years && stateHmda.years[st.loanYear];
+    if (h && h.denial_rate != null) st.denial = h.denial_rate * 100;
+    return st;
+  }
+  function bpsThrough(A) { var t = String(A.bps.meta && A.bps.meta.through || ''); return t ? MONTH[+t.slice(5, 7) - 1] + ' ' + t.slice(0, 4) : ''; }
+  function chfaQ(A) { return String(A.chfa.meta && A.chfa.meta.quarter || '').replace(/^(\d{4})-(Q\d)$/, '$2 $1'); }
+  function ym(v) { var t = String(v || ''); return /^\d{4}-\d{2}/.test(t) ? MONTH[+t.slice(5, 7) - 1] + ' ' + t.slice(0, 4) : t; }
+  function moreFewer(v) { return v > 0 ? 'more' : 'fewer'; }
+  function range(lo, hi, f) { return lo === hi ? f(lo) : f(lo) + ' to ' + f(hi); }
+
+  // The region assessment: two or three plain sentences from the figures, so they change when the data does.
+  function regionSay(name, s, st, A) {
+    var out = [], thru = bpsThrough(A).replace(/ \d{4}$/, '');
+    out.push(name + ' permitted ' + num(s.permits) + ' homes from January to ' + thru + (s.permitsChange != null ? ', ' + Math.abs(s.permitsChange).toFixed(1) + '% ' + moreFewer(s.permitsChange) + ' than a year earlier' : '') +
+      ' (' + num(s.permitsMf) + ' in buildings of two or more homes).');
+    if (s.survey.length) {
+      var lo = Math.min.apply(null, s.survey.map(function (x) { return x.vac; })), hi = Math.max.apply(null, s.survey.map(function (x) { return x.vac; }));
+      out.push(s.survey.length === 1 ? s.survey[0].name + ' apartments were ' + pct(s.survey[0].vac) + ' empty in ' + chfaQ(A) + '.' :
+        'Apartments in CHFA’s survey areas here were ' + range(lo, hi, pct) + ' empty in ' + chfaQ(A) + '.');
+    }
+    var bits = [];
+    if (s.unemp != null) bits.push('unemployment averaged ' + pct(s.unemp) + ' in 2025' + (st && st.unemp != null ? ' (Colorado ' + pct(st.unemp) + ')' : ''));
+    if (s.denial != null) bits.push(pct(s.denial) + ' of home loan applications were turned down in ' + s.loanYear + (st && st.denial != null ? ' (Colorado ' + pct(st.denial) + ')' : ''));
+    if (bits.length) out.push(bits[0].charAt(0).toUpperCase() + bits[0].slice(1) + (bits[1] ? ', and ' + bits[1] : '') + '.');
+    if (s.zoriN < s.n / 2) out.push('Data is thin here: Zillow’s rent index covers ' + s.zoriN + ' of ' + s.n + ' counties.');
+    return out.join(' ');
+  }
+
+  // The state monthly permit series over the county files' months, so the two Census releases can be set side by side.
+  var fredPermits = null;
+  function permitsNote(A) {
+    var t = String(A.bps.meta && A.bps.meta.through || ''), y = +t.slice(0, 4), m = +t.slice(5, 7), st = stateStats(A);
+    var p = fredPermits ? obs(fredPermits, 'COBPPRIV') : [], a = 0, b = 0;
+    p.forEach(function (o) { var oy = +o.date.slice(0, 4), om = +o.date.slice(5, 7); if (om <= m) { if (oy === y) a += o.value; if (oy === y - 1) b += o.value; } });
+    return '<p class="note">Region and county permits come from Census’s county year-to-date files, January to ' + esc(bpsThrough(A)) + ', so the regions add up to Colorado’s total there: ' + num(st.permits) + ' homes, ' + esc(signed(st.permitsChange)) + ' on a year. ' +
+      (a && b ? 'The Pipeline section uses Census’s monthly state series, which runs a month later; over the same January to ' + esc(MONTH[m - 1]) + ' it shows ' + num(a) + ' homes, ' + esc(signed((a / b - 1) * 100)) + '. The two releases do not match exactly: the county files include Census estimates for permit offices that did not report.' : '') + '</p>';
+  }
+  function regionsSection(A, here) {
+    if (!A) return section('econ-regions', 'Colorado by region', '', '<p role="status" class="note">Loading the county figures…</p>');
+    var st = stateStats(A), R = regions(), rows = R.map(function (r) { var s = areaStats(A, r.fips); s.r = r; return s; });
+    var fr = rows.filter(function (x) { return x.r.id === 'r-front-range'; })[0], others = rows.filter(function (x) { return x !== fr; });
+    var up = others.filter(function (x) { return x.permitsChange > 0; }).length;
+    var read = fr && st.households && st.permits ? 'The Front Range holds ' + Math.round(fr.households / st.households * 100) + '% of Colorado’s households and ' + Math.round(fr.permits / st.permits * 100) +
+      '% of its homes permitted this year, so statewide figures mostly describe it. Permits ' + (fr.permitsChange < 0 ? 'fell' : 'rose') + ' there and rose in ' + up + ' of the other ' + others.length + ' regions.' : '';
+    var cards = '<ul class="econ-regions">' + rows.map(function (s) {
+      return '<li class="econ-region' + (here && here.region && here.region.id === s.r.id ? ' is-here' : '') + '"><h3>' + esc(s.r.name) + '</h3>' +
+        '<p>' + esc(regionSay(s.r.name, s, st, A)) + '</p>' +
+        '<p class="econ-what">' + s.n + ' counties: ' + esc(s.r.fips.map(function (f) { return cname(A, f); }).join(', ')) + '.</p>' +
+        '<p><a href="#/places/economy?area=' + esc(s.r.id) + '">Focus the page on ' + esc(s.r.name) + ' →</a></p></li>';
+    }).join('') + '</ul>';
+    var trows = rows.concat([st]).map(function (s) {
+      var lo = s.survey.length ? Math.min.apply(null, s.survey.map(function (x) { return x.vac; })) : null, hi = s.survey.length ? Math.max.apply(null, s.survey.map(function (x) { return x.vac; })) : null;
+      return { region: s.r ? s.r.name : 'All of Colorado', hh: s.households, permits: s.permits, change: s.permitsChange == null ? null : Math.round(s.permitsChange * 10) / 10,
+        unemp: s.unemp == null ? null : Math.round(s.unemp * 10) / 10, vac: lo == null ? null : range(lo, hi, pct), listings: s.listingsChange == null ? null : Math.round(s.listingsChange),
+        denial: s.denial == null ? null : Math.round(s.denial * 10) / 10, id: s.r ? s.r.id : '' };
+    });
+    var thru = bpsThrough(A);
+    return section('econ-regions', 'Colorado by region', read, cards + permitsNote(A) +
+      UI.table('econ-region-t', 'Colorado’s six regions side by side', [
+        { key: 'region', label: 'Region', href: function (r) { return '#/places/economy' + (r.id ? '?area=' + r.id : ''); } },
+        { key: 'hh', label: 'Households', num: true, fmt: num, tip: 'ACS 2020–2024 five-year, summed over the region’s counties.' },
+        { key: 'permits', label: 'Homes permitted, Jan–' + thru.slice(0, 3), num: true, fmt: num, tip: 'Census Building Permits Survey county year-to-date files, ' + thru + '; includes Census estimates for offices that did not report.' },
+        { key: 'change', label: 'On a year', num: true, fmt: function (v) { return signed(v); }, tip: 'Against the same months a year earlier; left blank where either period has fewer than ' + ((A.bps.meta && A.bps.meta.change_floor) || 50) + ' homes.' },
+        { key: 'unemp', label: 'Unemployment, 2025', num: true, fmt: function (v) { return pct(v); }, tip: 'BLS LAUS 2025 annual average, each county weighted by its households (ACS).' },
+        { key: 'vac', label: 'Apartments empty', tip: 'CHFA statewide apartment survey, ' + chfaQ(A) + ': range across its survey areas whose main county is in the region. The survey leaves out the seven-county Denver/Boulder metro.' },
+        { key: 'listings', label: 'Homes listed, on a year', num: true, fmt: function (v) { return signed(v, 0); }, tip: 'Realtor.com active listings, ' + ym(A.rdc.meta && A.rdc.meta.month) + ', against a year earlier.' },
+        { key: 'denial', label: 'Loans turned down', num: true, fmt: function (v) { return pct(v); }, tip: 'CFPB HMDA ' + st.loanYear + ': denials as a share of applications decided.' }
+      ], trows, { noun: 'regions', placeholder: 'Region', clip: false }) +
+      areaSources(A));
+  }
+  function areaSources(A) {
+    return '<p class="metric-source">' + link('Census Building Permits Survey, county files', A.bps.meta && A.bps.meta.source_url) + ' (Jan–' + esc(bpsThrough(A)) + '); ' +
+      link('BLS LAUS', 'https://www.bls.gov/lau/') + ' 2025 annual average and ' + link('Census ACS 2020–2024', 'https://data.census.gov/') + ' households and income; ' +
+      link('CHFA statewide apartment survey', A.chfa.meta && A.chfa.meta.landing_url) + ', ' + esc(chfaQ(A)) + '; ' + link('Zillow Observed Rent Index', 'https://www.zillow.com/research/data/') + ', ' + esc(ym(A.zori.meta && A.zori.meta.vintage_month)) + '; ' +
+      link('Realtor.com', A.rdc.meta && A.rdc.meta.url) + ', ' + esc(ym(A.rdc.meta && A.rdc.meta.month)) + '; ' + link('CFPB HMDA', 'https://ffiec.cfpb.gov/data-browser/') + ', ' + esc(A.hmdaC.meta && (A.hmdaC.meta.years || []).slice(-1)[0] || '') + '. ' +
+      'A region adds up its counties; its unemployment rate weights each county by its households; a median is never averaged, so a region shows the range across its counties.</p>';
+  }
+
+  // The focused area's own figures: one section the findings lines point to.
+  function areaSection(A, area) {
+    var s = areaStats(A, area.fips), st = stateStats(A), thru = bpsThrough(A);
+    var t = [
+      [num(s.permits), 'Homes permitted, Jan–' + thru + (s.permitsChange != null ? ', ' + signed(s.permitsChange) + ' on a year' : ''), ''],
+      s.unemp != null ? [pct(s.unemp), 'Unemployment, 2025 average' + (area.kind === 'region' ? ' (weighted by households)' : ''), ''] : null,
+      s.survey.length ? [range(Math.min.apply(null, s.survey.map(function (x) { return x.vac; })), Math.max.apply(null, s.survey.map(function (x) { return x.vac; })), pct), 'Apartments empty, CHFA survey ' + chfaQ(A), ''] : null,
+      s.zori ? ['$' + num(s.zori.rent), 'Zillow rent index, ' + ym(A.zori.meta.vintage_month) + ' (' + signed(s.zori.yoy_change_pct) + ' on a year)', ''] : s.zoriN ? ['$' + num(s.zoriLo) + '–$' + num(s.zoriHi), 'Zillow rent index across ' + s.zoriN + ' of ' + s.n + ' counties', ''] : null,
+      [num(s.listings), 'Homes listed for sale, ' + ym(A.rdc.meta.month) + (s.listingsChange != null ? ' (' + signed(s.listingsChange, 0) + ' on a year)' : ''), ''],
+      s.denial != null ? [pct(s.denial), 'Home loan applications turned down, ' + s.loanYear + ' (' + num(s.loans) + ' loans made)', ''] : null
+    ];
+    var survey = s.survey.length ? '<h3>Apartments in CHFA’s survey areas</h3>' + UI.table('econ-area-survey', 'Stabilized market-rate apartments, ' + chfaQ(A), [
+      { key: 'name', label: 'Survey area' }, { key: 'vac', label: 'Empty', num: true, fmt: function (v) { return pct(v); } },
+      { key: 'rent', label: 'Average rent', num: true, fmt: function (v) { return '$' + num(v); }, tip: 'Asking rent before concessions.' },
+      { key: 'units', label: 'Units surveyed', num: true, fmt: num, tip: 'A small count makes the vacancy rate jumpy.' }], s.survey, { noun: 'areas', placeholder: 'Area', clip: false }) : '';
+    var counties = area.kind === 'region' ? '<h3>Each county</h3>' + UI.table('econ-area-c', 'Counties in ' + area.name, [
+      { key: 'county', label: 'County', href: function (r) { return '#/places/economy?area=' + r.f; } },
+      { key: 'permits', label: 'Homes permitted, Jan–' + thru.slice(0, 3), num: true, fmt: num },
+      { key: 'change', label: 'On a year', num: true, fmt: function (v) { return signed(v); }, tip: 'Blank where either period has fewer than ' + ((A.bps.meta && A.bps.meta.change_floor) || 50) + ' homes.' },
+      { key: 'unemp', label: 'Unemployment, 2025', num: true, fmt: function (v) { return pct(v); } },
+      { key: 'listings', label: 'Homes listed', num: true, fmt: num },
+      { key: 'denial', label: 'Loans turned down', num: true, fmt: function (v) { return pct(v); } }
+    ], area.fips.map(function (f) { var c = areaStats(A, [f]); return { f: f, county: cname(A, f), permits: c.permits, change: c.permitsChange == null ? null : Math.round(c.permitsChange * 10) / 10, unemp: c.unemp, listings: c.listings, denial: c.denial == null ? null : Math.round(c.denial * 10) / 10 }; }),
+    { noun: 'counties', placeholder: 'County', clip: false }) : '';
+    var read = regionSay(area.name, s, st, A) + (area.kind === 'county' && s.income ? ' Median household income is $' + num(s.income) + ' and the median home value $' + num(s.homePrice) + ' (ACS 2020–2024).' : '');
+    return section('econ-area', area.name + ': local figures', read, tiles(t) + survey + counties +
+      '<p>Rates, building material prices, monthly construction pay and jobs, late payments and the market odds exist only for Colorado or the U.S., so the sections below stay statewide. County construction pay and ten years of county costs are on <a href="#/places/county-costs">housing costs by county</a>; each town’s needs are in its <a href="#/places">needs assessment</a>.</p>' +
+      areaSources(A));
+  }
+
+  // The picker: All of Colorado, the six regions, the 64 counties. One select; the address keeps the choice.
+  function picker(A, area) {
+    var v = area ? area.id : '';
+    var opt = function (val, label) { return '<option value="' + esc(val) + '"' + (val === v ? ' selected' : '') + '>' + esc(label) + '</option>'; };
+    return '<form class="area-pick" data-area-route="#/places/economy"><label for="econ-area-pick">Focus on</label>' +
+      '<select id="econ-area-pick" name="area" data-area-pick="1">' + opt('', 'All of Colorado') +
+      '<optgroup label="Regions">' + regions().map(function (r) { return opt(r.id, r.name); }).join('') + '</optgroup>' +
+      (A ? '<optgroup label="Counties">' + allFips(A).map(function (f) { return opt(f, A.bps.counties[f].name); }).join('') + '</optgroup>' : '') +
+      '</select><span class="note">' + esc(area ? (area.kind === 'county' && area.region ? area.region.name + ' region' : area.kind === 'region' ? area.fips.length + ' counties' : '') : 'Or one of six regions or 64 counties') + '</span></form>';
+  }
+
+  // One line per section, each with what it found (statewide) or the focused area's figure where one exists.
+  function findings(x) {
+    var fred = x.fred, labor = x.labor, m = x.aamd && x.aamd.metro, A = x.A, area = x.area, says = [];
+    var last = function (id) { var a = obs(fred, id); return a.length ? a[a.length - 1] : null; };
+    var t10s = obs(fred, 'DGS10'), t10 = last('DGS10'), t2 = last('DGS2'), m30 = last('MORTGAGE30US'), yi = t10s.length ? yearAgoIndex(t10s) : -1;
+    var rates = t10 ? 'The 10-year Treasury is ' + pct(t10.value, 2) + ' (' + when(t10.date, 'daily') + ')' + (yi > -1 ? ', ' + signed(t10.value - t10s[yi].value, 2, ' points') + ' on a year' : '') +
+      (t2 ? '; 2-year ' + pct(t2.value, 2) : '') + (m30 ? '; 30-year mortgage ' + pct(m30.value, 2) : '') + '. National rates.' : '';
+    var sum = labor && labor.summary, cocons = obs(fred, 'COCONS');
+    var buildSay = sum ? 'Colorado construction pay ' + signed(sum.laborWageYoyPct) + (cocons.length ? ' and jobs ' + signed(yoyPct(cocons)) : '') + ' on a year (' + MON[+sum.period.slice(5, 7) - 1] + ' ' + sum.period.slice(0, 4) + ', preliminary); apartment building inputs ' + signed(sum.materialsYoyPct) + ' (U.S. prices).' : '';
+    var odds = oddsSay(x.kalshi, x.poly, x.curated);
+    if (area && A) {
+      var s = areaStats(A, area.fips), st = stateStats(A), thru = bpsThrough(A).replace(/ \d{4}$/, '');
+      says.push(['econ-area', 'Homes permitted', num(s.permits) + ' in ' + area.name + ', January to ' + thru + (s.permitsChange != null ? ', ' + Math.abs(s.permitsChange).toFixed(1) + '% ' + moreFewer(s.permitsChange) + ' than a year earlier' : '') + ' (' + num(s.permitsMf) + ' in buildings of two or more homes). Colorado: ' + signed(st.permitsChange) + ' over the same months.']);
+      var dem = [];
+      if (s.unemp != null) dem.push('Unemployment ' + pct(s.unemp) + ' (2025 average; Colorado ' + pct(st.unemp) + ')');
+      if (s.survey.length) dem.push(s.survey.length === 1 ? s.survey[0].name + ' apartments ' + pct(s.survey[0].vac) + ' empty (CHFA survey, ' + chfaQ(A) + ')' : 'apartments ' + range(Math.min.apply(null, s.survey.map(function (y) { return y.vac; })), Math.max.apply(null, s.survey.map(function (y) { return y.vac; })), pct) + ' empty across ' + s.survey.length + ' CHFA survey areas (' + chfaQ(A) + ')');
+      if (dem.length) says.push(['econ-area', 'Demand', dem.join('. ') + '.']);
+      var rh = [];
+      if (s.zori) rh.push('Zillow rent index $' + num(s.zori.rent) + ', ' + signed(s.zori.yoy_change_pct) + ' on a year (' + ym(A.zori.meta.vintage_month) + ')');
+      else if (s.zoriN) rh.push('Zillow rent index $' + num(s.zoriLo) + ' to $' + num(s.zoriHi) + ' across ' + s.zoriN + ' of ' + s.n + ' counties');
+      else rh.push('No Zillow rent index here');
+      rh.push(num(s.listings) + ' homes listed for sale' + (s.listingsChange != null ? ', ' + signed(s.listingsChange, 0) + ' on a year' : '') + (s.county && s.county.median_list_price ? '; median list price $' + num(s.county.median_list_price) : '') + ' (' + ym(A.rdc.meta.month) + ')');
+      says.push(['econ-area', 'Rents and homes for sale', rh.join('. ') + '.']);
+      if (s.denial != null) says.push(['econ-area', 'Mortgage credit', num(s.loans) + ' home loans in ' + s.loanYear + '; ' + pct(s.denial) + ' of applications turned down' + (s.denialPrev != null ? ' (' + pct(s.denialPrev) + ' in ' + s.loanPrevYear + ')' : '') + '. Colorado: ' + pct(st.denial) + '.']);
+      if (rates) says.push(['econ-money', 'What money costs', 'Same for every Colorado deal. ' + rates]);
+      if (buildSay) says.push(['econ-build', 'Cost to build', 'Statewide and U.S. only. ' + buildSay]);
+      if (odds) says.push(['econ-odds', 'Market odds', 'National and statewide only. ' + odds]);
+      says.push(['econ-regions', 'Colorado by region', 'How ' + (area.kind === 'county' && area.region ? area.region.name : area.name) + ' compares with the other regions, with each region’s counties.']);
+      return says;
+    }
+    if (rates) says.push(['econ-money', 'What money costs', rates]);
+    if (buildSay) says.push(['econ-build', 'Cost to build', buildSay]);
+    var p = obs(fred, 'COBPPRIV');
+    if (p.length) {
+      var lp = p[p.length - 1], ly = +lp.date.slice(0, 4), lm = +lp.date.slice(5, 7), a = 0, b = 0;
+      p.forEach(function (o) { var y = +o.date.slice(0, 4); if (+o.date.slice(5, 7) <= lm) { if (y === ly) a += o.value; if (y === ly - 1) b += o.value; } });
+      says.push(['econ-pipeline', 'Pipeline', num(a) + ' homes permitted in Colorado, January to ' + MONTH[lm - 1] + ' ' + ly + (b ? ', ' + Math.abs((a / b - 1) * 100).toFixed(1) + '% ' + moreFewer(a - b) + ' than the same months of ' + (ly - 1) : '') + '.']);
+    }
+    var cour = last('COUR');
+    if (cour || m) says.push(['econ-demand', 'Demand', (cour ? 'Colorado unemployment ' + pct(cour.value) + ' (' + when(cour.date) + ')' : '') + (cour && m ? '. ' : '') + (m ? 'Metro Denver apartments ' + pct(m.stabilized_vacancy_pct) + ' empty once leased up (' + aamdQuarter(x.aamd.meta) + ')' : '') + '.']);
+    if (A) {
+      var st2 = stateStats(A), R = regions().map(function (r) { var s2 = areaStats(A, r.fips); s2.r = r; return s2; }).filter(function (s2) { return s2.permitsChange != null; }).sort(function (u, v) { return v.permitsChange - u.permitsChange; });
+      if (R.length) says.push(['econ-regions', 'Colorado by region', 'Homes permitted from January to ' + bpsThrough(A).replace(/ \d{4}$/, '') + ': ' + R.map(function (s2) { return s2.r.name + ' ' + signed(s2.permitsChange); }).join(', ') + ' (Colorado ' + signed(st2.permitsChange) + '). A written read of each region, with its counties.']);
+    } else says.push(['econ-regions', 'Colorado by region', 'A written read of each of the six regions, with its counties.']);
+    if (m) says.push(['econ-rents', 'Apartment rents', 'Metro Denver average asking rent $' + num(m.average_rent) + ' (' + aamdQuarter(x.aamd.meta) + '), against $' + num(m.average_rent_year_ago) + ' a year earlier.']);
+    var c = x.census && (x.census.data || []).filter(function (r) { return r.state_fips === '08'; })[0];
+    if (c) says.push(['econ-census', 'Census snapshot', 'Colorado, ACS ' + (c.year - 4) + '–' + c.year + ': median household income $' + num(c.median_household_income) + ', median gross rent $' + num(c.median_gross_rent) + (c.occupied_housing_units ? ', ' + pct(c.renter_occupied / c.occupied_housing_units * 100) + ' of households rent' : '') + '.']);
+    var h = x.hmda;
+    if (h && h.years) { var ys = Object.keys(h.years).sort(), L = h.years[ys[ys.length - 1]], P = h.years[ys[ys.length - 2]]; says.push(['econ-credit', 'Mortgage credit', num(L.originations) + ' home loans in ' + ys[ys.length - 1] + '; lenders turned down ' + pct(L.denial_rate * 100) + ' of applications' + (P ? ' (' + pct(P.denial_rate * 100) + ' in ' + ys[ys.length - 2] + ')' : '') + '.']); }
+    if (odds) says.push(['econ-odds', 'Market odds', odds]);
+    if (x.timeline && x.timeline.events) says.push(['econ-timeline', 'Milestones', x.timeline.events.length + ' events since 2020 that moved rates, costs and housing money, each with its source.']);
+    says.push(['econ-about', 'About this data', 'Where every figure comes from, how often it updates and how changes are worked out.']);
+    return says;
+  }
+  // The market odds in one line: each Colorado Kalshi card's headline line, then Polymarket's recession odds.
+  function oddsSay(k, p, c) {
+    var out = [];
+    (k && k.items || []).filter(function (it) { return /^colorado/.test(it.metric); }).forEach(function (it) {
+      var priced = ladderChecked(it.outcomes || []).filter(function (o) { return typeof o.prob === 'number' && isFinite(o.prob); });
+      if (!priced.length) return;
+      var even = priced.filter(function (o) { return o.prob >= 0.5; });
+      var top = even.length ? even.slice().sort(function (a, b) { return a.prob - b.prob; })[0] : priced.slice().sort(function (a, b) { return b.prob - a.prob; })[0];
+      out.push((it.label || it.metric).replace(/ \([^)]*\)$/, '') + ', ' + String(top.name).toLowerCase() + ': ' + Math.round(top.prob * 100) + '%');
+    });
+    var rec = p && c && p.events ? (c.events || []).filter(function (e) { return e.role === 'recession' && p.events[e.slug]; }).map(function (e) { return { e: e, ms: parse(p.events[e.slug]) }; }).filter(function (y) { return y.ms.length && !y.ms.every(function (m) { return m.settled; }); })[0] : null;
+    var s = out.length ? 'Kalshi prices: ' + out.join('; ') + '.' : '';
+    if (rec) s += (s ? ' ' : '') + 'Polymarket, ' + rec.e.label.replace(/\?$/, '').replace(/^US /, 'U.S. ').toLowerCase().replace(/^u\.s\. recession/, 'U.S. recession') + ': ' + Math.round(rec.ms[rec.ms.length - 1].prob * 100) + '%.';
+    return s ? s + ' Prices, not forecasts.' : '';
+  }
+  function areaLead(A, area) {
+    var s = areaStats(A, area.fips), st = stateStats(A), out = '';
+    if (s.permitsChange != null) out = area.name + ' permitted ' + Math.abs(s.permitsChange).toFixed(1) + '% ' + moreFewer(s.permitsChange) + ' homes from January to ' + bpsThrough(A) + ' than a year earlier (Colorado ' + signed(st.permitsChange) + ')';
+    else out = area.name + ' permitted ' + num(s.permits) + ' homes from January to ' + bpsThrough(A).replace(/ \d{4}$/, '');
+    if (s.survey.length === 1) out += '; ' + s.survey[0].name + ' apartments are ' + pct(s.survey[0].vac) + ' empty';
+    else if (s.survey.length) out += '; apartments are ' + range(Math.min.apply(null, s.survey.map(function (y) { return y.vac; })), Math.max.apply(null, s.survey.map(function (y) { return y.vac; })), pct) + ' empty across its survey areas';
+    if (s.unemp != null) out += ', and unemployment averaged ' + pct(s.unemp) + ' in 2025';
+    return out + '.';
+  }
+
+  function view(params) {
     var title = 'Economy and building costs', s = {};
     Object.keys(FILES).forEach(function (k) { var o = {}; o[k] = FILES[k]; s[k] = UI.load(o); });
     var got = function (k) { return s[k].data ? s[k].data[k] : null; };
@@ -555,13 +822,22 @@
     var ytd = null;
     if (p.length) { var lp = p[p.length - 1], ly = +lp.date.slice(0, 4), lm = +lp.date.slice(5, 7), a = 0, b = 0; p.forEach(function (o) { var y = +o.date.slice(0, 4); if (+o.date.slice(5, 7) <= lm) { if (y === ly) a += o.value; if (y === ly - 1) b += o.value; } }); ytd = { v: b ? (a / b - 1) * 100 : NaN, lm: lm, ly: ly }; }
     var t10s = obs(fred, 'DGS10'), yi = t10s.length ? yearAgoIndex(t10s) : -1;
+    // The county files load after the statewide page draws (they are only needed for the picker and the regions).
+    var sa = UI.load(AREA_FILES), A = sa.data || null;
+    stateHmda = got('hmda');
+    fredPermits = fred;
+    var area = A ? parseArea(params && params.get ? params.get('area') : '', A) : null;
     var answer = (t10 ? 'Money costs ' + (yi > -1 && t10.value - t10s[yi].value > 0.05 ? 'more than' : yi > -1 && t10.value - t10s[yi].value < -0.05 ? 'less than' : 'about what it did') + ' a year ago' : '') +
       (ytd && isFinite(ytd.v) ? ', Colorado is permitting ' + (ytd.v < 0 ? 'fewer' : 'more') + ' homes' : '') +
       (labor && labor.summary ? ', and building here costs more: pay ' + signed(labor.summary.laborWageYoyPct) + ', materials ' + signed(labor.summary.materialsYoyPct) + ' on a year' : '') + '.';
     var m = aamd && aamd.metro;
+    if (area) answer = areaLead(A, area);
+    var say = findings({ fred: fred, labor: labor, aamd: aamd, A: A, area: area, kalshi: got('kalshi'), poly: got('poly'), curated: got('curated'), census: got('census'), hmda: got('hmda'), timeline: got('timeline') });
+    var otp = T.onThisPage(say.map(function (x) { return { id: x[0], title: x[1], say: x[2] }; }), true);
     var head = T.head({
       kind: 'data', crumbs: T.trail('places', title), title: title, answer: esc(answer),
-      meta: '<span class="scope-tag">Scope: Colorado first; national rates and readings labelled as such</span> FRED copy updated ' + esc(String(fred.updated || '').slice(0, 10)) + '.',
+      aside: picker(A, area) + (sa.error ? '<p class="note">' + esc(sa.error) + '</p>' : ''),
+      meta: '<span class="scope-tag">Scope: ' + (area ? esc(area.name) + ' where county figures exist; rates, prices and odds stay statewide or national' : 'Colorado first; national rates and readings labelled as such') + '</span> FRED copy updated ' + esc(String(fred.updated || '').slice(0, 10)) + '.',
       facts: [
         t10 ? { value: pct(t10.value, 2), label: '10-year Treasury, ' + when(t10.date, 'daily'), source: 'Treasury via FRED', href: fredLink('DGS10') } : null,
         ytd ? { value: signed(ytd.v), label: 'Colorado homes permitted, Jan–' + MON[ytd.lm - 1] + ' ' + ytd.ly + ' vs ' + (ytd.ly - 1), source: 'Census via FRED', href: fredLink('COBPPRIV') } : null,
@@ -570,11 +846,6 @@
         m ? { value: pct(m.stabilized_vacancy_pct), label: 'Metro Denver apartment vacancy, ' + aamdQuarter(aamd.meta), source: 'AAMD', href: aamd.meta.source_url } : null
       ].filter(Boolean)
     });
-    var otp = T.onThisPage([
-      { id: 'econ-money', title: 'What money costs' }, { id: 'econ-build', title: 'Cost to build' }, { id: 'econ-pipeline', title: 'Pipeline' },
-      { id: 'econ-demand', title: 'Demand' }, { id: 'econ-rents', title: 'Apartment rents' }, { id: 'econ-census', title: 'Census snapshot' }, { id: 'econ-credit', title: 'Mortgage credit' },
-      { id: 'econ-odds', title: 'Market odds' }, { id: 'econ-timeline', title: 'Milestones' }, { id: 'econ-about', title: 'About this data' }
-    ], true);
     var odds = section('econ-odds', 'Market odds', 'What traders are paying on rates, recession, inflation and housing figures. Context only: prices, not forecasts.',
       '<details class="fold econ-odds"><summary><span class="fold-title">Market-priced macro expectations (Kalshi prediction markets)</span><span class="fold-take">Colorado home prices and permits first, then U.S. housing figures.</span></summary><div class="panel">' + kalshi(got('kalshi')) + '</div></details>' +
       '<details class="fold econ-odds"><summary><span class="fold-title">Prediction markets: real estate, finance and economic outlook (Polymarket)</span><span class="fold-take">The Fed, the 10-year, mortgages, recession, growth, inflation and jobs.</span></summary><div class="panel">' + polymarket(got('poly'), got('curated')) + '</div></details>');
@@ -589,12 +860,20 @@
       ytd && isFinite(ytd.v) ? { who: 'Competition', text: 'Colorado permitted ' + Math.abs(ytd.v).toFixed(1) + '% ' + (ytd.v < 0 ? 'fewer' : 'more') + ' homes from January to ' + MONTH[ytd.lm - 1] + ' than a year earlier. ' +
         (ytd.v < -2 ? 'Fewer starts mean less competing lease-up, and a thinner contractor bench.' : ytd.v > 2 ? 'More starts mean more competing lease-up for a deal opening in two or three years.' : 'The pace is about level with last year.') } : null
     ], 'Why it matters for a deal');
-    return head + otp + money(fred, since) + build(fred, labor) + pipeline(fred, since) + demand(fred, aamd, got('fc'), since) + means + rents +
+    return head + otp + (area ? areaSection(A, area) : '') + money(fred, since) + build(fred, labor) + pipeline(fred, since) + demand(fred, aamd, got('fc'), since) + means + regionsSection(A, area) + rents +
       '<h2 class="econ-more">More indicators</h2><p class="note">Context for the four questions above: households, mortgage credit, market odds and the dates that moved them.</p>' +
       census(got('census')) + credit(got('hmda')) + odds + timeline(got('timeline')) + about(fred) +
       T.source('Federal Reserve Bank of St. Louis (FRED), BLS, Census, AAMD, FHFA, CFPB, Kalshi and Polymarket, as gathered by COHO', LIVE_PAGE, String(fred.updated || '').slice(0, 10)) +
       T.next('What to do next', [{ href: '#/deal-calculator', label: 'Test today\u2019s rates in the Quick tax credit estimate →' }, { href: '#/places/costs', label: 'See costs since 2020', secondary: true }, { href: '#/equity-pricing', label: 'Check tax credit prices', secondary: true }]);
   }
 
-  global.LabEconomy = { view: view, FILES: FILES, US: US, yearAgoIndex: yearAgoIndex, change: change, ladderChecked: ladderChecked, parse: parse };
+  // The picker moves the page to the picked area; the address keeps it, so a shared link opens the same view.
+  document.addEventListener('change', function (ev) {
+    var el = ev.target;
+    if (!el || !el.dataset || !el.dataset.areaPick) return;
+    var form = el.closest('form'), route = (form && form.dataset.areaRoute) || '#/places/economy';
+    location.hash = route + (el.value ? '?area=' + encodeURIComponent(el.value) : '');
+  });
+
+  global.LabEconomy = { view: view, areaStats: areaStats, regions: regions, parseArea: parseArea, regionSay: regionSay, AREA_FILES: AREA_FILES, FILES: FILES, US: US, yearAgoIndex: yearAgoIndex, change: change, ladderChecked: ladderChecked, parse: parse };
 })(window);

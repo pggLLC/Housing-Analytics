@@ -275,7 +275,20 @@
       ]
     }) +
       (picked ? sourceDetail(picked) : '') +
-      T.onThisPage([{ id: 'needs-attention', title: 'Needs attention' }, { id: 'ds-due', title: 'Due soon' }, { id: 'ds-groups', title: 'Freshness' }, { id: 'ds-schedule', title: 'Next 30 days' }, { id: 'ds-coverage', title: 'Coverage' }, { id: 'ds-all', title: 'Every source' }], true) +
+      (function () {
+        // What each part found (31 Dec 2026, page overviews), by the same rules the parts use.
+        var due = I.getDueSoon(30), cats = {}, cv = { full: 0, partial: 0, none: 0 };
+        all.forEach(function (x) { cats[plain(x.category) || 'Other'] = 1; cv[coverage(x)]++; });
+        var names = attention.slice(0, 3).map(function (x) { return plain(x.name); });
+        return T.onThisPage([
+          attention.length ? { id: 'needs-attention', title: 'Needs attention', say: num(attention.length) + ' aging, stale or out of reach: ' + names.join('; ') + (attention.length > 3 ? ' and ' + (attention.length - 3) + ' more.' : '.') } : null,
+          { id: 'ds-due', title: 'Due soon', say: due.length ? num(due.length) + ' sources due for a refresh in the next 30 days.' : 'No source is due for a refresh in the next 30 days.' },
+          { id: 'ds-groups', title: 'Freshness', say: 'Average freshness for each of ' + Object.keys(cats).length + ' groups.' },
+          { id: 'ds-schedule', title: 'Next 30 days', say: 'A calendar of which source runs out of its window on each day.' },
+          { id: 'ds-coverage', title: 'Coverage', say: num(cv.full) + ' of ' + num(all.length) + ' sources cover all of Colorado, ' + num(cv.partial) + ' part of it.' },
+          { id: 'ds-all', title: 'Every source', say: num(all.length) + ' sources in one table, with downloads.' }
+        ].filter(Boolean), true);
+      })() +
       freshness(all, order) +
       (attention.length ? '<h2 id="needs-attention" tabindex="-1">Needs attention</h2><ul class="pw-list">' + attention.map(function (s) {
         var u = safe(s.url);
@@ -323,8 +336,12 @@
     var card = function (it) {
       return '<a class="hub-card' + (it.lab ? '' : ' is-live') + '" href="' + esc(global.LabNav.href(it)) + '"><span class="hub-card-title">' + esc(it.label) + (it.lab ? '' : ' <span class="live-tag">live site ↗</span>') + '</span><span class="hub-card-desc">' + esc(it.desc) + '</span></a>';
     };
-    return T.head({ kind: 'hub', crumbs: [{ label: 'Home', href: '#/' }, { label: m.title }], title: m.title, answer: esc(m.question) }) +
-      m.groups.map(function (g) { return '<h2>' + esc(g.title) + '</h2><div class="hub-cards">' + g.items.map(card).join('') + '</div>'; }).join('');
+    // What the menu holds, group by group (31 Dec 2026, page overviews: a hub said only its question).
+    var gid = function (g) { return 'hub-' + g.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); };
+    var nPages = m.groups.reduce(function (t, g) { return t + g.items.length; }, 0);
+    return T.head({ kind: 'hub', crumbs: [{ label: 'Home', href: '#/' }, { label: m.title }], title: m.title, answer: esc(m.question + ' ' + nPages + ' pages in ' + m.groups.length + ' groups.') }) +
+      T.onThisPage(m.groups.map(function (g) { return { id: gid(g), title: g.title, say: g.items.length === 1 ? g.items[0].desc : g.items.map(function (it) { return it.label; }).join(', ') + '.' }; }), true) +
+      m.groups.map(function (g) { return '<h2 id="' + esc(gid(g)) + '" tabindex="-1">' + esc(g.title) + '</h2><div class="hub-cards">' + g.items.map(card).join('') + '</div>'; }).join('');
   }
 
   Shell.views.data = function (params, parts) {

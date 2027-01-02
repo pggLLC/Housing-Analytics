@@ -210,16 +210,28 @@
       answer: 'What is on Colorado ballots, what candidates have said about housing, and the offices that shape housing policy. Nonpartisan: no endorsements.'
     }) +
       UI.intro('What does this election decide about housing?', when) +
+      (function () {
+        // What each part found (31 Dec 2026, page overviews), from the same ballot file the glance reads.
+        var bs = UI.load(BALLOT_FILES), b = bs.data && ballotSummary(bs.data);
+        var settled = b ? b.on.filter(function (e) { var r = e.result; return r && (r.stage === 'unofficial' || r.stage === 'certified'); }) : [];
+        var passed = settled.filter(function (e) { return e.result.outcome === 'passed'; }).length, failed = settled.filter(function (e) { return e.result.outcome === 'failed'; }).length;
+        return T.onThisPage([
+          { id: 'el-glance-h', title: 'At a glance', say: b ? b.on.length + ' housing measures in ' + b.places + ' places on the November 3, 2026 ballot' + (settled.length ? ': ' + passed + ' passed, ' + failed + ' failed' + (b.on.length > settled.length ? ', ' + (b.on.length - settled.length) + ' without a result yet' : '') + '.' : '.') : 'Housing measures on Colorado ballots.' },
+          { id: 'sec-key-housing-policy-levers-shaped-by-elec', title: 'Policy levers', say: LEVERS.length + ' housing levers that elections shape, each with its source.' },
+          { id: 'sec-milestones-2020-to-2026', title: 'Milestones, 2020 to 2026', say: MILESTONES.length + ' housing laws and votes, ' + MILESTONES[0][0] + ' to ' + MILESTONES[MILESTONES.length - 1][0] + ', each linked to its source.' },
+          { id: 'sec-connecting-elections-to-platform-data', title: 'Where it shows in the data', say: 'Pages where a policy change shows up in COHO’s figures.' }
+        ], true, { tabs: 'headings' });
+      })() +
       ballotGlance() +
             '<div id="election-slot"></div>' +
-      '<section class="el-levers"><h2>Key housing policy levers shaped by elections</h2><div class="lever-cards">' + LEVERS.map(function (l) {
+      '<section class="el-levers" id="sec-key-housing-policy-levers-shaped-by-elec" tabindex="-1"><h2>Key housing policy levers shaped by elections</h2><div class="lever-cards">' + LEVERS.map(function (l) {
         return '<div class="lever"><h3 class="lever-title">' + esc(l[0]) + '</h3><p>' + esc(l[1]) + '</p><p class="metric-source">Source: ' +
           l[2].map(function (x) { return '<a href="' + esc(x[0]) + '">' + esc(x[1]) + '</a>'; }).join('; ') + '; read ' + esc(LEVERS_READ) + '.</p></div>';
       }).join('') + '</div></section>' +
-      '<h2>Milestones, 2020 to 2026</h2><p class="note">Each milestone links its source: Colorado General Assembly bill pages, the Legislative Council or Congress.gov. Colorado bill dates and figures rechecked on leg.colorado.gov ' + esc(LEVERS_READ) + '.</p><ol class="milestones">' + MILESTONES.map(function (m) {
+      '<h2 id="sec-milestones-2020-to-2026" tabindex="-1">Milestones, 2020 to 2026</h2><p class="note">Each milestone links its source: Colorado General Assembly bill pages, the Legislative Council or Congress.gov. Colorado bill dates and figures rechecked on leg.colorado.gov ' + esc(LEVERS_READ) + '.</p><ol class="milestones">' + MILESTONES.map(function (m) {
         return '<li><span class="ms-year">' + esc(m[0]) + '</span><div><p class="ms-title">' + esc(m[1]) + '</p><p>' + esc(m[2]) + '</p><p class="metric-source"><a href="' + esc(m[3]) + '">' + esc(m[4]) + '</a></p></div></li>';
       }).join('') + '</ol>' +
-      '<section class="el-links"><h2>Connecting elections to platform data</h2><p class="note">Where policy changes show up in COHO’s data.</p><div class="research-cards">' + EL_LINKS.map(function (l) {
+      '<section class="el-links" id="sec-connecting-elections-to-platform-data" tabindex="-1"><h2>Connecting elections to platform data</h2><p class="note">Where policy changes show up in COHO’s data.</p><div class="research-cards">' + EL_LINKS.map(function (l) {
         return '<a class="hub-card" href="' + esc(l[0]) + '"><span class="hub-card-title">' + esc(l[1]) + '</span><span class="hub-card-desc">' + esc(l[2]) + '</span></a>';
       }).join('') + '</div></section>' +
       T.next('Next', [{ href: '#/legislation', label: 'Housing laws COHO tracks →' }, { href: '#/calendar', label: 'Deadlines and events', secondary: true }]);
@@ -527,13 +539,21 @@
       return { deal: global.LabDeals ? global.LabDeals.summaryHref(a) : null, name: a.name, town: a.town, county: a.county, agency: a.agency, program: a.program, year: a.yearLabel, homes: a.homes, amount: a.agency === 'CHFA' ? a.credits : a.dollars,
         amountNote: a.agency === 'CHFA' ? 'credits a year' : (a.dollarsBasis === 'requested' ? 'requested' : ''), url: a.sourceUrl, source: a.sourceTitle, developer: a.developer };
     });
-    return headFor({ ledger: s.data.ledger, rows: s.data.rows, dola: s.data.dola, documents: s.data.documents }) + chips + yearPick + UI.intro('Where has state housing money gone?', finding) +
+    // What each part found (31 Dec 2026, page overviews), from the figures the parts print.
+    var otp = T.onThisPage([
+      { id: 'money-flow', title: 'Who paid for what', say: finding },
+      { id: 'money-agencies', title: 'By agency', say: AGENCY_ORDER.map(function (k) { var b = whole.byAgency[k] || { awards: 0 }; return M.AGENCIES[k].label + ': ' + measureText(b, k) + ', ' + num(b.awards) + ' awards'; }).join('; ') + '.' },
+      county ? null : { id: 'money-map', title: 'By county', say: mapFinding.replace(/\.?$/, '.') },
+      { id: 'money-matrix', title: 'By ' + (county ? 'town' : 'county') + ' and program', say: 'Each ' + (county ? 'town' : 'county') + '’s awards by agency and program, side by side.' },
+      { id: 'money-every', title: 'Every award', say: num(rows.length) + ' awards, each linked to the list it came from' + (M.csv ? '; download them as a spreadsheet.' : '.') }
+    ].filter(Boolean), true);
+    return headFor({ ledger: s.data.ledger, rows: s.data.rows, dola: s.data.dola, documents: s.data.documents }) + chips + yearPick + UI.intro('Where has state housing money gone?', finding) + otp +
       (county ? '<p><a href="' + esc(q('county', null)) + '">← All of Colorado</a></p>' : '') +
       // The funding flow comes first, right under the answer (visual redesign, 4 Dec 2026): who paid for what, drawn.
-      flowFigure(d, picked, county ? ' in ' + where : '', params.get('flow'), function (k) { return q('flow', k); }) + T.source('CHFA, OEDIT and DOLA award lists, as gathered by COHO', LIVE + 'where-housing-money-goes.html', day(d.ledger.meta && d.ledger.meta.generated_at)) +
-      cards + map +
-      matrix(d, county ? M.filter(base, { county: county }) : base, MATRIX_ROWS[params.get('rows')] ? params.get('rows') : (county ? 'town' : 'county'), q) + T.source('CHFA, OEDIT and DOLA award lists, as gathered by COHO', LIVE + 'where-housing-money-goes.html', day(d.ledger.meta && d.ledger.meta.generated_at)) +
-      '<h2>Every award' + (county ? ' in ' + esc(where) : '') + '</h2>' +
+      '<div id="money-flow" tabindex="-1">' + flowFigure(d, picked, county ? ' in ' + where : '', params.get('flow'), function (k) { return q('flow', k); }) + '</div>' + T.source('CHFA, OEDIT and DOLA award lists, as gathered by COHO', LIVE + 'where-housing-money-goes.html', day(d.ledger.meta && d.ledger.meta.generated_at)) +
+      '<div id="money-agencies" tabindex="-1">' + cards + '</div><div id="money-map" tabindex="-1">' + map + '</div>' +
+      '<div id="money-matrix" tabindex="-1">' + matrix(d, county ? M.filter(base, { county: county }) : base, MATRIX_ROWS[params.get('rows')] ? params.get('rows') : (county ? 'town' : 'county'), q) + '</div>' + T.source('CHFA, OEDIT and DOLA award lists, as gathered by COHO', LIVE + 'where-housing-money-goes.html', day(d.ledger.meta && d.ledger.meta.generated_at)) +
+      '<h2 id="money-every" tabindex="-1">Every award' + (county ? ' in ' + esc(where) : '') + '</h2>' +
       UI.table('money-awards', 'Each award, as its list prints it', [
         { key: 'name', label: 'Project', href: function (r) { return r.deal; }, tip: 'The project as the award list prints it. A linked name opens COHO’s sourced deal summary.' },
         { key: 'town', label: 'Town' },
@@ -1042,7 +1062,20 @@
       if (h1 >= 0) lines.splice(h1, 1);
       body = '<div class="guide-body digest-body">' + R.render(lines.join('\n')) + '</div>';
     }
-    return head0(stamp) +
+    // What each part found: every section of the edition with its first sentence, read from the rendered text (31 Dec 2026).
+    // Each section heading gets its own id here, so the list's links land on it.
+    var says = [], used = {}, plain = function (h) { return h.replace(/<[^>]+>/g, ' ').replace(/&#39;|&rsquo;/g, '’').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ').replace(/\s+([.,;:!?])/g, '$1').trim(); };
+    if (md.text != null && R) body = body.replace(/<h2>([\s\S]*?)<\/h2>(\s*<(p|ol|ul)[^>]*>([\s\S]*?)<\/\3>)?/g, function (all, h, next, tag, inner) {
+      var t = plain(h), id = 'sec-' + (t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'part');
+      while (used[id]) id += '-2';
+      used[id] = 1;
+      if (!/^Colorado Housing Week|^How this edition/i.test(t)) {
+        var text = plain(tag === 'p' ? inner : (inner.match(/<li[^>]*>([\s\S]*?)<\/li>/) || [0, inner])[1]), first = (text.match(/^.*?[.!?](?=\s|$)/) || [text])[0];
+        says.push({ id: id, title: t, say: first.length > 220 ? first.slice(0, 217).replace(/\s+\S*$/, '') + '…' : first });
+      }
+      return '<h2 id="' + id + '" tabindex="-1">' + h + '</h2>' + (next || '');
+    });
+    return head0(stamp) + (says.length ? T.onThisPage(says, true, { tabs: 'headings' }) : '') +
       '<article id="dg-edition" aria-label="' + esc(ed.title) + '"><h2>' + esc(ed.title) + '</h2>' + body + '</article>' +
       (eds.length > 1 ? '<section id="dg-past"><h2>Earlier editions</h2><ul>' + eds.map(function (e) {
         return '<li><a href="#/digest?date=' + esc(e.date) + '"' + (e.date === ed.date ? ' aria-current="page"' : '') + '>' + esc(longDate(e.window_start)) + ' to ' + esc(longDate(e.window_end)) + '</a></li>';

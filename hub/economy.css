@@ -65,3 +65,15 @@
 }
 .econ-sec .fold > summary { display: grid; grid-template-columns: minmax(0, 1fr); }
 .econ-sec .fold > .panel { padding: 1rem; }
+
+/* Focus on a region or county, and the six region cards (paul, 31 Dec 2026). */
+.area-pick { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin: .75rem 0 0; }
+.area-pick label { font-weight: 700; }
+.area-pick select { min-height: 44px; font-size: 16px; min-width: min(100%, 16rem); }
+.area-pick .note { margin: 0; }
+.econ-regions { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); }
+.econ-region { padding: .9rem 1rem; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--c-blue, var(--green)); border-radius: 10px; min-width: 0; }
+.econ-region.is-here { border-color: var(--green); border-top-color: var(--green); }
+.econ-region h3 { margin: 0 0 .35rem; }
+.econ-region p { margin: 0 0 .5rem; }
+.econ-region a { display: inline-flex; align-items: center; min-height: 44px; }

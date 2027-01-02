@@ -984,10 +984,22 @@
         // the old cost page, which now opens this one).
         { value: String(events.length), label: 'Events marked', source: 'Policy timeline', jump: 'cc-events' }
       ]
-    }) + chart + means + tariffs +
+    }) + (function () {
+      // What each part found (31 Dec 2026, page overviews), from the same series the parts draw.
+      var m = (s.data.cc && s.data.cc.monthly) || {}, pay = m.SMU08000002000000003, jobs = m.SMU08000002000000001;
+      var yo = function (x) { return x && x.yoy && x.yoy.basis !== 'pts' ? (x.yoy.value >= 0 ? '+' : '−') + Math.abs(x.yoy.value).toFixed(1) + '%' : null; };
+      var mo = function (x) { var p = String(x.latest.period || '').split('-'); return MONTHS[+p[1] - 1] ? MONTHS[+p[1] - 1] + ' ' + p[0] : x.latest.period; };
+      return T.onThisPage([
+        { id: 'costs-chart', title: 'Prices since 2020', say: answer.replace(/^Apartment building materials/, 'Apartment materials') + ' National prices.' },
+        tariffs ? { id: 'costs-tariffs', title: 'Tariffs', say: 'What the tariffs in force do to material prices, with their sources.' } : null,
+        { id: 'cc-events', title: 'What happened along the way', say: events.length + ' events marked on the chart, each with its source. A marker is not a cause.' },
+        { id: 'costs-materials', title: 'Materials', say: 'Lumber, steel, cement and other input prices, month by month.' },
+        pay && pay.latest ? { id: 'costs-labor', title: 'Labor', say: 'Colorado construction pay $' + (+pay.latest.value).toFixed(2) + ' an hour (' + mo(pay) + (pay.latest.preliminary ? ', preliminary' : '') + (yo(pay) ? ', ' + yo(pay) + ' on a year' : '') + ')' + (jobs && jobs.latest && yo(jobs) ? '; jobs ' + yo(jobs) + ' (not seasonally adjusted).' : '.') + ' Trade wages for Colorado and its metros.' } : null
+      ].filter(Boolean), true, { tabs: 'headings' });
+    })() + '<div id="costs-chart" tabindex="-1">' + chart + '</div>' + means + tariffs +
       '<h2 id="cc-events" tabindex="-1">What happened along the way</h2>' + list +
       '<p class="note">' + esc(tl.meta.note) + ' Events checked ' + esc(tl.meta.as_of) + '. A marker shows when an event happened, not that it moved prices.</p>' +
-      materials(s.data.fred) + labor(s.data) +
+      '<div id="costs-materials" tabindex="-1">' + materials(s.data.fred) + '</div>' + labor(s.data) +
       T.next('What to do next', [{ href: '#/deal-calculator', label: 'Test costs in the Quick tax credit estimate →' }, { href: '#/places/incentives', label: 'See which towns offer fee relief', secondary: true }, { href: '#/places/economy', label: 'Rates, permits and jobs', secondary: true }]);
   }
 

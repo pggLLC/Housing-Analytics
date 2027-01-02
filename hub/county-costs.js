@@ -71,6 +71,7 @@
     return T && T.fold ? T.fold(esc(title), esc(take), body, { id: id, level: level || 2 }) : section(id, title, body, level);
   }
   // The answer line for one measure's folded part: the highest and lowest county.
+  var lcFirst = function (t) { return t.charAt(0).toLowerCase() + t.slice(1); };
   function endsTake(rows, M) {
     var have = rows.filter(function (r) { return M[3](r) != null; }).sort(function (a, b) { return M[3](b) - M[3](a); });
     if (!have.length) return 'No county has a figure.';
@@ -384,8 +385,16 @@
         { value: pct1(bB / bU * 100), label: 'Renters paying 30%+', source: 'Census ACS B25070', href: SRC.b25070[1] },
         { value: signed(y1), label: 'Home prices, ' + quarter(last.date) + ' vs a year earlier', source: 'FHFA via FRED', href: SRC.costhpi[1] }
       ]
-    }) + T.onThisPage([{ id: 'cc-map', title: 'Maps' }, { id: 'cc-snap', title: 'Snapshot' }, { id: 'cc-key', title: 'Ten years of change' }, { id: 'cc-win', title: 'Rent change' }, { id: 'cc-change', title: 'Getting worse' },
-      { id: 'cc-hpi', title: 'Home prices' }, { id: 'cc-cost', title: 'Construction costs' }, { id: 'cc-model', title: 'What predicts price growth' }, { id: 'cc-methods', title: 'Methods' }, { id: 'cc-all', title: 'Every county' }], true) +
+    }) + T.onThisPage([{ id: 'cc-map', title: 'Maps', say: MEASURES.length + ' county measures to map. ' + M[1] + ': ' + lcFirst(endsTake(rows, M)) },
+      { id: 'cc-snap', title: 'Snapshot', say: 'Home prices ' + signed(y1) + ' on a year (' + quarter(last.date) + '); a two-bedroom at Fair Market Rent is ' + money(oor.fmr_2br) + ' a month and takes $' + (oor.two_br_housing_wage || 0).toFixed(2) + ' an hour (2026).' },
+      { id: 'cc-key', title: 'Ten years of change', say: (hpi10 == null ? '' : 'Home prices +' + hpi10.toFixed(1) + '% over ten years; ') + (qa && qb ? 'construction pay +' + ((qb / qa - 1) * 100).toFixed(1) + '% (' + qy[0] + ' to ' + qy[qy.length - 1] + '). ' : '') + (drivers[0] ? 'Strongest predictor of price growth: ' + drivers[0].f.toLowerCase() + '.' : '') },
+      { id: 'cc-win', title: 'Rent change', say: 'Median rent by county, 2020–2024 against 2010–2014 and 2005–2009, on maps.' },
+      { id: 'cc-change', title: 'Getting worse', say: 'Where renters became more stretched, or home prices outgrew income.' },
+      { id: 'cc-hpi', title: 'Home prices', say: 'Ten-year FHFA price change: ' + lcFirst(endsTake(rows, byId('hpi10'))) },
+      { id: 'cc-cost', title: 'Construction costs', say: (mfS ? 'Materials for apartment buildings cost ' + Math.round(mfS.points[mfS.points.length - 1][1] - 100) + '% more in ' + whenOf(mfS) + ' than in January 2015. ' : '') + 'Construction pay: ' + lcFirst(endsTake(rows, byId('wages'))) },
+      { id: 'cc-model', title: 'What predicts price growth', say: drivers.length ? 'A model across the counties ranks ' + drivers.length + ' factors; ' + drivers[0].f.toLowerCase() + ' carries the most weight. A description, not a forecast.' : '' },
+      { id: 'cc-methods', title: 'Methods', say: 'Survey windows, the price index, and the price, pay and permit series behind each map.' },
+      { id: 'cc-all', title: 'Every county', say: 'All 64 counties in one sortable table.' }], true) +
       mapSec + snapshot + means + findings + current + windows + changeSec + hpiSec + costSec + model + methods + table + sources +
       T.source('Census ACS, FHFA, BLS and Census Building Permits Survey, as the county housing costs article reads them', CC_SRC, built) +
       T.next('What to do next', [{ href: picked ? '#/place/' + picked : '#/places', label: picked ? 'Open this county\u2019s needs assessment \u2192' : 'Open your county\u2019s needs assessment \u2192' }, { href: '#/market', label: 'Run a market check', secondary: true }, { href: '#/places/costs', label: 'See construction costs since 2020', secondary: true }]);
@@ -696,7 +705,18 @@
       { text: 'Buildings of five or more homes are where tax credit and market-rate apartments get built, so their share shows how deep a place\u2019s rental market is.' },
       r.level === 'state' ? { text: 'This page reads the newest one-year survey, ' + esc(String(yr)) + ', for the state. Housing costs by county reads the five-year survey so all 64 counties compare on the same years, so its figures differ slightly.' } : null
     ]);
-    return head(name, (r.pct_mf != null || r.renter != null) ? esc(finding) : null) + T.onThisPage([{ id: 'mf-snap', title: 'Snapshot' }, { id: 'mf-struct-h', title: 'Building types' }, { id: 'mf-inv', title: 'Affordable inventory' }, { id: 'mf-ten', title: 'Renters' }, { id: 'mf-yb', title: 'Year built' }, { id: 'mf-lead', title: 'Leaderboards' }, { id: 'mf-all', title: 'Every county' }, { id: 'mf-help', title: 'What to look for' }], true) +
+    return head(name, (r.pct_mf != null || r.renter != null) ? esc(finding) : null) + T.onThisPage((function () {
+      var ybT = YB.reduce(function (a, y) { return a + (r.yb[y[0]] || 0); }, 0), ybOld = ['built_1970_1979', 'built_1960_1969', 'built_1950_1959', 'built_1940_1949', 'built_1939_earlier'].reduce(function (a, k) { return a + (r.yb[k] || 0); }, 0);
+      var lt = inv && lihtc ? (lihtc.properties || 0) : 0;
+      return [{ id: 'mf-snap', title: 'Snapshot', say: num(r.totalHU) + ' homes' + (r.rent ? '; median rent ' + money(r.rent) + ' a month' : '') + (r.value ? ', median home value ' + money(r.value) : '') + ' (' + yr + ').' },
+        { id: 'mf-struct-h', title: 'Building types', say: r.pct_mf != null ? pct1(r.pct_mf) + ' of ' + num(r.totalHU) + ' homes are in buildings of five or more.' : 'Homes by size of building.' },
+        { id: 'mf-inv', title: 'Affordable inventory', say: inv ? num(inv.total_records) + ' affordable properties on record (' + num(inv.total_units) + ' homes), ' + num(lt) + ' of them tax credit properties.' : 'No affordable properties on record for ' + name + '.' },
+        { id: 'mf-ten', title: 'Renters', say: (r.renter != null ? pct1(r.renter) + ' of households rent' : 'Renters') + (r.burdened != null ? '; ' + pct1(r.burdened) + ' of renters pay 30% or more of income.' : '.') },
+        { id: 'mf-yb', title: 'Year built', say: ybT ? Math.round(ybOld / ybT * 100) + '% of homes were built before 1980.' : 'Year built is not published here.' },
+        { id: 'mf-lead', title: 'Leaderboards', say: (topMf[0] ? 'Highest multifamily share: ' + countyOnly(topMf[0].name) + ' (' + pct1(topMf[0].pct_mf) + ')' : '') + (topL[0] ? '; most tax credit homes: ' + (cn[topL[0].k] || topL[0].k) + ' (' + num(topL[0].l.units) + ').' : '.') },
+        { id: 'mf-all', title: 'Every county', say: 'Renters, rent and tax credit buildings for all 64 counties.' },
+        { id: 'mf-help', title: 'What to look for', say: 'How to read the mix for a deal: building types, tax credits, age of stock.' }];
+    })(), true) +
       geo + structure + snapshot + means + inventory + tenure + ybSec + boards + every + helps + dataSec +
       T.source('Census ACS data profile DP04, and CHFA, HUD and USDA property records', MF_SRC, String(d.snap.meta.pulled_at_utc || '').slice(0, 10)) +
       T.next('What to do next', [{ href: g === '08' ? '#/places' : '#/place/' + g, label: g === '08' ? 'Open a place’s needs assessment →' : 'Open the full needs assessment →' }, { href: '#/market', label: 'Run a market check', secondary: true }, { href: '#/opportunity/portfolio', label: 'See every tax credit property', secondary: true }]);
