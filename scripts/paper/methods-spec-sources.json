@@ -509,6 +509,28 @@
       "reviewed": "2026-12-28"
     },
     {
+      "section": "m-quick-mix",
+      "title": "Quick tax credit estimate: suggested home sizes",
+      "sources": [
+        {
+          "file": "hub/deal-quick.js",
+          "function": "marketMix",
+          "sha": "0f10a94ea7a8a885"
+        },
+        {
+          "file": "hub/deal-quick.js",
+          "function": "evenGrid",
+          "sha": "0be3a10c11bd9d3f"
+        },
+        {
+          "file": "hub/deal-quick.js",
+          "function": "rentedLine",
+          "sha": "c6e0a6aab19b2fa4"
+        }
+      ],
+      "reviewed": "2027-01-02"
+    },
+    {
       "section": "m-quick-fill",
       "title": "Quick tax credit estimate: gap suggestion",
       "sources": [
@@ -714,6 +736,23 @@
         }
       ],
       "reviewed": "2027-01-01"
+    },
+    {
+      "section": "m-finder-awards",
+      "title": "Opportunity Finder: awards on record and last award",
+      "sources": [
+        {
+          "file": "hub/finder.js",
+          "function": "cityKey",
+          "sha": "6db79f714146bb3e"
+        },
+        {
+          "file": "hub/finder.js",
+          "function": "buildRows",
+          "sha": "85bd4bb2e8112dd7"
+        }
+      ],
+      "reviewed": "2027-01-02"
     }
   ]
 }

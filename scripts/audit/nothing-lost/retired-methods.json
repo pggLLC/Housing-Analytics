@@ -186,6 +186,27 @@
       "methods_text_approved": true,
       "rechecks": [],
       "methods_text_approved_on": "2026-12-29 (paul card, 'Approve as written')"
+    },
+    {
+      "id": "quick-mix-per-size-count",
+      "what": "The quick estimate's suggested home sizes (hub/deal-quick.js marketMix): PMAMarketScoring.chfaQualifiedRenters run once per bedroom size as if it were the only size offered, so a household counted toward every size it fit (a median 1.37 times the qualifying households across 97 places), and each income level split on its own renters.",
+      "why": "Double counting, and a split that changed from one income level to the next (CHFA 2027-2028 QAP 3.O asks for income levels spread proportionately through the bedroom mix).",
+      "analysis": "Backtest against the bedroom mix of family tax credit homes built in 91 Colorado places (HUD LIHTC, HUD ArcGIS service, placed in service through 2020; deal sizing doc 1 Jan 2027, project files deal-sizing-2026-12-29/backtest.js + score.py; rerun 2 Jan 2027 with the retired method's pooled fallback for a level with no qualifying renters, which adds 2 places, Codex on HA #3666): error (homes of every 100 that would change size) 34.6 old vs 32.0 new, paired 2.6 points less (bootstrap 95% 1.6 to 3.6), better in 65 of 91; Front Range 4.7 (3.6 to 5.8); rest of state 0.7 (-0.8 to 2.3). Worse by more than 5 points in Buena Vista, Salida, Vail, Yuma, La Junta, Alma (1 to 2 properties each).",
+      "replaced_by": "Each qualifying household counted once at the smallest home it fits (one engine run per income level with 1-3 bedrooms offered), one bedroom split for every level (evenGrid), renter homes by bedrooms shown beside as a check (Methods #m-quick-mix).",
+      "might_return_if": "A rerun on HUD's full LIHTC file (through 2024) or lease-up and waiting-list data by size shows the per-size count predicting built or leased sizes clearly better.",
+      "recheck_on": [
+        "HUD LIHTC database annual release",
+        "ACS 5-year release"
+      ],
+      "methods_anchor": "#m-retired-quick-mix-2027-01",
+      "status": "retired",
+      "retired": "2027-01-01",
+      "pr": "lab #765; HA port",
+      "rerun": "scripts/audit/backtests/quick-mix-vs-built.js then quick-mix-score.py (header has the HUD fetch); compare A (retired) with Bone (current) on family_all.",
+      "next_recheck": "2027-12-31",
+      "methods_text_approved": true,
+      "methods_text_approved_on": "2027-01-02 (paul card, 'Approve and merge when green'; 91-place figures after Codex on HA #3666)",
+      "rechecks": []
     }
   ]
 }

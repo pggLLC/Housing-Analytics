@@ -68,7 +68,10 @@
     "ownership-flat-property-tax": [],
     "ownership-flat-insurance": [],
     "prop123-baseline-six-percent": [],
-    "concept-screen-hard-cost": []
+    "concept-screen-hard-cost": [],
+    "quick-mix-per-size-count": [
+      "m-quick-mix"
+    ]
   },
   "vintages": [
     {

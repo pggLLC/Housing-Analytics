@@ -21,7 +21,7 @@
   "policy-hub.html"
  ],
  "lab": {
-  "commit": "a3b22289b9c36f706ffc6e93b58663a92e93fb35",
+  "commit": "f79c8211a7b4db7add1b301cd172e544462286d0",
   "dirty": false
  },
  "files": {
@@ -56,7 +56,7 @@
   "hub/deal-extras.js": "d478870e4ac6c87ce7e9c22d46b5bd05a90002a3e6a68262cb097669fef343c5",
   "hub/deal-file.js": "2dd9a64be47ec1d5c1e219078268f68b15c2097f897357ba8eb1157c9ea18a53",
   "hub/deal-quick-sale.js": "e4a459f0ea09295862e2458c17f71dbf78b27b0c7b3568a443b10b79ed8310aa",
-  "hub/deal-quick.js": "eb2fab540c9b05da968d511f4c84f103a81afa682abd1ae7e9b46d454c0ce54a",
+  "hub/deal-quick.js": "89bc0bb56eb2740c24c9a8f7f90950868174a3991b67c6f7bd65c9c4b1be5667",
   "hub/deal-tool.js": "b32ae5de81956223c023458050c09a223a719ea2fc15663bc40bd91e99d3f0f9",
   "hub/deal-town.js": "6f8933bb7d77b97a9b96c027b6277e783b3a0e492f4f024a5e3be611ba19205b",
   "hub/deals.js": "636f1d4c6b024ac32b62ab5c80f170993c81479086af30031cf8b1633232e14b",
@@ -72,7 +72,7 @@
   "hub/fin-chapters.css": "5cd2a8f04c142efb00cabe50fa3fa1bd5680cc98fb94fd6048397c25ceb61d16",
   "hub/fin-chapters.js": "cbd2d88bf55f690ad8b22b3c25c88e407aeb8742a5601c5a3030a4d2d534b4b3",
   "hub/financials.js": "b963465c3a1b4f55d44d5d46e4d6d6e4b47bd68d5b2875306d80b702121832a9",
-  "hub/finder.js": "970abc3822142b97040de7567425bd0efc7d12ee9cf404efb0c48dcb4b94f7f6",
+  "hub/finder.js": "bb9e2f8522ec4b21a64cfd414e6e7602d9a5c86a5bc16a6b429185dab57a9964",
   "hub/geocode.js": "1430df14fecc8911dde2b493c3990942b4aa58b80ff293e7303b2e0d2f26f96f",
   "hub/guide-extract.js": "a64f2404ac5c5809e7ac115981e3da792ae00d310798992c25c50f2608589dea",
   "hub/guide.js": "4f0ea7b0675899bcdcbb62559bd58067eec299b8da98d65a05d4f8135a543fcd",
