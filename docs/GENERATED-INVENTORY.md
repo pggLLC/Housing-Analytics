@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2027-01-02T08:33:09.200Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2027-01-02T12:52:47.990Z. Do not edit by hand.
 
 ---
 
