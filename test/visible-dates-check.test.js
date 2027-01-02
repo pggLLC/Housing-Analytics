@@ -196,6 +196,18 @@ function test(name, fn) {
   await test('"Submit by the end of 2026" keeps its by', () => {
     assert.strictEqual(passedDates('Submit by the end of 2026.', TODAY).length, 1);
   });
+  // Codex review of HA #3663, twelfth round.
+  await test('"2026 Q4" is a quarter', () => {
+    assert.strictEqual(passedDates('Next report expected 2026 Q4.', TODAY).length, 1);
+    assert.strictEqual(passedDates('Next report expected 2026 Q4.', '2026-12-31').length, 0);
+  });
+  await test('a date alone on its line is read with the label below it', () => {
+    assert.strictEqual(passedDates('December 31, 2026\nNext CHFA round date: Full application due', TODAY).length, 1);
+    assert.strictEqual(passedDates('December 31, 2026\nGrand opening held', TODAY).length, 0);
+  });
+  await test('"used to be due" is a former deadline', () => {
+    assert.strictEqual(passedDates('Applications used to be due December 31, 2026.', TODAY).length, 0);
+  });
   await test('route list keeps one route per page and hash path', () => {
     assert.deepStrictEqual(routeList(path.join(FIX, 'routes.txt')), ['hub.html#/economy', 'missing.html', 'old-page.html']);
   });
