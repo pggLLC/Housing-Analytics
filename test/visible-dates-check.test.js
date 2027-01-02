@@ -76,6 +76,18 @@ function test(name, fn) {
   await test('?classic=1 is kept: it shows the old page instead of forwarding it', () => {
     assert.ok(routeList(path.join(ROOT, 'scripts/audit/nothing-lost/routes.txt')).includes('housing-legislation-2026.html?classic=1'));
   });
+  // Codex review of HA #3663, third round.
+  await test('"due to DOLA by" a passed date is flagged', () => {
+    assert.strictEqual(passedDates('It is due to DOLA by December 31, 2026 and must follow DOLA’s method.', TODAY).length, 1);
+  });
+  await test('a deadline said to be missed or met is not flagged', () => {
+    assert.strictEqual(passedDates('Missed the November 1, 2026 deadline.', TODAY).length, 0);
+    assert.strictEqual(passedDates('The deadline of December 31, 2026 has been met.', TODAY).length, 0);
+  });
+  await test('no-break spaces inside a date are read as spaces', () => {
+    assert.strictEqual(passedDates('Applications due 31\u00a0December\u00a02026.', TODAY).length, 1);
+    assert.strictEqual(passedDates('Next report expected Q3\u00a02026.', TODAY).length, 1);
+  });
   await test('route list keeps one route per page and hash path', () => {
     assert.deepStrictEqual(routeList(path.join(FIX, 'routes.txt')), ['hub.html#/economy', 'missing.html', 'old-page.html']);
   });

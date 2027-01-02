@@ -43,10 +43,11 @@ const PATTERNS = [
 // A date counts when one of these words sits just before it (or just after, as in "the 31 December 2026 deadline"),
 // and none of OVER does. Words like "effective", "approved" or "released" are history, so they are not here.
 export const FORWARD = /\b(due(?! to\b)|deadline|expected|next|upcoming|opens?|closes?|(?:apply|submit|file|renew|review|decide[sd]?) by|starts?|begins?|launch(?:es)?|scheduled|will|coming|forthcoming|takes effect|check(?:ed)? again|goes live|arrives?)\b/i;
-export const OVER = /\b(ended|closed|was due|were due|passed|expired|has closed|have closed|ago|last|took effect|was scheduled|were scheduled|was expected|already|over now|no longer|renewal pending|published|released|approved|adopted|signed|checked|read on|as of|fetched|queried|opened|began|started|broke ground|moved? in|moving in|ribbon|grand opening|completed|topped out|Status: Open|was|were|had|held|lapsed|restored|tested|updated|re-read|posted|marked|dated|created|not|extended|postponed|delayed|superseded|replaced|moved to|pushed back)\b/i;
+export const OVER = /\b(ended|closed|was due|were due|passed|expired|has closed|have closed|ago|last|took effect|was scheduled|were scheduled|was expected|already|over now|no longer|renewal pending|published|released|approved|adopted|signed|checked|read on|as of|fetched|queried|opened|began|started|broke ground|moved? in|moving in|ribbon|grand opening|completed|topped out|Status: Open|was|were|had|held|lapsed|restored|tested|updated|re-read|posted|marked|dated|created|not|extended|postponed|delayed|superseded|replaced|moved to|pushed back|missed|met)\b/i;
 // A web address, for spotting a cited source's title and date (see passedDates).
 const CITATION = /\b[a-z0-9-]+\.(?:com|org|gov|net|us|edu|info)\b/i;
 const BEFORE = 40, AFTER = 35;
+const BY = /\bby\s+$/i;
 
 function mon(s) { const k = s.toLowerCase().replace(/\./, '').slice(0, 3); return MONTHS.findIndex((x) => x.startsWith(k)) + 1; }
 function ymd(y, m, d) { return m > 0 && d > 0 && d <= 31 ? `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}` : null; }
@@ -101,8 +102,9 @@ function dateMatches(s) {
 export function passedDates(text, today) {
   const out = [];
   const seen = new Set();
-  for (const s of sentences(text)) {
-    if (s.length > 600 || !FORWARD.test(s)) continue;
+  // No-break and thin spaces (from &nbsp;) read as spaces, so "Q3&nbsp;2026" is a date like "Q3 2026".
+  for (const s of sentences(String(text).replace(/[\u00a0\u2007\u202f]/g, ' '))) {
+    if (s.length > 600) continue;
     for (const d of dateMatches(s)) {
       const { a, b, end } = d;
       if (end >= today) continue;
@@ -113,7 +115,8 @@ export function passedDates(text, today) {
       const cb = before.split(CLAUSE); before = cb[cb.length - 1];
       after = after.split(CLAUSE)[0];
       const near = before + ' \u2026 ' + after;
-      if (!FORWARD.test(near) || OVER.test(near)) continue;
+      // "by" right before a date is a deadline too ("due to DOLA by December 31, 2026").
+      if (!(FORWARD.test(near) || BY.test(before)) || OVER.test(near)) continue;
       const key = s + '|' + d.text;
       if (seen.has(key)) continue;
       seen.add(key);
