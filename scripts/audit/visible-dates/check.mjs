@@ -46,7 +46,10 @@ const PATTERNS = [
 // A date counts when one of these words sits just before it (or just after, as in "the 31 December 2026 deadline"),
 // and none of OVER does. Words like "effective", "approved" or "released" are history, so they are not here.
 export const FORWARD = /\b(due(?! to\b)|deadline|expected|next|upcoming|opens?|closes?|(?:apply|submit|file|renew|review|decide[sd]?) by|starts?|begins?|launch(?:es)?|scheduled|will|coming|forthcoming|takes effect|check(?:ed)? again|goes live|arrives?)\b/i;
-export const OVER = /\b(ended|closed|was due|were due|passed|expired|has closed|have closed|ago|last|took effect|was scheduled|were scheduled|was expected|already|over now|no longer|renewal pending|published|released|approved|adopted|signed|checked|read on|as of|fetched|queried|opened|began|started|broke ground|moved? in|moving in|ribbon|grand opening|completed|topped out|Status: Open|was|were|had|held|lapsed|restored|tested|updated|re-read|posted|marked|dated|created|not|extended|postponed|delayed|superseded|replaced|moved to|pushed back|missed|met)\b/i;
+export const OVER = /\b(ended|closed|was due|were due|passed|expired|has closed|have closed|ago|last|took effect|was scheduled|were scheduled|was expected|already|over now|no longer|renewal pending|published|released|approved|adopted|signed|checked|read on|as of|fetched|queried|opened|began|started|broke ground|moved? in|moving in|ribbon|grand opening|completed|topped out|Status: Open|was|were|had|held|lapsed|restored|tested|updated|re-read|posted|marked|dated|created|not|superseded|replaced|missed|met|cancell?ed|withdrawn)\b/i;
+// Words that move a date: the date before them is over ("the 31 December 2026 deadline has been extended"), the date
+// after them is the new one and is still read ("extended to 31 December 2026").
+const SHIFTED = /\b(extended|postponed|delayed|moved|pushed back|rescheduled)\b/i;
 // A web address, for spotting a cited source's title and date (see passedDates).
 const CITATION = /\b[a-z0-9-]+\.(?:com|org|gov|net|us|edu|info)\b/i;
 const BEFORE = 40, AFTER = 35;
@@ -119,7 +122,7 @@ export function passedDates(text, today) {
       after = after.split(CLAUSE)[0];
       const near = before + ' \u2026 ' + after;
       // "by" right before a date is a deadline too ("due to DOLA by December 31, 2026").
-      if (!(FORWARD.test(near) || BY.test(before)) || OVER.test(near)) continue;
+      if (!(FORWARD.test(near) || BY.test(before)) || OVER.test(near) || SHIFTED.test(after)) continue;
       const key = s + '|' + d.text;
       if (seen.has(key)) continue;
       seen.add(key);
@@ -150,9 +153,10 @@ export function routeList(file, only) {
     const r = line.trim();
     if (!r || r.startsWith('//')) continue;
     // ?classic=1 shows an old page as written instead of forwarding it (js/path-resolver.js), so it is kept.
-    const keep = /[?&]classic(=[^&#]*)?/.exec(r.split('#')[0]);
+    // So do ?next=, ?step= and ?new=: the page then stays put and its wording follows them (js/path-resolver.js).
+    const q = (r.split('#')[0].split('?')[1] || '').split('&').filter((kv) => /^(classic|next|step|new)(=|$)/.test(kv));
     const base = r.replace(/\?[^#]*$/, '').replace(/(#\/[^?]*)\?.*$/, '$1').replace(/^([^#?]*)\?[^#]*/, '$1');
-    seen.add(keep ? base.replace(/^([^#]*)/, '$1?' + keep[0].slice(1)) : base);
+    seen.add(q.length ? base.replace(/^([^#]*)/, '$1?' + q.join('&')) : base);
   }
   return [...seen].sort();
 }
@@ -259,6 +263,8 @@ export function report(o, { routes, pages, failed }) {
 /** Reports go outside the checkout: the audit must never write into the repository or the site it reads. */
 export function outsideRepo(dest, root = ROOT) {
   const abs = path.resolve(dest);
+  // A link as the destination, even a dangling one, could point anywhere: refused.
+  try { if (fs.lstatSync(abs).isSymbolicLink()) return false; } catch (e) { /* not there yet */ }
   let dir = abs;
   while (!fs.existsSync(dir)) dir = path.dirname(dir); // the nearest folder that exists, links resolved
   const real = path.join(fs.realpathSync(dir), path.relative(dir, abs));
@@ -275,7 +281,7 @@ export function writeDump(dir, pages, root = ROOT) {
     let isLink = false;
     try { isLink = fs.lstatSync(file).isSymbolicLink(); } catch (e) { /* not there yet */ }
     if (isLink) throw new Error('refusing to write through a link: ' + file);
-    if (!outsideRepo(file, root)) throw new Error('refusing to write inside the repository: ' + file);
+    if (!outsideRepo(path.dirname(file), root) || !outsideRepo(file, root)) throw new Error('refusing to write inside the repository: ' + file);
     fs.writeFileSync(file, `# ${landed}\n# routes: ${p.routes.join(' ')}\n\n${p.text}\n`);
   }
 }

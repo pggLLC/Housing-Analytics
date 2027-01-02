@@ -109,6 +109,24 @@ function test(name, fn) {
     assert.ok(fs.readFileSync(path.join(dir, 'other.html.txt'), 'utf8').includes('z'));
     fs.rmSync(dir, { recursive: true, force: true });
   });
+  // Codex review of HA #3663, fifth round.
+  await test('the new date of an extension is read; the old one is not', () => {
+    assert.strictEqual(passedDates('The extended deadline is December 31, 2026.', TODAY).length, 1);
+    assert.strictEqual(passedDates('The deadline has been extended to December 31, 2026.', TODAY).length, 1);
+    assert.strictEqual(passedDates('The December 31, 2026 deadline has been extended.', TODAY).length, 0);
+  });
+  await test('a cancelled deadline is not flagged', () => {
+    assert.strictEqual(passedDates('Applications due December 31, 2026 have been cancelled.', TODAY).length, 0);
+  });
+  await test('?next= and ?step= are kept: the page stays put and its wording follows them', () => {
+    assert.ok(routeList(path.join(ROOT, 'scripts/audit/nothing-lost/routes.txt')).includes('select-jurisdiction.html?next=recommendation.html&step=5'));
+  });
+  await test('a report path that is a link, even a dangling one, is refused', () => {
+    const dir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'vd-out-'));
+    fs.symlinkSync(path.join(ROOT, 'no-such-file.md'), path.join(dir, 'report.md'));
+    assert.strictEqual(outsideRepo(path.join(dir, 'report.md')), false);
+    fs.rmSync(dir, { recursive: true, force: true });
+  });
   await test('route list keeps one route per page and hash path', () => {
     assert.deepStrictEqual(routeList(path.join(FIX, 'routes.txt')), ['hub.html#/economy', 'missing.html', 'old-page.html']);
   });
