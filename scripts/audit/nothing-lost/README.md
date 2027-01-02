@@ -67,7 +67,7 @@ checks that page's routes; data-only changes check none (figures go through the 
 
 ## Proofs
 `drop-tests.py` plants each kind of loss in a copy of an inventory and checks the score catches it (44 kinds on the full
-baseline of main, 21 Dec; 60 from 2 Jan 2027 (five `form`-line cases: a hidden link now shown passes; the same line must not pass a deleted,
+baseline of main, 21 Dec; 63 from 2 Jan 2027 (eight `form`-line cases: a hidden link or an address-less download now shown passes; the same line must not pass a deleted,
 repointed or hidden link; a `moved` line still passes a link that went), 55 from 27 Dec, adding the two changes of form that must pass, three near misses that must
 still fail, and six allow-list cases). CI runs it on each shard's base as a self-test; on a small shard most kinds have no target and are
 skipped.
