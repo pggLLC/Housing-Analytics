@@ -46,10 +46,13 @@ for (const g of Object.keys(byPlace)) {
   // A today: per tier split of equal homes, then summed = average of per-tier shares
   const A = { '1br': 0, '2br': 0, '3br': 0 }, B = { '1br': 0, '2br': 0, '3br': 0 }, Bh = { '1br': 0, '2br': 0, '3br': 0 }, Ah = { '1br': 0, '2br': 0, '3br': 0 };
   const runs = SIZES.map(b => M.chfaQualifiedRenters(demand, limits, tracts, TIERS, [b], opts));
-  let okA = true, okB = true, thinCells = 0;
+  // As the retired marketMix did: no mix when any run has no value; a level with no qualifying renters at any size
+  // takes the split pooled over all levels (splitHomes(..., wts.byTier[t]) || splitHomes(..., wts.all)).
+  let okA = !runs.some(r => r.value == null), okB = true, thinCells = 0;
+  const perTier = {};
+  TIERS.forEach(t => { const w = {}; SIZES.forEach((b, i) => { w[b] = runs[i].byTier[t] > 0 ? runs[i].byTier[t] : 0; Ah[b] += w[b]; if (w[b] < 10) thinCells++; }); perTier[t] = w; });
   TIERS.forEach(t => {
-    const w = {}; SIZES.forEach((b, i) => { w[b] = runs[i].byTier[t] || 0; Ah[b] += w[b]; if (w[b] < 10) thinCells++; });
-    const s = share(w); if (!s) okA = false; else SIZES.forEach(b => A[b] += s[b] / 4);
+    const s = share(perTier[t]) || share(Ah); if (!s) okA = false; else SIZES.forEach(b => A[b] += s[b] / 4);
     const r = M.chfaQualifiedRenters(demand, limits, tracts, [t], SIZES, opts); const wb = r.byBedroom || {};
     SIZES.forEach(b => Bh[b] += wb[b] || 0);
     const sb = share(wb); if (!sb) okB = false; else SIZES.forEach(b => B[b] += sb[b] / 4);
