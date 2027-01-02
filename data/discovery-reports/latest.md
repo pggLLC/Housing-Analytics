@@ -1,6 +1,6 @@
 # Data Source Discovery Report
 
-**Scan timestamp:** 2027-01-01T15:58:14.036Z
+**Scan timestamp:** 2027-01-02T14:38:58.414Z
 
 ## Summary
 
@@ -14,7 +14,7 @@
 
 ## 🆕 New Unregistered Sources
 
-- `data/_manifest.json` (1011 KB)
+- `data/_manifest.json` (1013 KB)
 - `data/_qa-status.json` (7 KB)
 - `data/affordable-housing/chfa-awards/2026-round-one.json` (16 KB)
 - `data/affordable-housing/chfa-awards/2026-round-two.json` (29 KB)
@@ -42,7 +42,7 @@
 - `data/amenities/transit_stops_co.geojson` (2342 KB)
 - `data/amenities/transit_stops_statewide_co.geojson` (3877 KB)
 - `data/audit/chfa-qap-watch.json` (3487 KB)
-- `data/audit/funding-watch.json` (724 KB)
+- `data/audit/funding-watch.json` (713 KB)
 - `data/audit/open-confirms.json` (2 KB)
 - `data/audit/owner-lists.json` (12 KB)
 - `data/audit/quarantine-candidates.json` (0 KB)
@@ -234,7 +234,7 @@
 - `data/derived/market-analysis/neighborhood_access.json` (3961 KB)
 - `data/derived/market-analysis/site_opportunities.json` (9 KB)
 - `data/derived/market-analysis/subsidy_layers.json` (2 KB)
-- `data/discovery-reports/latest.json` (306 KB)
+- `data/discovery-reports/latest.json` (308 KB)
 - `data/entitled-land/findings.json` (2 KB)
 - `data/environmental/epa-superfund-co.json` (334 KB)
 - `data/environmental/fema-flood-co.geojson` (2 KB)
@@ -803,7 +803,7 @@
 - `data/hna/jurisdiction-metrics-digest/0869810.json` (45 KB)
 - `data/hna/jurisdiction-metrics-digest/0870112.json` (46 KB)
 - `data/hna/jurisdiction-metrics-digest/0870195.json` (47 KB)
-- `data/hna/jurisdiction-metrics-digest/0870250.json` (46 KB)
+- `data/hna/jurisdiction-metrics-digest/0870250.json` (47 KB)
 - `data/hna/jurisdiction-metrics-digest/0870360.json` (47 KB)
 - `data/hna/jurisdiction-metrics-digest/0870525.json` (47 KB)
 - `data/hna/jurisdiction-metrics-digest/0870580.json` (47 KB)
@@ -1092,7 +1092,7 @@
 - `data/hna/projections/08123.json` (6 KB)
 - `data/hna/projections/08125.json` (6 KB)
 - `data/hna/projections/places.json` (1054 KB)
-- `data/hna/ranking-index.json` (3365 KB)
+- `data/hna/ranking-index.json` (3366 KB)
 - `data/hna/ranking-scenarios/balanced.json` (49 KB)
 - `data/hna/ranking-scenarios/commuter-pressure.json` (49 KB)
 - `data/hna/ranking-scenarios/large-gap.json` (49 KB)
@@ -1946,7 +1946,7 @@
 - `data/policy/chfa-awards-historical.json` (11 KB)
 - `data/policy/chfa-common-app-tables.json` (14 KB)
 - `data/policy/chfa-watchlist.json` (10 KB)
-- `data/policy/co-developer-funding-guide.json` (441 KB)
+- `data/policy/co-developer-funding-guide.json` (442 KB)
 - `data/policy/colorado-deal-rules.json` (2 KB)
 - `data/policy/county-ownership.json` (8 KB)
 - `data/policy/county-parcel-sources.json` (22 KB)
@@ -2014,9 +2014,9 @@
 - `data/policy/where-to-build-context.json` (34 KB)
 - `data/policy_briefs.json` (1035 KB)
 - `data/policy_briefs_curated.json` (460 KB)
-- `data/polymarket-curated.json` (6 KB)
-- `data/polymarket-data.json` (19 KB)
-- `data/polymarket-history.json` (309 KB)
+- `data/polymarket-curated.json` (7 KB)
+- `data/polymarket-data.json` (8 KB)
+- `data/polymarket-history.json` (310 KB)
 - `data/processed/co_county_housing_indicators.geojson` (447 KB)
 - `data/processed/rent_burden_crosscheck.json` (648 KB)
 - `data/provenance/deal-calculator.json` (3 KB)
@@ -2027,7 +2027,7 @@
 - `data/qct-colorado-2027.json` (392 KB)
 - `data/reports/a11y-baseline.json` (15 KB)
 - `data/reports/data-source-health.json` (8 KB)
-- `data/reports/developer-url-health.json` (20 KB)
+- `data/reports/developer-url-health.json` (18 KB)
 - `data/reports/repo-link-audit.json` (1965 KB)
 - `data/research-journal.json` (93 KB)
 - `data/resort-workforce-housing-programs.json` (159 KB)
@@ -2043,10 +2043,10 @@
 
 ## ⏳ Aging Sources
 
-- undefined — 300 days since last update
-- undefined — 300 days since last update
-- undefined — 334 days since last update
-- undefined — 308 days since last update
-- undefined — 306 days since last update
-- undefined — 312 days since last update
-- undefined — 294 days since last update
+- undefined — 301 days since last update
+- undefined — 301 days since last update
+- undefined — 335 days since last update
+- undefined — 309 days since last update
+- undefined — 307 days since last update
+- undefined — 313 days since last update
+- undefined — 295 days since last update
