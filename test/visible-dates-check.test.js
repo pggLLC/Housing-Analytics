@@ -302,6 +302,16 @@ function test(name, fn) {
   await test('"then expected" is a former expectation', () => {
     assert.strictEqual(passedDates('Groundbreaking reported (completion then expected in spring 2025)', TODAY).length, 0);
   });
+  // Codex review of HA #3663, twenty-third round.
+  await test('"cancels its planned" is a cancelled plan', () => {
+    assert.strictEqual(passedDates('2023-11-30\tDenver cancels its planned micro-community at 5000 Tower Road', TODAY).length, 0);
+  });
+  await test('"Q4-2026" is a quarter', () => {
+    assert.strictEqual(passedDates('Next report expected Q4-2026.', TODAY).length, 1);
+  });
+  await test('an "unless" condition does not cancel the deadline', () => {
+    assert.strictEqual(passedDates('Applications are due December 31, 2026 unless an extension is approved.', TODAY).length, 1);
+  });
   await test('route list keeps one route per page and hash path', () => {
     assert.deepStrictEqual(routeList(path.join(FIX, 'routes.txt')), ['hub.html#/economy', 'missing.html', 'old-page.html']);
   });
