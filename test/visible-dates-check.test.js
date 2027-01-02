@@ -258,6 +258,14 @@ function test(name, fn) {
   await test('?g= is kept: reports and recommendations need a place', () => {
     assert.ok(routeList(path.join(ROOT, 'scripts/audit/nothing-lost/routes.txt')).some((r) => /#\/report\?g=/.test(r)));
   });
+  // Codex review of HA #3663, eighteenth round.
+  await test('"not confirmed" qualifies a target, it does not cancel it', () => {
+    assert.strictEqual(passedDates('Completion expected December 2026 (not yet confirmed).', TODAY).length, 1);
+    assert.strictEqual(passedDates('Status: completion targeted September 2026, not confirmed', TODAY).length, 1);
+  });
+  await test('"Built and open (October 2024)" is history', () => {
+    assert.strictEqual(passedDates('Status: Built and open (October 2024).', TODAY).length, 0);
+  });
   await test('route list keeps one route per page and hash path', () => {
     assert.deepStrictEqual(routeList(path.join(FIX, 'routes.txt')), ['hub.html#/economy', 'missing.html', 'old-page.html']);
   });
