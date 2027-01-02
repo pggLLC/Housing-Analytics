@@ -122,7 +122,7 @@
       "badge": "Inflation",
       "color": "#b84500",
       "label": "Inflation Peak in 2026",
-      "description": "Whether monthly inflation (CPI) passes each level. Higher inflation raises construction material costs, which leaves less room under capped tax credit rents.",
+      "description": "Whether inflation over 12 months (CPI, year over year) passes each level in any month of 2026. Higher inflation raises construction material costs, which leaves less room under capped tax credit rents.",
       "kpi": "Inflation > 4% in 2026"
     },
     {
