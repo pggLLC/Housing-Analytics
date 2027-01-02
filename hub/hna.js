@@ -300,7 +300,11 @@
         hudRaw[k] = o; hud[k] = o == null || o < 0 ? null : n != null && n > o ? n : o;
       });
     }
-    return { definition: SHOWN_DEFINITION, census: census, censusBandAlone: censusRaw, censusUsesGapFile: !!(place && place.rec), hud: hud, hudBandAlone: hudRaw };
+    // The definition names the dataset the record is built on (Codex QA F01, 31 Dec 2026): since 29 Dec 2026 the 30-80%
+    // tiers are HUD CHAS on both sides, with a Census ACS step from 80% to 100%. The key stays "census" for old readers.
+    var rec = place && place.rec, chas = rec && rec.demand_source === 'chas_renter_by_hamfi';
+    var definition = { census: chas ? SHOWN_DEFINITION.census.replace('Census ACS 5-year, as on the page', 'HUD CHAS, price only, as on the page; 100% AMI adds the Census ACS step from 80% to 100%') : SHOWN_DEFINITION.census, hud: SHOWN_DEFINITION.hud };
+    return { definition: definition, priceOnlySource: chas ? 'HUD CHAS' : 'Census ACS', census: census, censusBandAlone: censusRaw, censusUsesGapFile: !!rec, hud: hud, hudBandAlone: hudRaw };
   }
   // One row per published figure: its key, value, source, vintage and the geography it is measured for.
   function csvOf(digest, geoid) {
@@ -318,7 +322,7 @@
       var k = 'ami_gap_' + b + 'pct', m = ms[k];
       if (!m) return;
       var v = shownAll.census[b];
-      rows.push([geoid, k + '_shown_never_falls', v == null ? '' : v, sourceOf(m, sctx), m.source_id || '', m.as_of || '', m.geography_level || '', v == null ? 'not published' : (m.confidence || ''), v == null ? (whyMissing(m) || '') : '', SHOWN_DEFINITION.census]);
+      rows.push([geoid, k + '_shown_never_falls', v == null ? '' : v, sourceOf(m, sctx), m.source_id || '', m.as_of || '', m.geography_level || '', v == null ? 'not published' : (m.confidence || ''), v == null ? (whyMissing(m) || '') : '', shownAll.definition.census]);
     });
     // HUD's affordable-and-available count, the page's headline, under its own keys and source.
     var h = hudFor(geoid);

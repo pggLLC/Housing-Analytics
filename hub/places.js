@@ -69,7 +69,7 @@
     countyProxy: function (county) { return { level: 'county-proxy', countyName: county }; },
     county: { level: 'county' },
     state: { level: 'state' },
-    gap: function (isCounty) { return { level: 'calculated', where: isCounty ? 'this county' : 'this place', from: 'Census household incomes and rents against HUD income limits' }; }
+    gap: function (isCounty) { return { level: 'calculated', where: isCounty ? 'this county' : 'this place', from: GAPSRC ? 'HUD CHAS renter households and rents against HUD income limits' : 'Census household incomes and rents against HUD income limits' }; }
   };
 
   // Tools for any place, grouped by the question a visitor brings. Anything in the hub that is not
@@ -366,7 +366,7 @@
     // Gemini round 16, picks 1 and 2 (paul 11-05): the finding is the title, and the figure's label is the
     // finding plus its source, so a reader who sees only the graphic gets both.
     var what = 'Renter households and the homes priced for them, by income' + (name ? ', ' + name : '');
-    return '<figure class="gap-chart"' + (lead ? ' aria-label="' + esc((global.LabTpl && global.LabTpl.alt || function (f, s) { return f + '. Source: ' + s + '.'; })(lead, 'Census ACS, HUD')) + '"' : ' aria-labelledby="gap-chart-title"') + '>' +
+    return '<figure class="gap-chart"' + (lead ? ' aria-label="' + esc((global.LabTpl && global.LabTpl.alt || function (f, s) { return f + '. Source: ' + s + '.'; })(lead, gapChas(f.rec) ? 'HUD CHAS' : 'Census ACS, HUD')) + '"' : ' aria-labelledby="gap-chart-title"') + '>' +
       '<figcaption id="gap-chart-title"><strong>' + esc(lead || what) + '</strong>' + (lead ? '<span class="gap-what">' + esc(what) + '</span>' : '') + scope(at || f.at || AT.gap(false)) +
       '<span class="note">Each row is one income band. A home is priced for a band when its gross rent is no more than 30% of the band\u2019s income limit; renters with higher incomes can also rent it. Every home counted here is already rented, so more homes than renters in a band does not mean spare homes; who rents those homes is in the fold under the bars. Running totals, at or below each band, are under each label.</span></figcaption>' +
       '<ul class="legend"><li><span class="key households"></span>Renter households in the band</li><li><span class="key homes"></span>Homes priced for the band</li></ul>' +
@@ -441,17 +441,17 @@
     // at 30, 50 and 80% AMI, HUD's thin bar), led by the two named counts for the story band and the range between them.
     var pairFirst = want === 'bands' && who && who.pair ? who.pair : null;
     if (pairFirst) finding = pairFirst.title + '.';
-    if (who && !pairFirst) return '<figure class="ladder has-hud ladder-who" aria-label="' + esc((global.LabTpl && global.LabTpl.alt || function (f, s) { return f + '. Source: ' + s + '.'; })(who.head + ' ' + who.story, 'HUD CHAS, Census ACS')) + '">' +
+    if (who && !pairFirst) return '<figure class="ladder has-hud ladder-who" aria-label="' + esc((global.LabTpl && global.LabTpl.alt || function (f, s) { return f + '. Source: ' + s + '.'; })(who.head + ' ' + who.story, gapChas(f.rec) ? 'HUD CHAS' : 'HUD CHAS, Census ACS')) + '">' +
       // Plain words on first use (audit CP-11, 17 Dec 2026): the headline is the first thing a phone shows, so the
       // acronyms in it are spelled out under it, by the shared list every page head uses.
       '<figcaption><strong>' + esc(who.head) + '</strong>' + (global.LabTpl && global.LabTpl.firstTerms ? global.LabTpl.firstTerms(who.head) : '') + '</figcaption>' + who.body + '<p class="metric-source">HUD CHAS counts of renter households, of rentals by rent and who rents them, and of homes vacant for rent. ' +
-      'Each band includes every lower income, and its shortfall never falls as the band widens. The price-only column is Census. Small places carry wide margins. ' +
+      'Each band includes every lower income, and its shortfall never falls as the band widens. The price-only column is ' + (gapChas(f.rec) ? 'HUD CHAS' : 'Census ACS') + '. Small places carry wide margins. ' +
       srcLine(srcs) + '</p></figure>';
     // Homes short never falls as the band widens (paul, 25 Nov 2026: one rule on every page; Codex whole-site review W1,
     // 6 Dec 2026): each row shows the band's nested shortfall (placeFacts' shortNested, the HNA's own figure), not the
     // band's raw count, so this strip on Recommendation and the county overview agrees with the HNA. The per-100 ratio stays raw.
     var w = function (v) { return Math.min(100, v / 1.5).toFixed(1); };
-    return '<figure class="ladder' + (hudRows.length ? ' has-hud' : '') + '" aria-label="' + esc((global.LabTpl && global.LabTpl.alt || function (f, s) { return f + '. Source: ' + s + '.'; })(finding, hudRows.length ? 'Census ACS, HUD CHAS' : 'Census ACS, HUD')) + '">' +
+    return '<figure class="ladder' + (hudRows.length ? ' has-hud' : '') + '" aria-label="' + esc((global.LabTpl && global.LabTpl.alt || function (f, s) { return f + '. Source: ' + s + '.'; })(finding, gapChas(f.rec) ? 'HUD CHAS' : hudRows.length ? 'Census ACS, HUD CHAS' : 'Census ACS, HUD')) + '">' +
       '<figcaption><strong>' + esc(finding) + '</strong></figcaption>' + (pairFirst ? pairFirst.html : '') +
       // "Homes short" as dots (Gemini round 5, question 19; big visual pass 11-06): 100 renter households at or below
       // 30% AMI, filled where a home is priced for them. Desktop only; the bars carry the same figure on a phone.
@@ -657,7 +657,12 @@
   function placeRow(entry, d) {
     var rec = d && d.gapPlace.places[entry.geoid];
     var s = rec ? shortfall(rec, '30', d.gapPlace.meta.gap_sign) : null;
-    var line = rec ? num(rec.renter_households_total) + ' renter households' + (s != null ? (s > 0 ? ' · ' + num(s) + ' short at or below 30% AMI' : ' · no shortfall at or below 30% AMI') : '') : null;
+    // HUD's own small-sample rule, as the place card reads it (MIN_RENTERS renter households at the band): below it
+    // the search gives no count, never "no shortfall" (Codex QA F05, 31 Dec 2026; Haswell read "no shortfall" on 13).
+    var hx = rec ? hudFor({ rec: rec }, d) : null, h30 = hx && hx.tiers && hx.tiers['30'];
+    var thin = h30 && typeof h30.renter_households === 'number' && h30.renter_households < MIN_RENTERS;
+    var line = rec ? num(rec.renter_households_total) + ' renter households' + (thin ? ' · too few for HUD to count a shortfall at or below 30% AMI'
+      : s != null ? (s > 0 ? ' · ' + num(s) + ' short at or below 30% AMI' : ' · as many homes priced for renters at or below 30% AMI as such renters') + ' (' + (gapChas(rec) ? 'HUD CHAS' : 'Census') + ', price alone)' : '') : null;
     return '<li><a href="#/place/' + esc(entry.geoid) + '" data-route-path="' + esc(entry.path) + '">' + esc(entry.label) + '</a>' +
       (line ? '<p class="note">' + esc(line) + '</p>' : '') +
       '<a class="use-link" href="' + esc(useHref(entry)) + '">Save to a project</a></li>';
