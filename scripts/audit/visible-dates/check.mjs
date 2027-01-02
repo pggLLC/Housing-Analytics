@@ -31,6 +31,9 @@ const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 
 const MON = '(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sept?(?:ember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\\.?';
 // Each pattern returns the last day the date covers, so "Q3 2026" passes only after 30 September 2026.
 const PATTERNS = [
+  // A span of days in one month ends on its last day: "December 1–15, 2026", "1–15 December 2026".
+  { re: new RegExp('\\b' + MON + ' (\\d{1,2})\\s*(?:–|—|-|to|through)\\s*(\\d{1,2}),? (20\\d\\d)\\b', 'gi'), end: (m) => ymd(+m[4], mon(m[1]), +m[3]) },
+  { re: new RegExp('\\b(\\d{1,2})\\s*(?:–|—|-|to|through)\\s*(\\d{1,2}) ' + MON + ',? (20\\d\\d)\\b', 'gi'), end: (m) => ymd(+m[4], mon(m[3]), +m[2]) },
   { re: new RegExp('\\b(\\d{1,2})(?:st|nd|rd|th)? ' + MON + ',? (20\\d\\d)\\b', 'gi'), end: (m) => ymd(+m[3], mon(m[2]), +m[1]) },
   { re: new RegExp('\\b' + MON + ' (\\d{1,2})(?:st|nd|rd|th)?,? (20\\d\\d)\\b', 'gi'), end: (m) => ymd(+m[3], mon(m[1]), +m[2]) },
   { re: /\b(20\d\d)-(\d\d)-(\d\d)\b/g, end: (m) => ymd(+m[1], +m[2], +m[3]) },
@@ -72,7 +75,8 @@ export function sentences(text) {
 // Words that join two dates into one span ("Q4 2026–Q1 2027", "December 2026 to March 2027"): the span ends on the later.
 const RANGE = /^\s*(?:–|—|-|to|through|until)\s*$/i;
 // A clause ends at these marks, so a "last checked" in one clause does not cancel a "next review" in another.
-const CLAUSE = /[;·|\t]/;
+// A dated timeline row is judged by its words like any other line.
+const CLAUSE = /[;·|]/; // not a tab: a table row's cells read together ("Applications due<tab>December 31, 2026")
 
 function dateMatches(s) {
   const found = [];
@@ -108,7 +112,6 @@ export function passedDates(text, today) {
     for (const d of dateMatches(s)) {
       const { a, b, end } = d;
       if (end >= today) continue;
-      if (a === 0 && s[b] === '\t') continue; // a timeline row: "2026-08-25<tab>Demolition begins"
       // A cited source: a web address in the sentence and the date in brackets right after a title, "(2025-09-03)".
       if (CITATION.test(s) && s[a - 1] === '(' && s[b] === ')') continue;
       let before = s.slice(Math.max(0, a - BEFORE), a), after = s.slice(b, b + AFTER);
@@ -263,6 +266,20 @@ export function outsideRepo(dest, root = ROOT) {
   return real !== repo && !real.startsWith(repo + path.sep);
 }
 
+/** Write each landed page's text to dir. Never through a link left in a reused folder, never into the repository. */
+export function writeDump(dir, pages, root = ROOT) {
+  fs.mkdirSync(dir, { recursive: true });
+  for (const [landed, p] of pages) {
+    const name = landed.replace(/[^A-Za-z0-9._-]+/g, '_').replace(/^_+|_+$/g, '') || 'home';
+    const file = path.join(dir, name.slice(0, 150) + '.txt');
+    let isLink = false;
+    try { isLink = fs.lstatSync(file).isSymbolicLink(); } catch (e) { /* not there yet */ }
+    if (isLink) throw new Error('refusing to write through a link: ' + file);
+    if (!outsideRepo(file, root)) throw new Error('refusing to write inside the repository: ' + file);
+    fs.writeFileSync(file, `# ${landed}\n# routes: ${p.routes.join(' ')}\n\n${p.text}\n`);
+  }
+}
+
 async function main() {
   const o = args(process.argv.slice(2));
   for (const k of ['md', 'json', 'dump']) {
@@ -270,13 +287,7 @@ async function main() {
   }
   const res = await crawl(o);
   const out = report(o, res);
-  if (o.dump) {
-    fs.mkdirSync(o.dump, { recursive: true });
-    for (const [landed, p] of res.pages) {
-      const name = landed.replace(/[^A-Za-z0-9._-]+/g, '_').replace(/^_+|_+$/g, '') || 'home';
-      fs.writeFileSync(path.join(o.dump, name.slice(0, 150) + '.txt'), `# ${landed}\n# routes: ${p.routes.join(' ')}\n\n${p.text}\n`);
-    }
-  }
+  if (o.dump) writeDump(o.dump, res.pages);
   if (o.md) fs.writeFileSync(o.md, out.md);
   if (o.json) { const { md, ...rest } = out; fs.writeFileSync(o.json, JSON.stringify(rest, null, 1) + '\n'); }
   console.log(`visible-dates: ${out.routes} routes, ${out.pages} pages, ${out.flags.length} passed dates, ${out.moved.length} moved, ${out.failed.length} not read`);

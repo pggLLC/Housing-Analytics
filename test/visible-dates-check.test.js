@@ -17,7 +17,7 @@ function test(name, fn) {
 
 (async () => {
   const mod = await import(path.join(ROOT, 'scripts/audit/visible-dates/check.mjs'));
-  const { passedDates, routeList, crawl, report, outsideRepo } = mod;
+  const { passedDates, routeList, crawl, report, outsideRepo, writeDump } = mod;
   const TODAY = '2027-01-04';
 
   await test('flags a passed quarter and a passed deadline', () => {
@@ -87,6 +87,27 @@ function test(name, fn) {
   await test('no-break spaces inside a date are read as spaces', () => {
     assert.strictEqual(passedDates('Applications due 31\u00a0December\u00a02026.', TODAY).length, 1);
     assert.strictEqual(passedDates('Next report expected Q3\u00a02026.', TODAY).length, 1);
+  });
+  // Codex review of HA #3663, fourth round.
+  await test('a table row reads its cells together, either way round', () => {
+    assert.strictEqual(passedDates('Applications due\tDecember 31, 2026', TODAY).length, 1);
+    assert.strictEqual(passedDates('December 31, 2026\tApplications due', TODAY).length, 1);
+    assert.strictEqual(passedDates('2026-08-25\tDemolition began', TODAY).length, 0);
+  });
+  await test('a span of days in one month ends on its last day', () => {
+    assert.deepStrictEqual(passedDates('Applications are due December 1–15, 2026.', TODAY).map((x) => x.ends), ['2026-12-15']);
+    assert.deepStrictEqual(passedDates('Applications are due 1–15 December 2026.', TODAY).map((x) => x.ends), ['2026-12-15']);
+  });
+  await test('the text dump never writes through a link', () => {
+    const dir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'vd-dump-'));
+    const target = path.join(dir, 'target.txt');
+    fs.writeFileSync(target, 'keep');
+    fs.symlinkSync(target, path.join(dir, 'hub.html_economy.txt'));
+    assert.throws(() => writeDump(dir, new Map([['hub.html#/economy', { routes: ['x'], text: 'y' }]])), /through a link/);
+    assert.strictEqual(fs.readFileSync(target, 'utf8'), 'keep');
+    writeDump(dir, new Map([['other.html', { routes: ['other.html'], text: 'z' }]]));
+    assert.ok(fs.readFileSync(path.join(dir, 'other.html.txt'), 'utf8').includes('z'));
+    fs.rmSync(dir, { recursive: true, force: true });
   });
   await test('route list keeps one route per page and hash path', () => {
     assert.deepStrictEqual(routeList(path.join(FIX, 'routes.txt')), ['hub.html#/economy', 'missing.html', 'old-page.html']);
