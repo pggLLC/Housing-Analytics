@@ -1303,16 +1303,20 @@
     var now = new Date();
     return (now.getFullYear() - Number(m[1])) * 12 + (now.getMonth() + 1 - Number(m[2]));
   }
+  function given(v) { return typeof v === 'number' && isFinite(v) && v >= 0; }
   function waitSummary(w) {
     var comps = (w && w.comps || []).filter(function (c) { return c && (c.name || c.homes > 0 || c.waiting > 0); });
-    var homes = 0, vacant = 0, waiting = 0, withHomes = 0;
-    comps.forEach(function (c) { if (c.homes > 0) { homes += c.homes; withHomes++; if (c.vacant >= 0) vacant += Math.min(c.vacant, c.homes); if (c.waiting >= 0) waiting += c.waiting; } });
-    return { comps: comps, homes: homes, vacant: vacant, waiting: waiting, withHomes: withHomes };
+    // A blank count is unknown, not zero: each measure is summed only over the properties that gave it (Codex on HA #3662).
+    var homes = 0, vacant = 0, waiting = 0, withHomes = 0, vacHomes = 0, vacN = 0, waitHomes = 0, waitN = 0;
+    comps.forEach(function (c) { if (c.homes > 0) { homes += c.homes; withHomes++;
+      if (given(c.vacant)) { vacant += Math.min(c.vacant, c.homes); vacHomes += c.homes; vacN++; }
+      if (given(c.waiting)) { waiting += c.waiting; waitHomes += c.homes; waitN++; } } });
+    return { comps: comps, homes: homes, vacant: vacant, waiting: waiting, withHomes: withHomes, vacHomes: vacHomes, vacN: vacN, waitHomes: waitHomes, waitN: waitN };
   }
   function waitFields() {
     var w = q.wait || {}, comps = (w.comps || []).slice(0, WAIT_MAX), sm = waitSummary(w), ha = w.ha || {};
     var rows = comps.concat(comps.length < WAIT_MAX ? [{}] : []);
-    var num = function (name, v, label) { return '<label class="field">' + esc(label) + '<input name="' + name + '" type="number" min="0" step="1" inputmode="numeric" value="' + (v >= 0 && v !== '' && v != null ? esc(String(v)) : '') + '"></label>'; };
+    var num = function (name, v, label) { return '<label class="field">' + esc(label) + '<input name="' + name + '" type="number" min="0" step="1" inputmode="numeric" value="' + (given(v) ? esc(String(v)) : '') + '"></label>'; };
     var txt = function (name, v, label, type) { return '<label class="field">' + esc(label) + '<input name="' + name + '" type="' + (type || 'text') + '" maxlength="80" value="' + esc(String(v || '')) + '"></label>'; };
     var flag = function (c) {
       var out = [], age = monthsOld(c.date);
@@ -1324,15 +1328,17 @@
     };
     var row = function (c, i) {
       var p = 'quick:wait:c' + i + ':', fl = c.name || c.homes > 0 || c.waiting > 0 ? flag(c) : [];
-      var line = c.homes > 0 ? (c.vacant >= 0 ? Math.round(1000 * Math.min(c.vacant, c.homes) / c.homes) / 10 + '% vacant' : 'vacancy not given') + (c.waiting >= 0 ? ', ' + (Math.round(10 * c.waiting / c.homes) / 10) + ' households waiting a home' : '') : '';
+      var line = c.homes > 0 ? (given(c.vacant) ? Math.round(1000 * Math.min(c.vacant, c.homes) / c.homes) / 10 + '% vacant' : 'vacancy not given') + (given(c.waiting) ? ', ' + (Math.round(10 * c.waiting / c.homes) / 10) + ' households waiting a home' : ', waiting list not given') : '';
       return '<fieldset class="quick-wait-row"><legend>' + (c.name ? esc(c.name) : 'Nearby tax credit property ' + (i + 1)) + '</legend><div class="field-grid">' +
         txt(p + 'name', c.name, 'Property name') + num(p + 'homes', c.homes, 'Homes') + num(p + 'vacant', c.vacant, 'Vacant now') + num(p + 'waiting', c.waiting, 'Households on its waiting list') +
         txt(p + 'date', c.date, 'As of (month)', 'month') + txt(p + 'source', c.source, 'Who said so (manager, report)') + '</div>' +
         (line ? '<p class="hint">' + esc(line) + '.</p>' : '') + (fl.length ? '<p class="hint warn">Mark: ' + esc(fl.join(', ')) + '.</p>' : '') + '</fieldset>';
     };
     var haAge = monthsOld(ha.date);
+    var part = function (n, h, said, none) { return n ? said + (n < sm.withHomes ? ' (' + n + ' of ' + sm.withHomes + ' properties, ' + h + ' homes)' : '') : none; };
     var overall = sm.withHomes ? '<p class="note quick-wait-sum" data-quick-wait-sum="1">' + esc(String(sm.withHomes)) + (sm.withHomes === 1 ? ' property' : ' properties') + ', ' + esc(String(sm.homes)) + ' homes: ' +
-      esc(String(Math.round(1000 * sm.vacant / sm.homes) / 10)) + '% vacant, ' + esc(String(sm.waiting)) + ' households waiting (' + esc(String(Math.round(10 * sm.waiting / sm.homes) / 10)) + ' a home).</p>' : '';
+      esc(part(sm.vacN, sm.vacHomes, sm.vacHomes ? Math.round(1000 * sm.vacant / sm.vacHomes) / 10 + '% vacant' : '', 'vacancy not given')) + ', ' +
+      esc(part(sm.waitN, sm.waitHomes, sm.waitHomes ? sm.waiting + ' households waiting (' + Math.round(10 * sm.waiting / sm.waitHomes) / 10 + ' a home)' : '', 'waiting lists not given')) + '.</p>' : '';
     var haLine = ha.waiting > 0 ? '<p class="hint">' + esc(String(ha.waiting)) + ' households on the housing authority’s list' + (ha.area ? ', ' + esc(ha.area) : '') + (ha.date ? ', as of ' + esc(ha.date) : '') + '.' +
       (!ha.date ? ' Mark: no date.' : haAge != null && haAge > 12 ? ' Mark: older than a year.' : '') + (!ha.source ? ' Mark: no source.' : '') + '</p>' : '';
     var qap = data.rules && data.rules.sources && data.rules.sources.S5;
