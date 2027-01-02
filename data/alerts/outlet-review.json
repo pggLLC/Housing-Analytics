@@ -1,15 +1,66 @@
 {
   "meta": {
-    "generated": "2026-12-30T11:02:43Z",
+    "generated": "2027-01-02T13:42:32Z",
     "method": "Housing News publishers not in data/alerts/outlet-register.json. Their stories show with an \"Unverified outlet\" tag until the outlet is ticked in the \"Outlets to review\" issue.",
     "week": {
-      "since": "2026-12-24",
-      "checked": 17,
+      "since": "2026-12-27",
+      "checked": 18,
       "unverified": 4,
-      "weak": 2
+      "weak": 3
     }
   },
   "outlets": [
+    {
+      "id": "a2096d397f",
+      "name": "Kiowa County Press",
+      "domains": [
+        "kiowacountypress.net"
+      ],
+      "stories": 4,
+      "first_seen": "2026-11-12",
+      "last_seen": "2026-12-30",
+      "headlines": [
+        {
+          "title": "Weiser picks northeast Colorado highway chief to lead state transportation department",
+          "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPLXk2dERWTHpLRzlzX2xtcWtoVzJXcDY4LThzMlBhaVJMQ1A4a3VQZWY0TFAzTnl4UVdyd2FIZk9NUW96ZEt0R3E1NmxpSWlTS1R4Rjh6Q2lITXRtOG9VdXhRbHlOTzFYbk01VWJTTTJBcnduTHpCNmgzelJpb0VFeUFqMGlYU1VjT2lkb0VHVU50dWRkVmkteFBYQTE3ekFLV3Fud2dHanlKU3c4blNtNDg2NE9MelpDbXFV?oc=5",
+          "date": "2026-12-30"
+        },
+        {
+          "title": "Colorado sues Trump administration over housing assistance rule that excludes immigrant families",
+          "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOYVFUZ2xGUWQyRGlCVTZMcHdmNlV4SFdqOXcxQkg4UmpQTFNKdENMVVhua3Y1MDRjTEJaM3ZWeVdscUp1UmM5RnN6Q1pBNHlYN3RicVpmUWhrVkxlZXM4S0F2T1JrUUJacTF4ZGtXU1hLNlNqUGxVYVlHQ0t6TmNMZjZrNzBsWHJYRURFeFBWS0haQmR5S05xSFAxc1AtQ2lyb1VxaVpzZUNLQ0xGamZoejMzcDBDZUJuenpnSlN1SVJrVnNvZ3NB?oc=5",
+          "date": "2026-11-24"
+        },
+        {
+          "title": "Colorado Realtors report 19% decline in state's home sales",
+          "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNWVRmRmlJLUlhM2ZsUE14VXFlM3lsLVlrZEZqc1ZNQ3ZfQ0p2LXVwOFhGOTBaZXZ4UXZXbllVMUh3QXJhcWM5Tlp6d0EwSmNJeEc1NDVEak05UnI2aG53WXBCYTFxajR5RmRWRDFydFFkZU5COS0yMHl0UTFwY2JlVlhpV3NGZFRYOE0tLUV2S2h3b09r?oc=5",
+          "date": "2026-11-14"
+        }
+      ],
+      "first_listed": "2026-11-13"
+    },
+    {
+      "id": "ef9814d69f",
+      "name": "CraigDailyPress.com",
+      "domains": [
+        "craigdailypress.com"
+      ],
+      "stories": 2,
+      "first_seen": "2026-11-03",
+      "last_seen": "2026-12-30",
+      "headlines": [
+        {
+          "title": "What will Gov. Polis be remembered for on the Western Slope?",
+          "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQXzUwS2NZZnFjZ1dLdUlVUFRsbjQzYWJBUkR5V2FGLUFLaG8tVUx2Snp5TEgxWnN5bHpMX2pHblgydHZJVjl1c0pkVlpTQ2JOZ1JUQTlsTDl0RGZGLXpEZTlSVFZhUmg3VVhXQll6SzJZWkQ1TG5Kc2IyWGJEZ2VLUG9ZVQ?oc=5",
+          "date": "2026-12-30"
+        },
+        {
+          "title": "Craig City Council advances 2027 budget, utility rate increases and major development projects",
+          "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOem5rRkR6TUFubzVIc2NvSFJyV09jNHRTdWtNZHF6RWpMaXN2dHY5cTdUV1hwSm9QNkNEYnFMdWFsYzJQa1NJM1loakJRZ0N1WUdFUTZZTVZZb284R2c5QmNzM3hZNndCSjRzX2JEd0lsZllObmY5N25KSFhOQUt2UElSWk1USjlfMmxDU0xMb2szTXpvZHVoYzdKdXpiLXhRNXpJbGk5MENtM1hfSTZuZXJrdGV0YVRCamtGRGdkbl85Q0t4emx4bnJaVQ?oc=5",
+          "date": "2026-11-03"
+        }
+      ],
+      "first_listed": "2027-01-02"
+    },
     {
       "id": "60ae0ec406",
       "name": "Unofficial Networks",
@@ -91,6 +142,24 @@
         }
       ],
       "first_listed": "2026-12-25"
+    },
+    {
+      "id": "1c8f402767",
+      "name": "USAFacts",
+      "domains": [
+        "usafacts.org"
+      ],
+      "stories": 1,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "headlines": [
+        {
+          "title": "How much does FEMA spend on disaster response in Colorado?",
+          "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPOGtoSkxpN3NNRmVUTUR2bXpNMk5Kd3dlcnJORDRGNDUwV1ZxVVd5alpNRUx6OER5ZlBxWkF4TVVPOXNvajRHa2lqTG1VWEFpdHhTLTZ3LW5aRExRaDFSQXBxakQzdmszcEFZMXBCZ3NRUExicWx3MXBxclY4bmxsb05LZ0tUUXhFNHBoeU1xY1FEazNQ?oc=5",
+          "date": "2026-12-22"
+        }
+      ],
+      "first_listed": "2027-01-02"
     },
     {
       "id": "e35e670262",
@@ -432,6 +501,24 @@
       "first_listed": "2026-12-04"
     },
     {
+      "id": "755bc3a185",
+      "name": "Ouray News",
+      "domains": [
+        "ouraynews.com"
+      ],
+      "stories": 1,
+      "first_seen": "2026-12-02",
+      "last_seen": "2026-12-02",
+      "headlines": [
+        {
+          "title": "Home Trust of Ouray County",
+          "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPbjQ4c3B2NGhWdWZIckg3R196S3ZOSy0zNl9OenRNYlpScnBWeWJYX1Z4RXVBNHVRc3ZDWlRsbEMxMXhEQmtiTHJ5XzRzb0tCNXdqUkNoem80OU1ueTdxTW9HRVBlOHBqSlpyVjBERkY3bXVHLXh1aDFFcDNFZ1RPd1Z0dXFPbFIyT1E?oc=5",
+          "date": "2026-12-02"
+        }
+      ],
+      "first_listed": "2027-01-02"
+    },
+    {
       "id": "fb599d6b83",
       "name": "Rolling Out",
       "domains": [
@@ -556,34 +643,6 @@
         }
       ],
       "first_listed": "2026-11-27"
-    },
-    {
-      "id": "a2096d397f",
-      "name": "Kiowa County Press",
-      "domains": [
-        "kiowacountypress.net"
-      ],
-      "stories": 3,
-      "first_seen": "2026-11-12",
-      "last_seen": "2026-11-24",
-      "headlines": [
-        {
-          "title": "Colorado sues Trump administration over housing assistance rule that excludes immigrant families",
-          "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOYVFUZ2xGUWQyRGlCVTZMcHdmNlV4SFdqOXcxQkg4UmpQTFNKdENMVVhua3Y1MDRjTEJaM3ZWeVdscUp1UmM5RnN6Q1pBNHlYN3RicVpmUWhrVkxlZXM4S0F2T1JrUUJacTF4ZGtXU1hLNlNqUGxVYVlHQ0t6TmNMZjZrNzBsWHJYRURFeFBWS0haQmR5S05xSFAxc1AtQ2lyb1VxaVpzZUNLQ0xGamZoejMzcDBDZUJuenpnSlN1SVJrVnNvZ3NB?oc=5",
-          "date": "2026-11-24"
-        },
-        {
-          "title": "Colorado Realtors report 19% decline in state's home sales",
-          "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNWVRmRmlJLUlhM2ZsUE14VXFlM3lsLVlrZEZqc1ZNQ3ZfQ0p2LXVwOFhGOTBaZXZ4UXZXbllVMUh3QXJhcWM5Tlp6d0EwSmNJeEc1NDVEak05UnI2aG53WXBCYTFxajR5RmRWRDFydFFkZU5COS0yMHl0UTFwY2JlVlhpV3NGZFRYOE0tLUV2S2h3b09r?oc=5",
-          "date": "2026-11-14"
-        },
-        {
-          "title": "Colorado releases first statewide housing needs assessment",
-          "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQZFFnY2tJX201UmhxTnkyM2hnLUMtRFgteU1nc2RManFYdkpsVC1mb0dMU3lLLWRxR1hybVVCaVpwUDYyQ0w4TFlVbzRicFJjdk5ET1FpS3gxOGdtemtVRGgwX0JZaGRZTWIwNTdCcXd3OVhncXVYSVdIbHlFMktIWEtxdlpwV1k1bXBsTF8zS0x6b1FWOThoSXU0TQ?oc=5",
-          "date": "2026-11-12"
-        }
-      ],
-      "first_listed": "2026-11-13"
     },
     {
       "id": "ef8ce74046",
