@@ -343,10 +343,14 @@
     el.dataset.loadState = 'unavailable';
   }
   async function load() {
-    document.getElementById('ballot-heading').textContent = afterElection ?
+    var ballotHeading = document.getElementById('ballot-heading');
+    // The shared tabs can mount before or after the dated heading. Their label
+    // must agree with the heading, including the election date after it passes.
+    ballotHeading.textContent = afterElection ?
       'On the ' + new Intl.DateTimeFormat('en-US', {
         timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric'
       }).format(new Date(ELECTION + 'T00:00:00Z')) + ' ballot' : 'On the ballot';
+    ballotHeading.setAttribute('data-tab', ballotHeading.textContent);
     document.getElementById('candidate-heading').textContent = afterElection ?
       'Stated housing positions before the election' : "Candidates' stated housing positions";
     await Promise.all([

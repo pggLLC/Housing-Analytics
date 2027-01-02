@@ -4,7 +4,7 @@
 // page's figures must agree with js/deal-cost-basis.js and the rules file, not
 // with numbers copied here. The prefilled budget is the module's INVENTED example.
 const assert = require('node:assert/strict');
-const { openPage, setField, close } = require('./helpers/deal-calculator-page.cjs');
+const { openPage, setField, sleep, close } = require('./helpers/deal-calculator-page.cjs');
 const cb = require('../js/deal-cost-basis.js');
 const rules = require('../data/policy/lihtc-underwriting-rules.json');
 
@@ -413,6 +413,31 @@ async function test(name, fn) {
     assert.equal(old.d.getElementById('dc-cost-reserve_other').value, '500000', 'operating and replacement reserves are Reserves, Other');
     assert.equal(old.d.getElementById('dc-cost-reserves').value, '');
     assert.deepEqual(old.errors, []);
+  });
+
+  await test('pending money is qualified beside the quick and hero gaps, then clears when committed', async () => {
+    const p = await openPage('');
+    setField(p, 'dc-county-select', '08077');
+    const row = p.d.querySelector('[data-tranche-id]');
+    const amount = row.querySelector('.dc-tr-amount');
+    amount.value = '200000'; amount.dispatchEvent(new p.w.Event('input', { bubbles: true }));
+    await sleep(100);
+    const proposed = text(p, 'dc-su-gap'), committed = text(p, 'dc-su-gap-committed');
+    assert.notEqual(proposed, committed);
+    assert.ok(text(p, 'dcLeadAnswer').includes(proposed) && text(p, 'dcLeadAnswer').includes(committed));
+    assert.match(text(p, 'dcLeadAnswer'), /pending sources are awarded/);
+    // Built from text nodes (CodeQL on #3614): only <em> children, each holding one figure as plain text.
+    const ems = [...p.d.getElementById('dcLeadAnswer').children];
+    assert.deepEqual(ems.map((e) => e.tagName), ['EM', 'EM']);
+    assert.deepEqual(ems.map((e) => e.textContent), [proposed, committed]);
+    assert.ok(text(p, 'dq-pending-note').includes(committed));
+    assert.match(text(p, 'dcq-behind'), /includes pending sources/);
+    const status = row.querySelector('.dc-tr-status');
+    status.value = 'committed'; status.dispatchEvent(new p.w.Event('change', { bubbles: true }));
+    await sleep(100);
+    assert.equal(p.d.getElementById('dc-su-gap-committed-row'), null);
+    assert.equal(p.d.getElementById('dq-pending-note').hidden, true);
+    assert.ok(!/pending sources are awarded/.test(text(p, 'dcLeadAnswer')));
   });
 
   close();

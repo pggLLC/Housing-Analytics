@@ -475,6 +475,8 @@
    * ('county_proportional', 'county_value_used_directly') stay in the JSON
    * for anyone scripting against it; the CSV and PDF print these. */
   var CHAS_SOURCE_WORDS = {
+    'hud-place-file': 'Measured for this place: HUD CHAS place file',
+    place_method_unverified: 'Place-level CHAS figure; direct-place versus tract-allocation method not verified',
     place: 'Estimated for this place: HUD CHAS tract figures shared out to the place boundary',
     county: 'County rates used: CHAS is not published for this place, so the containing county\u2019s rates stand in',
     combined: 'Combined from the selected places',
@@ -502,9 +504,9 @@
   /* The AMI gap section's source line: the Census rows' source, and HUD CHAS for HUD's rows when the section has them. */
   function _amiGapSourceLine(g) {
     g = g || {};
-    var census = g.sourceLabel || _sourceWords(AMI_GAP_SOURCE_WORDS, g.source) || AMI_GAP_SOURCE_WORDS.unavailable;
+    var census = (g.priceOnly && g.priceOnly.description) || g.sourceLabel || _sourceWords(AMI_GAP_SOURCE_WORDS, g.source) || AMI_GAP_SOURCE_WORDS.unavailable;
     var hasHud = ['30', '50', '80'].some(function (t) { return _numOrNull((g.hudShort || {})[t]) !== null; });
-    return hasHud ? 'HUD rows: HUD CHAS' + (g.hudVintage ? ' ' + g.hudVintage : '') + ', affordable and available. Census rows: ' + census : census;
+    return hasHud ? 'Affordable-and-available rows: HUD CHAS' + (g.hudVintage ? ' ' + g.hudVintage : '') + '. Price-only rows: ' + census : census;
   }
   /* The transit zone screen's status code (js/transit-zone.js), in words. */
   var TZ_DESIGNATION_WORDS = {
@@ -796,6 +798,9 @@
   var HUD_SHORT_NOTE = 'HUD CHAS: renter households at or below this income minus homes affordable and available to them (vacant, or rented by a household at or below it). Not the same count as the rows of homes priced for renters.';
   function _amiGapRows(d, opts) {
     var g = (d && d.amiGap) || {};
+    var priceName = g.priceOnly ? g.priceOnly.label : 'Census';
+    var priceShortNote = CENSUS_SHORT_NOTE.replace('Census;', priceName + ';');
+    var priceRawNote = CENSUS_RAW_NOTE.replace('raw Census difference', 'raw ' + priceName + ' nonnegative shortfall');
     var src = g.source || 'unavailable';
     var reason = src === 'unavailable'
       ? 'No AMI-gap estimate for this geography.'
@@ -834,8 +839,8 @@
         r.label = 'Cumulative shortfall through ≤' + threshold + '% AMI (positive band households − units)';
       } else if (r.key !== 'housingGapUnits') {
         r.label = g.neverFalls
-          ? 'Homes short, ≤' + r.key.match(/\d+/)[0] + '% AMI (Census): ' + CENSUS_SHORT_NOTE
-          : r.label + ': ' + CENSUS_GAP_NOTE;
+          ? 'Homes short, ≤' + r.key.match(/\d+/)[0] + '% AMI (' + priceName + ', price only): ' + priceShortNote
+          : r.label + ': ' + CENSUS_GAP_NOTE.replace('Census;', priceName + ';');
       }
       r.display = _unitsDisplay(r.value);
       r.reason = r.value === null ? reason : null;
@@ -845,7 +850,7 @@
     // out (opts.noRaw) and says where they are.
     var rawRows = (g.raw && !(opts && opts.noRaw)) ? ['30', '50', '60', '80'].map(function (t) {
       var v = _numOrNull(g.raw[t]);
-      return { key: 'rawGap' + t + 'pctUnits', raw: true, label: 'Census difference, ≤' + t + '% AMI: ' + CENSUS_RAW_NOTE,
+      return { key: 'rawGap' + t + 'pctUnits', raw: true, label: priceName + ' shortfall at this band alone, ≤' + t + '% AMI: ' + priceRawNote,
         value: v, display: _unitsDisplay(v), reason: v === null ? reason : null };
     }) : [];
     return hudRows.concat(hudRawRows, censusRows, rawRows);
@@ -1107,9 +1112,10 @@
       : function (u) { return fetch(u, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }); };
     _gapFilesPromise = Promise.all([
       Promise.resolve(_fetcher('data/co_ami_gap_by_place.json', { cache: 'no-store' })).catch(function () { return null; }),
-      Promise.resolve(_fetcher('data/co_ami_gap_by_county.json', { cache: 'no-store' })).catch(function () { return null; })
+      Promise.resolve(_fetcher('data/co_ami_gap_by_county.json', { cache: 'no-store' })).catch(function () { return null; }),
+      Promise.resolve(_fetcher('data/hna/place-chas.json', { cache: 'no-store' })).catch(function () { return null; })
     ]).then(function (both) {
-      _gapFilesCache = { place: both[0] || null, county: both[1] || null };
+      _gapFilesCache = { place: both[0] || null, county: both[1] || null, placeChas: both[2] || null };
       return _gapFilesCache;
     }).catch(function () { _gapFilesPromise = null; return null; });
     return _gapFilesPromise;
@@ -1144,11 +1150,33 @@
     var g = String(geoid || '');
     files = files || _gapFilesCache || {};
     var pf = files.place, cf = files.county;
-    if (g.length === 7 && pf && pf.places && pf.places[g]) return { rec: pf.places[g], sign: (pf.meta || {}).gap_sign };
+    if (g.length === 7 && pf && pf.places && pf.places[g]) return { rec: pf.places[g], sign: (pf.meta || {}).gap_sign, meta: pf.meta || {} };
     if (g.length === 5 && cf && Array.isArray(cf.counties)) {
-      for (var i = 0; i < cf.counties.length; i++) if (cf.counties[i] && cf.counties[i].fips === g) return { rec: cf.counties[i], sign: (cf.meta || {}).gap_sign };
+      for (var i = 0; i < cf.counties.length; i++) if (cf.counties[i] && cf.counties[i].fips === g) return { rec: cf.counties[i], sign: (cf.meta || {}).gap_sign, meta: cf.meta || {} };
     }
     return null;
+  }
+  // The legacy record's source code describes its geography, not the dataset now in its tiers.
+  // Since December 29 the default 30-80% series is CHAS; the retained _acs series is a separate count.
+  function _priceOnlyBasis(gr, source) {
+    var rec = gr && gr.rec, meta = (gr && gr.meta) || {};
+    if (rec && rec.demand_source === 'chas_renter_by_hamfi') {
+      return { id: 'hud-chas-price-only', label: 'HUD CHAS', vintage: meta.chas_vintage || null,
+        description: 'HUD CHAS' + (meta.chas_vintage ? ' ' + meta.chas_vintage : '') + ', price only at 30-80% AMI: every rental priced for these households counts, whoever rents it. The 40%, 60% and 70% bands interpolate CHAS groups using the same geography\u2019s ACS shape. The 100% tier adds the Census ACS 80-to-100% step to CHAS at 80%. This is not the affordable-and-available count.' };
+    }
+    if (rec && (/^acs/.test(rec.demand_source || '') || (!rec.demand_source && (!rec.tier_source || Object.keys(rec.tier_source).length === 0)))) {
+      return { id: 'census-acs-price-only', label: 'Census ACS', vintage: meta.acs_year || null,
+        description: _sourceWords(AMI_GAP_SOURCE_WORDS, source) + '. Price only: every rental priced for these households counts, whoever rents it.' };
+    }
+    return { id: 'unverified-price-only', label: 'Source not verified', vintage: null,
+      description: 'The price-only source record was unavailable or did not identify its dataset. These counts are not certified as Census ACS or HUD CHAS.' };
+  }
+  function _chasRecordSource(geoid, fallback) {
+    var state = window.HNAState && window.HNAState.state;
+    var file = (state && state.placeChas) || (_gapFilesCache && _gapFilesCache.placeChas);
+    var rec = file && file.places && file.places[String(geoid)];
+    // A generic place bucket cannot establish a tract-allocation method.
+    return rec && rec.source ? rec.source : fallback === 'place' ? 'place_method_unverified' : fallback;
   }
   var GAP_REC_BANDS = ['30', '40', '50', '60', '70', '80', '100'];
   var GAP_METRIC_BANDS = [['30', 'ami_gap_30pct'], ['50', 'ami_gap_50pct'], ['60', 'ami_gap_60pct'], ['80', 'ami_gap_80pct']];
@@ -1363,7 +1391,9 @@
     var idxRec = combinedResult ? null : _rankingEntry(geoid);
     var m = combinedResult ? (_metricsFromCombinedResult(combinedResult) || {}) : ((idxRec && idxRec.metrics) || _metricsFromHnaState(geoid) || {});
     // The shown Census shortfall follows the page's never-falls rule; the file's own values stay as raw rows.
-    var gapShown = combinedResult ? null : _neverFallsCensusShort(m, _gapRecordFor(geoid));
+    var gapRecord = combinedResult ? null : _gapRecordFor(geoid);
+    var gapShown = combinedResult ? null : _neverFallsCensusShort(m, gapRecord);
+    var chasSource = _chasRecordSource(geoid, m._chas_source || 'unavailable');
 
     var acsPeriod = _acsPeriodOf(current, geoid);
     var lehdYear = _lehdWacYear(geoid, idxRec ? idxRec.containingCounty : null);
@@ -1445,8 +1475,8 @@
         population20yr:      _numOrNull(m.population_projection_20yr),
       },
       chasCostBurden: {
-        source:         m._chas_source || 'unavailable',  // 'place' | 'county' | 'none'
-        sourceLabel:    _chasSourceWords(m._chas_source || 'unavailable', geoType),
+        source:         chasSource,
+        sourceLabel:    _chasSourceWords(chasSource, geoType),
         renterPctBurdened: {
           lte30:    _numOrNull(m.pct_burdened_lte30),
           tier31to50: _numOrNull(m.pct_burdened_31to50),
@@ -1455,9 +1485,10 @@
           tier100plus: _numOrNull(m.pct_burdened_100plus),
         },
         ownerPctBurdened30Plus: _numOrNull(m.pct_owner_burdened_30plus),
-        note: 'CHAS publishes HUD-defined cost-burden rates (≥30% of income on housing) by AMI tier. Place-level values are TIGER-apportioned from tract-level CHAS when available; otherwise the containing-county rates are used as a fallback.',
+        note: 'CHAS publishes HUD-defined cost-burden rates (≥30% of income on housing) by AMI tier. The source label identifies the selected record\u2019s direct-place, tract-allocation or county method when verified.',
       },
       amiGap: {
+        priceOnly:          combinedResult ? null : _priceOnlyBasis(gapRecord, m._ami_gap_source),
         housingGapUnits:    _numOrNull(m.housing_gap_units),
         gap30pctUnits:      gapShown ? gapShown['30'] : _numOrNull(m.ami_gap_30pct),
         gap50pctUnits:      gapShown ? gapShown['50'] : _numOrNull(m.ami_gap_50pct),
@@ -1476,7 +1507,7 @@
         hudVintage:         ((_elText('statChasShort30Src') || '').match(/\d{4}[–-]\d{4}/) || [null])[0],
         missingAmiTiers:    m.missing_ami_tiers || [],
         source:             m._ami_gap_source || 'unavailable',
-        sourceLabel:        _sourceWords(AMI_GAP_SOURCE_WORDS, m._ami_gap_source || 'unavailable'),
+        sourceLabel:        combinedResult ? _sourceWords(AMI_GAP_SOURCE_WORDS, 'combined') : _priceOnlyBasis(gapRecord, m._ami_gap_source).description,
         gapSign:            m._ami_gap_sign || null,
         note:               m._ami_gap_note || null,
       },
@@ -2727,6 +2758,9 @@
       // A town's PDF leads with the count its page's card shows, as a county's does (paul 31 Dec 2026, "build the export fixes").
       if (!lead.length) { var tl = _placeTenLead(data.geography.geoid, data.geography.label); if (tl) lead = [tl]; }
       if (lead.length) drawSummaryParagraphs(lead);
+      if (data.amiGap && ['30', '50', '80'].some(function (t) { return (data.amiGap.hudShortSmall || {})[t]; })) {
+        drawSummaryParagraphs([{ head: 'Thin HUD sample: use these figures with caution.', body: 'HUD has fewer than 50 renter households in at least one income band here. The affordable-and-available shortfall is unavailable for those bands. Price-only point estimates and burden percentages do not establish that there is no housing need; check the wider county evidence.' }]);
+      }
       if (data.narrativeParts && data.narrativeParts.length) {
         // The page's note points to the homes-needed estimate "elsewhere in this report"; the summary does not carry it.
         drawSummaryParagraphs(free ? data.narrativeParts.map(function (q) {
@@ -2879,7 +2913,7 @@
           ? 'Housing cost burden by income tier: the percent of renter households in each tier paying 30\u201350% and 50% or more of income on housing.'
           : 'Housing cost burden by income tier: the number of renter households in each tier paying 30\u201350% and 50% or more of income on housing.', 200);
       }
-      if (data.amiGap.raw || (data.amiGap.hudShortRaw && ['30', '50', '80'].some(function (t) { return _numOrNull(data.amiGap.hudShortRaw[t]) !== null; }))) drawNarrative(_pdfPlain('Census homes short never read lower than the count at a lower income, as on the page. HUD\u2019s count follows the same rule. The workbook and CSV also list each band\u2019s raw HUD and Census counts before that rule.'));
+      if (data.amiGap.raw || (data.amiGap.hudShortRaw && ['30', '50', '80'].some(function (t) { return _numOrNull(data.amiGap.hudShortRaw[t]) !== null; }))) drawNarrative(_pdfPlain('Price-only homes short never read lower than the count at a lower income, as on the page. The affordable-and-available count follows the same rule. The workbook and CSV also list each band\u2019s nonnegative shortfall before that rule.'));
 
       if (free) _drawSummaryBasics(window.__HNA_summaryBasics, data, { header: drawSectionHeader, table: drawTableSimple, text: drawNarrative });
       if (!free) {
@@ -2967,6 +3001,7 @@
   window.__HNA_gapPicture = _gapPicture;
   window.__HNA_neverFallsCensusShort = _neverFallsCensusShort; // pure, for the agreement test
   window.__HNA_amiGapRows = _amiGapRows;
+  window.__HNA_priceOnlyBasis = _priceOnlyBasis;
   window.__HNA_readableSheet = _readableSheet; // for the workbook layout test
   // The code-to-words tables, so a test can check every format against the one definition.
   window.__HNA_exportWords = { amiGapSource: AMI_GAP_SOURCE_WORDS, transitDesignation: TZ_DESIGNATION_WORDS, ddaNote: _ddaSub };

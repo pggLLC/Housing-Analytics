@@ -21,8 +21,9 @@
  * -------------------------
  *   - HUD CHAS: current-vintage ZIP control, then candidate ZIP probes.
  *     A blocked response requires a manual check of the HUD download page.
- *   - HUD FMR and Census ACS 5-year: calendar-based refresh heuristics,
- *     not HTTP probes or confirmation that a new release is published.
+ *   - HUD FMR: calendar-based refresh heuristic, not publication confirmation.
+ *   - Census ACS 5-year: dated release announcement; once its date arrives,
+ *     publication must be verified rather than inferred from the calendar.
  *   - CHFA Housing Tax Credit rounds: probes CHFA's award-description page for
  *     each round of this year and last. A published round must be in the
  *     repo, either in CHFA's property feed (data/chfa-lihtc.json) or in a
@@ -177,36 +178,35 @@ export async function watchHudFmr(now = new Date(), root = ROOT) {
 }
 
 /**
- * Census ACS 5-year — Census Bureau publishes new vintages every December.
- * We check what year build_place_ami_gap.py is configured for.
+ * Census ACS 5-year — a normal release month is not proof of publication.
+ * The Census notice of December 23 schedules the 2025 product for January 21, 2027.
  */
-async function watchAcs5Year() {
+export async function watchAcs5Year(now = new Date(), root = ROOT) {
   let configuredYear = null;
   try {
     const text = await fs.readFile(
-      path.join(ROOT, 'scripts', 'hna', 'build_place_ami_gap.py'),
+      path.join(root, 'scripts', 'hna', 'build_place_ami_gap.py'),
       'utf8',
     );
     const m = /DEFAULT_VINTAGE\s*=\s*(\d{4})/.exec(text);
     configuredYear = m ? Number(m[1]) : null;
   } catch { /* ignore */ }
 
-  // ACS 5-year for year YYYY ships in December YYYY+1.
-  const now = new Date();
-  const calendarYear = now.getFullYear();
-  // Available 5-year vintage as of today: latest December that has passed
-  const latestAcsYear = now.getMonth() >= 11 ? calendarYear - 1 : calendarYear - 2;
-
-  const isOutdated = configuredYear != null && configuredYear < latestAcsYear - 1;
-
+  const releaseDate = '2027-01-21';
+  const day = now.toISOString().slice(0, 10);
+  const scheduled = day >= '2026-12-23' && day < releaseDate;
   return {
     source: 'Census ACS 5-year',
     current_vintage: configuredYear ? String(configuredYear) : 'unknown',
-    latest_vintage: String(latestAcsYear),
-    is_outdated: isOutdated,
-    notes: isOutdated
-      ? `Configured ACS year (${configuredYear}) is 2+ vintages behind. Update DEFAULT_VINTAGE in build_place_ami_gap.py.`
-      : 'Within expected refresh window (ACS 5-year ships annually in December).',
+    latest_vintage: scheduled ? '2024' : null,
+    next_vintage: '2025',
+    announced_release_date: releaseDate,
+    release_notice: 'https://www.census.gov/newsroom/press-releases/2026/acs-5-year-release-date.html',
+    status: scheduled ? 'scheduled' : 'unverifiable',
+    is_outdated: scheduled && configuredYear != null ? configuredYear < 2024 : null,
+    notes: scheduled
+      ? 'Census announced the 2021-2025 five-year release for January 21, 2027. The 2020-2024 five-year product remains the latest until that release; do not infer availability from December.'
+      : 'The announced release date is not proof that a product was published. Verify the Census release and API before declaring a newer vintage available or current.',
   };
 }
 
