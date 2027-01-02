@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Hub</title></head>
+<body><main id="app"></main>
+<script>
+  // Built by code from data, as hub/economy.js writes "Next report expected Q3 2026".
+  var meta = { next_expected_update: '2026-Q3' };
+  document.getElementById('app').innerHTML =
+    '<p>Rents from the quarterly survey. Next report expected ' + meta.next_expected_update.replace(/^(\d{4})-(Q\d)$/, '$2 $1') + '.</p>' +
+    '<details><summary>Rules</summary><p>Local housing needs assessments are due December 31, 2026.</p></details>' +
+    '<p>Applications open 15 March 2027 for the next round.</p>' +
+    '<p>Second-cycle filings were due 1 November 2026.</p>' +
+    '<p>Last checked 28 December 2026 · next review by 11 January 2027.</p>' +
+    '<p>The law was approved on May 30, 2024 and took effect August 7, 2024.</p>' +
+    // A clipped table, as hub/components.js draws one: the hidden row shows only after "Show all".
+    '<table><tr><td>Round 1</td></tr><tr class="clip" hidden><td>Round 2 applications due 1 March 2026</td></tr></table>' +
+    '<button type="button" data-unclip="t1">Show all 2 rows</button>' +
+    // Groups whose button redraws the whole list, as js/agency-funding.js does: every group must still open.
+    '<div id="groups"></div>';
+  var open = {};
+  function drawGroups() {
+    document.getElementById('groups').innerHTML = ['A', 'B', 'C', 'D'].map(function (g) {
+      return '<button type="button" aria-expanded="' + !!open[g] + '" aria-controls="g' + g + '" data-g="' + g + '">Group ' + g + '</button>' +
+        (open[g] ? '<p id="g' + g + '">Group ' + g + ' report expected Q2 2026.</p>' : '');
+    }).join('');
+  }
+  drawGroups();
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('[data-g]');
+    if (b) { open[b.getAttribute('data-g')] = true; drawGroups(); }
+  });
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('[data-unclip]');
+    if (!b) return;
+    document.querySelectorAll('tr.clip').forEach(function (r) { r.hidden = false; });
+    b.remove();
+  });
+</script></body></html>
