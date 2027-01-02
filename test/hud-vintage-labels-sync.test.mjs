@@ -149,6 +149,7 @@ test('2027 lists read from the layers named 2026 keep the 2026 service names', (
   assert.match(utils, /Qualified_Census_Tracts_2026\/FeatureServer/, 'QCT service URL stays on the layer that exists');
   assert.match(utils, /Difficult_Development_Areas_2026\/FeatureServer/, 'DDA service URL stays on the layer that exists');
   assert.doesNotMatch(utils, /_2027\/FeatureServer/);
-  const deep = rewrites.get('colorado-deep-dive.html');
-  assert.ok(deep && deep.includes(' QCT 2027</label>') && deep.includes(' DDA 2027</label>'), 'map labels name the 2027 lists');
+  // Once the repository already carries 2027 labels, plan() leaves the page alone: read it as it stands.
+  const deep = rewrites.get('colorado-deep-dive.html') ?? fs.readFileSync(path.join(ROOT, 'colorado-deep-dive.html'), 'utf8');
+  assert.ok(deep.includes(' QCT 2027</label>') && deep.includes(' DDA 2027</label>'), 'map labels name the 2027 lists');
 });
