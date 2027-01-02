@@ -136,6 +136,32 @@ allow_case('T49 retirement with its Methods row', '*\tlink\tsome link\tretired\t
 allow_case('T51 retirement in Methods, not in the register', '*\tlink\tsome link\tretired\t#m-retired-unlisted-2026-12\t77', True)
 allow_case('T52 retired line of an older PR', '*\tlink\tsome link\tretired\t#m-retired-gone-2026-11\t12', False)
 allow_case('T50 move with where it went', '*\tlink\tsome link\tmoved\tnow on the step page\t77', False)
+# A 'form' line for a link (Codex audit of HA #3662, 2 Jan 2027): it passes the same link now shown, but a line names
+# no destination or visibility, so it must not also pass a deletion, a repointing or a hiding of a link of that name.
+def form_case(name, how, code, expect_loss, kind='link'):
+    k = next((k for k in B if B[k].get('items') and any(islink(x) for x in B[k]['items'])), None)
+    if k is None: print('SKIP ', name, '(no target in this inventory)'); return
+    i = next(i for i, x in enumerate(B[k]['items']) if islink(x))
+    B2 = dict(B); B2[k] = copy.deepcopy(B[k]); C = dict(B); C[k] = copy.deepcopy(B[k]); its = C[k]['items']
+    if kind == 'download':  # a download button with no address: it matches by name and visibility only
+        for X in (B2[k]['items'][i], its[i]): X['kind'] = 'download'; X.pop('dest', None)
+    L = B2[k]['items'][i]
+    if how == 'shown': B2[k]['items'][i]['shown'] = False  # base: hidden; head: the same link shown
+    elif how == 'del': del its[i]
+    elif how == 'dest': its[i]['dest'] = 'about.html'
+    elif how == 'hide': its[i]['shown'] = False
+    allow = {(k, kind, nm(L.get('name'))): code}
+    lost = sum(c for v in score(B2, C, allow)[2].values() for _, c in v)
+    ok = (lost > 0) == expect_loss
+    print(f"{'PASS' if ok else 'FAIL'}  {name:40} -> {lost} lost"); res.append(ok)
+form_case('T53 form line: hidden link now shown (passes)', 'shown', 'form', False)
+form_case('T54 form line does not hide a deleted link', 'del', 'form', True)
+form_case('T55 form line does not hide a repointed link', 'dest', 'form', True)
+form_case('T56 form line does not hide a hidden link', 'hide', 'form', True)
+form_case('T57 moved line still passes a link that went', 'del', 'moved', False)
+form_case('T58 form line: download, no address, now shown', 'shown', 'form', False, 'download')
+form_case('T59 form line does not hide a hidden download', 'hide', 'form', True, 'download')
+form_case('T60 form line does not hide a deleted download', 'del', 'form', True, 'download')
 def state_drop(route, state):
     ks = [k for k in B if k.startswith(route + '|') and k.endswith('|' + state)]; C = shallow(ks)
     if not ks: return None, None

@@ -357,9 +357,10 @@ class MergeQueueAllowLines(unittest.TestCase):
                 '*\tlink\tB\tmoved\tnew place\t#3600',
                 '*\tlink\tC\tmoved\tnew place\t3700',
             ]) + '\n')
-            self.assertEqual(score.load_allow(str(allow), '3600'), {('*', 'link', 'B')})
-            self.assertEqual(score.load_allow(str(allow), '3600,3504'), {('*', 'link', 'A'), ('*', 'link', 'B')})
-            self.assertEqual(score.load_allow(str(allow), ''), set())
+            # load_allow maps each line to its code (HA #3668), so a 'form' line can be told from a 'moved' one.
+            self.assertEqual(score.load_allow(str(allow), '3600'), {('*', 'link', 'B'): 'moved'})
+            self.assertEqual(score.load_allow(str(allow), '3600,3504'), {('*', 'link', 'A'): 'moved', ('*', 'link', 'B'): 'moved'})
+            self.assertEqual(score.load_allow(str(allow), ''), {})
             self.assertEqual(len(score.load_allow(str(allow), None)), 3)
 
     def test_workflow_adds_the_prs_queued_ahead(self):
