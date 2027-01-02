@@ -298,7 +298,7 @@
     ['Designations and local readiness', [
       { label: 'QCT', key: 'qct', cell: function (r) { return r.hasQct ? 'Yes (' + r.qctCount + ' tract' + (r.qctCount === 1 ? '' : 's') + ')' : 'No'; },
         def: 'Qualified Census Tract: a tract where half or more of households earn under 60% of area median income, or a quarter or more live in poverty. A tax credit deal there can take a 30% basis boost. For a town, tracts that cover more than 5% of the town or have more than 20% of their area in it.',
-        src: function (d, r) { return 'HUD Qualified Census Tracts 2026, fetched ' + dateOf(d.qct.fetchedAt) + (r.county ? ', all tracts in the county' : ', tracts in the town') ; }, url: 'https://www.huduser.gov/portal/datasets/qct.html' },
+        src: function (d, r) { return 'HUD Qualified Census Tracts ' + (d.qct.designationYear || (/_(20\d\d)\b/.exec(String(d.qct.source || '')) || [])[1] || '') + ', fetched ' + dateOf(d.qct.fetchedAt) + (r.county ? ', all tracts in the county' : ', tracts in the town') ; }, url: 'https://www.huduser.gov/portal/datasets/qct.html' },
       { label: 'DDA county', key: 'dda', cell: function (r) { return r.hasDda ? 'Yes' : 'No'; },
         def: 'Whether the county is a county-wide Difficult Development Area, where building costs are high next to incomes; the same 30% basis boost. HUD also names 31 metro ZIP areas, which this row does not check.',
         src: function (d) { return 'HUD Difficult Development Areas ' + (d.dda.designationYear || '') + ', fetched ' + dateOf(d.dda.fetchedAt) + ', county'; }, url: 'https://www.huduser.gov/portal/datasets/qct.html' },

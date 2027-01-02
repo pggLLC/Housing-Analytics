@@ -32,8 +32,9 @@
  * The thresholds are stable from 12x/70 to 23x/79 — asserted below, including
  * where the stability ENDS at both ends. Below 12x the set grows to include
  * Granby and Red Cliff, which are not extreme markets, so 12x is where
- * "expensive" stops being a judgement call. Above 23x it loses Nathrop
- * (23.77x) and is empty.
+ * "expensive" stops being a judgement call. Above 23x it lost Nathrop
+ * (23.77x) and was empty; since 2 Jan 2027 the set is empty at 12x too, so
+ * there is no top end to state until a place fails again.
  * The range was 12x-20x until Larkspur joined the ledger (#1991) and 12x-13.3x
  * while it sat there; it widened again on 2026-10-19 when Larkspur, Keystone
  * and Cattle Creek left (#2385). Each move followed a real place entering or
@@ -43,8 +44,8 @@
  *
  * ── Why this file is red-by-design, and why it still passes ──
  *
- * One place fails the rule today. They are listed, by name, with their
- * numbers. That ledger is NOT an exemption list:
+ * No place fails the rule today (Nathrop left 2 Jan 2027). Any that does is
+ * listed, by name, with its numbers. That ledger is NOT an exemption list:
  *
  *   - a fourth place failing breaks the build,
  *   - a listed place getting worse breaks the build — measured on its own
@@ -157,11 +158,13 @@ const KNOWN_FAILURES = {
   // jobs (41 when they were its county's scaled by population). Its need is
   // residential, not employment-driven, so a job-based demand term has
   // nothing to measure. It was failing this rule before that change too.
-  '0853010': { name: 'Nathrop (CDP)',
-    evidence: { workforce: 81.9, priceToIncome: 23.88 },
-    needWhenPinned: 39.1, rankWhenPinned: 324,
-    why: '23.88x price-to-income and 98.4 affordability intensity against 10 local low-wage jobs — '
-       + 'below the 50-job floor, so no workforce percentage is even published for it' },
+  // 2 Jan 2027 (HA #3659, HUD 2027 lists): Nathrop came OFF. Chaffee County
+  // became a 2027 DDA, and its rank moved 275 -> 240 (need 44.1 -> 46.9) with
+  // its own evidence unchanged (23.26x, workforce 79.2). So the site now reads
+  // it as top-half need, but not because the low-employment defect below was
+  // fixed: a job-based demand term still cannot see a place that hosts about
+  // 10 low-wage jobs. The ledger is empty; the rule still breaks the build on
+  // any new failure.
 };
 
 /** Ranks worse than this are the bottom half of the 546 ranked geographies. */
@@ -254,8 +257,10 @@ test('and the rule stops being stable where it says it does', () => {
     + 'stated range in this file is now wrong — re-derive it and update the docstring');
   // And the top end: by 24x the set has lost a member. If it has not, the
   // range is wider than this file says and should be restated.
+  // With nothing failing at 12x there is no set to shrink and no top end to
+  // state (true since 2 Jan 2027); the check comes back with the next failure.
   const at24 = failing(24, 80).map((p) => p.geoid).sort().join(',');
-  assert.notStrictEqual(at24, at12,
+  if (at12) assert.notStrictEqual(at24, at12,
     'the set no longer shrinks by 24x, so the stable range reaches further than 23x — '
     + 're-derive it and update the docstring');
 });
@@ -481,8 +486,9 @@ test('what sinks the remaining failures is that they host no workforce', () => {
   const failing = Object.keys(KNOWN_FAILURES)
     .map((g) => places.find((p) => p.geoid === g))
     .filter(Boolean);
-  // One row since 2026-10-19 (Nathrop, 10 low-wage jobs); one is enough to
-  // compare against the median credible row.
+  // One row from 2026-10-19 (Nathrop, 10 low-wage jobs) to 2027-01-02; none
+  // since. With an empty ledger there is nothing to diagnose.
+  if (Object.keys(KNOWN_FAILURES).length === 0) return;
   assert.ok(failing.length >= 1, 'no ledger rows resolved to compare');
 
   const jobsOf = (p) => (typeof p.localLowWageJobs === 'number' ? p.localLowWageJobs : null);

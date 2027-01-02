@@ -222,6 +222,8 @@
     var picked = params.get('map') || '';
     var byCounty = {};
     feats.forEach(function (f) { var p = f.properties, k = p.CNTY_FIPS; var c = byCounty[k] = byCounty[k] || { projects: 0, units: 0, li: 0 }; c.projects++; c.units += p.N_UNITS || 0; c.li += p.LI_UNITS || 0; });
+    // HUD list year from the files, never typed in, so a new year's lists relabel themselves (HUD 2027 switch, 2 Jan 2027).
+    var qy = hudYear(d.qct), dy = hudYear(d.dda);
     var qctBy = {}; d.qct.features.forEach(function (f) { var k = '08' + f.properties.COUNTY; qctBy[k] = (qctBy[k] || 0) + 1; });
     var ddaCounty = d.dda.features.filter(function (f) { return f.properties.DDA_KIND === 'county'; }), ddaZip = d.dda.features.filter(function (f) { return f.properties.DDA_KIND !== 'county'; });
     var ddaSet = {}; ddaCounty.forEach(function (f) { ddaSet[f.properties.GEOID] = true; });
@@ -241,7 +243,7 @@
     var rateTitle = names[rated[0]] + ' County has the most tax credit homes for its size (' + rateOf(rated[0]).toFixed(0) + ' per 1,000 households, then ' + names[rated[1]] + ' at ' + rateOf(rated[1]).toFixed(0) + '); ' + noneN + ' counties have none';
     var countyRows = Object.keys(names).map(function (k) { var c = byCounty[k] || { projects: 0, units: 0, li: 0 }; return { fips: k, county: names[k], projects: c.projects, units: c.units, qct: qctBy[k] || 0, dda: ddaSet[k] ? 'Non-metro county DDA' : '' }; });
     var mapIntro = 'Zoomable layers for tracts are on the Data map. Here: every CHFA tax credit property as a dot (' + num(feats.length) + ' projects through ' + Math.max.apply(null, feats.map(function (f) { return f.properties.YR_ALLOC || 0; })) +
-      '), counties shaded by tax credit homes, and each county’s 2026 Qualified Census Tracts and Difficult Development Areas, the HUD designations that make a project eligible for the 30% basis boost.';
+      '), counties shaded by tax credit homes, and each county’s ' + (qy === dy ? yr(qy) : '') + 'Qualified Census Tracts and Difficult Development Areas, the HUD designations that make a project eligible for the 30% basis boost.';
     return sec('home-prices', 'Colorado home prices, ' + QWORD[q] + ' quarter ' + h.date.slice(0, 4) + ': ' + word,
         '<p>The Federal Housing Finance Agency’s Colorado House Price Index (series ' + ext('https://fred.stlouisfed.org/series/COSTHPI', 'COSTHPI') + ') moved <strong>' + esc(pct(hp)) + ' from ' + esc(quarterOf(yearBefore(h.date))) + ' to ' + esc(quarterOf(h.date)) + '</strong> (' + (+hb).toFixed(2) + ' to ' + (+h.value).toFixed(2) + '), after ' + esc(pct(hpPrev)) + ' over the year to ' + esc(quarterOf(prevQ.date)) + '.</p>' +
         (word === 'flat' ? '<p>' + esc(STATIC.homePriceRead) + '</p>' : '') +
@@ -260,20 +262,20 @@
           note: 'Counties are shaded by tax credit homes per 1,000 households, so big counties do not look darkest just for their size. Each dot is a project, sized by its homes. Tap or point to a dot or county for its figures; zoom in to separate the Denver-area dots.',
           inset: !picked, alt: 'CHFA, Census ACS', dots: dots }) +
         kpis([
-          { label: '2026 Qualified Census Tracts', value: num(d.qct.features.length), detail: 'Tracts where half of households earn under 60% AMI, or poverty is 25% or more', src: 'HUD QCT 2026, fetched ' + day(d.qct.fetchedAt), href: 'https://www.huduser.gov/portal/datasets/qct.html' },
-          { label: '2026 Difficult Development Areas', value: num(d.dda.features.length), detail: ddaCounty.length + ' non-metro counties and ' + ddaZip.length + ' metro ZIP code areas', src: 'HUD DDA ' + d.dda.designationYear + ', fetched ' + day(d.dda.fetchedAt), href: 'https://www.huduser.gov/portal/datasets/qct.html' }
+          { label: yr(qy) + 'Qualified Census Tracts', value: num(d.qct.features.length), detail: 'Tracts where half of households earn under 60% AMI, or poverty is 25% or more', src: 'HUD QCT' + (qy ? ' ' + qy : '') + ', fetched ' + day(d.qct.fetchedAt), href: 'https://www.huduser.gov/portal/datasets/qct.html' },
+          { label: yr(dy) + 'Difficult Development Areas', value: num(d.dda.features.length), detail: ddaCounty.length + ' non-metro counties and ' + ddaZip.length + ' metro ZIP code areas', src: 'HUD DDA' + (dy ? ' ' + dy : '') + ', fetched ' + day(d.dda.fetchedAt), href: 'https://www.huduser.gov/portal/datasets/qct.html' }
         ]) +
         '<p>Non-metro county DDAs: ' + esc(ddaCounty.map(function (f) { return f.properties.DDA_NAME; }).sort().join(', ')) + '. Metro DDAs by ZIP code: ' + esc((function () { var n = {}; ddaZip.forEach(function (f) { var k = f.properties.DDA_NAME || f.properties.ZCTA5; if (k) n[k] = (n[k] || 0) + 1; }); return Object.keys(n).sort().map(function (k) { return k + ' (' + n[k] + (n[k] === 1 ? ' ZIP)' : ' ZIPs)'); }).join(', '); })()) + '.</p>' +
         fold('Every county: projects, homes, QCTs and DDAs', '64 counties, sortable', UI.table('dd-map-c', 'Tax credit projects and HUD designations by county', [
           { key: 'county', label: 'County', href: function (r) { return '#/places/deep-dive?tab=overview&map=' + r.fips; } }, { key: 'projects', label: 'Projects', num: true, fmt: num }, { key: 'units', label: 'Homes', num: true, fmt: num },
-          { key: 'qct', label: '2026 QCTs', num: true, fmt: num, tip: 'Qualified Census Tracts in the county (HUD 2026)' }, { key: 'dda', label: 'DDA', tip: 'Whole-county non-metro Difficult Development Area (HUD 2026). Metro DDAs are drawn by ZIP code and listed above.' }
+          { key: 'qct', label: yr(qy) + 'QCTs', num: true, fmt: num, tip: 'Qualified Census Tracts in the county (HUD' + (qy ? ' ' + qy : '') + ')' }, { key: 'dda', label: 'DDA', tip: 'Whole-county non-metro Difficult Development Area (HUD' + (dy ? ' ' + dy : '') + '). Metro DDAs are drawn by ZIP code and listed above.' }
         ], countyRows, { noun: 'counties', placeholder: 'County' })) +
         fold(picked ? 'Every project in ' + names[picked] + ' County' : 'Every tax credit project', num(rows.length) + ' projects, sortable and searchable', UI.table('dd-map-p', 'CHFA tax credit properties', [
           { key: 'name', label: 'Project' }, { key: 'city', label: 'City' }, { key: 'county', label: 'County' }, { key: 'units', label: 'Homes', num: true, fmt: num }, { key: 'li', label: 'Low-income homes', num: true, fmt: num },
           { key: 'year', label: 'Awarded', num: true }, { key: 'credit', label: 'Credit' }, { key: 'type', label: 'Type' }
         ], rows, { noun: 'projects', placeholder: 'Project, city or county' })) +
         '<p><a class="button-link secondary" href="#/data/map?layer=qct">Open the tract layers on the data map →</a></p>' +
-        src('CHFA HousingTaxCreditProperties; HUD 2026 QCT and DDA designations; Census county boundaries', 'https://www.huduser.gov/portal/datasets/qct.html', 'fetched ' + day(d.lihtc.fetchedAt)));
+        src('CHFA HousingTaxCreditProperties; HUD ' + (qy === dy ? yr(qy) : '') + 'QCT and DDA designations; Census county boundaries', 'https://www.huduser.gov/portal/datasets/qct.html', 'fetched ' + day(d.lihtc.fetchedAt)));
   }
 
   // ---------- 2. AMI gap ----------
@@ -431,8 +433,21 @@
   }
 
   // ---------- 4. Colorado snapshot ----------
+  // A HUD list's year is its designationYear; the file name and HUD's ArcGIS layer name can lag (HUD put the
+  // 2027 lists in layers named 2026). Each year's notice date, so the source line names the right one.
+  function hudYear(f) {
+    if (f && f.designationYear) return String(f.designationYear);
+    var m = f && /_(20\d\d)\b/.exec(String(f.source || ''));
+    return m ? m[1] : '';
+  }
+  function yr(y) { return y ? y + ' ' : ''; }
+  var HUD_NOTICE = { 2026: 'September 30, 2025', 2027: 'October 6, 2026' };
+  function hudListNote(y) {
+    if (!y) return 'HUD DDA and QCT designations';
+    return y + ' DDA and QCT designations (effective January 1, ' + y + ')' + (HUD_NOTICE[y] ? '; Federal Register notice (' + HUD_NOTICE[y] + ')' : '');
+  }
   var SNAPSHOT_SOURCES = [
-    ['https://www.huduser.gov/portal/sadda/sadda_qct.html', 'HUD QCT/DDA Designations', '2026 DDA and QCT designations (effective January 1, 2026); Federal Register notice (September 30, 2025)'],
+    ['https://www.huduser.gov/portal/sadda/sadda_qct.html', 'HUD QCT/DDA Designations', function (d) { return hudListNote(hudYear(d.dda)); }],
     ['https://www.novoco.com/resource-centers/affordable-housing-tax-credits/qct-dda-mapping-tool', 'Novogradac QCT/DDA Mapping Tool', 'Interactive mapping of qualified census tracts and difficult development areas'],
     ['https://www.huduser.gov/portal/datasets/il.html', 'HUD Income Limits', 'FY2026 county income limits'],
     ['https://www.huduser.gov/portal/datasets/lihtc.html', 'HUD LIHTC Dataset', 'Project-level allocation data'],
@@ -480,7 +495,7 @@
           figures: [{ value: '$' + coP.median_all_credits.toFixed(2), label: 'Colorado median, all credit types, ' + d.nov.meta.vintage }],
           source: 'Novogradac' }) +
         '</div>' +
-        sec('snap-sources', 'Data sources and methodology', list(SNAPSHOT_SOURCES.map(function (s) { return ext(s[0], s[1]) + ' — ' + esc(s[2]); })) + '<p class="note"><strong>Disclaimer:</strong> ' + esc(STATIC.disclaimer) + '</p>', 3)) +
+        sec('snap-sources', 'Data sources and methodology', list(SNAPSHOT_SOURCES.map(function (s) { return ext(s[0], s[1]) + ' — ' + esc(typeof s[2] === 'function' ? s[2](d) : s[2]); })) + '<p class="note"><strong>Disclaimer:</strong> ' + esc(STATIC.disclaimer) + '</p>', 3)) +
       sec('prop123', 'Proposition 123: local government commitments', '<p>' + num(pj.length) + ' jurisdictions (' + pc + ' counties, ' + (pj.length - pc) + ' municipalities) have filed a local government affordable housing commitment with DOLA. ' + num(d.p123.commitment_met_count) + ' are listed as having met it, and ' + num(d.p123.fast_track_count) + ' have adopted a fast-track approval process.</p>' +
         fold('Every jurisdiction and its commitment', num(pj.length) + ' rows, sortable and searchable', UI.table('dd-p123', 'Proposition 123 commitment filings', [
           { key: 'name', label: 'Jurisdiction' }, { key: 'type', label: 'Type' }, { key: 'status', label: 'Status', tip: 'Committed: filed a commitment. Commitment Met: DOLA lists it as fully compliant.' }, { key: 'filing_date', label: 'Filed' },

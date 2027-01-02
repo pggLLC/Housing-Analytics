@@ -3848,3 +3848,100 @@ places-hub.html#/places/county-costs?m=forsale&cp=10|1280	link	construction cost
 places-hub.html#/places/county-costs?m=forsale&cp=10|1280	link	what predicts price growth	form	lab #756/#762: an On this page link already in the page, hidden before, now shown (same link, same section)	3662
 places-hub.html#/places/county-costs?m=forsale&cp=10|1280	link	methods	form	lab #756/#762: an On this page link already in the page, hidden before, now shown (same link, same section)	3662
 places-hub.html#/places/county-costs?m=forsale&cp=10|1280	link	every county	form	lab #756/#762: an On this page link already in the page, hidden before, now shown (same link, same section)	3662
+# paul 2 Jan 2027 card "Approve both" (12:06Z): HUD 2027 QCT/DDA lists (HA #3659). Every line follows from the new lists; no town page or tool is removed.
+*	chart	archuleta county # projects # homes # per # households # qcts	moved	HUD 2027 lists: county QCT/DDA tags and DDA county names change in the chart or map	3659
+*	chart	chaffee county # projects # homes # per # households # qcts	moved	HUD 2027 lists: county QCT/DDA tags and DDA county names change in the chart or map	3659
+*	chart	garfield county	moved	HUD 2027 lists: county QCT/DDA tags and DDA county names change in the chart or map	3659
+*	chart	san miguel county # projects # homes # per # households # qcts non metro dda	moved	HUD 2027 lists: county QCT/DDA tags and DDA county names change in the chart or map	3659
+*	heading	high established	moved	HUD 2027 lists: Recommendation need level moves (Chaffee County Moderate to High, Salida High to Among the highest)	3659
+*	heading	moderate provisional	moved	HUD 2027 lists: Recommendation need level moves (Chaffee County Moderate to High, Salida High to Among the highest)	3659
+*	link	alamosa	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	alamosa alamosa county # renters short at # ami basis boost	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	alamosa east	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	alamosa east alamosa county # renters short at # ami basis boost thin data	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	antonito	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	antonito conejos county # renters short at # ami basis boost thin data	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	arboles archuleta county # renters short at # ami thin data	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	aspen park jefferson county # renters short at # ami thin data	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	buena vista chaffee county # renters short at # ami thin data	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	ca on city	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	ca on city fremont county # renters short at # ami basis boost	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	capulin	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	capulin conejos county # renters short at # ami basis boost thin data	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	cokedale	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	cokedale las animas county # renters short at # ami basis boost thin data	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	conejos	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	conejos conejos county # renters short at # ami basis boost thin data	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	cripple creek teller county # renters short at # ami thin data	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	crowley	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	delta	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	delta delta county # renters short at # ami basis boost	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	edgewater	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	edgewater jefferson county # renters short at # ami	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	edgewater jefferson county # renters short at # ami basis boost	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	empire	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	federal register october # #	moved	HUD 2027 lists: the old 2027 note leaves the calculators; the same Federal Register link stays in the list-year note (dc-hud-list-year)	3659
+*	link	fowler	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	fowler otero county # renters short at # ami basis boost	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	garfield chaffee county # renters short at # ami thin data	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	goldfield teller county # renters short at # ami thin data	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	granada	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	granada prowers county # renters short at # ami basis boost thin data	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	gunnison	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	gunnison gunnison county # renters short at # ami basis boost	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	hud dda # fetched oct # #	moved	HUD 2027 lists: same HUD source link, new fetch date	3659
+*	link	hud qct # fetched oct # #	moved	HUD 2027 lists: same HUD source link, new fetch date	3659
+*	link	indian hills	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	indian hills jefferson county # renters short at # ami	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	indian hills jefferson county # renters short at # ami basis boost thin data	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	johnson village chaffee county # renters short at # ami thin data	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	la jara	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	la jara conejos county # renters short at # ami basis boost thin data	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	lakewood	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	lamar	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	lamar prowers county # renters short at # ami basis boost	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	lincoln park	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	lincoln park fremont county # renters short at # ami basis boost thin data	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	manassa	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	manassa conejos county # renters short at # ami basis boost thin data	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	maysville chaffee county # renters short at # ami thin data	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	monte vista rio grande county # renters short at # ami thin data	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	morrison	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	morrison jefferson county # renters short at # ami	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	morrison jefferson county # renters short at # ami basis boost thin data	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	mountain village	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	mountain village san miguel county # renters short at # ami basis boost	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	nathrop chaffee county # renters short at # ami thin data	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	norwood	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	norwood san miguel county # renters short at # ami basis boost thin data	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	olney springs	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	ophir	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	ophir san miguel county # renters short at # ami basis boost thin data	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	placerville	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	placerville san miguel county # renters short at # ami basis boost thin data	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	poncha springs chaffee county # renters short at # ami thin data	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	romeo	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	romeo conejos county # renters short at # ami basis boost thin data	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	sanford	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	sanford conejos county # renters short at # ami basis boost thin data	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	sawpit	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	sawpit san miguel county # renters short at # ami basis boost thin data	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	segundo	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	segundo las animas county # renters short at # ami basis boost thin data	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	smeltertown chaffee county # renters short at # ami thin data	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	starkville	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	starkville las animas county # renters short at # ami basis boost thin data	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	stonewall gap	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	stonewall gap las animas county # renters short at # ami basis boost thin data	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	telluride	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	telluride san miguel county # renters short at # ami basis boost thin data	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	todd creek	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	towaoc montezuma county # renters short at # ami thin data	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	trinidad	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	valdez	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	valdez las animas county # renters short at # ami basis boost thin data	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	victor teller county # renters short at # ami thin data	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	weston	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	link	weston las animas county # renters short at # ami basis boost thin data	moved	HUD 2027 lists: same town page; its basis boost tag changed, or it left or joined the basis-boost filter (still in the unfiltered Finder)	3659
+*	table shrunk	place renters short at # ami qct tracts dda last award years since data strength	moved	HUD 2027 lists: fewer towns qualify for the basis boost, so boost-filtered Finder tables have fewer rows (186 to 173, 120 to 104)	3659
+*	table shrunk	places as filtered	moved	HUD 2027 lists: fewer towns qualify for the basis boost, so boost-filtered Finder tables have fewer rows (186 to 173, 120 to 104)	3659

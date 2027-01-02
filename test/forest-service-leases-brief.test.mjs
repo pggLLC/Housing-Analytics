@@ -3,7 +3,7 @@
  * the county table is recomputed from data/policy/forest-service-admin-sites.json (offices, forest
  * share), data/hna/workforce-need.json (worker households, one in four moving closer),
  * data/hna/chas_affordable_available.json (renters at or below 50% short of a home) and
- * data/dda-colorado.json (2026 boost areas); the statewide counts in its prose are the data file's;
+ * data/dda-colorado.json (2027 boost areas); the statewide counts in its prose are the data file's;
  * every other figure in its prose sits in a recorded quote from a cited source. The reader must
  * render it.
  */
@@ -29,7 +29,7 @@ const squash = (t) => String(t).replace(/\s+/g, ' ').trim();
 const fmt = (n) => n.toLocaleString('en-US');
 const byName = Object.fromEntries(Object.entries(FS.counties).map(([g, c]) => [c.name.replace(/ County$/, ''), g]));
 // HUD's 2027 nonmetro list (91 FR 63573; the ArcGIS layer named 2026 has held it since 2026-10-23,
-// see scripts/hud/designation-year.js). The 2026 column itself is read from data/dda-colorado.json.
+// see scripts/hud/designation-year.js). The column itself is read from data/dda-colorado.json, which carries 2027.
 const DDA_2027 = { '08015': 'added', '08007': 'added', '08113': 'dropped' };
 
 test('the brief is curated, dated and names the data it is checked against', () => {
@@ -54,9 +54,11 @@ test('the data file covers all 64 counties and every office sits in one of them'
 });
 
 test('the county table is the data, row for row', () => {
+  assert.equal(DDA.designationYear, 2027, 'the table header names the list year the data file carries');
+  assert.match(section('counties').table.columns[5], new RegExp(`, ${DDA.designationYear}$`));
   const rows = section('counties').table.rows;
   assert.ok(rows.length >= 10, 'too few rows to compare');
-  const dda26 = new Set(DDA.features.filter((f) => f.properties.DDA_KIND === 'county').map((f) => f.properties.GEOID));
+  const ddaNow = new Set(DDA.features.filter((f) => f.properties.DDA_KIND === 'county').map((f) => f.properties.GEOID));
   for (const r of rows) {
     const g = byName[r[0]];
     assert.ok(g, `${r[0]} is not a county`);
@@ -66,7 +68,7 @@ test('the county table is the data, row for row', () => {
     assert.equal(r[2], `${Math.round(c.nfs_share * 100)}%`, `${r[0]}: forest share`);
     assert.equal(r[3], fmt(WF.counties[g].present_incommuter_need.move_closer_25), `${r[0]}: worker households`);
     assert.equal(r[4], fmt(CHAS.counties[g].tiers['50'].homes_short), `${r[0]}: renter shortfall`);
-    assert.ok(r[5].startsWith(dda26.has(g) ? 'Yes' : 'No'), `${r[0]}: 2026 boost area`);
+    assert.ok(r[5].startsWith(ddaNow.has(g) ? 'Yes' : 'No'), `${r[0]}: ${DDA.designationYear} boost area`);
     assert.equal(r[5].includes('for 2027'), g in DDA_2027, `${r[0]}: 2027 note`);
     if (g in DDA_2027) assert.ok(r[5].includes(DDA_2027[g]), `${r[0]}: 2027 change`);
   }
