@@ -324,6 +324,13 @@ function test(name, fn) {
   await test('"Grand opening and ribbon cutting scheduled" is one scheduled event', () => {
     assert.strictEqual(passedDates('2026-09-17\tGrand opening and ribbon cutting scheduled, per a report the day before', TODAY).length, 1);
   });
+  // Codex review of HA #3665.
+  await test("another event's scheduling words don't revive a past opening", () => {
+    assert.strictEqual(passedDates('Grand opening December 1, 2026, next inspection scheduled March 1, 2027.', TODAY).length, 0);
+  });
+  await test('"set to begin" keeps a grand opening prospective', () => {
+    assert.strictEqual(passedDates('Grand opening is set to begin December 31, 2026.', TODAY).length, 1);
+  });
   await test('route list keeps one route per page and hash path', () => {
     assert.deepStrictEqual(routeList(path.join(FIX, 'routes.txt')), ['hub.html#/economy', 'missing.html', 'old-page.html']);
   });
