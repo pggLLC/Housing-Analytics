@@ -133,6 +133,18 @@ test('the workflows stage only files in this repo, and every rule file that is h
   }
 });
 
+test('the lasting "which year\'s lists apply" rule stays when the 2027 note expires', () => {
+  // Nothing lost (2 Jan 2027): dc-dda-2027 leaves once the site carries the 2027 lists, but the bond-deal and
+  // 730-day rules it carried still apply (HUD notice, Federal Register 2026-20390), so dc-hud-list-year keeps them.
+  const v = { ...readVintages(), qct: 2027, dda: 2027 };
+  // Once the repository carries 2027 (note already gone), plan() leaves the file alone: read it as it stands.
+  const calc = plan(v).rewrites.get('js/deal-calculator.js') ?? fs.readFileSync(path.join(ROOT, 'js/deal-calculator.js'), 'utf8');
+  assert.doesNotMatch(calc, /id="dc-dda-2027"/, 'the 2027 note expires');
+  assert.match(calc, /id="dc-hud-list-year"/, 'the lasting rule stays');
+  assert.match(calc, /bonds are issued and its buildings placed in service/);
+  assert.match(calc, /730 days/);
+});
+
 test('2027 lists read from the layers named 2026 keep the 2026 service names', () => {
   // 2 Jan 2027: HUD loaded its 2027 lists into Qualified_Census_Tracts_2026 and Difficult_Development_Areas_2026;
   // the _2027 layers answer HTTP 400 "Invalid URL". Labels name the list year, service URLs the layer actually read.
