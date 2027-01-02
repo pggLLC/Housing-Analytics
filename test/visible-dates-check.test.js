@@ -217,6 +217,18 @@ function test(name, fn) {
   await test('hash ?date= is kept for hub digest editions', () => {
     assert.ok(routeList(path.join(ROOT, 'scripts/audit/nothing-lost/routes.txt')).some((r) => /#\/digest\?date=/.test(r)));
   });
+  // Codex review of HA #3663, fourteenth round.
+  await test('a recorded receipt "by" a date is history', () => {
+    assert.strictEqual(passedDates('A temporary leasing website is live, and the Town received more than 150 interest emails by 2026-09-16.', TODAY).length, 0);
+    assert.strictEqual(passedDates('Submit applications by 2026-09-16.', TODAY).length, 1);
+  });
+  await test('", not January 2027" does not cancel the date before it', () => {
+    assert.deepStrictEqual(passedDates('Applications are due December 31, 2026, not January 2027.', TODAY).map((f) => f.date), ['December 31, 2026']);
+  });
+  await test('"until" and "on or before" are cutoffs', () => {
+    assert.strictEqual(passedDates('Applications accepted until December 31, 2026.', TODAY).length, 1);
+    assert.strictEqual(passedDates('Submit applications on or before December 31, 2026.', TODAY).length, 1);
+  });
   await test('route list keeps one route per page and hash path', () => {
     assert.deepStrictEqual(routeList(path.join(FIX, 'routes.txt')), ['hub.html#/economy', 'missing.html', 'old-page.html']);
   });

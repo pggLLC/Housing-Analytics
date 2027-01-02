@@ -49,7 +49,7 @@ const PATTERNS = [
 ];
 // A date counts when one of these words sits just before it (or just after, as in "the 31 December 2026 deadline"),
 // and none of OVER does. Words like "effective", "approved" or "released" are history, so they are not here.
-export const FORWARD = /\b(due(?! to\b)|deadline|no later than|not later than|expected|next|upcoming|opens?|closes?|(?:apply|submit|file|renew|review|decide[sd]?) by|starts?|begins?|launch(?:es)?|scheduled|will|coming|forthcoming|takes effect|check(?:ed)? again|goes live|arrives?)\b/i;
+export const FORWARD = /\b(due(?! to\b)|deadline|no later than|not later than|expected|next|upcoming|opens?|closes?|(?:apply|submit|file|renew|review|decide[sd]?) by|on or before|accepted until|starts?|begins?|launch(?:es)?|scheduled|will|coming|forthcoming|takes effect|check(?:ed)? again|goes live|arrives?)\b/i;
 export const OVER = /\b(ended|closed|was due|were due|passed|expired|has closed|have closed|ago|last (?:checked|updated|update|report|reviewed|read|revised|modified|edited|year|month|week)|took effect|was scheduled|were scheduled|was expected|already|over now|no longer|renewal pending|published|released|approved|adopted|signed|checked|read on|as of|fetched|queried|opened|began|started|broke ground|moved? in|moving in|(?:ribbon|grand opening)(?!\s+(?:is\s+)?(?:scheduled|planned|set|expected|coming))|since|completed|topped out|Status: Open|was|were|had|held|lapsed|restored|tested|updated|re-read|posted|marked|dated|created|not(?! later than)|used to|superseded|replaced|missed|met|cancell?ed|withdrawn)\b/i;
 // Words that move a date: the date before them is over ("the 31 December 2026 deadline has been extended"), the date
 // after them is the new one and is still read ("extended to 31 December 2026").
@@ -57,10 +57,11 @@ const SHIFTED = /\b(extended|postponed|delayed|moved|pushed back|rescheduled)\b/
 // A web address, for spotting a cited source's title and date (see passedDates).
 const CITATION = /\b[a-z0-9-]+\.(?:com|org|gov|net|us|edu|info)\b/i;
 const BEFORE = 40, AFTER = 35;
-const BY = /\bby\s+$/i;
+// "by", "until" and "on or before" right before a date make it a cutoff.
+const BY = /\b(?:by|until|on or before)\s+$/i;
 const PROSPECTIVE = /\b(?:will|must|shall|should|(?<!used )to|can|may|would)\s+(?:not\s+)?be\s+[a-z-]+/gi;
 // ... but not a cutoff that describes what happened: "placed in service by December 31, 2008".
-const HISTORIC_BY = /\b(placed in service|built|completed|constructed|allocated|issued|enacted|approved|signed|owned|occupied)\s+by\s+$/i;
+const HISTORIC_BY = /\b(placed in service|built|completed|constructed|allocated|issued|enacted|approved|signed|owned|occupied|received|collected|submitted|filed|sold|leased|reached|recorded|[a-z]+ed (?:more than |over |about |nearly )?[\d,]+ [a-z ]+?)\s+by\s+$/i;
 
 function mon(s) { const k = s.toLowerCase().replace(/\./, '').slice(0, 3); return MONTHS.findIndex((x) => x.startsWith(k)) + 1; }
 function ymd(y, m, d) { return m > 0 && d > 0 && d <= 31 ? `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}` : null; }
@@ -145,6 +146,8 @@ export function passedDates(text, today) {
       before = before.split(/\b(?:and|but|while|whereas)\b/i).pop();
       const cb = before.split(CLAUSE); before = cb[cb.length - 1];
       after = after.split(CLAUSE)[0];
+      // ", not January 2027": the "not" belongs to the next date, not this one.
+      if (nextStart <= b + AFTER) after = after.replace(/\bnot\s*$/i, '');
       const near = before + ' \u2026 ' + after;
       // "by" right before a date is a deadline too ("due to DOLA by December 31, 2026").
       // "will be published", "must be completed by": a participle after will/must/shall/to be is still to come.
