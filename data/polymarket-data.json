@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T04:59:21.222458Z",
+  "updated": "2027-01-02T13:25:40.022727Z",
   "source": "Polymarket Gamma API",
   "event_count": 7,
   "curated_count": 14,
@@ -24,31 +24,31 @@
         {
           "question": "50+ bps decrease",
           "outcomePrices": "[\"0.0035\", \"0.9965\"]",
-          "volume": "5574176.630747",
+          "volume": "5589728.12708",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "25 bps decrease",
           "outcomePrices": "[\"0.0025\", \"0.9975\"]",
-          "volume": "6308448.909704",
+          "volume": "6641682.841039",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "No change",
-          "outcomePrices": "[\"0.085\", \"0.915\"]",
-          "volume": "7571366.514071",
+          "outcomePrices": "[\"0.075\", \"0.925\"]",
+          "volume": "7656933.957339",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "25 bps increase",
-          "outcomePrices": "[\"0.905\", \"0.095\"]",
-          "volume": "9979395.372522",
+          "outcomePrices": "[\"0.915\", \"0.085\"]",
+          "volume": "10067004.971078",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "50+ bps increase",
-          "outcomePrices": "[\"0.013\", \"0.987\"]",
-          "volume": "5733198.395423",
+          "outcomePrices": "[\"0.012\", \"0.988\"]",
+          "volume": "5790630.770429",
           "outcomes": "[\"Yes\", \"No\"]"
         }
       ]
@@ -68,20 +68,20 @@
         },
         {
           "question": "5.20%",
-          "outcomePrices": "[\"0.9685\", \"0.0315\"]",
-          "volume": "6816.782078",
+          "outcomePrices": "[\"0.9665\", \"0.0335\"]",
+          "volume": "8484.342078",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "5.30%",
-          "outcomePrices": "[\"0.74\", \"0.26\"]",
-          "volume": "992.964446",
+          "outcomePrices": "[\"0.745\", \"0.255\"]",
+          "volume": "1021.964446",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "5.40%",
-          "outcomePrices": "[\"0.515\", \"0.485\"]",
-          "volume": "1394.681233",
+          "outcomePrices": "[\"0.545\", \"0.455\"]",
+          "volume": "1970.583376",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
@@ -92,8 +92,8 @@
         },
         {
           "question": "5.60%",
-          "outcomePrices": "[\"0.33\", \"0.67\"]",
-          "volume": "849.154117",
+          "outcomePrices": "[\"0.345\", \"0.655\"]",
+          "volume": "849.444117",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
@@ -104,19 +104,19 @@
         },
         {
           "question": "6.00%",
-          "outcomePrices": "[\"0.16\", \"0.84\"]",
+          "outcomePrices": "[\"0.155\", \"0.845\"]",
           "volume": "519.889237",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "6.25%",
-          "outcomePrices": "[\"0.155\", \"0.845\"]",
+          "outcomePrices": "[\"0.15\", \"0.85\"]",
           "volume": "2562.231106",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "6.50%",
-          "outcomePrices": "[\"0.095\", \"0.905\"]",
+          "outcomePrices": "[\"0.075\", \"0.925\"]",
           "volume": "767.708984",
           "outcomes": "[\"Yes\", \"No\"]"
         }
@@ -131,7 +131,7 @@
       "markets": [
         {
           "question": "Mortgage delinquency rate exceeds 3% by end of Q4 2027?",
-          "outcomePrices": "[\"0.19\", \"0.81\"]",
+          "outcomePrices": "[\"0.185\", \"0.815\"]",
           "volume": "1189.651748",
           "outcomes": "[\"Yes\", \"No\"]"
         }
@@ -147,7 +147,7 @@
         {
           "question": "US recession by end of 2027?",
           "outcomePrices": "[\"0.265\", \"0.735\"]",
-          "volume": "82980.814511",
+          "volume": "83149.152348",
           "outcomes": "[\"Yes\", \"No\"]"
         }
       ]
