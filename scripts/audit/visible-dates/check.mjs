@@ -37,6 +37,7 @@ const PATTERNS = [
   { re: new RegExp('\\b(\\d{1,2})(?:st|nd|rd|th)? ' + MON + ',? (20\\d\\d)\\b', 'gi'), end: (m) => ymd(+m[3], mon(m[2]), +m[1]) },
   { re: new RegExp('\\b' + MON + ' (\\d{1,2})(?:st|nd|rd|th)?,? (20\\d\\d)\\b', 'gi'), end: (m) => ymd(+m[3], mon(m[1]), +m[2]) },
   { re: /\b(20\d\d)-(\d\d)-(\d\d)\b/g, end: (m) => ymd(+m[1], +m[2], +m[3]) },
+  { re: /\b(20\d\d)-(0[1-9]|1[0-2])\b(?!-\d)/g, end: (m) => lastDay(+m[1], +m[2]) }, // a timeline month, 2026-12
   { re: /\b(\d{1,2})\/(\d{1,2})\/(20\d\d)\b/g, end: (m) => (+m[1] <= 12 ? ymd(+m[3], +m[1], +m[2]) : null) }, // US 12/31/2026
   { re: /\b(first|second|third|fourth|1st|2nd|3rd|4th) quarter(?: of)?,? (20\d\d)\b/gi, end: (m) => lastDay(+m[2], 3 * (1 + ['first', 'second', 'third', 'fourth'].indexOf({ '1st': 'first', '2nd': 'second', '3rd': 'third', '4th': 'fourth' }[m[1].toLowerCase()] || m[1].toLowerCase()))) },
   { re: /\bQ([1-4]) (20\d\d)\b/g, end: (m) => lastDay(+m[2], +m[1] * 3) },
@@ -155,6 +156,8 @@ export function passedDates(text, today) {
       const plain = (t) => t.replace(/\bwon[’']t\b/gi, 'will not').replace(/\bcan[’']t\b/gi, 'can not').replace(/n[’']t\b/gi, ' not').replace(PROSPECTIVE, (m) => (/\bnot\b/i.test(m) ? ' will not ' : ' will '));
       if (!(FORWARD.test(plain(near)) || (BY.test(before) && !HISTORIC_BY.test(plain(before)))) || OVER.test(plain(near)) || SHIFTED.test(after)) return;
       if (/\bbut\b/i.test(wholeAfter) && (OVER.test(plain(wholeAfter.split(/\bbut\b/i)[1])) || SHIFTED.test(wholeAfter.split(/\bbut\b/i)[1]))) return;
+      // "(stated in March 2026)": the date says when something was said, not when it happens.
+      if (/\b(?:stated|announced|said|reported|noted|written|posted|quoted)(?:\s+(?:in|on))?\s*$/i.test(before)) return;
       const key = s + '|' + d.text;
       if (seen.has(key)) return;
       seen.add(key);
@@ -190,7 +193,7 @@ export function routeList(file, only) {
     const q = (r.split('#')[0].split('?')[1] || '').split('&').filter((kv) => /^(classic|next|step|new|id|date)(=|$)/.test(kv));
     // In a hub route, ?source=, ?tab=, ?view= and ?kind= pick which text shows (hub/data-hub.js sourceDetail); the
     // rest (towns, counties, calculator and map state) share the route's wording.
-    const h = r.includes('#') ? (r.split('#')[1].split('?')[1] || '').split('&').filter((kv) => /^(source|tab|view|kind|date|round)=/.test(kv)) : [];
+    const h = r.includes('#') ? (r.split('#')[1].split('?')[1] || '').split('&').filter((kv) => /^(source|tab|view|kind|date|round|g)=/.test(kv)) : [];
     let base = r.replace(/\?[^#]*$/, '').replace(/(#\/[^?]*)\?.*$/, '$1').replace(/^([^#?]*)\?[^#]*/, '$1');
     if (q.length) base = base.replace(/^([^#]*)/, '$1?' + q.join('&'));
     if (h.length) base += '?' + h.join('&');

@@ -247,6 +247,17 @@ function test(name, fn) {
     assert.strictEqual(passedDates('Next step: the financial closing targeted for December 2026.', TODAY).length, 1);
     assert.strictEqual(passedDates('Completion anticipated December 2026.', TODAY).length, 1);
   });
+  // Codex review of HA #3663, seventeenth round.
+  await test('"stated in March 2026" is when it was said', () => {
+    assert.deepStrictEqual(passedDates("2026-11\tShea's target construction start (stated in March 2026); leasing targeted for 2028", TODAY).map((f) => f.date), ['2026-11']);
+  });
+  await test('a timeline month 2026-12 ends on 31 December', () => {
+    assert.strictEqual(passedDates('2026-12\tOpening expected, per the leasing page', TODAY).length, 1);
+    assert.strictEqual(passedDates('2026-12\tOpening expected, per the leasing page', '2026-12-31').length, 0);
+  });
+  await test('?g= is kept: reports and recommendations need a place', () => {
+    assert.ok(routeList(path.join(ROOT, 'scripts/audit/nothing-lost/routes.txt')).some((r) => /#\/report\?g=/.test(r)));
+  });
   await test('route list keeps one route per page and hash path', () => {
     assert.deepStrictEqual(routeList(path.join(FIX, 'routes.txt')), ['hub.html#/economy', 'missing.html', 'old-page.html']);
   });
