@@ -1,6 +1,6 @@
 {
   "manifest_version": "1.0",
-  "generated": "2027-01-02T08:35:51Z",
+  "generated": "2027-01-02T10:54:08Z",
   "description": "Comprehensive inventory of all data sources used in Housing Analytics. Each entry documents the file location, origin, refresh method, and fallback behavior.",
   "sources": [
     {
