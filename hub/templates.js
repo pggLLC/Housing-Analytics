@@ -159,12 +159,15 @@
   // A section may carry say: one sentence of what it found (paul, 31 Dec 2026: "The page overviews need to clearly
   // indicate/summarize important findings/what's on the page"). The list then reads as the page's findings, one
   // line a section, each still the same link. say is plain text; the list keeps every link it had.
-  function onThisPage(sections, inline) {
+  // opts.tabs 'headings': the page's tab row stays built from its section headings, as it was before the list (a
+  // findings list added to a page that had no "On this page" list covers only some parts; its tabs and their
+  // addresses must not change; nothing-lost on the combined port, 1 Jan 2027).
+  function onThisPage(sections, inline, opts) {
     var says = sections.some(function (s) { return s.say; });
     // A findings list keeps the page's other choices (a picked region or county) in each link.
     var keep = new URLSearchParams(location.hash.split('?')[1] || ''); keep.delete('at');
     var area = keep.toString() ? '&' + keep.toString() : '';
-    return '<nav class="on-this-page' + (inline ? ' otp-inline' : '') + (says ? ' otp-says' : '') + '" aria-label="On this page"><p class="otp-title">' + (says ? 'On this page: what each part found' : 'On this page') + '</p><ol>' + sections.map(function (s) {
+    return '<nav class="on-this-page' + (inline ? ' otp-inline' : '') + (says ? ' otp-says' : '') + '"' + (opts && opts.tabs === 'headings' ? ' data-tabs="headings"' : '') + ' aria-label="On this page"><p class="otp-title">' + (says ? 'On this page: what each part found' : 'On this page') + '</p><ol>' + sections.map(function (s) {
       return '<li' + (s.lang ? ' lang="' + esc(s.lang) + '"' : '') + '><a href="#/' + esc(location.hash.slice(2).split('?')[0]) + '?at=' + esc(s.id) + (says ? esc(area) : '') + '" data-jump="' + esc(s.id) + '">' + esc(s.title) + '</a>' +
         (s.say ? ' <span class="otp-say">' + esc(s.say) + '</span>' : '') + '</li>';
     }).join('') + '</ol></nav>';
@@ -524,7 +527,7 @@
     var own = main.querySelector('.tabs:not(.page-tabs), .quick-live, .fc-work');
     var old = main.querySelector('.page-tabs');
     if (own) { if (old) old.remove(); return; }
-    var otp = main.querySelector('nav.on-this-page'), items = [];
+    var otp = main.querySelector('nav.on-this-page:not([data-tabs="headings"])'), items = [];
     // A findings list (otp-says) stays on the page as its overview; the tab row is still built from its links,
     // one tab a section, and sits under the page top.
     var says = !!(otp && otp.classList.contains('otp-says'));

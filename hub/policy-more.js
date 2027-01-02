@@ -217,21 +217,21 @@
         var passed = settled.filter(function (e) { return e.result.outcome === 'passed'; }).length, failed = settled.filter(function (e) { return e.result.outcome === 'failed'; }).length;
         return T.onThisPage([
           { id: 'el-glance-h', title: 'At a glance', say: b ? b.on.length + ' housing measures in ' + b.places + ' places on the November 3, 2026 ballot' + (settled.length ? ': ' + passed + ' passed, ' + failed + ' failed' + (b.on.length > settled.length ? ', ' + (b.on.length - settled.length) + ' without a result yet' : '') + '.' : '.') : 'Housing measures on Colorado ballots.' },
-          { id: 'el-levers', title: 'Policy levers', say: LEVERS.length + ' housing levers that elections shape, each with its source.' },
-          { id: 'el-milestones', title: 'Milestones, 2020 to 2026', say: MILESTONES.length + ' housing laws and votes, ' + MILESTONES[0][0] + ' to ' + MILESTONES[MILESTONES.length - 1][0] + ', each linked to its source.' },
-          { id: 'el-links', title: 'Where it shows in the data', say: 'Pages where a policy change shows up in COHO’s figures.' }
-        ], true);
+          { id: 'sec-key-housing-policy-levers-shaped-by-elec', title: 'Policy levers', say: LEVERS.length + ' housing levers that elections shape, each with its source.' },
+          { id: 'sec-milestones-2020-to-2026', title: 'Milestones, 2020 to 2026', say: MILESTONES.length + ' housing laws and votes, ' + MILESTONES[0][0] + ' to ' + MILESTONES[MILESTONES.length - 1][0] + ', each linked to its source.' },
+          { id: 'sec-connecting-elections-to-platform-data', title: 'Where it shows in the data', say: 'Pages where a policy change shows up in COHO’s figures.' }
+        ], true, { tabs: 'headings' });
       })() +
       ballotGlance() +
             '<div id="election-slot"></div>' +
-      '<section class="el-levers" id="el-levers" tabindex="-1"><h2>Key housing policy levers shaped by elections</h2><div class="lever-cards">' + LEVERS.map(function (l) {
+      '<section class="el-levers" id="sec-key-housing-policy-levers-shaped-by-elec" tabindex="-1"><h2>Key housing policy levers shaped by elections</h2><div class="lever-cards">' + LEVERS.map(function (l) {
         return '<div class="lever"><h3 class="lever-title">' + esc(l[0]) + '</h3><p>' + esc(l[1]) + '</p><p class="metric-source">Source: ' +
           l[2].map(function (x) { return '<a href="' + esc(x[0]) + '">' + esc(x[1]) + '</a>'; }).join('; ') + '; read ' + esc(LEVERS_READ) + '.</p></div>';
       }).join('') + '</div></section>' +
-      '<h2 id="el-milestones" tabindex="-1">Milestones, 2020 to 2026</h2><p class="note">Each milestone links its source: Colorado General Assembly bill pages, the Legislative Council or Congress.gov. Colorado bill dates and figures rechecked on leg.colorado.gov ' + esc(LEVERS_READ) + '.</p><ol class="milestones">' + MILESTONES.map(function (m) {
+      '<h2 id="sec-milestones-2020-to-2026" tabindex="-1">Milestones, 2020 to 2026</h2><p class="note">Each milestone links its source: Colorado General Assembly bill pages, the Legislative Council or Congress.gov. Colorado bill dates and figures rechecked on leg.colorado.gov ' + esc(LEVERS_READ) + '.</p><ol class="milestones">' + MILESTONES.map(function (m) {
         return '<li><span class="ms-year">' + esc(m[0]) + '</span><div><p class="ms-title">' + esc(m[1]) + '</p><p>' + esc(m[2]) + '</p><p class="metric-source"><a href="' + esc(m[3]) + '">' + esc(m[4]) + '</a></p></div></li>';
       }).join('') + '</ol>' +
-      '<section class="el-links" id="el-links" tabindex="-1"><h2>Connecting elections to platform data</h2><p class="note">Where policy changes show up in COHO’s data.</p><div class="research-cards">' + EL_LINKS.map(function (l) {
+      '<section class="el-links" id="sec-connecting-elections-to-platform-data" tabindex="-1"><h2>Connecting elections to platform data</h2><p class="note">Where policy changes show up in COHO’s data.</p><div class="research-cards">' + EL_LINKS.map(function (l) {
         return '<a class="hub-card" href="' + esc(l[0]) + '"><span class="hub-card-title">' + esc(l[1]) + '</span><span class="hub-card-desc">' + esc(l[2]) + '</span></a>';
       }).join('') + '</div></section>' +
       T.next('Next', [{ href: '#/legislation', label: 'Housing laws COHO tracks →' }, { href: '#/calendar', label: 'Deadlines and events', secondary: true }]);
@@ -1066,7 +1066,7 @@
     // Each section heading gets its own id here, so the list's links land on it.
     var says = [], used = {}, plain = function (h) { return h.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&rsquo;/g, '’').replace(/&quot;/g, '"').replace(/\s+/g, ' ').replace(/\s+([.,;:!?])/g, '$1').trim(); };
     if (md.text != null && R) body = body.replace(/<h2>([\s\S]*?)<\/h2>(\s*<(p|ol|ul)[^>]*>([\s\S]*?)<\/\3>)?/g, function (all, h, next, tag, inner) {
-      var t = plain(h), id = 'dg-' + (t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'part');
+      var t = plain(h), id = 'sec-' + (t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'part');
       while (used[id]) id += '-2';
       used[id] = 1;
       if (!/^Colorado Housing Week|^How this edition/i.test(t)) {
@@ -1075,7 +1075,7 @@
       }
       return '<h2 id="' + id + '" tabindex="-1">' + h + '</h2>' + (next || '');
     });
-    return head0(stamp) + (says.length ? T.onThisPage(says, true) : '') +
+    return head0(stamp) + (says.length ? T.onThisPage(says, true, { tabs: 'headings' }) : '') +
       '<article id="dg-edition" aria-label="' + esc(ed.title) + '"><h2>' + esc(ed.title) + '</h2>' + body + '</article>' +
       (eds.length > 1 ? '<section id="dg-past"><h2>Earlier editions</h2><ul>' + eds.map(function (e) {
         return '<li><a href="#/digest?date=' + esc(e.date) + '"' + (e.date === ed.date ? ' aria-current="page"' : '') + '>' + esc(longDate(e.window_start)) + ' to ' + esc(longDate(e.window_end)) + '</a></li>';

@@ -527,13 +527,13 @@
       return T.onThisPage([
         { id: 'capitol-bills', title: 'Colorado housing bills', say: sess ? sess.session + ': ' + (billSession(sess).match(/^<p>([^<]*)<\/p>/) || [0, ''])[1].replace(/&amp;/g, '&') : 'The legislature has not listed this session’s bills yet.' },
         ledger ? { id: 'prop123-money', title: 'Proposition 123 money', say: take ? take.replace(/&amp;/g, '&') : 'Money in, moved out and awarded.' } : null,
-        { id: 'tax-credit-laws', title: 'Tax credit laws COHO tracks', say: count('enacted') + ' enacted and ' + count('proposed') + ' proposed, each with what it does to credit prices and its official source.' },
+        { id: 'sec-tax-credit-laws-coho-tracks', title: 'Tax credit laws COHO tracks', say: count('enacted') + ' enacted and ' + count('proposed') + ' proposed, each with what it does to credit prices and its official source.' },
         { id: 'policy-watch', title: 'Colorado policy watch', say: 'Colorado housing laws and CHFA allocation plan changes, as of ' + w.meta.as_of + '.' }
-      ].filter(Boolean), true);
+      ].filter(Boolean), true, { tabs: 'headings' });
     })() +
       capitolSection(s.data.bills) +
       ledger +
-      '<h2 id="tax-credit-laws" tabindex="-1">Tax credit laws COHO tracks</h2>' +
+      '<h2 id="sec-tax-credit-laws-coho-tracks" tabindex="-1">Tax credit laws COHO tracks</h2>' +
       lawTimeline(e) +
       cards +
       roadSections() +

@@ -209,6 +209,8 @@
       (d12 > 0.05 ? ' The same rents now carry a smaller loan.' : d12 < -0.05 ? ' The same rents now carry a larger loan.' : '');
     var chart = global.LabViz.timeLines({
       title: 'Borrowing costs since ' + since.slice(0, 4),
+      // One table row per month: the lines end a month on different days (weekly mortgage, daily Treasuries).
+      tableByMonth: true,
       answer: m30.length ? 'The 30-year mortgage is ' + pct(m30[m30.length - 1].value, 2) + ' (' + when(m30[m30.length - 1].date, 'weekly') + '); SOFR, the construction-loan base, is ' + (sofr.length ? pct(sofr[sofr.length - 1].value, 2) : 'not in the file') + '.' : '',
       series: [
         { label: '30-year mortgage', color: 'var(--rust)', points: monthly(pts(m30, since)) },
@@ -444,9 +446,12 @@
   }
   function parse(ev) {
     return (ev && ev.markets || []).map(function (m) {
-      var pr = [0, 0]; try { pr = JSON.parse(m.outcomePrices); } catch (e) {}
+      var pr = [0, 0]; try { pr = JSON.parse(m.outcomePrices); } catch (e) { pr = []; }
+      if (!Array.isArray(pr)) pr = [];
       var n = pr.map(Number).filter(function (x) { return !isNaN(x); });
-      return { q: m.groupItemTitle || m.question || '', prob: parseFloat(pr[0]) || 0, settled: n.length > 1 && Math.max.apply(null, n) >= 0.999 && Math.min.apply(null, n) <= 0.001, vol: parseFloat(m.volume) || 0 };
+      // priced: the Yes price could be read. A missing one is still counted as 0 in prob, as before,
+      // so only cards that check priced (binary) change.
+      return { q: m.groupItemTitle || m.question || '', prob: parseFloat(pr[0]) || 0, priced: isFinite(parseFloat(pr[0])), settled: n.length > 1 && Math.max.apply(null, n) >= 0.999 && Math.min.apply(null, n) <= 0.001, vol: parseFloat(m.volume) || 0 };
     }).sort(function (a, b) { return b.prob - a.prob; });
   }
   function vol(ms) { var v = ms.reduce(function (s, m) { return s + m.vol; }, 0); return v >= 1e6 ? '$' + (v / 1e6).toFixed(1) + 'M' : v >= 1e3 ? '$' + Math.round(v / 1e3) + 'K' : '$' + Math.round(v); }
@@ -455,11 +460,15 @@
     var ms = parse(ev), all = ms.length && ms.every(function (m) { return m.settled; }), body = '', head = '';
     var has = function (w) { return ms.reduce(function (t, m) { return t + (m.q.toLowerCase().indexOf(w) > -1 ? m.prob : 0); }, 0); };
     if (!ms.length) body = '<p class="econ-what">No prices in the data yet.</p>';
-    else if (e.role === 'recession' || e.role === 'up-down') {
+    // A binary market whose Yes price can't be read shows Unavailable, never made-up 0% yes, 100% no odds.
+    else if (e.role === 'binary' && !ms[ms.length - 1].priced) { head = 'Unavailable'; body = '<p class="econ-what">Unavailable: no readable price in the data yet.</p>'; }
+    else if (e.role === 'recession' || e.role === 'binary' || e.role === 'up-down') {
       var y = e.role === 'up-down' ? (ms.filter(function (m) { return /up/i.test(m.q); })[0] || ms[0]).prob : ms[ms.length - 1].prob;
       // A recession market shows both sides, Yes and No, as the old page did (No is 1 less Yes there too).
+      // A binary market (one Yes/No question, such as mortgage delinquency) is drawn the same way,
+      // but never fills the Colorado recession tile.
       head = all ? 'Settled' : Math.round(y * 100) + '% ' + (e.role === 'up-down' ? 'up' : 'yes, ' + Math.round((1 - y) * 100) + '% no');
-      body = bars([{ label: e.role === 'up-down' ? 'Up' : 'Yes', prob: y, settled: all }].concat(e.role === 'recession' ? [{ label: 'No', prob: 1 - y, settled: all }] : []));
+      body = bars([{ label: e.role === 'up-down' ? 'Up' : 'Yes', prob: y, settled: all }].concat(e.role === 'recession' || e.role === 'binary' ? [{ label: 'No', prob: 1 - y, settled: all }] : []));
     } else if (e.role === 'fed-decision-pair') {
       var hold = ms.filter(function (m) { return /no change/i.test(m.q); })[0];
       head = all ? 'Settled' : hold ? Math.round(hold.prob * 100) + '% hold' : '';
@@ -827,7 +836,7 @@
     var otp = T.onThisPage(say.map(function (x) { return { id: x[0], title: x[1], say: x[2] }; }), true);
     var head = T.head({
       kind: 'data', crumbs: T.trail('places', title), title: title, answer: esc(answer),
-      aside: picker(A, area) + (sa.error ? '<p class="note">' + esc(sa.error) + '</p>' : '') + otp,
+      aside: picker(A, area) + (sa.error ? '<p class="note">' + esc(sa.error) + '</p>' : ''),
       meta: '<span class="scope-tag">Scope: ' + (area ? esc(area.name) + ' where county figures exist; rates, prices and odds stay statewide or national' : 'Colorado first; national rates and readings labelled as such') + '</span> FRED copy updated ' + esc(String(fred.updated || '').slice(0, 10)) + '.',
       facts: [
         t10 ? { value: pct(t10.value, 2), label: '10-year Treasury, ' + when(t10.date, 'daily'), source: 'Treasury via FRED', href: fredLink('DGS10') } : null,
@@ -851,7 +860,7 @@
       ytd && isFinite(ytd.v) ? { who: 'Competition', text: 'Colorado permitted ' + Math.abs(ytd.v).toFixed(1) + '% ' + (ytd.v < 0 ? 'fewer' : 'more') + ' homes from January to ' + MONTH[ytd.lm - 1] + ' than a year earlier. ' +
         (ytd.v < -2 ? 'Fewer starts mean less competing lease-up, and a thinner contractor bench.' : ytd.v > 2 ? 'More starts mean more competing lease-up for a deal opening in two or three years.' : 'The pace is about level with last year.') } : null
     ], 'Why it matters for a deal');
-    return head + (area ? areaSection(A, area) : '') + money(fred, since) + build(fred, labor) + pipeline(fred, since) + demand(fred, aamd, got('fc'), since) + means + regionsSection(A, area) + rents +
+    return head + otp + (area ? areaSection(A, area) : '') + money(fred, since) + build(fred, labor) + pipeline(fred, since) + demand(fred, aamd, got('fc'), since) + means + regionsSection(A, area) + rents +
       '<h2 class="econ-more">More indicators</h2><p class="note">Context for the four questions above: households, mortgage credit, market odds and the dates that moved them.</p>' +
       census(got('census')) + credit(got('hmda')) + odds + timeline(got('timeline')) + about(fred) +
       T.source('Federal Reserve Bank of St. Louis (FRED), BLS, Census, AAMD, FHFA, CFPB, Kalshi and Polymarket, as gathered by COHO', LIVE_PAGE, String(fred.updated || '').slice(0, 10)) +

@@ -378,6 +378,8 @@
     var mortY = fredSeries(fred, 'MORTGAGE30US').filter(function (p) { return p[0] <= new Date(mort[0].getFullYear() - 1, mort[0].getMonth(), mort[0].getDate() + 3); }).pop();
     var rates = Viz.timeLines({
       title: 'Borrowing costs since ' + since.slice(0, 4),
+      // One table row per month: the lines end a month on different days (weekly mortgage, daily Treasuries).
+      tableByMonth: true,
       answer: 'The 30-year mortgage rate is ' + pctFmt(mort[1]) + (mortY ? ', against ' + pctFmt(mortY[1]) + ' a year earlier.' : '.'),
       series: [
         { label: '30-year mortgage', color: C.households, points: monthly(fredSeries(fred, 'MORTGAGE30US', since)) },

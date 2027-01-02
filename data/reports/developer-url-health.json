@@ -1,10 +1,10 @@
 {
   "meta": {
-    "generated_at_utc": "2026-12-25T14:13:17Z",
+    "generated_at_utc": "2027-01-01T15:40:48Z",
     "total_urls": 409,
-    "broken_count": 14,
-    "warning_count": 66,
-    "ok_count": 329,
+    "broken_count": 8,
+    "warning_count": 64,
+    "ok_count": 337,
     "notes": "WAF-protected city portals often return 403/406 to bare HEAD scrapers but load normally in real browsers \u2014 those are surfaced as 'warning' not 'broken'. True 404 / 5xx / DNS-dead URLs are reported as 'broken' and need a real fix."
   },
   "broken": [
@@ -24,17 +24,11 @@
       ]
     },
     {
-      "url": "https://lovelandhousing.org/",
+      "url": "https://swedishhospital.com/",
       "status": 0,
       "found_in": [
-        "local-resources / place:0846465/housingAuthority[0]"
-      ]
-    },
-    {
-      "url": "https://stvrainhabitat.org/",
-      "status": 0,
-      "found_in": [
-        "local-resources / county:08013/advocacy[3]"
+        "local-resources / place:0824785/hospital",
+        "local-resources / place:0824785/majorEmployers[0]"
       ]
     },
     {
@@ -44,14 +38,6 @@
         "local-resources / county:08083/majorEmployers[2]",
         "local-resources / place:0817375/majorEmployers[1]",
         "local-resources / place:0817375/schoolDistrict"
-      ]
-    },
-    {
-      "url": "https://www.denverhousing.org/",
-      "status": 0,
-      "found_in": [
-        "local-resources / county:08031/housingAuthority[0]",
-        "local-resources / place:0820000/housingAuthority[0]"
       ]
     },
     {
@@ -79,41 +65,11 @@
       ]
     },
     {
-      "url": "https://www.pagosachamber.com/",
-      "status": 0,
-      "found_in": [
-        "local-resources / county:08007/_employers_source"
-      ]
-    },
-    {
-      "url": "https://www.stvrainhabitat.org/",
-      "status": 0,
-      "found_in": [
-        "local-resources / place:0807850/advocacy[1]"
-      ]
-    },
-    {
-      "url": "https://www.upstatecolorado.org/",
-      "status": 0,
-      "found_in": [
-        "local-resources / county:08123/_employers_source"
-      ]
-    },
-    {
       "url": "https://www.vailgov.com/",
       "status": 404,
       "found_in": [
         "local-resources / county:08037/majorEmployers[2]",
         "local-resources / place:0880040/majorEmployers[2]"
-      ]
-    },
-    {
-      "url": "https://yvha.org/",
-      "status": 0,
-      "found_in": [
-        "local-resources / county:08107/housingAuthority[0]",
-        "local-resources / place:0873825/housingAuthority[0]",
-        "policy-progress / Steamboat Springs / land_banking"
       ]
     }
   ],
@@ -134,14 +90,6 @@
         "local-resources / place:0854330/hospital",
         "local-resources / place:0877290/hospital",
         "local-resources / place:0877290/majorEmployers[0]"
-      ]
-    },
-    {
-      "url": "https://swedishhospital.com/",
-      "status": 429,
-      "found_in": [
-        "local-resources / place:0824785/hospital",
-        "local-resources / place:0824785/majorEmployers[0]"
       ]
     },
     {
@@ -182,13 +130,6 @@
       "found_in": [
         "policy-progress / Arvada / dedicated_income",
         "policy-progress / Arvada / hna"
-      ]
-    },
-    {
-      "url": "https://www.aspendailynews.com/news/article_cc648124-1429-457f-8d1b-269a6bc2dde0-985c5050",
-      "status": 403,
-      "found_in": [
-        "policy-progress / Aspen / tap_fee_reduction"
       ]
     },
     {
@@ -667,5 +608,5 @@
       ]
     }
   ],
-  "ok_count": 329
+  "ok_count": 337
 }

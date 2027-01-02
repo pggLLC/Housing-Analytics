@@ -995,7 +995,7 @@
         { id: 'cc-events', title: 'What happened along the way', say: events.length + ' events marked on the chart, each with its source. A marker is not a cause.' },
         { id: 'costs-materials', title: 'Materials', say: 'Lumber, steel, cement and other input prices, month by month.' },
         pay && pay.latest ? { id: 'costs-labor', title: 'Labor', say: 'Colorado construction pay $' + (+pay.latest.value).toFixed(2) + ' an hour (' + mo(pay) + (pay.latest.preliminary ? ', preliminary' : '') + (yo(pay) ? ', ' + yo(pay) + ' on a year' : '') + ')' + (jobs && jobs.latest && yo(jobs) ? '; jobs ' + yo(jobs) + ' (not seasonally adjusted).' : '.') + ' Trade wages for Colorado and its metros.' } : null
-      ].filter(Boolean), true);
+      ].filter(Boolean), true, { tabs: 'headings' });
     })() + '<div id="costs-chart" tabindex="-1">' + chart + '</div>' + means + tariffs +
       '<h2 id="cc-events" tabindex="-1">What happened along the way</h2>' + list +
       '<p class="note">' + esc(tl.meta.note) + ' Events checked ' + esc(tl.meta.as_of) + '. A marker shows when an event happened, not that it moved prices.</p>' +
