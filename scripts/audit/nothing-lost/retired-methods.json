@@ -204,7 +204,8 @@
       "pr": "lab #765; HA port",
       "rerun": "scripts/audit/backtests/quick-mix-vs-built.js then quick-mix-score.py (header has the HUD fetch); compare A (retired) with Bone (current) on family_all.",
       "next_recheck": "2027-12-31",
-      "methods_text_approved": false,
+      "methods_text_approved": true,
+      "methods_text_approved_on": "2027-01-02 (paul card, 'Approve and merge when green'; 91-place figures after Codex on HA #3666)",
       "rechecks": []
     }
   ]
