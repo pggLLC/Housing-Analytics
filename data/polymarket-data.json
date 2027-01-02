@@ -1,101 +1,19 @@
 {
-  "updated": "2026-12-29T14:55:24.722045Z",
+  "updated": "2027-01-02T04:59:21.222458Z",
   "source": "Polymarket Gamma API",
-  "event_count": 10,
-  "curated_count": 12,
+  "event_count": 7,
+  "curated_count": 14,
   "dropped_settled": [
     "fed-decision-in-october-20260617190323537",
-    "fed-decision-in-december-20260729232808632"
+    "how-many-fed-rate-cuts-in-2026",
+    "fed-decision-in-december-20260729232808632",
+    "how-high-will-10-year-treasury-yield-go-before-2027",
+    "how-low-will-10-year-treasury-yield-get-before-2027",
+    "will-the-30-year-mortgage-rate-hit-in-2026",
+    "us-recession-by-end-of-2026"
   ],
   "missing_since": {},
   "events": {
-    "how-many-fed-rate-cuts-in-2026": {
-      "title": "How many Fed rate cuts in 2026?",
-      "slug": "how-many-fed-rate-cuts-in-2026",
-      "endDate": "2027-01-01T04:59:00Z",
-      "closed": false,
-      "closedTime": null,
-      "markets": [
-        {
-          "question": "0 (0 bps)",
-          "outcomePrices": "[\"0.9985\", \"0.0015\"]",
-          "volume": "10417457.204794",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "1 (25 bps)",
-          "outcomePrices": "[\"0.001\", \"0.999\"]",
-          "volume": "4460477.58758",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "2 (50 bps)",
-          "outcomePrices": "[\"0.0005\", \"0.9995\"]",
-          "volume": "3853726.709446",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "3 (75 bps)",
-          "outcomePrices": "[\"0.0005\", \"0.9995\"]",
-          "volume": "3180867.65603",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "4 (100 bps)",
-          "outcomePrices": "[\"0.0005\", \"0.9995\"]",
-          "volume": "2873761.787957",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "5 (125 bps)",
-          "outcomePrices": "[\"0.0005\", \"0.9995\"]",
-          "volume": "3085344.594138",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "6 (150 bps)",
-          "outcomePrices": "[\"0.0005\", \"0.9995\"]",
-          "volume": "4247861.95757",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "7 (175 bps)",
-          "outcomePrices": "[\"0.0005\", \"0.9995\"]",
-          "volume": "3536817.143917",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "8 (200 bps)",
-          "outcomePrices": "[\"0.0005\", \"0.9995\"]",
-          "volume": "3323607.1228899993",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "9 (225 bps)",
-          "outcomePrices": "[\"0.0005\", \"0.9995\"]",
-          "volume": "4336547.367517999",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "10 (250 bps)",
-          "outcomePrices": "[\"0.0015\", \"0.9985\"]",
-          "volume": "5461326.198516",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "11 (275 bps)",
-          "outcomePrices": "[\"0.0005\", \"0.9995\"]",
-          "volume": "5337225.539101",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "12+ (300+ bps)",
-          "outcomePrices": "[\"0.0005\", \"0.9995\"]",
-          "volume": "4201571.741761",
-          "outcomes": "[\"Yes\", \"No\"]"
-        }
-      ]
-    },
     "fed-decision-in-january-20260729233815502": {
       "title": "Fed Decision in January?",
       "slug": "fed-decision-in-january-20260729233815502",
@@ -105,374 +23,116 @@
       "markets": [
         {
           "question": "50+ bps decrease",
-          "outcomePrices": "[\"0.0045\", \"0.9955\"]",
-          "volume": "4668431.461765",
+          "outcomePrices": "[\"0.0035\", \"0.9965\"]",
+          "volume": "5574176.630747",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "25 bps decrease",
-          "outcomePrices": "[\"0.0035\", \"0.9965\"]",
-          "volume": "5414451.869114",
+          "outcomePrices": "[\"0.0025\", \"0.9975\"]",
+          "volume": "6308448.909704",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "No change",
-          "outcomePrices": "[\"0.125\", \"0.875\"]",
-          "volume": "6684485.084779",
+          "outcomePrices": "[\"0.085\", \"0.915\"]",
+          "volume": "7571366.514071",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "25 bps increase",
-          "outcomePrices": "[\"0.865\", \"0.135\"]",
-          "volume": "8336561.899493",
+          "outcomePrices": "[\"0.905\", \"0.095\"]",
+          "volume": "9979395.372522",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "50+ bps increase",
-          "outcomePrices": "[\"0.0065\", \"0.9935\"]",
-          "volume": "4432385.23219",
-          "outcomes": "[\"Yes\", \"No\"]"
-        }
-      ]
-    },
-    "how-high-will-10-year-treasury-yield-go-before-2027": {
-      "title": "How high will 10-year Treasury yield go before 2027?",
-      "slug": "how-high-will-10-year-treasury-yield-go-before-2027",
-      "endDate": "2027-01-01T04:59:00Z",
-      "closed": false,
-      "closedTime": null,
-      "markets": [
-        {
-          "question": "4.5%",
-          "outcomePrices": "[\"1\", \"0\"]",
-          "volume": "37423.046862",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "4.6%",
-          "outcomePrices": "[\"1\", \"0\"]",
-          "volume": "41896.08860399998",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "4.8%",
-          "outcomePrices": "[\"1\", \"0\"]",
-          "volume": "75857.10444599998",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "5.0%",
-          "outcomePrices": "[\"1\", \"0\"]",
-          "volume": "138957.73666899998",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "5.2%",
-          "outcomePrices": "[\"1\", \"0\"]",
-          "volume": "165791.74239000006",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "5.5%",
-          "outcomePrices": "[\"0.0055\", \"0.9945\"]",
-          "volume": "282873.044284",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "5.7%",
-          "outcomePrices": "[\"0.0055\", \"0.9945\"]",
-          "volume": "140513.060339",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "6.0%",
-          "outcomePrices": "[\"0.0015\", \"0.9985\"]",
-          "volume": "128219.786661",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "4.4%",
-          "outcomePrices": "[\"1\", \"0\"]",
-          "volume": "20930.093690999995",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "4.3%",
-          "outcomePrices": "[\"1\", \"0\"]",
-          "volume": "6036.705823",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "5.1%",
-          "outcomePrices": "[\"1\", \"0\"]",
-          "volume": "25001.440407000002",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "5.4%",
-          "outcomePrices": "[\"0.0015\", \"0.9985\"]",
-          "volume": "123083.579136",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "5.3%",
-          "outcomePrices": "[\"1\", \"0\"]",
-          "volume": "39043.09248099999",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "5.3%",
-          "outcomePrices": "[\"0.015\", \"0.985\"]",
-          "volume": "12949.694185",
-          "outcomes": "[\"Yes\", \"No\"]"
-        }
-      ]
-    },
-    "how-low-will-10-year-treasury-yield-get-before-2027": {
-      "title": "How low will 10-year Treasury yield get before 2027?",
-      "slug": "how-low-will-10-year-treasury-yield-get-before-2027",
-      "endDate": "2027-01-01T04:59:00Z",
-      "closed": false,
-      "closedTime": null,
-      "markets": [
-        {
-          "question": "Below 4.0%",
-          "outcomePrices": "[\"1\", \"0\"]",
-          "volume": "31759.25017",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "Below 3.5%",
-          "outcomePrices": "[\"0.0025\", \"0.9975\"]",
-          "volume": "44696.130492",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "Below 3.0%",
-          "outcomePrices": "[\"0.005\", \"0.995\"]",
-          "volume": "8567.390593",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "Below 2.0%",
-          "outcomePrices": "[\"0.005\", \"0.995\"]",
-          "volume": "5359.126577",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "Below 1.0%",
-          "outcomePrices": "[\"0.0015\", \"0.9985\"]",
-          "volume": "43676.680482",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "Below 3.6%",
-          "outcomePrices": "[\"0.005\", \"0.995\"]",
-          "volume": "13701.309431",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "Below 3.7%",
-          "outcomePrices": "[\"0.0045\", \"0.9955\"]",
-          "volume": "39774.094968",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "Below 3.8%",
-          "outcomePrices": "[\"0.0045\", \"0.9955\"]",
-          "volume": "68561.746121",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "Below 3.9%",
-          "outcomePrices": "[\"0.0015\", \"0.9985\"]",
-          "volume": "60106.698668",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "Below 4.6%",
-          "outcomePrices": "[\"0.012\", \"0.988\"]",
-          "volume": "65213.249268",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "Below 4.7%",
-          "outcomePrices": "[\"0.008\", \"0.992\"]",
-          "volume": "56286.553636",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "Below 4.1%",
-          "outcomePrices": "[\"0.002\", \"0.998\"]",
-          "volume": "13478.940129",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "Below 4.4%",
-          "outcomePrices": "[\"0.0095\", \"0.9905\"]",
-          "volume": "34641.807641",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "Below 4.2%",
-          "outcomePrices": "[\"0.008\", \"0.992\"]",
-          "volume": "17109.173",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "Below 4.5%",
-          "outcomePrices": "[\"0.0075\", \"0.9925\"]",
-          "volume": "67504.165319",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "Below 4.3%",
-          "outcomePrices": "[\"0.008\", \"0.992\"]",
-          "volume": "17438.603505",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "Below 4.8%",
-          "outcomePrices": "[\"0.0125\", \"0.9875\"]",
-          "volume": "79047.794312",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "Below 4.9%",
-          "outcomePrices": "[\"1\", \"0\"]",
-          "volume": "3578.9837199999997",
-          "outcomes": "[\"Yes\", \"No\"]"
-        }
-      ]
-    },
-    "will-the-30-year-mortgage-rate-hit-in-2026": {
-      "title": "Will the 30-year Mortgage Rate hit __ in 2026?",
-      "slug": "will-the-30-year-mortgage-rate-hit-in-2026",
-      "endDate": "2027-01-15T04:59:00Z",
-      "closed": false,
-      "closedTime": null,
-      "markets": [
-        {
-          "question": "\u2191 7.50%",
-          "outcomePrices": "[\"0.02\", \"0.98\"]",
-          "volume": "5525.332608",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "\u2191 7.25%",
-          "outcomePrices": "[\"1\", \"0\"]",
-          "volume": "3332.794081",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "\u2193 6.50%",
-          "outcomePrices": "[\"0.0135\", \"0.9865\"]",
-          "volume": "19341.189619",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "\u2193 6.25%",
-          "outcomePrices": "[\"0.01\", \"0.99\"]",
-          "volume": "6184.821424",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "\u2193 6.00%",
-          "outcomePrices": "[\"0.0085\", \"0.9915\"]",
-          "volume": "6090.221976",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "\u2191 7.75%",
-          "outcomePrices": "[\"0.0175\", \"0.9825\"]",
-          "volume": "4385.618499",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "\u2193 7.00%",
-          "outcomePrices": "[\"0.008\", \"0.992\"]",
-          "volume": "3436.789132",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "\u2193 6.75%",
-          "outcomePrices": "[\"0.0125\", \"0.9875\"]",
-          "volume": "7767.836908",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "\u2191 8.00%",
           "outcomePrices": "[\"0.013\", \"0.987\"]",
-          "volume": "3304.979085",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "\u2191 7.00%",
-          "outcomePrices": "[\"1\", \"0\"]",
-          "volume": "7986.955635000001",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "\u2191 6.75%",
-          "outcomePrices": "[\"1\", \"0\"]",
-          "volume": "5459.8111039999985",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "\u2191 6.50%",
-          "outcomePrices": "[\"1\", \"0\"]",
-          "volume": "6890.287087999999",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "\u2191 6.30%",
-          "outcomePrices": "[\"1\", \"0\"]",
-          "volume": "29440.446099999997",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "\u2191 6.20%",
-          "outcomePrices": "[\"1\", \"0\"]",
-          "volume": "0",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "\u2193 6.00%",
-          "outcomePrices": "[\"1\", \"0\"]",
-          "volume": "672.53637",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "\u2193 5.90%",
-          "outcomePrices": "[\"0.0085\", \"0.9915\"]",
-          "volume": "11930.875991",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "\u2193 5.70%",
-          "outcomePrices": "[\"0.002\", \"0.998\"]",
-          "volume": "13169.787038",
-          "outcomes": "[\"Yes\", \"No\"]"
-        },
-        {
-          "question": "\u2193 5.50%",
-          "outcomePrices": "[\"0.003\", \"0.997\"]",
-          "volume": "4876.817695",
+          "volume": "5733198.395423",
           "outcomes": "[\"Yes\", \"No\"]"
         }
       ]
     },
-    "us-recession-by-end-of-2026": {
-      "title": "US recession by end of 2026?",
-      "slug": "us-recession-by-end-of-2026",
-      "endDate": "2026-12-31T00:00:00Z",
+    "how-high-will-10-year-treasury-yield-go-in-2027": {
+      "title": "How high will 10-year Treasury yield go in 2027?",
+      "slug": "how-high-will-10-year-treasury-yield-go-in-2027",
+      "endDate": "2028-01-01T04:59:00Z",
       "closed": false,
       "closedTime": null,
       "markets": [
         {
-          "question": "US recession by end of 2026?",
-          "outcomePrices": "[\"0.009\", \"0.991\"]",
-          "volume": "2789867.049031",
+          "question": "5.10%",
+          "outcomePrices": "[\"0.994\", \"0.006\"]",
+          "volume": "2496.878158",
+          "outcomes": "[\"Yes\", \"No\"]"
+        },
+        {
+          "question": "5.20%",
+          "outcomePrices": "[\"0.9685\", \"0.0315\"]",
+          "volume": "6816.782078",
+          "outcomes": "[\"Yes\", \"No\"]"
+        },
+        {
+          "question": "5.30%",
+          "outcomePrices": "[\"0.74\", \"0.26\"]",
+          "volume": "992.964446",
+          "outcomes": "[\"Yes\", \"No\"]"
+        },
+        {
+          "question": "5.40%",
+          "outcomePrices": "[\"0.515\", \"0.485\"]",
+          "volume": "1394.681233",
+          "outcomes": "[\"Yes\", \"No\"]"
+        },
+        {
+          "question": "5.50%",
+          "outcomePrices": "[\"0.42\", \"0.58\"]",
+          "volume": "711.101958",
+          "outcomes": "[\"Yes\", \"No\"]"
+        },
+        {
+          "question": "5.60%",
+          "outcomePrices": "[\"0.33\", \"0.67\"]",
+          "volume": "849.154117",
+          "outcomes": "[\"Yes\", \"No\"]"
+        },
+        {
+          "question": "5.75%",
+          "outcomePrices": "[\"0.225\", \"0.775\"]",
+          "volume": "11679.185935",
+          "outcomes": "[\"Yes\", \"No\"]"
+        },
+        {
+          "question": "6.00%",
+          "outcomePrices": "[\"0.16\", \"0.84\"]",
+          "volume": "519.889237",
+          "outcomes": "[\"Yes\", \"No\"]"
+        },
+        {
+          "question": "6.25%",
+          "outcomePrices": "[\"0.155\", \"0.845\"]",
+          "volume": "2562.231106",
+          "outcomes": "[\"Yes\", \"No\"]"
+        },
+        {
+          "question": "6.50%",
+          "outcomePrices": "[\"0.095\", \"0.905\"]",
+          "volume": "767.708984",
+          "outcomes": "[\"Yes\", \"No\"]"
+        }
+      ]
+    },
+    "mortgage-delinquency-rate-exceeds-3-by-end-of-q4-2027": {
+      "title": "Mortgage delinquency rate exceeds 3% by end of Q4 2027?",
+      "slug": "mortgage-delinquency-rate-exceeds-3-by-end-of-q4-2027",
+      "endDate": "2028-04-01T03:59:00Z",
+      "closed": false,
+      "closedTime": null,
+      "markets": [
+        {
+          "question": "Mortgage delinquency rate exceeds 3% by end of Q4 2027?",
+          "outcomePrices": "[\"0.19\", \"0.81\"]",
+          "volume": "1189.651748",
           "outcomes": "[\"Yes\", \"No\"]"
         }
       ]
@@ -486,8 +146,8 @@
       "markets": [
         {
           "question": "US recession by end of 2027?",
-          "outcomePrices": "[\"0.29\", \"0.71\"]",
-          "volume": "78505.629492",
+          "outcomePrices": "[\"0.265\", \"0.735\"]",
+          "volume": "82980.814511",
           "outcomes": "[\"Yes\", \"No\"]"
         }
       ]
@@ -519,19 +179,19 @@
         },
         {
           "question": "1.5\u20132.0%",
-          "outcomePrices": "[\"0.0045\", \"0.9955\"]",
-          "volume": "13604.392954",
+          "outcomePrices": "[\"0.005\", \"0.995\"]",
+          "volume": "14030.032954",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "2.0\u20132.5%",
-          "outcomePrices": "[\"0.625\", \"0.375\"]",
-          "volume": "25303.392083",
+          "outcomePrices": "[\"0.665\", \"0.335\"]",
+          "volume": "25308.392083",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": ">2.5%",
-          "outcomePrices": "[\"0.3715\", \"0.6285\"]",
+          "outcomePrices": "[\"0.336\", \"0.664\"]",
           "volume": "30526.617094",
           "outcomes": "[\"Yes\", \"No\"]"
         }
@@ -546,8 +206,8 @@
       "markets": [
         {
           "question": "Above 4.5%",
-          "outcomePrices": "[\"0.006\", \"0.994\"]",
-          "volume": "379670.349235",
+          "outcomePrices": "[\"0.0065\", \"0.9935\"]",
+          "volume": "385509.758621",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
@@ -564,26 +224,26 @@
         },
         {
           "question": "Above 5%",
-          "outcomePrices": "[\"0.0015\", \"0.9985\"]",
-          "volume": "424511.87862",
+          "outcomePrices": "[\"0.0025\", \"0.9975\"]",
+          "volume": "428919.084857",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "Above 6%",
-          "outcomePrices": "[\"0.0025\", \"0.9975\"]",
-          "volume": "97331.002616",
+          "outcomePrices": "[\"0.001\", \"0.999\"]",
+          "volume": "98878.402616",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "Above 8%",
-          "outcomePrices": "[\"0.003\", \"0.997\"]",
-          "volume": "43677.968913",
+          "outcomePrices": "[\"0.002\", \"0.998\"]",
+          "volume": "43711.968913",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "Above 10%",
-          "outcomePrices": "[\"0.005\", \"0.995\"]",
-          "volume": "61526.654114",
+          "outcomePrices": "[\"0.0045\", \"0.9955\"]",
+          "volume": "61550.654114",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
