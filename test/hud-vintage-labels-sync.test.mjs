@@ -132,3 +132,15 @@ test('the workflows stage only files in this repo, and every rule file that is h
     assert.doesNotMatch(y, /m\.RULES\.flatMap/, w + ' no longer stages every rule file');
   }
 });
+
+test('the lasting "which year\'s lists apply" rule stays when the 2027 note expires', () => {
+  // Nothing lost (2 Jan 2027): dc-dda-2027 leaves once the site carries the 2027 lists, but the bond-deal and
+  // 730-day rules it carried still apply (HUD notice, Federal Register 2026-20390), so dc-hud-list-year keeps them.
+  const v = { ...readVintages(), qct: 2027, dda: 2027 };
+  const calc = plan(v).rewrites.get('js/deal-calculator.js');
+  assert.ok(calc, 'the calculator is rewritten');
+  assert.doesNotMatch(calc, /id="dc-dda-2027"/, 'the 2027 note expires');
+  assert.match(calc, /id="dc-hud-list-year"/, 'the lasting rule stays');
+  assert.match(calc, /bonds are issued and its buildings placed in service/);
+  assert.match(calc, /730 days/);
+});
