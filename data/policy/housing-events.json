@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated": "2026-12-30T11:02:43Z",
-    "as_of": "2026-12-30",
+    "generated": "2027-01-02T13:42:32Z",
+    "as_of": "2027-01-02",
     "horizon_days": 120,
     "past_days": 365,
     "categories": {
@@ -48,7 +48,7 @@
       "url": "https://cdola.colorado.gov/calendar",
       "status": "ok",
       "listed": 48,
-      "upcoming": 2
+      "upcoming": 0
     },
     {
       "id": "apa_colorado",
@@ -69,9 +69,9 @@
     {
       "id": "acs",
       "name": "Census Bureau ACS release schedules",
-      "url": "https://www.census.gov/programs-surveys/acs/news/data-releases/2025/release-schedule.html",
+      "url": "https://www.census.gov/programs-surveys/acs/news/data-releases/2026/release-schedule.html",
       "status": "ok",
-      "listed": 4,
+      "listed": 2,
       "upcoming": 1
     },
     {
@@ -92,30 +92,6 @@
     }
   ],
   "events": [
-    {
-      "title": "Proposition 123 Unit Goal and Commitment Office Hours",
-      "start": "2026-12-30",
-      "end": null,
-      "time": "13:00",
-      "location": null,
-      "online": false,
-      "organizer": "DOLA Proposition 123",
-      "url": "https://cdola.colorado.gov/calendar",
-      "source": "prop123",
-      "category": "developer"
-    },
-    {
-      "title": "Deadline for Proposition 123 Compliance Submissions",
-      "start": "2026-12-31",
-      "end": null,
-      "time": null,
-      "location": null,
-      "online": false,
-      "organizer": "DOLA Proposition 123",
-      "url": "https://cdola.colorado.gov/compliance-information",
-      "source": "prop123",
-      "category": "deadline"
-    },
     {
       "title": "State Housing Board Meeting",
       "start": "2027-01-05",
@@ -275,6 +251,30 @@
     }
   ],
   "past": [
+    {
+      "title": "Deadline for Proposition 123 Compliance Submissions",
+      "start": "2026-12-31",
+      "end": null,
+      "time": null,
+      "location": null,
+      "online": false,
+      "organizer": "DOLA Proposition 123",
+      "url": "https://cdola.colorado.gov/compliance-information",
+      "source": "prop123",
+      "category": "deadline"
+    },
+    {
+      "title": "Proposition 123 Unit Goal and Commitment Office Hours",
+      "start": "2026-12-30",
+      "end": null,
+      "time": "13:00",
+      "location": null,
+      "online": false,
+      "organizer": "DOLA Proposition 123",
+      "url": "https://cdola.colorado.gov/calendar",
+      "source": "prop123",
+      "category": "developer"
+    },
     {
       "title": "Proposition 123 Unit Goal and Commitment Office Hours",
       "start": "2026-12-23",
