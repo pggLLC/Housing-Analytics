@@ -52,7 +52,7 @@ const PATTERNS = [
 ];
 // A date counts when one of these words sits just before it (or just after, as in "the 31 December 2026 deadline"),
 // and none of OVER does. Words like "effective", "approved" or "released" are history, so they are not here.
-export const FORWARD = /\b(due(?! to\b)|deadline|target(?:ed|ing)?(?: for)?|anticipated?|projected|planned|estimated|no later than|not later than|expected|next|upcoming|opens?|closes?|(?:apply|submit|file|renew|review|decide[sd]?) by|on or before|accepted until|starts?|begins?|launch(?:es)?|scheduled|will|coming|forthcoming|takes effect|check(?:ed)? again|goes live|arrives?)\b/i;
+export const FORWARD = /\b(due(?! to\b)|deadline|target(?:ed|ing)?(?: for)?|anticipated?|projected|planned|estimated|no later than|not later than|expected|next|upcoming|open(?!\s+house)|opens|closes?|(?:apply|submit|file|renew|review|decide[sd]?) by|on or before|accepted until|starts?|begins?|launch(?:es)?|scheduled|will|coming|forthcoming|takes effect|check(?:ed)? again|goes live|arrives?)\b/i;
 export const OVER = /\b(ended|closed|was due|were due|passed|expired|has closed|have closed|ago|last (?:checked|updated|update|report|reviewed|read|revised|modified|edited|year|month|week)|took effect|was scheduled|were scheduled|was expected|already|over now|no longer|renewal pending|published|released|approved|adopted|signed|checked|read on|as of|fetched|queried|opened|began|started|broke ground|moved? in|moving in|(?:ribbon|grand opening)(?!\s+(?:is\s+)?(?:scheduled|planned|set|expected|coming))|since|completed|topped out|Status: Open|was|were|had|held|lapsed|restored|tested|updated|re-read|posted|marked|dated|created|not(?! later than| yet confirmed| confirmed| yet final| final| verified| yet verified)|used to|superseded|replaced|missed|met|cancell?ed|withdrawn)\b/i;
 // Words that move a date: the date before them is over ("the 31 December 2026 deadline has been extended"), the date
 // after them is the new one and is still read ("extended to 31 December 2026").
@@ -164,7 +164,7 @@ export function passedDates(text, today) {
       if (!(FORWARD.test(plain(near)) || (BY.test(before) && !HISTORIC_BY.test(plain(before)))) || OVER.test(plain(near)) || SHIFTED.test(after)) return;
       if (/\bbut\b/i.test(wholeAfter) && (OVER.test(plain(wholeAfter.split(/\bbut\b/i)[1])) || SHIFTED.test(wholeAfter.split(/\bbut\b/i)[1]))) return;
       // "(stated in March 2026)": the date says when something was said, not when it happens.
-      if (/\b(?:stated|announced|said|reported|noted|written|posted|quoted)(?:\s+(?:in|on))?\s*$/i.test(before)) return;
+      if (/\b(?:(?:stated|announced|said|reported|noted|written|posted|quoted)(?:\s+(?:in|on))?|per|according to|citing)\s*$/i.test(before)) return;
       const key = s + '|' + d.text;
       if (seen.has(key)) return;
       seen.add(key);

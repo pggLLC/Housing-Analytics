@@ -287,6 +287,13 @@ function test(name, fn) {
   await test('a report date in a row is not given the later target\'s words', () => {
     assert.strictEqual(passedDates('2026-04\tRMC annual report lists Townview: 160 units, construction start about Q2 2027', TODAY).length, 0);
   });
+  // Codex review of HA #3663, twenty-first round.
+  await test('an "open house" is an event name, not an opening', () => {
+    assert.strictEqual(passedDates("2026-03\tOpen house event at the building (photo gallery on Artspace's page)", TODAY).length, 0);
+  });
+  await test('"per May 2025 city slides" dates the source', () => {
+    assert.strictEqual(passedDates('2027-07-31\tTargeted completion per May 2025 city slides', TODAY).length, 0);
+  });
   await test('route list keeps one route per page and hash path', () => {
     assert.deepStrictEqual(routeList(path.join(FIX, 'routes.txt')), ['hub.html#/economy', 'missing.html', 'old-page.html']);
   });
