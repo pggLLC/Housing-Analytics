@@ -687,3 +687,27 @@ test('archived candidates link the saved copy of their campaign site, not the de
   assert.ok([...before.querySelectorAll('a')].some((a) => a.href === fixtures.candidates.candidates[0].campaign_source.url),
     'before the election the live campaign site is linked');
 });
+
+
+test('ballot jump link keeps its label and destination before and after dated heading loads', async (t) => {
+  const { doc, window } = await page(t, { ...electionFixtures(), now: '2026-11-05T12:00:00Z' });
+  const heading = doc.getElementById('ballot-heading'), dated = heading.textContent;
+  doc.getElementById('main-content').id = 'main';
+  heading.parentElement.id = 'sec-on-the-ballot';
+  window.history.replaceState(null, '', 'policy-hub.html#/elections');
+  Object.defineProperty(doc.documentElement, 'scrollHeight', { configurable: true, value: 16000 });
+  window.LabShell = { esc: (s) => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;') };
+  window.eval(fs.readFileSync(path.join(ROOT, 'hub/templates.js'), 'utf8'));
+  for (const order of ['before', 'after']) {
+    doc.querySelector('.page-tabs')?.remove();
+    heading.textContent = order === 'before' ? 'On the ballot' : dated;
+    window.LabTpl.pageTabs();
+    heading.textContent = dated;
+    window.LabTpl.pageTabs();
+    const jump = doc.querySelector('.page-tabs a[data-jump="sec-on-the-ballot"]');
+    assert.ok(jump, order + ': the ballot jump link must remain usable');
+    assert.equal(jump.textContent, 'On the ballot', order + ': stable navigation label');
+    assert.equal(jump.getAttribute('href'), '#/elections?at=sec-on-the-ballot');
+    assert.match(heading.textContent, /November 3, 2026/, 'the dated heading is retained');
+  }
+});

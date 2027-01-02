@@ -343,7 +343,11 @@
     el.dataset.loadState = 'unavailable';
   }
   async function load() {
-    document.getElementById('ballot-heading').textContent = afterElection ?
+    var ballotHeading = document.getElementById('ballot-heading');
+    // The shared tabs can mount before or after the dated heading. Keep the
+    // existing jump label stable in both orders; the full heading keeps its date.
+    ballotHeading.setAttribute('data-tab', 'On the ballot');
+    ballotHeading.textContent = afterElection ?
       'On the ' + new Intl.DateTimeFormat('en-US', {
         timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric'
       }).format(new Date(ELECTION + 'T00:00:00Z')) + ' ballot' : 'On the ballot';
