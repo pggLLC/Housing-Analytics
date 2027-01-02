@@ -17,7 +17,7 @@ function test(name, fn) {
 
 (async () => {
   const mod = await import(path.join(ROOT, 'scripts/audit/visible-dates/check.mjs'));
-  const { passedDates, routeList, crawl, report } = mod;
+  const { passedDates, routeList, crawl, report, outsideRepo } = mod;
   const TODAY = '2027-01-04';
 
   await test('flags a passed quarter and a passed deadline', () => {
@@ -39,8 +39,32 @@ function test(name, fn) {
     assert.strictEqual(passedDates('Next report expected Q4 2026.', '2026-12-31').length, 0);
     assert.strictEqual(passedDates('Next report expected Q4 2026.', '2027-01-01').length, 1);
   });
+  // Codex review of HA #3663, 2 Jan 2027: each case below was a miss or a false flag.
+  await test('a short month name with a full stop is read whole', () => {
+    assert.deepStrictEqual(passedDates('Applications are due Dec. 31, 2026.', TODAY).map((x) => x.date), ['Dec. 31, 2026']);
+  });
+  await test('a "last checked" in another clause does not cancel a passed review date', () => {
+    assert.deepStrictEqual(passedDates('Next review due January 1, 2027; last checked December 28, 2026.', TODAY).map((x) => x.date), ['January 1, 2027']);
+  });
+  await test('a deadline that names its source is still read; a cited title with its date is not', () => {
+    assert.strictEqual(passedDates('Applications are due December 31, 2026; see hud.gov for details.', TODAY).length, 1);
+    assert.strictEqual(passedDates('Longmont Leader, Corner Opens in Boulder County (2025-09-03). www.longmontleader.com/x', TODAY).length, 0);
+  });
+  await test('a span of dates ends on its later date', () => {
+    assert.strictEqual(passedDates('Completion expected Q4 2026–Q1 2027.', TODAY).length, 0);
+    assert.strictEqual(passedDates('Completion expected Q3 2026 to Q4 2026.', TODAY)[0].ends, '2026-12-31');
+  });
+  await test('a deadline said not to apply, or moved, is not flagged', () => {
+    assert.strictEqual(passedDates('Applications are not due December 31, 2026.', TODAY).length, 0);
+    assert.strictEqual(passedDates('The December 31, 2026 deadline has been extended.', TODAY).length, 0);
+  });
+  await test('reports may not be written inside the repository', () => {
+    assert.strictEqual(outsideRepo(path.join(ROOT, 'index.html')), false);
+    assert.strictEqual(outsideRepo(path.join(ROOT, 'no-such-dir', 'x.md')), false);
+    assert.strictEqual(outsideRepo(path.join(require('os').tmpdir(), 'visible-dates.md')), true);
+  });
   await test('route list keeps one route per page and hash path', () => {
-    assert.deepStrictEqual(routeList(path.join(FIX, 'routes.txt')), ['hub.html#/economy', 'old-page.html']);
+    assert.deepStrictEqual(routeList(path.join(FIX, 'routes.txt')), ['hub.html#/economy', 'missing.html', 'old-page.html']);
   });
   await test('the default route list is the nothing-lost list and reads', () => {
     const r = routeList(path.join(ROOT, 'scripts/audit/nothing-lost/routes.txt'));
@@ -59,9 +83,14 @@ function test(name, fn) {
   let out;
   await test('crawls the fixture site', async () => {
     out = report(o, await crawl(o));
-    assert.strictEqual(out.failed.length, 0, JSON.stringify(out.failed));
+    assert.ok(out.pages >= 1, 'read at least one page');
   });
   if (out) {
+    await test('a page that answers with an error is reported as not read', () => {
+      // Chromium answers an empty 404 with a navigation error, a 404 page with its status: either is "not read".
+      assert.deepStrictEqual(out.failed.map((f) => f.route), ['missing.html']);
+      assert.match(out.failed[0].error, /HTTP 404|RESPONSE_CODE/);
+    });
     await test('an old file is read where visitors land', () => {
       assert.strictEqual(out.pages, 1, 'old-page.html and hub.html#/economy land on one page');
       assert.deepStrictEqual(out.moved, [{ route: 'old-page.html', landed: 'hub.html#/economy' }]);
