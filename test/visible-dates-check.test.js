@@ -17,7 +17,7 @@ function test(name, fn) {
 
 (async () => {
   const mod = await import(path.join(ROOT, 'scripts/audit/visible-dates/check.mjs'));
-  const { passedDates, routeList, crawl, report, outsideRepo, writeDump } = mod;
+  const { passedDates, routeList, crawl, report, outsideRepo, writeDump, writeSafe } = mod;
   const TODAY = '2027-01-04';
 
   await test('flags a passed quarter and a passed deadline', () => {
@@ -139,6 +139,25 @@ function test(name, fn) {
   });
   await test('hub ?source= routes are kept: they show a source\'s own detail', () => {
     assert.ok(routeList(path.join(ROOT, 'scripts/audit/nothing-lost/routes.txt')).includes('data-hub.html#/data/sources?source=car-market-report'));
+  });
+  // Codex review of HA #3663, seventh round.
+  await test('a spelled-out quarter ends on its last day', () => {
+    assert.deepStrictEqual(passedDates('Next report expected fourth quarter of 2026.', TODAY).map((x) => x.ends), ['2026-12-31']);
+    assert.strictEqual(passedDates('Next report expected fourth quarter of 2026.', '2026-12-31').length, 0);
+  });
+  await test('"no later than" is a deadline; "placed in service by" is history', () => {
+    assert.strictEqual(passedDates('Applications must be received no later than December 31, 2026.', TODAY).length, 1);
+    assert.strictEqual(passedDates('HERA Special limits apply only to tax credit projects placed in service by December 31, 2008.', TODAY).length, 0);
+  });
+  await test('a report replaces a hard-linked file instead of writing into it', () => {
+    const dir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'vd-hard-'));
+    const shared = path.join(dir, 'shared.txt'), out = path.join(dir, 'report.md');
+    fs.writeFileSync(shared, 'keep');
+    fs.linkSync(shared, out);
+    writeSafe(out, 'new');
+    assert.strictEqual(fs.readFileSync(shared, 'utf8'), 'keep');
+    assert.strictEqual(fs.readFileSync(out, 'utf8'), 'new');
+    fs.rmSync(dir, { recursive: true, force: true });
   });
   await test('route list keeps one route per page and hash path', () => {
     assert.deepStrictEqual(routeList(path.join(FIX, 'routes.txt')), ['hub.html#/economy', 'missing.html', 'old-page.html']);

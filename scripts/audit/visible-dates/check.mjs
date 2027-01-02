@@ -38,6 +38,7 @@ const PATTERNS = [
   { re: new RegExp('\\b' + MON + ' (\\d{1,2})(?:st|nd|rd|th)?,? (20\\d\\d)\\b', 'gi'), end: (m) => ymd(+m[3], mon(m[1]), +m[2]) },
   { re: /\b(20\d\d)-(\d\d)-(\d\d)\b/g, end: (m) => ymd(+m[1], +m[2], +m[3]) },
   { re: /\b(\d{1,2})\/(\d{1,2})\/(20\d\d)\b/g, end: (m) => (+m[1] <= 12 ? ymd(+m[3], +m[1], +m[2]) : null) }, // US 12/31/2026
+  { re: /\b(first|second|third|fourth|1st|2nd|3rd|4th) quarter(?: of)?,? (20\d\d)\b/gi, end: (m) => lastDay(+m[2], 3 * (1 + ['first', 'second', 'third', 'fourth'].indexOf({ '1st': 'first', '2nd': 'second', '3rd': 'third', '4th': 'fourth' }[m[1].toLowerCase()] || m[1].toLowerCase()))) },
   { re: /\bQ([1-4]) (20\d\d)\b/g, end: (m) => lastDay(+m[2], +m[1] * 3) },
   { re: /\b(20\d\d)-Q([1-4])\b/g, end: (m) => lastDay(+m[1], +m[2] * 3) },
   // A month and year alone ends on the month's last day.
@@ -45,8 +46,8 @@ const PATTERNS = [
 ];
 // A date counts when one of these words sits just before it (or just after, as in "the 31 December 2026 deadline"),
 // and none of OVER does. Words like "effective", "approved" or "released" are history, so they are not here.
-export const FORWARD = /\b(due(?! to\b)|deadline|expected|next|upcoming|opens?|closes?|(?:apply|submit|file|renew|review|decide[sd]?) by|starts?|begins?|launch(?:es)?|scheduled|will|coming|forthcoming|takes effect|check(?:ed)? again|goes live|arrives?)\b/i;
-export const OVER = /\b(ended|closed|was due|were due|passed|expired|has closed|have closed|ago|last (?:checked|updated|update|report|reviewed|read|revised|modified|edited|year|month|week)|took effect|was scheduled|were scheduled|was expected|already|over now|no longer|renewal pending|published|released|approved|adopted|signed|checked|read on|as of|fetched|queried|opened|began|started|broke ground|moved? in|moving in|ribbon|grand opening|completed|topped out|Status: Open|was|were|had|held|lapsed|restored|tested|updated|re-read|posted|marked|dated|created|not|superseded|replaced|missed|met|cancell?ed|withdrawn)\b/i;
+export const FORWARD = /\b(due(?! to\b)|deadline|no later than|not later than|expected|next|upcoming|opens?|closes?|(?:apply|submit|file|renew|review|decide[sd]?) by|starts?|begins?|launch(?:es)?|scheduled|will|coming|forthcoming|takes effect|check(?:ed)? again|goes live|arrives?)\b/i;
+export const OVER = /\b(ended|closed|was due|were due|passed|expired|has closed|have closed|ago|last (?:checked|updated|update|report|reviewed|read|revised|modified|edited|year|month|week)|took effect|was scheduled|were scheduled|was expected|already|over now|no longer|renewal pending|published|released|approved|adopted|signed|checked|read on|as of|fetched|queried|opened|began|started|broke ground|moved? in|moving in|ribbon|grand opening|completed|topped out|Status: Open|was|were|had|held|lapsed|restored|tested|updated|re-read|posted|marked|dated|created|not(?! later than)|superseded|replaced|missed|met|cancell?ed|withdrawn)\b/i;
 // Words that move a date: the date before them is over ("the 31 December 2026 deadline has been extended"), the date
 // after them is the new one and is still read ("extended to 31 December 2026").
 const SHIFTED = /\b(extended|postponed|delayed|moved|pushed back|rescheduled)\b/i;
@@ -54,6 +55,8 @@ const SHIFTED = /\b(extended|postponed|delayed|moved|pushed back|rescheduled)\b/
 const CITATION = /\b[a-z0-9-]+\.(?:com|org|gov|net|us|edu|info)\b/i;
 const BEFORE = 40, AFTER = 35;
 const BY = /\bby\s+$/i;
+// ... but not a cutoff that describes what happened: "placed in service by December 31, 2008".
+const HISTORIC_BY = /\b(placed in service|built|completed|constructed|allocated|issued|enacted|approved|signed|owned|occupied)\s+by\s+$/i;
 
 function mon(s) { const k = s.toLowerCase().replace(/\./, '').slice(0, 3); return MONTHS.findIndex((x) => x.startsWith(k)) + 1; }
 function ymd(y, m, d) { return m > 0 && d > 0 && d <= 31 ? `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}` : null; }
@@ -127,7 +130,7 @@ export function passedDates(text, today) {
       after = after.split(CLAUSE)[0];
       const near = before + ' \u2026 ' + after;
       // "by" right before a date is a deadline too ("due to DOLA by December 31, 2026").
-      if (!(FORWARD.test(near) || BY.test(before)) || OVER.test(near) || SHIFTED.test(after)) return;
+      if (!(FORWARD.test(near) || (BY.test(before) && !HISTORIC_BY.test(before))) || OVER.test(near) || SHIFTED.test(after)) return;
       const key = s + '|' + d.text;
       if (seen.has(key)) return;
       seen.add(key);
@@ -282,6 +285,15 @@ export function outsideRepo(dest, root = ROOT) {
   return real !== repo && !real.startsWith(repo + path.sep);
 }
 
+/** Write a new file beside dest and move it into place: an existing dest, even one hard-linked to a repository file,
+ * is replaced, never written into. */
+export function writeSafe(dest, data, root = ROOT) {
+  if (!outsideRepo(dest, root)) throw new Error('refusing to write inside the repository or through a link: ' + dest);
+  const tmp = path.join(path.dirname(path.resolve(dest)), '.' + path.basename(dest) + '.' + process.pid + '.tmp');
+  fs.writeFileSync(tmp, data, { flag: 'wx' });
+  fs.renameSync(tmp, dest);
+}
+
 /** Write each landed page's text to dir. Never through a link left in a reused folder, never into the repository. */
 export function writeDump(dir, pages, root = ROOT) {
   fs.mkdirSync(dir, { recursive: true });
@@ -292,7 +304,7 @@ export function writeDump(dir, pages, root = ROOT) {
     try { isLink = fs.lstatSync(file).isSymbolicLink(); } catch (e) { /* not there yet */ }
     if (isLink) throw new Error('refusing to write through a link: ' + file);
     if (!outsideRepo(path.dirname(file), root) || !outsideRepo(file, root)) throw new Error('refusing to write inside the repository: ' + file);
-    fs.writeFileSync(file, `# ${landed}\n# routes: ${p.routes.join(' ')}\n\n${p.text}\n`);
+    writeSafe(file, `# ${landed}\n# routes: ${p.routes.join(' ')}\n\n${p.text}\n`);
   }
 }
 
@@ -304,8 +316,8 @@ async function main() {
   const res = await crawl(o);
   const out = report(o, res);
   if (o.dump) writeDump(o.dump, res.pages);
-  if (o.md) fs.writeFileSync(o.md, out.md);
-  if (o.json) { const { md, ...rest } = out; fs.writeFileSync(o.json, JSON.stringify(rest, null, 1) + '\n'); }
+  if (o.md) writeSafe(o.md, out.md);
+  if (o.json) { const { md, ...rest } = out; writeSafe(o.json, JSON.stringify(rest, null, 1) + '\n'); }
   console.log(`visible-dates: ${out.routes} routes, ${out.pages} pages, ${out.flags.length} passed dates, ${out.moved.length} moved, ${out.failed.length} not read`);
   if (!o.md) process.stdout.write(out.md);
   process.exit(out.pages ? 0 : 2);
