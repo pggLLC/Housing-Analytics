@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-26T16:09:06Z",
+    "generated_at": "2027-01-02T12:53:00Z",
     "source_tract_chas": "data/market/chas_tract_co.json",
     "source_membership": "data/hna/place-tract-membership.json",
     "source_place_pop": "data/hna/place-lehd.json (place_pop)",

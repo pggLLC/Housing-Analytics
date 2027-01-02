@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generatedAt": "2027-01-01T02:33:44Z",
+  "generatedAt": "2027-01-02T12:53:17Z",
   "generator": "scripts/funding/build_funding_vs_need.mjs",
   "window": {
    "first_year": 2016,
