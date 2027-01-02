@@ -26,7 +26,7 @@
       "badge": "Fed Policy",
       "color": "#1a73e8",
       "label": "Rate Cuts in 2026",
-      "description": "Number of 25bp cuts expected this year. Fewer cuts = higher mortgage rates = tighter affordability for Colorado buyers.",
+      "description": "How many quarter-point rate cuts traders expect this year. Fewer cuts tend to mean higher mortgage rates, so homes cost Colorado buyers more.",
       "kpi": "Most Likely Rate Cuts 2026"
     },
     {
@@ -122,7 +122,7 @@
       "badge": "Inflation",
       "color": "#b84500",
       "label": "Inflation Peak in 2026",
-      "description": "CPI thresholds during any month. Higher inflation = rising construction material costs, eroding LIHTC rent affordability margins.",
+      "description": "Whether inflation over 12 months (CPI, year over year) passes each level in any month of 2026. Higher inflation raises construction material costs, which leaves less room under capped tax credit rents.",
       "kpi": "Inflation > 4% in 2026"
     },
     {
