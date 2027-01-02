@@ -159,6 +159,12 @@ function test(name, fn) {
     assert.strictEqual(fs.readFileSync(out, 'utf8'), 'new');
     fs.rmSync(dir, { recursive: true, force: true });
   });
+  // Codex review of HA #3663, eighth round.
+  await test('"will be published" and "must be completed by" a passed date are flagged', () => {
+    assert.strictEqual(passedDates('Next report will be published December 31, 2026.', TODAY).length, 1);
+    assert.strictEqual(passedDates('Applications must be completed by December 31, 2026.', TODAY).length, 1);
+    assert.strictEqual(passedDates('The report was published December 31, 2026.', TODAY).length, 0);
+  });
   await test('route list keeps one route per page and hash path', () => {
     assert.deepStrictEqual(routeList(path.join(FIX, 'routes.txt')), ['hub.html#/economy', 'missing.html', 'old-page.html']);
   });
@@ -193,7 +199,7 @@ function test(name, fn) {
       assert.ok(!out.flags.some((f) => /1 March 2030/.test(f.sentence)), 'the old file text is not read');
     });
     await test('a line built by code, a line in a fold and a row behind "Show all" are flagged', () => {
-      assert.deepStrictEqual(out.flags.map((f) => f.date).sort(), ['1 March 2026', 'December 31, 2026', 'Q3 2026']);
+      assert.deepStrictEqual(out.flags.map((f) => f.date).sort(), ['1 March 2026', 'December 31, 2026', 'Q2 2026', 'Q2 2026', 'Q2 2026', 'Q2 2026', 'Q3 2026']);
       assert.ok(out.flags.every((f) => f.page === 'hub.html#/economy'));
       assert.ok(/Q3 2026/.test(out.md) && /old-page\.html → hub\.html#\/economy/.test(out.md));
     });

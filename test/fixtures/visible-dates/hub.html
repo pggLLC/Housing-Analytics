@@ -12,7 +12,21 @@
     '<p>The law was approved on May 30, 2024 and took effect August 7, 2024.</p>' +
     // A clipped table, as hub/components.js draws one: the hidden row shows only after "Show all".
     '<table><tr><td>Round 1</td></tr><tr class="clip" hidden><td>Round 2 applications due 1 March 2026</td></tr></table>' +
-    '<button type="button" data-unclip="t1">Show all 2 rows</button>';
+    '<button type="button" data-unclip="t1">Show all 2 rows</button>' +
+    // Groups whose button redraws the whole list, as js/agency-funding.js does: every group must still open.
+    '<div id="groups"></div>';
+  var open = {};
+  function drawGroups() {
+    document.getElementById('groups').innerHTML = ['A', 'B', 'C', 'D'].map(function (g) {
+      return '<button type="button" aria-expanded="' + !!open[g] + '" aria-controls="g' + g + '" data-g="' + g + '">Group ' + g + '</button>' +
+        (open[g] ? '<p id="g' + g + '">Group ' + g + ' report expected Q2 2026.</p>' : '');
+    }).join('');
+  }
+  drawGroups();
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('[data-g]');
+    if (b) { open[b.getAttribute('data-g')] = true; drawGroups(); }
+  });
   document.addEventListener('click', function (ev) {
     var b = ev.target.closest && ev.target.closest('[data-unclip]');
     if (!b) return;

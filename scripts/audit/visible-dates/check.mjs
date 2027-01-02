@@ -55,6 +55,7 @@ const SHIFTED = /\b(extended|postponed|delayed|moved|pushed back|rescheduled)\b/
 const CITATION = /\b[a-z0-9-]+\.(?:com|org|gov|net|us|edu|info)\b/i;
 const BEFORE = 40, AFTER = 35;
 const BY = /\bby\s+$/i;
+const PROSPECTIVE = /\b(?:will|must|shall|should|to|can|may|would)\s+(?:not\s+)?be\s+[a-z-]+/gi;
 // ... but not a cutoff that describes what happened: "placed in service by December 31, 2008".
 const HISTORIC_BY = /\b(placed in service|built|completed|constructed|allocated|issued|enacted|approved|signed|owned|occupied)\s+by\s+$/i;
 
@@ -130,7 +131,9 @@ export function passedDates(text, today) {
       after = after.split(CLAUSE)[0];
       const near = before + ' \u2026 ' + after;
       // "by" right before a date is a deadline too ("due to DOLA by December 31, 2026").
-      if (!(FORWARD.test(near) || (BY.test(before) && !HISTORIC_BY.test(before))) || OVER.test(near) || SHIFTED.test(after)) return;
+      // "will be published", "must be completed by": a participle after will/must/shall/to be is still to come.
+      const plain = (t) => t.replace(PROSPECTIVE, ' will ');
+      if (!(FORWARD.test(plain(near)) || (BY.test(before) && !HISTORIC_BY.test(plain(before)))) || OVER.test(plain(near)) || SHIFTED.test(after)) return;
       const key = s + '|' + d.text;
       if (seen.has(key)) return;
       seen.add(key);
@@ -198,15 +201,23 @@ async function read(ctx, url) {
     for (let round = 0; round < 2; round++) {
       // Folds, and the buttons that only reveal more of the same page (a clipped table's "Show all", a disclosure
       // button with aria-controls, "Show more" / "Read more"), as the nothing-lost crawler opens them.
-      await page.evaluate(() => {
-        document.querySelectorAll('details:not([open])').forEach((d) => { d.open = true; });
+      // One button at a time, looked up again after each press, since a press can redraw its container and detach
+      // the rest (js/agency-funding.js redraws its table per group). Pressed buttons are marked; 60 presses at most.
+      await page.evaluate(async () => {
         const reveal = /^\s*(show (all|more)|read more|see all|more)\b/i;
-        document.querySelectorAll('[data-unclip], button[aria-expanded="false"][aria-controls], button').forEach((b) => {
-          if (b.matches('[data-unclip], [aria-expanded="false"][aria-controls]') || reveal.test(b.textContent || '')) {
-            if (b.closest('nav, header, [role="menu"], [role="menubar"]') || b.type === 'submit') return;
-            try { b.click(); } catch (e) { /* a button that fails to open leaves its part closed */ }
-          }
-        });
+        const next = () => [...document.querySelectorAll('[data-unclip], button[aria-expanded="false"][aria-controls], button')].find((b) =>
+          b.isConnected && !b.hasAttribute('data-vd-pressed') && b.type !== 'submit' &&
+          !b.closest('nav, header, [role="menu"], [role="menubar"]') &&
+          (b.matches('[data-unclip], [aria-expanded="false"][aria-controls]') || reveal.test(b.textContent || '')));
+        for (let n = 0; n < 60; n++) {
+          document.querySelectorAll('details:not([open])').forEach((d) => { d.open = true; });
+          const b = next();
+          if (!b) break;
+          b.setAttribute('data-vd-pressed', '');
+          try { b.click(); } catch (e) { /* a button that fails to open leaves its part closed */ }
+          await new Promise((r) => setTimeout(r, 50));
+        }
+        document.querySelectorAll('details:not([open])').forEach((d) => { d.open = true; });
       }).catch(() => {});
       await page.waitForTimeout(500);
     }
