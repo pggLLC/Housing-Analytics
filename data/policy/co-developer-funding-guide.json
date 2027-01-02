@@ -7172,10 +7172,10 @@
       "affordability_period": null,
       "eligible_applicants": "Municipalities, counties, school districts, special districts, other political subdivisions, regional councils of governments and state agencies. Private businesses and nonprofits cannot apply, and a local government cannot pass the money through to them.",
       "eligible_projects": "Publicly owned infrastructure in public rights-of-way or easements that is conveyed to a local government or utility on completion. Service line extensions count as housing construction and are not eligible.",
-      "application_cycle": "Cycle 27-03 is open: applications open November 2, 2026 and close December 2, 2026, with final awards in March 2027 (DOLA's EIAF page, change detected October 28, 2026). The town or county must contact its DOLA Regional Manager before applying. Most grants need a dollar-for-dollar match.",
+      "application_cycle": "Cycle 27-03 ran from November 2 to December 2, 2026 (closed), with final awards in March 2027 (DOLA's EIAF page, change detected October 28, 2026). The town or county must contact its DOLA Regional Manager before applying. Most grants need a dollar-for-dollar match. No later round was announced as of January 1, 2027 (DOLA's EIAF page, read by the site's daily funding watch at 05:37 UTC, data/audit/funding-watch.json).",
       "key_considerations": [
         "A developer does not apply. The town or county applies, and the money pays for public improvements around the site, not the housing.",
-        "Cycle 27-03 closes December 2, 2026. Talk with the DOLA Regional Manager first: DOLA accepts an application into a cycle only after that contact.",
+        "Cycle 27-03 closed December 2, 2026; no later round was announced as of January 1, 2027. Talk with the DOLA Regional Manager first: DOLA accepts an application into a cycle only after that contact.",
         "Most grants need a dollar-for-dollar local match.",
         "The infrastructure must be owned by the local government or housing authority, or carry a deed restriction."
       ],
@@ -7367,7 +7367,19 @@
           "reason": "The administrator's pages state no affordability period; they ask for local government or housing authority ownership and/or \"an appropriate deed restriction\" with no term."
         }
       ],
-      "last_checked": "2026-10-28"
+      "last_checked": "2026-10-28",
+      "rounds": [
+        {
+          "label": "Cycle 27-03",
+          "opens": "2026-11-02T00:00:00-07:00",
+          "closes": "2026-12-02T23:59:00-07:00",
+          "closes_text": "December 2, 2026 (time not published)",
+          "after": "no later round announced as of January 1, 2027",
+          "quote": "Current Cycle: 27-03 - $15,000,000 ... Application period opens: November 2, 2026 ... Application period closes: December 2, 2026",
+          "source": "https://dlg.colorado.gov/energy-mineral-impact-assistance-fund-grant-eiaf",
+          "checked": "2027-01-01"
+        }
+      ]
     },
     {
       "id": "dola-strong-communities-infrastructure",
