@@ -40,6 +40,7 @@ const PATTERNS = [
   { re: /\b(20\d\d)-(0[1-9]|1[0-2])\b(?!-\d)/g, end: (m) => lastDay(+m[1], +m[2]) }, // a timeline month, 2026-12
   { re: /\b(\d{1,2})\/(\d{1,2})\/(20\d\d)\b/g, end: (m) => (+m[1] <= 12 ? ymd(+m[3], +m[1], +m[2]) : null) }, // US 12/31/2026
   { re: /\b(first|second|third|fourth|1st|2nd|3rd|4th)[- ]quarter(?: of)?,? (20\d\d)\b/gi, end: (m) => lastDay(+m[2], 3 * (1 + ['first', 'second', 'third', 'fourth'].indexOf({ '1st': 'first', '2nd': 'second', '3rd': 'third', '4th': 'fourth' }[m[1].toLowerCase()] || m[1].toLowerCase()))) },
+  { re: /\b([1-4])Q[- ]?(20\d\d)\b/g, end: (m) => lastDay(+m[2], +m[1] * 3) }, // 4Q2026
   { re: /\bQ([1-4])[- ](20\d\d)\b/g, end: (m) => lastDay(+m[2], +m[1] * 3) },
   { re: /\b(20\d\d)(?:[- ]| \()Q([1-4])\)?/g, end: (m) => lastDay(+m[1], +m[2] * 3) },
   // A year with a word that makes it a window ("later in 2026", "by the end of 2026", "summer 2026") ends on 31 December.
@@ -52,8 +53,8 @@ const PATTERNS = [
 ];
 // A date counts when one of these words sits just before it (or just after, as in "the 31 December 2026 deadline"),
 // and none of OVER does. Words like "effective", "approved" or "released" are history, so they are not here.
-export const FORWARD = /\b(due(?! to\b)|deadline|target(?:ed|ing)?(?: for)?|anticipated?|projected|planned|estimated|no later than|not later than|expected|next|upcoming|open(?!\s+house)|opens|closes?|(?:apply|submit|file|renew|review|decide[sd]?) by|on or before|accepted until|starts?|begins?|launch(?:es)?|scheduled|will|coming|forthcoming|takes effect|check(?:ed)? again|goes live|arrives?)\b/i;
-export const OVER = /\b(ended|closed|was due|were due|passed|expired|has closed|have closed|ago|last (?:checked|updated|update|report|reviewed|read|revised|modified|edited|year|month|week)|took effect|was scheduled|were scheduled|was expected|already|over now|no longer|renewal pending|published|released|approved|adopted|signed|checked|read on|as of|fetched|queried|opened|began|started|broke ground|moved? in|moving in|(?:ribbon|grand opening)(?!\s+(?:is\s+)?(?:scheduled|planned|set|expected|coming))|since|completed|topped out|Status: Open|was|were|had|held|lapsed|restored|tested|updated|re-read|posted|marked|dated|created|not(?! later than| yet confirmed| confirmed| yet final| final| verified| yet verified)|used to|then (?:expected|planned|targeted|scheduled|projected|estimated|anticipated)|superseded|replaced|missed|met|cancell?ed|cancels|cancell?ing|scraps|scrapped|drops|dropped|abandon(?:s|ed)|withdrawn)\b/i;
+export const FORWARD = /\b(due(?! to\b)|deadline|target(?:ed|ing)?(?: for)?|anticipated?|projected|planned|estimated|no later than|not later than|expected|next|upcoming|open(?!\s+house)|opens|close(?!\s+(?:reported|recorded|completed|done))|closes|(?:apply|submit|file|renew|review|decide[sd]?) by|on or before|accepted until|starts?|begins?|launch(?:es)?|scheduled|will|coming|forthcoming|takes effect|check(?:ed)? again|goes live|arrives?)\b/i;
+export const OVER = /\b(ended|closed|was due|were due|passed|expired|has closed|have closed|ago|last (?:checked|updated|update|report|reviewed|read|revised|modified|edited|year|month|week)|took effect|was scheduled|were scheduled|was expected|already|over now|no longer|renewal pending|published|released|approved|adopted|signed|checked|read on|as of|fetched|queried|opened|began|started|broke ground|moved? in|moving in|(?:ribbon|grand opening)(?![^.;]*\b(?:scheduled|planned|set for|expected|coming)\b)|since|completed|topped out|Status: Open|was|were|had|held|lapsed|restored|tested|updated|re-read|posted|marked|dated|created|not(?! later than| yet confirmed| confirmed| yet final| final| verified| yet verified)|used to|then (?:expected|planned|targeted|scheduled|projected|estimated|anticipated)|superseded|replaced|missed|met|cancell?ed|cancels|cancell?ing|scraps|scrapped|drops|dropped|abandon(?:s|ed)|withdrawn)\b/i;
 // Words that move a date: the date before them is over ("the 31 December 2026 deadline has been extended"), the date
 // after them is the new one and is still read ("extended to 31 December 2026").
 const SHIFTED = /\b(extended|postponed|delayed|moved|pushed back|rescheduled)\b/i;
@@ -148,9 +149,12 @@ export function passedDates(text, today) {
       // Only when the cell holds no other date: words before a later date belong to that date.
       if (/^\s*$/.test(s.slice(prevEnd, a)) && s[b] === '\t' && nextStart === s.length) after = s.slice(b, nextStart);
       const wholeAfter = after; // "…, but the round was cancelled" still speaks of this date
+      after = after.replace(/^([^.;]*?\b(?:grand opening|ribbon cutting|groundbreaking)) and ((?:grand opening|ribbon cutting|groundbreaking)\b)/i, '$1 & $2');
       after = after.split(/\b(?:and|but|while|whereas|or (?:they|it|you|the|your|an?|else|otherwise)|unless|except|if)\b/i)[0]; // "…, or they will not be considered" is a consequence
       // "Built and open (October 2024)": a finished state joined by "and" is one clause.
       before = before.replace(/\b(built|completed|finished|constructed|renovated|leased up) and (open|occupied|leasing|operating)\b/gi, '$1 already $2');
+      // "Grand opening and ribbon cutting scheduled": two names for one event stay together.
+      before = before.replace(/\b(grand opening|ribbon cutting|groundbreaking|open house) and (grand opening|ribbon cutting|groundbreaking|open house)\b/gi, '$1 & $2');
       before = before.split(/\b(?:and|but|while|whereas)\b/i).pop();
       const cb = before.split(CLAUSE); before = cb[cb.length - 1];
       after = after.split(CLAUSE)[0];
