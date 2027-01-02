@@ -208,6 +208,15 @@ function test(name, fn) {
   await test('"used to be due" is a former deadline', () => {
     assert.strictEqual(passedDates('Applications used to be due December 31, 2026.', TODAY).length, 0);
   });
+  // Codex review of HA #3663, thirteenth round.
+  await test("contractions negate: aren't, isn’t, won't", () => {
+    assert.strictEqual(passedDates("Applications aren't due December 31, 2026.", TODAY).length, 0);
+    assert.strictEqual(passedDates('The report isn’t expected December 31, 2026.', TODAY).length, 0);
+    assert.strictEqual(passedDates("It won't be due December 31, 2026.", TODAY).length, 0);
+  });
+  await test('hash ?date= is kept for hub digest editions', () => {
+    assert.ok(routeList(path.join(ROOT, 'scripts/audit/nothing-lost/routes.txt')).some((r) => /#\/digest\?date=/.test(r)));
+  });
   await test('route list keeps one route per page and hash path', () => {
     assert.deepStrictEqual(routeList(path.join(FIX, 'routes.txt')), ['hub.html#/economy', 'missing.html', 'old-page.html']);
   });

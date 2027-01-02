@@ -148,7 +148,8 @@ export function passedDates(text, today) {
       const near = before + ' \u2026 ' + after;
       // "by" right before a date is a deadline too ("due to DOLA by December 31, 2026").
       // "will be published", "must be completed by": a participle after will/must/shall/to be is still to come.
-      const plain = (t) => t.replace(PROSPECTIVE, (m) => (/\bnot\b/i.test(m) ? ' will not ' : ' will '));
+      // Contractions read as their words: "aren't due" -> "are not due", "won't be" -> "will not be".
+      const plain = (t) => t.replace(/\bwon[’']t\b/gi, 'will not').replace(/\bcan[’']t\b/gi, 'can not').replace(/n[’']t\b/gi, ' not').replace(PROSPECTIVE, (m) => (/\bnot\b/i.test(m) ? ' will not ' : ' will '));
       if (!(FORWARD.test(plain(near)) || (BY.test(before) && !HISTORIC_BY.test(plain(before)))) || OVER.test(plain(near)) || SHIFTED.test(after)) return;
       if (/\bbut\b/i.test(wholeAfter) && (OVER.test(plain(wholeAfter.split(/\bbut\b/i)[1])) || SHIFTED.test(wholeAfter.split(/\bbut\b/i)[1]))) return;
       const key = s + '|' + d.text;
@@ -186,7 +187,7 @@ export function routeList(file, only) {
     const q = (r.split('#')[0].split('?')[1] || '').split('&').filter((kv) => /^(classic|next|step|new|id|date)(=|$)/.test(kv));
     // In a hub route, ?source=, ?tab=, ?view= and ?kind= pick which text shows (hub/data-hub.js sourceDetail); the
     // rest (towns, counties, calculator and map state) share the route's wording.
-    const h = r.includes('#') ? (r.split('#')[1].split('?')[1] || '').split('&').filter((kv) => /^(source|tab|view|kind)=/.test(kv)) : [];
+    const h = r.includes('#') ? (r.split('#')[1].split('?')[1] || '').split('&').filter((kv) => /^(source|tab|view|kind|date)=/.test(kv)) : [];
     let base = r.replace(/\?[^#]*$/, '').replace(/(#\/[^?]*)\?.*$/, '$1').replace(/^([^#?]*)\?[^#]*/, '$1');
     if (q.length) base = base.replace(/^([^#]*)/, '$1?' + q.join('&'));
     if (h.length) base += '?' + h.join('&');
