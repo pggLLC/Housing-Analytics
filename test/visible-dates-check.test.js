@@ -239,6 +239,14 @@ function test(name, fn) {
   await test('?round= is kept for deal rounds', () => {
     assert.ok(routeList(path.join(ROOT, 'scripts/audit/nothing-lost/routes.txt')).some((r) => /#\/deals\?round=/.test(r)));
   });
+  // Codex review of HA #3663, sixteenth round.
+  await test('"2026 (Q4)" is a quarter', () => {
+    assert.strictEqual(passedDates('Next report expected 2026 (Q4).', TODAY).length, 1);
+  });
+  await test('targeted, anticipated, projected, planned and estimated dates are read', () => {
+    assert.strictEqual(passedDates('Next step: the financial closing targeted for December 2026.', TODAY).length, 1);
+    assert.strictEqual(passedDates('Completion anticipated December 2026.', TODAY).length, 1);
+  });
   await test('route list keeps one route per page and hash path', () => {
     assert.deepStrictEqual(routeList(path.join(FIX, 'routes.txt')), ['hub.html#/economy', 'missing.html', 'old-page.html']);
   });
