@@ -9,5 +9,14 @@
     '<p>Applications open 15 March 2027 for the next round.</p>' +
     '<p>Second-cycle filings were due 1 November 2026.</p>' +
     '<p>Last checked 28 December 2026 · next review by 11 January 2027.</p>' +
-    '<p>The law was approved on May 30, 2024 and took effect August 7, 2024.</p>';
+    '<p>The law was approved on May 30, 2024 and took effect August 7, 2024.</p>' +
+    // A clipped table, as hub/components.js draws one: the hidden row shows only after "Show all".
+    '<table><tr><td>Round 1</td></tr><tr class="clip" hidden><td>Round 2 applications due 1 March 2026</td></tr></table>' +
+    '<button type="button" data-unclip="t1">Show all 2 rows</button>';
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('[data-unclip]');
+    if (!b) return;
+    document.querySelectorAll('tr.clip').forEach(function (r) { r.hidden = false; });
+    b.remove();
+  });
 </script></body></html>

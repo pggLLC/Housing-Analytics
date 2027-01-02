@@ -63,6 +63,19 @@ function test(name, fn) {
     assert.strictEqual(outsideRepo(path.join(ROOT, 'no-such-dir', 'x.md')), false);
     assert.strictEqual(outsideRepo(path.join(require('os').tmpdir(), 'visible-dates.md')), true);
   });
+  // Codex review of HA #3663, second round.
+  await test('a month-only date with a forward word after it is flagged', () => {
+    assert.strictEqual(passedDates('December 2026 deadline.', TODAY).length, 1);
+  });
+  await test('"due to" gives a reason, not a deadline', () => {
+    assert.strictEqual(passedDates('Rents rose on December 31, 2026 due to inflation.', TODAY).length, 0);
+  });
+  await test('a US numeric date is read', () => {
+    assert.deepStrictEqual(passedDates('Applications are due 12/31/2026.', TODAY).map((x) => x.ends), ['2026-12-31']);
+  });
+  await test('?classic=1 is kept: it shows the old page instead of forwarding it', () => {
+    assert.ok(routeList(path.join(ROOT, 'scripts/audit/nothing-lost/routes.txt')).includes('housing-legislation-2026.html?classic=1'));
+  });
   await test('route list keeps one route per page and hash path', () => {
     assert.deepStrictEqual(routeList(path.join(FIX, 'routes.txt')), ['hub.html#/economy', 'missing.html', 'old-page.html']);
   });
@@ -96,8 +109,8 @@ function test(name, fn) {
       assert.deepStrictEqual(out.moved, [{ route: 'old-page.html', landed: 'hub.html#/economy' }]);
       assert.ok(!out.flags.some((f) => /1 March 2030/.test(f.sentence)), 'the old file text is not read');
     });
-    await test('a line built by code and a line in a fold are flagged', () => {
-      assert.deepStrictEqual(out.flags.map((f) => f.date).sort(), ['December 31, 2026', 'Q3 2026']);
+    await test('a line built by code, a line in a fold and a row behind "Show all" are flagged', () => {
+      assert.deepStrictEqual(out.flags.map((f) => f.date).sort(), ['1 March 2026', 'December 31, 2026', 'Q3 2026']);
       assert.ok(out.flags.every((f) => f.page === 'hub.html#/economy'));
       assert.ok(/Q3 2026/.test(out.md) && /old-page\.html → hub\.html#\/economy/.test(out.md));
     });

@@ -34,14 +34,15 @@ const PATTERNS = [
   { re: new RegExp('\\b(\\d{1,2})(?:st|nd|rd|th)? ' + MON + ',? (20\\d\\d)\\b', 'gi'), end: (m) => ymd(+m[3], mon(m[2]), +m[1]) },
   { re: new RegExp('\\b' + MON + ' (\\d{1,2})(?:st|nd|rd|th)?,? (20\\d\\d)\\b', 'gi'), end: (m) => ymd(+m[3], mon(m[1]), +m[2]) },
   { re: /\b(20\d\d)-(\d\d)-(\d\d)\b/g, end: (m) => ymd(+m[1], +m[2], +m[3]) },
+  { re: /\b(\d{1,2})\/(\d{1,2})\/(20\d\d)\b/g, end: (m) => (+m[1] <= 12 ? ymd(+m[3], +m[1], +m[2]) : null) }, // US 12/31/2026
   { re: /\bQ([1-4]) (20\d\d)\b/g, end: (m) => lastDay(+m[2], +m[1] * 3) },
   { re: /\b(20\d\d)-Q([1-4])\b/g, end: (m) => lastDay(+m[1], +m[2] * 3) },
-  // A month and year alone counts only beside a forward word (checked below); it ends on the month's last day.
-  { re: new RegExp('\\b' + MON + ' (20\\d\\d)\\b', 'gi'), end: (m) => lastDay(+m[2], mon(m[1])), monthOnly: true },
+  // A month and year alone ends on the month's last day.
+  { re: new RegExp('\\b' + MON + ' (20\\d\\d)\\b', 'gi'), end: (m) => lastDay(+m[2], mon(m[1])) },
 ];
 // A date counts when one of these words sits just before it (or just after, as in "the 31 December 2026 deadline"),
 // and none of OVER does. Words like "effective", "approved" or "released" are history, so they are not here.
-export const FORWARD = /\b(due|deadline|expected|next|upcoming|opens?|closes?|(?:apply|submit|file|renew|review|decide[sd]?) by|starts?|begins?|launch(?:es)?|scheduled|will|coming|forthcoming|takes effect|check(?:ed)? again|goes live|arrives?)\b/i;
+export const FORWARD = /\b(due(?! to\b)|deadline|expected|next|upcoming|opens?|closes?|(?:apply|submit|file|renew|review|decide[sd]?) by|starts?|begins?|launch(?:es)?|scheduled|will|coming|forthcoming|takes effect|check(?:ed)? again|goes live|arrives?)\b/i;
 export const OVER = /\b(ended|closed|was due|were due|passed|expired|has closed|have closed|ago|last|took effect|was scheduled|were scheduled|was expected|already|over now|no longer|renewal pending|published|released|approved|adopted|signed|checked|read on|as of|fetched|queried|opened|began|started|broke ground|moved? in|moving in|ribbon|grand opening|completed|topped out|Status: Open|was|were|had|held|lapsed|restored|tested|updated|re-read|posted|marked|dated|created|not|extended|postponed|delayed|superseded|replaced|moved to|pushed back)\b/i;
 // A web address, for spotting a cited source's title and date (see passedDates).
 const CITATION = /\b[a-z0-9-]+\.(?:com|org|gov|net|us|edu|info)\b/i;
@@ -81,7 +82,7 @@ function dateMatches(s) {
       const a = m.index, b = a + m[0].length;
       if (found.some((x) => a < x.b && b > x.a)) continue; // a fuller pattern already read this date
       const end = p.end(m);
-      if (end) found.push({ a, b, text: m[0], end, monthOnly: !!p.monthOnly });
+      if (end) found.push({ a, b, text: m[0], end });
     }
   }
   found.sort((x, y) => x.a - y.a);
@@ -89,7 +90,7 @@ function dateMatches(s) {
   for (let i = 0; i < found.length; i++) {
     const d = found[i], next = found[i + 1];
     if (next && RANGE.test(s.slice(d.b, next.a))) {
-      out.push({ ...d, b: next.b, text: s.slice(d.a, next.b), end: next.end > d.end ? next.end : d.end, monthOnly: false });
+      out.push({ ...d, b: next.b, text: s.slice(d.a, next.b), end: next.end > d.end ? next.end : d.end });
       i++;
     } else out.push(d);
   }
@@ -113,7 +114,6 @@ export function passedDates(text, today) {
       after = after.split(CLAUSE)[0];
       const near = before + ' \u2026 ' + after;
       if (!FORWARD.test(near) || OVER.test(near)) continue;
-      if (d.monthOnly && !FORWARD.test(before)) continue;
       const key = s + '|' + d.text;
       if (seen.has(key)) continue;
       seen.add(key);
@@ -143,7 +143,10 @@ export function routeList(file, only) {
   for (const line of fs.readFileSync(file, 'utf8').split('\n')) {
     const r = line.trim();
     if (!r || r.startsWith('//')) continue;
-    seen.add(r.replace(/\?[^#]*$/, '').replace(/(#\/[^?]*)\?.*$/, '$1'));
+    // ?classic=1 shows an old page as written instead of forwarding it (js/path-resolver.js), so it is kept.
+    const keep = /[?&]classic(=[^&#]*)?/.exec(r.split('#')[0]);
+    const base = r.replace(/\?[^#]*$/, '').replace(/(#\/[^?]*)\?.*$/, '$1').replace(/^([^#?]*)\?[^#]*/, '$1');
+    seen.add(keep ? base.replace(/^([^#]*)/, '$1?' + keep[0].slice(1)) : base);
   }
   return [...seen].sort();
 }
@@ -170,8 +173,17 @@ async function read(ctx, url) {
     await page.waitForTimeout(1500);
     // Open every fold, twice, for parts drawn after the first opening.
     for (let round = 0; round < 2; round++) {
+      // Folds, and the buttons that only reveal more of the same page (a clipped table's "Show all", a disclosure
+      // button with aria-controls, "Show more" / "Read more"), as the nothing-lost crawler opens them.
       await page.evaluate(() => {
         document.querySelectorAll('details:not([open])').forEach((d) => { d.open = true; });
+        const reveal = /^\s*(show (all|more)|read more|see all|more)\b/i;
+        document.querySelectorAll('[data-unclip], button[aria-expanded="false"][aria-controls], button').forEach((b) => {
+          if (b.matches('[data-unclip], [aria-expanded="false"][aria-controls]') || reveal.test(b.textContent || '')) {
+            if (b.closest('nav, header, [role="menu"], [role="menubar"]') || b.type === 'submit') return;
+            try { b.click(); } catch (e) { /* a button that fails to open leaves its part closed */ }
+          }
+        });
       }).catch(() => {});
       await page.waitForTimeout(500);
     }
