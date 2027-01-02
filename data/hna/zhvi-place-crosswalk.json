@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-01T23:15:14.312Z",
+    "generated_at": "2027-01-02T11:26:44.289Z",
     "source": "Derived from Census GEOID place names + containing county matched to Zillow city RegionID + CountyName.",
-    "latest_zhvi_month": "2026-10-31",
-    "count": 281
+    "latest_zhvi_month": "2026-11-30",
+    "count": 282
   },
   "places": {
     "0800320": {
@@ -1583,6 +1583,12 @@
       "zillow_region_name": "Victor",
       "zillow_county_name": "Teller County",
       "county_fips": "08119"
+    },
+    "0881690": {
+      "zillow_region_id": "27728",
+      "zillow_region_name": "Vona",
+      "zillow_county_name": "Kit Carson County",
+      "county_fips": "08063"
     },
     "0882130": {
       "zillow_region_id": "41540",

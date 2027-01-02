@@ -1104,7 +1104,17 @@
           "sale_to_list_ratio": 0.986123
         }
       ],
-      "county_fips": "08093"
+      "county_fips": "08093",
+      "review_flag": {
+        "reason": "modeled_sale_price_above_recent_sales",
+        "car_median": 457000,
+        "sales_count": 44,
+        "month": "2026-11",
+        "county_fips": "08093",
+        "percentage_gap": 32.89124726477024,
+        "source": "data/car-market-report-2026-11.json",
+        "note": "Modeled from ZIP-level medians; 32.9% above recent county MLS single-family sales (44 sales, 2026-11). Treat as an upper estimate."
+      }
     },
     "0801640": {
       "geoid": "0801640",
@@ -6366,13 +6376,13 @@
       "county_fips": "08041",
       "review_flag": {
         "reason": "modeled_sale_price_above_recent_sales",
-        "car_median": 479000,
-        "sales_count": 681,
-        "month": "2026-10",
+        "car_median": 463700,
+        "sales_count": 522,
+        "month": "2026-11",
         "county_fips": "08041",
-        "percentage_gap": 41.72985386221295,
-        "source": "data/car-market-report-2026-10.json",
-        "note": "Modeled from ZIP-level medians; 41.7% above recent county MLS single-family sales (681 sales, 2026-10). Treat as an upper estimate."
+        "percentage_gap": 46.406297174897574,
+        "source": "data/car-market-report-2026-11.json",
+        "note": "Modeled from ZIP-level medians; 46.4% above recent county MLS single-family sales (522 sales, 2026-11). Treat as an upper estimate."
       }
     },
     "0807025": {
@@ -13467,13 +13477,13 @@
       "county_fips": "08059",
       "review_flag": {
         "reason": "modeled_sale_price_above_recent_sales",
-        "car_median": 705000,
-        "sales_count": 469,
-        "month": "2026-10",
+        "car_median": 680600,
+        "sales_count": 375,
+        "month": "2026-11",
         "county_fips": "08059",
-        "percentage_gap": 22.778014184397154,
-        "source": "data/car-market-report-2026-10.json",
-        "note": "Modeled from ZIP-level medians; 22.8% above recent county MLS single-family sales (469 sales, 2026-10). Treat as an upper estimate."
+        "percentage_gap": 27.179694387305318,
+        "source": "data/car-market-report-2026-11.json",
+        "note": "Modeled from ZIP-level medians; 27.2% above recent county MLS single-family sales (375 sales, 2026-11). Treat as an upper estimate."
       }
     },
     "0815330": {
@@ -27715,13 +27725,13 @@
       "county_fips": "08005",
       "review_flag": {
         "reason": "modeled_sale_price_above_recent_sales",
-        "car_median": 559000,
-        "sales_count": 401,
-        "month": "2026-10",
+        "car_median": 534000,
+        "sales_count": 278,
+        "month": "2026-11",
         "county_fips": "08005",
-        "percentage_gap": 20.751341681574242,
-        "source": "data/car-market-report-2026-10.json",
-        "note": "Modeled from ZIP-level medians; 20.8% above recent county MLS single-family sales (401 sales, 2026-10). Treat as an upper estimate."
+        "percentage_gap": 26.40449438202248,
+        "source": "data/car-market-report-2026-11.json",
+        "note": "Modeled from ZIP-level medians; 26.4% above recent county MLS single-family sales (278 sales, 2026-11). Treat as an upper estimate."
       }
     },
     "0828250": {
@@ -30583,13 +30593,13 @@
       "county_fips": "08005",
       "review_flag": {
         "reason": "modeled_sale_price_above_recent_sales",
-        "car_median": 559000,
-        "sales_count": 401,
-        "month": "2026-10",
+        "car_median": 534000,
+        "sales_count": 278,
+        "month": "2026-11",
         "county_fips": "08005",
-        "percentage_gap": 34.06332737030411,
-        "source": "data/car-market-report-2026-10.json",
-        "note": "Modeled from ZIP-level medians; 34.1% above recent county MLS single-family sales (401 sales, 2026-10). Treat as an upper estimate."
+        "percentage_gap": 40.33970037453183,
+        "source": "data/car-market-report-2026-11.json",
+        "note": "Modeled from ZIP-level medians; 40.3% above recent county MLS single-family sales (278 sales, 2026-11). Treat as an upper estimate."
       }
     },
     "0830350": {

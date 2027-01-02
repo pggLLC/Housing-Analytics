@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-01T23:15:14.311Z",
+    "generated_at": "2027-01-02T11:26:44.288Z",
     "schema": "median_home_value = { value, source, as_of, confidence }; counties are display-only affordability inputs and are ignored by rank/score models",
     "sources": {
       "zhvi_city_csv": "https://files.zillowstatic.com/research/public_csvs/zhvi/City_zhvi_uc_sfrcondo_tier_0.33_0.67_sm_sa_month.csv",
@@ -8,11 +8,11 @@
       "acs_raw": "ACS DP04_0089E, 2020-2024 5-year",
       "fhfa_county_hpi": "https://www.fhfa.gov/hpi/download/annual/hpi_at_county.xlsx"
     },
-    "latest_zhvi_month": "2026-10-31",
-    "colorado_zhvi_rows": 343,
+    "latest_zhvi_month": "2026-11-30",
+    "colorado_zhvi_rows": 344,
     "counts": {
-      "zhvi": 288,
-      "acs_raw": 194,
+      "zhvi": 289,
+      "acs_raw": 193,
       "total": 482,
       "counties": {
         "fhfa_county_hpi_anchor": 49,
@@ -25,9 +25,9 @@
   },
   "places": {
     "0800320": {
-      "value": 546474,
+      "value": 539807,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "119114",
       "acs_raw_value": 580900
@@ -39,9 +39,9 @@
       "confidence": "low"
     },
     "0800760": {
-      "value": 255690,
+      "value": 257303,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "low",
       "zillow_region_id": "23416",
       "acs_raw_value": 96400,
@@ -57,17 +57,17 @@
       "confidence": "missing"
     },
     "0800925": {
-      "value": 233206,
+      "value": 230164,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "3338",
       "acs_raw_value": 208100
     },
     "0801090": {
-      "value": 309622,
+      "value": 305136,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "10057",
       "acs_raw_value": 225200
@@ -79,17 +79,17 @@
       "confidence": "low"
     },
     "0801420": {
-      "value": 485259,
+      "value": 484705,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "16285",
       "acs_raw_value": 742900
     },
     "0801530": {
-      "value": 591723,
+      "value": 580775,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "16729",
       "acs_raw_value": 423900
@@ -113,9 +113,9 @@
       "confidence": "missing"
     },
     "0802355": {
-      "value": 222995,
+      "value": 225543,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "16469",
       "acs_raw_value": 85700
@@ -127,9 +127,9 @@
       "confidence": "low"
     },
     "0802850": {
-      "value": 246681,
+      "value": 244906,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "low",
       "zillow_region_id": "23506",
       "acs_raw_value": null,
@@ -151,9 +151,9 @@
       "confidence": "low"
     },
     "0803235": {
-      "value": 193383,
+      "value": 191300,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "low",
       "zillow_region_id": "55391",
       "acs_raw_value": 110200,
@@ -163,17 +163,17 @@
       }
     },
     "0803455": {
-      "value": 590179,
+      "value": 584819,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "10181",
       "acs_raw_value": 632600
     },
     "0803620": {
-      "value": 3512121,
+      "value": 3539355,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "3468",
       "acs_raw_value": 819900
@@ -185,41 +185,41 @@
       "confidence": "low"
     },
     "0803840": {
-      "value": 375307,
+      "value": 345522,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "55446",
       "acs_raw_value": 205000
     },
     "0803950": {
-      "value": 429221,
+      "value": 423486,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "43991",
       "acs_raw_value": 359100
     },
     "0804000": {
-      "value": 446352,
+      "value": 439515,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "16846",
       "acs_raw_value": 469100
     },
     "0804110": {
-      "value": 1257832,
+      "value": 1287951,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "3494",
       "acs_raw_value": 548900
     },
     "0804165": {
-      "value": 260991,
+      "value": 258199,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "35161",
       "acs_raw_value": 164100
@@ -231,9 +231,9 @@
       "confidence": "low"
     },
     "0804935": {
-      "value": 1434391,
+      "value": 1433305,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "35225",
       "acs_raw_value": 1180300
@@ -245,17 +245,17 @@
       "confidence": "low"
     },
     "0805265": {
-      "value": 504611,
+      "value": 499600,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "23622",
       "acs_raw_value": 412500
     },
     "0806090": {
-      "value": 421198,
+      "value": 414785,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "50963",
       "acs_raw_value": 444000
@@ -267,17 +267,17 @@
       "confidence": "low"
     },
     "0806255": {
-      "value": 601039,
+      "value": 594416,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "48972",
       "acs_raw_value": 533500
     },
     "0806530": {
-      "value": 247464,
+      "value": 243511,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "low",
       "zillow_region_id": "28078",
       "acs_raw_value": 127500,
@@ -305,9 +305,9 @@
       "confidence": "low"
     },
     "0807190": {
-      "value": 190085,
+      "value": 176523,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "37453",
       "acs_raw_value": 163500
@@ -349,25 +349,25 @@
       "confidence": "missing"
     },
     "0807795": {
-      "value": 209520,
+      "value": 202915,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "37498",
       "acs_raw_value": 0
     },
     "0807850": {
-      "value": 942098,
+      "value": 936150,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "30543",
       "acs_raw_value": 1039500
     },
     "0808070": {
-      "value": 2341518,
+      "value": 2280896,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "8179",
       "acs_raw_value": 2000001
@@ -385,9 +385,9 @@
       "confidence": "low"
     },
     "0808400": {
-      "value": 1172434,
+      "value": 1164347,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "14934",
       "acs_raw_value": 1012700
@@ -399,17 +399,17 @@
       "confidence": "missing"
     },
     "0808620": {
-      "value": 570489,
+      "value": 557074,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "37573",
       "acs_raw_value": 269100
     },
     "0808675": {
-      "value": 484399,
+      "value": 478113,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "17163",
       "acs_raw_value": 499500
@@ -421,41 +421,41 @@
       "confidence": "low"
     },
     "0809115": {
-      "value": 352576,
+      "value": 350152,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "119284",
       "acs_raw_value": 357100
     },
     "0809280": {
-      "value": 614097,
+      "value": 606859,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "10574",
       "acs_raw_value": 664500
     },
     "0809555": {
-      "value": 292597,
+      "value": 289500,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "10591",
       "acs_raw_value": 273000
     },
     "0810105": {
-      "value": 649397,
+      "value": 652205,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "37640",
       "acs_raw_value": 572700
     },
     "0810600": {
-      "value": 243114,
+      "value": 238485,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "23886",
       "acs_raw_value": 208100
@@ -467,9 +467,9 @@
       "confidence": "low"
     },
     "0811260": {
-      "value": 465156,
+      "value": 465332,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "23911",
       "acs_raw_value": 296600
@@ -499,9 +499,9 @@
       "confidence": "missing"
     },
     "0812045": {
-      "value": 1432827,
+      "value": 1410299,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "10710",
       "acs_raw_value": 900600
@@ -513,25 +513,25 @@
       "confidence": "low"
     },
     "0812387": {
-      "value": 875407,
+      "value": 867378,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "119344",
       "acs_raw_value": 895500
     },
     "0812393": {
-      "value": 875407,
+      "value": 867378,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "119344",
       "acs_raw_value": 1453400
     },
     "0812415": {
-      "value": 653053,
+      "value": 646768,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "23984",
       "acs_raw_value": 652900
@@ -555,33 +555,33 @@
       "confidence": "low"
     },
     "0812635": {
-      "value": 424499,
+      "value": 422754,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "30806",
       "acs_raw_value": 276700
     },
     "0812815": {
-      "value": 624633,
+      "value": 616146,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "44515",
       "acs_raw_value": 658100
     },
     "0812855": {
-      "value": 180250,
+      "value": 189000,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "17355",
       "acs_raw_value": 126000
     },
     "0812900": {
-      "value": 391745,
+      "value": 382515,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "23185",
       "acs_raw_value": 366300
@@ -599,25 +599,25 @@
       "confidence": "low"
     },
     "0813590": {
-      "value": 846902,
+      "value": 835480,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "775610",
       "acs_raw_value": 888900
     },
     "0813845": {
-      "value": 3195065,
+      "value": 3121799,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "37852",
       "acs_raw_value": 2000001
     },
     "0814175": {
-      "value": 202592,
+      "value": 204392,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "30868",
       "acs_raw_value": 173100
@@ -635,25 +635,25 @@
       "confidence": "low"
     },
     "0815165": {
-      "value": 328240,
+      "value": 324140,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "44647",
       "acs_raw_value": 250500
     },
     "0815302": {
-      "value": 588160,
+      "value": 580511,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "119390",
       "acs_raw_value": 625800
     },
     "0815330": {
-      "value": 243784,
+      "value": 239477,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "21678",
       "acs_raw_value": 199000
@@ -671,9 +671,9 @@
       "confidence": "low"
     },
     "0815605": {
-      "value": 413005,
+      "value": 412325,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "10909",
       "acs_raw_value": 246600
@@ -685,17 +685,17 @@
       "confidence": "missing"
     },
     "0815935": {
-      "value": 319839,
+      "value": 317792,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "260536",
       "acs_raw_value": 259100
     },
     "0816000": {
-      "value": 435351,
+      "value": 431773,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "4172",
       "acs_raw_value": 452600
@@ -707,9 +707,9 @@
       "confidence": "low"
     },
     "0816385": {
-      "value": 1693587,
+      "value": 1672174,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "24170",
       "acs_raw_value": 1578900
@@ -721,9 +721,9 @@
       "confidence": "low"
     },
     "0816495": {
-      "value": 474255,
+      "value": 468705,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "17545",
       "acs_raw_value": 499700
@@ -747,25 +747,25 @@
       "confidence": "missing"
     },
     "0817375": {
-      "value": 337364,
+      "value": 332655,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "48660",
       "acs_raw_value": 272900
     },
     "0817485": {
-      "value": 369724,
+      "value": 364277,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "21468",
       "acs_raw_value": 0
     },
     "0817760": {
-      "value": 300016,
+      "value": 291514,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "38056",
       "acs_raw_value": 278500
@@ -777,25 +777,25 @@
       "confidence": "low"
     },
     "0818310": {
-      "value": 1489239,
+      "value": 1422298,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "4247",
       "acs_raw_value": 1010600
     },
     "0818420": {
-      "value": 348202,
+      "value": 342324,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "44802",
       "acs_raw_value": 0
     },
     "0818530": {
-      "value": 317014,
+      "value": 313262,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "55457",
       "acs_raw_value": 285800
@@ -807,9 +807,9 @@
       "confidence": "low"
     },
     "0818640": {
-      "value": 255494,
+      "value": 256796,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "31114",
       "acs_raw_value": 118800
@@ -821,9 +821,9 @@
       "confidence": "low"
     },
     "0819080": {
-      "value": 488910,
+      "value": 480223,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "55406",
       "acs_raw_value": 482800
@@ -841,49 +841,49 @@
       "confidence": "low"
     },
     "0819630": {
-      "value": 382697,
+      "value": 375547,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "36867",
       "acs_raw_value": 373000
     },
     "0819795": {
-      "value": 301239,
+      "value": 294749,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "11074",
       "acs_raw_value": 184400
     },
     "0819850": {
-      "value": 365278,
+      "value": 362705,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "24357",
       "acs_raw_value": 283300
     },
     "0820000": {
-      "value": 517745,
+      "value": 509559,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "11093",
       "acs_raw_value": 616000
     },
     "0820275": {
-      "value": 359311,
+      "value": 352443,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "119469",
       "acs_raw_value": 353000
     },
     "0820440": {
-      "value": 818857,
+      "value": 811688,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "4369",
       "acs_raw_value": 1090000
@@ -895,9 +895,9 @@
       "confidence": "missing"
     },
     "0820605": {
-      "value": 479130,
+      "value": 473844,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "17781",
       "acs_raw_value": 0
@@ -915,9 +915,9 @@
       "confidence": "low"
     },
     "0821265": {
-      "value": 221259,
+      "value": 219390,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "31257",
       "acs_raw_value": 149600
@@ -929,33 +929,33 @@
       "confidence": "low"
     },
     "0821390": {
-      "value": 471214,
+      "value": 473907,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "396035",
       "acs_raw_value": 383700
     },
     "0822035": {
-      "value": 753599,
+      "value": 740798,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "11179",
       "acs_raw_value": 668400
     },
     "0822145": {
-      "value": 147603,
+      "value": 149278,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "8746",
       "acs_raw_value": 135200
     },
     "0822200": {
-      "value": 1007409,
+      "value": 1000213,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "8747",
       "acs_raw_value": 695100
@@ -967,9 +967,9 @@
       "confidence": "low"
     },
     "0822860": {
-      "value": 458177,
+      "value": 454910,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "31349",
       "acs_raw_value": 475900
@@ -981,33 +981,33 @@
       "confidence": "low"
     },
     "0823025": {
-      "value": 238289,
+      "value": 233086,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "17913",
       "acs_raw_value": 118400
     },
     "0823135": {
-      "value": 566616,
+      "value": 557027,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "38324",
       "acs_raw_value": 636900
     },
     "0823300": {
-      "value": 1699003,
+      "value": 1720792,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "36876",
       "acs_raw_value": 937300
     },
     "0823520": {
-      "value": 734281,
+      "value": 727195,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "51865",
       "acs_raw_value": 327100
@@ -1025,9 +1025,9 @@
       "confidence": "low"
     },
     "0823740": {
-      "value": 648361,
+      "value": 645074,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "4548",
       "acs_raw_value": 475900
@@ -1051,41 +1051,41 @@
       "confidence": "low"
     },
     "0824620": {
-      "value": 356248,
+      "value": 340235,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "24590",
       "acs_raw_value": 356500
     },
     "0824785": {
-      "value": 494511,
+      "value": 486230,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "4592",
       "acs_raw_value": 572900
     },
     "0824950": {
-      "value": 711137,
+      "value": 705010,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "38414",
       "acs_raw_value": 736500
     },
     "0825115": {
-      "value": 674414,
+      "value": 666245,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "45186",
       "acs_raw_value": 664200
     },
     "0825280": {
-      "value": 385217,
+      "value": 381480,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "51948",
       "acs_raw_value": 351000
@@ -1103,57 +1103,57 @@
       "confidence": "low"
     },
     "0825610": {
-      "value": 582392,
+      "value": 573346,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "24665",
       "acs_raw_value": 431300
     },
     "0826270": {
-      "value": 379353,
+      "value": 374699,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "52003",
       "acs_raw_value": 95300
     },
     "0826600": {
-      "value": 562257,
+      "value": 555216,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "31558",
       "acs_raw_value": 560100
     },
     "0826765": {
-      "value": 212867,
+      "value": 209681,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "38534",
       "acs_raw_value": 167700
     },
     "0826875": {
-      "value": 269655,
+      "value": 261528,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "42452",
       "acs_raw_value": 170300
     },
     "0827040": {
-      "value": 275555,
+      "value": 271439,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "52039",
       "acs_raw_value": 249700
     },
     "0827095": {
-      "value": 443459,
+      "value": 436630,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "18127",
       "acs_raw_value": 0
@@ -1171,41 +1171,41 @@
       "confidence": "missing"
     },
     "0827425": {
-      "value": 552278,
+      "value": 544148,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "4764",
       "acs_raw_value": 577900
     },
     "0827535": {
-      "value": 227571,
+      "value": 223519,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "24757",
       "acs_raw_value": 258500
     },
     "0827700": {
-      "value": 454362,
+      "value": 451062,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "52071",
       "acs_raw_value": 416000
     },
     "0827810": {
-      "value": 324017,
+      "value": 317791,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "4776",
       "acs_raw_value": 313400
     },
     "0827865": {
-      "value": 381935,
+      "value": 379939,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "4790",
       "acs_raw_value": 398000
@@ -1223,49 +1223,49 @@
       "confidence": "low"
     },
     "0828105": {
-      "value": 1058892,
+      "value": 1032354,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "31633",
       "acs_raw_value": 1065900
     },
     "0828250": {
-      "value": 1030923,
+      "value": 1012006,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "55662",
       "acs_raw_value": 1398300
     },
     "0828305": {
-      "value": 766096,
+      "value": 759546,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "35349",
       "acs_raw_value": 600800
     },
     "0828360": {
-      "value": 527752,
+      "value": 522208,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "52113",
       "acs_raw_value": 568300
     },
     "0828690": {
-      "value": 966544,
+      "value": 958516,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "8412",
       "acs_raw_value": 891400
     },
     "0828745": {
-      "value": 476267,
+      "value": 471919,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "21839",
       "acs_raw_value": 398200
@@ -1289,9 +1289,9 @@
       "confidence": "low"
     },
     "0829240": {
-      "value": 303296,
+      "value": 301770,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "52170",
       "acs_raw_value": 0
@@ -1303,17 +1303,17 @@
       "confidence": "missing"
     },
     "0829625": {
-      "value": 1069058,
+      "value": 1061321,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "119632",
       "acs_raw_value": 1032700
     },
     "0829680": {
-      "value": 269782,
+      "value": 259605,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "low",
       "zillow_region_id": "45410",
       "acs_raw_value": 186100,
@@ -1323,9 +1323,9 @@
       }
     },
     "0829735": {
-      "value": 457026,
+      "value": 451797,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "52196",
       "acs_raw_value": 521700
@@ -1343,9 +1343,9 @@
       "confidence": "low"
     },
     "0830340": {
-      "value": 314508,
+      "value": 311586,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "52230",
       "acs_raw_value": 413500
@@ -1363,17 +1363,17 @@
       "confidence": "low"
     },
     "0830780": {
-      "value": 852149,
+      "value": 839084,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "24889",
       "acs_raw_value": 619000
     },
     "0830835": {
-      "value": 841921,
+      "value": 833235,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "45470",
       "acs_raw_value": 837700
@@ -1385,41 +1385,41 @@
       "confidence": "low"
     },
     "0830945": {
-      "value": 555688,
+      "value": 550680,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "119662",
       "acs_raw_value": 611900
     },
     "0831550": {
-      "value": 151222,
+      "value": 149083,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "45501",
       "acs_raw_value": 115300
     },
     "0831605": {
-      "value": 760743,
+      "value": 752648,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "11665",
       "acs_raw_value": 567100
     },
     "0831660": {
-      "value": 416767,
+      "value": 411891,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "31819",
       "acs_raw_value": 389800
     },
     "0831715": {
-      "value": 751284,
+      "value": 747702,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "55874",
       "acs_raw_value": 542700
@@ -1431,33 +1431,33 @@
       "confidence": "low"
     },
     "0832155": {
-      "value": 409819,
+      "value": 406084,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "11695",
       "acs_raw_value": 402500
     },
     "0832650": {
-      "value": 404319,
+      "value": 399683,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "31845",
       "acs_raw_value": 449100
     },
     "0833035": {
-      "value": 1380520,
+      "value": 1364730,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "38807",
       "acs_raw_value": 1237800
     },
     "0833310": {
-      "value": 338017,
+      "value": 339357,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "low",
       "zillow_region_id": "24976",
       "acs_raw_value": null,
@@ -1467,9 +1467,9 @@
       }
     },
     "0833420": {
-      "value": 473290,
+      "value": 473332,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "11751",
       "acs_raw_value": 0
@@ -1481,9 +1481,9 @@
       "confidence": "low"
     },
     "0833640": {
-      "value": 616279,
+      "value": 608390,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "52360",
       "acs_raw_value": 461000
@@ -1511,9 +1511,9 @@
       }
     },
     "0834685": {
-      "value": 110280,
+      "value": 109683,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "45684",
       "acs_raw_value": 126300
@@ -1525,17 +1525,17 @@
       "confidence": "low"
     },
     "0834960": {
-      "value": 209050,
+      "value": 205355,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "5100",
       "acs_raw_value": 233300
     },
     "0835070": {
-      "value": 518595,
+      "value": 510127,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "23000",
       "acs_raw_value": 407900
@@ -1553,17 +1553,17 @@
       "confidence": "missing"
     },
     "0836410": {
-      "value": 686277,
+      "value": 679008,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "38992",
       "acs_raw_value": 712700
     },
     "0836610": {
-      "value": 252018,
+      "value": 248047,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "11910",
       "acs_raw_value": 206300
@@ -1575,9 +1575,9 @@
       "confidence": "missing"
     },
     "0837215": {
-      "value": 130401,
+      "value": 119974,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "52549",
       "acs_raw_value": 99800
@@ -1589,9 +1589,9 @@
       "confidence": "low"
     },
     "0837270": {
-      "value": 254990,
+      "value": 249401,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "39032",
       "acs_raw_value": 259000
@@ -1603,89 +1603,89 @@
       "confidence": "low"
     },
     "0837545": {
-      "value": 447591,
+      "value": 442237,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "25191",
       "acs_raw_value": 266700
     },
     "0837600": {
-      "value": 534337,
+      "value": 526136,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "52581",
       "acs_raw_value": 389900
     },
     "0837655": {
-      "value": 494279,
+      "value": 487585,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "52584",
       "acs_raw_value": 474600
     },
     "0837820": {
-      "value": 683809,
+      "value": 672100,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "29995",
       "acs_raw_value": 373200
     },
     "0837875": {
-      "value": 235882,
+      "value": 234455,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "12003",
       "acs_raw_value": 254400
     },
     "0838370": {
-      "value": 472673,
+      "value": 465670,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "39098",
       "acs_raw_value": 446500
     },
     "0838425": {
-      "value": 282611,
+      "value": 274743,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "45861",
       "acs_raw_value": 0
     },
     "0838480": {
-      "value": 523966,
+      "value": 524509,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "16589",
       "acs_raw_value": 451900
     },
     "0838535": {
-      "value": 457718,
+      "value": 458876,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "50509",
       "acs_raw_value": 246200
     },
     "0838590": {
-      "value": 307647,
+      "value": 255748,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "12032",
       "acs_raw_value": 155700
     },
     "0838810": {
-      "value": 635389,
+      "value": 632329,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "12042",
       "acs_raw_value": 789200
@@ -1703,9 +1703,9 @@
       "confidence": "low"
     },
     "0839195": {
-      "value": 534253,
+      "value": 516637,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "32194",
       "acs_raw_value": 595900
@@ -1717,9 +1717,9 @@
       "confidence": "low"
     },
     "0839745": {
-      "value": 334121,
+      "value": 329848,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "5352",
       "acs_raw_value": 93600
@@ -1731,25 +1731,25 @@
       "confidence": "missing"
     },
     "0839855": {
-      "value": 494658,
+      "value": 491767,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "18759",
       "acs_raw_value": 540300
     },
     "0839965": {
-      "value": 175728,
+      "value": 173230,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "12146",
       "acs_raw_value": 149400
     },
     "0840185": {
-      "value": 502127,
+      "value": 486922,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "32273",
       "acs_raw_value": 432900
@@ -1761,9 +1761,9 @@
       "confidence": "low"
     },
     "0840515": {
-      "value": 490045,
+      "value": 486007,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "48991",
       "acs_raw_value": 354600
@@ -1781,25 +1781,25 @@
       "confidence": "low"
     },
     "0840790": {
-      "value": 668847,
+      "value": 660950,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "21854",
       "acs_raw_value": 367000
     },
     "0840900": {
-      "value": 287598,
+      "value": 271572,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "52789",
       "acs_raw_value": 46400
     },
     "0841010": {
-      "value": 174807,
+      "value": 182522,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "39273",
       "acs_raw_value": 150000
@@ -1811,17 +1811,17 @@
       "confidence": "low"
     },
     "0841560": {
-      "value": 526368,
+      "value": 519361,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "18865",
       "acs_raw_value": 376400
     },
     "0841835": {
-      "value": 662351,
+      "value": 655340,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "12251",
       "acs_raw_value": 686500
@@ -1833,17 +1833,17 @@
       "confidence": "missing"
     },
     "0842055": {
-      "value": 208630,
+      "value": 213384,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "39302",
       "acs_raw_value": 141700
     },
     "0842110": {
-      "value": 156995,
+      "value": 154677,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "18876",
       "acs_raw_value": 194800
@@ -1855,9 +1855,9 @@
       "confidence": "low"
     },
     "0842330": {
-      "value": 476686,
+      "value": 468125,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "55868",
       "acs_raw_value": 428600
@@ -1869,57 +1869,57 @@
       "confidence": "missing"
     },
     "0843000": {
-      "value": 542272,
+      "value": 535272,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "5519",
       "acs_raw_value": 574400
     },
     "0843110": {
-      "value": 175993,
+      "value": 178518,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "5523",
       "acs_raw_value": 152900
     },
     "0843220": {
-      "value": 546980,
+      "value": 537412,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "18954",
       "acs_raw_value": 452600
     },
     "0843550": {
-      "value": 923625,
+      "value": 916024,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "8471",
       "acs_raw_value": 163600
     },
     "0843605": {
-      "value": 427475,
+      "value": 420248,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "29776",
       "acs_raw_value": 384600
     },
     "0843660": {
-      "value": 111376,
+      "value": 107110,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "42227",
       "acs_raw_value": 132700
     },
     "0844100": {
-      "value": 366369,
+      "value": 362835,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "36694",
       "acs_raw_value": 389300
@@ -1937,9 +1937,9 @@
       "confidence": "low"
     },
     "0844320": {
-      "value": 497932,
+      "value": 486474,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "15283",
       "acs_raw_value": 447600
@@ -1951,9 +1951,9 @@
       "confidence": "low"
     },
     "0844595": {
-      "value": 442349,
+      "value": 431071,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "46236",
       "acs_raw_value": 372000
@@ -1983,9 +1983,9 @@
       "confidence": "low"
     },
     "0845530": {
-      "value": 452263,
+      "value": 448487,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "29819",
       "acs_raw_value": 423000
@@ -1997,57 +1997,57 @@
       "confidence": "low"
     },
     "0845695": {
-      "value": 184226,
+      "value": 181044,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "19072",
       "acs_raw_value": 149200
     },
     "0845750": {
-      "value": 646296,
+      "value": 644591,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "36148",
       "acs_raw_value": 786800
     },
     "0845955": {
-      "value": 869938,
+      "value": 864881,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "46297",
       "acs_raw_value": 874100
     },
     "0845970": {
-      "value": 539287,
+      "value": 533116,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "32563",
       "acs_raw_value": 572800
     },
     "0846355": {
-      "value": 820994,
+      "value": 815098,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "19107",
       "acs_raw_value": 883900
     },
     "0846410": {
-      "value": 530438,
+      "value": 523210,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "46323",
       "acs_raw_value": 447500
     },
     "0846465": {
-      "value": 490184,
+      "value": 484174,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "46325",
       "acs_raw_value": 479000
@@ -2059,17 +2059,17 @@
       "confidence": "missing"
     },
     "0847070": {
-      "value": 740282,
+      "value": 728627,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "12486",
       "acs_raw_value": 845400
     },
     "0847235": {
-      "value": 183946,
+      "value": 178027,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "120008",
       "acs_raw_value": 136800
@@ -2087,9 +2087,9 @@
       "confidence": "low"
     },
     "0848115": {
-      "value": 513604,
+      "value": 501301,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "56176",
       "acs_raw_value": 353200
@@ -2101,17 +2101,17 @@
       "confidence": "low"
     },
     "0848500": {
-      "value": 172849,
+      "value": 171863,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "32682",
       "acs_raw_value": 128300
     },
     "0848555": {
-      "value": 585511,
+      "value": 560801,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "25748",
       "acs_raw_value": 773900
@@ -2123,9 +2123,9 @@
       "confidence": "low"
     },
     "0849215": {
-      "value": 383457,
+      "value": 363724,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "39666",
       "acs_raw_value": 360000
@@ -2143,41 +2143,41 @@
       "confidence": "low"
     },
     "0849600": {
-      "value": 543973,
+      "value": 539408,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "25835",
       "acs_raw_value": 585100
     },
     "0849875": {
-      "value": 387622,
+      "value": 380821,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "23133",
       "acs_raw_value": 286000
     },
     "0850012": {
-      "value": 637570,
+      "value": 632842,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "120020",
       "acs_raw_value": 581100
     },
     "0850026": {
-      "value": 637570,
+      "value": 632842,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "120020",
       "acs_raw_value": 732400
     },
     "0850040": {
-      "value": 323376,
+      "value": 311315,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "32817",
       "acs_raw_value": 185900
@@ -2189,17 +2189,17 @@
       "confidence": "low"
     },
     "0850480": {
-      "value": 441197,
+      "value": 436766,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "46547",
       "acs_raw_value": 406700
     },
     "0850920": {
-      "value": 1369600,
+      "value": 1360880,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "low",
       "zillow_region_id": "49777",
       "acs_raw_value": 1103100,
@@ -2209,17 +2209,17 @@
       }
     },
     "0851250": {
-      "value": 160421,
+      "value": 142490,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "23310",
       "acs_raw_value": 168800
     },
     "0851635": {
-      "value": 270513,
+      "value": 262325,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "53390",
       "acs_raw_value": 224500
@@ -2231,17 +2231,17 @@
       "confidence": "low"
     },
     "0851745": {
-      "value": 463617,
+      "value": 457493,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "12817",
       "acs_raw_value": 387900
     },
     "0851800": {
-      "value": 735951,
+      "value": 730387,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "6030",
       "acs_raw_value": 636700
@@ -2253,9 +2253,9 @@
       "confidence": "low"
     },
     "0852075": {
-      "value": 694775,
+      "value": 687494,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "12834",
       "acs_raw_value": 875000
@@ -2267,25 +2267,25 @@
       "confidence": "low"
     },
     "0852350": {
-      "value": 507306,
+      "value": 492586,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "120074",
       "acs_raw_value": 596800
     },
     "0852550": {
-      "value": 2045759,
+      "value": 2125856,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "53454",
       "acs_raw_value": 2000001
     },
     "0852570": {
-      "value": 767666,
+      "value": 756816,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "35811",
       "acs_raw_value": 555300
@@ -2297,41 +2297,41 @@
       "confidence": "low"
     },
     "0853010": {
-      "value": 698737,
+      "value": 697996,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "26065",
       "acs_raw_value": 125500
     },
     "0853120": {
-      "value": 204156,
+      "value": 205340,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "12914",
       "acs_raw_value": 158400
     },
     "0853175": {
-      "value": 651807,
+      "value": 646505,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "22292",
       "acs_raw_value": 707100
     },
     "0853395": {
-      "value": 643305,
+      "value": 633751,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "39969",
       "acs_raw_value": 454300
     },
     "0853780": {
-      "value": 1111266,
+      "value": 1110234,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "33124",
       "acs_raw_value": 995700
@@ -2349,9 +2349,9 @@
       "confidence": "missing"
     },
     "0854330": {
-      "value": 446168,
+      "value": 439051,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "26213",
       "acs_raw_value": 462100
@@ -2363,65 +2363,65 @@
       "confidence": "low"
     },
     "0854750": {
-      "value": 473523,
+      "value": 464925,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "120107",
       "acs_raw_value": 572000
     },
     "0854880": {
-      "value": 456587,
+      "value": 454080,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "46828",
       "acs_raw_value": 333700
     },
     "0854935": {
-      "value": 260289,
+      "value": 257600,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "19702",
       "acs_raw_value": 141100
     },
     "0855045": {
-      "value": 580055,
+      "value": 575126,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "19707",
       "acs_raw_value": 348700
     },
     "0855155": {
-      "value": 662138,
+      "value": 668439,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "19711",
       "acs_raw_value": 377300
     },
     "0855540": {
-      "value": 454274,
+      "value": 446596,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "42917",
       "acs_raw_value": 245600
     },
     "0855705": {
-      "value": 158006,
+      "value": 154952,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "40150",
       "acs_raw_value": 97300
     },
     "0855870": {
-      "value": 1008384,
+      "value": 994787,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "15517",
       "acs_raw_value": 906300
@@ -2433,9 +2433,9 @@
       "confidence": "low"
     },
     "0855980": {
-      "value": 373916,
+      "value": 369795,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "26315",
       "acs_raw_value": 324300
@@ -2447,33 +2447,33 @@
       "confidence": "low"
     },
     "0856145": {
-      "value": 153019,
+      "value": 153308,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "6339",
       "acs_raw_value": 104400
     },
     "0856365": {
-      "value": 235910,
+      "value": 235641,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "6358",
       "acs_raw_value": 167900
     },
     "0856420": {
-      "value": 688308,
+      "value": 659659,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "6363",
       "acs_raw_value": 588300
     },
     "0856475": {
-      "value": 138346,
+      "value": 134823,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "40204",
       "acs_raw_value": 84500
@@ -2485,25 +2485,25 @@
       "confidence": "missing"
     },
     "0856860": {
-      "value": 558711,
+      "value": 546996,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "6376",
       "acs_raw_value": 374600
     },
     "0856970": {
-      "value": 552509,
+      "value": 549391,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "46963",
       "acs_raw_value": 404600
     },
     "0857025": {
-      "value": 520419,
+      "value": 518738,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "40231",
       "acs_raw_value": 485700
@@ -2515,17 +2515,17 @@
       "confidence": "low"
     },
     "0857300": {
-      "value": 457760,
+      "value": 452447,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "36678",
       "acs_raw_value": 343700
     },
     "0857400": {
-      "value": 418357,
+      "value": 411083,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "40241",
       "acs_raw_value": 271400
@@ -2543,33 +2543,33 @@
       "confidence": "low"
     },
     "0857630": {
-      "value": 668675,
+      "value": 661383,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "33334",
       "acs_raw_value": 646300
     },
     "0857850": {
-      "value": 715691,
+      "value": 712208,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "19863",
       "acs_raw_value": 0
     },
     "0858235": {
-      "value": 220859,
+      "value": 205258,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "23299",
       "acs_raw_value": 154600
     },
     "0858400": {
-      "value": 380052,
+      "value": 375490,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "19902",
       "acs_raw_value": 308800
@@ -2587,17 +2587,17 @@
       "confidence": "low"
     },
     "0858675": {
-      "value": 525761,
+      "value": 522748,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "33400",
       "acs_raw_value": 0
     },
     "0858785": {
-      "value": 438760,
+      "value": 428373,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "15733",
       "acs_raw_value": 515600
@@ -2609,9 +2609,9 @@
       "confidence": "missing"
     },
     "0859005": {
-      "value": 460288,
+      "value": 454304,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "29113",
       "acs_raw_value": 330400
@@ -2629,33 +2629,33 @@
       "confidence": "low"
     },
     "0859830": {
-      "value": 450489,
+      "value": 430330,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "26527",
       "acs_raw_value": 355200
     },
     "0859885": {
-      "value": 1299291,
+      "value": 1307472,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "36926",
       "acs_raw_value": 1133100
     },
     "0860160": {
-      "value": 510799,
+      "value": 506234,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "19981",
       "acs_raw_value": 416700
     },
     "0860600": {
-      "value": 562438,
+      "value": 558300,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "47188",
       "acs_raw_value": 522900
@@ -2679,9 +2679,9 @@
       "confidence": "missing"
     },
     "0862000": {
-      "value": 277444,
+      "value": 273912,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "47250",
       "acs_raw_value": 247200
@@ -2699,9 +2699,9 @@
       "confidence": "missing"
     },
     "0862880": {
-      "value": 224184,
+      "value": 226479,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "6683",
       "acs_raw_value": 187400
@@ -2713,17 +2713,17 @@
       "confidence": "low"
     },
     "0863265": {
-      "value": 908864,
+      "value": 905688,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "54075",
       "acs_raw_value": 837000
     },
     "0863320": {
-      "value": 429492,
+      "value": 422916,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "35854",
       "acs_raw_value": 356900
@@ -2735,9 +2735,9 @@
       "confidence": "low"
     },
     "0863650": {
-      "value": 952984,
+      "value": 932965,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "28996",
       "acs_raw_value": 826600
@@ -2749,17 +2749,17 @@
       "confidence": "low"
     },
     "0864090": {
-      "value": 532698,
+      "value": 507654,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "20169",
       "acs_raw_value": 560400
     },
     "0864200": {
-      "value": 845312,
+      "value": 830549,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "40569",
       "acs_raw_value": 709900
@@ -2777,17 +2777,17 @@
       "confidence": "low"
     },
     "0864970": {
-      "value": 219848,
+      "value": 214822,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "26811",
       "acs_raw_value": 191200
     },
     "0865190": {
-      "value": 141380,
+      "value": 137031,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "9594",
       "acs_raw_value": 143900
@@ -2811,9 +2811,9 @@
       "confidence": "low"
     },
     "0866895": {
-      "value": 330103,
+      "value": 324764,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "22857",
       "acs_raw_value": 265900
@@ -2825,9 +2825,9 @@
       "confidence": "missing"
     },
     "0867005": {
-      "value": 250974,
+      "value": 254842,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "6880",
       "acs_raw_value": 0
@@ -2845,9 +2845,9 @@
       "confidence": "missing"
     },
     "0867280": {
-      "value": 704551,
+      "value": 702167,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "20318",
       "acs_raw_value": 648500
@@ -2871,9 +2871,9 @@
       "confidence": "low"
     },
     "0868105": {
-      "value": 141588,
+      "value": 131671,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "54298",
       "acs_raw_value": 98800
@@ -2885,25 +2885,25 @@
       "confidence": "missing"
     },
     "0868847": {
-      "value": 368206,
+      "value": 364711,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "396536",
       "acs_raw_value": 387500
     },
     "0868875": {
-      "value": 884009,
+      "value": 871438,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "13759",
       "acs_raw_value": 0
     },
     "0868930": {
-      "value": 205647,
+      "value": 182833,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "low",
       "zillow_region_id": "13762",
       "acs_raw_value": 98300,
@@ -2919,9 +2919,9 @@
       "confidence": "low"
     },
     "0869040": {
-      "value": 203295,
+      "value": 207993,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "29811",
       "acs_raw_value": 118800
@@ -2933,9 +2933,9 @@
       "confidence": "missing"
     },
     "0869150": {
-      "value": 485934,
+      "value": 481512,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "7017",
       "acs_raw_value": 528500
@@ -2947,9 +2947,9 @@
       "confidence": "low"
     },
     "0869645": {
-      "value": 416510,
+      "value": 409909,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "36384",
       "acs_raw_value": 380600
@@ -2973,49 +2973,49 @@
       "confidence": "low"
     },
     "0870195": {
-      "value": 613325,
+      "value": 610587,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "7075",
       "acs_raw_value": 446900
     },
     "0870250": {
-      "value": 309268,
+      "value": 301433,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "54421",
       "acs_raw_value": 268500
     },
     "0870360": {
-      "value": 378561,
+      "value": 372988,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "54425",
       "acs_raw_value": 473500
     },
     "0870525": {
-      "value": 819008,
+      "value": 806638,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "27109",
       "acs_raw_value": 700800
     },
     "0870580": {
-      "value": 522745,
+      "value": 500691,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "40912",
       "acs_raw_value": 471100
     },
     "0870635": {
-      "value": 339714,
+      "value": 330406,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "13856",
       "acs_raw_value": 251400
@@ -3027,25 +3027,25 @@
       "confidence": "missing"
     },
     "0871755": {
-      "value": 2548246,
+      "value": 2559023,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "20537",
       "acs_raw_value": 1729900
     },
     "0871790": {
-      "value": 346045,
+      "value": 335390,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "13889",
       "acs_raw_value": 0
     },
     "0871845": {
-      "value": 475463,
+      "value": 476018,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "7126",
       "acs_raw_value": 0
@@ -3057,17 +3057,17 @@
       "confidence": "low"
     },
     "0872395": {
-      "value": 447238,
+      "value": 435471,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "27166",
       "acs_raw_value": 423800
     },
     "0873330": {
-      "value": 103527,
+      "value": 118941,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "54521",
       "acs_raw_value": 134100
@@ -3079,9 +3079,9 @@
       "confidence": "low"
     },
     "0873825": {
-      "value": 1302416,
+      "value": 1297105,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "20642",
       "acs_raw_value": 981800
@@ -3093,9 +3093,9 @@
       "confidence": "low"
     },
     "0873935": {
-      "value": 241969,
+      "value": 233369,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "20651",
       "acs_raw_value": 217400
@@ -3119,33 +3119,33 @@
       "confidence": "low"
     },
     "0874375": {
-      "value": 522769,
+      "value": 517835,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "49882",
       "acs_raw_value": 496100
     },
     "0874430": {
-      "value": 314531,
+      "value": 311223,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "396537",
       "acs_raw_value": 310000
     },
     "0874485": {
-      "value": 209021,
+      "value": 208061,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "47873",
       "acs_raw_value": 166300
     },
     "0874815": {
-      "value": 123955,
+      "value": 121690,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "41110",
       "acs_raw_value": 90000
@@ -3163,9 +3163,9 @@
       "confidence": "low"
     },
     "0875640": {
-      "value": 802614,
+      "value": 795663,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "16005",
       "acs_raw_value": 903900
@@ -3189,9 +3189,9 @@
       "confidence": "low"
     },
     "0876795": {
-      "value": 2317977,
+      "value": 2311708,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "50002",
       "acs_raw_value": 0
@@ -3203,25 +3203,25 @@
       "confidence": "low"
     },
     "0877290": {
-      "value": 485177,
+      "value": 478540,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "20793",
       "acs_raw_value": 517500
     },
     "0877510": {
-      "value": 666021,
+      "value": 660201,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "54700",
       "acs_raw_value": 730100
     },
     "0877757": {
-      "value": 921933,
+      "value": 914071,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "120500",
       "acs_raw_value": 897200
@@ -3245,9 +3245,9 @@
       "confidence": "missing"
     },
     "0878610": {
-      "value": 219241,
+      "value": 218185,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "41283",
       "acs_raw_value": 226800
@@ -3259,9 +3259,9 @@
       "confidence": "low"
     },
     "0879105": {
-      "value": 651318,
+      "value": 638644,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "120529",
       "acs_raw_value": 680200
@@ -3285,9 +3285,9 @@
       "confidence": "low"
     },
     "0880040": {
-      "value": 1725460,
+      "value": 1717643,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "41448",
       "acs_raw_value": 1400700
@@ -3311,9 +3311,9 @@
       "confidence": "missing"
     },
     "0880865": {
-      "value": 209691,
+      "value": 212148,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "27681",
       "acs_raw_value": 212100
@@ -3331,47 +3331,49 @@
       "confidence": "low"
     },
     "0881690": {
-      "value": 214300,
-      "source": "acs_raw",
-      "as_of": "ACS 2020-2024 5-year",
-      "confidence": "low"
+      "value": 183692,
+      "source": "zhvi",
+      "as_of": "2026-11-30",
+      "confidence": "high",
+      "zillow_region_id": "27728",
+      "acs_raw_value": 214300
     },
     "0882130": {
-      "value": 277707,
+      "value": 269758,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "41540",
       "acs_raw_value": 169600
     },
     "0882350": {
-      "value": 182633,
+      "value": 182682,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "14462",
       "acs_raw_value": 147300
     },
     "0882460": {
-      "value": 105847,
+      "value": 115592,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "7753",
       "acs_raw_value": 85000
     },
     "0882735": {
-      "value": 522073,
+      "value": 515734,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "48326",
       "acs_raw_value": 322200
     },
     "0882900": {
-      "value": 502899,
+      "value": 496134,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "56787",
       "acs_raw_value": 650500
@@ -3383,25 +3385,25 @@
       "confidence": "low"
     },
     "0883175": {
-      "value": 339775,
+      "value": 336421,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "7814",
       "acs_raw_value": 178600
     },
     "0883230": {
-      "value": 460555,
+      "value": 455815,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "55079",
       "acs_raw_value": 464200
     },
     "0883450": {
-      "value": 413466,
+      "value": 410979,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "21250",
       "acs_raw_value": 341800
@@ -3419,9 +3421,9 @@
       "confidence": "low"
     },
     "0884000": {
-      "value": 303515,
+      "value": 306547,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "9547",
       "acs_raw_value": 0
@@ -3433,17 +3435,17 @@
       "confidence": "low"
     },
     "0884440": {
-      "value": 577834,
+      "value": 571050,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "50547",
       "acs_raw_value": 623000
     },
     "0884770": {
-      "value": 416034,
+      "value": 410121,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "48491",
       "acs_raw_value": 363400
@@ -3455,25 +3457,25 @@
       "confidence": "low"
     },
     "0885155": {
-      "value": 301129,
+      "value": 296646,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "56562",
       "acs_raw_value": 227000
     },
     "0885485": {
-      "value": 570987,
+      "value": 566726,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "21337",
       "acs_raw_value": 604000
     },
     "0885705": {
-      "value": 766342,
+      "value": 766341,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "34883",
       "acs_raw_value": 775300
@@ -3489,9 +3491,9 @@
       }
     },
     "0886090": {
-      "value": 524806,
+      "value": 519274,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "8000",
       "acs_raw_value": 549200
@@ -3509,25 +3511,25 @@
       "confidence": "missing"
     },
     "0886310": {
-      "value": 272073,
+      "value": 258352,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "48582",
       "acs_raw_value": 173000
     },
     "0886475": {
-      "value": 435928,
+      "value": 434655,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "16090",
       "acs_raw_value": 350000
     },
     "0886750": {
-      "value": 263159,
+      "value": 251267,
       "source": "zhvi",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "confidence": "high",
       "zillow_region_id": "29333",
       "acs_raw_value": 165500
@@ -3672,6 +3674,15 @@
         "adjustment_method": "ACS 2020-2024 5-year (in 2024 dollars) × FHFA county HPI 2025 / 2024; modeled home value, not an observed sale price",
         "as_of": "2025-12-31",
         "source_url": "https://www.fhfa.gov/hpi/download/annual/hpi_at_county.xlsx"
+      },
+      "review_flag": {
+        "reason": "modeled_home_value_above_recent_sales",
+        "car_median": 605727,
+        "sales_count": 43,
+        "month": "2026-11",
+        "percentage_gap": 11.50138593788952,
+        "source": "data/car-market-report-2026-11.json",
+        "note": "Modeled from owner-reported Census values; 11.5% above recent MLS single-family sales ($605,727 median; 43 sales, 2026-11). Treat as an upper estimate."
       }
     },
     "08015": {
@@ -3882,6 +3893,15 @@
         "adjustment_method": "ACS 2020-2024 5-year (in 2024 dollars) × FHFA county HPI 2025 / 2024; modeled home value, not an observed sale price",
         "as_of": "2025-12-31",
         "source_url": "https://www.fhfa.gov/hpi/download/annual/hpi_at_county.xlsx"
+      },
+      "review_flag": {
+        "reason": "modeled_home_value_above_recent_sales",
+        "car_median": 648425,
+        "sales_count": 28,
+        "month": "2026-11",
+        "percentage_gap": 11.375872305972168,
+        "source": "data/car-market-report-2026-11.json",
+        "note": "Modeled from owner-reported Census values; 11.4% above recent MLS single-family sales ($648,425 median; 28 sales, 2026-11). Treat as an upper estimate."
       }
     },
     "08041": {
@@ -4382,6 +4402,15 @@
         "adjustment_method": "ACS 2020-2024 5-year (in 2024 dollars) × FHFA county HPI 2025 / 2024; modeled home value, not an observed sale price",
         "as_of": "2025-12-31",
         "source_url": "https://www.fhfa.gov/hpi/download/annual/hpi_at_county.xlsx"
+      },
+      "review_flag": {
+        "reason": "modeled_home_value_above_recent_sales",
+        "car_median": 457000,
+        "sales_count": 44,
+        "month": "2026-11",
+        "percentage_gap": 17.894748358862135,
+        "source": "data/car-market-report-2026-11.json",
+        "note": "Modeled from owner-reported Census values; 17.9% above recent MLS single-family sales ($457,000 median; 44 sales, 2026-11). Treat as an upper estimate."
       }
     },
     "08095": {
@@ -4672,48 +4701,48 @@
         "place_name": "Aspen city",
         "county_fips": "08097",
         "acs_value": 819900,
-        "zhvi_value": 3512121,
-        "ratio": 4.28
+        "zhvi_value": 3539355,
+        "ratio": 4.32
       },
       {
         "geoid": "0826270",
         "place_name": "Federal Heights city",
         "county_fips": "08001",
         "acs_value": 95300,
-        "zhvi_value": 379353,
-        "ratio": 3.98
+        "zhvi_value": 374699,
+        "ratio": 3.93
       },
       {
         "geoid": "0839745",
         "place_name": "Joes CDP",
         "county_fips": "08125",
         "acs_value": 93600,
-        "zhvi_value": 334121,
-        "ratio": 3.57
+        "zhvi_value": 329848,
+        "ratio": 3.52
       },
       {
         "geoid": "0840900",
         "place_name": "Kirk CDP",
         "county_fips": "08125",
         "acs_value": 46400,
-        "zhvi_value": 287598,
-        "ratio": 6.2
+        "zhvi_value": 271572,
+        "ratio": 5.85
       },
       {
         "geoid": "0843550",
         "place_name": "Larkspur town",
         "county_fips": "08035",
         "acs_value": 163600,
-        "zhvi_value": 923625,
-        "ratio": 5.65
+        "zhvi_value": 916024,
+        "ratio": 5.6
       },
       {
         "geoid": "0853010",
         "place_name": "Nathrop CDP",
         "county_fips": "08015",
         "acs_value": 125500,
-        "zhvi_value": 698737,
-        "ratio": 5.57
+        "zhvi_value": 697996,
+        "ratio": 5.56
       }
     ],
     "zhvi_small_town_unconfirmed": [
@@ -4724,8 +4753,8 @@
         "population": 401,
         "acs_value": 96400,
         "acs_moe": 3973,
-        "zhvi_value": 255690,
-        "zhvi_as_of": "2026-10-31",
+        "zhvi_value": 257303,
+        "zhvi_as_of": "2026-11-30",
         "zillow_region_id": "23416",
         "reason": "zillow_outside_acs_margin"
       },
@@ -4736,8 +4765,8 @@
         "population": 53,
         "acs_value": null,
         "acs_moe": null,
-        "zhvi_value": 246681,
-        "zhvi_as_of": "2026-10-31",
+        "zhvi_value": 244906,
+        "zhvi_as_of": "2026-11-30",
         "zillow_region_id": "23506",
         "reason": "no_acs_value_to_check"
       },
@@ -4748,8 +4777,8 @@
         "population": 307,
         "acs_value": 110200,
         "acs_moe": 48784,
-        "zhvi_value": 193383,
-        "zhvi_as_of": "2026-10-31",
+        "zhvi_value": 191300,
+        "zhvi_as_of": "2026-11-30",
         "zillow_region_id": "55391",
         "reason": "zillow_outside_acs_margin"
       },
@@ -4760,8 +4789,8 @@
         "population": 218,
         "acs_value": 127500,
         "acs_moe": 87304,
-        "zhvi_value": 247464,
-        "zhvi_as_of": "2026-10-31",
+        "zhvi_value": 243511,
+        "zhvi_as_of": "2026-11-30",
         "zillow_region_id": "28078",
         "reason": "zillow_outside_acs_margin"
       },
@@ -4772,8 +4801,8 @@
         "population": 190,
         "acs_value": 186100,
         "acs_moe": 62067,
-        "zhvi_value": 269782,
-        "zhvi_as_of": "2026-10-31",
+        "zhvi_value": 259605,
+        "zhvi_as_of": "2026-11-30",
         "zillow_region_id": "45410",
         "reason": "zillow_outside_acs_margin"
       },
@@ -4784,8 +4813,8 @@
         "population": 164,
         "acs_value": null,
         "acs_moe": null,
-        "zhvi_value": 338017,
-        "zhvi_as_of": "2026-10-31",
+        "zhvi_value": 339357,
+        "zhvi_as_of": "2026-11-30",
         "zillow_region_id": "24976",
         "reason": "no_acs_value_to_check"
       },
@@ -4796,8 +4825,8 @@
         "population": 993,
         "acs_value": 1103100,
         "acs_moe": 98484,
-        "zhvi_value": 1369600,
-        "zhvi_as_of": "2026-10-31",
+        "zhvi_value": 1360880,
+        "zhvi_as_of": "2026-11-30",
         "zillow_region_id": "49777",
         "reason": "zillow_outside_acs_margin"
       },
@@ -4808,8 +4837,8 @@
         "population": 198,
         "acs_value": 98300,
         "acs_moe": 35699,
-        "zhvi_value": 205647,
-        "zhvi_as_of": "2026-10-31",
+        "zhvi_value": 182833,
+        "zhvi_as_of": "2026-11-30",
         "zillow_region_id": "13762",
         "reason": "zillow_outside_acs_margin"
       },
@@ -4820,8 +4849,8 @@
         "population": 0,
         "acs_value": null,
         "acs_moe": null,
-        "zhvi_value": 2908888,
-        "zhvi_as_of": "2026-10-31",
+        "zhvi_value": 2832834,
+        "zhvi_as_of": "2026-11-30",
         "zillow_region_id": "56685",
         "reason": "no_acs_value_to_check"
       }
