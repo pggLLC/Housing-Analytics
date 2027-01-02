@@ -44,7 +44,9 @@ words of its Methods row before it goes in. Everything else stays, labelled if o
 
 `allow.tsv` has one line per approved item: `view, kind, name, code, ref, pr` (tab-separated, `*` for every view).
 `code` is `moved` (same function at a new place or name; `ref` says where), `form` (same words in a new form the gate
-cannot see itself) or `retired` (`ref` = the method's row in Methods section 16, an id starting `m-retired-`). `pr` is
+cannot see itself) (for a link or download, a `form` line passes only a shown link on the same view with the same name and
+destination, such as a hidden link now shown: it never passes a link deleted, repointed or hidden; Codex audit of #3662,
+2 Jan 2027) or `retired` (`ref` = the method's row in Methods section 16, an id starting `m-retired-`). `pr` is
 the PR the line belongs to: a line counts only in that PR, because once it merges main has the change and an old line
 would only hide a later loss of the same item. `losses.md` prints the line to paste for each loss. `score.py
 --check-allow` (run first in CI) fails a line with no code, reference or PR, and a retirement in this PR whose Methods
@@ -65,7 +67,8 @@ checks that page's routes; data-only changes check none (figures go through the 
 
 ## Proofs
 `drop-tests.py` plants each kind of loss in a copy of an inventory and checks the score catches it (44 kinds on the full
-baseline of main, 21 Dec; 55 from 27 Dec, adding the two changes of form that must pass, three near misses that must
+baseline of main, 21 Dec; 60 from 2 Jan 2027 (five `form`-line cases: a hidden link now shown passes; the same line must not pass a deleted,
+repointed or hidden link; a `moved` line still passes a link that went), 55 from 27 Dec, adding the two changes of form that must pass, three near misses that must
 still fail, and six allow-list cases). CI runs it on each shard's base as a self-test; on a small shard most kinds have no target and are
 skipped.
 A change to this gate's own files runs every route with base and head showing the same site, so a green run there

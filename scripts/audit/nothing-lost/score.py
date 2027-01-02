@@ -70,11 +70,20 @@ def pr_set(pr):
     if pr is None: return None
     return {p.strip().lstrip('#') for p in str(pr).split(',') if p.strip().lstrip('#')}
 def load_allow(path, pr=None):
-    """The (view, kind, name) losses a PR may have. A line is honoured only in the PR it names: once that PR merges, main
-    itself has the change, so an old line would only hide a later, unapproved loss of the same item. pr=None honours
-    every line (local runs)."""
-    return {(r['view'], r['kind'], r['name']) for r in allow_rows(path)
+    """The (view, kind, name) losses a PR may have, each with its code. A line is honoured only in the PR it names: once
+    that PR merges, main itself has the change, so an old line would only hide a later, unapproved loss of the same item.
+    pr=None honours every line (local runs)."""
+    return {(r['view'], r['kind'], r['name']): r.get('code', '') for r in allow_rows(path)
             if pr is None or str(r.get('pr', '')).strip().lstrip('#') in pr_set(pr)}
+# A 'form' line for a link or download excuses a lost item only against a shown one on the head view with the same
+# name and destination: the same link in a new form (hidden before, shown now). A form line names no destination or
+# visibility, so without this pairing it would also hide a deletion, a repointing or a hiding of a link of that name
+# (Codex audit of HA #3662, 2 Jan 2027). 'moved' and 'retired' lines say the item went, and excuse it as before.
+PAIRED = ('link', 'download')
+def allowed(allow, key, s):
+    for k in ((key, s[0], s[1]), ('*', s[0], s[1])):
+        if k in allow: return (allow[k] or 'moved') if isinstance(allow, dict) else 'moved'
+    return None
 def check_allow(path, methods=None, pr=None, register=None):
     """Problems with allow.tsv that fail the gate: every line needs a code (form, moved or retired), a reference and the
     PR it belongs to. A retirement (only for a method replaced by a better one an analysis proved) must cite a row of
@@ -163,12 +172,20 @@ def score(B, C, allow=set(), forms=None):
         for s, n in size_losses(v, C[key]):
             bb[s] = bb.get(s, 0)
             # A table, chart or map that shrank can be approved like any other loss (allow.tsv kind 'table shrunk' etc.).
-            if (key, s[0], s[1]) in allow or ('*', s[0], s[1]) in allow: continue
+            if allowed(allow, key, s): continue
             losses.setdefault(key, []).append((s, n))
         for s, n in bb.items():
             short = n - cc.get(s, 0)
             if short <= 0: continue
-            if (key, s[0], s[1]) in allow or ('*', s[0], s[1]) in allow: continue
+            code = allowed(allow, key, s)
+            if code == 'form' and s[0] in PAIRED:
+                for t in list(surplus):
+                    if short <= 0: break
+                    if t[:3] == s[:3] and t[-1] == 'shown' and surplus[t] > 0:
+                        k = min(short, surplus[t]); surplus[t] -= k; short -= k
+                        if forms is not None: forms.append((key, s, k, 'approved form: same link, now shown'))
+                if short <= 0: continue
+            elif code: continue
             if s[0] == 'fold':
                 k = lost_fold_kept_as_text(v, C[key], s, short)
                 if k:
