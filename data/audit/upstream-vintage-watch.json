@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T12:25:29.313Z",
+  "generated_at": "2027-01-01T13:50:17.132Z",
   "sources": [
     {
       "source": "HUD CHAS",
@@ -25,16 +25,16 @@
     },
     {
       "source": "CHFA tax credit rounds",
-      "current_vintage": "2026 Round Two (bridge)",
-      "latest_vintage": "2026 Round Two (bridge)",
-      "is_outdated": false,
-      "status": "verified",
-      "notes": "Every published CHFA round for 2025-2026 is in the repo (2025 Round One (feed), 2025 Round Two (feed), 2026 Round One (bridge), 2026 Round Two (bridge))."
+      "current_vintage": null,
+      "latest_vintage": null,
+      "is_outdated": null,
+      "status": "unverifiable",
+      "notes": "CHFA round pages could not be read (2026 Round One: HTTP 403; 2026 Round Two: HTTP 403; 2027 Round One: HTTP 403; 2027 Round Two: HTTP 403); rounds not checked"
     }
   ],
   "summary": {
     "checked": 4,
     "outdated": 0,
-    "errors": 1
+    "errors": 2
   }
 }

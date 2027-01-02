@@ -13,23 +13,30 @@ branches: the next run replaces them.
 
 main's ruleset does not require branches to be up to date. So `codex-clean`
 (scripts/audit/codex-clean.mjs) fails a generated update PR (opened by
-`github-actions[bot]` from an `automation/` branch) while main has commits its
-candidate lacks, and every push to main re-judges those PRs. A stale candidate is
-rebuilt by rerunning its workflow (or waiting for its next scheduled run). This
-stops a candidate built before another update, or before a generator fix, from
-merging on checks it passed against an older main.
+`github-actions[bot]` or the update app from an `automation/` branch) while main
+has changed, since the candidate was built, one of the files the candidate changes,
+and every push to main re-judges those PRs. A candidate that is only behind on other
+files stays green (paul, 1 Jan 2027: "block an update only if main changed the same
+files"): the merge queue runs every required check again on the candidate merged
+onto the real main before it lands, so an update that no longer fits still cannot
+merge. A blocked candidate is rebuilt by rerunning its workflow (or waiting for its
+next scheduled run). If main changed 300 files or more, GitHub's comparison may be
+cut short, so the candidate counts as blocked.
 
 Production deploy steps skip candidates marked `AUTOMATION_UPDATE_PR`. Normal
 publication follows the reviewed merge to main. Existing documentation and market
 PR workflows retain their branch processes. Cleanup and the manual ruleset probe
 retain their separate purposes.
 
-Each new candidate also posts an `@codex review` comment on its PR, naming what to
-check against which source and listing the changed files. The ask is sent as the
-update app when it is configured. If it fails, the job only warns, and the Daily PR
-check posts the ask instead. Since paul's "yes to data updates" (31 Dec 2026), an
-update PR merges through the merge queue once Codex is clean on its current head
-and every required check passes, and it is listed in the daily summary. This migration changes no repository
+Routine updates (every generated update except the news refresh, the
+`weekly_housing_brief` and `backfill_housing_brief` workflows) need no Codex review:
+when opened as the update app, the candidate turns on auto-merge and joins the merge
+queue by itself, and it merges once every required check passes (paul, 1 Jan 2027:
+"merge routine updates automatically once their checks pass. Keep news waiting for
+review."). An open Codex finding or codex-review issue still blocks one. The news
+refresh posts an `@codex review` comment naming what to check against which source,
+is left out of auto-merge, and waits for Codex and paul's review. If an ask fails,
+the job only warns, and the Daily PR check posts it instead. This migration changes no repository
 rulesets, environment restrictions, deploy-key secrets or bypass actors. Keep the
 existing bypass until this PR has been reviewed and a real scheduled update PR
 has passed its required checks and been merged by the owner.
@@ -44,10 +51,11 @@ Ordinary candidates omit README/AGENTS inventory lines, paper outputs, Methods,
 working-paper and both data manifests. CI rebuilds them while checking each PR.
 After a reviewed data merge, the archive job regenerates them from main and opens
 or updates the single `automation/generated-reconciliation` PR, using an explicit
-lease on its observed branch tip. Owners review and merge that reconciliation PR.
+lease on its observed branch tip. It is a routine update: it merges through the
+merge queue once every required check passes.
 Generated-only refreshes outside that job create no PR. This avoids unrelated
 source updates competing over shared manifest timestamps. Reconciliation merges
-still follow normal owner approval and required checks.
+still pass every required check, nothing-lost included.
 
 CI prepares the shared artifacts on every event, including scheduled and
 workflow-run checks of main. Deployment uses the same preparation script before
