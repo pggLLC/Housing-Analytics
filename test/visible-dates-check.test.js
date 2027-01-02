@@ -173,6 +173,18 @@ function test(name, fn) {
     const r = routeList(path.join(ROOT, 'scripts/audit/nothing-lost/routes.txt'));
     assert.ok(r.includes('research-brief.html?id=co-fee-reductions-2026'));
   });
+  // Codex review of HA #3663, tenth round.
+  await test('a year window such as "later in 2026" ends on 31 December', () => {
+    assert.strictEqual(passedDates('Construction is expected to start later in 2026.', TODAY).length, 1);
+    assert.strictEqual(passedDates('Construction is expected to start later in 2026.', '2026-12-31').length, 0);
+    assert.strictEqual(passedDates('The next 2026 plan is online.', TODAY).length, 0);
+  });
+  await test('"…, but the round was cancelled" speaks of the same date', () => {
+    assert.strictEqual(passedDates('Applications due December 31, 2026, but the round was cancelled.', TODAY).length, 0);
+  });
+  await test('?date= is kept: it picks a digest edition', () => {
+    assert.ok(routeList(path.join(ROOT, 'scripts/audit/nothing-lost/routes.txt')).some((r) => /^sunday-digest\.html\?classic=1&date=/.test(r)));
+  });
   await test('route list keeps one route per page and hash path', () => {
     assert.deepStrictEqual(routeList(path.join(FIX, 'routes.txt')), ['hub.html#/economy', 'missing.html', 'old-page.html']);
   });

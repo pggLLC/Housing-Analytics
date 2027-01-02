@@ -41,6 +41,9 @@ const PATTERNS = [
   { re: /\b(first|second|third|fourth|1st|2nd|3rd|4th) quarter(?: of)?,? (20\d\d)\b/gi, end: (m) => lastDay(+m[2], 3 * (1 + ['first', 'second', 'third', 'fourth'].indexOf({ '1st': 'first', '2nd': 'second', '3rd': 'third', '4th': 'fourth' }[m[1].toLowerCase()] || m[1].toLowerCase()))) },
   { re: /\bQ([1-4]) (20\d\d)\b/g, end: (m) => lastDay(+m[2], +m[1] * 3) },
   { re: /\b(20\d\d)-Q([1-4])\b/g, end: (m) => lastDay(+m[1], +m[2] * 3) },
+  // A year with a word that makes it a window ("later in 2026", "by the end of 2026", "summer 2026") ends on 31 December.
+  // A bare year is not read: it is mostly history ("the 2026 plan").
+  { re: /\b(later in|early|mid-?|late|(?:by )?(?:the )?end of|(?:the )?(?:spring|summer|fall|autumn|winter)(?: of)?)\s*(20\d\d)\b/gi, end: (m) => ymd(+m[2], 12, 31) },
   // A month and year alone ends on the month's last day.
   { re: new RegExp('\\b' + MON + ' (20\\d\\d)\\b', 'gi'), end: (m) => lastDay(+m[2], mon(m[1])) },
 ];
@@ -125,6 +128,7 @@ export function passedDates(text, today) {
       // opens March 2027" does not make an earlier date look coming.
       const prevEnd = i > 0 ? dates[i - 1].b : 0, nextStart = i + 1 < dates.length ? dates[i + 1].a : s.length;
       let before = s.slice(Math.max(prevEnd, a - BEFORE), a), after = s.slice(b, Math.min(nextStart, b + AFTER));
+      const wholeAfter = after; // "…, but the round was cancelled" still speaks of this date
       after = after.split(/\b(?:and|but|while|whereas)\b/i)[0];
       before = before.split(/\b(?:and|but|while|whereas)\b/i).pop();
       const cb = before.split(CLAUSE); before = cb[cb.length - 1];
@@ -134,6 +138,7 @@ export function passedDates(text, today) {
       // "will be published", "must be completed by": a participle after will/must/shall/to be is still to come.
       const plain = (t) => t.replace(PROSPECTIVE, (m) => (/\bnot\b/i.test(m) ? ' will not ' : ' will '));
       if (!(FORWARD.test(plain(near)) || (BY.test(before) && !HISTORIC_BY.test(plain(before)))) || OVER.test(plain(near)) || SHIFTED.test(after)) return;
+      if (/\bbut\b/i.test(wholeAfter) && (OVER.test(plain(wholeAfter.split(/\bbut\b/i)[1])) || SHIFTED.test(wholeAfter.split(/\bbut\b/i)[1]))) return;
       const key = s + '|' + d.text;
       if (seen.has(key)) return;
       seen.add(key);
@@ -165,8 +170,8 @@ export function routeList(file, only) {
     if (!r || r.startsWith('//')) continue;
     // ?classic=1 shows an old page as written instead of forwarding it (js/path-resolver.js), so it is kept.
     // So do ?next=, ?step= and ?new=: the page then stays put and its wording follows them (js/path-resolver.js).
-    // ?id= picks the record a page shows (research-brief.html shows "Brief not found" without it).
-    const q = (r.split('#')[0].split('?')[1] || '').split('&').filter((kv) => /^(classic|next|step|new|id)(=|$)/.test(kv));
+    // ?id= and ?date= pick the record or edition a page shows (research-brief.html shows "Brief not found" without it).
+    const q = (r.split('#')[0].split('?')[1] || '').split('&').filter((kv) => /^(classic|next|step|new|id|date)(=|$)/.test(kv));
     // In a hub route, ?source=, ?tab=, ?view= and ?kind= pick which text shows (hub/data-hub.js sourceDetail); the
     // rest (towns, counties, calculator and map state) share the route's wording.
     const h = r.includes('#') ? (r.split('#')[1].split('?')[1] || '').split('&').filter((kv) => /^(source|tab|view|kind)=/.test(kv)) : [];
